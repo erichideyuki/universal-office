@@ -38,6 +38,13 @@
   do `tools/build-pkg.mjs`, e `PackageProjectUrl`/`RepositoryUrl` dos NuGet do
   `dotnet/Directory.Build.props`. Patrocínio: GitHub Sponsors
   (`https://github.com/sponsors/erichideyuki`, `.github/FUNDING.yml`).
+- **Issues do GitHub em inglês**: título e corpo dos issues (e comentários
+  neles) são escritos em inglês, como o README e o site — o repositório é
+  público. Título com o produto na frente (`Write: …`, `Sheet: …`,
+  `Slides: …`), corpo com o que falta, o que o Word/Excel/PowerPoint faz e
+  notas de onde entra no código; label `enhancement` para recurso, `bug` para
+  defeito. Recursos que faltam e não estão no backlog do app viram issue
+  (os do Write já listados em `write/BACKLOG.md` ficam lá).
 
 ## Fontes proprietárias: NUNCA commitar
 
