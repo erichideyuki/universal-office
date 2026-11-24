@@ -16,7 +16,7 @@ crate-type = ["cdylib", "rlib"]
 count = ["dep:uo-alloc", "uo-alloc/global"]
 # the Sheet exports (`src/sheet.rs`, the .NET facade UniversalOffice.Xlsx): .xlsx/.xls -> the editor session over the Rust store
 # and calc. On by default (the facade's `UoNative.targets` builds with the default features), off for a slimmer library.
-sheet = ["dep:uo-xlsx", "dep:uo-calc", "dep:uo-jsnum"]
+sheet = ["dep:uo-xlsx", "dep:uo-calc", "dep:uo-jsnum", "dep:uo-numfmt"]
 default = ["sheet"]
 
 # native only, as the crate (`#![cfg(not(target_arch = "wasm32"))]`): on wasm32 the crate is empty, and cargo 1.100's
@@ -37,6 +37,8 @@ uo-pptx = { path = "../uo-pptx", features = ["ppt", "pdf"] }
 # the Sheet read/edit/save path of the facade (record uo-bindings.md "Sheet .NET facade"): reader, session, surgical save, `.xls`
 uo-xlsx = { path = "../uo-xlsx", optional = true, features = ["edit", "xls"] }
 uo-calc = { path = "../uo-calc", optional = true }
+# `FormatLocale` of the host culture (the display of numbers and dates, `src/sheet_locale.rs`)
+uo-numfmt = { path = "../uo-numfmt", optional = true }
 # the style index of the wire (a `f64` index to `u32`)
 uo-jsnum = { path = "../uo-jsnum", optional = true }
 # `ReadError` of the deck errors (the code of a malformed or over-limit part)

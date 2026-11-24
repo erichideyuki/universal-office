@@ -10,6 +10,7 @@ use uo_xlsx::grid::{
     CellCtx, CellText, CellView, FontDesc, IdentityEnv, Laid, MeasureTable, Measurer, PaintBook, SheetPaint, cf, layout_cell,
     layout_cell_layers,
 };
+use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{BorderKind, ClearKind, FindOptions, MergeKind, NumFmtArg, Session, SessionOpts};
 
@@ -97,7 +98,13 @@ impl Measurer for Fake {
 }
 
 pub fn opts(lang: &str) -> SessionOpts {
-    SessionOpts { locale: lang.to_owned(), clock: Clock { now_serial: 45672.5 }, year: 2025.0, ..SessionOpts::default() }
+    SessionOpts {
+        locale: lang.to_owned(),
+        clock: Clock { now_serial: 45672.5 },
+        year: 2025.0,
+        rules: SheetRules::ts_strict(),
+        ..SessionOpts::default()
+    }
 }
 
 pub fn open(bytes: Vec<u8>, key: &str, lang: &str) -> Session {

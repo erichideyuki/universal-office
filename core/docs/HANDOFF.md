@@ -73,13 +73,20 @@ writers in the same files, commit per verified wave). Records: `uo-calc.md` (S0,
   Node crash dumps (`%TEMP%\wsl-crashes`, 0.5–2.8 GB each). Agents now set `TMP`/`TEMP`/`TMPDIR` to
   `core/target/tmp`. Node 24.15.0 is installed in WSL Ubuntu-24.04 (nvm) for G1 (a) captures.
 
-**Gate questions for the maintainer (M3/M5/M6)** — details in the records: SH1 (cell whose `<c r>` names another
-row: 3 x1 workbooks), SH2 (root case mapping in find/replace), SH3 (lazy calc module: values first), SH4 (performance
-gates as criteria; misses: text-result write path 0.54–0.65×, regex 1.0×, Replace All 0.7×, giant-200k frame
-budgets), SH5 (history byte cap), SH6 (`uo-xls.wasm` separate), SH7/SH8; C5b's multi-cell writes recalc per cell as
-the TS (calc once per operation is equal only without volatile/iterative formulas); en-US number display in the
-.NET facade (the core formats with the pt-BR locale only); push of `rust-core` (the data-grid's `grid-xlsx` uses
-`784b3031` from this disk until then).
+**Gate questions (M3/M5/M6), after the Excel oracle (2026-11-24, maintainer: "answer them with Excel as the oracle")** —
+measured through COM and switched in `uo_xlsx::rules::SheetRules` (default = Excel, `ts_strict()` = the TS for the
+replays; record `uo-xlsx.md` "Excel oracle for the M3/M5 questions", files in `tests/oracle/excel-m3/`): SH1/SH7 Excel
+repairs (drops) a `<c r>` naming another row, non-increasing columns and back-numbered rows; an immediate repeated
+`<row r>` merges (last wins); SH8 matched already (Clear Contents keeps `<c r/>` in a styled row: now default); SH2
+Excel has its own case table (1,031 classes, generated in `session/excel_case.rs`); multi-cell operations recalc once
+(Fill Down calc-heavy 7.3 s → 278 ms); host date separator accepted in entry (de-DE `15.01.2025`). The .NET facade
+formats/parses with the host `CultureInfo` (`uo-bindings.md` "Host culture"); its 147 C# ↔ native digests re-blessed
+under the Excel rules (62 changed, all explained). **Still the maintainer's**: SH3 (lazy calc module = Excel's manual
+mode; Excel recalcs before showing in automatic mode), SH4 (performance criteria; misses: text-result write path
+0.54–0.65×, regex 1.0×, Replace All 0.7×, giant-200k frame budgets), SH5 (byte cap; Excel = 100 levels, COM edits
+never enter its undo), SH6 (`uo-xls.wasm` separate), push of `rust-core` (the data-grid uses `784b3031`/`842f5b2d`).
+Open work found by the oracle: Excel Find/Replace wildcards `*` `?` `~` (not ported), Excel recalcs circular cells
+on every calculation, the uo-wasm element harness (TS × Rust) now differs by design under Excel rules.
 
 **Next (not started)**: stage-5 performance items recorded per frontier (flat instruction lists for hash-consed
 trees, text-result write path, `format_value_parts` into caller buffers, per-font advance tables); ship

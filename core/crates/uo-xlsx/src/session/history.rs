@@ -262,6 +262,10 @@ impl Session {
 
     /// `restoreSnaps(snaps)`.
     pub(crate) fn restore_snaps(&mut self, snaps: &[SheetSnap]) {
+        // Excel: undo/redo of an operation re-enters its cells with one calculation (the row heights fit after it)
+        let multi = snaps.iter().map(|s| s.cells.as_ref().map_or(0, Vec::len)).sum::<usize>() > 1;
+        let batch = multi && self.begin_batch();
+        let mut fit = Vec::new();
         for s in snaps {
             let vi = s.sheet;
             if vi >= self.views.len() {
@@ -296,6 +300,14 @@ impl Session {
                 }
                 self.dirty_sheets.insert(vi);
             }
+            if batch {
+                fit.push(vi);
+            } else {
+                self.fit_rows(vi);
+            }
+        }
+        self.end_batch(batch);
+        for vi in fit {
             self.fit_rows(vi);
         }
     }
@@ -326,7 +338,8 @@ impl Session {
         let vi = self.sel.sheet;
         let before_cells = self.snap_cells(vi, at);
         let before_struct = (structural && vi < self.views.len()).then(|| Box::new(self.struct_snap(vi)));
-        let res = op(self);
+        // a multi-cell operation calculates once under the Excel rules (a one-cell one keeps its own result)
+        let res = if at.len() > 1 { self.batch_writes(op) } else { op(self) };
         let after_cells = self.snap_cells(vi, at);
         let after_struct = (structural && vi < self.views.len()).then(|| Box::new(self.struct_snap(vi)));
         let same = !structural && before_cells.iter().zip(after_cells.iter()).all(|(b, a)| b.edit == a.edit && b.style == a.style);

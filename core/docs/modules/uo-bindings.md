@@ -7181,9 +7181,10 @@ conditional formats, drawings...) and it has no PDF/HTML/Markdown/CSV/ODS export
 
 | Export | What |
 |---|---|
-| `uo_xlsx_open(data, len, const UoXlsxOptions*, const UoCancel*, UoWorkbook**)` | `.xlsx`, or an Excel 97-2003 `.xls` (Compound File signature) converted to the parts of a `.xlsx` first; the open-recalc of the file is applied. `UoXlsxOptions { size, flags, lang ptr/len, now_serial, year, seed }`, `XLSX_TRUSTED = 1` |
+| `uo_xlsx_open(data, len, const UoXlsxOptions*, const UoCancel*, UoWorkbook**)` | `.xlsx`, or an Excel 97-2003 `.xls` (Compound File signature) converted to the parts of a `.xlsx` first; the open-recalc of the file is applied. `UoXlsxOptions { size, flags, lang ptr/len, now_serial, year, seed, host_locale ptr/len }` (the last two are read when `size` covers them: an older, smaller struct opens with the pt-BR display), `XLSX_TRUSTED = 1` |
 | `uo_xlsx_new(options, UoWorkbook**)` | a blank workbook (`Planilha1` for `pt*`, `Sheet1` otherwise) |
 | `uo_xlsx_free(UoWorkbook*)`, `uo_xlsx_is_legacy(const UoWorkbook*)` | release (null is a no-op); 1/0, -1 for a null handle |
+| `uo_xlsx_set_host_locale(wb, lang, lang_len, blob, blob_len)` | changes the formula language and the host culture of an open workbook (section "Host culture"): entry parsing, display, formula texts follow, the engine is rebuilt and recalculated; an empty blob = no host culture (the pt-BR display); a bad blob is code 1 and the workbook keeps what it had; not dirtying |
 | `uo_xlsx_info(wb, UoBuf**)` | sheets (name, state, used rows/columns, panes, gridlines, merged ranges), active sheet, date system, dirty, undo/redo availability and labels |
 | `uo_xlsx_read_range(wb, sheet, c1, r1, c2, r2, flags, cancel, UoBuf**)` | the cells that exist in a range, row-major: kind, number, text, displayed text; `READ_FORMULAS = 1` adds the formula (language and canonical), `READ_STYLES = 2` the style essentials. At most `READ_MAX_CELLS` (1,048,576) cells: more is code 5 |
 | `uo_xlsx_set_cell_text(wb, sheet, col, row, text, len, UoBuf**)` | one `typing` undo step through the entry rules of the workbook's language; Excel's refusal is `ok = 0` + message in the out buffer, not a status |
@@ -7198,10 +7199,12 @@ Wire format of the buffers: little-endian, strings `u32` byte length (`0xFFFF_FF
 (`info`, `range`, `edit`) and read by `core/dotnet/UniversalOffice.Xlsx/Native/SheetWire.cs`. Sheets are the worksheets with a part, 0-based; rows and columns 1-based
 (Excel); every range is validated against 16,384 x 1,048,576 (code 9).
 
-- **Language** is chosen at open (`lang`: `pt-BR`, `en-US`, ...; empty = `pt-BR`, the data-fidelity locale) and fixed for the handle: it is the language of the
-  formulas and function names typed and read back, of the decimal separator the entry parses, of the booleans and errors shown. The *display* of numbers and dates
-  (`display_text` with `CellCtx.locale = None`) is the pt-BR format locale whatever the language: the core has only that `FormatLocale` (the Sheet viewer does
-  the same). So `1234.5` in an `en-US` workbook with `#,##0.00` displays `1.234,50`.
+- **Language and culture** are two inputs of the open call, both changeable by `uo_xlsx_set_host_locale`. The *language* (`lang`: `pt-BR`, `en-US`, ...; empty =
+  `pt-BR`; `pt*` is Portuguese, anything else English, as the browser) is the language of the formulas and function names typed and read back, of the booleans and errors
+  shown. The *host culture* (the `host_locale` blob, section "Host culture") is what numbers and dates are parsed and DISPLAYED with: decimal and group separators, date order
+  and names, 12/24 h, the codes of the built-in numFmtIds (id 14 is the culture's short date), currency, the list separator of the formulas. They are independent
+  (Portuguese function names over US separators work). Without a blob the display is the data-fidelity locale of the core (pt-BR) whatever the language: the Rust
+  default and what the 147 parity digests fix; the C# facade always sends one.
 - **Trust.** Untrusted (the default): before anything is inflated the central directory is read and a part declaring over 256 MiB inflated, or 512 MiB in all, is code
   5 (`check_declared_sizes`; the declared size is also the cap the inflater enforces, so a lying directory cannot exceed it); the reader's bounds are the browser
   build's (`max_sheets` 1,024, shared strings 2^21, cell text 1 MiB); a `.xls` is converted with the same caps (`XlsLimits`). Trusted: `uo_opc` and reader defaults.
@@ -7227,6 +7230,7 @@ Wire format of the buffers: little-endian, strings `u32` byte length (`0xFFFF_FF
 public sealed class XlsxWorkbook : IDisposable {                    // an open workbook held by the Rust core; thread-safe, one call at a time
     public static XlsxWorkbook Open(byte[] bytes, XlsxOpenOptions? options = null, CancellationToken ct = default);   // .xlsx or .xls
     public static XlsxWorkbook Create(XlsxOpenOptions? options = null);
+    public void SetCulture(CultureInfo? culture = null, CultureInfo? uiCulture = null);   // later change; null = the thread's current culture / UI culture
     public bool IsLegacyXls; IReadOnlyList<XlsxSheetInfo> Sheets; int ActiveSheetIndex; bool Date1904, IsDirty, CanUndo, CanRedo; string? UndoLabel, RedoLabel;
     public int IndexOfSheet(string name);
     public IReadOnlyList<XlsxCell> ReadRange(int sheet, XlsxRange range, XlsxReadOptions options = None, CancellationToken ct = default);
@@ -7244,7 +7248,7 @@ public readonly record struct XlsxRange(int FirstColumn, int FirstRow, int LastC
 public sealed class XlsxCell { Row, Column, Reference, Kind (Empty|Number|Text|Boolean|Error), Number, Text, Display, Value, HasFormula, IsArrayFormula, IsSpilled, Formula, CanonicalFormula, Style }
 public sealed class XlsxCellStyle { FormatIndex, NumberFormat, Bold, Italic, Underline, Strikethrough, WrapText, HorizontalAlignment, FontSize, FontName, FontColor, FillColor }
 public sealed class XlsxSheetInfo { Index, Name, State, UsedRows, UsedColumns, UsedRange, FrozenColumns, FrozenRows, ShowGridlines, MergedRanges }
-public sealed class XlsxOpenOptions { string Language = "pt-BR"; bool Trusted; DateTime? Now; ulong RandomSeed = 1; }
+public sealed class XlsxOpenOptions { string? Language /* null = CurrentUICulture.Name */; CultureInfo? Culture /* null = CurrentCulture */; bool Trusted; DateTime? Now; ulong RandomSeed = 1; }
 ```
 
 Decision N1 (static helpers + a disposable workbook object) as `PptxDeck`: the workbook is the object; the static `XlsConverter.ToXlsx` is the one-call helper (the
@@ -7253,6 +7257,70 @@ code 2 -> `InvalidOperationException` (1 -> `ArgumentException`, 3/4 -> `Invalid
 rest `UniversalOfficeException`). The project has a `ProjectReference` to `UniversalOffice.Docx` and an `InternalsVisibleTo` from it (the Pptx pattern: the one native library
 per RID travels in the Docx package; the `UniversalOffice.Native` shared package is still the cleaner shape, now that the third facade exists, and still a move of files only).
 NuGet metadata is explicit in the csproj (`0.10.0-dev`, MIT, as the Pptx one): `core/dotnet` has no `Directory.Build.props` (the 0.9 one covers `dotnet/`).
+
+### Host culture (2026-11-24, Sonnet 5.5): numbers and dates with the culture of the calling context
+
+The browser takes the display conventions from `Intl` through decision C1 (the shell derives a `ValueLocale` and hands it to Rust); the .NET counterpart takes them from
+`CultureInfo`. `XlsxOpenOptions.Culture` (default `CultureInfo.CurrentCulture` of the thread that opens) is the culture of numbers and dates, `XlsxOpenOptions.Language`
+(default `CultureInfo.CurrentUICulture.Name`; the invariant culture is English) the language of the formulas; `XlsxWorkbook.SetCulture(culture, uiCulture)` changes both on an
+open workbook. A Windows user's regional-settings overrides come through, because the values are read from the culture's `NumberFormat`/`DateTimeFormat`.
+
+**ABI.** `UoXlsxOptions` grew by `host_locale`/`host_locale_len` (size 48 -> 64; the struct is read as the old one when `size` does not cover them) and there is a setter
+(`uo_xlsx_set_host_locale`). The argument is a versioned blob, version 1 (layout in the header of `core/crates/uo-ffi/src/sheet_locale.rs`): `u32` version (any other is
+refused, as is a short, long (16 KiB), truncated, trailing-bytes or non-UTF-8 blob), 11 strings (`id`, decimal, group, date separator, time separator, AM, PM, short date
+and short time as the .NET patterns, currency symbol, list separator), 4 bytes (date order, currency positive and negative pattern, number negative pattern), 38 strings
+(month names, abbreviations, day names Sunday first, abbreviations). Bounds: id 64 bytes, separators 8, names 64, patterns 128, symbol 16; no control characters; the decimal is
+not empty, no separator is a digit, the group differs from the decimal; a pattern code out of range is refused. Everything refused is code 1 (`ArgumentException`).
+Group sizes are not carried: Excel's `#,##0` groups by three whatever the culture says.
+
+**Mapping .NET -> host locale -> core** (the browser's `deriveValueLocale` side by side):
+
+| Field | .NET | Browser (`Intl`) | In the core |
+|---|---|---|---|
+| id | `CultureInfo.Name` (invariant -> `en-US`) | the tag | `ValueLocale.id`; `pt-BR`/`en-US` pick the MEASURED tables (as `valueLocaleFor`) when the blob's separators agree with them (a customised en-US with `,` decimal takes the derived path) |
+| decimal, group | `NumberFormat.NumberDecimalSeparator`, `NumberGroupSeparator` | `formatToParts(1234567.5)` | `ValueLocale.decimal/group`, `FormatLocale.decimal/group`, `FormulaLocale.decimal` |
+| date order | order of `d`, `M`, `y` in `ShortDatePattern`; `Mdy` -> MDY, `yMd` -> YMD, else DMY | the order of the 2-digit parts; MDY/YMD stand, else DMY | `ValueLocale.date_order` (entry of `15/01/2025`) |
+| date / time separator | `DateSeparator` (trimmed; empty -> `/`), `TimeSeparator` | the first literal of the date / time parts | `ValueLocale.date_sep/time_sep`; the literals of the built-in codes |
+| AM, PM | `AMDesignator`, `PMDesignator` (empty -> `AM`/`PM`, .NET gives `""` for German) | `dayPeriod` of 1 h / 13 h | `ValueLocale.am/pm`, `FormatLocale.ampm` |
+| month / day names | `MonthNames`, `AbbreviatedMonthNames`, `DayNames`, `AbbreviatedDayNames` (Sunday first) | `month`/`weekday` long and short | `ValueLocale.month_names/...`, `FormatLocale.months_long/short, days_long/short` (`mmmm`, `mmm`, `dddd`, `ddd`) |
+| currency symbol | `NumberFormat.CurrencySymbol` | `style: 'currency'` of the region | `ValueLocale.currency`; ids 5-8 and 63-66 (and 42/44 as a prefix) |
+| currency / number pattern | `CurrencyPositivePattern` 0..3, `CurrencyNegativePattern` 0..15, `NumberNegativePattern` 0..4 | - (Excel's own tables) | positive pattern places the symbol; parentheses for negative patterns 0, 4, 14, 15 (currency) or 0 (number), else the minus sign |
+| short date, short time | `ShortDatePattern`, `ShortTimePattern` | - | converted to Excel codes (`dd/MM/yyyy` -> `dd/mm/yyyy`, `HH:mm` -> `hh:mm`, `h:mm tt` -> `h:mm AM/PM`, a separator other than `/` `:` `-` space quoted); ids 14, 22, 20, 21, 32-35, 18, 19, 27-31, 36, 50-58, 71-72, 77-78... resolve to them; 15-17 (and 73-75) put the culture's separator, except month-first, which keeps Excel's `d-mmm-yy` |
+| list separator | `TextInfo.ListSeparator` | `;` when the decimal is `,` | `FormulaLocale.list` when it is `,` or `;` and not the decimal, else the browser's rule |
+| formula language | `CurrentUICulture.Name` | the element's `formula-locale` | `FormulaLang` (`pt*` Portuguese, else English: es, de... use the English tables, as the browser); the booleans, `General` and the format letters stay the language's |
+
+The measured pt-BR and en-US tables are what the browser shows, so a pt-BR and an en-US culture in .NET give the same display text as the browser in those locales
+(`1.234,50` / `15/01/2025`, `1,234.50` / `1/15/2025`); any other culture is derived (the `de-DE` of the Rust tests shows `15.01.2025` for id 14, `Januar`, `Mittwoch`,
+id 7 as `#,##0.00\" EUR\"` with the symbol after the number).
+
+**What it touches outside the facade (all additive, `uo-xlsx` only).** `session::HostFormat { values, format, list }` and `SessionOpts.host_format: Option<HostFormat>`
+(default `None` = the old behaviour, so the browser build, `uo-wasm` and every existing caller are unchanged); `Session.format` (the display locale), `Session::set_host_format`
+(rebuilds the formula locale, re-resolves the styles, drops and rebuilds the engine with a recalculation when it existed, re-fits the rows), `Session::cell_ctx_in` (a
+`CellCtx` with a locale; `cell_ctx` keeps `None`); `StyleTable::build_with`/`set_builtin_locale` and a `loc` argument of the `pub(crate)` `format_of` (a built-in numFmtId
+resolved with the host locale instead of pt-BR); the display reads in `fit_rows` and `copy_text`. `uo-numfmt` is not touched (its `FormatLocale` already carried everything);
+`uo-ffi` gained the optional dependency `uo-numfmt` (feature `sheet`) and `sheet_locale.rs`.
+
+**Tests.** Rust `sheet_abi` (20 tests, 5 new): the display and entry parsing in pt-BR, en-US and de-DE, language independent of culture, no blob = the old display; the pt-BR blob gives the exact read/save/edit-script bytes of an open without one on 49 workbooks (the measured table is the `PT_BR` object, passed as `None`: the formatter compares it by identity); the derived
+culture (names, currency, date codes); the setter (display, entry, formula language, values kept, not dirtying, back to no blob); the blob (every truncation step, unknown version
+0 and 2, trailing byte, overrunning length, over 16 KiB, noise, out-of-range pattern codes, equal separators, digit/empty decimal, empty id, control character, long name, long
+language, null with a length, null handle, a bad blob at open leaves no handle, a smaller options struct still opens) and 3 unit tests in `sheet_locale.rs` (pattern conversion,
+derived built-ins, hostile blobs). C# `CultureTests` (the existing 16 facade tests keep passing: the parity test opens with `Culture = pt-BR`, i.e. the measured table, and the 147
+digests are unchanged): the same saved workbook shows `1.234,50`/`15/01/2025`/`154,3125` under pt-BR and `1,234.50`/`1/15/2025`/`154.3125` under en-US; `de-DE`, `es-ES`,
+`fr-FR`, `ja-JP`, `de-CH`, `en-GB` through the same mapping (the number with the culture's separators, id 14 equal to .NET's own short date, an entry in the culture's
+writing); entries per culture; the defaults (`CurrentCulture` and `CurrentUICulture` read separately, the options win); `SetCulture`; a customised and a hostile culture; the
+date-order rule on 9 patterns; the field mapping.
+
+**Known limits** (none new for the browser, which has the same core):
+
+1. A date typed with a separator other than `/`, `-`, space or `,` (`15.01.2025` in de-DE) is text: `uo-calc` `parse_date_part` takes its separators from the TS, not from
+   `ValueLocale.date_sep`. The date ORDER does follow the culture. Closing it is a one-line change in `uo-calc/src/coerce.rs` (`is_sep`), left to the owner of that crate
+   (a TS divergence to decide).
+2. The long-date/time system formats (`[$-F800]`, `[$-F400]`) of a derived culture are English (`dddd, mmmm d, yyyy`, `h:mm:ss AM/PM`): the blob carries no long patterns.
+3. The built-ins outside the date/time/currency/number families, and the accounting ids 42/44 with a symbol AFTER the number (the symbol stays a prefix), are Excel's defaults.
+4. Conditional-format text, chart axis text and the other `pt_br()` call sites outside the cell display (`grid/cf`, `view/chart`, `xls/chart`) keep the pt-BR codes: not reachable
+   from the facade.
+5. A non-Gregorian default calendar (th-TH, ar-SA): `ShortDatePattern` and names are taken as they are; the engine is Gregorian.
+6. The Spanish formula language does not exist (no function names; the A5 tables are pt-BR and en-US): `es-ES` formats numbers and dates as Spanish and writes formulas in English.
 
 ### Relation to the old C#-only port (`dotnet/src/UniversalOffice.Xlsx`, namespaces `UniversalOffice.Xlsx` / `UniversalOffice.Export`)
 
@@ -7306,12 +7374,12 @@ Windows, i5-14600KF, tree of 2026-11-24. Rust tests are the debug build with glo
 
 1. Sheet PDF / HTML / Markdown / CSV / ODS / XML 2003 through Rust (old `XlsxPdf`, `XlsxHtml`, `XlsxMarkdown`, `XlsxCsv`, `XlsxOds`, `XlsxXml2003`): no Rust exporter and no TS reference (plan section 9).
 2. Switching the old `dotnet/src/UniversalOffice.Xlsx` project; NuGet id/version/publish (`UniversalOffice.Xlsx` still packs as `0.10.0-dev`, a pack was not exercised); the shared `UniversalOffice.Native` package.
-3. en-US number and date display: the core's only `FormatLocale` is pt-BR (data fidelity). The language affects formulas, entry parsing, booleans and errors only.
+3. (closed 2026-11-24 by the host culture, section "Host culture"; what stays open there is listed in its own table.)
 4. The read model beyond cells: column widths, row heights (the grid's fit), hyperlinks, comments, conditional formats and their computed styles, data validations, tables, defined names, drawings and charts.
 5. Edits beyond the subset: fonts, fills, borders, alignment, clipboard (copy/paste/fill), find/replace, freeze panes, sizes/hide/unhide, AutoSum, defined names, selection and the cell editor
    (all exist in `Session`; none has an export).
 6. Cancellation inside the reader, the open-recalc and the save (the flag is only read between phases and every 256 cells of a read).
-7. The language is fixed at open (a second language needs a second handle); `AddSheet` empties the undo history (TS parity).
+7. `AddSheet` empties the undo history (TS parity). (The language and the culture are no longer fixed at open: `SetCulture`.)
 8. CI: no step in `.github/workflows/rust-core.yml` yet for `sheet_abi` (`server-pdf` already runs `cargo test -p uo-ffi --release --all-features`, which includes it), for the Xlsx `dotnet`
    tests/smoke or for LeakSanitizer on the Xlsx facade; Linux was not run (the facade touches no `JsPath`/fonts/PDF).
 
@@ -7322,8 +7390,18 @@ One Sonnet 5.5 agent, started 15:46:40, finished about 16:20 (about 34 min wall;
 | Stage | Wall | Notes |
 |---|---|---|
 | Reading (SKILL, uo-bindings, Pptx facade, `uo-xlsx` C1a/C1b/C2/C5b, `Session` source) | 15:46-15:53 | the `Session` API has no read-by-range, so `sheet.rs` composes `store.each` + `text_input`/`display_text` + `bar_text` itself |
-| `sheet.rs` (23 exports) + first `cargo check` | 15:53-15:57 | one compile error (`Session` is not `Send`: the shell `Measurer`), fixed with a documented wrapper |
+| `sheet.rs` (23 exports; 24 with `uo_xlsx_set_host_locale`) + first `cargo check` | 15:53-15:57 | one compile error (`Session` is not `Send`: the shell `Measurer`), fixed with a documented wrapper |
 | `sheet_abi.rs`, digests blessed | 15:57-16:01 | 15 tests |
 | C# facade, tests, smoke; first `dotnet test` | 16:01-16:07 | 16 of 16 on the first run, parity 147 of 147 first time |
 | Rework rounds | 3 | (1) `uo_xlsx_add_sheet` returned `Sheet5` for a taken name (the element numbers it): the ABI now validates and refuses, test found it; (2) the float-casts gate flagged `xf as u32`: `uo_jsnum::conv::to_uint32` (new optional dependency edge); (3) `D:` ran out of space during a full `cargo test -p uo-ffi` (link failed with LNK1140/1180): incremental and debug test binaries deleted, the suite re-run test by test |
 | Tool trouble | - | the Bash tool cut two heredocs that had backticks/quotes (files written with the Write tool instead) |
+
+#### Host culture (2026-11-24)
+
+One Sonnet 5.5 agent, started 19:03, finished about 19:34 (about 31 min wall; most of it waiting for builds: the C# release build of the native library with LTO, the debug
+`sheet_abi` suite 2.5 min, `dotnet test`). Rework: (1) the `with_session!` macro is defined after the point I first put the new export (moved below it); (2) my own test expected
+`1235,5` for a formula over a formatted cell (the formula inherits the format of its precedent: `1.235,50` is right); (3) a dotted date typed in de-DE is text because the core's
+date parser ignores `date_sep` (the TS never read it): tests type `15/01/2025`, the limit is recorded above; (4) `format_locale` had 8 arguments (clippy `too_many_arguments`),
+now takes the validated blob.
+
+State at the end: C# 37 of 37 and the 147 digests equal ONLY against digests blessed on the tree as it stood: the parallel Excel-oracle work in `uo-xlsx` (`SheetRules`: `book.rs`, `read/stream.rs`, ...) already changes what the Rust native handle reads, so the committed `sheet-native.tsv` fails in Rust too (`the_native_digests_of_the_fixture_workbooks_are_the_committed_ones`, 62 of 147 differ before and after this work); this work blessed a scratch copy, ran the C# suite green against it, and restored the committed file for that work to re-bless. The pt-BR-equals-none test above is the culture's own proof, independent of it. The workspace `clippy -D warnings` on `uo-xlsx` stops at that work's `read_sheet` (8 arguments), not at this one.

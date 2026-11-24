@@ -179,6 +179,7 @@ dependencies = [
  "uo-drawingml",
  "uo-fonts",
  "uo-jsnum",
+ "uo-numfmt",
  "uo-opc",
  "uo-pdf",
  "uo-pptx",

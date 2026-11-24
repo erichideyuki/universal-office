@@ -10,7 +10,7 @@
 //! C3a-8); until it is wired a pt-BR formula entry answers [`Entry::Unsupported`].
 
 use uo_calc::ast::{Ast, BinOp, Node, NodeId};
-use uo_calc::coerce::parse_date_time_parts;
+use uo_calc::coerce::{host_date_sep, parse_date_time_parts, parse_date_time_parts_host};
 use uo_calc::fnreg::{CatPrefix, catalog_entry};
 use uo_calc::locale::{DateOrder, ValueLocale};
 use uo_calc::parse::{ParseOptions, number_literal_value, parse_formula};
@@ -473,6 +473,10 @@ pub struct EntryContext<'a> {
     pub names: &'a [&'a str],
     /// Table the cell is in (`[@Col]`).
     pub in_table: Option<&'a str>,
+    /// A typed date may also use the locale's own date separator (`ValueLocale::date_sep`: `15.01.2025` under de-DE), as
+    /// Excel does with the system's regional separator; `false` = the TS set (`/ - space ,`) only
+    /// (`SheetRules::ts_date_entry`).
+    pub host_date_sep: bool,
 }
 
 /// The answer of [`FormulaSyntax::arity`].
@@ -728,15 +732,27 @@ fn parse_constant(input: &[u16], ctx: &EntryContext<'_>) -> Option<Entry> {
         return Some(Entry::Value { value: EntryValue::Number(if neg { -v } else { v }), fmt: Some(fmt::FRAC), quote_prefix: false });
     }
     let values = &ctx.locale.values;
-    let parts = parse_date_time_parts(JsStr::Utf16(s), values, ctx.date1904, ctx.year)?;
+    let host_sep = if ctx.host_date_sep { host_date_sep(values) } else { None };
+    let parts = if host_sep.is_some() {
+        parse_date_time_parts_host(JsStr::Utf16(s), values, ctx.date1904, ctx.year)?
+    } else {
+        parse_date_time_parts(JsStr::Utf16(s), values, ctx.date1904, ctx.year)?
+    };
     let v = parts.date.unwrap_or(0.0) + parts.time.unwrap_or(0.0);
     let mut month_words: Vec<Vec<u16>> = Vec::new();
     for m in values.month_names.iter().chain(values.month_abbr.iter()) {
         month_words.push(m.as_js().to_utf16());
     }
+    // the format reads the date's words split at `/`: the host's separator counts as one
+    let fmt_text: std::borrow::Cow<'_, [u16]> = match host_sep {
+        Some(x) if parts.date.is_some() && parts.time.is_none() && s.contains(&x) => {
+            s.iter().map(|&u| if u == x { 47 } else { u }).collect::<Vec<u16>>().into()
+        }
+        _ => s.into(),
+    };
     Some(Entry::Value {
         value: EntryValue::Number(v),
-        fmt: Some(date_time_format(s, parts.date, parts.time, &month_words)),
+        fmt: Some(date_time_format(&fmt_text, parts.date, parts.time, &month_words)),
         quote_prefix: false,
     })
 }

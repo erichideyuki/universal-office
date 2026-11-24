@@ -1607,8 +1607,15 @@ budgets in `uo-xlsx.md`. If the viewer exceeds 1.6 MB gzip, the fallback is a la
 - SH1: a `<c r>` whose row differs from its `<row r>` paints at the row and calculates at the ref's row in the TS
   (`universal-sheet.ts:4229-4230` vs `from-sheet-core.ts:130`): the one store uses the `<row>` position for both — accept
   (calc results change on such hostile files)?
+  **Excel measured (2026-11-24)**: Excel repairs such a part and DROPS the cell (neither position); the default reader now
+  does the same, `SheetRules::ts_strict()` keeps the store's element position for the TS replays. Record `uo-xlsx.md`
+  "Excel oracle for the M3/M5 questions" (SH1 and SH7).
 - SH2: find/replace `toLocaleLowerCase()` with the host's default locale → root case mapping (differs on tr/az/lt
   hosts) — accept?
+  **Excel measured (2026-11-24)**: Excel uses neither: one case table per UTF-16 unit (1,031 classes measured over 3,088
+  pairs; no special casing, `İ`/`ı`/`ſ`/`ß` match only themselves, nothing astral, no Unicode 8+ pairs), for find and
+  replace alike; now the session's default (`excel_case.rs`), the root/RegExp rules under `ts_strict()`. Record `uo-xlsx.md`
+  "Excel oracle for the M3/M5 questions" (SH2).
 - SH4: performance gates: recalc ≤ 0.5× TS native / ≤ 0.8× wasm, everything else ≤ 1.0× TS, 10% regression rule —
   accept as the M3/M5 criteria?
 - SH7 (found in S0): a duplicate `<row r>` element. The component's paint index REPLACES the row's whole cell map with
@@ -1616,9 +1623,16 @@ budgets in `uo-xlsx.md`. If the viewer exceeds 1.6 MB gzip, the fallback is a la
   the TS paint, while the calc (`fromSheetCore` + `SheetStore.set`) and the store facet keep every position, the last
   duplicate winning per cell. The one store follows the calc/facet rule for both — accept (the paint changes on such
   hostile files; the generated x1 group has them)?
+  **Excel measured (2026-11-24)**: an ADJACENT repeated `<row r>` merges without a repair (the last element's attributes, its
+  cells overwrite: last wins), a repeated row after another row and a repeated cell are repaired (the later dropped: first
+  wins). The default reader follows Excel; `ts_strict()` keeps the calc/facet rule. Record `uo-xlsx.md` (SH1 and SH7).
 - SH8 (found in S0, for C1b): a `<row>` whose last cell is deleted stays in the TS model and is saved as an empty
   `<row r="…"/>`; the store keeps a row element only when it has attributes or had no cell at load. The surgical save
   would drop such an emptied row element (Excel accepts both) — accept, or should C1b track "emptied row elements"?
+  **Excel measured (2026-11-24)**: Excel's save drops an emptied row without `ht`/`hidden`/`s` and keeps one with them, the
+  `serializeSheetData` filter the C1b writer already has (no change). Found on the way: Excel keeps a cleared unstyled cell of
+  a styled row as `<c r/>` (style 0) where the TS deletes it — now the default (`ts_clear_drops_cell`). Record `uo-xlsx.md`
+  (SH8). Multi-cell writes (C5b open item 1): Excel calculates once per operation — now the default (`ts_recalc_per_cell`).
 
 ## Plan corrections found in this pass
 

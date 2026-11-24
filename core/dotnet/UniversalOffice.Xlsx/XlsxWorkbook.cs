@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using UniversalOffice.Native;
 
@@ -6,9 +7,11 @@ namespace UniversalOffice.Xlsx;
 /// <summary>An open workbook (.xlsx, or an Excel 97-2003 .xls converted on opening) held by the Rust core: the cells, the
 /// calculation engine, the edit history. Dispose it (or let the finalizer) to release the native memory. Calls may come from any
 /// thread; the core runs one at a time per workbook. Rows and columns are 1-based as in Excel, sheets 0-based.</summary>
-/// <remarks>Formulas and entries are in the workbook's language (<see cref="XlsxOpenOptions.Language"/>): <c>=SOMA(A1;A2)</c> and
-/// <c>12,5</c> in pt-BR, <c>=SUM(A1,A2)</c> and <c>12.5</c> in en-US. Reading a cell never changes the workbook; reading its
-/// formula builds the calculation engine, which makes a later save recalculate what Excel would on opening.</remarks>
+/// <remarks>Formulas are in the workbook's language (<see cref="XlsxOpenOptions.Language"/>, by default the UI culture of the
+/// thread): <c>=SOMA(A1;A2)</c> in pt-BR, <c>=SUM(A1,A2)</c> in en-US. Numbers and dates are parsed and displayed with a culture
+/// (<see cref="XlsxOpenOptions.Culture"/>, by default <see cref="CultureInfo.CurrentCulture"/>): <c>12,5</c> and <c>1.234,50</c>
+/// in pt-BR, <c>12.5</c> and <c>1,234.50</c> in en-US. Reading a cell never changes the workbook; reading its formula builds the
+/// calculation engine, which makes a later save recalculate what Excel would on opening.</remarks>
 public sealed class XlsxWorkbook : IDisposable
 {
     private static readonly CancelHandle NoCancel = new();
@@ -27,7 +30,7 @@ public sealed class XlsxWorkbook : IDisposable
     /// <summary>Opens a workbook from its bytes: a .xlsx, or an Excel 97-2003 .xls (detected by its signature). The open-recalc
     /// of the file is applied.</summary>
     /// <param name="bytes">the file</param>
-    /// <param name="options">language, trust, clock; null for the defaults (pt-BR, untrusted)</param>
+    /// <param name="options">language, culture, trust, clock; null for the defaults (the thread's UI culture and culture, untrusted)</param>
     /// <param name="ct">checked by the native core before the work and before the workbook comes back</param>
     /// <exception cref="InvalidDataException">not a workbook, a damaged or password-protected one</exception>
     /// <exception cref="UniversalOffice.Core.OfficeLimitExceededException">a limit for untrusted workbooks</exception>
@@ -36,15 +39,17 @@ public sealed class XlsxWorkbook : IDisposable
     {
         ArgumentNullException.ThrowIfNull(bytes);
         ct.ThrowIfCancellationRequested();
-        byte[] lang = SheetNative.Utf8(options?.Language);
+        byte[] lang = SheetNative.Utf8(options?.Language ?? HostLocale.LanguageTag(null));
+        byte[] locale = HostLocale.Build(options?.Culture);
         using var cancel = ct.CanBeCanceled ? NativeMethods.CancelNew() : null;
         using var registration = cancel is null ? default : ct.Register(static c => NativeMethods.CancelRaise((CancelHandle)c!), cancel);
         int status;
         WorkbookHandle handle;
         fixed (byte* data = bytes)
         fixed (byte* l = lang)
+        fixed (byte* h = locale)
         {
-            var o = Native(options, l, lang.Length);
+            var o = Native(options, l, lang.Length, h, locale.Length);
             status = SheetNative.Open(data, (nuint)bytes.Length, &o, cancel ?? NoCancel, out handle);
         }
         if (status != NativeMethods.Ok) { handle.Dispose(); throw SheetNative.Fail(status, "Open", ct); }
@@ -54,19 +59,21 @@ public sealed class XlsxWorkbook : IDisposable
     /// <summary>A blank workbook with one sheet (<c>Planilha1</c> in Portuguese, <c>Sheet1</c> otherwise).</summary>
     public static unsafe XlsxWorkbook Create(XlsxOpenOptions? options = null)
     {
-        byte[] lang = SheetNative.Utf8(options?.Language);
+        byte[] lang = SheetNative.Utf8(options?.Language ?? HostLocale.LanguageTag(null));
+        byte[] locale = HostLocale.Build(options?.Culture);
         int status;
         WorkbookHandle handle;
         fixed (byte* l = lang)
+        fixed (byte* h = locale)
         {
-            var o = Native(options, l, lang.Length);
+            var o = Native(options, l, lang.Length, h, locale.Length);
             status = SheetNative.New(&o, out handle);
         }
         if (status != NativeMethods.Ok) { handle.Dispose(); throw SheetNative.Fail(status, "Create", default); }
         return new XlsxWorkbook(handle, false);
     }
 
-    internal static unsafe SheetNative.Options Native(XlsxOpenOptions? options, byte* lang, int langLen)
+    internal static unsafe SheetNative.Options Native(XlsxOpenOptions? options, byte* lang, int langLen, byte* locale, int localeLen)
     {
         var now = options?.Now ?? DateTime.Now;
         return new SheetNative.Options
@@ -78,7 +85,26 @@ public sealed class XlsxWorkbook : IDisposable
             NowSerial = now.ToOADate(),
             Year = now.Year,
             Seed = options?.RandomSeed ?? 1,
+            HostLocale = locale,
+            HostLocaleLen = (nuint)localeLen,
         };
+    }
+
+    /// <summary>Changes the culture numbers and dates are parsed and displayed with, and the language of the formulas, of an open
+    /// workbook: later entries and every cell read follow, and the formulas are recalculated (the file is not modified; the workbook
+    /// does not become dirty by this alone).</summary>
+    /// <param name="culture">the culture of numbers and dates; null: <see cref="CultureInfo.CurrentCulture"/></param>
+    /// <param name="uiCulture">the language of the formulas, booleans and errors; null: <see cref="CultureInfo.CurrentUICulture"/></param>
+    public unsafe void SetCulture(CultureInfo? culture = null, CultureInfo? uiCulture = null)
+    {
+        byte[] lang = SheetNative.Utf8(HostLocale.LanguageTag(uiCulture));
+        byte[] locale = HostLocale.Build(culture);
+        int status;
+        fixed (byte* l = lang)
+        fixed (byte* h = locale)
+            status = SheetNative.SetHostLocale(_handle, l, (nuint)lang.Length, h, (nuint)locale.Length);
+        Changed();
+        if (status != NativeMethods.Ok) throw SheetNative.Fail(status, "SetCulture", default);
     }
 
     /// <summary>The workbook was an Excel 97-2003 .xls (converted to the parts of a .xlsx on opening).</summary>
@@ -362,7 +388,7 @@ public static class XlsConverter
         BufferHandle buf;
         fixed (byte* data = xls)
         {
-            var o = XlsxWorkbook.Native(new XlsxOpenOptions { Trusted = trusted }, null, 0);
+            var o = XlsxWorkbook.Native(new XlsxOpenOptions { Trusted = trusted }, null, 0, null, 0);
             status = SheetNative.XlsToXlsx(data, (nuint)xls.Length, &o, out buf);
         }
         using (buf)

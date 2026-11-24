@@ -588,7 +588,7 @@ pub fn parse_date_time_text(text: JsStr<'_>, locale: &ValueLocale, date1904: boo
 }
 
 fn date_time_text(s: &[u16], locale: &ValueLocale, date1904: bool, year: f64) -> Option<f64> {
-    let p = date_time_parts(s, locale, date1904, year)?;
+    let p = date_time_parts(s, locale, date1904, year, None)?;
     Some(p.date.unwrap_or(0.0) + p.time.unwrap_or(0.0))
 }
 
@@ -604,12 +604,37 @@ pub struct DateTimeParts {
 /// `parseDateTimeParts(text, locale, date1904, year)` (rules in the TS header): `None` = neither a date nor a time.
 #[must_use]
 pub fn parse_date_time_parts(text: JsStr<'_>, locale: &ValueLocale, date1904: bool, year: f64) -> Option<DateTimeParts> {
-    with_u16(text, |u| date_time_parts(u, locale, date1904, year))
+    with_u16(text, |u| date_time_parts(u, locale, date1904, year, None))
+}
+
+/// [`parse_date_time_parts`] that also accepts the locale's own date separator ([`ValueLocale::date_sep`], one UTF-16 unit
+/// other than `/ - , :`, a space or a digit) between the numbers of a date, as Excel does for a typed date with the system's
+/// regional separator (`15.01.2025` under de-DE). The TS (and [`parse_date_time_parts`]) accept `/ - space ,` only.
+#[must_use]
+pub fn parse_date_time_parts_host(text: JsStr<'_>, locale: &ValueLocale, date1904: bool, year: f64) -> Option<DateTimeParts> {
+    let extra = host_date_sep(locale);
+    with_u16(text, |u| date_time_parts(u, locale, date1904, year, extra))
+}
+
+/// The locale's date separator when it is one unit the TS set (`/ - , :`, space) lacks and not a digit.
+#[must_use]
+pub fn host_date_sep(locale: &ValueLocale) -> Option<u16> {
+    let mut it = locale.date_sep.as_js().units();
+    let c = it.next()?;
+    if it.next().is_some() || is_digit(c) || matches!(c, 32 | 44 | 45 | 47 | 58) {
+        return None;
+    }
+    Some(c)
 }
 
 /// Removes the ASCII spaces of every space run that touches one of `seps` (`replace(/ *([seps]) */g, '$1')`).
 fn squeeze_around(s: &[u16], seps: &[u8]) -> Vec<u16> {
-    let is_sep = |u: u16| seps.iter().any(|&c| u16::from(c) == u);
+    squeeze_around_units(s, seps, None)
+}
+
+/// [`squeeze_around`] with one more separator (the host's date separator).
+fn squeeze_around_units(s: &[u16], seps: &[u8], extra: Option<u16>) -> Vec<u16> {
+    let is_sep = |u: u16| seps.iter().any(|&c| u16::from(c) == u) || Some(u) == extra;
     let mut out = Vec::with_capacity(s.len());
     let mut i = 0;
     while i < s.len() {
@@ -628,7 +653,7 @@ fn squeeze_around(s: &[u16], seps: &[u8]) -> Vec<u16> {
     out
 }
 
-fn date_time_parts(text: &[u16], locale: &ValueLocale, date1904: bool, year: f64) -> Option<DateTimeParts> {
+fn date_time_parts(text: &[u16], locale: &ValueLocale, date1904: bool, year: f64, extra: Option<u16>) -> Option<DateTimeParts> {
     with_ascii_digits(text, |a| {
         let s = trim_spaces(a);
         if s.is_empty() {
@@ -668,7 +693,7 @@ fn date_time_parts(text: &[u16], locale: &ValueLocale, date1904: bool, year: f64
             return time.map(|t| DateTimeParts { date: None, time: Some(t) });
         }
         let joined = rest.join(&32u16);
-        let date = parse_date_part(&joined, locale, date1904, year)?;
+        let date = parse_date_part(&joined, locale, date1904, year, extra)?;
         Some(DateTimeParts { date: Some(date), time })
     })
 }
@@ -854,11 +879,12 @@ enum Part {
     Mon(f64),
 }
 
-fn parse_date_part(text: &[u16], locale: &ValueLocale, date1904: bool, year: f64) -> Option<f64> {
-    let s = squeeze_around(text, b"/-");
+/// `extra`: the host's date separator, accepted like `/` and `-` ([`parse_date_time_parts_host`]).
+fn parse_date_part(text: &[u16], locale: &ValueLocale, date1904: bool, year: f64, extra: Option<u16>) -> Option<f64> {
+    let s = squeeze_around_units(text, b"/-", extra);
     let mut parts: Vec<Part> = Vec::with_capacity(3);
     let mut seps: Vec<u16> = Vec::with_capacity(2);
-    let is_sep = |u: u16| u == u16::from(b'/') || u == u16::from(b'-') || u == 32 || u == u16::from(b',');
+    let is_sep = |u: u16| u == u16::from(b'/') || u == u16::from(b'-') || u == 32 || u == u16::from(b',') || Some(u) == extra;
     let mut i = 0;
     while i < s.len() {
         let c = s[i];
@@ -928,7 +954,7 @@ fn parse_date_part(text: &[u16], locale: &ValueLocale, date1904: bool, year: f64
     let (y, m, d);
     match named.first() {
         None => {
-            if seps.iter().any(|&x| x != u16::from(b'/') && x != u16::from(b'-')) {
+            if seps.iter().any(|&x| x != u16::from(b'/') && x != u16::from(b'-') && Some(x) != extra) {
                 return None;
             }
             if parts.len() == 3 {
@@ -1081,4 +1107,24 @@ pub fn same_text_ci(a: JsStr<'_>, b: JsStr<'_>) -> bool {
 
 fn latin1_lower(c: u8) -> u8 {
     if c.is_ascii_uppercase() || ((0xC0..=0xDE).contains(&c) && c != 0xD7) { c + 0x20 } else { c }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn host_date_separator_is_accepted_only_when_asked() {
+        let mut de = ValueLocale::pt_br();
+        de.date_sep = JsString::from_str_js(".");
+        let t = JsStr::Latin1(b"15.01.2025");
+        assert_eq!(parse_date_time_parts(t, &de, false, 2025.0), None);
+        let p = parse_date_time_parts_host(t, &de, false, 2025.0);
+        assert_eq!(p, Some(DateTimeParts { date: Some(45672.0), time: None }));
+        // "/" keeps working, and a locale whose separator the TS set has adds nothing
+        assert_eq!(host_date_sep(&ValueLocale::pt_br()), None);
+        assert_eq!(parse_date_time_parts_host(JsStr::Latin1(b"15/01/2025"), &de, false, 2025.0), p);
+        // mixed separators stay refused, as "/" with "-" mixed with a space
+        assert_eq!(parse_date_time_parts_host(JsStr::Latin1(b"15.01 2025"), &de, false, 2025.0), None);
+    }
 }

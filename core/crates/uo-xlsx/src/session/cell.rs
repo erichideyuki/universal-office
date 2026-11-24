@@ -66,13 +66,13 @@ fn u16s(s: &str) -> Vec<u16> {
 }
 
 /// `formatOf(xf)`: the number format id and code of an xf index.
-pub(crate) fn format_of(styles: &crate::read::model::Styles, xf: f64) -> (f64, String) {
+pub(crate) fn format_of(styles: &crate::read::model::Styles, xf: f64, loc: Option<&uo_numfmt::FormatLocale>) -> (f64, String) {
     let id = xf_index(xf).and_then(|i| styles.cell_xfs.get(i)).map_or(0.0, |x| x.num_fmt_id);
     if let Some((_, c)) = styles.num_fmts.iter().rev().find(|(k, _)| *k == id) {
         return (id, c.clone());
     }
     let builtin = if id >= 0.0 && id.fract() == 0.0 && id < 4_294_967_296.0 {
-        uo_numfmt::builtin_format_code(uo_jsnum::conv::to_uint32(id), uo_numfmt::pt_br())
+        uo_numfmt::builtin_format_code(uo_jsnum::conv::to_uint32(id), loc.unwrap_or_else(|| uo_numfmt::pt_br()))
     } else {
         None
     };
@@ -274,7 +274,7 @@ impl Session {
         }
         let xf = self.xf_at(vi, col, row);
         let value = self.cell_value(ix, r0, c0);
-        let (_, code) = format_of(&self.book.styles, xf);
+        let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
         let quote = xf_index(xf).is_some_and(|i| self.pool.quote_prefix(i));
         let units = self.scalar_units(&value);
         let ev = edit_value(&value, &units);
@@ -328,7 +328,7 @@ impl Session {
             Scalar::Bool(b) => u16s(uo_calc::i18n::localize_bool(*b, self.lang_table())),
             Scalar::Err(e) => u16s(error_text(*e, self.locale.lang)),
             Scalar::Num(_) => {
-                let (_, code) = format_of(&self.book.styles, self.xf_at(vi, col, row));
+                let (_, code) = format_of(&self.book.styles, self.xf_at(vi, col, row), self.format.as_ref());
                 edit_text(&edit_value(&value, &[]), format_category(Some(&code)), &self.locale, self.book.workbook.date1904, false)
             }
         }
@@ -368,7 +368,7 @@ impl Session {
         }
         let existed = self.cell_exists(vi, col, row);
         let xf = self.xf_at(vi, col, row);
-        let (_, code) = format_of(&self.book.styles, xf);
+        let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
         let current = format_category(Some(&code));
         let names = self.names();
         let name_refs: Vec<&str> = names.iter().map(String::as_str).collect();
@@ -383,6 +383,7 @@ impl Session {
                 year: self.opts.year,
                 names: &name_refs,
                 in_table: table.as_deref(),
+                host_date_sep: !self.opts.rules.ts_date_entry,
             };
             let syn = LocaleSyntax::new(&self.locale, &self.translator);
             parse_entry(text, &ctx, &syn)
@@ -445,13 +446,28 @@ impl Session {
             if let Err(err) = e.set_cell(store, ix, r0, c0, input) {
                 return EditResult::Refused { message: format!("{err:?}") };
             }
-            match e.calculate(store, self.opts.clock, &mut self.random) {
-                Ok(c) => changes_all = c,
-                Err(err) => return EditResult::Refused { message: format!("{err:?}") },
+            // SH8 (Excel): a cleared cell over a line style stays, empty, with style 0
+            if !self.opts.rules.ts_clear_drops_cell
+                && matches!(entry, Entry::Clear)
+                && existed
+                && store.get(ix, r0, c0).is_none()
+                && store.default_style(ix, r0, c0) != 0
+            {
+                let _ = store.set_file_cell(ix, r0, c0, &uo_calc::FileCell::default());
             }
-            // `writeBack` of the edited cell, which `setCell` touched even when its value did not move
-            if matches!(entry, Entry::Formula { .. }) {
-                let _ = e.write_back(store, ix, r0, c0);
+            if let Some(b) = self.batch.as_mut() {
+                // a multi-cell write under the Excel rules: one calculation when the operation ends
+                b.note(ix, r0, c0, matches!(entry, Entry::Formula { .. }));
+                changes_all = uo_calc::engine::Changes::default();
+            } else {
+                match e.calculate(store, self.opts.clock, &mut self.random) {
+                    Ok(c) => changes_all = c,
+                    Err(err) => return EditResult::Refused { message: format!("{err:?}") },
+                }
+                // `writeBack` of the edited cell, which `setCell` touched even when its value did not move
+                if matches!(entry, Entry::Formula { .. }) {
+                    let _ = e.write_back(store, ix, r0, c0);
+                }
             }
         }
         if let Some(nx) = style_after
@@ -484,7 +500,7 @@ impl Session {
                     } else {
                         0.0
                     };
-                    let (id, code) = format_of(&me.book.styles, xf);
+                    let (id, code) = format_of(&me.book.styles, xf, me.format.as_ref());
                     Some((uo_jsnum::conv::to_uint32(id), code))
                 };
                 infer_formula_format(ast, *root, r0, c0, &look)
@@ -503,7 +519,19 @@ impl Session {
             }
         }
         self.sync_styles();
-        // writeBack: the views whose values moved, the used ranges
+        let (mut views, grew) = self.absorb_changes(&changes_all);
+        self.prune_file_order(ix.0 as usize);
+        if !views.contains(&vi) {
+            views.push(vi);
+        }
+        views.sort_unstable();
+        self.dirty_sheets.insert(vi);
+        EditResult::Ok { views, grew }
+    }
+
+    /// `writeBack` of a calculation's changes: the views whose values moved and their used ranges, the dirty sheets, the
+    /// file orders of the written sheets. Returns the views and whether a range grew.
+    pub(crate) fn absorb_changes(&mut self, changes_all: &uo_calc::engine::Changes) -> (Vec<usize>, bool) {
         let mut views: Vec<usize> = Vec::new();
         let mut grew = false;
         for (s, area, _) in &changes_all.sheets {
@@ -528,17 +556,11 @@ impl Session {
                 }
             }
         }
-        self.note_changes(&changes_all);
+        self.note_changes(changes_all);
         for (sx, _, _) in &changes_all.sheets {
             self.prune_file_order(sx.0 as usize);
         }
-        self.prune_file_order(ix.0 as usize);
-        if !views.contains(&vi) {
-            views.push(vi);
-        }
-        views.sort_unstable();
-        self.dirty_sheets.insert(vi);
-        EditResult::Ok { views, grew }
+        (views, grew)
     }
 
     /// `setCellValue(col, row, text)`: the text as typed, in the formula language, in a cell of the ACTIVE sheet; no

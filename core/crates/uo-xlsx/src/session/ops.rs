@@ -9,6 +9,7 @@ use uo_calc::JsString;
 use uo_calc::store::RowMeta;
 
 use super::cell::{format_of, xf_index};
+use super::excel::{excel_fold, excel_fold_units};
 use super::history::SheetSnap;
 use super::{EditResult, MAX_COLS, MAX_FORMAT_CELLS, MAX_ROWS, Rect, Session, SessionError, View};
 use crate::grid::{
@@ -334,8 +335,9 @@ fn canon(u: u16) -> u16 {
     if up.len() == 1 && !(u >= 128 && up[0] < 128) { up[0] } else { u }
 }
 
-/// `edit.replace(new RegExp(escaped(query), matchCase ? 'g' : 'gi'), () => replacement)`; `None` = no match.
-fn replace_literal(edit: &[u16], query: &[u16], repl: &[u16], match_case: bool) -> Option<Vec<u16>> {
+/// `edit.replace(new RegExp(escaped(query), matchCase ? 'g' : 'gi'), () => replacement)`; `None` = no match. `excel`: without
+/// "match case" the units compare through Excel's measured case table (SH2) instead of the RegExp `i` canonicalization.
+fn replace_literal(edit: &[u16], query: &[u16], repl: &[u16], match_case: bool, excel: bool) -> Option<Vec<u16>> {
     if query.is_empty() {
         // an empty pattern matches at every position
         let mut o = Vec::new();
@@ -347,7 +349,15 @@ fn replace_literal(edit: &[u16], query: &[u16], repl: &[u16], match_case: bool) 
         o.extend_from_slice(repl);
         return Some(o);
     }
-    let eq = |a: u16, b: u16| if match_case { a == b } else { a == b || canon(a) == canon(b) };
+    let eq = |a: u16, b: u16| {
+        if match_case {
+            a == b
+        } else if excel {
+            excel_fold(a) == excel_fold(b)
+        } else {
+            a == b || canon(a) == canon(b)
+        }
+    };
     let mut out = Vec::with_capacity(edit.len());
     let mut i = 0;
     let mut hit = false;
@@ -487,9 +497,9 @@ impl Session {
             let Some(cell) = self.book.store.get(ix, r0, c0) else { return Vec::new() };
             // `resolveStyle(cell)`: the cell's own xf (`cell.style ?? 0`)
             let own = self.cell_style(vi, col, row).unwrap_or(0.0);
-            let (_, code) = format_of(&self.book.styles, own);
+            let (_, code) = format_of(&self.book.styles, own, self.format.as_ref());
             let code16: Vec<u16> = code.encode_utf16().collect();
-            let ctx = self.cell_ctx(vi);
+            let ctx = self.cell_ctx_in(vi, self.format.as_ref());
             let mut scratch = Vec::new();
             match text_input(&self.book.store, ix, r0, c0, cell, &code16, &ctx, &mut scratch) {
                 CellRead::Empty => return Vec::new(),
@@ -513,7 +523,7 @@ impl Session {
                 if let Some(&o) = memo.get(&xf.to_bits()) {
                     return o as f64;
                 }
-                let (_, code) = format_of(&self.book.styles, xf);
+                let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
                 let next = adjust_decimals(&code, *delta);
                 let out = if next == code {
                     memo.insert(xf.to_bits(), from);
@@ -1138,7 +1148,12 @@ impl Session {
         if values { self.format_cell_text(vi, col, row) } else { self.bar_text(vi, col, row).edit }
     }
 
-    fn matches(query: &[u16], o: &FindOptions, s: &[u16]) -> bool {
+    fn matches(excel: bool, query: &[u16], o: &FindOptions, s: &[u16]) -> bool {
+        if excel && !o.match_case {
+            // SH2: Excel's measured case table, unit by unit
+            let (s, q) = (excel_fold_units(s), excel_fold_units(query));
+            return if o.whole_cell { s == q } else { contains(&s, &q) };
+        }
         if o.whole_cell {
             return if o.match_case { s == query } else { lower(s) == lower(query) };
         }
@@ -1182,7 +1197,7 @@ impl Session {
                     continue;
                 }
                 let t = self.search_text(sheet, col, row, o.look_in_values);
-                if !Self::matches(query, &o, &t) {
+                if !Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
                     continue;
                 }
                 if sheet != self.sel.sheet {
@@ -1198,7 +1213,7 @@ impl Session {
                         continue;
                     }
                     let t = self.search_text(sheet, col, row, o.look_in_values);
-                    if !Self::matches(query, &o, &t) {
+                    if !Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
                         continue;
                     }
                     self.activate(col, row);
@@ -1214,13 +1229,19 @@ impl Session {
     fn replace_in(&mut self, vi: usize, col: u32, row: u32, query: &[u16], repl: &[u16], o: &FindOptions) -> bool {
         let edit = self.bar_text(vi, col, row).edit;
         let next = if o.whole_cell {
-            let eq = if o.match_case { edit == query } else { lower(&edit) == lower(query) };
+            let eq = if o.match_case {
+                edit == query
+            } else if !self.opts.rules.ts_find_case {
+                excel_fold_units(&edit) == excel_fold_units(query)
+            } else {
+                lower(&edit) == lower(query)
+            };
             if !eq {
                 return false;
             }
             repl.to_vec()
         } else {
-            match replace_literal(&edit, query, repl, o.match_case) {
+            match replace_literal(&edit, query, repl, o.match_case, !self.opts.rules.ts_find_case) {
                 Some(n) => n,
                 None => return false,
             }
@@ -1243,7 +1264,7 @@ impl Session {
         let (vi, col, row) = (self.sel.sheet, self.sel.col, self.sel.row);
         if vi < self.views.len() && self.cell_exists(vi, col, row) {
             let t = self.search_text(vi, col, row, false);
-            if Self::matches(query, &o, &t) {
+            if Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
                 self.record("replace", &[(col, row)], false, |s| s.replace_in(vi, col, row, query, repl, &o));
                 self.after_cells();
             }
@@ -1260,6 +1281,8 @@ impl Session {
         let mut before = Vec::new();
         let mut after = Vec::new();
         let mut count = 0;
+        // Excel: one calculation for the whole Replace All
+        let batch = self.begin_batch();
         for sheet in sheets {
             if sheet >= self.views.len() || self.is_chartsheet(sheet) {
                 continue;
@@ -1267,7 +1290,7 @@ impl Session {
             let mut hits = Vec::new();
             for (col, row) in self.cells_in(sheet, Rect { c1: 1, r1: 1, c2: MAX_COLS, r2: MAX_ROWS }) {
                 let t = self.search_text(sheet, col, row, false);
-                if Self::matches(query, &o, &t) {
+                if Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
                     hits.push((col, row));
                 }
             }
@@ -1282,6 +1305,7 @@ impl Session {
             }
             after.push(SheetSnap { sheet, cells: Some(self.snap_cells(sheet, &hits)), structure: None });
         }
+        self.end_batch(batch);
         if count > 0 {
             self.push_undo("replaceAll", before, after);
             self.after_cells();
@@ -1829,7 +1853,7 @@ impl Session {
         }
         let out = super::pkg::add_sheet_part(&bytes, &nm)?;
         let dirty = self.dirty;
-        self.book = crate::book::Book::open_owned(out, self.opts.limits)?;
+        self.book = crate::book::Book::open_owned_with_rules(out, self.opts.limits, self.opts.rules)?;
         self.load()?;
         self.dirty = dirty;
         let last = self.views.len().saturating_sub(1);
@@ -1842,7 +1866,7 @@ impl Session {
     pub fn new_workbook(&mut self) -> Result<(), SessionError> {
         let pt = self.locale.lang == crate::grid::FormulaLang::PtBr;
         let bytes = super::pkg::blank_xlsx(if pt { "Planilha1" } else { "Sheet1" })?;
-        self.book = crate::book::Book::open_owned(bytes, self.opts.limits)?;
+        self.book = crate::book::Book::open_owned_with_rules(bytes, self.opts.limits, self.opts.rules)?;
         self.load()
     }
 

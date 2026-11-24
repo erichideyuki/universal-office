@@ -25,6 +25,8 @@ pub mod pipeline;
 pub mod server;
 #[cfg(feature = "sheet")]
 pub mod sheet;
+#[cfg(feature = "sheet")]
+pub mod sheet_locale;
 pub mod slides;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};

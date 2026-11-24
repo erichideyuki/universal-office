@@ -16,6 +16,7 @@ use super::sheet::read_worksheet_frame;
 use super::sst::{MEl, MiniBuilder, RunPropsTable, local_name, main_prefixes, shared_string_entry};
 use super::{decode_xstring, pi, ref_to_row_col};
 use crate::book::{ReadError, ReadLimits, SheetFrame};
+use crate::rules::SheetRules;
 use uo_calc::cell::{FileCell, InlineText, a1_ref, canonical_number, error_of, error_text};
 use uo_calc::formula::{FormulaAttrs, FormulaType};
 use uo_calc::key::{MAX_COL, MAX_ROW, SheetIx};
@@ -36,6 +37,8 @@ pub struct SheetOutcome {
     pub cells: u64,
     /// Cells and rows that fall outside A1:XFD1048576 (dropped: the store has no place for them).
     pub dropped: u64,
+    /// `<row>`/`<c>` elements the Excel rules dropped (Excel's repair; 0 under the TS rules).
+    pub repaired: u64,
 }
 
 fn xml_err(e: uo_opc::Error) -> ReadError {
@@ -203,6 +206,18 @@ struct Sink<'a, 's> {
     cells: u64,
     dropped: u64,
     err: Option<ReadError>,
+    /// The Excel rules of SH1/SH7 (`SheetRules::ts_cell_positions` off): see [`crate::rules::SheetRules`].
+    excel: bool,
+    /// Excel: the row of the last accepted `<row>` element.
+    acc_row: Option<f64>,
+    /// Excel: the current `<row>` element was dropped (its row is below the last accepted one).
+    row_dropped: bool,
+    /// Excel: the column (1-based) of the last accepted `<c>` of the current element (0 = none yet).
+    acc_col: f64,
+    /// Excel: elements dropped where Excel's repair drops them.
+    repaired: u64,
+    /// Excel: rows (0-based) a repeated `<row r>` element merged into (their attributes were replaced).
+    merged: Vec<u32>,
 }
 
 impl Sink<'_, '_> {
@@ -358,6 +373,21 @@ impl Sink<'_, '_> {
             self.dropped += 1;
             return Ok(());
         }
+        if self.excel {
+            if self.acc_row.is_some_and(|a| row_r < a) {
+                // Excel's repair drops a row element that goes back: its attributes and its cells
+                self.row0 = None;
+                self.row_dropped = true;
+                self.repaired += 1;
+                return Ok(());
+            }
+            self.row_dropped = false;
+            self.acc_col = 0.0;
+        }
+        let merging = self.excel && self.acc_row == Some(row_r);
+        if self.excel {
+            self.acc_row = Some(row_r);
+        }
         let row0 = uo_jsnum::conv::to_uint32(row_r - 1.0);
         if let Some(raw) = spans_raw {
             let id = match &self.span_cache {
@@ -377,6 +407,13 @@ impl Sink<'_, '_> {
                 }
             };
             meta.spans = Some(id);
+        }
+        if merging {
+            // a repeated `<row r>`: Excel replaces the row's attributes by this element's (none = the defaults)
+            if !meta.has_attrs() {
+                meta.flags |= RowMeta::ELEMENT_ONLY;
+            }
+            self.merged.push(row0);
         }
         self.row0 = Some(row0);
         self.rows += 1;
@@ -444,13 +481,16 @@ impl Sink<'_, '_> {
         c.t_present = t_present;
         // the column: from the reference when it parses, else the one after the previous cell
         let mut col1 = self.next_col;
+        // Excel: a reference naming another row than its element's
+        let mut other_row = false;
         if let Some(raw) = r_raw.filter(|r| !r.is_empty()) {
             match (self.row0, quick_ref(raw)) {
                 (Some(row0), Some((cc, rr))) if rr == f64::from(row0) + 1.0 => col1 = cc,
                 _ => {
                     let txt = text_of(raw, true)?;
-                    if let Some((cc, _)) = ref_to_row_col(txt.as_bytes()) {
+                    if let Some((cc, rr)) = ref_to_row_col(txt.as_bytes()) {
                         col1 = cc;
+                        other_row = self.row0.is_none_or(|row0| rr != f64::from(row0) + 1.0);
                         let canon = match self.row0 {
                             Some(row0) if cc >= 1.0 && cc <= f64::from(MAX_COL) + 1.0 => {
                                 Some(a1_ref(row0, uo_jsnum::conv::to_uint32(cc - 1.0)))
@@ -465,9 +505,18 @@ impl Sink<'_, '_> {
             }
         }
         self.next_col = col1 + 1.0;
-        c.col0 = (self.row0.is_some() && col1 >= 1.0 && col1 <= f64::from(MAX_COL) + 1.0).then(|| uo_jsnum::conv::to_uint32(col1 - 1.0));
-        if c.col0.is_none() {
-            self.dropped += 1;
+        if self.excel && (self.row_dropped || (self.row0.is_some() && (other_row || col1 <= self.acc_col))) {
+            // Excel's repair drops the cell (a dropped row's, another row's, or not after the last accepted column)
+            self.repaired += 1;
+            c.col0 = None;
+        } else {
+            c.col0 =
+                (self.row0.is_some() && col1 >= 1.0 && col1 <= f64::from(MAX_COL) + 1.0).then(|| uo_jsnum::conv::to_uint32(col1 - 1.0));
+            if c.col0.is_none() {
+                self.dropped += 1;
+            } else if self.excel {
+                self.acc_col = col1;
+            }
         }
         self.vtext.clear();
         self.ftext.clear();
@@ -789,7 +838,8 @@ fn trim_xml_ws(u: &[u16]) -> Vec<u16> {
     u[a..b].to_vec()
 }
 
-/// Reads one worksheet part into `store` as sheet `sheet` and returns its frame and model.
+/// Reads one worksheet part into `store` as sheet `sheet` and returns its frame and model (`rules`: the SH1/SH7 reading rules).
+#[allow(clippy::too_many_arguments)]
 pub fn read_sheet(
     pkg: &Package,
     part: &str,
@@ -798,6 +848,7 @@ pub fn read_sheet(
     cx: &ColorContext,
     props: &mut RunPropsTable,
     limits: &ReadLimits,
+    rules: &SheetRules,
 ) -> Result<SheetOutcome, ReadError> {
     let mut ps = pkg.stream_part(part).map_err(xml_err)?.ok_or_else(|| ReadError::Opc(uo_opc::Error::MissingPart(part.to_owned())))?;
     let mut head: Vec<u8> = Vec::new();
@@ -807,7 +858,7 @@ pub fn read_sheet(
     let mut abs: u64 = 0;
     let mut stopped: Option<u64> = None;
     let mut first = true;
-    let (mut cells, mut dropped, sd_start, sd_name, sd_attrs, sd_self);
+    let (mut cells, mut dropped, sd_start, sd_name, sd_attrs, sd_self, repaired, merged);
     {
         let loader = store.load_sheet(sheet).map_err(|e| calc_err(&e))?;
         let mut sink = Sink {
@@ -841,6 +892,12 @@ pub fn read_sheet(
             cells: 0,
             dropped: 0,
             err: None,
+            excel: !rules.ts_cell_positions,
+            acc_row: None,
+            row_dropped: false,
+            acc_col: 0.0,
+            repaired: 0,
+            merged: Vec::new(),
         };
         while let Some(chunk) = ps.next_chunk().map_err(xml_err)? {
             let mut data = chunk;
@@ -899,12 +956,17 @@ pub fn read_sheet(
         sd_name = std::mem::take(&mut sink.data_name);
         sd_attrs = std::mem::take(&mut sink.data_attrs);
         sd_self = sink.data_self_closing;
+        repaired = sink.repaired;
+        merged = std::mem::take(&mut sink.merged);
         if let Some((_, id)) = sink.span_cache.take() {
             sink.loader.strings().release(id);
         }
         sink.loader.finish().map_err(|e| calc_err(&e))?;
     }
     let _ = (&mut cells, &mut dropped);
+    if !rules.ts_cell_positions {
+        excel_canonical(store, sheet, &merged);
+    }
 
     // the frame and the sheet model
     let prefix_text = String::from_utf8_lossy(&head).into_owned();
@@ -943,7 +1005,25 @@ pub fn read_sheet(
         has_sheet_data: sd_start.is_some(),
         data_self_closing: sd_self,
     };
-    Ok(SheetOutcome { frame, worksheet, cells, dropped })
+    Ok(SheetOutcome { frame, worksheet, cells, dropped, repaired })
+}
+
+/// After an Excel-rules load: the only non-ascending elements left are repeated `<row r>` elements (merged, their later
+/// cells overwrite), so the sheet is canonical — the file order the loader recorded for them is dropped (the save writes
+/// row-major, as Excel), and a merged row is hidden only when its last element says so.
+fn excel_canonical(store: &mut Store, sheet: SheetIx, merged: &[u32]) {
+    let Some(sh) = store.sheets.get_mut(sheet.0 as usize) else { return };
+    let fo = sh.file_order.take();
+    for &row in merged {
+        if sh.row_meta(row).is_none_or(|m| m.flags & RowMeta::HIDDEN == 0) {
+            sh.hidden.remove(row);
+        }
+    }
+    if let Some(fo) = fo {
+        for id in fo.rows.iter().filter_map(|r| r.meta.and_then(|m| m.spans)) {
+            store.strings.release(id);
+        }
+    }
 }
 
 /// A mini element of the model, re-exported for tests.

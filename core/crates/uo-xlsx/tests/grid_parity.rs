@@ -15,6 +15,7 @@ use uo_calc::strings::JsStr;
 use uo_testkit::{Capture, Replay};
 use uo_xlsx::book::{Book, ReadLimits};
 use uo_xlsx::grid::*;
+use uo_xlsx::rules::SheetRules;
 
 type Side = BTreeMap<String, BTreeMap<String, Vec<String>>>;
 
@@ -525,6 +526,7 @@ fn entry_parity() {
                     year: 2025.0,
                     names: if f[5] == "1" { &names } else { &[] },
                     in_table: None,
+                    host_date_sep: false,
                 };
                 let e = parse_entry(&input, &ctx, &CanonicalSyntax);
                 if matches!(e, Entry::Unsupported) {
@@ -821,7 +823,7 @@ fn replay_workbooks(mut r: Run, bytes_of: &dyn Fn(&str) -> Option<Vec<u8>>, big:
             continue;
         }
         t.workbooks += 1;
-        let mut book = Book::open(&bytes, ReadLimits::default()).unwrap();
+        let mut book = Book::open_with_rules(&bytes, ReadLimits::default(), SheetRules::ts_strict()).unwrap();
         book.load_all().unwrap();
         let styles = StyleTable::build(&book.styles);
         let mut table = MeasureTable::new();

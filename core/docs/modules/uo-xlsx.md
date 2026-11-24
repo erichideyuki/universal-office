@@ -495,7 +495,11 @@ drawing objects, history bytes. Fuzz: `xlsx_read` (built in C1a, `core/fuzz/src/
   (fetched only when the open plan is not `none` or at the first edit) or raise the budget? **Measured in C4b**: with the calc the
   module is 2.04 MB gzip (over), so C4b built the lazy variant (C4b-7; viewer 1.39 MB gzip); the question left for the gate is whether
   showing the file's values until the calc module arrives is acceptable (the TS recalculates before the first paint).
+  **Excel (2026-11-24)**: with automatic calculation the open returns after the recalculation (cached values never exposed); only
+  with manual calculation set before the open does Excel show the file's values: "Excel oracle for the M3/M5 questions" (SH3).
 - SH5: the history byte cap (64 MiB wasm32 / 256 MiB native, oldest steps dropped) on top of the 100 steps — accept?
+  **Excel (2026-11-24)**: 100 levels (registry default, `UndoHistory` absent); nothing else is observable through COM (automation never
+  enters the undo stack): "Excel oracle for the M3/M5 questions" (SH5).
 - SH6: `uo-xls.wasm` as a separate lazily loaded instance (the same question as Slides' SP4) — accept?
 
 
@@ -1993,7 +1997,9 @@ reset of `loadXlsx` in `if (!this.rustSyncing)`.
 
 ### Open items
 
-1. **Multi-cell writes recalculate per cell** (the TS `setCellValue` loop): Fill/Paste over cells with many dependents cost the
+1. **Closed by the Excel rules (2026-11-24)**: Excel calculates once per operation, now the default (`ts_recalc_per_cell` keeps the
+   TS for the replays; Fill Down B1:B21 on calc-heavy 7,311 → 278 ms): "Excel oracle for the M3/M5 questions". Was: **Multi-cell
+   writes recalculate per cell** (the TS `setCellValue` loop): Fill/Paste over cells with many dependents cost the
    dependents once per cell (calc-heavy B1:B21: 7.6 s, 0.30× the TS). Batching the writes and calculating once is equal when no volatile
    or iterative formula exists (RAND draws and cycle passes depend on the count): a maintainer decision.
 2. Replace All scans the bar text of every cell (0.70× the TS on giant-200k/calc-heavy, budget 0.5×): skipping cells whose value cannot
@@ -2013,3 +2019,232 @@ in the main thread; the wasm/TS/harness part ran in a forked agent in parallel (
 four harness classes (oneLine, SH1 timing, carried JSON, `x1` merge kind and code parsing); a pathological bench (calc-heavy Fill Down of
 1,000 cells with 20k dependents each) replaced by the B1:B21 / isolated-column pair. Environment: the C: volume filled up during the TS
 benchmark (not by this session's files: 21 MB of task output); `core/target/sheet-c1` (main) and `core/target/sheet-c5w` (fork) only.
+
+---
+
+## Excel oracle for the M3/M5 questions (2026-11-24, Opus 5.5)
+
+The maintainer's rule: where the frozen TS and Excel differ, measure Excel and follow it; the TS stays only as the strict replay
+mode. Excel 365 pt-BR (16.0 build 20625, language 1046) through COM on this machine: invisible, alerts/screen updating/events
+off, macros disabled, nothing activated, `Quit` at the end, every run under `tools/parallel/word-lock.mjs` (the lock directory is
+in the user's `%TEMP%`: run the lock with the default `TMP`, not the agents' `core/target/tmp`, or two sessions would not see each
+other's lock). No clipboard (a first `Copy()` without a destination was replaced by a formula written into a range: it would have
+used the user's clipboard), no screen capture, no window brought forward.
+
+Files (all committed, 358 KiB, no fonts): `js/gen-excel-m3.mjs` (deterministic generator: `tests/oracle/excel-m3/in/*.xlsx`,
+`cases.json`, `sh2.json`, `sh2-pairs.json`; `--check`; `--collect <dir>` = Excel's saved worksheets into `saved/`; `--results <dir>`
+= the runs into `results/*.jsonl`, the repair-log paths cut to the file name), `tools/excel-m3.ps1` (modes `files`, `sh3`, `sh2`,
+`sh2pairs`, `multi`, `undo`), `tools/win-case-tables.ps1` (Windows' `LCMapStringEx` tables, used only to rule them out),
+`js/gen-excel-case.mjs` (writes `src/session/excel_case.rs` from the measurement; `--check`).
+
+```
+node core/crates/uo-xlsx/js/gen-excel-m3.mjs
+node tools/parallel/word-lock.mjs -- powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File core/crates/uo-xlsx/tools/excel-m3.ps1 -Mode files -Dir core/crates/uo-xlsx/tests/oracle/excel-m3 -Out <scratch> > <scratch>/excel-m3-files.jsonl
+   (the same for -Mode sh3 | sh2 | sh2pairs | multi | undo, without -Out, into <scratch>/excel-m3-<mode>.jsonl)
+node core/crates/uo-xlsx/js/gen-excel-m3.mjs --collect <scratch>
+node core/crates/uo-xlsx/js/gen-excel-m3.mjs --results <scratch>
+node core/crates/uo-xlsx/js/gen-excel-case.mjs
+```
+
+### The switches (`src/rules.rs`)
+
+`SheetRules` (feature `read`), the shape of the Slides `SlidesRules`: every `ts_*` switch off = Excel (the `Default`);
+`SheetRules::ts_strict()` = all on, the frozen TS. Threaded through `Book::{open_with_rules, open_owned_with_rules,
+from_package_with_rules}` (`Book::open` and the other constructors use the default) and `SessionOpts::rules` (`Session::open`
+passes it to the book). The FFI and wasm handles build `SessionOpts`/`Book` with the defaults, so they now run Excel's rules (the
+element harness `uo-wasm/tests/sheet_edit_element.mjs`, TS × Rust, was not re-run: on scripts with volatile formulas, multi-cell
+writes or non-ASCII case it now differs from the TS by design).
+
+| Switch | Question | TS (`ts_strict`) | Excel (default) |
+|---|---|---|---|
+| `ts_cell_positions` | SH1, SH7 | every `<c>` at its element's row; out-of-order/duplicate cells kept in a file order the save replays | Excel's repair (below); the sheet is canonical |
+| `ts_find_case` | SH2 | find: `toLocaleLowerCase()` (root, full mapping) + `includes`; replace: the RegExp `i` canonicalization | one measured per-UTF-16-unit case table for both |
+| `ts_recalc_per_cell` | multi-cell writes (C5b open item 1) | a calculation after every written cell | one calculation per operation |
+| `ts_clear_drops_cell` | SH8 (found here) | Clear Contents deletes an unstyled cell | the cell stays, empty, style 0, when its row/column has a default style |
+
+### SH1 and SH7 — where cells land (mode `files`, 25 workbooks)
+
+Steps: `Workbooks.Open(path, 0, true)` with alerts off (it throws exactly when Excel would show its repair prompt), then, when it
+threw, `Workbooks.Open` with `CorruptLoad = xlRepairFile` through `InvokeMember` named arguments (the repair log Excel writes to
+`%TEMP%` is kept: "Registros Removidos: Informações sobre a célula de parte de /xl/worksheets/sheet1.xml"), the used range cell by
+cell (`Formula`, `Value2`, `Text`), rows 1–12 (`RowHeight`, `Hidden`), `SaveAs` xlsx. Every workbook has formulas on row 20 probing
+the positions, with `fullCalcOnLoad`.
+
+| File (`in/`) | `<sheetData>` | Excel |
+|---|---|---|
+| `sh1-other-row` | `<row r="3">` A3=1, `<c r="B5">`=7 | **repair**; the B5 cell dropped (B3 = B5 = 0) |
+| `sh1-earlier-row` | `<row r="5"><c r="B3">` | repair; dropped |
+| `sh1-collide` / `sh1-collide-later` | B5 inside row 3, then row 5 B5=8 / row 3 B3=1, then B3 inside row 5 | repair; the cell inside the wrong row dropped, the other kept |
+| `sh1-noref-after-other` | row 3: `<c r="B5">`, `<c>` | repair; B5 dropped, the `<c>` lands at **C3** (the column still follows the dropped reference) |
+| `sh1-noref-cells`, `sh1-noref-rows`, `sh1-noref-row-first` | cells/rows without `r` | no repair; previous + 1 (as the TS) |
+| `sh1-bad-ref` | `<c r="zz">` after A3 | no repair; B3 (an unparsable `r` = absent, as the TS) |
+| `sh1-cells-out-of-order`, `sh1-cells-c-a-b` | C3, A3 (, B3) | repair; only C3 (the column must pass the last ACCEPTED one) |
+| `sh1-other-then-lower` | row 3: B5, A3 | repair; A3 kept (a dropped cell does not move the column check) |
+| `sh1-dropped-then-noref` | C3, A3, `<c>` | repair; the `<c>` is B3 (after the dropped A3) and is dropped too |
+| `sh1-rows-out-of-order`, `sh1-rows-5-3-4`, `sh1-rows-5-3-6`, `sh1-rows-5-3-noref`, `sh1-rows-back-attrs` | row 5, then 3 (then 4 / 6 / no `r` / 3 with `ht`) | repair; a row below the last ACCEPTED row is dropped with its cells and attributes; 6 is kept; a row without `r` after the dropped 3 is row 4 (last seen + 1) and dropped |
+| `sh7-dup-row-adjacent` | row 3 (A3, B3=2), row 3 (B3=20, C3) | **no repair**; merged: A3, B3=**20**, C3 |
+| `sh7-dup-row-lower-col`, `sh7-dup-row-noref` | row 3 (B3, C3), row 3 (A3 / `<c>`) | no repair; A3 accepted (the column check restarts per element); the `<c>` is A3 and overwrites |
+| `sh7-dup-row-attrs`, `sh7-dup-row-attrs-none` | row 3 `ht=30`, row 3 `hidden` / no attributes | no repair; the row takes the LAST element's attributes (`hidden` only / the defaults: `ht` gone) |
+| `sh7-dup-row-apart` | row 3, row 4, row 3 | repair; the second row 3 dropped (B3=2 stays, C3 empty) |
+| `sh7-dup-cell` | row 3: B3=2, B3=20 | repair; the FIRST kept (20 dropped) |
+
+The rule now in code (`read/stream.rs`: the `excel` state of the sink and `excel_canonical`), Excel's default: a `<row>` whose
+number is below the last accepted row is dropped (attributes and cells); a `<row>` repeating the last accepted number merges (its
+attributes replace the row's — none = the defaults —, its cells overwrite, the column check restarts); a `<c>` is dropped when its
+row element was dropped, when its reference names another row, or when its column is not after the last accepted cell of its
+element; the next cell without `r` follows the column of the previous `<c>`, dropped or not; rows without `r` follow the last SEEN
+row. After the sheet, the file order the loader recorded for a merge is discarded (Excel saves row-major; the merged rows' hidden
+set follows their last element), and `Book::repaired_elements` counts what Excel's repair drops. The TS question of SH1 (the TS
+engine placed the cell by its ref, the paint by the element) is moot: Excel keeps neither. The three x1 workbooks SH1 deferred
+(`0002`, `0007`, `0008`) now open, under the default rules, exactly as Excel would after its repair; the TS replays keep them
+deferred (`ts_strict`).
+
+### SH8 — rows emptied by a clear (mode `files`, ops `clear:`/`clearall:`, `saved/sh8-*.sheet1.xml`)
+
+`sh8-base`: ClearContents of A2 (row without attributes), A3 (`ht="30" customHeight`), A4 (an `s="1"` cell), A5 (B5 stays), A9
+(an unstyled cell in a row with `s="1" customFormat="1"`), A10 (`hidden` row); also empty `<row r="6" spans/>`, `<row r="7"/>`,
+`<row r="8" ht="20" customHeight/>`. Excel's save: row 2 gone; row 3 `<row ht customHeight/>` (empty); `<c r="A4" s="1"/>`; row 5
+with B5; rows 6 and 7 gone; row 8 kept (`ht="20.100000000000001"`: Excel snaps a typed height to pixels — not compared); row 9
+`<row s="1" customFormat="1"><c r="A9"/></row>`; row 10 `<row hidden="1"/>`. `sh8-noop` (only `SaveAs`): the attribute-less empty
+rows are dropped too. `sh8-clearall` (`Clear` of styled cells): row 2 gone, row 3 kept by its height.
+
+So Excel writes an empty `<row>` only when it has attributes (`ht`, `hidden`, `s`): that is already the TS `serializeSheetData`
+filter and the C1b writer's, so nothing changed for rows (SH8's premise — the TS saving an emptied `<row r/>` — does not hold for
+`serializeSheetData`, which filters such rows; the question is answered "drop", as the writer does). The difference found is the
+cell: the TS (`writeBack`) deletes the cleared unstyled A9, which then takes the row's style on reopen; Excel keeps it as
+`<c r="A9"/>` (style 0). The Excel rule in code (`session/cell.rs` `calc_edit`, `ts_clear_drops_cell` off): a Clear Contents of an
+existing cell whose row or column has a default style (`Store::default_style ≠ 0`) leaves an empty cell. Measured on a row style;
+the column case follows the same `default_style` (not measured).
+
+### SH2 — case-insensitive Find/Replace (modes `sh2`, `sh2pairs`)
+
+`sh2`: 33 texts in A1:A33 (written as text), 39 queries, `Range.Replace(q, "{}", xlPart | xlWhole, xlByRows, MatchCase = false,
+MatchByte = false)` on A1:A33: which cells changed and to what. `sh2pairs`: every ordered pair of the 3,088 code-point pairs that
+JavaScript's one-code-point `toLowerCase`/`toUpperCase` connect (Node 24, Unicode 17, up to U+1FFFF): the text in `A<i>`,
+`Replace(query)` on `A<i>:B<i>` (a one-cell range would search the whole sheet), the column read back at once (7 s).
+
+Result: 2,102 pairs matched, symmetric and transitive: 1,031 classes, 10 of them with three members (K/k/Kelvin sign,
+Å/å/Angstrom sign, Ǆ/ǅ/ǆ, Ǉ/ǈ/ǉ, Ǌ/ǋ/ǌ, Ǳ/ǲ/ǳ, Ι/ι/U+1FBE, Ε/ε/ϵ, Σ/ς/σ, Ω/ω/Ohm sign). Nothing astral matches (Deseret
+U+10400/U+10428 do not). No special casing: `İ` and `ı` match only themselves (not `i`/`I`, and `i̇` does not find `İstanbul`), `ſ`
+not `s`, `ß` not `ss` (`ß`/`ẞ` do match), `ﬃ` not `ffi`, `µ` not `μ`; no width folding (`ａ` ≠ `a`), no canonical equivalence (`é` ≠
+`e` + U+0301). The pairs of Unicode 8 and later (Cherokee lower case, Georgian Mtavruli, the Latin Extended-D additions) and the
+Greek symbol variants (`ϐ`, `ϑ`, `ϕ`, `ϖ`, `ϰ`, `ϱ`) do not match. Windows' tables (`LCMapStringEx` upper/lower, invariant and pt-BR,
+plain and linguistic, alone or combined) each disagree on 130–164 pairs: Excel carries its own table. The rule in code:
+`src/session/excel_case.rs` (generated from the run: 1,041 `(unit, representative)` entries, about 4 KB) and `excel_fold` (binary
+search), used for find, Replace and Replace All, part and whole cell, when "match case" is off (`ts_find_case` off). Measured
+through Replace; Find is assumed to share the comparison. Not covered, noticed: Excel's Find/Replace treats `*`, `?`, `~` as
+wildcards; the TS (and the session) match them literally — to measure in a later pass.
+
+### Multi-cell writes — one calculation per operation (mode `multi`, `in/mc-counters.xlsx`)
+
+A fresh workbook, `Iteration = true`, `MaxIterations = 1`: A1 `=A1+1` (circular), G1 `=G1+1+0*RAND()` (circular and volatile), B1
+`=RAND()`, K1 `=SUM(C1:J10)`; after each COM operation the counters. Single write; array write to `C1:C10` (`Range.Value2`); `Copy`
+to `D1:D10`; a formula into `F1:F10` at once; a formula into E1; `FillDown E1:E10`; `ClearContents D1:D10`; `Replace` in C1:C10;
+`Clear E1:E10`; `Application.Calculate`; the array write again: **A1 and G1 advance by exactly 1 per operation**, whatever the
+number of cells (A1 4 → 15, G1 3 → 14 over 11 operations). The TS calculates after every cell (`setCellValue` loop): a volatile
+draws, and an iterative cycle steps, once per written cell.
+
+Rule in code (`src/session/excel.rs`, `ts_recalc_per_cell` off): `Session::batch_writes` / `begin_batch` / `end_batch` defer the
+calculation of `calc_edit` (`Engine::set_cell` only; the formula cells' `writeBack` queued) to one `calculate` at the end of the
+operation, then the views' bookkeeping (`absorb_changes`, factored out of `calc_edit`). Wrapped: every recorded operation that
+touches more than one cell (`record`: paste, Fill, Clear, merge, AutoSum…), Replace All (all sheets at once), and the undo/redo of
+an entry with more than one cell (`restore_snaps`; the row heights fit after the calculation). One-cell entries keep their own
+calculation and result. The undo of a multi-cell operation is not observable through COM (SH5 below); one calculation is the
+natural reading of one operation.
+
+Also observed and NOT changed (calc engine; for the maintainer): Excel recalculates a circular reference on every calculation even
+when nothing it reads changed (A1 `=A1+1`, not volatile, moved +1 per operation); the uo-calc engine, as the TS, recalculates only
+dirty and volatile formulas (in the session test A1 stays at its open value under both rules).
+
+### SH5 — undo depth (mode `undo`)
+
+The registry value `HKCU\Software\Microsoft\Office\16.0\Excel\Options\UndoHistory` is absent on this machine: the documented default
+of 100 levels applies. Through COM nothing else is observable: `Application.Undo` after a COM change fails (`0x800A03EC`) —
+changes made by automation never enter the user's undo stack, so the depth, which operations clear the stack (save, sheet
+insert/delete, macros) and any memory cap cannot be measured without driving the UI (keyboard input to a visible window — outside
+the oracle rules). The 100 steps match the TS and the session; whether Excel caps by memory stays undocumented and unmeasured:
+SH5 (the byte cap) remains a maintainer decision.
+
+### SH3 — cached values before the recalculation (mode `sh3`)
+
+`sh3-fullcalc` (`fullCalcOnLoad`), `sh3-oldcalcid` (`calcId="124519"`), `sh3-current` (`calcId="191029"`): A1=1, B1 `=A1+1` cached
+99, C1 `=RAND()` cached 5. With automatic calculation (Excel's default), `Value2` right after `Workbooks.Open` is already
+recalculated in all three (B1 = 2; `sh3-current` too, because its RAND has no `ca`: the open-recalc rule of uo-calc A5): Excel
+never exposes the cached values — the open returns after the recalculation. With `Calculation = manual` set before the open (it
+needs a workbook open), all three show the file's values (99, 5) until `Calculate`. So the C4b lazy module (the file's values
+first, the calculated ones when the calc module arrives) matches Excel's manual mode, not its default: the decision stays with the
+maintainer (SH3).
+
+### Typed dates with the host's date separator (added by the orchestrator; asserted, not measured)
+
+`uo-calc` `coerce.rs` accepts `/ - space ,` between the numbers of a date (as the TS), whatever the locale, so `15.01.2025` under a
+de-DE host (`HostFormat`, the .NET facade's culture) stayed text. Excel parses a typed date with the system's regional date
+separator; this machine's Excel is pt-BR (separator `/`, already in the set) and changing the system locale is outside the oracle
+rules, so the rule is asserted from Excel's documented behaviour, not measured. In code: `coerce::parse_date_time_parts_host` (and
+`host_date_sep`: the `ValueLocale::date_sep` when it is one unit other than `/ - , :`, a space or a digit) takes it as one more
+separator of the date part (the time part is parsed first, as before), `EntryContext::host_date_sep` (the entry's switch) and
+`SheetRules::ts_date_entry` (off = Excel); the format the entry derives reads the separator as `/` (`15.01.2025` → the short date,
+not `mmm/yy`). `parse_date_time_parts` (DATEVALUE and the text coercions of formulas) is unchanged: whether Excel's formula
+coercion also takes the regional separator is the same unmeasured question. Tests: `coerce::tests` (accepted only when asked;
+mixed separators refused) and `excel_m3::typed_dates_take_the_host_date_separator` (de-DE host: `15.01.2025`, `15.01.2025 12:00`,
+`15.1.25`, `15/01/2025`, `15.13.2025` under both rules).
+
+### The .NET facade's native digests (`uo-ffi/tests/parity/sheet-native.tsv`)
+
+The Excel defaults change 62 of the 147 committed digests (25 of 49 workbooks; `cargo test -p uo-ffi --test sheet_abi`,
+`CARGO_TARGET_DIR=core/target/sheet-ffi`). Classified by forcing each switch back to the TS one at a time (a temporary
+`Default` hook, removed): with every switch on TS the file matches exactly; the read and save digests of 19 x1 workbooks change
+by `ts_cell_positions` alone (their hostile orders: SH1/SH7); edit digests change by `ts_cell_positions` (the same 19),
+`ts_recalc_per_cell` (12: the script's merge and undo/redo on workbooks with volatile formulas — x1 `0002 0003 0010 0011 0013 0014
+0019 0022 0025 0026 0028` and `xls/a-cells.xls`) and `ts_clear_drops_cell` (1: x1 `0025`); `ts_find_case` and `ts_date_entry`
+change nothing there. The re-bless (`UO_BLESS=1`) of the committed file was not done by this session (writing `uo-ffi` was outside
+its scope and the action was refused): the file the Excel defaults produce was kept at `core/target/tmp/tsv-none.tsv` for the
+orchestrator.
+
+### Tests
+
+`tests/excel_m3.rs` (`cargo test -p uo-xlsx --features edit --test excel_m3`), 8 tests: the 25 SH1/SH7 workbooks under the Excel
+rules (every cell Excel shows with its value, nothing else, `repaired_elements > 0` exactly on the files Excel repaired, the saved
+`<sheetData>` equal to Excel's rows, row attributes, refs and formulas — formula `<v>` excluded, below) and the TS rules keeping the
+frozen positions; the 3 SH8 workbooks (saved rows and cells equal to Excel's; the TS rules drop A9; undo restores A9's value); SH2:
+the 78 Replace runs of `sh2` and the 3,088 pairs of `sh2pairs` through `replace_all` (+ the TS rules finding `İstanbul` with `i̇`);
+the counters (Excel rules: +1 per operation over 9 session operations; TS rules: +1, +10, +10, +1, +9, +10, +10, +10, +10, one per
+written cell); one calculation per operation equal to the TS when nothing is volatile (values bit for bit and the saved bytes); the
+30 x1 workbooks under the Excel rules (no file order left, store invariants, save → reopen without repairs and with the same
+cells). Unit tests in `session/excel.rs` (table sorted and canonical, measured letters). Noticed while comparing, not in these
+questions: the save writes no `<v>` for a formula whose result stayed at the engine's initial 0 (C5b-2's open-recalc side), where
+Excel writes `<v>0</v>` (Excel recomputes such a cell on open, so it is harmless; the test compares formula values through the
+engine instead).
+
+Every TS-parity replay now opens with `SheetRules::ts_strict()`: `cf_parity`, `grid_parity`, `paint_parity` (2 opens),
+`read_parity`, `save_parity`, `viewport_parity`, the session replays through `tests/support/edit_run.rs` (`edit_parity`,
+`edit_x1`), and the TS-rule tests of `read_hostile`/`save_hostile` (their `book_of` helpers). The hostile, memory and robustness
+tests (`edit_hostile` with its 4,200 random steps, `no_panic`, every `*_memory`, the rest of `*_hostile`) run the default — Excel's
+rules — and pass.
+
+Results (2026-11-24, debug, this worktree): `cargo test -p uo-xlsx --features edit,view,xls,facet` **155 passed, 0 failed** (29
+binaries; `excel_m3` 9, the `session::excel` unit tests 2); the replays unchanged under `ts_strict` (`sheet-edit` 16,009/16,064 + 55
+declared C5b-5, `sheet-x1` edit steps 216/216, saves 27 equal + 3 SH1-deferred, read facets 440 equal); `cargo test -p uo-calc`
+**112 passed, 1 ignored** (+ `coerce::tests`). `clippy -D warnings` native `--all-targets --all-features` and wasm32 `--no-deps
+--lib --all-features` clean on `uo-xlsx` and `uo-calc`; `grep-bans.sh` and `float-casts.sh` (`CRATES=uo-xlsx`) clean; rustfmt on the
+new files and on the edited regions only (`lib.rs`'s module order and `tests/save_parity/edits.rs` keep their earlier, unformatted
+state). `cargo test -p uo-ffi --test sheet_abi` (`core/target/sheet-ffi`): 18 passed, 1 ignored (release only), 1 failed — the
+digest file above, until it is re-blessed (the C# facade's `FacadeTests` read the same file). `uo-wasm` was not rebuilt.
+
+### Performance of one calculation per operation (native, i5-14600KF, release, `examples/edit_bench.rs`, `UO_EDITS=10`; `UO_TS_RULES=1` = the TS rules)
+
+| calc-heavy-20000 | TS rules (a calculation per cell) | Excel rules (one per operation) |
+|---|---|---|
+| Fill Down B1:B21 (20,000 dependents) / undo / redo | 7,311 / 8,884 / 9,084 ms | **278 / 235 / 259 ms** (26×; the frozen TS: 25,180 ms) |
+| Fill Down AA1:AA1000 (isolated) / undo | 54.5 / 48.9 ms | **3.0 / 2.7 ms** |
+| paste 30×30 / undo | 22.9 / 7.3 ms | **4.1 / 1.6 ms** |
+| Replace All, no hit (every cell scanned) | 240 ms | **120 ms** (the case table instead of the root lower case) |
+
+C5b open item 1 (multi-cell writes per cell) is closed by the Excel default; open item 2 (Replace All at 0.70× the TS on
+calc-heavy) moves to about 0.19× (120 vs the TS's 620 ms of the C5b table).
+
+### Process metrics
+
+| Stage | Agent | Wall time | Notes |
+|---|---|---|---|
+| Excel oracle + Excel rules (measure, implement, tests, record) | Opus 5.5 | ≈ 52 min wall (19:03-19:55, `date`) | Excel runs: `files` ×3 (the second and third added the cases the first results asked for: the column check after a dropped cell, rows 5/3/6, merged rows' attributes), `sh3`, `sh2`, `sh2pairs` (7 s), `multi` ×3 (a PowerShell enum error on `CutCopyMode`, then the clipboard step replaced), `undo` ×2; no Excel window or prompt. Rework: (1) the first test run with the Excel default failed 9 parity binaries as expected → `ts_strict` threaded into them; (2) `edit_parity` still differed on 10 facets: `add_sheet`/`new_workbook` reopened the book with the default rules → they take the session's; (3) the saved-XML comparison of SH1 found the formula `<v>0</v>` difference (not in scope, recorded); (4) clippy: `read_sheet` 8 arguments (allowed, as three other readers), two disallowed methods in the test's JSON reader; (5) a Bash heredoc halved backslashes in a test line (fixed through Python with `chr(92)`, the memory note); (6) the orchestrator's two additions (host date separator; the facade digests, classified with a temporary hook) |

@@ -214,10 +214,16 @@ public enum XlsxClearKind
 /// <summary>Options of opening or creating a workbook.</summary>
 public sealed class XlsxOpenOptions
 {
-    /// <summary>The language of the formulas typed and read back, and of the booleans and errors shown: <c>pt-BR</c> (the
-    /// default, the data-fidelity locale) or <c>en-US</c>; other tags fall back to the closest table. Fixed for the life of the
-    /// workbook.</summary>
-    public string Language { get; set; } = "pt-BR";
+    /// <summary>The language of the formulas typed and read back, and of the booleans and errors shown: <c>pt-BR</c> or
+    /// <c>en-US</c>; any other tag falls back to the closest table (<c>pt*</c> Portuguese, the rest English; there are no function
+    /// names in Spanish). Null, the default: the name of <see cref="CultureInfo.CurrentUICulture"/>. Changed later by
+    /// <see cref="XlsxWorkbook.SetCulture"/>.</summary>
+    public string? Language { get; set; }
+
+    /// <summary>The culture numbers and dates are parsed and displayed with (separators, date order and names, 12/24 h, the
+    /// built-in date and currency formats, the list separator of formulas). Null, the default:
+    /// <see cref="CultureInfo.CurrentCulture"/> of the thread that opens the workbook. Independent of <see cref="Language"/>.</summary>
+    public CultureInfo? Culture { get; set; }
 
     /// <summary>The workbook comes from a trusted source (the default container and reader limits). The default, false, holds an
     /// upload to 256 MiB per inflated part and 512 MiB in all (checked on the declared sizes before anything is inflated) and the

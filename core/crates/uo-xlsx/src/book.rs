@@ -15,6 +15,7 @@ use crate::read::stream::read_sheet;
 use crate::read::styles::read_styles;
 use crate::read::theme::color_context;
 use crate::read::workbook::{doc, read_workbook};
+use crate::rules::SheetRules;
 use uo_calc::Store;
 use uo_calc::engine::Engine;
 use uo_calc::key::SheetIx;
@@ -141,6 +142,12 @@ pub struct Book {
     pub limits: ReadLimits,
     /// Cells outside A1:XFD1048576 dropped while reading (the store has no place for them).
     pub dropped_cells: u64,
+    /// The Excel-over-TS switches (default Excel; [`SheetRules::ts_strict`] for the TS replays). Read when a sheet
+    /// loads: the constructors load the active sheet, so pass them to [`Book::open_with_rules`].
+    pub rules: SheetRules,
+    /// `<row>`/`<c>` elements the Excel rules dropped where Excel's repair drops them (0 under the TS rules): a file
+    /// Excel opens only after its "repair" prompt.
+    pub repaired_elements: u64,
 }
 
 impl Book {
@@ -148,6 +155,17 @@ impl Book {
     /// the active sheet's cells.
     pub fn open(bytes: &[u8], limits: ReadLimits) -> Result<Self, ReadError> {
         Self::open_owned(bytes.to_vec(), limits)
+    }
+
+    /// [`Book::open`] with the Excel-over-TS switches ([`SheetRules::ts_strict`] for the TS replays).
+    pub fn open_with_rules(bytes: &[u8], limits: ReadLimits, rules: SheetRules) -> Result<Self, ReadError> {
+        Self::open_owned_with_rules(bytes.to_vec(), limits, rules)
+    }
+
+    /// [`Book::open_owned`] with the Excel-over-TS switches.
+    pub fn open_owned_with_rules(bytes: Vec<u8>, limits: ReadLimits, rules: SheetRules) -> Result<Self, ReadError> {
+        let pkg = Package::open_owned(bytes, &Limits::DEFAULT, &OpenOptions { case_fold: CaseFold::Ascii, ..OpenOptions::default() })?;
+        Self::from_package_with_rules(pkg, limits, rules)
     }
 
     /// [`Book::open`] taking the bytes (no copy).
@@ -158,6 +176,11 @@ impl Book {
 
     /// Opens from a package already built (the `.xls` converter's parts, tests).
     pub fn from_package(pkg: Package, limits: ReadLimits) -> Result<Self, ReadError> {
+        Self::from_package_with_rules(pkg, limits, SheetRules::default())
+    }
+
+    /// [`Book::from_package`] with the Excel-over-TS switches.
+    pub fn from_package_with_rules(pkg: Package, limits: ReadLimits, rules: SheetRules) -> Result<Self, ReadError> {
         let workbook = read_workbook(&pkg)?;
         if workbook.sheets.len() > limits.max_sheets as usize {
             return Err(ReadError::Limit("sheets"));
@@ -189,6 +212,8 @@ impl Book {
             run_props: RunPropsTable::default(),
             limits,
             dropped_cells: 0,
+            rules,
+            repaired_elements: 0,
         };
         if let Some(a) = book.active_sheet() {
             book.load_sheet(a)?;
@@ -218,8 +243,9 @@ impl Book {
             return Ok(());
         };
         let ix = SheetIx(u32::try_from(i).unwrap_or(u32::MAX));
-        let out = read_sheet(&self.pkg, &target, &mut self.store, ix, &self.cx, &mut self.run_props, &self.limits)?;
+        let out = read_sheet(&self.pkg, &target, &mut self.store, ix, &self.cx, &mut self.run_props, &self.limits, &self.rules)?;
         self.dropped_cells += out.dropped;
+        self.repaired_elements += out.repaired;
         self.frames[i] = Some(out.frame);
         self.sheets[i] = Some(out.worksheet);
         self.load[i] = SheetLoad::Loaded;
