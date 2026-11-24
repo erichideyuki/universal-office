@@ -1,0 +1,46 @@
+//! The Excel-over-TS switches of the Sheet track (record `core/docs/modules/uo-xlsx.md` "Excel oracle for the M3/M5
+//! questions"). Where the frozen TS and Excel differ, the default follows Excel as measured through COM (the files and
+//! results in `tests/oracle/excel-m3/`); [`SheetRules::ts_strict`] keeps the TS behaviour for the parity replays only.
+//! The same shape as the Slides `SlidesRules`/`ChartRules`: every `ts_*` switch off is Excel.
+
+/// Which behaviours follow the frozen TS instead of Excel (default: none, i.e. Excel everywhere).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct SheetRules {
+    /// SH1/SH7, reading `<sheetData>`: the TS keeps every `<c>` at its `<row>` element's row (a `<c r>` naming another row
+    /// included), out-of-order and duplicate cells as a file order that the save replays. Excel (measured) repairs the
+    /// part: a `<row>` whose `r` is below the last accepted row is dropped with its attributes and cells; a `<c>` whose
+    /// reference names another row, or whose column is not after the last accepted cell of its element, is dropped (the
+    /// next cell without `r` still follows the dropped one's column); a `<row>` repeating the last row number merges
+    /// into it (its attributes replace the row's, its cells overwrite, the column order restarts). The sheet is then
+    /// canonical: no file order, saved row-major.
+    pub ts_cell_positions: bool,
+    /// SH2, find/replace without "match case": the TS lowercases with `toLocaleLowerCase()` (the root full mapping)
+    /// for find and canonicalizes with the RegExp `i` flag for replace. Excel compares UTF-16 units through one measured
+    /// case table (1,031 classes; no special casing: `İ`, `ı`, `ſ`, `ß` match only themselves; nothing astral; the
+    /// Unicode 8+ pairs are absent): [`crate::session`]'s `excel_fold`.
+    pub ts_find_case: bool,
+    /// Multi-cell writes (paste, Fill, Clear, Replace All, merge, AutoSum, undo/redo of them): the TS recalculates after
+    /// every cell; Excel once per operation (measured with a volatile and a circular counter: +1 per operation).
+    pub ts_recalc_per_cell: bool,
+    /// SH8, Clear Contents of an unstyled cell in a row or column that has a default style: the TS deletes the cell (it
+    /// then takes the line's style); Excel keeps it as an empty cell of style 0 (`<c r="A9"/>` in a `<row s="1">`).
+    pub ts_clear_drops_cell: bool,
+    /// A typed date: the TS accepts `/ - space ,` between its numbers whatever the locale; Excel also takes the system's
+    /// regional date separator (the host's `ValueLocale::date_sep`: `15.01.2025` under de-DE). Asserted from Excel's
+    /// behaviour, not measured here (the oracle machine is pt-BR, whose separator `/` the TS set already has).
+    pub ts_date_entry: bool,
+}
+
+impl SheetRules {
+    /// Every switch on: the frozen TS behaviour, for parity replays only.
+    #[must_use]
+    pub fn ts_strict() -> SheetRules {
+        SheetRules { ts_cell_positions: true, ts_find_case: true, ts_recalc_per_cell: true, ts_clear_drops_cell: true, ts_date_entry: true }
+    }
+
+    /// Excel as measured (the default).
+    #[must_use]
+    pub fn excel() -> SheetRules {
+        SheetRules::default()
+    }
+}

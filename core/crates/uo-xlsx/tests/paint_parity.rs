@@ -21,6 +21,7 @@ use uo_xlsx::grid::paint_rules::{
 use uo_xlsx::grid::table_style::{El, Spec, TableCellFormat, resolve_table_style};
 use uo_xlsx::grid::*;
 use uo_xlsx::read::model::Styles;
+use uo_xlsx::rules::SheetRules;
 
 type Side = BTreeMap<String, BTreeMap<String, Vec<String>>>;
 
@@ -429,7 +430,7 @@ fn replay_workbooks(r: &mut Run, big: bool, t: &mut Totals, bytes: &dyn Fn(&str)
         let Some(raw) = bytes(&key) else { continue };
         t.workbooks += 1;
         r.rep.skip(&key, "open");
-        let mut book = Book::open(&raw, ReadLimits::default()).unwrap();
+        let mut book = Book::open_with_rules(&raw, ReadLimits::default(), SheetRules::ts_strict()).unwrap();
         book.load_all().unwrap();
         let styles = StyleTable::build(&book.styles);
         let mut mt = MeasureTable::new();
@@ -923,7 +924,7 @@ fn misc(r: &mut Run) {
     let mut specs = Vec::new();
     for th in 0..3 {
         let raw = std::fs::read(dir().join(format!("workbooks/paint1/paint1-{th:04}.xlsx"))).unwrap();
-        let book = Book::open(&raw, ReadLimits::default()).unwrap();
+        let book = Book::open_with_rules(&raw, ReadLimits::default(), SheetRules::ts_strict()).unwrap();
         let st: &Styles = &book.styles;
         let names: Vec<String> = (1..=21)
             .map(|i| format!("TableStyleLight{i}"))

@@ -1,0 +1,665 @@
+//! The Excel oracle of the M3/M5 gate questions (record `core/docs/modules/uo-xlsx.md` "Excel oracle for the M3/M5
+//! questions"): the synthetic workbooks of `tests/oracle/excel-m3/in/` (`js/gen-excel-m3.mjs`), what Excel 365 pt-BR
+//! did with them through COM (`tools/excel-m3.ps1`; `results/*.jsonl`, Excel's saved worksheets in `saved/`), and the
+//! session under the default (Excel) rules reproducing it — plus the TS rules ([`SheetRules::ts_strict`]) keeping the
+//! frozen behaviour on the same files.
+//!
+//! `cargo test -p uo-xlsx --features edit --test excel_m3`
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::cast_possible_truncation, clippy::too_many_lines)]
+#![cfg(feature = "edit")]
+
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+
+use uo_calc::value::Scalar;
+use uo_calc::{RandomSource, SheetIx};
+use uo_xlsx::book::{Book, ReadLimits};
+use uo_xlsx::rules::SheetRules;
+use uo_xlsx::session::{ClearKind, FindOptions, Session, SessionOpts};
+
+fn oracle() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests").join("oracle").join("excel-m3")
+}
+
+fn input(id: &str) -> Vec<u8> {
+    std::fs::read(oracle().join("in").join(format!("{id}.xlsx"))).unwrap_or_else(|e| panic!("{id}: {e}"))
+}
+
+fn session(id: &str, rules: SheetRules) -> Session {
+    let opts = SessionOpts { rules, ..SessionOpts::default() };
+    Session::open(&input(id), opts, RandomSource::seeded(7)).unwrap_or_else(|e| panic!("{id}: {e:?}"))
+}
+
+fn u16s(s: &str) -> Vec<u16> {
+    s.encode_utf16().collect()
+}
+
+// ---------------------------------------------------------------- a minimal JSON reader (the results files)
+
+#[derive(Clone, Debug, PartialEq)]
+enum J {
+    Null,
+    Bool(bool),
+    Num(f64),
+    Str(String),
+    Arr(Vec<J>),
+    Obj(Vec<(String, J)>),
+}
+
+impl J {
+    fn get(&self, k: &str) -> Option<&J> {
+        match self {
+            J::Obj(v) => v.iter().find(|(n, _)| n == k).map(|(_, x)| x),
+            _ => None,
+        }
+    }
+    fn str(&self) -> Option<&str> {
+        if let J::Str(s) = self { Some(s) } else { None }
+    }
+    fn num(&self) -> Option<f64> {
+        if let J::Num(x) = self { Some(*x) } else { None }
+    }
+    /// An array, or a lone value as a one-element list (PowerShell's ConvertTo-Json unwraps one-element arrays).
+    fn list(&self) -> Vec<&J> {
+        match self {
+            J::Arr(v) => v.iter().collect(),
+            J::Null => Vec::new(),
+            x => vec![x],
+        }
+    }
+}
+
+fn parse_json(s: &str) -> J {
+    fn ws(b: &[u8], i: &mut usize) {
+        while *i < b.len() && matches!(b[*i], b' ' | b'\t' | b'\n' | b'\r') {
+            *i += 1;
+        }
+    }
+    fn val(b: &[u8], i: &mut usize) -> J {
+        ws(b, i);
+        match b[*i] {
+            b'{' => {
+                *i += 1;
+                let mut v = Vec::new();
+                loop {
+                    ws(b, i);
+                    if b[*i] == b'}' {
+                        *i += 1;
+                        return J::Obj(v);
+                    }
+                    let J::Str(k) = val(b, i) else { panic!("key") };
+                    ws(b, i);
+                    *i += 1; // ':'
+                    let x = val(b, i);
+                    v.push((k, x));
+                    ws(b, i);
+                    if b[*i] == b',' {
+                        *i += 1;
+                    }
+                }
+            }
+            b'[' => {
+                *i += 1;
+                let mut v = Vec::new();
+                loop {
+                    ws(b, i);
+                    if b[*i] == b']' {
+                        *i += 1;
+                        return J::Arr(v);
+                    }
+                    v.push(val(b, i));
+                    ws(b, i);
+                    if b[*i] == b',' {
+                        *i += 1;
+                    }
+                }
+            }
+            b'"' => {
+                *i += 1;
+                let mut units: Vec<u16> = Vec::new();
+                loop {
+                    match b[*i] {
+                        b'"' => {
+                            *i += 1;
+                            return J::Str(String::from_utf16_lossy(&units));
+                        }
+                        b'\\' => {
+                            let c = b[*i + 1];
+                            *i += 2;
+                            match c {
+                                b'n' => units.push(10),
+                                b'r' => units.push(13),
+                                b't' => units.push(9),
+                                b'b' => units.push(8),
+                                b'f' => units.push(12),
+                                b'u' => {
+                                    let h = std::str::from_utf8(&b[*i..*i + 4]).unwrap_or("0");
+                                    units.push(u16::from_str_radix(h, 16).unwrap_or(0));
+                                    *i += 4;
+                                }
+                                x => units.push(u16::from(x)),
+                            }
+                        }
+                        _ => {
+                            // a UTF-8 sequence
+                            let start = *i;
+                            *i += 1;
+                            while *i < b.len() && (b[*i] & 0xC0) == 0x80 {
+                                *i += 1;
+                            }
+                            units.extend(std::str::from_utf8(&b[start..*i]).unwrap_or("?").encode_utf16());
+                        }
+                    }
+                }
+            }
+            b't' => {
+                *i += 4;
+                J::Bool(true)
+            }
+            b'f' => {
+                *i += 5;
+                J::Bool(false)
+            }
+            b'n' => {
+                *i += 4;
+                J::Null
+            }
+            _ => {
+                let start = *i;
+                while *i < b.len() && matches!(b[*i], b'-' | b'+' | b'.' | b'e' | b'E' | b'0'..=b'9') {
+                    *i += 1;
+                }
+                J::Num(std::str::from_utf8(&b[start..*i]).map_or(f64::NAN, uo_jsnum::parse::to_number))
+            }
+        }
+    }
+    let mut i = 0;
+    val(s.as_bytes(), &mut i)
+}
+
+fn results(mode: &str) -> Vec<J> {
+    let t = std::fs::read_to_string(oracle().join("results").join(format!("{mode}.jsonl"))).unwrap();
+    t.lines().filter(|l| l.starts_with('{')).map(parse_json).collect()
+}
+
+// ---------------------------------------------------------------- A1 helpers
+
+fn a1(r: &str) -> (u32, u32) {
+    let l = r.bytes().take_while(u8::is_ascii_uppercase).count();
+    let col = r.as_bytes()[..l].iter().fold(0u32, |a, &c| a * 26 + u32::from(c - b'A' + 1));
+    (col, r[l..].parse().unwrap())
+}
+
+fn value_of(s: &Session, r: &str) -> Option<f64> {
+    let (c, row) = a1(r);
+    // a formula's value from the engine (the store keeps no `<v>` for a result equal to the initial 0, C5b-2)
+    let from_engine = s.book.engine.as_ref().and_then(|e| e.value(&s.book.store, SheetIx(0), row - 1, c - 1));
+    match from_engine.map_or_else(|| s.book.store.cell_value(SheetIx(0), row - 1, c - 1).ok(), Some) {
+        Some(Scalar::Num(x)) => Some(x),
+        _ => None,
+    }
+}
+
+fn exists(s: &Session, r: &str) -> bool {
+    let (c, row) = a1(r);
+    s.book.store.get(SheetIx(0), row - 1, c - 1).is_some()
+}
+
+// ---------------------------------------------------------------- the worksheet XML Excel and the session wrote
+
+/// `<row>` and `<c>` of a `<sheetData>`: per row its attributes (`ht` presence, `customHeight`, `hidden`, `s`,
+/// `customFormat`), per cell `r`, `s`, `<f>`, `<v>`.
+#[derive(Debug, PartialEq, Eq)]
+struct RowX {
+    r: String,
+    attrs: Vec<(String, String)>,
+    cells: Vec<(String, String, String, String)>,
+}
+
+fn attr(tag: &str, name: &str) -> Option<String> {
+    let k = format!(" {name}=\"");
+    let i = tag.find(&k)? + k.len();
+    let j = tag[i..].find('"')? + i;
+    Some(tag[i..j].to_owned())
+}
+
+fn inner<'a>(s: &'a str, open: &str, close: &str) -> Option<&'a str> {
+    let i = s.find(open)?;
+    let rest = &s[i..];
+    let gt = rest.find('>')?;
+    if rest.as_bytes()[gt - 1] == b'/' {
+        return Some("");
+    }
+    let j = rest.find(close)?;
+    Some(&rest[gt + 1..j])
+}
+
+fn sheet_rows(xml: &str) -> Vec<RowX> {
+    let Some(data) = inner(xml, "<sheetData", "</sheetData>") else { return Vec::new() };
+    let mut out = Vec::new();
+    let mut rest = data;
+    while let Some(i) = rest.find("<row") {
+        rest = &rest[i..];
+        let gt = rest.find('>').unwrap();
+        let tag = &rest[..=gt];
+        let self_closing = tag.ends_with("/>");
+        let body = if self_closing { "" } else { &rest[gt + 1..rest.find("</row>").unwrap()] };
+        let mut attrs = Vec::new();
+        for n in ["customHeight", "hidden", "s", "customFormat"] {
+            if let Some(v) = attr(tag, n) {
+                attrs.push((n.to_owned(), v));
+            }
+        }
+        if attr(tag, "ht").is_some() {
+            // Excel snaps a typed height to pixels (20 -> 20.100000000000001): presence only
+            attrs.push(("ht".to_owned(), String::new()));
+        }
+        let mut cells = Vec::new();
+        let mut b = body;
+        while let Some(k) = b.find("<c ") {
+            b = &b[k..];
+            let cgt = b.find('>').unwrap();
+            let ctag = &b[..=cgt];
+            let (cbody, next) = if ctag.ends_with("/>") {
+                ("", cgt + 1)
+            } else {
+                let e = b.find("</c>").unwrap();
+                (&b[cgt + 1..e], e + 4)
+            };
+            let f = inner(cbody, "<f", "</f>").unwrap_or_default().to_owned();
+            let v = inner(cbody, "<v", "</v>").unwrap_or_default().to_owned();
+            cells.push((attr(ctag, "r").unwrap_or_default(), attr(ctag, "s").unwrap_or_default(), f, v));
+            b = &b[next..];
+        }
+        out.push(RowX { r: attr(tag, "r").unwrap_or_default(), attrs, cells });
+        rest = &rest[if self_closing { gt + 1 } else { rest.find("</row>").unwrap() + 6 }..];
+    }
+    out
+}
+
+fn excel_saved(id: &str) -> Vec<RowX> {
+    sheet_rows(&std::fs::read_to_string(oracle().join("saved").join(format!("{id}.sheet1.xml"))).unwrap())
+}
+
+fn our_saved(s: &mut Session) -> Vec<RowX> {
+    // every sheet rewritten (Excel rewrites the whole package)
+    s.dirty_sheets.insert(0);
+    let bytes = s.save().unwrap();
+    let pkg = uo_opc::Package::open(&bytes, &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default()).unwrap();
+    let part = pkg.part("xl/worksheets/sheet1.xml").unwrap().unwrap().to_vec();
+    sheet_rows(&String::from_utf8_lossy(&part))
+}
+
+/// Excel's cells as `(ref, formula, value)` (the used range after the open, Excel's repair applied).
+fn excel_cells(o: &J) -> BTreeMap<String, (String, Option<f64>)> {
+    o.get("before")
+        .and_then(|b| b.get("cells"))
+        .map(J::list)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|c| {
+            (
+                c.get("a").and_then(J::str).unwrap_or("").to_owned(),
+                (c.get("f").and_then(J::str).unwrap_or("").to_owned(), c.get("v").and_then(J::num)),
+            )
+        })
+        .collect()
+}
+
+// ---------------------------------------------------------------- SH1, SH7: where cells land
+
+#[test]
+fn sh1_sh7_positions_follow_excel() {
+    let files = results("files");
+    let mut checked = 0;
+    for o in files.iter().filter(|o| o.get("id").and_then(J::str).is_some_and(|i| i.starts_with("sh1-") || i.starts_with("sh7-"))) {
+        let id = o.get("id").and_then(J::str).unwrap();
+        let want = excel_cells(o);
+        let mut s = session(id, SheetRules::default());
+        // every position Excel shows: the same value (constants and the formulas' results after the open recalc)
+        for (r, (f, v)) in &want {
+            assert!(exists(&s, r), "{id}: {r} missing (Excel has {f})");
+            assert_eq!(value_of(&s, r), *v, "{id}: value of {r} (Excel: formula {f})");
+        }
+        // and nothing else: the used cells are exactly Excel's
+        let mut ours = Vec::new();
+        s.book.store.each(uo_calc::Area { sheet: SheetIx(0), r1: 0, c1: 0, r2: uo_calc::MAX_ROW, c2: uo_calc::MAX_COL }, |r, c, _| {
+            ours.push((r, c));
+        });
+        assert_eq!(ours.len(), want.len(), "{id}: cell count");
+        // Excel repaired exactly the files it opened only after the repair prompt
+        let repaired = o.get("repaired") == Some(&J::Bool(true));
+        assert_eq!(s.book.repaired_elements > 0, repaired, "{id}: repaired elements {}", s.book.repaired_elements);
+        // the saved worksheet: Excel's rows, row attributes and cells (refs, formulas, values)
+        // (formula values were compared above: the save writes no `<v>` for a result that stayed at the initial 0, where Excel
+        // writes `<v>0</v>` — a TS rule outside these questions, recorded)
+        let strip = |rows: Vec<RowX>| -> Vec<RowX> {
+            rows.into_iter()
+                .map(|mut r| {
+                    for c in &mut r.cells {
+                        if !c.2.is_empty() {
+                            c.3.clear();
+                        }
+                    }
+                    r
+                })
+                .collect()
+        };
+        let ex = strip(excel_saved(id));
+        let us = strip(our_saved(&mut s));
+        assert_eq!(us, ex, "{id}: saved sheetData");
+        checked += 1;
+    }
+    assert_eq!(checked, 25, "SH1/SH7 cases");
+}
+
+#[test]
+fn sh1_sh7_ts_rules_keep_the_frozen_positions() {
+    // a `<c r="B5">` in `<row r="3">`: the TS rules keep it at B3 (element), Excel drops it
+    let s = session("sh1-other-row", SheetRules::ts_strict());
+    assert_eq!(value_of(&s, "B3"), Some(7.0));
+    assert_eq!(s.book.repaired_elements, 0);
+    let s = session("sh1-other-row", SheetRules::default());
+    assert!(!exists(&s, "B3") && !exists(&s, "B5"));
+    // out-of-order cells and a repeated row: kept in file order (the save replays it) under the TS rules
+    let book = Book::open_with_rules(&input("sh1-cells-out-of-order"), ReadLimits::default(), SheetRules::ts_strict()).unwrap();
+    assert!(book.store.sheet(SheetIx(0)).is_some_and(|sh| sh.file_order.is_some()));
+    assert!(book.store.get(SheetIx(0), 2, 0).is_some(), "A3 kept");
+    let book = Book::open(&input("sh7-dup-row-adjacent"), ReadLimits::default()).unwrap();
+    assert!(book.store.sheet(SheetIx(0)).is_some_and(|sh| sh.file_order.is_none()), "Excel: canonical");
+    book.store.check_invariants().unwrap();
+}
+
+// ---------------------------------------------------------------- SH8: rows emptied by a clear
+
+fn clear_ops(s: &mut Session, ops: &[J]) {
+    for op in ops {
+        let op = op.str().unwrap();
+        let (k, r) = op.split_once(':').unwrap();
+        s.select_range(r).unwrap();
+        s.clear(if k == "clear" { ClearKind::Contents } else { ClearKind::All });
+    }
+}
+
+#[test]
+fn sh8_saved_rows_follow_excel() {
+    let cases = parse_json(&std::fs::read_to_string(oracle().join("cases.json")).unwrap());
+    let mut checked = 0;
+    for c in cases.list().into_iter().flat_map(J::list) {
+        if c.get("q").and_then(J::str) != Some("SH8") {
+            continue;
+        }
+        let id = c.get("id").and_then(J::str).unwrap();
+        let ops = c.get("ops").map(J::list).unwrap_or_default().into_iter().cloned().collect::<Vec<_>>();
+        let mut s = session(id, SheetRules::default());
+        clear_ops(&mut s, &ops);
+        assert_eq!(our_saved(&mut s), excel_saved(id), "{id}: saved sheetData");
+        checked += 1;
+    }
+    assert_eq!(checked, 3);
+    // the TS rules: the cleared A9 of the styled row 9 leaves the model (it would take the row's style on reopen)
+    let mut s = session("sh8-base", SheetRules::ts_strict());
+    s.select_range("A9").unwrap();
+    s.clear(ClearKind::Contents);
+    assert!(!exists(&s, "A9"));
+    let mut s = session("sh8-base", SheetRules::default());
+    s.select_range("A9").unwrap();
+    s.clear(ClearKind::Contents);
+    assert!(exists(&s, "A9"));
+    assert_eq!(s.book.store.style_at(SheetIx(0), 8, 0), 0.0);
+    // undo brings the value back (the kept cell re-enters it)
+    assert!(s.undo());
+    assert_eq!(value_of(&s, "A9"), Some(1.0));
+}
+
+// ---------------------------------------------------------------- SH2: case-insensitive find/replace
+
+#[test]
+fn sh2_replace_follows_excel_case_table() {
+    let t = parse_json(&std::fs::read_to_string(oracle().join("sh2.json")).unwrap());
+    let texts: Vec<String> = t.get("texts").unwrap().list().into_iter().map(|x| x.str().unwrap().to_owned()).collect();
+    let mut s = Session::new_blank(SessionOpts::default(), RandomSource::seeded(1)).unwrap();
+    for (i, tx) in texts.iter().enumerate() {
+        let r = s.set_cell_value(1, u32::try_from(i + 1).unwrap(), &u16s(tx));
+        assert!(r.ok(), "{tx}");
+    }
+    let mut runs = 0;
+    for o in results("sh2").iter().filter(|o| o.get("q").is_some()) {
+        let q = o.get("q").and_then(J::str).unwrap();
+        let whole = o.get("look").and_then(J::str) == Some("whole");
+        let mut want: BTreeMap<usize, String> = BTreeMap::new();
+        for h in o.get("hits").map(J::list).unwrap_or_default() {
+            let i = h.get("i").and_then(J::num).unwrap();
+            want.insert(uo_jsnum::conv::to_uint32(i) as usize, h.get("now").and_then(J::str).unwrap().to_owned());
+        }
+        let opts = FindOptions { whole_cell: whole, ..FindOptions::default() };
+        let n = s.replace_all(&u16s(q), &u16s("{}"), opts);
+        let mut got = BTreeMap::new();
+        for (i, tx) in texts.iter().enumerate() {
+            let now = String::from_utf16_lossy(&s.bar_text(0, 1, u32::try_from(i + 1).unwrap()).edit);
+            if &now != tx {
+                got.insert(i, now);
+            }
+        }
+        assert_eq!(got, want, "query {q:?} ({})", if whole { "whole" } else { "part" });
+        assert_eq!(n, want.len());
+        if n > 0 {
+            assert!(s.undo());
+        }
+        runs += 1;
+    }
+    assert_eq!(runs, 78);
+    // the TS rules: the root lower case maps İ to i̇, so "i̇" (with the dot) finds "İstanbul"; Excel does not
+    let opts = FindOptions::default();
+    let ts = SessionOpts { rules: SheetRules::ts_strict(), ..SessionOpts::default() };
+    let mut s = Session::new_blank(ts, RandomSource::seeded(1)).unwrap();
+    assert!(s.set_cell_value(1, 1, &u16s("\u{130}stanbul")).ok());
+    assert!(s.find(&u16s("i\u{307}"), opts).is_some());
+    let mut s = Session::new_blank(SessionOpts::default(), RandomSource::seeded(1)).unwrap();
+    assert!(s.set_cell_value(1, 1, &u16s("\u{130}stanbul")).ok());
+    assert!(s.find(&u16s("i\u{307}"), opts).is_none());
+}
+
+#[test]
+fn sh2_every_measured_pair() {
+    // the 3,088 ordered pairs of the Excel run: one cell holds the text, Replace All looks for the query
+    let p = parse_json(&std::fs::read_to_string(oracle().join("sh2-pairs.json")).unwrap());
+    let pairs = p.get("pairs").unwrap().list();
+    let run = results("sh2pairs");
+    let res = run.iter().find(|o| o.get("matched").is_some()).unwrap();
+    let matched: std::collections::BTreeSet<usize> =
+        res.get("matched").unwrap().list().into_iter().map(|x| uo_jsnum::conv::to_uint32(x.num().unwrap()) as usize).collect();
+    let mut s = Session::new_blank(SessionOpts::default(), RandomSource::seeded(1)).unwrap();
+    let cp = |x: &J| -> String { char::from_u32(uo_jsnum::conv::to_uint32(x.num().unwrap())).unwrap().to_string() };
+    let mut agree = 0;
+    for (i, pair) in pairs.iter().enumerate() {
+        let pair = pair.list();
+        let (q, text) = (cp(pair[0]), cp(pair[1]));
+        assert!(s.set_cell_value(1, 1, &u16s(&text)).ok());
+        let hit = s.replace_all(&u16s(&q), &u16s("{}"), FindOptions::default()) > 0;
+        assert_eq!(
+            hit,
+            matched.contains(&i),
+            "pair {i}: query U+{:04X} text U+{:04X}",
+            u32::from(q.chars().next().unwrap()),
+            u32::from(text.chars().next().unwrap())
+        );
+        agree += 1;
+    }
+    assert_eq!(agree, 3088);
+}
+
+// ---------------------------------------------------------------- multi-cell writes: one calculation per operation
+
+/// The counters of `mc-counters.xlsx` (the `multi` mode of tools/excel-m3.ps1): G1 `=G1+1+0*RAND()` (iterative, one
+/// iteration, volatile) moves by one per calculation.
+fn g1(s: &Session) -> f64 {
+    value_of(s, "G1").unwrap()
+}
+
+fn tsv(rows: &[&str]) -> Vec<u16> {
+    u16s(&rows.iter().map(|r| format!("{r}\r\n")).collect::<String>())
+}
+
+/// The steps of the Excel run, on the session (Range.Replace on C1:C10 is the session's sheet-wide Replace All, so the
+/// clear of E1:E10 comes first; every step is still one operation). Returns G1's moves per step.
+fn counter_steps(s: &mut Session) -> Vec<(&'static str, f64)> {
+    let mut out = Vec::new();
+    let mut last = g1(s);
+    let mut step = |s: &mut Session, name: &'static str, f: &dyn Fn(&mut Session)| {
+        f(s);
+        let now = g1(s);
+        out.push((name, now - last));
+        last = now;
+    };
+    step(s, "single write C1", &|s| {
+        s.set_cell_value(3, 1, &u16s("5"));
+    });
+    step(s, "paste 10 values C1:C10", &|s| {
+        s.select_range("C1").unwrap();
+        s.paste(Some(&tsv(&["5"; 10])), false);
+    });
+    step(s, "copy C1:C10 -> D1:D10", &|s| {
+        s.select_range("C1:C10").unwrap();
+        let _ = s.copy(false);
+        s.select_range("D1").unwrap();
+        s.paste(None, false);
+    });
+    step(s, "formula E1", &|s| {
+        s.set_cell_value(5, 1, &u16s("=C1*2"));
+    });
+    step(s, "Fill Down E1:E10", &|s| {
+        s.select_range("E1:E10").unwrap();
+        s.fill(true);
+    });
+    step(s, "Clear Contents D1:D10", &|s| {
+        s.select_range("D1:D10").unwrap();
+        s.clear(ClearKind::Contents);
+    });
+    step(s, "Clear All E1:E10", &|s| {
+        s.select_range("E1:E10").unwrap();
+        s.clear(ClearKind::All);
+    });
+    step(s, "Replace All 5 -> 6", &|s| {
+        let _ = s.replace_all(&u16s("5"), &u16s("6"), FindOptions::default());
+    });
+    step(s, "undo Replace All", &|s| {
+        s.undo();
+    });
+    out
+}
+
+#[test]
+fn multi_cell_writes_calculate_once_per_operation() {
+    // Excel (results/multi.jsonl): every operation, one cell or many, moves the counters by exactly 1
+    let excel = results("multi");
+    let steps: Vec<f64> = excel.iter().filter_map(|o| o.get("G1").and_then(J::num)).collect();
+    assert!(steps.windows(2).all(|w| w[1] - w[0] == 1.0), "Excel moved G1 by one per operation: {steps:?}");
+    let mut s = session("mc-counters", SheetRules::default());
+    for (name, d) in counter_steps(&mut s) {
+        assert_eq!(d, 1.0, "Excel rules, {name}");
+    }
+    // the TS rules calculate after every cell: the counter moves once per written cell
+    let mut s = session("mc-counters", SheetRules::ts_strict());
+    let got = counter_steps(&mut s);
+    let want = [1.0, 10.0, 10.0, 1.0, 9.0, 10.0, 10.0, 10.0, 10.0];
+    assert_eq!(got.iter().map(|x| x.1).collect::<Vec<_>>(), want, "TS rules: {got:?}");
+}
+
+#[test]
+fn multi_cell_values_equal_without_volatiles() {
+    // without volatile or iterative formulas one calculation per operation gives the TS values: a chain filled down,
+    // a pasted block read by sums, Replace All over formulas
+    let ops = |s: &mut Session| {
+        s.set_cell_value(1, 1, &u16s("1"));
+        s.set_cell_value(2, 1, &u16s("=A1*2"));
+        s.select_range("A2:A30").unwrap();
+        s.paste(Some(&tsv(&["=A1+1"; 29])), false);
+        s.select_range("B1:B30").unwrap();
+        s.fill(true);
+        s.set_cell_value(3, 1, &u16s("=SUM(A1:B30)"));
+        let _ = s.replace_all(&u16s("*2"), &u16s("*3"), FindOptions::default());
+        s.select_range("A5:A9").unwrap();
+        s.clear(ClearKind::Contents);
+        s.undo();
+        s.undo();
+        s.redo();
+    };
+    let mut a = Session::new_blank(SessionOpts::default(), RandomSource::seeded(3)).unwrap();
+    let ts = SessionOpts { rules: SheetRules::ts_strict(), ..SessionOpts::default() };
+    let mut b = Session::new_blank(ts, RandomSource::seeded(3)).unwrap();
+    ops(&mut a);
+    ops(&mut b);
+    for r in 1..=30 {
+        for c in ["A", "B", "C"] {
+            let at = format!("{c}{r}");
+            assert_eq!(value_of(&a, &at).map(f64::to_bits), value_of(&b, &at).map(f64::to_bits), "{at}");
+        }
+    }
+    assert_eq!(a.save().unwrap(), b.save().unwrap());
+}
+
+// ---------------------------------------------------------------- the hostile generated workbooks under the Excel rules
+
+#[test]
+fn x1_workbooks_open_canonical_and_round_trip() {
+    // the 30 x1 workbooks (rows/cells out of order, duplicates, `<c r>` on another row, cells without `r`): under the
+    // Excel rules no sheet keeps a file order, the store's invariants hold, and a save reopens with the same cells
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests").join("captures").join("workbooks").join("x1");
+    let mut names: Vec<_> = std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok().map(|e| e.path())).collect();
+    names.sort();
+    let (mut repaired_books, mut books) = (0, 0);
+    for p in names.iter().filter(|p| p.extension().is_some_and(|x| x == "xlsx")) {
+        let bytes = std::fs::read(p).unwrap();
+        let opts = SessionOpts::default();
+        let mut s = Session::open(&bytes, opts.clone(), RandomSource::seeded(5)).unwrap();
+        for (i, sh) in s.book.store.sheets.iter().enumerate() {
+            assert!(sh.file_order.is_none(), "{}: sheet {i} kept a file order", p.display());
+        }
+        s.book.store.check_invariants().unwrap();
+        if s.book.repaired_elements > 0 {
+            repaired_books += 1;
+        }
+        let count = s.book.store.cell_count();
+        for i in 0..s.views.len() {
+            s.dirty_sheets.insert(i);
+        }
+        let saved = s.save().unwrap();
+        let again = Session::open(&saved, opts, RandomSource::seeded(5)).unwrap();
+        assert_eq!(again.book.repaired_elements, 0, "{}: the saved file needs no repair", p.display());
+        assert_eq!(again.book.store.cell_count(), count, "{}", p.display());
+        books += 1;
+    }
+    assert_eq!(books, 30);
+    assert!(repaired_books > 0, "the x1 group has hostile orders");
+}
+
+// ---------------------------------------------------------------- typed dates with the host's date separator
+
+#[test]
+fn typed_dates_take_the_host_date_separator() {
+    // a de-DE host (the .NET facade's `HostFormat`): day-month-year, date separator "."
+    let mut values = uo_calc::locale::ValueLocale::pt_br();
+    values.id = "de-DE".into();
+    values.date_sep = uo_calc::strings::JsString::from_str_js(".");
+    let host = uo_xlsx::session::HostFormat { values, format: uo_numfmt::pt_br().clone(), list: None };
+    let cases: [(&str, Option<f64>); 5] = [
+        ("15.01.2025", Some(45672.0)),
+        ("15.01.2025 12:00", Some(45672.5)),
+        ("15.1.25", Some(45672.0)),
+        ("15/01/2025", Some(45672.0)),
+        ("15.13.2025", None),
+    ];
+    for (rules, excel) in [(SheetRules::default(), true), (SheetRules::ts_strict(), false)] {
+        let opts = SessionOpts { host_format: Some(host.clone()), rules, ..SessionOpts::default() };
+        let mut s = Session::new_blank(opts, RandomSource::seeded(1)).unwrap();
+        for (i, (text, want)) in cases.iter().enumerate() {
+            let row = u32::try_from(i + 1).unwrap();
+            assert!(s.set_cell_value(1, row, &u16s(text)).ok(), "{text}");
+            let got = value_of(&s, &format!("A{row}"));
+            // the TS rules keep "." dates as text; "/" is a date under both
+            let want = if excel || text.contains('/') { *want } else { None };
+            assert_eq!(got, want, "{text} ({})", if excel { "Excel rules" } else { "TS rules" });
+        }
+    }
+}

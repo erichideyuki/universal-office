@@ -10,6 +10,7 @@ use uo_opc::zip::{WriteOptions, write};
 use uo_opc::{Limits, Package};
 use uo_xlsx::book::{Book, ReadLimits};
 use uo_xlsx::read::model::Styles;
+use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{FrameEdits, SaveRequest, StyleChange, XfPool, save, sheet_xml};
 
 const WB: &str = r#"<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S" sheetId="1" r:id="rId1"/></sheets></workbook>"#;
@@ -26,7 +27,7 @@ fn book_of(sheet: &str, styles: Option<&str>) -> Book {
     }
     let zip = write(files, WriteOptions::default()).unwrap();
     let pkg = Package::open_owned(zip, &Limits::NATIVE, &OpenOptions { case_fold: CaseFold::Ascii, ..OpenOptions::default() }).unwrap();
-    Book::from_package(pkg, ReadLimits::default()).unwrap()
+    Book::from_package_with_rules(pkg, ReadLimits::default(), SheetRules::ts_strict()).unwrap()
 }
 
 fn saved_sheet(book: &mut Book) -> Result<String, String> {

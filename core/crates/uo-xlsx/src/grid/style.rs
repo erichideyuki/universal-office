@@ -9,7 +9,7 @@
 
 use super::metrics::{excel_mdw, excel_row_px, measured_family, ppem_of, round_i32, row_descent_px};
 use crate::read::model::{CellXf, Font, Styles};
-use uo_numfmt::{builtin_format_code, pt_br};
+use uo_numfmt::{FormatLocale, builtin_format_code, pt_br};
 
 /// Horizontal alignment of the xf (`alignment horizontal`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
@@ -182,6 +182,8 @@ pub struct StyleTable {
     /// Some xf wraps text (the row fit skips the text path when none does).
     pub any_wrap: bool,
     custom_codes: Vec<(f64, String)>,
+    /// The host's format locale: the codes of the built-in numFmtIds (14-22, currency...) follow it (`None`: pt-BR).
+    builtin_loc: Option<FormatLocale>,
 }
 
 /// `vaExtra`: super/subscript add to the auto-fit (measured: Arial 10 +2/+4, Calibri 11 +3/+4, Arial 20 +4/+6),
@@ -198,6 +200,13 @@ impl StyleTable {
     /// Builds the table for a workbook's styles.
     #[must_use]
     pub fn build(styles: &Styles) -> Self {
+        Self::build_with(styles, None)
+    }
+
+    /// [`StyleTable::build`] with the host's format locale: a built-in numFmtId (14, 15, 20, 22, the currency ones...) resolves
+    /// to the code of that locale (`None`: pt-BR, the data-fidelity locale).
+    #[must_use]
+    pub fn build_with(styles: &Styles, locale: Option<&FormatLocale>) -> Self {
         let f0 = styles.fonts.first();
         let normal = NormalFont {
             name: f0.and_then(|f| f.name.clone()).unwrap_or_else(|| "Calibri".to_owned()),
@@ -220,10 +229,19 @@ impl StyleTable {
             normal_row_px,
             any_wrap: false,
             custom_codes: Vec::new(),
+            builtin_loc: locale.cloned(),
         };
         t.fit_missing = FitFacts { font_ix: f0.map(|_| 0), ..t.facts(f0) };
         t.sync(styles);
         t
+    }
+
+    /// Changes the host's format locale and resolves every xf again (the codes of the built-in numFmtIds follow the locale).
+    pub fn set_builtin_locale(&mut self, styles: &Styles, locale: Option<&FormatLocale>) {
+        self.builtin_loc = locale.cloned();
+        self.xfs.clear();
+        self.any_wrap = false;
+        self.sync(styles);
     }
 
     /// Resolves the xfs the XfPool added since the last call (and the number formats it added).
@@ -283,7 +301,7 @@ impl StyleTable {
             return c.clone();
         }
         let builtin = if id >= 0.0 && id.fract() == 0.0 && id < 4_294_967_296.0 {
-            builtin_format_code(uo_jsnum::conv::to_uint32(id), pt_br())
+            builtin_format_code(uo_jsnum::conv::to_uint32(id), self.builtin_loc.as_ref().unwrap_or_else(|| pt_br()))
         } else {
             None
         };

@@ -25,6 +25,8 @@ internal static unsafe partial class SheetNative
         public double NowSerial;
         public double Year;
         public ulong Seed;
+        public byte* HostLocale;
+        public nuint HostLocaleLen;
     }
 
     [LibraryImport(Library, EntryPoint = "uo_xlsx_open")]
@@ -38,6 +40,9 @@ internal static unsafe partial class SheetNative
 
     [LibraryImport(Library, EntryPoint = "uo_xlsx_is_legacy")]
     internal static partial int IsLegacy(WorkbookHandle workbook);
+
+    [LibraryImport(Library, EntryPoint = "uo_xlsx_set_host_locale")]
+    internal static partial int SetHostLocale(WorkbookHandle workbook, byte* lang, nuint langLen, byte* locale, nuint localeLen);
 
     [LibraryImport(Library, EntryPoint = "uo_xlsx_info")]
     internal static partial int Info(WorkbookHandle workbook, out BufferHandle info);

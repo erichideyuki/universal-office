@@ -13,6 +13,7 @@
 //! ([`StructSnap`]). 100 entries (`UNDO_LIMIT`) and a byte cap (T8: 64 MiB on wasm32, 256 MiB native; oldest first).
 
 mod cell;
+mod excel;
 mod history;
 mod ops;
 mod pkg;
@@ -32,6 +33,7 @@ use crate::book::{Book, ReadError, ReadLimits};
 use crate::grid::{
     CellCtx, FitEnv, FormulaLang, FormulaLocale, IdentityEnv, MeasureTable, Measurer, SheetGrid, StyleTable, fit_row_heights,
 };
+use crate::rules::SheetRules;
 use crate::save::{SaveError, SaveRequest, XfPool};
 
 /// Excel's last row (`MAX_ROWS` of the element).
@@ -102,9 +104,26 @@ pub struct View {
     has_arrays: Option<bool>,
 }
 
+/// The conventions of the host's culture (the .NET `CultureInfo`, or whatever a shell derives from its platform), the
+/// additive counterpart of the browser's C1 hook for a host that wants the display too: `values` drive the entry parsing
+/// and the engine, `format` the display (names, separators, the codes of the built-in numFmtIds), `list` the argument
+/// separator of the formulas.
+#[derive(Clone, Debug)]
+pub struct HostFormat {
+    /// The value conventions of the culture (`valueLocaleFor`).
+    pub values: uo_calc::locale::ValueLocale,
+    /// The format locale of the display.
+    pub format: uo_numfmt::FormatLocale,
+    /// The list separator (`,` or `;`; anything else, or the decimal itself, is the usual rule: `;` when the decimal is `,`).
+    pub list: Option<String>,
+}
+
 /// Options of a session.
 #[derive(Clone, Debug)]
 pub struct SessionOpts {
+    /// The host's culture for numbers and dates ([`HostFormat`]); `None`: the data-fidelity locale of the file (pt-BR display,
+    /// the language's own value conventions), as the browser build.
+    pub host_format: Option<HostFormat>,
     /// The `formula-locale` of the element (`pt-BR`, `en-US`, …).
     pub locale: String,
     /// The host clock (`NOW()`, the year of a date typed without one).
@@ -117,17 +136,21 @@ pub struct SessionOpts {
     pub history: HistoryLimits,
     /// Reader bounds.
     pub limits: ReadLimits,
+    /// The Excel-over-TS switches (default Excel; [`SheetRules::ts_strict`] for the TS replays).
+    pub rules: SheetRules,
 }
 
 impl Default for SessionOpts {
     fn default() -> Self {
         SessionOpts {
+            host_format: None,
             locale: "pt-BR".to_owned(),
             clock: Clock { now_serial: 45672.5 },
             year: 2025.0,
             file_name: "Pasta1.xlsx".to_owned(),
             history: HistoryLimits::default(),
             limits: ReadLimits::default(),
+            rules: SheetRules::default(),
         }
     }
 }
@@ -202,6 +225,8 @@ pub struct Session {
     pub styles: StyleTable,
     /// Formula language and region.
     pub locale: FormulaLocale,
+    /// The host's format locale of the display (`None`: pt-BR).
+    pub format: Option<uo_numfmt::FormatLocale>,
     /// The worksheets (TS views).
     pub views: Vec<View>,
     /// Selection.
@@ -229,6 +254,8 @@ pub struct Session {
     pub(crate) translator: std::cell::RefCell<uo_calc::i18n::Translator>,
     /// The internal errors of the engine seen so far (diagnostics).
     pub internal_errors: Vec<InternalError>,
+    /// A multi-cell write in progress under the Excel rules (one calculation at its end).
+    pub(crate) batch: Option<excel::CalcBatch>,
 }
 
 impl std::fmt::Debug for Session {
@@ -254,13 +281,14 @@ impl Session {
         random: RandomSource,
         measurer: Option<Box<dyn Measurer>>,
     ) -> Result<Self, SessionError> {
-        let book = Book::open_owned(bytes, opts.limits)?;
-        let locale = FormulaLocale::for_tag(&opts.locale, None, None);
+        let book = Book::open_owned_with_rules(bytes, opts.limits, opts.rules)?;
+        let (locale, format) = Self::locale_of(&opts);
         let mut s = Session {
             pool: XfPool::new(&book.styles),
-            styles: StyleTable::build(&book.styles),
+            styles: StyleTable::build_with(&book.styles, format.as_ref()),
             book,
             locale,
+            format,
             views: Vec::new(),
             sel: Selection::default(),
             dirty: false,
@@ -278,6 +306,7 @@ impl Session {
             opts,
             translator: std::cell::RefCell::new(uo_calc::i18n::Translator::new()),
             internal_errors: Vec::new(),
+            batch: None,
         };
         s.load()?;
         Ok(s)
@@ -285,15 +314,63 @@ impl Session {
 
     /// `newWorkbook()`: the blank workbook (one sheet, Normal font Aptos Narrow 11).
     pub fn new_blank(opts: SessionOpts, random: RandomSource) -> Result<Self, SessionError> {
-        let pt = FormulaLocale::for_tag(&opts.locale, None, None).lang == FormulaLang::PtBr;
+        let pt = Self::locale_of(&opts).0.lang == FormulaLang::PtBr;
         let bytes = pkg::blank_xlsx(if pt { "Planilha1" } else { "Sheet1" })?;
         Self::open_with(bytes, opts, random, None)
+    }
+
+    /// The formula language and the display locale of the options: the language of the tag (`pt*` is Portuguese, the rest English),
+    /// over the host's value conventions when it has any (the booleans, `General` and the format letters stay the language's:
+    /// the browser's `valueLocaleFor` of a region).
+    fn locale_of(opts: &SessionOpts) -> (FormulaLocale, Option<uo_numfmt::FormatLocale>) {
+        let mut l = FormulaLocale::for_tag(&opts.locale, None, None);
+        let Some(h) = opts.host_format.as_ref() else { return (l, None) };
+        let base = l.values.clone();
+        let decimal = h.values.decimal.as_js().to_string_lossy();
+        l.values = uo_calc::locale::ValueLocale {
+            true_text: base.true_text,
+            false_text: base.false_text,
+            general_name: base.general_name,
+            format_letters: base.format_letters,
+            r1c1: base.r1c1,
+            ..h.values.clone()
+        };
+        l.list = match h.list.as_deref() {
+            Some(x @ ("," | ";")) if x != decimal => x.to_owned(),
+            _ => if decimal == "," { ";" } else { "," }.to_owned(),
+        };
+        l.decimal = decimal;
+        l.region = h.values.id.to_string();
+        // the measured pt-BR table is the `PT_BR` object itself (the formatter compares it by identity, `[$-LCID]` codes included)
+        let format = (h.format != *uo_numfmt::pt_br()).then(|| h.format.clone());
+        (l, format)
+    }
+
+    /// Changes the language and the host's culture of an open workbook: the entry parsing, the display (names, separators, the
+    /// built-in numFmtIds), the formula texts and the engine follow; the file is not touched (the recalculation that follows marks
+    /// the sheets whose locale-dependent results, `TEXT` for one, change). The cell editor in progress is dropped.
+    pub fn set_host_format(&mut self, tag: &str, host: Option<HostFormat>) {
+        tag.clone_into(&mut self.opts.locale);
+        self.opts.host_format = host;
+        let (locale, format) = Self::locale_of(&self.opts);
+        self.locale = locale;
+        self.format = format;
+        self.editing = None;
+        self.styles.set_builtin_locale(&self.book.styles, self.format.as_ref());
+        self.translator = std::cell::RefCell::new(uo_calc::i18n::Translator::new());
+        if self.book.engine.take().is_some() {
+            self.recalculate();
+        }
+        for vi in 0..self.views.len() {
+            self.fit_rows(vi);
+        }
+        self.after_selection();
     }
 
     /// The `loadXlsx` steps after the package: sheets, views, fit, open-recalc, active sheet.
     fn load(&mut self) -> Result<(), SessionError> {
         self.book.load_all()?;
-        self.styles = StyleTable::build(&self.book.styles);
+        self.styles = StyleTable::build_with(&self.book.styles, self.format.as_ref());
         self.pool = XfPool::new(&self.book.styles);
         self.views.clear();
         for si in 0..self.book.workbook.sheets.len() {
@@ -381,20 +458,23 @@ impl Session {
     /// The `CellCtx` of a view (display of booleans/errors in the formula language).
     #[must_use]
     pub fn cell_ctx(&self, view: usize) -> CellCtx<'static> {
+        self.cell_ctx_in(view, None)
+    }
+
+    /// [`Session::cell_ctx`] displaying with a host format locale (`self.format`, which the caller holds apart from the session
+    /// so that a later borrow of the session's cells does not conflict).
+    #[must_use]
+    pub fn cell_ctx_in<'a>(&self, view: usize, locale: Option<&'a uo_numfmt::FormatLocale>) -> CellCtx<'a> {
         let ws = self.views.get(view).and_then(|v| self.book.sheets.get(v.sheet)).and_then(Option::as_ref);
-        CellCtx {
-            date1904: self.book.workbook.date1904,
-            show_zeros: !ws.is_some_and(|w| w.show_zeros_off),
-            lang: self.locale.lang,
-            locale: None,
-        }
+        CellCtx { date1904: self.book.workbook.date1904, show_zeros: !ws.is_some_and(|w| w.show_zeros_off), lang: self.locale.lang, locale }
     }
 
     /// `fitRowHeights(v)`: the auto-fit of the rows of a view (measures through the shell when needed).
     pub(crate) fn fit_rows(&mut self, vi: usize) {
         let Some(v) = self.views.get(vi) else { return };
         let si = v.sheet;
-        let ctx = self.cell_ctx(vi);
+        let format = self.format.clone();
+        let ctx = self.cell_ctx_in(vi, format.as_ref());
         for _ in 0..6 {
             let grid = &self.views[vi].grid;
             let mut env = FitEnv { fonts: &mut self.measure, env: &IdentityEnv, ctx };

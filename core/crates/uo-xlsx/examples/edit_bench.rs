@@ -3,12 +3,14 @@
 //!
 //! `cargo run -p uo-xlsx --features edit --release --example edit_bench -- sheet/samples/giant-1m.xlsx
 //!  core/target/sheet-cap/bench/calc-heavy-20000.xlsx` (`UO_EDITS` edits per series, default 20; `UO_BIG_OPS=1` adds Fill
-//! Down over 100,000 cells). Live bytes and the peak come from the counting allocator.
+//! Down over 100,000 cells; `UO_TS_RULES=1` runs the TS rules: a calculation per written cell). Live bytes and the peak come
+//! from the counting allocator.
 #![allow(clippy::unwrap_used, clippy::print_stdout, clippy::cast_precision_loss)]
 
 use std::time::Instant;
 
 use uo_calc::{Clock, RandomSource};
+use uo_xlsx::rules::SheetRules;
 use uo_xlsx::session::{FindOptions, Session, SessionOpts};
 
 fn live() -> i64 {
@@ -36,7 +38,9 @@ fn main() {
     for f in std::env::args().skip(1) {
         let bytes = std::fs::read(&f).unwrap();
         let live0 = live();
-        let opts = SessionOpts { clock: Clock { now_serial: 45672.5 }, ..SessionOpts::default() };
+        // `UO_TS_RULES=1`: the frozen TS behaviour (a calculation per written cell); default Excel (one per operation)
+        let rules = if std::env::var("UO_TS_RULES").is_ok_and(|v| v == "1") { SheetRules::ts_strict() } else { SheetRules::default() };
+        let opts = SessionOpts { clock: Clock { now_serial: 45672.5 }, rules, ..SessionOpts::default() };
         let (open, mut s) = ms(|| Session::open(&bytes, opts, RandomSource::seeded(1)).unwrap());
         s.recalculate();
         let live_open = live() - live0;

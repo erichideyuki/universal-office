@@ -13,6 +13,7 @@ use uo_calc::facet::{file_order, row_meta_lines, store_facet};
 use uo_testkit::{Capture, Replay};
 use uo_xlsx::book::{Book, ReadLimits};
 use uo_xlsx::read::facet;
+use uo_xlsx::rules::SheetRules;
 
 type Side = BTreeMap<String, BTreeMap<String, Vec<String>>>;
 
@@ -112,7 +113,7 @@ fn replay(name: &str, big: bool, t: &mut Totals) {
         let Some(bytes) = bytes_of(key) else { continue };
         rng_keys += 1;
         t.workbooks += 1;
-        let opened = Book::open(&bytes, ReadLimits::default());
+        let opened = Book::open_with_rules(&bytes, ReadLimits::default(), SheetRules::ts_strict());
         let want_read = rec.get("read").unwrap_or("ok");
         let mut book = match opened {
             Ok(b) => {

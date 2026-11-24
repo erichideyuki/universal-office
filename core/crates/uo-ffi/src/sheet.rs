@@ -11,9 +11,11 @@
 //! - every call runs on its own thread of [`crate::CONVERSION_STACK_BYTES`] (formula parsing and evaluation recurse);
 //! - **sheets** are the worksheets with a part (a chart sheet is not listed), 0-based, in workbook order; rows and columns are
 //!   1-based as in Excel (`A1` = column 1, row 1);
-//! - **the language** (`pt-BR`, `en-US`, … the `formula-locale` of the element) is chosen at open: it is the language of the
-//!   formulas and function names the entry parses and the formula texts read back, of the booleans and the errors shown. The
-//!   number and date DISPLAY follows the data-fidelity locale of the core (pt-BR), whatever the language;
+//! - **the language** (`pt-BR`, `en-US`, … the `formula-locale` of the element) is the language of the formulas and function
+//!   names the entry parses and the formula texts read back, of the booleans and the errors shown; **the host locale** (the
+//!   `host_locale` blob of the options, [`crate::sheet_locale`]; [`uo_xlsx_set_host_locale`] changes both later) is the culture
+//!   numbers and dates are parsed and DISPLAYED with (separators, date order, names, the built-in numFmtIds). Without a host
+//!   locale the display is the data-fidelity locale of the core (pt-BR), whatever the language;
 //! - **trust**: [`XLSX_TRUSTED`] of the options picks the limits of the read (untrusted: the declared inflated size of each
 //!   part is held to 256 MiB and the total to 512 MiB before anything is inflated, and the reader's bounds are those of the
 //!   browser build);
@@ -91,7 +93,13 @@ pub struct UoXlsxOptions {
     pub year: f64,
     /// Seed of `RAND`/`RANDBETWEEN` (0 is read as 1).
     pub seed: u64,
+    /// Size 64 and over: the host locale blob ([`crate::sheet_locale`], version 1); null / empty = none (the pt-BR display).
+    pub host_locale: *const u8,
+    pub host_locale_len: usize,
 }
+
+/// `sizeof(UoXlsxOptions)` before the host locale: a smaller struct is read without it, one under this is refused.
+const OPTIONS_BASE_SIZE: usize = std::mem::offset_of!(UoXlsxOptions, host_locale);
 
 /// A session crossing from the worker thread that built it to the handle.
 struct Built(Session);
@@ -270,7 +278,7 @@ struct Opts {
 fn options(o: *const UoXlsxOptions) -> Result<Opts, JobError> {
     // SAFETY: the caller guarantees `o` is null or a valid options struct.
     let Some(o) = (unsafe { o.as_ref() }) else { return Err(JobError::Argument("options")) };
-    if (o.size as usize) < size_of::<UoXlsxOptions>() {
+    if (o.size as usize) < OPTIONS_BASE_SIZE {
         return Err(JobError::Argument("options size"));
     }
     // SAFETY: the caller guarantees the language string.
@@ -283,7 +291,15 @@ fn options(o: *const UoXlsxOptions) -> Result<Opts, JobError> {
         return Err(JobError::Argument("clock"));
     }
     let trusted = o.flags & XLSX_TRUSTED != 0;
+    let host_format = if (o.size as usize) >= size_of::<UoXlsxOptions>() {
+        // SAFETY: the caller guarantees the blob (the struct is big enough to carry it).
+        let blob = unsafe { bytes_in(o.host_locale, o.host_locale_len) }.ok_or(JobError::Argument("host_locale"))?;
+        host_locale(blob)?
+    } else {
+        None
+    };
     let session = SessionOpts {
+        host_format,
         locale: if lang.is_empty() { "pt-BR".to_owned() } else { lang.to_owned() },
         clock: Clock { now_serial: o.now_serial },
         year: o.year,
@@ -291,6 +307,14 @@ fn options(o: *const UoXlsxOptions) -> Result<Opts, JobError> {
         ..SessionOpts::default()
     };
     Ok(Opts { trusted, session, seed: o.seed.max(1) })
+}
+
+/// The host culture of a blob: none for an empty one, a refusal (argument) for a hostile or unknown one.
+fn host_locale(blob: &[u8]) -> Result<Option<uo_xlsx::session::HostFormat>, JobError> {
+    if blob.is_empty() {
+        return Ok(None);
+    }
+    crate::sheet_locale::parse(blob).map(Some).map_err(JobError::Argument)
 }
 
 fn open_session(bytes: &[u8], o: Opts) -> Result<(Built, bool), JobError> {
@@ -556,6 +580,43 @@ pub unsafe extern "C" fn uo_xlsx_info(w: *const UoWorkbook, out: *mut *mut UoBuf
     })
 }
 
+/// Changes the language and the host culture of an open workbook (see the module documentation): the entry parsing, the display
+/// and the formula texts follow, the engine is rebuilt and recalculated when it exists. `lang` empty = `pt-BR`; an empty blob =
+/// no host locale (the pt-BR display). The cell editor in progress is dropped; the workbook is not marked dirty.
+///
+/// # Safety
+/// `w` must be null or a live workbook; `lang` / `locale` must point to their `len` readable bytes (read during the call).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_xlsx_set_host_locale(
+    w: *const UoWorkbook,
+    lang: *const u8,
+    lang_len: usize,
+    locale: *const u8,
+    locale_len: usize,
+) -> i32 {
+    guard(|| {
+        let lang = match text_in(lang, lang_len, "lang") {
+            Ok(l) if l.len() <= 64 => l,
+            Ok(_) => return fail(&JobError::Argument("lang")),
+            Err(e) => return fail(&e),
+        };
+        // SAFETY: the caller guarantees the blob.
+        let Some(blob) = (unsafe { bytes_in(locale, locale_len) }) else { return fail(&JobError::Argument("host_locale")) };
+        let host = match host_locale(blob) {
+            Ok(h) => h,
+            Err(e) => return fail(&e),
+        };
+        let tag = if lang.is_empty() { "pt-BR" } else { lang };
+        match with_session!(w, |s| {
+            s.set_host_format(tag, host);
+            Ok(())
+        }) {
+            Ok(()) => code::OK,
+            Err(status) => status,
+        }
+    })
+}
+
 // ───────────────────────────── read ─────────────────────────────
 
 /// The value of a cell of the store (a shared string decoded on demand), as the entry's text and kind.
@@ -574,10 +635,10 @@ fn read_value(s: &mut Session, ix: SheetIx, row0: u32, col0: u32) -> Scalar {
 }
 
 /// `formatCell(cell).text`: the displayed text in a column wide enough (no `####`).
-fn display_of(s: &mut Session, vi: usize, ix: SheetIx, row0: u32, col0: u32) -> String {
+fn display_of(s: &mut Session, vi: usize, ix: SheetIx, row0: u32, col0: u32, format: Option<&uo_numfmt::FormatLocale>) -> String {
     let xf = s.book.store.style_at(ix, row0, col0);
     let code16: Vec<u16> = s.styles.xf(xf).code16.to_vec();
-    let ctx = s.cell_ctx(vi);
+    let ctx = s.cell_ctx_in(vi, format);
     for _ in 0..2 {
         let Some(cell) = s.book.store.get(ix, row0, col0) else { return String::new() };
         let mut scratch = Vec::new();
@@ -632,6 +693,7 @@ fn read_range(s: &mut Session, sheet: u32, r: Rect, flags: u32, cancel: Option<&
         ));
     }
     let lang = s.cell_ctx(vi).lang;
+    let format = s.format.clone();
     let mut w = Wire(Vec::with_capacity(cells.len().saturating_mul(48).saturating_add(8)));
     w.u32(u32::try_from(cells.len()).unwrap_or(u32::MAX));
     for (n, &(row0, col0)) in cells.iter().enumerate() {
@@ -647,7 +709,7 @@ fn read_range(s: &mut Session, sheet: u32, r: Rect, flags: u32, cancel: Option<&
             Scalar::Str(StrRef::Pooled(id)) => (2, 0.0, utf16(&s.book.store.strings.get(*id).to_utf16())),
             Scalar::Str(_) => (2, 0.0, String::new()),
         };
-        let display = display_of(s, vi, ix, row0, col0);
+        let display = display_of(s, vi, ix, row0, col0, format.as_ref());
         let (mut fbits, mut local, mut canon) = (0u8, String::new(), String::new());
         if flags & READ_FORMULAS != 0 {
             let bar = s.bar_text(vi, col0 + 1, row0 + 1);

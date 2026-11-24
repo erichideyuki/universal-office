@@ -18,6 +18,7 @@ use uo_calc::engine::EngineOptions;
 use uo_calc::{Clock, JsString, RandomSource, ValueLocale};
 use uo_testkit::{Capture, Replay};
 use uo_xlsx::book::{Book, ReadLimits};
+use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::engine::open_recalc;
 use uo_xlsx::save::{SaveRequest, save};
 
@@ -139,7 +140,7 @@ fn engine_opts() -> EngineOptions {
 
 /// Opens as the component does: load, open-recalc; returns the book and the dirty sheets (the ones the calc wrote).
 fn open_like_component(key: &str, rnd_facet: Option<&str>, bytes: &[u8]) -> Option<(Book, Vec<usize>, RandomSource, String)> {
-    let mut book = Book::open(bytes, ReadLimits::default()).ok()?;
+    let mut book = Book::open_with_rules(bytes, ReadLimits::default(), SheetRules::ts_strict()).ok()?;
     book.load_all().ok()?;
     let mut rnd = random_for(key, rnd_facet);
     let (plan, changes) = open_recalc(&mut book, &engine_opts(), Clock { now_serial: 45672.5 }, &mut rnd).ok()?;

@@ -11,6 +11,7 @@ use uo_opc::package::{CaseFold, OpenOptions};
 use uo_opc::zip::{WriteOptions, write};
 use uo_opc::{Limits, Package};
 use uo_xlsx::book::{Book, ReadError, ReadLimits};
+use uo_xlsx::rules::SheetRules;
 
 const WB: &str = r#"<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S" sheetId="1" r:id="rId1"/></sheets></workbook>"#;
 const RELS: &str = r#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>"#;
@@ -23,7 +24,11 @@ fn pkg(parts: &[(&str, &[u8])], level: u8, limits: &Limits) -> Package {
 }
 
 fn book_of(sheet: &str) -> Result<Book, ReadError> {
-    Book::from_package(pkg(&[("xl/worksheets/sheet1.xml", sheet.as_bytes())], 6, &Limits::NATIVE), ReadLimits::default())
+    Book::from_package_with_rules(
+        pkg(&[("xl/worksheets/sheet1.xml", sheet.as_bytes())], 6, &Limits::NATIVE),
+        ReadLimits::default(),
+        SheetRules::ts_strict(),
+    )
 }
 
 fn text_at(b: &Book, r: u32, c: u32) -> Option<String> {

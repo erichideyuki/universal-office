@@ -26,6 +26,8 @@ mod writer;
 
 #[cfg(feature = "read")]
 pub mod book;
+#[cfg(feature = "read")]
+pub mod rules;
 #[cfg(feature = "grid")]
 pub mod grid;
 /// The viewport display list of the Sheet viewer (frontier C4).

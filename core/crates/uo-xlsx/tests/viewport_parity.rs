@@ -15,6 +15,7 @@ use uo_testkit::{Capture, Replay};
 use uo_xlsx::book::{Book, ReadLimits};
 use uo_xlsx::grid::cf::CfClock;
 use uo_xlsx::grid::{FontDesc, IdentityEnv, Measurer, ViewportRequest};
+use uo_xlsx::rules::SheetRules;
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
 const CLOCK: CfClock = CfClock { year: 2025.0, month: 1.0, day: 15.0, seconds: 43_200.0 };
@@ -199,7 +200,7 @@ fn run(cap_path: &Path, lines_dir: Option<PathBuf>) -> (Totals, String) {
         t.workbooks += 1;
         rep.skip(&key, "open");
         rep.skip(&key, "stacks");
-        let mut book = Book::open(&raw, ReadLimits::default()).unwrap();
+        let mut book = Book::open_with_rules(&raw, ReadLimits::default(), SheetRules::ts_strict()).unwrap();
         book.load_all().unwrap();
         let mut viewer = Viewer::new(&book, 1, CLOCK);
         viewer.set_rules(uo_dml_render::SlidesRules::ts_strict());

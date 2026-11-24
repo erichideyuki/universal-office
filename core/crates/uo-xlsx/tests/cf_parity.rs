@@ -17,6 +17,7 @@ use uo_xlsx::grid::cf::formula::{CfCells, FCtx, SheetNames, SheetSel, eval_formu
 use uo_xlsx::grid::cf::value::FScalar;
 use uo_xlsx::grid::cf::*;
 use uo_xlsx::read::facet::{Obj, fill, jnum, js_json};
+use uo_xlsx::rules::SheetRules;
 
 type Side = BTreeMap<String, BTreeMap<String, Vec<String>>>;
 
@@ -191,7 +192,7 @@ fn replay_workbooks(r: &mut Run, bytes_of: &dyn Fn(&str) -> Option<Vec<u8>>, t: 
         }
         r.rep.check(&key, "open", "ok");
         t.workbooks += 1;
-        let mut book = Book::open(&bytes, ReadLimits::default()).unwrap();
+        let mut book = Book::open_with_rules(&bytes, ReadLimits::default(), SheetRules::ts_strict()).unwrap();
         book.load_all().unwrap();
         let views: Vec<usize> = (0..book.workbook.sheets.len()).filter(|&i| book.workbook.sheets[i].target.is_some()).collect();
         let any = views.iter().any(|&si| book.sheets[si].as_ref().is_some_and(|w| !w.cond_formats.is_empty()));

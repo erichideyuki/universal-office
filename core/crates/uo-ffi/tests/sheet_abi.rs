@@ -17,7 +17,7 @@ use uo_ffi::sheet::{
     CLEAR_CONTENTS, MERGE_ALLOW_DATA_LOSS, MERGE_CELLS, READ_FORMULAS, READ_STYLES, UoWorkbook, UoXlsxOptions, XLSX_TRUSTED,
     uo_xls_to_xlsx, uo_xlsx_add_sheet, uo_xlsx_clear, uo_xlsx_free, uo_xlsx_info, uo_xlsx_is_legacy, uo_xlsx_mark_saved, uo_xlsx_merge,
     uo_xlsx_new, uo_xlsx_open, uo_xlsx_read_range, uo_xlsx_recalculate, uo_xlsx_redo, uo_xlsx_save, uo_xlsx_set_cell_text,
-    uo_xlsx_set_number_format, uo_xlsx_undo, uo_xlsx_unmerge,
+    uo_xlsx_set_host_locale, uo_xlsx_set_number_format, uo_xlsx_undo, uo_xlsx_unmerge,
 };
 use uo_ffi::{UoBuf, uo_buf_free, uo_buf_len, uo_buf_ptr, uo_cancel_free, uo_cancel_new, uo_cancel_raise};
 
@@ -85,6 +85,8 @@ fn opts(flags: u32, lang: &str) -> UoXlsxOptions {
         now_serial: NOW,
         year: YEAR,
         seed: SEED,
+        host_locale: std::ptr::null(),
+        host_locale_len: 0,
     }
 }
 
@@ -835,4 +837,441 @@ fn m1_every_export_leaves_nothing_ok_refused_or_cancelled() {
         drop(take(unsafe { uo_xls_to_xlsx(xls.as_ptr(), xls.len(), &raw const o, &raw mut out) }, out));
     });
     println!("M1: sheet exports {allocated} B allocated, 0 B left");
+}
+
+// ───────────────────────────── the host culture ─────────────────────────────
+
+/// A host-locale blob, version 1 (the layout of `uo_ffi::sheet_locale`).
+struct Culture {
+    strs: [&'static str; 11],
+    codes: [u8; 4],
+    names: Vec<&'static str>,
+}
+
+impl Culture {
+    fn blob(&self) -> Vec<u8> {
+        let mut b = 1u32.to_le_bytes().to_vec();
+        let mut put = |s: &str| {
+            b.extend_from_slice(&u32::try_from(s.len()).unwrap().to_le_bytes());
+            b.extend_from_slice(s.as_bytes());
+        };
+        for s in self.strs {
+            put(s);
+        }
+        let mut b2 = b;
+        b2.extend_from_slice(&self.codes);
+        for n in &self.names {
+            b2.extend_from_slice(&u32::try_from(n.len()).unwrap().to_le_bytes());
+            b2.extend_from_slice(n.as_bytes());
+        }
+        b2
+    }
+}
+
+/// `CultureInfo("pt-BR")` of .NET (ICU): the measured pt-BR table is chosen by id.
+fn pt_br() -> Culture {
+    Culture {
+        strs: ["pt-BR", ",", ".", "/", ":", "AM", "PM", "dd/MM/yyyy", "HH:mm", "R$", ";"],
+        codes: [1, 2, 9, 1],
+        names: [
+            "janeiro",
+            "fevereiro",
+            "mar\u{e7}o",
+            "abril",
+            "maio",
+            "junho",
+            "julho",
+            "agosto",
+            "setembro",
+            "outubro",
+            "novembro",
+            "dezembro",
+            "jan",
+            "fev",
+            "mar",
+            "abr",
+            "mai",
+            "jun",
+            "jul",
+            "ago",
+            "set",
+            "out",
+            "nov",
+            "dez",
+            "domingo",
+            "segunda-feira",
+            "ter\u{e7}a-feira",
+            "quarta-feira",
+            "quinta-feira",
+            "sexta-feira",
+            "s\u{e1}bado",
+            "dom",
+            "seg",
+            "ter",
+            "qua",
+            "qui",
+            "sex",
+            "s\u{e1}b",
+        ]
+        .to_vec(),
+    }
+}
+
+fn en_us() -> Culture {
+    Culture {
+        strs: ["en-US", ".", ",", "/", ":", "AM", "PM", "M/d/yyyy", "h:mm tt", "$", ","],
+        codes: [0, 0, 0, 0],
+        names: [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+        ]
+        .to_vec(),
+    }
+}
+
+fn de_de() -> Culture {
+    Culture {
+        strs: ["de-DE", ",", ".", ".", ":", "", "", "dd.MM.yyyy", "HH:mm", "\u{20ac}", ";"],
+        codes: [1, 3, 8, 1],
+        names: [
+            "Januar",
+            "Februar",
+            "M\u{e4}rz",
+            "April",
+            "Mai",
+            "Juni",
+            "Juli",
+            "August",
+            "September",
+            "Oktober",
+            "November",
+            "Dezember",
+            "Jan",
+            "Feb",
+            "M\u{e4}r",
+            "Apr",
+            "Mai",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Okt",
+            "Nov",
+            "Dez",
+            "Sonntag",
+            "Montag",
+            "Dienstag",
+            "Mittwoch",
+            "Donnerstag",
+            "Freitag",
+            "Samstag",
+            "So",
+            "Mo",
+            "Di",
+            "Mi",
+            "Do",
+            "Fr",
+            "Sa",
+        ]
+        .to_vec(),
+    }
+}
+
+/// A blank workbook in a language with a host culture (`None`: no host locale).
+fn new_with(lang: &str, blob: Option<&[u8]>) -> *mut UoWorkbook {
+    let mut o = opts(0, lang);
+    if let Some(b) = blob {
+        o.host_locale = b.as_ptr();
+        o.host_locale_len = b.len();
+    }
+    let mut w: *mut UoWorkbook = std::ptr::null_mut();
+    // SAFETY: valid options (the blob outlives the call), writable output.
+    let s = unsafe { uo_xlsx_new(&raw const o, &raw mut w) };
+    assert_eq!(s, code::OK, "new with a host culture");
+    w
+}
+
+fn set_locale(w: *const UoWorkbook, lang: &str, blob: &[u8]) -> Result<(), i32> {
+    // SAFETY: a live workbook; readable text and blob.
+    let s = unsafe { uo_xlsx_set_host_locale(w, lang.as_ptr(), lang.len(), blob.as_ptr(), blob.len()) };
+    if s == code::OK { Ok(()) } else { Err(last_error(s)) }
+}
+
+/// `(row, col, display)` of the cells of a range read without formulas or styles.
+fn displays(w: *const UoWorkbook, c2: u32, r2: u32) -> Vec<(u32, u32, String)> {
+    let buf = read(w, 0, 1, 1, c2, r2, 0).unwrap();
+    let mut r = Rd(&buf, 0);
+    let n = r.u32();
+    (0..n)
+        .map(|_| {
+            let (row, col) = (r.u32(), r.u32());
+            r.u8();
+            r.u8();
+            r.u32();
+            r.u32();
+            r.str();
+            (row, col, r.str().unwrap())
+        })
+        .collect()
+}
+
+fn display_at(w: *const UoWorkbook, col: u32, row: u32) -> String {
+    displays(w, col, row).into_iter().find(|(r, c, _)| *r == row && *c == col).map(|x| x.2).unwrap_or_default()
+}
+
+fn format_range(w: *const UoWorkbook, c: u32, r: u32, code: &str) {
+    // SAFETY: a live workbook, readable text.
+    assert_eq!(unsafe { uo_xlsx_set_number_format(w, 0, c, r, c, r, code.as_ptr(), code.len()) }, code::OK);
+}
+
+/// The same entries typed in each culture show the culture's numbers and dates; the built-in date format (id 14, what a typed
+/// date takes) is the culture's short date.
+#[test]
+fn a_host_culture_decides_the_display_and_the_entry_parsing() {
+    let _s = serial();
+    // (language, culture, number typed, date typed, number shown, date shown)
+    let cases: [(&str, Culture, &str, &str, &str, &str); 3] = [
+        ("pt-BR", pt_br(), "1234,5", "15/01/2025", "1.234,50", "15/01/2025"),
+        ("en-US", en_us(), "1234.5", "1/15/2025", "1,234.50", "1/15/2025"),
+        ("de-DE", de_de(), "1234,5", "15/01/2025", "1.234,50", "15.01.2025"),
+    ];
+    for (lang, culture, number, date, shown_number, shown_date) in cases {
+        let blob = culture.blob();
+        let w = new_with(lang, Some(&blob));
+        assert_eq!(set_text(w, 0, 1, 1, number).unwrap()[0], 1, "{lang}: the number was refused");
+        format_range(w, 1, 1, "#,##0.00");
+        assert_eq!(set_text(w, 0, 1, 2, date).unwrap()[0], 1, "{lang}: the date was refused");
+        assert_eq!(display_at(w, 1, 1), shown_number, "{lang}: number");
+        assert_eq!(display_at(w, 1, 2), shown_date, "{lang}: date");
+        // SAFETY: released once.
+        unsafe { uo_xlsx_free(w) };
+    }
+    // the language and the culture are independent: Portuguese formulas over the US separators
+    let blob = en_us().blob();
+    let w = new_with("pt-BR", Some(&blob));
+    assert_eq!(set_text(w, 0, 1, 1, "=SOMA(1.5,2)").unwrap()[0], 1);
+    assert_eq!(display_at(w, 1, 1), "3.5");
+    // SAFETY: released once.
+    unsafe { uo_xlsx_free(w) };
+    // no host culture: the data-fidelity display (pt-BR) whatever the language, as before
+    let w = new_with("en-US", None);
+    assert_eq!(set_text(w, 0, 1, 1, "1234.5").unwrap()[0], 1);
+    format_range(w, 1, 1, "#,##0.00");
+    assert_eq!(display_at(w, 1, 1), "1.234,50");
+    // SAFETY: released once.
+    unsafe { uo_xlsx_free(w) };
+}
+
+/// A culture outside the measured two builds its built-ins from the patterns: month names, the date order, 24 h time, the
+/// currency pattern and the negative currency.
+#[test]
+fn a_derived_culture_formats_dates_times_and_currency_with_its_patterns() {
+    let _s = serial();
+    let blob = de_de().blob();
+    let w = new_with("de-DE", Some(&blob));
+    assert_eq!(set_text(w, 0, 1, 1, "15/01/2025").unwrap()[0], 1);
+    format_range(w, 1, 1, "d mmmm yyyy");
+    assert_eq!(display_at(w, 1, 1), "15 Januar 2025");
+    format_range(w, 1, 1, "dddd");
+    assert_eq!(display_at(w, 1, 1), "Mittwoch");
+    assert_eq!(set_text(w, 0, 2, 1, "-1234,5").unwrap()[0], 1);
+    format_range(w, 2, 1, "#,##0.00\" \u{20ac}\"");
+    assert_eq!(display_at(w, 2, 1), "-1.234,50 \u{20ac}");
+    // SAFETY: released once.
+    unsafe { uo_xlsx_free(w) };
+}
+
+/// The setter changes the display, the entry parsing, the language of the formula texts and keeps the values.
+#[test]
+fn the_host_culture_can_change_after_the_open() {
+    let _s = serial();
+    let (pt, en) = (pt_br().blob(), en_us().blob());
+    let w = new_with("pt-BR", Some(&pt));
+    set_text(w, 0, 1, 1, "1234,5").unwrap();
+    format_range(w, 1, 1, "#,##0.00");
+    set_text(w, 0, 1, 2, "15/01/2025").unwrap();
+    set_text(w, 0, 1, 3, "=SOMA(A1;1)").unwrap();
+    assert_eq!(display_at(w, 1, 1), "1.234,50");
+    assert_eq!(display_at(w, 1, 2), "15/01/2025");
+    assert_eq!(display_at(w, 1, 3), "1.235,50");
+    set_locale(w, "en-US", &en).unwrap();
+    assert_eq!(display_at(w, 1, 1), "1,234.50");
+    assert_eq!(display_at(w, 1, 2), "1/15/2025");
+    assert_eq!(display_at(w, 1, 3), "1,235.50");
+    let formulas = String::from_utf8_lossy(&read(w, 0, 1, 3, 1, 3, READ_FORMULAS).unwrap()).into_owned();
+    assert!(formulas.contains("=SUM(A1,1)"), "the formula in the new language: {formulas}");
+    // the entry follows
+    assert_eq!(set_text(w, 0, 2, 1, "2,000.5").unwrap()[0], 1);
+    assert_eq!(display_at(w, 2, 1), "2,000.50");
+    // back to the data-fidelity display (an empty blob), then to Portuguese; the setter does not dirty a saved workbook
+    // SAFETY: a live workbook.
+    assert_eq!(unsafe { uo_xlsx_mark_saved(w) }, code::OK);
+    set_locale(w, "pt-BR", &[]).unwrap();
+    assert_eq!(display_at(w, 1, 1), "1.234,50");
+    set_locale(w, "pt-BR", &pt).unwrap();
+    assert_eq!(display_at(w, 1, 3), "1.235,50");
+    assert_eq!(info(w)[9], 0, "the setter dirtied the workbook");
+    // SAFETY: released once.
+    unsafe { uo_xlsx_free(w) };
+}
+
+/// The blob is versioned and hostile bytes are refused, as an argument error, without touching the workbook.
+#[test]
+fn a_host_locale_blob_is_versioned_and_hostile_values_are_refused() {
+    let _s = serial();
+    let good = de_de().blob();
+    let w = new_with("pt-BR", None);
+    set_text(w, 0, 1, 1, "1234,5").unwrap();
+    format_range(w, 1, 1, "#,##0.00");
+    assert!(set_locale(w, "pt-BR", &good).is_ok());
+    let bad = |b: &[u8]| set_locale(w, "pt-BR", b);
+    // every truncation, an unknown version, trailing bytes, a length that overruns, noise
+    for n in (1..good.len()).step_by(7) {
+        assert_eq!(bad(&good[..n]), Err(code::ARGUMENT), "truncated at {n}");
+    }
+    let mut v2 = good.clone();
+    v2[0] = 2;
+    assert_eq!(bad(&v2), Err(code::ARGUMENT));
+    let mut v0 = good.clone();
+    v0[0] = 0;
+    assert_eq!(bad(&v0), Err(code::ARGUMENT));
+    let mut extra = good.clone();
+    extra.push(0);
+    assert_eq!(bad(&extra), Err(code::ARGUMENT));
+    let mut overrun = good.clone();
+    overrun[4..8].copy_from_slice(&u32::MAX.to_le_bytes());
+    assert_eq!(bad(&overrun), Err(code::ARGUMENT));
+    assert_eq!(bad(&vec![0xAA; 20_000]), Err(code::ARGUMENT), "over 16 KiB");
+    assert_eq!(bad(&[0xFF; 64]), Err(code::ARGUMENT));
+    // an out-of-range pattern code, a decimal equal to the group, a digit as the decimal, an empty decimal, a control character
+    let strs = |f: &dyn Fn(&mut Culture)| {
+        let mut c = de_de();
+        f(&mut c);
+        c.blob()
+    };
+    assert_eq!(bad(&strs(&|c| c.codes[0] = 3)), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.codes[1] = 4)), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.codes[2] = 16)), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.codes[3] = 5)), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.strs[2] = ",")), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.strs[1] = "5")), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.strs[1] = "")), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.strs[0] = "")), Err(code::ARGUMENT));
+    assert_eq!(bad(&strs(&|c| c.strs[10] = "\u{0}")), Err(code::ARGUMENT));
+    assert_eq!(
+        bad(&strs(&|c| c.names[0] = "a-name-that-is-far-too-long-for-a-month-a-name-that-is-far-too-long-for-a-month")),
+        Err(code::ARGUMENT)
+    );
+    // a refusal leaves the previous culture in force
+    assert_eq!(display_at(w, 1, 1), "1.234,50");
+    // a language over 64 bytes, a null blob with a length, a null handle
+    let long = "x".repeat(65);
+    // SAFETY: a live workbook; the documented refusals.
+    unsafe {
+        assert_eq!(uo_xlsx_set_host_locale(w, long.as_ptr(), long.len(), good.as_ptr(), good.len()), code::ARGUMENT);
+        assert_eq!(uo_xlsx_set_host_locale(w, b"pt-BR".as_ptr(), 5, std::ptr::null(), 3), code::ARGUMENT);
+        assert_eq!(uo_xlsx_set_host_locale(std::ptr::null(), b"pt-BR".as_ptr(), 5, good.as_ptr(), good.len()), code::ARGUMENT);
+    }
+    uo_last_error_clear();
+    // opening with a bad blob is refused and leaves no handle; a smaller options struct (no host fields) still opens
+    let mut o = opts(0, "pt-BR");
+    o.host_locale = good.as_ptr();
+    o.host_locale_len = 10;
+    let mut nw: *mut UoWorkbook = std::ptr::null_mut();
+    // SAFETY: valid options, writable output.
+    assert_eq!(unsafe { uo_xlsx_new(&raw const o, &raw mut nw) }, code::ARGUMENT);
+    assert!(nw.is_null());
+    uo_last_error_clear();
+    let mut old = opts(0, "pt-BR");
+    old.size = u32::try_from(std::mem::offset_of!(UoXlsxOptions, host_locale)).unwrap();
+    old.host_locale = good.as_ptr();
+    old.host_locale_len = 10; // ignored: the struct is the old one
+    // SAFETY: valid options, writable output.
+    assert_eq!(unsafe { uo_xlsx_new(&raw const old, &raw mut nw) }, code::OK);
+    // SAFETY: released once each.
+    unsafe {
+        uo_xlsx_free(nw);
+        uo_xlsx_free(w);
+    }
+}
+
+fn open_with(data: &[u8], lang: &str, blob: &[u8]) -> *mut UoWorkbook {
+    let mut o = opts(0, lang);
+    o.host_locale = blob.as_ptr();
+    o.host_locale_len = blob.len();
+    let mut w: *mut UoWorkbook = std::ptr::null_mut();
+    // SAFETY: readable data, valid options (the blob outlives the call), writable output.
+    let s = unsafe { uo_xlsx_open(data.as_ptr(), data.len(), &raw const o, std::ptr::null(), &raw mut w) };
+    assert_eq!(s, code::OK);
+    w
+}
+
+/// The pt-BR culture is the measured table: reading, saving and the edit script give the bytes of an open without a host culture.
+#[test]
+fn the_pt_br_host_culture_is_the_data_fidelity_display() {
+    let _s = serial();
+    let blob = pt_br().blob();
+    let mut differ = Vec::new();
+    for (key, path) in fixtures().into_iter().take(49) {
+        let data = std::fs::read(path).unwrap();
+        let Ok(plain) = open(&data, 0, "pt-BR") else { continue };
+        let host = open_with(&data, "pt-BR", &blob);
+        if dump(plain) != dump(host) {
+            differ.push(format!("{key}: read"));
+        }
+        if save(plain).unwrap() != save(host).unwrap() {
+            differ.push(format!("{key}: save"));
+        }
+        // SAFETY: released once each.
+        unsafe {
+            uo_xlsx_free(plain);
+            uo_xlsx_free(host);
+        }
+        let (plain, host) = (open(&data, 0, "pt-BR").unwrap(), open_with(&data, "pt-BR", &blob));
+        if !sheets_of(&info(plain)).is_empty() && edit_script(plain) != edit_script(host) {
+            differ.push(format!("{key}: edit"));
+        }
+        // SAFETY: released once each.
+        unsafe {
+            uo_xlsx_free(plain);
+            uo_xlsx_free(host);
+        }
+    }
+    assert!(differ.is_empty(), "{} differ: {:?}", differ.len(), &differ[..differ.len().min(8)]);
 }

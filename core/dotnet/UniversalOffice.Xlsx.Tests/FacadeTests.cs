@@ -19,8 +19,8 @@ internal static class Fixtures
     internal static readonly string Repo = Path.GetFullPath(Path.Combine(Core, ".."));
 
     /// <summary>The clock and seed of the native digests (uo-ffi tests/sheet_abi.rs: NOW, YEAR, SEED).</summary>
-    internal static XlsxOpenOptions Opts(string lang = "pt-BR", bool trusted = false) =>
-        new() { Language = lang, Trusted = trusted, Now = DateTime.FromOADate(45672.5), RandomSeed = 1 };
+    internal static XlsxOpenOptions Opts(string lang = "pt-BR", bool trusted = false, string? culture = null) =>
+        new() { Language = lang, Culture = System.Globalization.CultureInfo.GetCultureInfo(culture ?? lang), Trusted = trusted, Now = DateTime.FromOADate(45672.5), RandomSeed = 1 };
 
     internal static byte[] Read(string repoRelative) => File.ReadAllBytes(Path.Combine(Repo, repoRelative.Replace('/', Path.DirectorySeparatorChar)));
 
@@ -197,7 +197,7 @@ public class ParityTests(ITestOutputHelper log)
         }
         log.WriteLine($"{all.Count} workbooks ({checkedBooks} opened), read + save + edit digests: {all.Count * 3 - bad.Count} of {all.Count * 3} equal to the Rust native output");
         Assert.True(all.Count >= 40, $"{all.Count} workbooks in the digest file");
-        Assert.Empty(bad);
+        Assert.True(bad.Count == 0, $"{bad.Count} differ, first: {string.Join(" | ", bad.Take(4))}");
     }
 }
 

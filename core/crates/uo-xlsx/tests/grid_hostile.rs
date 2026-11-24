@@ -131,6 +131,7 @@ fn typed_text_never_panics() {
             year: 2025.0,
             names: &names,
             in_table: if k % 7 == 0 { Some("Tabela1") } else { None },
+            host_date_sep: k % 3 == 0,
         };
         let e = parse_entry(&s, &ctx, &CanonicalSyntax);
         if let Entry::Value { value: EntryValue::Number(v), .. } = &e {
