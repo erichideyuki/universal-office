@@ -84,6 +84,12 @@ pub struct ParseOptions<'a> {
     pub row: u32,
     /// The formula's column.
     pub col: u32,
+    /// The frozen TS's structured-reference split (`parseTableSpec`): its separator marker `:` is the same string as a
+    /// bracketed column named `:`, so that column is read as a separator and dropped — `Tbl[[:]]` is the table's data,
+    /// `Tbl[[#Data],[:]]` its `#Data`, `Tbl[[A]:[:]]` column `A` alone, `Tbl[[:]:[B]]` column `B`. Excel (measured,
+    /// `tools/excel-structref.ps1`, `tests/oracle/excel-structref.jsonl`) reads the column `:` in all of them; off (the
+    /// default) is Excel. On only for the A2 replays of the TS captures.
+    pub ts_table_colon: bool,
 }
 
 const ERROR_CODES: [(&str, ErrorCode); 16] = [
@@ -909,7 +915,7 @@ impl Lexer<'_, '_> {
         if depth != 0 || j >= s.len() {
             return fail(SyntaxKind::UnclosedTable, i);
         }
-        let node = parse_table_spec(self.ast, name, &s[i + 1..j], i)?;
+        let node = parse_table_spec(self.ast, name, &s[i + 1..j], i, self.o.ts_table_colon)?;
         self.push(TokK::Table(node), i);
         Ok(j + 1)
     }
@@ -976,7 +982,8 @@ enum Group<'a> {
     Part(&'a [u16]),
 }
 
-fn groups(s: &[u16]) -> Option<Vec<Group<'_>>> {
+/// `ts_colon`: [`ParseOptions::ts_table_colon`] (a bracketed `:` becomes a separator, as the TS's `':'` marker).
+fn groups(s: &[u16], ts_colon: bool) -> Option<Vec<Group<'_>>> {
     let mut out = Vec::new();
     let mut i = 0;
     while i < s.len() {
@@ -1012,14 +1019,15 @@ fn groups(s: &[u16]) -> Option<Vec<Group<'_>>> {
         if depth != 0 {
             return None;
         }
-        out.push(Group::Part(&s[i + 1..j.min(s.len())]));
+        let part = &s[i + 1..j.min(s.len())];
+        out.push(if ts_colon && part == [0x3a] { Group::Colon } else { Group::Part(part) });
         i = j + 1;
     }
     Some(out)
 }
 
 /// `parseTableSpec(table, inner, pos)`.
-fn parse_table_spec(ast: &mut Ast, table: StrIx, inner: &[u16], pos: usize) -> Result<NodeId, SyntaxError> {
+fn parse_table_spec(ast: &mut Ast, table: StrIx, inner: &[u16], pos: usize, ts_colon: bool) -> Result<NodeId, SyntaxError> {
     let bad = || SyntaxError { kind: SyntaxKind::InvalidTable, pos: pos as u32 };
     let mut items: Vec<TableItem> = Vec::new();
     let mut col1: Option<Vec<u16>> = None;
@@ -1049,13 +1057,13 @@ fn parse_table_spec(ast: &mut Ast, table: StrIx, inner: &[u16], pos: usize) -> R
         items.push(TableItem::ThisRow);
         let rest = js_trim(&t[1..]);
         if rest.first() == Some(&0x5b) {
-            let g = groups(rest).ok_or_else(bad)?;
+            let g = groups(rest, ts_colon).ok_or_else(bad)?;
             add_cols(&g, &mut items)?;
         } else if !rest.is_empty() {
             col1 = Some(unescape_col(rest));
         }
     } else if t[0] == 0x5b {
-        let g = groups(t).ok_or_else(bad)?;
+        let g = groups(t, ts_colon).ok_or_else(bad)?;
         add_cols(&g, &mut items)?;
     } else {
         // ITEMS[t.toUpperCase()] (t is trimmed already)

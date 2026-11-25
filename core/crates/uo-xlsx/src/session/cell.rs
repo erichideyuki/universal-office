@@ -169,6 +169,11 @@ impl Session {
         (c.style != 0).then(|| f64::from(c.style - 1))
     }
 
+    /// The area (0-based) of an array lies whole inside the clear in progress ([`Session::clear_scope`], 1-based).
+    pub(crate) fn in_clear_scope(&self, a: Option<uo_calc::Area>) -> bool {
+        self.clear_scope.zip(a).is_some_and(|(r, a)| a.r1 + 1 >= r.r1 && a.r2 < r.r2 && a.c1 + 1 >= r.c1 && a.c2 < r.c2)
+    }
+
     /// `xfIndexAt(v, cell, col, row)`.
     pub(crate) fn xf_at(&self, vi: usize, col: u32, row: u32) -> f64 {
         if col == 0 || row == 0 {
@@ -360,7 +365,7 @@ impl Session {
             return bar.edit;
         };
         let mut ast = uo_calc::ast::Ast::new();
-        let po = uo_calc::parse::ParseOptions { r1c1: false, letters: None, row: row - 1, col: col - 1 };
+        let po = uo_calc::parse::ParseOptions { row: row - 1, col: col - 1, ..Default::default() };
         let Ok(node) = uo_calc::parse::parse_formula(&mut ast, canon.as_js(), &po) else { return bar.edit };
         let pr = uo_calc::print::PrintOptions { row: drow.saturating_sub(1), col: dcol.saturating_sub(1), r1c1: false, ui: false };
         let moved = uo_calc::print::print_formula(&ast, node, &pr);
@@ -414,12 +419,14 @@ impl Session {
         let ix = self.ix(vi);
         let (r0, c0) = (row - 1, col - 1);
         let lang = self.locale.lang;
-        // a part of a multi-cell CSE array (or a data table) cannot be edited
+        // a part of a multi-cell CSE array (or a data table) cannot be edited; a clear holding the whole of it clears it
+        // (Excel's rule, `SheetRules::ts_clear_refuses_arrays`)
         if let Some(e) = self.book.engine.as_ref() {
             let rec = e.formula_info(ix, r0, c0).or_else(|| e.owner_info(ix, r0, c0));
             if let Some(rec) = rec
                 && !rec.dynamic
                 && (rec.data_table || (rec.array && rec.area.is_some_and(|a| a.r1 != a.r2 || a.c1 != a.c2)))
+                && !(text.is_empty() && self.in_clear_scope(rec.area))
             {
                 let m = if lang == FormulaLang::PtBr {
                     "Não é possível alterar parte de uma matriz."

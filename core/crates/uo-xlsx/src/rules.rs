@@ -50,6 +50,14 @@ pub struct SheetRules {
     /// bit for bit, texts as texts, the formula with its kind (legacy, CSE array). The session keeps the cell's stored
     /// content instead of its bar text and writes it back without the entry rules.
     pub ts_undo_reenters_text: bool,
+    /// Clear All / Clear Contents (the Delete key) of a range that holds a whole multi-cell CSE array: the TS refuses
+    /// every cell of it (as an entry into part of an array) and clears the rest. Excel (measured, `cleararrays` mode:
+    /// the array alone, a range around it, two arrays, arrays among constants) clears the array with the range, the
+    /// formulas reading it recalculate, and its undo restores it; the session does the same (`Session::clear_scope`).
+    /// Equal on both sides already: a dynamic spill whose anchor is cleared, a data table's results (the session reads
+    /// them as constants), Clear Formats. A range holding only PART of an array is refused by Excel as a whole ("You
+    /// can't change part of an array"), not measurable through COM: the session keeps refusing just the array's cells.
+    pub ts_clear_refuses_arrays: bool,
 }
 
 impl SheetRules {
@@ -65,6 +73,7 @@ impl SheetRules {
             ts_date_entry: true,
             ts_circular: true,
             ts_undo_reenters_text: true,
+            ts_clear_refuses_arrays: true,
         }
     }
 

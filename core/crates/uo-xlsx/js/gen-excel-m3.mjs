@@ -27,12 +27,19 @@ const FULL = '<calcPr calcId="191029" fullCalcOnLoad="1"/>';
 const STYLES = `<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
 
 /** A one-sheet package; styles (default `STYLES`): xf 0 = default, xf 1 = bold. */
-export function book(sheetData, { calcPr = FULL, sheetPr = '', styles = STYLES } = {}) {
+export function book(sheetData, { calcPr = FULL, sheetPr = '', styles = STYLES, dyn = false } = {}) {
   const sheet = `${XML}<worksheet xmlns="${NS}" xmlns:r="${NSR}">${sheetPr}<sheetData>${sheetData}</sheetData></worksheet>`;
   const ct = ['<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
     '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>',
     '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'];
   const rels = [`<Relationship Id="rId1" Type="${REL}/worksheet" Target="worksheets/sheet1.xml"/>`, `<Relationship Id="rId2" Type="${REL}/styles" Target="styles.xml"/>`];
+  // `dyn`: the dynamic-array metadata (`cm="1"` on a formula cell = a dynamic array)
+  const extra = [];
+  if (dyn) {
+    ct.push('<Override PartName="/xl/metadata.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml"/>');
+    rels.push(`<Relationship Id="rId3" Type="${REL}/sheetMetadata" Target="metadata.xml"/>`);
+    extra.push(['xl/metadata.xml', `${XML}<metadata xmlns="${NS}" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray"><metadataTypes count="1"><metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1" cellMeta="1"/></metadataTypes><futureMetadata name="XLDAPR" count="1"><bk><extLst><ext uri="{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}"><xda:dynamicArrayProperties fDynamic="1" fCollapsed="0"/></ext></extLst></bk></futureMetadata><cellMetadata count="1"><bk><rc t="1" v="0"/></bk></cellMetadata></metadata>`]);
+  }
   return zipBytes([
     ['[Content_Types].xml', `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${ct.join('')}</Types>`],
     ['_rels/.rels', `${XML}<Relationships xmlns="${PKG_REL}"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
@@ -40,6 +47,7 @@ export function book(sheetData, { calcPr = FULL, sheetPr = '', styles = STYLES }
     ['xl/_rels/workbook.xml.rels', `${XML}<Relationships xmlns="${PKG_REL}">${rels.join('')}</Relationships>`],
     ['xl/styles.xml', `${XML}${styles}`],
     ['xl/worksheets/sheet1.xml', sheet],
+    ...extra,
   ]);
 }
 
@@ -242,6 +250,56 @@ function restoreBook() {
   return book(rows, { styles: RESTORE_STYLES });
 }
 
+/**
+ * Clearing whole arrays (record core/docs/modules/uo-xlsx.md "Clearing whole arrays — Excel measured"): two CSE arrays,
+ * a dynamic spill and a one-variable data table among constants, with formulas reading them from outside every range.
+ * Mode `cleararrays` of tools/excel-m3.ps1 runs Clear All / Clear Contents / Clear Formats (ExecuteMso) over each range of
+ * `ranges` — each the whole of every array it touches or more, never part of one (Excel's modal "You can't change part of
+ * an array" kills the COM process) — reads `read`, undoes (ExecuteMso Undo) and reads again. Styles: xf 1 = `0.00`.
+ * `[ref, kind, content, style]`: kind n number, s text, f formula, a CSE array (`area|formula`), d dynamic array
+ * (`area|formula`), t data table (`area|r1|cached value`: the engine keeps a data table's values), v a cached value only
+ * (array members).
+ */
+export const CLEAR_ARRAYS = {
+  cells: [
+    ['A1', 'n', '1', 0], ['A2', 'n', '2', 0], ['A3', 'n', '3', 0], ['A4', 'n', '4', 0],
+    ['B1', 'n', '10', 0], ['B2', 'n', '20', 0], ['B3', 'n', '30', 0],
+    ['C1', 'a', 'C1:C2|A1:A2*2', 1], ['C2', 'v', '4', 1],
+    ['E1', 'a', 'E1:E3|A1:A3+B1:B3', 0], ['E2', 'v', '22', 0], ['E3', 'v', '33', 0],
+    ['G1', 'n', '7', 1], ['G2', 's', 'x', 0],
+    ['H1', 'f', 'SUM(C1:C2)+SUM(E1:E3)', 0], ['H2', 'f', 'SUM(K1:K3)', 0], ['H3', 'f', 'SUM(O11:O13)', 0],
+    ['K1', 'd', 'K1:K3|_xlfn.SEQUENCE(3)', 1], ['K2', 'v', '2', 1], ['K3', 'v', '3', 1],
+    ['M10', 'n', '2', 0], ['O10', 'f', 'M10*3', 0],
+    ['N11', 'n', '1', 0], ['N12', 'n', '2', 0], ['N13', 'n', '3', 0],
+    ['O11', 't', 'O11:O13|M10|3', 1], ['O12', 'v', '6', 1], ['O13', 'v', '9', 1],
+  ],
+  ranges: ['C1:C2', 'C1:D4', 'C1:E3', 'A1:G3', 'K1:K3', 'J1:L4', 'O11:O13', 'M10:O13'],
+  ops: ['ClearAll', 'ClearContents', 'ClearFormats'],
+  read: ['A1', 'A2', 'A3', 'B1', 'C1', 'C2', 'D1', 'E1', 'E2', 'E3', 'G1', 'G2', 'H1', 'H2', 'H3', 'K1', 'K2', 'K3', 'M10', 'N11', 'O10', 'O11', 'O12', 'O13'],
+};
+
+const CLEAR_STYLES = `<styleSheet xmlns="${NS}"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+
+function clearArraysBook() {
+  const byRow = new Map();
+  for (const [ref, kind, x, st] of CLEAR_ARRAYS.cells) {
+    const row = Number(ref.replace(/^[A-Z]+/, ''));
+    const s = st ? ` s="${st}"` : '';
+    const [area, body, cached] = x.split('|');
+    let c;
+    if (kind === 'n' || kind === 'v') c = `<c r="${ref}"${s}><v>${x}</v></c>`;
+    else if (kind === 's') c = `<c r="${ref}"${s} t="inlineStr"><is><t>${esc(x)}</t></is></c>`;
+    else if (kind === 'f') c = `<c r="${ref}"${s}><f>${esc(x)}</f></c>`;
+    else if (kind === 'a') c = `<c r="${ref}"${s}><f t="array" ref="${area}">${esc(body)}</f></c>`;
+    else if (kind === 'd') c = `<c r="${ref}"${s} cm="1"><f t="array" ref="${area}">${esc(body)}</f></c>`;
+    else c = `<c r="${ref}"${s}><f t="dataTable" ref="${area}" dt2D="0" dtr="0" r1="${body}"/><v>${cached}</v></c>`;
+    if (!byRow.has(row)) byRow.set(row, []);
+    byRow.get(row).push(c);
+  }
+  const rows = [...byRow.keys()].sort((a, b) => a - b).map((r) => `<row r="${r}">${byRow.get(r).join('')}</row>`).join('');
+  return book(rows, { styles: CLEAR_STYLES, dyn: true });
+}
+
 function generate() {
   const files = new Map();
   files.set('wild.json', `${JSON.stringify(WILD, null, 1)}\n`);
@@ -251,6 +309,8 @@ function generate() {
   files.set('sh2-pairs.json', `${JSON.stringify(sh2Pairs())}\n`);
   files.set('in/undo-restore.xlsx', restoreBook());
   files.set('undo-restore.json', `${JSON.stringify(RESTORE, null, 1)}\n`);
+  files.set('in/clear-arrays.xlsx', clearArraysBook());
+  files.set('clear-arrays.json', `${JSON.stringify(CLEAR_ARRAYS)}\n`);
   return files;
 }
 
@@ -271,7 +331,7 @@ function collect(dir) {
  */
 function results(dir) {
   mkdirSync(join(ORACLE_DIR, 'results'), { recursive: true });
-  for (const mode of ['files', 'sh3', 'multi', 'sh2', 'sh2pairs', 'undo', 'wild', 'wildx', 'cycles', 'restore']) {
+  for (const mode of ['files', 'sh3', 'multi', 'sh2', 'sh2pairs', 'undo', 'wild', 'wildx', 'cycles', 'restore', 'cleararrays']) {
     const src = join(dir, `excel-m3-${mode}.jsonl`);
     if (!existsSync(src)) continue;
     const lines = readFileSync(src, 'utf8').split(/\r?\n/).filter((l) => l.trim().startsWith('{'));

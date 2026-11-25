@@ -731,7 +731,7 @@ impl Engine {
     /// `parse(text, row, col)` (`engine.ts:275-281`), hash-consed per sheet; `None` = syntax error.
     pub(crate) fn parse_at(&mut self, text: JsStr<'_>, row: u32, col: u32, sheet: u32) -> Option<NodeId> {
         let mark = self.ast.mark();
-        let o = ParseOptions { r1c1: false, letters: None, row, col };
+        let o = ParseOptions { row, col, ..Default::default() };
         let mut root = self.parser.parse(&mut self.ast, text, &o).ok()?;
         // an ATP function called as an add-in (.xls): resolved by the name in the language (addin.rs)
         if crate::addin::has_addin_call(text) {

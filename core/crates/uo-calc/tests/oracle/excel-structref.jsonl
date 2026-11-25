@@ -1,0 +1,22 @@
+{"excel":"16.0","build":"20625","lang":1046,"pid":22320}
+{"table":"Tbl","range":"A1:C4","headers":["A",":","B"]}
+{"in":"=SUM(Tbl[[:]])","ok":true,"f":"=SUM(Tbl[:])","f2":"=SUM(Tbl[:])","v":15}
+{"in":"=COLUMNS(Tbl[[:]])","ok":true,"f":"=COLUMNS(Tbl[:])","f2":"=COLUMNS(Tbl[:])","v":1}
+{"in":"=ROWS(Tbl[[:]])","ok":true,"f":"=ROWS(Tbl[:])","f2":"=ROWS(Tbl[:])","v":3}
+{"in":"=SUM(Tbl[:])","ok":true,"f":"=SUM(Tbl[:])","f2":"=SUM(Tbl[:])","v":15}
+{"in":"=COLUMNS(Tbl[:])","ok":true,"f":"=COLUMNS(Tbl[:])","f2":"=COLUMNS(Tbl[:])","v":1}
+{"in":"=SUM(Tbl[[#Data],[:]])","ok":true,"f":"=SUM(Tbl[[#Data],[:]])","f2":"=SUM(Tbl[[#Data],[:]])","v":15}
+{"in":"=COLUMNS(Tbl[[#All],[:]])","ok":true,"f":"=COLUMNS(Tbl[[#All],[:]])","f2":"=COLUMNS(Tbl[[#All],[:]])","v":1}
+{"in":"=ROWS(Tbl[[#All],[:]])","ok":true,"f":"=ROWS(Tbl[[#All],[:]])","f2":"=ROWS(Tbl[[#All],[:]])","v":4}
+{"in":"=SUM(Tbl[[A]:[:]])","ok":true,"f":"=SUM(Tbl[[A]:[:]])","f2":"=SUM(Tbl[[A]:[:]])","v":27}
+{"in":"=COLUMNS(Tbl[[A]:[:]])","ok":true,"f":"=COLUMNS(Tbl[[A]:[:]])","f2":"=COLUMNS(Tbl[[A]:[:]])","v":2}
+{"in":"=SUM(Tbl[[:]:[B]])","ok":true,"f":"=SUM(Tbl[[:]:[B]])","f2":"=SUM(Tbl[[:]:[B]])","v":33}
+{"in":"=COLUMNS(Tbl[[:]:[B]])","ok":true,"f":"=COLUMNS(Tbl[[:]:[B]])","f2":"=COLUMNS(Tbl[[:]:[B]])","v":2}
+{"in":"=SUM(Tbl[[#Headers],[:]])","ok":true,"f":"=SUM(Tbl[[#Headers],[:]])","f2":"=SUM(Tbl[[#Headers],[:]])","v":0}
+{"in":"=Tbl[[#Headers],[:]]","ok":true,"f":"=Tbl[[#Headers],[:]]","f2":"=Tbl[[#Headers],[:]]","v":":"}
+{"in":"=SUM(Tbl)","ok":true,"f":"=SUM(Tbl)","f2":"=SUM(Tbl)","v":45}
+{"in":"=COLUMNS(Tbl[])","ok":true,"f":"=COLUMNS(Tbl)","f2":"=COLUMNS(Tbl)","v":3}
+{"in":"=SUM(Tbl[B])","ok":true,"f":"=SUM(Tbl[B])","f2":"=SUM(Tbl[B])","v":18}
+{"in":"=SUM(Tbl[[B]])","ok":true,"f":"=SUM(Tbl[B])","f2":"=SUM(Tbl[B])","v":18}
+{"in":"=Tbl[@[:]]","at":"E3","ok":true,"f":"=Tbl[@[:]]","f2":"=Tbl[@[:]]","v":5}
+{"in":"=Tbl[@:]","at":"E3","ok":false,"err":"Exceção de HRESULT: 0x800A03EC"}

@@ -204,7 +204,12 @@ impl Session {
         let Some(e) = self.book.engine.as_ref() else { return };
         // a multi-cell array or data table refuses the write, as an entry
         let rec = if had_engine { rec } else { e.formula_info(ix, r0, c0).or_else(|| e.owner_info(ix, r0, c0)) };
-        if rec.is_some_and(|r| !r.dynamic && (r.data_table || (r.array && r.area.is_some_and(|a| a.r1 != a.r2 || a.c1 != a.c2)))) {
+        // (the redo of a clear that held the whole array clears it: `clear_scope`)
+        if rec.is_some_and(|r| {
+            !r.dynamic
+                && (r.data_table || (r.array && r.area.is_some_and(|a| a.r1 != a.r2 || a.c1 != a.c2)))
+                && !(input.is_none() && self.in_clear_scope(r.area))
+        }) {
             return;
         }
         let existed = self.cell_exists(vi, col, row);

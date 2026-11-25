@@ -327,6 +327,9 @@ impl Session {
         // Excel: undo/redo of an operation re-enters its cells with one calculation (the row heights fit after it)
         let multi = e.cells() > 1;
         let batch = multi && self.begin_batch();
+        // the redo of a clear under Excel's rule clears the whole arrays of its range again (`SheetRules::ts_clear_refuses_arrays`)
+        let clear = after && matches!(e.label, "clearAll" | "clearContents") && !self.opts.rules.ts_clear_refuses_arrays;
+        self.clear_scope = clear.then_some(e.sel.range);
         let mut fit = Vec::new();
         for s in &e.sheets {
             let vi = s.sheet;
@@ -353,6 +356,7 @@ impl Session {
                 self.fit_rows(vi);
             }
         }
+        self.clear_scope = None;
         self.end_batch(batch);
         for vi in fit {
             self.fit_rows(vi);

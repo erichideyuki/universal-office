@@ -2981,7 +2981,7 @@ of 15 single cells (one-cell steps).
 | A11 | the number 123 in a Text-format (`@`) cell | the text `123` (Clear Contents keeps the format) | the number |
 | A12, A13, A14, A15, A20, A24, A26 | texts `1/2`, `=1+1`, `VERDADEIRO`, `#N/D`, ` 42 `, `1,5`, `50%` | a date, a formula, a boolean, an error, numbers | texts |
 | C1 | legacy formula `A7:A8*2` (implicit intersection, `#VALOR!`) | `=_xlfn.SINGLE(A7:A8)*2` (the bar's `@` typed) | the legacy formula (`Formula2` `=@A7:A8*2`) |
-| C5:C6 | CSE array | (not cleared: the session refuses a write into a multi-cell array) | the array |
+| C5:C6 | CSE array | (not cleared: the session refuses a write into a multi-cell array; since "Clearing whole arrays" the default clears it and its undo restores it) | the array |
 | A7, A16, A17, A19, A25 | controls (`0.00` number, boolean, error, whole date, 2.675) | equal | equal |
 
 **Excel**: in all 18 steps every cell read back equals the open, bit for bit: undo restores the stored value, its type, the
@@ -3095,7 +3095,8 @@ caps"). Nothing in `sheet/` (the TS) changed; the shell's `rust-engine.ts` passe
 2. The operations themselves stay 5–10× Excel's (Fill Down 642 vs 111 ms): the before/after snapshots and the entry's per-cell
    bookkeeping (`copy_text` of the same source per target, `sync_styles`, `absorb_changes` per cell) — not undo work.
 3. Clear All / Clear Contents of a range holding a whole CSE array: Excel clears the array, the session refuses every cell of it
-   (the TS rule of entries); the undo then has nothing to restore there. A separate Excel-rule gap.
+   (the TS rule of entries); the undo then has nothing to restore there. A separate Excel-rule gap. **Done**: section
+   "Clearing whole arrays — Excel measured (as built)" (rule `ts_clear_refuses_arrays`).
 4. A formula's `ca` attribute is not in the stored code (the engine recomputes volatility); cell metadata `strip_meta` drops on a
    rewrite (`cm`/`vm`) are not restored — the TS re-entry loses them too.
 5. `sheet_abi` M1's 5-byte leak (pre-existing, above) belongs to whoever owns the `.xls`/calc lazy state.
@@ -3105,3 +3106,77 @@ caps"). Nothing in `sheet/` (the TS) changed; the shell's `rust-engine.ts` passe
 | Stage | Agent | Wall time | Notes |
 |---|---|---|---|
 | SH5 follow-ups (Excel measurement, stored-content undo, deferred marking, caps in FFI/C#/wasm, tests, record) | Opus 5.5 | ≈ 50 min wall (00:58–01:48, `date`), ≈ 110 tool calls | Builds in `core/target/sheet-perf` (warm). Excel: 2 runs of `restore` (the first lost the Excel process on a Fill Down over part of a CSE array — re-scoped). Parity rounds: 0 (the `ts_strict` replays equal at the first run). Rework: (1) array members coded `<` were skipped even when an entry had taken their place (hostile test, AutoSum over a spill) → emptied when they are not members now; (2) the hostile facet read formulas only once the engine existed → the engine is built up front; (3) the legacy formula compares with Excel's `Formula2`; (4) the deferred areas (20 MB per 1M cells) → coalesced; (5) a Bash heredoc broke twice on quotes (memory note) → the file tool; (6) the M1 leak traced to HEAD by reverting the three crates' sources (a diff saved, re-applied with `--include`). |
+
+## Clearing whole arrays — Excel measured (as built) (2026-11-25, Opus 5.5)
+
+SH5 follow-up 3: a Clear All / Clear Contents over a range holding a whole multi-cell CSE array. The frozen TS clears a range
+cell by cell through the entry path, which refuses any cell of a multi-cell array ("You can't change part of an array"), so the
+array stayed and the rest was cleared.
+
+**Measurement** (Excel 365 pt-BR, build 20625; the "Excel oracle for the M3/M5 questions" rules: own invisible instance — the
+script now records the Excel PIDs running before it starts and stops without touching anything if `New-Object` handed it one of
+them —, alerts off, no clipboard, no screen capture, `tools/parallel/word-lock.mjs` with the default `TMP`). Mode `cleararrays` of
+`tools/excel-m3.ps1`; `js/gen-excel-m3.mjs` writes `tests/oracle/excel-m3/in/clear-arrays.xlsx` and `clear-arrays.json`;
+results `tests/oracle/excel-m3/results/cleararrays.jsonl`. The workbook: numbers in A1:B3, CSE arrays `{=A1:A2*2}` in C1:C2
+(format `0.00`) and `{=A1:A3+B1:B3}` in E1:E3, constants G1 (`0.00`) and G2, a dynamic `=SEQUENCE(3)` spilling K1:K3, a
+one-variable data table N10:O13 (results O11:O13, `{=TABLE(,M10)}`), and outside every range `H1 =SUM(C1:C2)+SUM(E1:E3)`,
+`H2 =SUM(K1:K3)`, `H3 =SUM(O11:O13)`. Each step opens the file read-only, selects the range, runs the ribbon command through
+`CommandBars.ExecuteMso` (`ClearAll`, `ClearContents` — the Delete key's command —, `ClearFormats`), reads 24 cells
+(`Value2`, `Formula`, `Formula2`, `NumberFormat`, `CurrentArray`, `HasSpill`), runs `ExecuteMso("Undo")` and reads them again.
+Every range holds each array it touches whole: an operation over part of one makes Excel raise its modal message and the COM
+process dies.
+
+| Range | What it holds | Clear All / Clear Contents (Excel) | Clear Formats | Undo |
+|---|---|---|---|---|
+| `C1:C2` | exactly the CSE array | the array is gone (C1:C2 empty; Contents keeps `0.00`); H1 72 → 66 | the format only; the array stays | everything back, bit for bit |
+| `C1:D4` | the array and empty cells around it | the same | the same | back |
+| `C1:E3` | two CSE arrays | both gone; H1 → 0 | formats only | back |
+| `A1:G3` | both arrays among constants | everything cleared; H1 → 0 | formats only | back |
+| `K1:K3`, `J1:L4` | the whole spill (anchor in the range) | the anchor and its spill gone; H2 → 0 | formats only, still spilling | back |
+| `O11:O13`, `M10:O13` | the data table's results; the whole table | cleared (the results alone are allowed); H3 → 0 | formats only | back |
+
+Every step's Undo list shows one "Limpar" step. **Not measurable**: a range holding only part of an array (the modal); Fill
+Right of `B1:C2` (B1:B2 into the whole array C1:C2) through `ExecuteMso` lost the Excel process at the first try ("RPC server
+unavailable", the same symptom as the Fill Down over part of an array in the `restore` run) — the step was taken out of the
+script and Copy/Replace over a whole array were not tried after it. Fill, paste and Replace All over arrays keep the TS
+behaviour (each array cell refused as an entry).
+
+**The session before** (replayed on the same file): the dynamic spill, the data table (read without its formula: its results are
+constants to the engine) and every Clear Formats already equalled Excel; the CSE arrays were kept by Clear All / Clear Contents
+in the 8 steps over `C1:C2`, `C1:D4`, `C1:E3`, `A1:G3` (with H1), and the 3 Clear Contents over arrays alone left nothing to undo.
+
+**Rule** `SheetRules::ts_clear_refuses_arrays` (on in `ts_strict()`; off = Excel, the default). Off, `Session::clear` (Clear All
+and Clear Contents) sets `clear_scope` to its range for the operation; the entry's refusal of a multi-cell CSE array or data table
+(`calc_edit`) lets an EMPTY write through when the array's whole area lies inside the scope. The anchor comes first in the
+range's row-major walk, so the engine drops the array with it and the members are cleared as plain cells; the step snapshots
+every cell before (the anchor's stored code `~a[C1:C2]=…`, the members `<`), so the undo writes the array back and the members
+fill from it (`restore_stored`). The redo of a Clear All / Clear Contents step sets the same scope (the step's selection) so
+`restore_stored` empties the array again instead of refusing it. Clear Formats does not touch contents. A range holding part of an array still refuses just
+those cells (Excel refuses the whole operation; not measurable, kept).
+
+**Tests** (`tests/excel_m3.rs`): `clearing_whole_arrays_as_excel` replays the 24 steps under the default rules — every cell after
+the clear and after its undo equals Excel's (type and value bit for bit, the formula of the CSE/plain formula cells, the CSE
+area, formatted or not), and a redo gives Excel's after-clear state again (Excel's redo itself not measured); `clearing_whole_arrays_ts_rules_keep_them` replays them under `ts_strict()`: the only differences are
+the CSE cells and H1 after Clear All / Clear Contents over the four CSE ranges (and "nothing to undo"), exactly those 8 steps.
+`undo_restores_the_stored_content_as_excel` (its Clear All / Clear Contents of `A1:C30` now clears the CSE array C5:C6 too)
+stays equal to Excel.
+
+**Parity**: `ts_strict()` replays unchanged — `edit_parity` 16,064 facets, 16,009 equal, 55 declared C5b-5, 0 unexplained;
+`edit_x1` equal; `edit_hostile` green.
+
+### Files
+
+`src/rules.rs` (`ts_clear_refuses_arrays`), `src/session/mod.rs` (`clear_scope`), `src/session/ops.rs` (`clear`),
+`src/session/cell.rs` (the refusal, `in_clear_scope`), `src/session/stored.rs` and `src/session/history.rs` (the redo),
+`tools/excel-m3.ps1` (mode `cleararrays`, the PID guard), `js/gen-excel-m3.mjs`
+(`CLEAR_ARRAYS`, `book({ dyn })`), `tests/oracle/excel-m3/{clear-arrays.json,in/clear-arrays.xlsx,results/cleararrays.jsonl}`,
+`tests/excel_m3.rs`.
+
+### What is left
+
+1. A clear over part of an array: Excel refuses the whole operation with its message; the session clears the other cells.
+   Not measurable through COM without the modal (an interactive check by hand would settle it).
+2. Fill / paste / Replace All over a whole CSE array: not measured (the Fill Right try killed Excel); the TS refusal stays.
+3. Data tables: Excel writes `<f t="dataTable" …/>` without text, which the engine skips (`formula_of`: empty text = no
+   formula), so the results are constants and clear as Excel's. A hand-made `<f t="dataTable">` WITH text loads as a formula
+   record without an area (`areas` holds CSE ones only), and a clear still refuses its anchor.

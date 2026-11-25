@@ -725,7 +725,7 @@ fn replay_a5(path: &Path) -> Tally {
                 let (row, col) = (at[0].num().unwrap() as u32, at[1].num().unwrap() as u32);
                 let mut ast = Ast::new();
                 let f = js(j.get("f").unwrap());
-                let Ok(n) = parser.parse(&mut ast, f.as_js(), &ParseOptions { r1c1: false, letters: None, row, col }) else {
+                let Ok(n) = parser.parse(&mut ast, f.as_js(), &ParseOptions { row, col, ..Default::default() }) else {
                     t.bad.push(format!("{k} parse failed: {}", f.as_js().to_string_lossy()));
                     continue;
                 };
