@@ -391,7 +391,14 @@ fn m2_steady_editing_is_flat() {
 #[test]
 fn m5_history_byte_cap_holds() {
     let bytes = wb_bytes("samples/demo.xlsx").or_else(|| wb_bytes("x1/0000")).unwrap();
-    let cap = 64 * 1024;
+    // SH5: the steps are compact (a few bytes per cell), so the cap is sized from one measured step: about five of them
+    let step = {
+        let mut s = Session::open_with(bytes.clone(), opts("pt-BR"), RandomSource::seeded(1), None).unwrap();
+        s.select_range("A1:T60").unwrap();
+        s.set_font(FontChange { bold: Some(true), ..FontChange::default() });
+        s.undo_entries().last().unwrap().bytes
+    };
+    let cap = step * 5;
     let o = SessionOpts {
         history: HistoryLimits { max_steps: 100, max_bytes: cap },
         clock: Clock { now_serial: 45672.5 },
@@ -405,7 +412,7 @@ fn m5_history_byte_cap_holds() {
         assert!(s.history_bytes() <= cap || n == 1, "history {} B over the cap with {n} entries", s.history_bytes());
     }
     let n = s.undo_entries().count();
-    assert!(n < 60, "the cap dropped the oldest entries ({n} kept)");
+    assert!((3..=6).contains(&n), "the cap dropped the oldest entries ({n} kept)");
     // the steps cap
     let mut s2 = Session::open_with(wb_bytes("x1/0000").unwrap(), opts("pt-BR"), RandomSource::seeded(1), None).unwrap();
     for i in 0..150 {
@@ -413,5 +420,57 @@ fn m5_history_byte_cap_holds() {
         s2.set_active_cell_text(&u(&i.to_string()));
     }
     assert_eq!(s2.undo_entries().count(), 100);
-    eprintln!("M5: byte cap {cap} B kept {n} of 60 entries; the step cap keeps 100 of 150");
+    eprintln!("M5: byte cap {cap} B (5 steps of {step} B) kept {n} of 60 entries; the step cap keeps 100 of 150");
+}
+
+/// SH5: the steps of the bulk operations stay compact (≤ 16 B per cell; Excel ≈ 12) and `history_bytes` is the heap
+/// the entries own (a step's clone allocates exactly its measure).
+#[test]
+fn sh5_compact_steps() {
+    let mut s = Session::new_blank(opts("pt-BR"), RandomSource::seeded(5)).unwrap();
+    // 200 x 50 cells: numbers, a few texts, a column of formulas
+    let mut tsv = String::new();
+    for r in 1..=200u32 {
+        let line: Vec<String> = (1..=50u32)
+            .map(|c| match c {
+                7 => format!("=A{r}*2+$B$1"),
+                9 if r % 3 == 0 => "Sim".to_owned(),
+                _ => format!("{}", r * 1009 + c * 7),
+            })
+            .collect();
+        tsv.push_str(&line.join("\t"));
+        tsv.push_str("\r\n");
+    }
+    s.select_range("A1").unwrap();
+    s.paste(Some(&u(&tsv)), false);
+    let cells = 199.0 * 50.0;
+    type Op = (&'static str, &'static str, Box<dyn Fn(&mut Session)>);
+    let ops: Vec<Op> = vec![
+        ("fill down", "A1:AX200", Box::new(|s: &mut Session| s.fill(true))),
+        ("clear all", "A2:AX200", Box::new(|s: &mut Session| s.clear(ClearKind::All))),
+        ("clear contents", "A2:AX200", Box::new(|s: &mut Session| s.clear(ClearKind::Contents))),
+        ("bold", "A2:AX200", Box::new(|s: &mut Session| s.set_font(FontChange { bold: Some(true), ..FontChange::default() }))),
+        ("borders", "A2:AX200", Box::new(|s: &mut Session| s.set_borders(BorderKind::All, "#000000"))),
+    ];
+    for (name, range, op) in &ops {
+        s.select_range(range).unwrap();
+        op(&mut s);
+        let e = s.undo_entries().last().unwrap();
+        assert_eq!(e.cells() as f64, cells, "{name}");
+        let per_cell = e.bytes as f64 / cells;
+        eprintln!("SH5 {name}: {} B for {cells} cells = {per_cell:.2} B/cell", e.bytes);
+        assert!(per_cell <= 16.0, "{name}: {per_cell:.2} B/cell");
+        // the measure is the heap the entry owns
+        let before = uo_alloc::thread_stats().live;
+        let c = e.clone();
+        let held = uo_alloc::thread_stats().live - before;
+        assert_eq!(held as usize, e.bytes - std::mem::size_of_val(e), "{name}");
+        drop(c);
+        // what undo restores is what the cells held
+        let undo_cells = e.before().into_iter().map(|x| x.cells.unwrap().len()).sum::<usize>();
+        assert_eq!(undo_cells as f64, cells);
+        assert!(s.undo());
+        assert!(s.redo());
+        assert!(s.undo());
+    }
 }

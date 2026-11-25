@@ -10,12 +10,14 @@
 //!
 //! Undo is the TS CHANGE SET (`universal-sheet.ts:1900-2040`): per touched cell the edit text + style + existence,
 //! restored by re-entering the text through the same entry path; structural changes snapshot the sheet structure
-//! ([`StructSnap`]). 100 entries (`UNDO_LIMIT`) and a byte cap (T8: 64 MiB on wasm32, 256 MiB native; oldest first).
+//! ([`StructSnap`]). 100 entries (`UNDO_LIMIT`, Excel's depth) and a byte cap (SH5: 64 MiB on wasm32, 1 GiB native;
+//! oldest first, the newest kept), the cells of a step in compact lanes (`lanes.rs`).
 
 mod cell;
 mod excel;
 mod glob;
 mod history;
+mod lanes;
 mod ops;
 mod pkg;
 mod syntax;

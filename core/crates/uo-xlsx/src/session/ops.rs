@@ -11,7 +11,7 @@ use uo_calc::store::RowMeta;
 use super::cell::{format_of, xf_index};
 use super::excel::{excel_fold, excel_fold_units};
 use super::glob::Glob;
-use super::history::SheetSnap;
+use super::history::SheetStep;
 use super::{EditResult, MAX_COLS, MAX_FORMAT_CELLS, MAX_ROWS, Rect, Session, SessionError, View};
 use crate::grid::{
     CellRead, MergeIndex, NumberFormatKind, Runs, adjust_decimals, col_width_to_px, display_text, number_format_for, row_pt_to_px,
@@ -1334,8 +1334,7 @@ impl Session {
             return 0;
         }
         let sheets: Vec<usize> = if o.all_sheets { (0..self.views.len()).collect() } else { vec![self.sel.sheet] };
-        let mut before = Vec::new();
-        let mut after = Vec::new();
+        let mut steps = Vec::new();
         let mut count = 0;
         // Excel: one calculation for the whole Replace All
         let batch = self.begin_batch();
@@ -1353,17 +1352,18 @@ impl Session {
             if hits.is_empty() {
                 continue;
             }
-            before.push(SheetSnap { sheet, cells: Some(self.snap_cells(sheet, &hits)), structure: None });
+            let pending = self.begin_cells(sheet, &hits);
             for &(col, row) in &hits {
                 if self.replace_in(sheet, col, row, &srch, repl) {
                     count += 1;
                 }
             }
-            after.push(SheetSnap { sheet, cells: Some(self.snap_cells(sheet, &hits)), structure: None });
+            let (cells, _) = self.finish_cells(sheet, pending);
+            steps.push(SheetStep { sheet, cells: Some(cells), before: None, after: None });
         }
         self.end_batch(batch);
         if count > 0 {
-            self.push_undo("replaceAll", before, after);
+            self.push_undo("replaceAll", steps);
             self.after_cells();
         }
         count
@@ -1568,11 +1568,7 @@ impl Session {
         self.apply_resize(vi, cols, index, px);
         self.commit_resize(vi, cols, index);
         let after = self.struct_snap(vi);
-        self.push_undo(
-            if cols { "columnWidth" } else { "rowHeight" },
-            vec![SheetSnap { sheet: vi, cells: None, structure: Some(Box::new(before)) }],
-            vec![SheetSnap { sheet: vi, cells: None, structure: Some(Box::new(after)) }],
-        );
+        self.push_struct_undo(if cols { "columnWidth" } else { "rowHeight" }, vi, before, after);
         self.dirty = true;
     }
 
