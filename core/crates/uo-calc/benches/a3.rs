@@ -317,4 +317,38 @@ fn main() {
             println!("{label} | p50 {:.3} ms | p95 {:.3} ms", xs[10], xs[19]);
         }
     }
+    if want("bulk") {
+        // stage 5: 200,000 values written over a column read by 200,000 formulas, one `set_cell` per cell vs one
+        // `set_cells` (the dependents marked once), then `calculate`
+        let mut cells = Vec::new();
+        for i in 0..200_000u32 {
+            cells.push((i, 0, In::Num(f64::from(i))));
+            cells.push((i, 1, f(format!("A{}*2", i + 1))));
+        }
+        for bulk in [false, true] {
+            let mut store = store_of(&cells);
+            let mut e = Engine::new(&mut store, &input(CalcOptions::default()), &opts, None).unwrap();
+            e.recalc(&mut store, CLOCK, &mut rnd).unwrap();
+            let t = Instant::now();
+            if bulk {
+                e.set_cells(
+                    &mut store,
+                    SheetIx(0),
+                    (0..200_000u32).map(|i| (i, 0, Some(CellInput::Value(Scalar::Num(f64::from(i) + 0.5))))),
+                )
+                .unwrap();
+            } else {
+                for i in 0..200_000u32 {
+                    e.set_cell(&mut store, SheetIx(0), i, 0, Some(CellInput::Value(Scalar::Num(f64::from(i) + 0.5)))).unwrap();
+                }
+            }
+            let set = t.elapsed().as_secs_f64() * 1e3;
+            black_box(e.calculate(&mut store, CLOCK, &mut rnd).unwrap());
+            let all = t.elapsed().as_secs_f64() * 1e3;
+            println!(
+                "{} 200k values over dependents | set {set:.1} ms | set + calculate {all:.1} ms",
+                if bulk { "set_cells" } else { "set_cell ×" }
+            );
+        }
+    }
 }

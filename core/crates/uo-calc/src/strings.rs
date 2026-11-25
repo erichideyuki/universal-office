@@ -80,6 +80,14 @@ impl<'a> JsStr<'a> {
         l.iter().map(|&x| u16::from(x)).chain(w.iter().copied())
     }
 
+    /// Appends the units to a UTF-16 buffer (one tight loop per representation, no chained iterator).
+    pub fn extend_into(self, out: &mut Vec<u16>) {
+        match self {
+            Self::Latin1(b) => out.extend(b.iter().map(|&x| u16::from(x))),
+            Self::Utf16(u) => out.extend_from_slice(u),
+        }
+    }
+
     /// The units as a UTF-16 vector.
     #[must_use]
     pub fn to_utf16(self) -> Vec<u16> {

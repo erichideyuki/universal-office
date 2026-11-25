@@ -170,6 +170,36 @@ fn push_cell_key(ctx: &dyn FnContext, v: Scalar, out: &mut String) {
     }
 }
 
+/// The collation keys of pooled texts already met by one call (stage 5: a column of a few distinct names builds
+/// each key once; the key is a pure function of the text, so equal ids give equal keys).
+struct KeyMemo {
+    slots: Vec<(u32, String)>,
+}
+
+impl KeyMemo {
+    const SLOTS: usize = 64;
+
+    fn new() -> Self {
+        Self { slots: Vec::new() }
+    }
+
+    /// [`push_cell_key`] with the key of a pooled text from the memo.
+    fn push(&mut self, ctx: &dyn FnContext, v: Scalar, out: &mut String) {
+        let Scalar::Str(r @ crate::value::StrRef::Pooled(id)) = v else { return push_cell_key(ctx, v, out) };
+        if self.slots.is_empty() {
+            self.slots.resize(Self::SLOTS, (0, String::new()));
+        }
+        let slot = &mut self.slots[id.slot() % Self::SLOTS];
+        if slot.0 != id.raw() {
+            slot.1.clear();
+            slot.1.push_str(&crate::collate::collation_key(ctx.text(r)));
+            slot.0 = id.raw();
+        }
+        out.push('s');
+        out.push_str(&slot.1);
+    }
+}
+
 /// An index of `pickIndexes`/`sort_index` (`None` = NaN: `a.get(NaN, c)` is `null`).
 type Ix = Option<u32>;
 
@@ -387,10 +417,11 @@ fn unique(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     let mut groups: Vec<(u32, u32)> = Vec::new();
     let mut seen: HashMap<String, usize> = HashMap::new();
     let mut key = String::new();
+    let mut memo = KeyMemo::new();
     for r in 0..m.rows {
         key.clear();
         for c in 0..m.cols {
-            push_cell_key(ctx, m.get(r, c), &mut key);
+            memo.push(ctx, m.get(r, c), &mut key);
             key.push('\u{1}');
         }
         if let Some(&g) = seen.get(key.as_str()) {
@@ -807,13 +838,14 @@ fn group_rows(ctx: &dyn FnContext, keys: &ArrayValue, rows: &[u32]) -> Vec<Group
     let mut out: Vec<Group> = Vec::new();
     let mut seen: HashMap<String, usize> = HashMap::new();
     let mut k = String::new();
+    let mut memo = KeyMemo::new();
     for &r in rows {
         k.clear();
         for c in 0..keys.cols {
             if c > 0 {
                 k.push('\u{1}');
             }
-            push_cell_key(ctx, keys.get(r, c), &mut k);
+            memo.push(ctx, keys.get(r, c), &mut k);
         }
         if let Some(&g) = seen.get(k.as_str()) {
             out[g].rows.push(r);

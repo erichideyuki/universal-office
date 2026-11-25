@@ -23,6 +23,7 @@ use crate::key::{Area, MAX_COL, MAX_ROW, SheetIx};
 use crate::locale::ValueLocale;
 use crate::ops::{ArithOp, CmpOp, NumCtx, TempStrs, arith, compare, negate, percent};
 use crate::parse::{FormulaParser, ParseOptions, SyntaxKind};
+use crate::prog::{CellPart, Op};
 use crate::strings::{JsStr, JsString, StrId};
 use crate::value::{ArrayValue, ErrorCode, RefValue, Scalar, ScalarView, StrRef, Value};
 
@@ -327,6 +328,20 @@ fn intrinsic(name: JsStr<'_>) -> Option<Intrinsic> {
     })
 }
 
+/// The name is one of the evaluator's intrinsics (LET, LAMBDA, ANCHORARRAY, the TRIMRANGE forms, ISOMITTED).
+pub(crate) fn is_intrinsic(name: JsStr<'_>) -> bool {
+    intrinsic(name).is_some()
+}
+
+/// A prefix that makes a call a user-defined function (`_xludf.`, `_xll.`, any case): read in place.
+pub(crate) fn is_udf_prefix(p: JsStr<'_>) -> bool {
+    let ci = |w: &[u8]| {
+        p.len() >= w.len()
+            && p.units().zip(w).all(|(u, &c)| u == u16::from(c.to_ascii_uppercase()) || u == u16::from(c.to_ascii_lowercase()))
+    };
+    ci(b"_xludf.") || ci(b"_xll.")
+}
+
 fn err(e: ErrorCode) -> EvalResult {
     Ok(Value::Scalar(Scalar::Err(e)))
 }
@@ -413,6 +428,129 @@ impl Evaluator<'_> {
             self.st.truncate(mark);
         }
         r
+    }
+
+    /// [`Self::eval_formula`] in array context of a formula compiled to a flat list ([`crate::prog`], stage 5): the
+    /// same evaluator steps in the same order, without the work stack and the node walk.
+    pub(crate) fn eval_program(&mut self, code: &[Op], sheet: SheetIx, row: u32, col: u32) -> EvalResult {
+        let s = Scope { sheet, row, col, arr: true, env: None };
+        if let [Op::Scalars, rest @ ..] = code {
+            // scalars only: nothing reaches the LET/LAMBDA arenas or the value stack
+            if self.st.stack >= MAX_EVAL_DEPTH {
+                return Err(Throw::Range);
+            }
+            return self.run_scalars(rest, s).map(Value::Scalar);
+        }
+        let mark = self.st.mark();
+        // `enter` / `eval_node` of the root: one level
+        let r = if self.st.stack >= MAX_EVAL_DEPTH {
+            Err(Throw::Range)
+        } else {
+            self.st.stack += 1;
+            let base = self.st.vals.len();
+            let r = match self.run_program(code, s) {
+                Ok(()) => Ok(self.st.vals.pop().unwrap_or(Value::Scalar(Scalar::Empty))),
+                Err(t) => Err(t),
+            };
+            self.st.vals.truncate(base);
+            self.st.stack -= 1;
+            r
+        };
+        if !matches!(r, Ok(Value::Lambda(_))) {
+            self.st.truncate(mark);
+        }
+        r
+    }
+
+    /// The loop of [`Self::eval_program`] over a list of scalars ([`Op::Scalars`]): a stack of `Scalar`s on the Rust
+    /// stack, the same steps (`operand` of a scalar is the scalar; `bin_apply` of two scalars is `scalar_op`).
+    fn run_scalars(&mut self, code: &[Op], s: Scope) -> Result<Scalar, Throw> {
+        let mut st = [Scalar::Empty; crate::prog::SCALAR_DEPTH];
+        let mut sp = 0usize;
+        for op in code {
+            match *op {
+                Op::Push(x) => {
+                    st[sp] = x;
+                    sp += 1;
+                }
+                Op::Cell(r, c) => {
+                    st[sp] = match (self.cell_part(r, s.row, true), self.cell_part(c, s.col, false)) {
+                        (Some(r), Some(c)) => self.host.cell(s.sheet, r, c)?,
+                        _ => Scalar::Err(ErrorCode::Ref),
+                    };
+                    sp += 1;
+                }
+                Op::Bin(op, top) => {
+                    sp -= 1;
+                    let (a, b) = (st[sp - 1], st[sp]);
+                    st[sp - 1] = match (a, b) {
+                        (Scalar::Num(x), Scalar::Num(y)) => match num_op(op, x, y, top) {
+                            Some(v) => v,
+                            None => self.scalar_op(op, a, b, top)?,
+                        },
+                        _ => self.scalar_op(op, a, b, top)?,
+                    };
+                }
+                Op::Unary(op) => st[sp - 1] = self.unary_scalar(op, st[sp - 1]),
+                Op::Sub(_) | Op::Call(..) | Op::Arg(_) | Op::Conv | Op::Scalars => return Err(Throw::Internal("not a scalar list")),
+            }
+        }
+        Ok(st[0])
+    }
+
+    /// The loop of [`Self::eval_program`].
+    fn run_program(&mut self, code: &[Op], s: Scope) -> Result<(), Throw> {
+        let mut i = 0usize;
+        while let Some(op) = code.get(i) {
+            i += 1;
+            let v = match *op {
+                Op::Push(x) => Value::Scalar(x),
+                Op::Cell(r, c) => Value::Scalar(match (self.cell_part(r, s.row, true), self.cell_part(c, s.col, false)) {
+                    (Some(r), Some(c)) => self.host.cell(s.sheet, r, c)?,
+                    _ => Scalar::Err(ErrorCode::Ref),
+                }),
+                Op::Sub(n) => self.eval_inner(n, s, false)?,
+                Op::Call(ix, args) => {
+                    let n = args.len as usize;
+                    let descs = code.get(i..i + n).unwrap_or(&[]);
+                    i += n;
+                    self.apply_descs(ix, descs, s)?
+                }
+                Op::Arg(_) => continue,
+                Op::Conv => {
+                    let a = self.st.vals.pop().unwrap_or(Value::Scalar(Scalar::Empty));
+                    match a {
+                        Value::Scalar(_) | Value::Array(_) => a,
+                        _ => opd_value(self.operand(a, s)?),
+                    }
+                }
+                Op::Bin(op, top) => {
+                    let b = self.st.vals.pop().unwrap_or(Value::Scalar(Scalar::Empty));
+                    let a = self.st.vals.pop().unwrap_or(Value::Scalar(Scalar::Empty));
+                    if let (Value::Scalar(Scalar::Num(x)), Value::Scalar(Scalar::Num(y))) = (&a, &b)
+                        && let Some(v) = num_op(op, *x, *y, top)
+                    {
+                        Value::Scalar(v)
+                    } else {
+                        let y = self.operand(b, s)?;
+                        self.bin_apply(op, value_opd(a), y, top)?
+                    }
+                }
+                Op::Unary(op) => {
+                    let v = self.st.vals.pop().unwrap_or(Value::Scalar(Scalar::Empty));
+                    self.unary_apply(op, v, s)?
+                }
+                Op::Scalars => continue,
+            };
+            self.st.vals.push(v);
+        }
+        Ok(())
+    }
+
+    /// A pre-decoded row/column of an own-sheet cell at the formula's cell (`part` + the `NaN` test of `work_cell`).
+    #[inline]
+    fn cell_part(&self, p: CellPart, base: u32, row: bool) -> Option<u32> {
+        crate::prog::resolve(self.ast, p, base, row)
     }
 
     /// `implicitIntersection(v, ctx)` at a cell (the engine's `topScalar` of a legacy result).
@@ -609,6 +747,13 @@ impl Evaluator<'_> {
         }
     }
 
+    /// [`Self::unary_apply`] of a scalar.
+    fn unary_scalar(&self, op: UnaryOp, a: Scalar) -> Scalar {
+        let (d1904, year) = self.num_ctx_parts();
+        let c = NumCtx { locale: self.host.locale(), date1904: d1904, year };
+        if op == UnaryOp::Neg { negate(self.view(a), c) } else { percent(self.view(a), c) }
+    }
+
     #[inline(never)]
     fn unary_apply(&mut self, op: UnaryOp, v: Value, s: Scope) -> EvalResult {
         let x = self.operand(v, s)?;
@@ -659,15 +804,10 @@ impl Evaluator<'_> {
 
     #[inline(never)]
     fn scalar_op(&mut self, op: BinOp, x: Scalar, y: Scalar, top: bool) -> Result<Scalar, Throw> {
-        if let (Scalar::Num(a), Scalar::Num(b)) = (x, y) {
-            // two numbers: `arith` without the coercion context
-            match op {
-                BinOp::Add => return Ok(if top { crate::ops::add_sub_top(a, b, false) } else { crate::ops::add_sub(a, b, false) }),
-                BinOp::Sub => return Ok(if top { crate::ops::add_sub_top(a, b, true) } else { crate::ops::add_sub(a, b, true) }),
-                BinOp::Mul => return Ok(crate::ops::num_result(a * b)),
-                BinOp::Div => return Ok(if b == 0.0 { Scalar::Err(ErrorCode::Div0) } else { crate::ops::num_result(a / b) }),
-                _ => {}
-            }
+        if let (Scalar::Num(a), Scalar::Num(b)) = (x, y)
+            && let Some(v) = num_op(op, a, b, top)
+        {
+            return Ok(v);
         }
         let (d1904, year) = self.num_ctx_parts();
         let c = NumCtx { locale: self.host.locale(), date1904: d1904, year };
@@ -689,17 +829,7 @@ impl Evaluator<'_> {
             buf.clear();
             let r = {
                 let loc = self.host.locale();
-                match crate::coerce::to_text(self.view(x), loc) {
-                    Err(e) => Err(e),
-                    Ok(a) => match crate::coerce::to_text(self.view(y), loc) {
-                        Err(e) => Err(e),
-                        Ok(b) => {
-                            buf.extend(a.as_js().units());
-                            buf.extend(b.as_js().units());
-                            Ok(())
-                        }
-                    },
-                }
+                crate::coerce::push_text(self.view(x), loc, &mut buf).and_then(|()| crate::coerce::push_text(self.view(y), loc, &mut buf))
             };
             let out = match r {
                 Err(e) => Ok(Scalar::Err(e)),
@@ -1055,15 +1185,8 @@ impl Evaluator<'_> {
                 None => {}
             }
         }
-        let udf = prefix != 0 && {
-            // read in place (no copy per call: `_xlfn.` names, the legacy `@` → `_xlfn.SINGLE`, are on every path)
-            let p = self.ast.str(StrIx(prefix - 1));
-            let ci = |w: &[u8]| {
-                p.len() >= w.len()
-                    && p.units().zip(w).all(|(u, &c)| u == u16::from(c.to_ascii_uppercase()) || u == u16::from(c.to_ascii_lowercase()))
-            };
-            ci(b"_xludf.") || ci(b"_xll.")
-        };
+        // read in place (no copy per call: `_xlfn.` names, the legacy `@` → `_xlfn.SINGLE`, are on every path)
+        let udf = prefix != 0 && is_udf_prefix(self.ast.str(StrIx(prefix - 1)));
         let def = if udf {
             None
         } else {
@@ -1114,6 +1237,54 @@ impl Evaluator<'_> {
                 Err(t) => {
                     self.st.give_args(raw);
                     return Err(t);
+                }
+            }
+        }
+        let def = FnDef { meta, body: self.st.body(ix), ix };
+        let opts = ApplyOptions { array_context: s.arr, omitted: (!omitted.is_empty()).then_some(&omitted[..]) };
+        let mut ctx = CellCtx { ev: self, s };
+        let r = apply_fn(def, &mut raw, &mut ctx, opts);
+        self.st.give_args(raw);
+        r
+    }
+
+    /// [`Self::apply`] with the arguments decided at compile time ([`crate::prog::ArgOp`]): the same values in the
+    /// same order (a literal or an own-sheet cell is the `leaf` the tree gives; everything else is `eval_node`).
+    #[inline(never)]
+    fn apply_descs(&mut self, ix: FnIx, descs: &[Op], s: Scope) -> EvalResult {
+        use crate::prog::ArgOp;
+        let Some(meta) = ix.entry().def.as_ref() else { return err(ErrorCode::Name) };
+        let mut raw = self.st.take_args();
+        let mut omitted: Vec<u32> = Vec::new();
+        for (i, d) in descs.iter().enumerate() {
+            let Op::Arg(d) = *d else { continue };
+            match d {
+                ArgOp::Lazy(a) => {
+                    let missing = matches!(self.ast.node(a), Node::Missing);
+                    raw.push(Arg::Thunk(Thunk {
+                        omitted: missing,
+                        kind: if missing { ThunkKind::Const(Value::Scalar(Scalar::Empty)) } else { ThunkKind::Node(a, s) },
+                    }));
+                }
+                ArgOp::Missing => {
+                    raw.push(Arg::Val(Value::Scalar(Scalar::Empty)));
+                    omitted.push(i as u32);
+                }
+                ArgOp::Val(x) => raw.push(Arg::Val(Value::Scalar(x))),
+                ArgOp::Cell(r, c) => raw.push(Arg::Val(match (self.cell_part(r, s.row, true), self.cell_part(c, s.col, false)) {
+                    (Some(r), Some(c)) => Value::Ref(RefValue::One(Area { sheet: s.sheet, r1: r, c1: c, r2: r, c2: c })),
+                    _ => Value::Scalar(Scalar::Err(ErrorCode::Ref)),
+                })),
+                ArgOp::Eval(a) => {
+                    // legacy: an argument of array class evaluates its sub-expression as an array
+                    let sub = if meta.arg_mode(i) == ArgMode::Array && !s.arr { s.with_array() } else { s };
+                    match self.eval_node(a, sub) {
+                        Ok(v) => raw.push(Arg::Val(v)),
+                        Err(t) => {
+                            self.st.give_args(raw);
+                            return Err(t);
+                        }
+                    }
                 }
             }
         }
@@ -1311,6 +1482,36 @@ impl Evaluator<'_> {
             },
         }
     }
+}
+
+/// Two numbers under `+ - * /`: `arith` without the coercion context (`None` = another operator).
+#[inline]
+fn num_op(op: BinOp, a: f64, b: f64, top: bool) -> Option<Scalar> {
+    Some(match op {
+        BinOp::Add => {
+            if top {
+                crate::ops::add_sub_top(a, b, false)
+            } else {
+                crate::ops::add_sub(a, b, false)
+            }
+        }
+        BinOp::Sub => {
+            if top {
+                crate::ops::add_sub_top(a, b, true)
+            } else {
+                crate::ops::add_sub(a, b, true)
+            }
+        }
+        BinOp::Mul => crate::ops::num_result(a * b),
+        BinOp::Div => {
+            if b == 0.0 {
+                Scalar::Err(ErrorCode::Div0)
+            } else {
+                crate::ops::num_result(a / b)
+            }
+        }
+        _ => return None,
+    })
 }
 
 /// `:`, ` ` and `,` between two evaluated operands.

@@ -117,6 +117,25 @@ fn pad_unit(c: u16) -> &'static str {
     }
 }
 
+/// Appends text to the last part when it is a text, else pushes a new one (the parts reach the caller only through
+/// [`merge_parts`], which joins adjacent texts and drops empty ones: the same result without a string per digit).
+fn put_str(out: &mut Vec<FmtPart>, s: &str) {
+    if let Some(FmtPart::Text(prev)) = out.last_mut() {
+        prev.extend(s.encode_utf16());
+    } else {
+        out.push(FmtPart::Text(s.encode_utf16().collect()));
+    }
+}
+
+/// [`put_str`] of one ASCII byte.
+fn put_byte(out: &mut Vec<FmtPart>, b: u8) {
+    if let Some(FmtPart::Text(prev)) = out.last_mut() {
+        prev.push(u16::from(b));
+    } else {
+        out.push(FmtPart::Text(vec![u16::from(b)]));
+    }
+}
+
 /// Emits the tokens `[0, end)` with the integer/fraction digits spread over the placeholders.
 fn emit_digits(sec: &Section, int_str: &str, frac_str: &str, loc: &FormatLocale, out: &mut Vec<FmtPart>, end: usize) {
     let toks = &sec.toks;
@@ -131,15 +150,14 @@ fn emit_digits(sec: &Section, int_str: &str, frac_str: &str, loc: &FormatLocale,
     let fb = frac_str.as_bytes();
     let last_sig: i64 = fb.iter().rposition(|&b| b != b'0').map_or(-1, |p| p as i64);
     let sep_after = |pos: i64| -> &str { if sec.group && pos > 0 && pos % 3 == 0 { loc.group.as_str() } else { "" } };
-    let digit =
-        |k: i64| -> String { usize::try_from(k).ok().and_then(|k| ib.get(k)).map_or(String::new(), |&b| char::from(b).to_string()) };
+    let digit = |k: i64| -> Option<u8> { usize::try_from(k).ok().and_then(|k| ib.get(k)).copied() };
     for t in toks.iter().take(end) {
         match t {
             Tok::Pt => {
                 if n == 0 && len > 0 {
-                    out.push(FmtPart::text(int_str));
+                    put_str(out, int_str);
                 }
-                out.push(FmtPart::text(&loc.decimal));
+                put_str(out, &loc.decimal);
                 after_pt = true;
             }
             Tok::Dig(c) => {
@@ -147,45 +165,51 @@ fn emit_digits(sec: &Section, int_str: &str, frac_str: &str, loc: &FormatLocale,
                     let j = int_seen;
                     int_seen += 1;
                     let pos = n - 1 - j; // position of the placeholder (from the right)
-                    let mut s = String::new();
                     if j == 0 && extra > 0 {
                         // the extra digits go into the 1st placeholder
                         for q in 0..=extra {
                             let p2 = len - 1 - q;
-                            s.push_str(&digit(q));
-                            s.push_str(sep_after(p2));
+                            if let Some(d) = digit(q) {
+                                put_byte(out, d);
+                            }
+                            put_str(out, sep_after(p2));
                         }
                     } else {
                         let k = len - 1 - pos; // index into int_str
                         if k >= 0 {
-                            s.push_str(&digit(k));
-                            s.push_str(sep_after(pos));
-                        } else if *c == u16::from(b'0') {
-                            s.push('0');
-                            s.push_str(sep_after(pos));
-                        } else if *c == u16::from(b'?') {
-                            s.push(' ');
-                            if !sep_after(pos).is_empty() {
-                                s.push(' ');
+                            if let Some(d) = digit(k) {
+                                put_byte(out, d);
                             }
+                            put_str(out, sep_after(pos));
+                        } else if *c == u16::from(b'0') {
+                            put_byte(out, b'0');
+                            put_str(out, sep_after(pos));
+                        } else if *c == u16::from(b'?') {
+                            put_byte(out, b' ');
+                            if !sep_after(pos).is_empty() {
+                                put_byte(out, b' ');
+                            }
+                        } else {
+                            // "#" with 0 -> "": an empty text
+                            put_str(out, "");
                         }
-                        // "#" with 0 -> "": s stays empty
                     }
-                    out.push(FmtPart::text(&s));
                 } else {
                     let j = frac_seen;
                     frac_seen += 1;
-                    let d = fb.get(j).map_or('0', |&b| char::from(b));
-                    let s: String = if (j as i64) <= last_sig { d.to_string() } else { pad_unit(*c).to_owned() };
-                    out.push(FmtPart::text(&s));
+                    if (j as i64) <= last_sig {
+                        put_byte(out, fb.get(j).copied().unwrap_or(b'0'));
+                    } else {
+                        put_str(out, pad_unit(*c));
+                    }
                 }
             }
-            Tok::Pct => out.push(FmtPart::text("%")),
+            Tok::Pct => put_str(out, "%"),
             _ => push_decor(t, out),
         }
     }
     if n == 0 && !toks.iter().any(|t| matches!(t, Tok::Pt)) && len > 0 {
-        out.push(FmtPart::text(int_str));
+        put_str(out, int_str);
     }
 }
 

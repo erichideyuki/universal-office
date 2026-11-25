@@ -587,8 +587,9 @@ text 0.65×, volatile recalc 0.68×, dynamic 0.81×, sum3 0.84× (all < 1.0×, s
 rest is the A2 evaluator's operator machine (≈ 100 ns for `A1+1`, ≈ 300 ns for three references and three operators) —
 it is the limit, not the graph. Already done here (A3-10): direct cell operands, `Num × Num` without the coercion
 context, the cached year, a canonical-lane `cellValue` fast path, the dense probe in the column index. Proposed for the
-stage-5 pass (maintainer decision, not done): compile each hash-consed tree once into a flat instruction list
-(templates make that one compile per filled-down column) instead of re-walking the node arena per evaluation. Wasm
+stage-5 pass: compile each hash-consed tree once into a flat instruction list (templates make that one compile per
+filled-down column) instead of re-walking the node arena per evaluation — **done**, section "Stage 5 — evaluator to
+Excel's speed". Wasm
 numbers (edit ≤ 16 ms p95) come with the `sheet` suite when the engine is wired into `uo-sheet.wasm` (C4); the wasm32
 stack probe after the evaluator change: worst 147 KB of the 1 MiB shadow stack (A2: 219 KB), native worst 511 KB (A2:
 515 KB).
@@ -1468,6 +1469,99 @@ Rework found by the benchmark: the first translator allocated per name token (up
 
 **Open items**: (1) SINGLE's body (A4e, `reference.ts`) landed in the crate during this session: the legacy cells are compared now (above); `calc_order_ops` still tolerates one `circular` deferral (A5-9) for the window where SINGLE was missing — it can be tightened back to 0. (2) `tests/a4f.rs` `zero_alloc_scalar_paths` (A4f's) now fails: its legacy formulas `SWITCH(…)`, `IFS(…)`, `STOCKHISTORY(…)` become `@SWITCH(…)` etc. exactly as the TS rewrites them (classes `top`), and evaluating the `SINGLE` call adds a constant ≈ 3.5 KB per recalc (not per formula; measured: 112 B → 3,512 B for 200 formulas, 3,903 B for 2,000) — the A4f/A4e owners should either type those formulas as dynamic in the test or find the per-pass allocation of the nested call. (3) `tests/a4e.rs` `lookups_allocate_per_pass_not_per_formula` failed during the session on A4e's in-progress code (XLOOKUP gets no `@`: not an A5 effect). (4) The crate's clippy currently fails only on A4e's in-progress `functions/lookup/{conditional,dynamic}.rs` and A4d's `tests/a4d.rs` (`str::trim`); every A5 file is clean native and wasm32 (checked in a scratch copy with the lookup family stubbed). (5) `writeValues` replay (A5-8) and the engine-object calc-tests calls (24 engines) remain the A3 open item 2 — the A5 ones are covered by the ported assertions. (6) The translator's `_TRO_` colon search is quadratic in the nesting depth of `_TRO_` calls (as the TS); bounded in the hostile test (2,000 levels).
 
+## Stage 5 — evaluator to Excel's speed (2026-11-25, Opus 5.5)
+
+The maintainer's target for the SH4 recalc misses: **Excel 365 on 1 thread on the same workbooks** (`uo-xlsx.md` "Excel as
+the reference for SH4/SH5", data in `uo-xlsx/tests/oracle/excel-perf/`), results bit for bit unchanged. Profile-driven: a
+sampling profiler (a local tool: a thread suspends the calc thread every 50 µs, `RtlVirtualUnwind` stack, dbghelp
+symbols; not committed) over the engine benches and `Session::recalculate` on the files.
+
+### What changed
+
+| Piece | Where | What the profile showed → the change |
+|---|---|---|
+| **Flat instruction lists** (the A3 proposal) | `prog.rs`, `Evaluator::eval_program`, `Run::evaluate` | The operator machine (`Work` stack, a node fetch and an out-of-line step per node) was ≈ 60% of `A{i}+1`. A formula's top level — operators, parentheses, literals, own-sheet cell operands, registered functions with no environment — is compiled to a postfix `Op` list that calls the **same evaluator steps in the same order** (`operand`, `bin_apply`, `unary_apply`, `apply`, `eval_inner` for everything else, `Op::Sub`); cell offsets pre-decoded (an integer offset landing on the sheet is the `wrapRow` identity). A list with only scalars (`Op::Scalars` header: literals, own-sheet cells, operators) runs on a 16-slot `Scalar` stack with no `Value` traffic, no LET arena mark/truncate. Function calls get their arguments decided at compile time (`ArgOp`: lazy thunk, omitted, literal, own-sheet reference, else `eval_node`). **Memory**: a list is kept only for a template used by two formulas or more (`TPL_SHARED` bit in `Graph::tpls`, set when a second formula finds the template; a one-entry slot cache in front of the map); a formula whose tree is its own (a distinct literal per row) is compiled into a scratch list at each evaluation (still faster than the machine) — no byte per formula. |
+| `wrapRow`/`wrapCol` | `a1.rs` | `fmod` was 13% of chain-100k: an integer already on the sheet returns itself (`-0` → `+0`), else the formula on doubles. |
+| Integer templates | `TplRef::Fast` (`engine/mod.rs`) | The static-precedent instantiation used `f64` sides, `wrap` and `Math.min/max`: integer parts (absolute index or offset ≤ 2^28) are instantiated on integers; `Simple` stays for the rest. |
+| Number → text | `coerce::number_to_text_into`, `push_text`, `JsStr::extend_into` | `&` built two `JsString`s through `toExponential` + bignum: an integer of ≤ 15 digits is its digits; the general path writes into the caller's buffer from a stack mantissa (one allocation left, `toExponential`'s); `&` appends straight to the pass buffer. Reference tests keep the pre-stage-5 code (`general_text_path_is_unchanged`, `integer_text_fast_path_is_exact`). |
+| TEXT | `PassCache::take/put_text_format`, `uo-numfmt` `emit_digits` | TEXT was 57% of text-ts: its format-code translation is kept per pass (pure function of the code and the locale); numfmt built a `String` per digit — digits and separators are now appended to the last text part (the parts reach callers only through `merge_parts`, so the output is identical; numfmt parity suite green). **Hook outside uo-calc: `uo-numfmt/src/emit.rs` (internal, no API change).** |
+| Case maps | `functions/text` `latin1_upper`/`latin1_lower` | UPPER/LOWER of accented text went code point by code point through `upper_mapping`: a 256-unit table built from the general mapping itself (unused if any Latin-1 unit did not map to exactly one unit). |
+| Conditional functions | `conditional.rs`, `PassCache::gathered`, `Run::store_write` | calc-heavy was 77% SUMIF (200 calls × two 20,000-cell walks). (1) A complete walk of an area is **kept for the pass** and reused by the next call over the same area; any store write other than a dirty formula's own cell (`Graph::writer`) drops them (a dirty formula's cell cannot be in a complete walk: reading it threw `NeedCell`), as do spill/CSE claims and releases; off while Excel's frozen circular references exist (a read must mark the reader) and outside a pass. (2) A criterion's answer per pooled text id is memoized (16 direct-mapped slots), UNIQUE/grouping keep each pooled text's collation key once per call. (3) Walks: one column goes through its chunk runs (no cursor vector), the cell is viewed from the lanes already read (`view_raw`, `cell_value_raw`: no second lookup), the walk vectors are sized for the area. |
+| Excel's circular rules | `compute_root` | Every evaluated formula did a SipHash `frozen.remove` when `excel_circular` (the product's rule): skipped when the set is empty. |
+| Bulk edits | `Engine::set_cells` | The SH5 follow-up (orchestrator): many `set_cell`s on one sheet with the dependents marked once at the end; the anchors loop no longer clones the master list. Same cells, formulas, dirty set and changes as the calls one by one (test `set_cells_equals_set_cell`). Bench (`benches/a3.rs` `bulk`): 200,000 values over 200,000 dependents, set 79.6 → **46.6 ms**, set + calculate 101 → **66 ms**. Session wiring pending (uo-xlsx). |
+
+Tried and dropped: running the scalar lists in the engine itself (direct `Graph::view` reads, no `dyn EvalHost`): 5% slower
+than through the evaluator (A/B in one build, alternating runs).
+
+### Parity and tests
+
+Every suite at 0 unexplained mismatches: `cargo test -p uo-calc --all-features` (debug) and the release replays with
+`UO_A1_BIG=1 UO_A2_BIG=1 UO_A3_BIG=1 UO_A4_BIG=1 UO_A5_BIG=1` (a1–a5 CI and big captures, calc-order big, bank-big and
+calc-traps-big, calc-tests); `cargo test -p uo-xlsx --features edit,view,xls,facet` (strict-rules parity, `excel_m3`);
+uo-numfmt's parity suite. New `tests/stage5.rs`: **differential** — 150 seeded workbooks in debug / 1,500 in release
+(operators, filled-down columns sharing one tree and unique trees, Latin-1 texts, SUMIF/COUNTIF/SUMIFS/AVERAGEIF over ranges,
+UNIQUE/SORT spilling into the ranges they read, CSE areas, cycles with and without iteration, both circular rules,
+`ignoreCache`, duplicates, RAND) × 25 edits/recalcs on two engines, one with `Engine::set_stage5(false)` (`#[doc(hidden)]`:
+tree evaluation, no kept walks): after every call the trace (evaluation order), the `Changes`, every value bit for bit,
+the circular set, internal errors and not-ported lists are equal (a mutation check — the write invalidation removed —
+fails it at once); `set_cells_equals_set_cell` (80/800 workbooks × 6 block edits); `wrap_fast_path_is_exact`; unit tests
+for the number text and the case tables against the general code. Clippy `-D warnings --no-deps` native (all targets) and
+wasm32 (lib + `recalc_wasm`) clean, uo-numfmt clean; `grep-bans`, `float-casts` (uo-calc, uo-numfmt) clean; `cargo fmt`.
+Fuzz (stable fallback driver, release): `formula_parse` 202,189 executions in 150 s, `calc_workbook` 552,387 in 150 s,
+**0 crashes**; formula_parse's slowest inputs are ACCRINT with dates of 1E8 (≈ 0.26 s per call, an A4c bounded loop, not
+stage 5 — open item). The fuzz crate does not build at HEAD (`fuzz/src/lib.rs` lists `xlsx_roundtrip` without its `mod`);
+it was patched locally for the run and reverted — the owner of that target should add `mod xlsx_roundtrip; pub use …`.
+
+### Numbers
+
+i5-14600KF, shared with other agents (load 30–60%: each figure is the minimum of the per-run p50/median over 3–6 process
+runs; before and after measured in the same hour, the "before" from HEAD's uo-calc + uo-numfmt swapped in and rebuilt).
+Session = `uo-xlsx/examples/recalc_bench.rs` (`Session::open` + `Session::recalculate`, Excel's rules), **one file per
+process** (several files in one process measured up to 2× slower on shared-1m: the earlier sessions' heap — the record's
+202 ms for shared-1m was such a run). Engine = `benches/a3.rs`/`a4d.rs` (`UO_EXCEL_CIRCULAR=1`). Wasm = the new
+`examples/recalc_wasm.rs` (`--profile wasm`, Node 24 via `js/bench-wasm-recalc.mjs`, the same classes built in the module;
+volatile-10k there is the file's class, `RAND()` + a dependent). Excel = 1 thread, `CalculateFull` (the reference record).
+
+| Workload | Excel 1 thr | TS Node | Rust native before | **native after** | **after / Excel** | wasm before | **wasm after** | wasm / TS | wasm / Excel |
+|---|---|---|---|---|---|---|---|---|---|
+| chain-100k (session) | 3.95 | 72.7 | 20.1 | **8.16** | 2.07 | 19.5 | **9.18** | 0.13 | 2.32 |
+| shared-1m (session) | 35.6 | 1,390 | 204 | **78.3** | 2.20 | 197 | **80.4** | 0.06 | 2.26 |
+| calc-heavy-20000 (session) | 98.2 | 677 | 334 | **50.4** | **0.51** | — | — | — | — |
+| text-50k.xlsx = text-ts (session) | 21.3 | 72.8 | 42.6 | **22.5** | 1.06 | 77.0 | **23.9** | 0.33 | 1.12 |
+| text-ts-50k (engine) | 21.3 | 72.8 | 43.5 | **23.1** | 1.08 | | | | |
+| text-50k-ops `A{i}&"x"&i` (engine) | 14.4 | 61.6 | 42.0 | **9.64** | **0.67** | 42.8 | **12.0** | 0.19 | 0.83 |
+| text-fn-50k (engine) | 22.8 | 66.7 | 40.4 | **23.1** | 1.01 | 73.8 | **25.5** | 0.38 | 1.12 |
+| sum-ranges-100k (session) | 37.7 | 199 | 38.7 | **33.5** | **0.89** | 73.0 | **43.9** | 0.22 | 1.16 |
+| volatile-10k (session) | 2.36 | 18.4 | 4.31 | **2.54** | 1.08 | 6.94 | **3.08** | 0.17 | 1.31 |
+| sum3-100k (engine, no Excel figure) | — | 47.2 | 45.5 | **13.6** | — | | | | |
+| regex-5k (engine) | 17.3 | 6.93 | 7.63 | 7.35 | 0.42 | | | | |
+| edit at the head of a 20k chain p50 / p95 (engine; no Excel figure for this class) | — | 1,262 | 6.07 / 7.58 | **3.27 / 3.85** | — | | | | |
+
+Under less load during the session the same builds measured chain-100k 6.66 ms, shared-1m 62 ms, text-ts 21.3, text-fn
+22.9 (engine). Memory: **50.3 B/formula before and after** (shared-1m engine heap, `memory_m3_bytes_per_formula`; 62.9 with the
+reverse index); every class's engine heap unchanged to the 0.01 MB (lists only for shared templates: a few hundred bytes;
+the kept walks are pass memory under the existing 256/64 MiB pass-cache cap, 24 B per existing cell of a walked area).
+
+### Where chain-100k and shared-1m stand (diminishing returns)
+
+Both are now ≈ 80 ns per formula against Excel's ≈ 36–40 ns. The profile is flat (shared-1m, key functions kept out of
+line): the compiled list and its two cell reads ≈ 30% (`eval_program` 16%, `Host::cell` + `Store::get` + `view_raw`
+≈ 20% with the reads of the formula's own cell), `evaluate` around it 13% (slot, scratch state, `topScalar`), the
+scheduler `compute_root` 13%, the unchanged-value check of the write-back 6–12% (a second store lookup of the formula's own
+cell), the static-precedent scan 8% (`deps_into` + `pending`), `set_dirty` 5%. No piece is above 16%; each further step
+found is a few percent (the direct engine-side runner was a loss). Reaching Excel needs a different full-recalc
+design rather than more fast paths: a precomputed calc chain so a full recalc skips the per-formula static-precedent scan
+(the TS order must still come out the same — the order facet decides), the formula's value kept beside its record (no store
+lookup for the unchanged check), and cell reads that resolve a column's chunk once per run of formulas. Proposed for a
+later pass (maintainer decision).
+
+### What remains
+
+(1) chain-100k 2.1× and shared-1m 2.2× of Excel 1 thread (above). (2) The session wiring of `Engine::set_cells` for SH5's
+huge undo/redo (uo-xlsx). (3) numfmt still allocates per call (`decimal_digits`'s strings, `FmtPart` vectors) and
+`toExponential` once per non-integer number → text: text-ts is at 1.06–1.08× Excel. (4) ACCRINT over 1E8-day spans
+(fuzz slow input, A4c). (5) The fuzz crate's `xlsx_roundtrip` module line (above).
+
 ## Frontiers (closed scope per frontier; all Opus)
 
 | # | Scope | Delivers | Captures | Lines | Needs |
@@ -1676,6 +1770,9 @@ budgets in `uo-xlsx.md`. If the viewer exceeds 1.6 MB gzip, the fallback is a la
   **Excel measured (2026-11-24)**: Excel 365 on the same workloads — regex: Rust 0.41× Excel (accept); text classes: Excel
   1 thread 1.7–2.7× faster than Rust (and chain-100k 5.4×, shared-1m 5.7×, calc-heavy 3.2×: the evaluator); Replace All: Rust
   1.08–1.39× Excel. Tables and a recommendation per miss in `uo-xlsx.md` "Excel as the reference for SH4/SH5".
+  **Stage 5 (2026-11-25, target = Excel 1 thread, approved)**: calc-heavy 0.51×, sum-ranges 0.89×, text-50k-ops 0.67×,
+  text-fn 1.01×, text-ts 1.06×, volatile 1.08× of Excel 1 thread; chain-100k 2.1× and shared-1m 2.2× remain (flat profile,
+  explained); wasm 0.06–0.38× TS. Section "Stage 5 — evaluator to Excel's speed".
 - SH7 (found in S0): a duplicate `<row r>` element. The component's paint index REPLACES the row's whole cell map with
   the later element's (`universal-sheet.ts:4228`, `rowMap.set(r.r, cm)`), so the earlier element's cells vanish from
   the TS paint, while the calc (`fromSheetCore` + `SheetStore.set`) and the store facet keep every position, the last
@@ -1713,3 +1810,4 @@ Listed in the plan's §16 with the evidence.
 | A4e (lookup family: lookup/reference/dynamic/database/conditional, 72 bodies, the pass cache and computed-criterion hooks, the exact and collation indexes, the gather-then-match conditional reads, `tests/a4e.rs`, the six benchmark classes in both runners, three harness fixes; at the end the crate's final checks: the evaluator's prefix copy, clippy of `tests/a4d.rs`, fmt of `fnmock.rs`) | Opus | ≈ 1 h 5 min wall (10:48-11:53) | **0 parity rounds** (no port bug sent back by a verifier): the first CI replays had 6 bank mismatches, all harness (`fnmock` LAMBDA arity and file name, A4e-10), the first big trap run 1 (OFFSET with a NaN size: `Throw::Range`, A4e-6), the first A3 replay 128 values of the full recalc (its random stream was not captured: reproduced, A4e-10). Rework found by the tests and benchmarks of the same session, all fixed by the same agent: (1) SORT validated every index before the orders (the TS converts and checks element by element) — caught in review; (2) a read-only `FnContext` adapter for the conditional walk replaced by a two-state source (`Ctx::Ro`/`Rw`); (3) the TS bench's 10,000 text XLOOKUPs (10^9 collation compares, linear) would have run for an hour → 1,000; the Rust side got the collation index (A4e-2); (4) the zero-allocation test found `_xlfn.` names allocating in the evaluator (open item 1) → prefixed lookups measured against a prefixed baseline; (5) clippy (`is_multiple_of`, `f64::min/max` → `uo_jsnum::math`). The crate was mid-edit by A4f/A5 at times (A4f's record notes 10 min without compiling caused by this frontier's half-written modules). |
 | A4f (logical/info/cube family: 44 bodies, `FnContext::lambda_arity`, the `Memo` of the TS `??=` caches, the LAMBDA fills and bounds, `tests/a4f.rs`, the logical-100k benchmark in both runners, two harness fixes, fuzz seeds) | Opus | ≈ 55 min wall (10:16-11:10) | **0 parity rounds**: the first bank and trap replays of the family were equal (CI bank 517, traps 3,360; release 3,444; big 1,034 + 17,616). Rework found by the tests, benchmarks and fuzz of the same session, all fixed by the same agent: (1) ISEVEN/ISODD's array lift turned an element's Excel error into the whole result through `?` — caught in review before any run (A4c's lesson); (2) T built its empty text on every call → only when a result needs it; (3) the zero-allocation test showed AND/OR over a multi-cell area allocating in the engine (≈ 96 B per call, open item 1) — the one-cell area reads the cell (A4f-5); (4) two tests of other frontiers changed once IF had a body (A4f-8): `a3_robust` incremental = full on a `-0` the TS write-back keeps (traced: a fresh formula cell starts at 0 and `-0 !== 0` is false), and `a4_robust`'s debug bound hit by A4c's RATE over a whole column (6.2 s under load) → whole-column calls skipped in debug, bound 1,500 ms again; (5) the bench's first expectations of array texts (format `a3x1[…;…]`) in `tests/a4f.rs`; (6) a Python patch of a test lost its backslashes (Bash halving) — redone from a file. At the end the crate did not compile for 10 min (A4e mid-edit: `PassCache`, the `conditional`/`database`/`dynamic` modules), so the two last cases of `tests/a4f.rs` `lambda_arity` (ISEVEN/ISODD of an omitted optional parameter, checked against the frozen TS: `#VALUE!` + an internal error) were not run in Rust; everything else above ran green |
 | A5 (legacy `@` rewrite + engine wiring, catalogue, i18n tables generator, translator, add-ins, open-recalc, save/file-form over the store, `a5` capture, calc-tests/Excel-oracle/uo-xlsx-plan replays, robustness/M1/zero-alloc tests, benchmarks in both runners, harness un-deferral in `a3.rs`/`a4.rs`) | Opus | ≈ 1 h 15 min wall (10:33-11:48) | **0 parity rounds on the ported code** (the first replays of the translator and the rewrite were clean except harness slips); rework found by the replays, tests and benchmarks of the same session, all fixed by the same agent: (1) the capture script computed the expected value of half its mutated records with the wrong direction (460 records) and hard-coded the `Intl` decimal of an unknown id (`xx-YY` is `,` on the pt-BR capture machine) — both harness; (2) `implicit.f2.json` ends with a newline the test reader rejected (harness); (3) the add-in test expected `#NAME?` where SINGLE is not ported yet (A4e); (4) translator allocations per name token and per call (270 B/translation) and a rewrite 1.40× the TS (stacks and argument vectors per node) — fixed (0 B, 0.55×); (5) a 100,000-unit run of unbalanced `[` took 79 s (quadratic `matchBracket`, as the TS) → memo (A5-3); (6) clippy (a negated float comparison, a collapsible `if`, a counter loop, a redundant closure); (7) the shared crate did not build for ≈ 35 min while A4e wrote `functions/lookup` — the A5 code was compiled and tested in a scratch copy with the family stubbed (same target dir), then in the crate once it built |
+| Stage 5 — evaluator to Excel's speed (flat instruction lists, text write path, TEXT/numfmt, case tables, conditional walks kept per pass, `Engine::set_cells`, `tests/stage5.rs` differential, `examples/recalc_wasm.rs` + `js/bench-wasm-recalc.mjs`, before/after native + wasm vs Excel 1 thread and the TS) | Opus 5.5 | ≈ 2 h 15 min wall (22:16-00:31, `date`) | 0 parity rounds (every replay and the differential test green at the first run of each change); profile-driven with a local sampling profiler (target/tmp, not committed; a first version deadlocked on the heap lock — it allocated while the calc thread was suspended). Rework: (1) the first compiled lists were kept per distinct tree: +7 MB on text-50k (+140 B/formula) → kept for shared templates only, scratch compile otherwise; the scratch compile allocated its task stack per formula (slower than the tree) → reused; (2) an engine-side direct runner for scalar lists measured 5% slower → dropped; (3) a Python edit truncated `a1.rs` (encoding error after `open('w')`) → restored from git; (4) a bash heredoc halved backslashes in a patch script (memory note) → file tool; (5) the shared machine's load moved timings ±30% and several files in one `recalc_bench` process doubled shared-1m → min over repeated one-file-per-process runs, before/after in the same hour; (6) a4_robust's 1.5 s slowest-call assertion failed once under load (GAMMADIST), green on rerun |

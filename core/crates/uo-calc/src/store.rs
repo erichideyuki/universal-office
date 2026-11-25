@@ -1325,6 +1325,15 @@ impl Store {
             return;
         }
         let c2 = area.c2.min(sh.columns.len().saturating_sub(1) as u32);
+        if area.c1 == c2 {
+            // one column (SUMIF, lookups, windows): its runs in row order, no cursor vector (stage 5)
+            for run in self.column_runs(area.sheet, c2, area.r1, area.r2) {
+                for k in 0..run.len() {
+                    f(run.row(k), c2, run.get(k));
+                }
+            }
+            return;
+        }
         // one cursor per non-empty column: (col, chunk index, lane)
         let mut cur: Vec<(u32, usize, usize)> = Vec::new();
         for c in area.c1..=c2 {

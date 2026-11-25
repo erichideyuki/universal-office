@@ -74,6 +74,18 @@ pub fn to_text<'a>(v: ScalarView<'a>, locale: &ValueLocale) -> Result<JsCow<'a>,
     }
 }
 
+/// [`to_text`] appended to a buffer as UTF-16 units (the `&` operator: no intermediate string).
+pub fn push_text(v: ScalarView<'_>, locale: &ValueLocale, out: &mut Vec<u16>) -> Result<(), ErrorCode> {
+    match v {
+        ScalarView::Str(s) => s.extend_into(out),
+        ScalarView::Empty => {}
+        ScalarView::Bool(b) => if b { locale.true_text.as_js() } else { locale.false_text.as_js() }.extend_into(out),
+        ScalarView::Err(e) => return Err(e),
+        ScalarView::Num(n) => number_to_text_into(n, locale, out),
+    }
+    Ok(())
+}
+
 /// `toBool(v, locale)`: AND, IF… Text only when it is a boolean's name (canonical or the locale's).
 pub fn to_bool(v: ScalarView<'_>, locale: &ValueLocale) -> Result<bool, ErrorCode> {
     match v {
@@ -101,63 +113,113 @@ pub(crate) fn bool_name(u: &[u16], locale: &ValueLocale) -> Option<bool> {
 /// (`1,23456789012346E+17`, `1E-19`).
 #[must_use]
 pub fn number_to_text(x: f64, locale: &ValueLocale) -> JsString {
+    let mut s: Vec<u16> = Vec::with_capacity(24);
+    number_to_text_into(x, locale, &mut s);
+    JsString::from_utf16(&s)
+}
+
+/// [`number_to_text`] appended to a buffer (no allocation once the buffer is warm: `&` and the text functions).
+pub fn number_to_text_into(x: f64, locale: &ValueLocale, out: &mut Vec<u16>) {
     if !x.is_finite() {
-        return JsString::from_str_js("#NUM!");
+        out.extend(b"#NUM!".iter().map(|&b| u16::from(b)));
+        return;
     }
     if x == 0.0 {
-        return JsString::from_str_js("0");
+        out.push(u16::from(b'0'));
+        return;
     }
+    let ax = abs(x);
+    if ax < 1e15 {
+        // an integer of at most 15 digits is its own 15-significant-digit form: its digits (stage 5; the general
+        // path below gives the same units, test `integer_text_fast_path_is_exact`)
+        let i = crate::cast::trunc_u64(ax);
+        if crate::cast::u53_to_f64(i) == ax {
+            if x < 0.0 {
+                out.push(u16::from(b'-'));
+            }
+            push_u64(out, i);
+            return;
+        }
+    }
+    number_to_text_general(x, locale, out);
+}
+
+/// The decimal digits of an integer.
+fn push_u64(out: &mut Vec<u16>, mut i: u64) {
+    let mut buf = [0u16; 20];
+    let mut k = buf.len();
+    loop {
+        k -= 1;
+        buf[k] = u16::from(b'0') + (i % 10) as u16;
+        i /= 10;
+        if i == 0 {
+            break;
+        }
+    }
+    out.extend_from_slice(&buf[k..]);
+}
+
+/// The general path of [`number_to_text_into`] (`x` finite and non-zero).
+fn number_to_text_general(x: f64, locale: &ValueLocale, out: &mut Vec<u16>) {
     let neg = x < 0.0;
     // toExponential(14): "d.dddddddddddddde±X"
     let e14 = uo_jsnum::format::to_exponential(abs(x), 14).unwrap_or_default();
     let (m, e) = e14.split_once('e').unwrap_or((&e14, "0"));
-    let mut digits: Vec<u16> = m.bytes().filter(|&b| b != b'.').map(u16::from).collect();
-    while digits.len() > 1 && digits.last() == Some(&u16::from(b'0')) {
-        digits.pop();
+    // the mantissa's digits (15) on the stack
+    let mut buf = [0u16; 24];
+    let mut n = 0usize;
+    for b in m.bytes().filter(|&b| b != b'.') {
+        if n < buf.len() {
+            buf[n] = u16::from(b);
+            n += 1;
+        }
     }
-    if digits.last() == Some(&u16::from(b'0')) {
+    while n > 1 && buf[n - 1] == u16::from(b'0') {
+        n -= 1;
+    }
+    if n == 0 || buf[n - 1] == u16::from(b'0') {
         // all zeros: `replace(/0+$/, '') || '0'`
-        digits.clear();
-        digits.push(u16::from(b'0'));
+        buf[0] = u16::from(b'0');
+        n = 1;
     }
+    let digits = &buf[..n];
     let exp = crate::cast::trunc_i64(uo_jsnum::parse::parse_int(e, 10)); // |exp| ≤ 324
     let dec = locale.decimal.as_js();
-    let mut s: Vec<u16> = Vec::with_capacity(24);
+    if neg {
+        out.push(u16::from(b'-'));
+    }
+    let start = out.len();
     if exp >= 0 {
         let ip = (exp + 1) as usize;
         if digits.len() > ip {
-            s.extend_from_slice(&digits[..ip]);
-            s.extend(dec.units());
-            s.extend_from_slice(&digits[ip..]);
+            out.extend_from_slice(&digits[..ip]);
+            dec.extend_into(out);
+            out.extend_from_slice(&digits[ip..]);
         } else {
-            s.extend_from_slice(&digits);
-            s.resize(ip, u16::from(b'0'));
+            out.extend_from_slice(digits);
+            out.resize(start + ip, u16::from(b'0'));
         }
     } else {
-        s.push(u16::from(b'0'));
-        s.extend(dec.units());
-        s.resize(s.len() + (-exp - 1) as usize, u16::from(b'0'));
-        s.extend_from_slice(&digits);
+        out.push(u16::from(b'0'));
+        dec.extend_into(out);
+        out.resize(out.len() + (-exp - 1) as usize, u16::from(b'0'));
+        out.extend_from_slice(digits);
     }
-    if s.len() > 20 {
-        s.clear();
-        s.push(digits[0]);
+    if out.len() - start > 20 {
+        out.truncate(start);
+        out.push(digits[0]);
         if digits.len() > 1 {
-            s.extend(dec.units());
-            s.extend_from_slice(&digits[1..]);
+            dec.extend_into(out);
+            out.extend_from_slice(&digits[1..]);
         }
-        s.push(u16::from(b'E'));
-        s.push(u16::from(if exp < 0 { b'-' } else { b'+' }));
+        out.push(u16::from(b'E'));
+        out.push(u16::from(if exp < 0 { b'-' } else { b'+' }));
         let a = exp.unsigned_abs();
         if a < 10 {
-            s.push(u16::from(b'0'));
+            out.push(u16::from(b'0'));
         }
-        s.extend(a.to_string().bytes().map(u16::from));
+        push_u64(out, a);
     }
-    if neg {
-        s.insert(0, u16::from(b'-'));
-    }
-    JsString::from_utf16(&s)
 }
 
 /// `trimSpaces`: only ASCII spaces at the ends (Excel ignores neither tab nor NBSP).
@@ -1126,5 +1188,133 @@ mod tests {
         assert_eq!(parse_date_time_parts_host(JsStr::Latin1(b"15/01/2025"), &de, false, 2025.0), p);
         // mixed separators stay refused, as "/" with "-" mixed with a space
         assert_eq!(parse_date_time_parts_host(JsStr::Latin1(b"15.01 2025"), &de, false, 2025.0), None);
+    }
+
+    /// The general path as it was before stage 5 (the reference of `general_text_path_is_unchanged`).
+    fn general_before(x: f64, locale: &ValueLocale) -> Vec<u16> {
+        let neg = x < 0.0;
+        let e14 = uo_jsnum::format::to_exponential(abs(x), 14).unwrap_or_default();
+        let (m, e) = e14.split_once('e').unwrap_or((&e14, "0"));
+        let mut digits: Vec<u16> = m.bytes().filter(|&b| b != b'.').map(u16::from).collect();
+        while digits.len() > 1 && digits.last() == Some(&u16::from(b'0')) {
+            digits.pop();
+        }
+        if digits.last() == Some(&u16::from(b'0')) {
+            digits.clear();
+            digits.push(u16::from(b'0'));
+        }
+        let exp = crate::cast::trunc_i64(uo_jsnum::parse::parse_int(e, 10));
+        let dec = locale.decimal.as_js();
+        let mut s: Vec<u16> = Vec::new();
+        if exp >= 0 {
+            let ip = (exp + 1) as usize;
+            if digits.len() > ip {
+                s.extend_from_slice(&digits[..ip]);
+                s.extend(dec.units());
+                s.extend_from_slice(&digits[ip..]);
+            } else {
+                s.extend_from_slice(&digits);
+                s.resize(ip, u16::from(b'0'));
+            }
+        } else {
+            s.push(u16::from(b'0'));
+            s.extend(dec.units());
+            s.resize(s.len() + (-exp - 1) as usize, u16::from(b'0'));
+            s.extend_from_slice(&digits);
+        }
+        if s.len() > 20 {
+            s.clear();
+            s.push(digits[0]);
+            if digits.len() > 1 {
+                s.extend(dec.units());
+                s.extend_from_slice(&digits[1..]);
+            }
+            s.push(u16::from(b'E'));
+            s.push(u16::from(if exp < 0 { b'-' } else { b'+' }));
+            let a = exp.unsigned_abs();
+            if a < 10 {
+                s.push(u16::from(b'0'));
+            }
+            s.extend(a.to_string().bytes().map(u16::from));
+        }
+        if neg {
+            s.insert(0, u16::from(b'-'));
+        }
+        s
+    }
+
+    #[test]
+    fn general_text_path_is_unchanged() {
+        let mut en = ValueLocale::pt_br();
+        en.decimal = JsString::from_str_js(".");
+        let mut xs: Vec<f64> = vec![
+            0.1,
+            1.5,
+            -2.25,
+            1e-19,
+            1.23456789012346e17,
+            1e20,
+            1e21,
+            123456.789,
+            1e-5,
+            9.99999999999999e-7,
+            f64::MAX,
+            f64::MIN_POSITIVE,
+            5e-324,
+        ];
+        let mut s: u64 = 0x2545_f491_4f6c_dd1d;
+        for _ in 0..200_000 {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            let x = f64::from_bits(s);
+            if x.is_finite() && x != 0.0 {
+                xs.push(x);
+            }
+            xs.push(crate::cast::u53_to_f64(s >> 20) / 7.0);
+        }
+        for l in [ValueLocale::pt_br(), en] {
+            for &x in &xs {
+                let mut v = Vec::new();
+                number_to_text_general(x, &l, &mut v);
+                assert_eq!(v, general_before(x, &l), "{x}");
+            }
+        }
+    }
+
+    #[test]
+    fn integer_text_fast_path_is_exact() {
+        let l = ValueLocale::pt_br();
+        let general = |x: f64| {
+            let mut v = Vec::new();
+            number_to_text_general(x, &l, &mut v);
+            v
+        };
+        let fast = |x: f64| {
+            let mut v = Vec::new();
+            number_to_text_into(x, &l, &mut v);
+            v
+        };
+        let mut xs: Vec<f64> = vec![1.0, -1.0, 9.0, 10.0, 99.0, 100.0, 1e14, 1e15 - 1.0, -(1e15 - 1.0), 123_456_789_012_345.0];
+        for k in 0..15 {
+            let p = uo_jsnum::math::pow(10.0, f64::from(k));
+            xs.extend([p, p - 1.0, p + 1.0, -p, 7.0 * p]);
+        }
+        let mut s: u64 = 0x9e37_79b9_7f4a_7c15;
+        for _ in 0..200_000 {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            let digits = (s % 15) + 1;
+            let m = 10u64.pow(u32::try_from(digits).unwrap_or(1));
+            let v = crate::cast::u53_to_f64((s >> 11) % m);
+            xs.push(if s & 1 == 0 { v } else { -v });
+        }
+        for x in xs {
+            if x == 0.0 || x.abs() >= 1e15 {
+                continue;
+            }
+            assert_eq!(fast(x), general(x), "{x}");
+        }
     }
 }

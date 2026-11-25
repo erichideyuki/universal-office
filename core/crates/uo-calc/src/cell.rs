@@ -551,6 +551,11 @@ impl Store {
     /// `Err(NeedSst)` when it reads a shared string that is not decoded yet.
     pub fn cell_value(&self, sheet: SheetIx, row: u32, col: u32) -> core::result::Result<Scalar, NeedSst> {
         let Some(raw) = self.get(sheet, row, col) else { return Ok(Scalar::Empty) };
+        self.cell_value_raw(sheet, row, col, raw)
+    }
+
+    /// [`Store::cell_value`] of a cell whose lanes the caller already read (no second lookup).
+    pub fn cell_value_raw(&self, sheet: SheetIx, row: u32, col: u32, raw: RawCell) -> core::result::Result<Scalar, NeedSst> {
         let has_v = raw.kind.has(CellKind::HAS_VALUE);
         let raw_value = || -> Option<&JsString> {
             if raw.kind.has(CellKind::HAS_EXTRA) { self.extra(sheet, row, col).and_then(|e| e.raw_value.as_ref()) } else { None }
