@@ -141,9 +141,15 @@ jobs:
       - name: Fonts license check
         run: node tools/fonts/check-fonts.mjs
 
-      # the engine="rust" modules of document-viewer and write (docs/publishing.md step 2): the viewer build
-      # (feature `write`) and the editor's session build (feature `session`), never a test build (build-pkg
-      # refuses one: S11); UO_REQUIRE_ENGINE_WASM makes build-pkg fail when either is missing
+      # the engine="rust" modules of every product (docs/publishing.md step 2), one uo-wasm build per module,
+      # never a test build (no `count`: build-pkg refuses one, S11). File name = the one build-pkg looks for in
+      # core/target/pkg-wasm/ (shipWriteWasm, shipSlidesWasm, shipSheetWasm); UO_REQUIRE_ENGINE_WASM makes
+      # build-pkg fail when any is missing.
+      #   document-viewer, write   uo-write.wasm (write), uo-write-editor.wasm (session)
+      #   slides-viewer, slides    uo-slides.wasm (slides), uo-slides-editor.wasm (slides,slides-edit),
+      #                            uo-slides-ppt.wasm (slides-ppt: the .ppt converter, loaded on demand)
+      #   sheet                    uo-sheet.wasm (sheet), uo-sheet-editor.wasm (sheet,sheet-edit),
+      #                            uo-xls.wasm (sheet-xls), uo-sheet-export.wasm (sheet-export)
       - name: Rust toolchain
         run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
 
@@ -153,10 +159,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p target/pkg-wasm
-          cargo build -p uo-wasm --features write --target wasm32-unknown-unknown --profile wasm
-          cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-write.wasm
-          cargo build -p uo-wasm --features session --target wasm32-unknown-unknown --profile wasm
-          cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-write-editor.wasm
+          build() {
+            cargo build -p uo-wasm --features "$2" --target wasm32-unknown-unknown --profile wasm
+            cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm "target/pkg-wasm/$1"
+          }
+          build uo-write.wasm          write
+          build uo-write-editor.wasm   session
+          build uo-slides.wasm         slides
+          build uo-slides-editor.wasm  slides,slides-edit
+          build uo-slides-ppt.wasm     slides-ppt
+          build uo-sheet.wasm          sheet
+          build uo-sheet-editor.wasm   sheet,sheet-edit
+          build uo-xls.wasm            sheet-xls
+          build uo-sheet-export.wasm   sheet-export
+          ls -l target/pkg-wasm
 
       # writes <package>/publish/ for every package (tools/build-pkg.mjs)
       - name: Build the publishable folders
