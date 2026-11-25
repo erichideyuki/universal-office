@@ -85,8 +85,8 @@ under the Excel rules (62 changed, all explained). **Still the maintainer's**: S
 mode; Excel recalcs before showing in automatic mode), SH4 (performance criteria; misses: text-result write path
 0.54–0.65×, regex 1.0×, Replace All 0.7×, giant-200k frame budgets), SH5 (byte cap; Excel = 100 levels, COM edits
 never enter its undo), SH6 (`uo-xls.wasm` separate), push of `rust-core` (the data-grid uses `784b3031`/`842f5b2d`).
-Open work found by the oracle: Excel Find/Replace wildcards `*` `?` `~` (not ported), Excel recalcs circular cells
-on every calculation, the uo-wasm element harness (TS × Rust) now differs by design under Excel rules.
+Second Excel pass (`188f80a0`): Find/Replace wildcards and Excel's circular-reference rule ported and measured;
+the uo-wasm element harness runs `ts-strict` (491/491) plus an Excel-rules run (12/12).
 
 **Next (not started)**: stage-5 performance items recorded per frontier (flat instruction lists for hash-consed
 trees, text-result write path, `format_value_parts` into caller buffers, per-font advance tables); ship
