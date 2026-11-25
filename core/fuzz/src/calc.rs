@@ -106,7 +106,7 @@ pub fn formula_parse(data: &[u8]) {
     };
     let (l, c) = (JsStr::Latin1(b"L"), JsStr::Latin1(b"C"));
     let (row, col) = if flags & 4 != 0 { (1_048_575, 16_383) } else { (3, 2) };
-    let o = ParseOptions { r1c1: flags & 1 != 0, letters: (flags & 2 != 0).then_some((l, c)), row, col };
+    let o = ParseOptions { r1c1: flags & 1 != 0, letters: (flags & 2 != 0).then_some((l, c)), row, col, ts_table_colon: flags & 16 != 0 };
     let mut ast = Ast::new();
     let mut parser = FormulaParser::new();
     let Ok(n) = parser.parse(&mut ast, JsStr::Utf16(&units), &o) else { return };

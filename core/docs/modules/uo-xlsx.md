@@ -185,7 +185,7 @@ representation may differ from the TS when the observable output is equal). Beha
 | grid model (cell text, entry, CF incl. `cf-formula.ts` 1:1, table/pivot styles, borders/fills, metrics, geometry) and the viewport display list | `uo-xlsx` `grid` | Sheet-only (reuse rule: a module of the owning crate) |
 | drawings and charts in the grid | `uo-dml-render` (`read_drawing_elements`, `emit_shapes`, `special_image`; `uo-dml-render.md` "What Sheet calls") and `uo-charts` | already shared; `uo-xlsx` implements `uo_dml_render::PartSource` over its package |
 | editor session, change-set undo | `uo-xlsx` `edit` | as `uo-pptx` `edit` |
-| exporters csv/ods/xml2003/html/markdown/pdf (`export/`, 696) | `uo-xlsx` `export` feature, after C5 | not on the viewer path |
+| exporters csv/ods/xml2003/html/markdown/pdf (`export/`, 696) | `uo-xlsx` `export` feature, after C5 (**done** 2026-11-25, section "Export (as built)") | not on the viewer path |
 | streaming inflate, XML pull reader with the sheet-core grammar | `uo-opc` (`flate::Inflater::stream_*`, `xml::pull`) | shared pieces (none exists today: `uo-opc` streams only deflate, its XML is a tree); C1a adds them |
 
 ### T2. The workbook model (feature `read`, frontier C1a)
@@ -3180,3 +3180,191 @@ stays equal to Excel.
 3. Data tables: Excel writes `<f t="dataTable" …/>` without text, which the engine skips (`formula_of`: empty text = no
    formula), so the results are constants and clear as Excel's. A hand-made `<f t="dataTable">` WITH text loads as a formula
    record without an area (`areas` holds CSE ones only), and a clear still refuses its anchor.
+
+## Export (as built) (2026-11-25, Opus 5.5)
+
+The last Sheet TS code without a Rust counterpart: the exporters of `sheet-core/src/export` (CSV/TSV, ODS, SpreadsheetML
+2003) and the converter's `xlsx/` behind its adapters (HTML, Markdown, PDF). Feature `export` of `uo-xlsx` (`read` +
+`uo-pdf` + `uo-fonts`), module `src/export/`; a `.xls` input is accepted when `xls` is also on. Opt-in: no viewer or editor
+wasm enables it (see "Wasm"). Behaviour source: the frozen TS `clickcompliance-docx` (`d0f45bc5`, `dist` built), whose
+`@universal-office/converter` resolves to `converter/packages/converter` (the same `xlsx/` code as `vendor/office-converter`
+but for the package scope of its imports).
+
+### Inventory (TS → Rust)
+
+| TS (lines) | Rust |
+|---|---|
+| `export/model.ts` (285; the converter's `xlsx/model.ts` is the same file over `sheets-processing`): `loadModel`, `selectSheets`, `displayValue`, `buildGrid`, `colWidthPx(s)`, `rowHeightsPt`, `hiddenCols/Rows`, `fillColor` | `export/model.rs`: `select_sheets` (loads the sheets, decodes every shared string), `for_each_row` (the TS `ws.rows`), `TsCell` + `ts_cell`/`ref_pos` (the TS `Cell` from the store), `Ctx::display`, `build_grid` + `Grid`/`GridRow`/`MergeIndex`, `col_width_px`, `col_widths_px`, `row_heights_pt`, `hidden_cols/rows`, `fill_color` |
+| `export/cellvalue.ts` (96): `isDateTimeCode`, `effectiveCode`, `typedValue`, `isoDate/DateTime/Duration` | `export/cellvalue.rs` (`is_date_time_code` over UTF-16 units, the four regexes by hand), `Ctx::code`/`Ctx::typed` in `model.rs` |
+| `export/csv.ts` (53) | `export/csv.rs` |
+| `export/ods.ts` (235) | `export/ods.rs` |
+| `export/xml2003.ts` (175) | `export/xml2003.rs` |
+| converter `xlsx/html.ts` (131), `xlsx/markdown.ts` (70) | `export/html.rs`, `export/markdown.rs` |
+| converter `xlsx/pdf.ts` (303) | `export/pdf.rs` over `uo-pdf` (`PdfDocument`, `PageWriter::{fill_rect, line, encode, glyphs}`) |
+| converter `xlsx/sfnt.ts` (137, `TtfProgram`) | `uo_fonts::FontProgram` (already its port, G6 of uo-fonts) |
+| converter `pdf-writer/` (660: an older copy of docx-layout's) | `uo-pdf` (the port of the newer copy; EX-3) |
+| `export/{html,markdown,pdf}.ts` adapters, `index.ts` | `export/mod.rs` (`open`, `to_csv`, `to_tsv`, `to_ods`, `to_xml2003`, `to_html`, `to_markdown`, `to_pdf`, options, `ExportError`) |
+
+API: `export::open(bytes, ReadLimits, SheetRules) -> Book` (a `.xls` through the C2 converter, as `openSpreadsheet`), then
+`to_*(&mut Book, &Options)`. `ExportOptions { sheet: SheetChoice (Default | Index(f64) | Name), locale: Option<FormatLocale>
+(None = pt-BR), limits: ExportLimits { max_grid_cells } }`; `CsvOptions.delimiter`, `HtmlOptions.full_document`,
+`PdfOptions { fonts: Vec<PdfFont>, margin_pt }`. Errors are typed (`NoSheets`, `SheetIndex`, `SheetName`, `NoPart`,
+`BadReference`, `NoFonts`, `Font`, `Limit`, `Read`, `Xls`, `Pdf`, `Zip`): the TS throws an `Error` for the same cases.
+
+### Decisions (declared)
+
+| # | Decision | Why |
+|---|---|---|
+| EX-1 | **One reader and one formatter for every format.** The converter's HTML/Markdown/PDF read and format through `sheets-processing`, an OLDER copy of `sheet-core`'s reader and number formatter. The port reads with `Book` and formats with `uo-numfmt` (the `sheet-core`/`@universal-office/charts` engine, measured against Excel pt-BR). The replay reference runs the converter's own code with `@universal-office/sheets-processing` resolved to `sheet-core/dist/core.js` (a Node module hook in `capture-export.mjs`; nothing in the frozen tree is edited). What the older engine changes is counted by `--raw` + `--compare` (below): theme tints rounded the old way (`#ffa366` vs Excel's `#ffa466`), serials before 1900-03-01 (`30/12/1899`, and off by one day, vs Excel's `00/01/1900`, `15/01/1900`), a pattern fill without `fgColor` (no colour vs the resolved `#000000`). | The SKILL replaces the vendor converter by Rust; two engines for one product would be a finding; the older engine's outputs are not Excel's. |
+| EX-2 | **A `.xls` through every format.** The converter's `XlsxPackage.load` refuses a `.xls` (HTML/Markdown/PDF throw); `sheet-core`'s `openSpreadsheet` (CSV/TSV/ODS/SpreadsheetML) converts it. The port converts for all seven. Declared replay class (132 facets: the 14 `.xls` of the corpus × the HTML/MD/PDF variants). | The same input works for every format. |
+| EX-3 | **PDF through `uo-pdf`.** The converter carries an older `pdf-writer`: the same content-stream operators and number format (`fmt`), the same Type0/CIDFontType2 font objects, the same TrueType subsetter (`subsetTrueType` with the default table set = the `uo-fonts` subset), but another object ORDER (it allocates the content stream before its page; `uo-pdf` allocates the pages first) and fflate's zlib vs `miniz_oxide`. Its `fmt` also writes `NaN`/`Infinity`/exponents where `uo-pdf` writes `0`/±1e9 (a malformed colour or width only; none in the corpus). Comparison: "Comparison per format". | A second PDF writer would duplicate `uo-pdf`; byte equality is impossible with another deflater anyway. |
+| EX-4 | **The dense grid is a lookup.** `buildGrid` makes `rowCount × colCount` arrays and a map entry per merged cell; the port walks the store row by row (`for_each_row` in 4,096-row bands; a grid row's cells by `Store::each` on that row), finds merges with a sweep over the rows (`MergeIndex`: the last merge in list order wins, as the TS map), and builds a sparse map only for a sheet whose positions are not the store's (a file order or a `<c r>` naming another row: TS rules only). | giant-1m: 1M × 10 cells never exist as objects (memory in "Benchmarks"). |
+| EX-5 | **Limits.** `ExportLimits::max_grid_cells` (2^28 by default; the C ABI uses 2^24 for untrusted input) bounds the walk of the dense formats (CSV/TSV, ODS, HTML, Markdown, PDF: rows × columns, merges included): a merge `A1:XFD1048576` is `Limit` instead of 17 billion cells (the TS runs out of memory or hangs). A numeric cell's `####` fill past V8's string limit is `Limit` (the TS throws `RangeError`). SpreadsheetML walks only existing cells and is not capped. | Untrusted input (stage-4 security). |
+| EX-6 | **Text.** Outputs are UTF-8 Rust strings; a lone surrogate of a cell becomes U+FFFD, as `TextEncoder`/`Buffer.from` writes the TS string (the capture digests UTF-8 bytes on both sides). The PDF iterates code points over the UTF-16 text (a lone surrogate is its own code point, as `for (const ch of text)`). `is_date_time_code` works on UTF-16 units (`\.` removes one unit) with ASCII case folding (the JS `i` flag without `u`). | Same bytes as the TS. |
+| EX-7 | **Reading rules.** `export::open` takes `SheetRules`: the default reads a malformed sheet as Excel repairs it; the replays use `ts_strict()` (the TS keeps duplicates and out-of-order rows; the exporters then follow the TS model's file order). | The `SheetRules` pattern of C1–C5. |
+| EX-8 | **ODS container.** `uo_opc::zip::write` with `mimetype` first and stored, the rest deflated by `miniz_oxide` (fflate in the TS): compared entry by entry (names, order, decompressed bytes); the compressed sizes differ (demo: 1,370 vs 1,360 B). | `uo-opc` deflate decision G2. |
+| EX-9 | **Output assembly in place.** ODS `content.xml` and the SpreadsheetML document put their head (automatic styles / `<Styles>`, known only after the body) in front of the body with `insert_str` instead of a second buffer: giant-1m ODS peak 417 → 212 MiB, SpreadsheetML 134 → 91 MiB. | M3. |
+
+Not changed from the TS (no Excel measurement run here; listed in "Left"): booleans are `VERDADEIRO`/`FALSO` and the HTML
+document is `lang="pt-BR"` whatever the locale; the PDF is the converter's grid pagination, not Excel's print layout.
+
+### Comparison per format
+
+- CSV, TSV, SpreadsheetML, HTML, Markdown: the UTF-8 bytes (`len:sha256[0..32]`), byte-exact.
+- ODS: `name\tsize\tsha256` of every entry in central-directory order (names, order and decompressed bytes exact).
+- PDF: the CANONICAL form, the same procedure in `capture-export.mjs` (`pdfCanon`) and `tests/export_parity.rs`
+  (`canon_pdf`): the objects through the xref; streams inflated, `/Filter /FlateDecode` and `/Length` dropped from the
+  dictionary, runs of white space collapsed; objects renumbered in breadth-first order of first reference from `/Root`
+  (references in text order); one line per object with its dictionary/body (references as `#n`), a stream adding its
+  length and sha256 and, unless it is a font program (`/Length1`), its whole text. So the page tree, the MediaBoxes, the
+  resources, every content stream byte for byte, the font objects (`/W`, descriptor, ToUnicode) and the subset font
+  programs (digest) are equal; only object numbers and the deflate bytes may differ.
+- Errors: the class (`err:index`, `err:name`, `err:nosheets`, `err:ref`, `err:nofont`, `err:read`, …).
+
+### Parity (captures `js/capture-export.mjs`, Windows Node 24.15; replay `tests/export_parity.rs`)
+
+Capture sources: (1) `sheet/samples` + the committed corpus of C1a–C4 (`workbooks/{x1,cf1,dr1,paint1,xls}`); (2) the
+seeded generator `x1-big` (400 workbooks, big set); (3) traps, `js/lib/gen-export.mjs` → `workbooks/export/` (CSV quoting
+and every escape; non-canonical `<v>` texts `1.50`, ` 7`, `12abc`, `0x10`, `-0`, `1E21`, `Infinity`, 2^53+1, denormals,
+17 digits; lone surrogates, astral text; every typed kind, `t="d"`, raw `s` = NaN/-1/1.5; fonts, fills (solid, gradient,
+patterns), borders of every style, alignments, wrap; merges reversed, overlapping, beyond the data, invalid; hidden rows
+and columns, heights, `defaultColWidth`/`baseColWidth`, 75 rows over several pages, a landscape sheet, overflowing text,
+`####`; sheet states, `activeTab` on a hidden sheet, all sheets hidden, an empty workbook; the 1904 system; duplicates,
+rows out of order and a `<c r>` naming another row); (4) the calls of the TS test suite `sheet-core/test/export/*.test.ts`
+(`js/record-export-tests.mjs`: vitest with the export module aliased to a recorder; 36 calls, their 12 synthetic workbooks
+in `workbooks/export-tests/`, the PDF fonts replayed on Liberation Sans faces: the test machine's Aptos bytes are never
+stored). Options per workbook: every format by default; CSV `;`/`,`/a custom en locale/each sheet (up to 4); ODS and
+SpreadsheetML each sheet and the en locale; HTML full document and each sheet; Markdown each sheet and en; PDF with the
+four Carlito faces and with Liberation Sans alone + margin 18 + sheet 0; a missing sheet name, an index out of range, the
+PDF without fonts.
+
+| Set | Workbooks | Facets equal | Declared | Unexplained |
+|---|---|---|---|---|
+| CI (`tests/captures/sheet-export.capture`, committed) | 128 + 36 test calls | 3,205 | 132 (EX-2) | 0 |
+| big (`capture-export.mjs --big`, `core/target/sheet-cap`; `UO_XLSX_BIG=1`, release) | 400 `x1-big` + giant-200k + giant-1m (giant-1m PDF: 293 MB of canonical text) | 12,576 | 0 | 0 |
+
+The first replay was clean: 0 port rounds. EX-1 measured (`--raw` + `--compare`, the converter as shipped vs the
+reference): CI 197 HTML, 149 Markdown and 76 PDF facets differ (of 1,474 HTML/MD/PDF facets); big 1,946 HTML, 1,941
+Markdown, 789 PDF (the generator puts number formats, theme colours and early serials in nearly every workbook).
+
+### Memory (`tests/export_memory.rs`, release, counting allocator)
+
+- **M1**: every format on 72 workbooks (x1, the traps, the `.xls`, paint1, five samples: 504 exports) and the refusals
+  (a missing sheet, an index, no fonts, an invalid merge, a truncated package, a grid limit of 3 cells) leave nothing once
+  the output is dropped and `uo_numfmt::clear_caches()` ran (after one warm-up pass over the same files: the one-time
+  statics of the locale tables and of the `.xls` converter).
+- **M2**: 210 exports of showcase (the seven formats in turn), sampled every 10: flat after 3 samples (tolerance 0).
+- **M3** (MB allocated / peak above start, open + export; `UO_XLSX_BIG=1` for the giants):
+
+| Workbook | CSV | ODS | SpreadsheetML | HTML (full) | Markdown | PDF (3 Carlito faces) |
+|---|---|---|---|---|---|---|
+| demo | 0.30 / 0.17 | 0.64 / 0.38 | 0.31 / 0.17 | 0.31 / 0.17 | 0.30 / 0.17 | 1.12 / 0.53 |
+| showcase | 0.56 / 0.23 | 2.96 / 0.57 | 2.56 / 0.32 | 2.56 / 0.32 | 2.49 / 0.32 | 3.90 / 0.69 |
+| giant-200k | 43.5 / 5.2 | 126.6 / 31.1 | 99.7 / 26.2 | 101.4 / 16.5 | 71.4 / 5.2 | 383.8 / 13.4 |
+| giant-1m | 134.9 / 15.8 | 693.5 / 222.8 | 324.7 / 95.4 | 367.6 / 60.9 | 246.3 / 24.2 | 1,793 / 49.3 |
+
+M4 (the buffer loops) and M1 of the C ABI are in `uo-ffi` `tests/sheet_export_abi.rs` (`uo-bindings.md`). No cache of its
+own (M5): the formatter's parse cache is `uo-numfmt`'s.
+
+### Security
+
+`tests/export_hostile.rs`: a merge over the whole sheet is `Limit` for the six dense formats (SpreadsheetML: a small
+output), a merge to row 999,999,999,999 likewise; 144 damaged workbooks (truncated, bit-flipped; x1, traps, `.xls`) × 7
+formats × both reading rules = 2,016 exports: 510 exported, 1,506 refused, no panic; a font that is not TrueType is `Font`.
+Fuzz target `xlsx_export` (`core/fuzz/src/xlsx_export.rs`: byte 0 the format, byte 1 the package or one XML part as
+`xlsx_read`, bit 7 the TS rules; grid cap 2^18; the PDF with a font built in code; seeds = `xlsx_read`'s under each format
+byte, 890): the stable fallback driver ran 2,123,650 executions in 90 s, 0 crashes (libFuzzer not run here). The fuzz crate
+did not compile at HEAD (`ParseOptions::ts_table_colon`, added by `b901c676`, was missing in `fuzz/src/calc.rs`): fixed,
+the `formula_parse` target reads it from flag bit 16.
+
+### Benchmarks (i5-14600KF, Windows, one process per workbook × format × side, min of 5 runs (giants 3), open + export)
+
+TS: the frozen `sheet-core/export` with the converter over `sheet-core` (`js/bench-export.mjs`), peak RSS of the process
+over its RSS before the first run. Rust: `examples/export_bench.rs` (release), peak of the counting allocator above the
+start (the heap; RSS adds the binary and the runtime, a few MB).
+
+| Workbook | Format | TS ms | Rust ms | × | TS peak RSS MiB | Rust peak heap MiB |
+|---|---|---|---|---|---|---|
+| demo | CSV / ODS / XML / HTML / MD / PDF | 0.94 / 1.49 / 0.91 / 0.95 / 0.91 / 4.21 | 0.26 / 0.40 / 0.25 / 0.25 / 0.24 / 2.07 | 2.0–3.8 | 3.3–11.6 | 0.2–0.5 |
+| showcase | CSV / ODS / XML / HTML / MD / PDF | 2.11 / 5.26 / 3.35 / 4.13 / 3.71 / 10.27 | 0.49 / 1.66 / 1.34 / 1.36 / 1.37 / 4.67 | 2.2–4.3 | 5.3–24.3 | 0.2–0.7 |
+| giant-200k | CSV | 394 | 127 | 3.1 | 494 | 5.0 |
+| giant-200k | ODS | 709 | 240 | 3.0 | 589 | 29.6 |
+| giant-200k | SpreadsheetML | 289 | 120 | 2.4 | 525 | 25.0 |
+| giant-200k | HTML | 447 | 157 | 2.8 | 534 | 15.6 |
+| giant-200k | Markdown | 396 | 195 | 2.0 | 500 | 5.0 |
+| giant-200k | PDF | 2,240 | 959 | 2.3 | 695 | 12.5 |
+| giant-1m | CSV | 1,882 | 558 | 3.4 | 1,846 | 15.0 |
+| giant-1m | ODS | 3,480 | 975 | 3.6 | 1,365 | 212.4 |
+| giant-1m | SpreadsheetML | 1,247 | 452 | 2.8 | 2,000 | 91.0 |
+| giant-1m | HTML | 2,149 | 675 | 3.2 | 2,013 | 57.6 |
+| giant-1m | Markdown | 2,059 | 894 | 2.3 | 1,881 | 23.0 |
+| giant-1m | PDF | 16,802 | 4,229 | 4.0 | 2,935 | 47.1 |
+
+(TSV equals CSV within 2%. The ODS and SpreadsheetML Rust rows are after EX-9; before it ODS took 250/1,015 ms and peaked
+at 70.6/417 MiB. One vitest run overlapped the giant-1m rows for a few seconds.)
+
+### Wasm
+
+`uo-sheet.wasm` (`cargo build -p uo-wasm --features sheet --target wasm32-unknown-unknown --profile wasm`) built before the
+change (the manifests and `lib.rs` of HEAD) and after: identical bytes, 3,877,631 B raw, 1,384,823 B gzip -9, sha256
+`96ced214…3c64302d92`. The default `uo-xlsx` build (the grid-xlsx writer) does not compile the module. A wasm exposure
+(`sheet-export` feature of `uo-wasm`, a separate module) is not built: "Left".
+
+### Bindings
+
+C ABI `uo_xlsx_export` (`uo-ffi` `src/sheet_export.rs`: one call, bytes → bytes, a format code, `UoXlsxExportOptions`
+versioned by size) and the C# `XlsxExport` (`ToCsv/ToTsv/ToOds/ToXml2003/ToHtml/ToMarkdown/ToPdf`): `uo-bindings.md`
+"Sheet .NET facade", "Exporters", with the mapping of the old C#-only `dotnet/src/UniversalOffice.Xlsx/Export` classes.
+
+### Files
+
+`crates/uo-xlsx/{Cargo.toml (feature export, example), src/lib.rs, src/export/{mod,model,cellvalue,csv,ods,xml2003,html,markdown,pdf}.rs,
+tests/{export_parity,export_memory,export_hostile}.rs, examples/export_bench.rs, js/{capture-export,bench-export,record-export-tests}.mjs,
+js/lib/gen-export.mjs, tests/captures/{sheet-export.capture,sheet-export.side.gz,workbooks/export/,workbooks/export-tests/}}`;
+`crates/uo-ffi/{Cargo.toml, src/lib.rs, src/sheet.rs (helpers pub(crate)), src/sheet_export.rs, tests/sheet_export_abi.rs,
+tests/parity/sheet-export-native.tsv}`; `dotnet/UniversalOffice.Xlsx/{Native/SheetNative.cs, XlsxExport.cs}`,
+`dotnet/UniversalOffice.Xlsx.Tests/ExportTests.cs`; `fuzz/{Cargo.toml, src/lib.rs, src/xlsx_export.rs, src/bin/seed.rs,
+src/calc.rs, fuzz_targets/xlsx_export.rs}`; `docs/modules/{uo-xlsx,uo-bindings}.md`.
+
+### Left
+
+1. **Excel's print layout for the PDF** (print areas, manual and automatic page breaks, fit to page, scaling, headers and
+   footers, repeated titles, gridlines/headings options, paper size and orientation from `<pageSetup>`): the TS never had
+   it (`slides-sheet-port-plan.md` §9); measure with `ExportAsFixedFormat` and build it as its own frontier.
+2. **Wasm exposure** of the exporters (`uo-wasm` feature `sheet-export`, a lazily loaded module like `uo-xls.wasm`, bytes in
+   → bytes out): not built.
+3. **Locale of the booleans and of the HTML `lang`**: `VERDADEIRO`/`FALSO` and `lang="pt-BR"` whatever `locale` (as the
+   TS); Excel writes the booleans of its UI language. Measure Excel's `SaveAs` xlCSV/xlCSVUTF8 under en-US before changing.
+4. **Streaming ODS/SpreadsheetML**: the document is held whole once (212 MiB for giant-1m ODS); the head is known only after
+   the body, so streaming needs a first pass for the automatic styles.
+5. **Export of an edited session** without saving first (the C# facade exports bytes: `XlsxWorkbook.Save()` then
+   `XlsxExport`).
+6. The PDF allocates 1.8 GB over giant-1m (peak 49 MB): a `GridRow` and its texts per page row; reuse the buffers if it
+   matters.
+
+### Process metrics
+
+Orchestrator (Opus): reading the TS and the Rust it reuses (≈ 40 min), the module (≈ 50 min; clippy-clean after 6 lint
+fixes), captures + replay (≈ 30 min; the first replay had 0 mismatches), memory/hostile/fuzz/bench/wasm/record (≈ 70 min).
+Bindings (C ABI + C# + `uo-bindings.md`) by one Sonnet agent in parallel (≈ 13 min); one correction after review: it
+documented ODS as uncapped, but ODS is dense and refuses the whole-sheet merge (its test and the doc fixed).

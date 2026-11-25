@@ -257,6 +257,10 @@ fn main() {
         c.add("xlsx_read", &s);
         c.add("xlsx_roundtrip", &s);
     }
+    // uo-xlsx exporters: the reader's seeds under each format byte (src/xlsx_export.rs)
+    for s in uo_opc_fuzz::xlsx_export_seeds(&repo.join("core/crates/uo-xlsx/tests/captures/workbooks/x1")) {
+        c.add("xlsx_export", &s);
+    }
     // uo-xlsx .xls converter: files, their Workbook streams, a minimal sheet (src/xls_read.rs)
     for s in uo_opc_fuzz::xls_read_seeds(&repo.join("core/crates/uo-xlsx/tests/captures/workbooks/xls")) {
         c.add("xls_read", &s);

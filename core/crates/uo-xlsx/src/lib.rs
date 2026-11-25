@@ -44,6 +44,9 @@ pub mod engine;
 pub mod xls;
 #[cfg(feature = "edit")]
 pub mod session;
+/// The exporters (CSV/TSV, ODS, SpreadsheetML 2003, HTML, Markdown, PDF) of an opened workbook.
+#[cfg(feature = "export")]
+pub mod export;
 
 pub use cell::{DateTime, column_name, date_serial};
 pub use error::{Error, Result};

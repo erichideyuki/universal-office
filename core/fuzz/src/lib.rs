@@ -49,6 +49,9 @@ pub use xlsx_read::{xlsx_read, xlsx_read_seeds};
 mod xlsx_roundtrip;
 pub use xlsx_roundtrip::xlsx_roundtrip;
 
+mod xlsx_export;
+pub use xlsx_export::{xlsx_export, xlsx_export_seeds};
+
 mod xls_read;
 pub use xls_read::{xls_read, xls_read_seeds};
 
@@ -150,6 +153,7 @@ pub const TARGETS: &[(&str, Target)] = &[
     ("xlsx_read", xlsx_read),
     ("xls_read", xls_read),
     ("xlsx_roundtrip", xlsx_roundtrip),
+    ("xlsx_export", xlsx_export),
     ("cf_eval", cf_eval),
     ("store_ops", store_ops),
     ("formula_parse", formula_parse),
