@@ -27,6 +27,8 @@ internal static unsafe partial class SheetNative
         public ulong Seed;
         public byte* HostLocale;
         public nuint HostLocaleLen;
+        public ulong HistoryMaxSteps;
+        public ulong HistoryMaxBytes;
     }
 
     [LibraryImport(Library, EntryPoint = "uo_xlsx_open")]

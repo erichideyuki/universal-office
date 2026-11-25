@@ -1059,3 +1059,193 @@ fn wildcards_ts_rules_match_literally() {
     assert!(s.undo());
     assert_eq!(s.replace_all(&u16s("~"), &u16s("{}"), FindOptions::default()), 0);
 }
+
+// ---------------------------------------------------------------- SH5 follow-up: what undo restores (mode `restore`)
+
+/// One cell as the `restore` mode reads it: type (`n` `s` `b` `e` `empty`), value, formula (own or of its CSE
+/// array), CSE area.
+#[derive(Debug, PartialEq)]
+struct Obs {
+    ty: String,
+    v: String,
+    f: String,
+    arr: String,
+}
+
+fn err_name(e: uo_calc::ErrorCode) -> &'static str {
+    use uo_calc::ErrorCode as E;
+    match e {
+        E::Null => "#NULL!",
+        E::Div0 => "#DIV/0!",
+        E::Value => "#VALUE!",
+        E::Ref => "#REF!",
+        E::Name => "#NAME?",
+        E::Num => "#NUM!",
+        E::NA => "#N/A",
+        _ => "#ERR",
+    }
+}
+
+/// A number as its bits (Excel's `R` text and the session's value compare through the parsed double).
+fn num_key(x: f64) -> String {
+    format!("{:016x}", x.to_bits())
+}
+
+fn our_obs(s: &mut Session, r: &str) -> Obs {
+    let (c, row) = a1(r);
+    let (r0, c0) = (row - 1, c - 1);
+    let ix = SheetIx(0);
+    let eng = s.book.engine.as_ref();
+    let rec = eng.and_then(|e| e.formula_info(ix, r0, c0).or_else(|| e.owner_info(ix, r0, c0).filter(|o| !o.dynamic)));
+    let f = rec
+        .and_then(|i| eng.and_then(|e| e.formula_text(&s.book.store, i.sheet, i.row, i.col)))
+        .map_or(String::new(), |t| format!("={}", t.as_js().to_string_lossy()));
+    let arr = rec.filter(|i| i.array && !i.dynamic).and_then(|i| i.area).map_or(String::new(), |a| {
+        format!("{}{}:{}{}", uo_calc::a1::col_to_letters(a.c1), a.r1 + 1, uo_calc::a1::col_to_letters(a.c2), a.r2 + 1)
+    });
+    let from_engine = eng.and_then(|e| e.value(&s.book.store, ix, r0, c0));
+    let v = match from_engine {
+        Some(v) => v,
+        None => match s.book.store.cell_value(ix, r0, c0) {
+            Ok(v) => v,
+            Err(uo_calc::store::NeedSst(i)) => {
+                s.book.resolve_sst(i).unwrap();
+                s.book.store.cell_value(ix, r0, c0).unwrap()
+            }
+        },
+    };
+    let (ty, v) = match v {
+        Scalar::Empty => ("empty", String::new()),
+        Scalar::Num(x) => ("n", num_key(x)),
+        Scalar::Str(uo_calc::StrRef::Pooled(id)) => ("s", s.book.store.strings.get(id).to_string_lossy()),
+        Scalar::Str(_) => ("s", "?".to_owned()),
+        Scalar::Bool(b) => ("b", b.to_string()),
+        Scalar::Err(e) => ("e", err_name(e).to_owned()),
+    };
+    Obs { ty: ty.to_owned(), v, f, arr }
+}
+
+/// Excel's observation; `formula`: the cell holds a formula (Excel's `Formula` of a text is the text).
+fn excel_obs(o: &J, formula: bool) -> Obs {
+    let ty = o.get("ty").and_then(J::str).unwrap_or("").to_owned();
+    let v = match (ty.as_str(), o.get("v")) {
+        ("n", Some(J::Str(x))) => num_key(uo_jsnum::parse::to_number(x)),
+        ("n", Some(J::Num(x))) => num_key(*x),
+        ("b", Some(J::Bool(b))) => b.to_string(),
+        ("empty", _) => String::new(),
+        (_, Some(J::Str(x))) => x.clone(),
+        (_, x) => format!("{x:?}"),
+    };
+    // `Formula2` (the legacy formula with its `@`, as the engine prints it; equal to `Formula` for the others)
+    let f = if formula { o.get("f2").and_then(J::str).unwrap_or("").to_owned() } else { String::new() };
+    Obs { ty, v, f, arr: o.get("arr").and_then(J::str).unwrap_or("").to_owned() }
+}
+
+/// The cells of `undo-restore.json` holding formulas (kind `f`, `a`, and the CSE member `C6`).
+fn restore_formulas() -> Vec<String> {
+    let spec = parse_json(&std::fs::read_to_string(oracle().join("undo-restore.json")).unwrap());
+    let mut out: Vec<String> = spec
+        .get("cells")
+        .unwrap()
+        .list()
+        .iter()
+        .filter(|c| matches!(c.list()[1].str(), Some("f" | "a")))
+        .map(|c| c.list()[0].str().unwrap().to_owned())
+        .collect();
+    out.push("C6".to_owned());
+    out
+}
+
+/// Every step of `results/restore.jsonl` replayed on `in/undo-restore.xlsx`: the cells after the session's undo against
+/// Excel's (the open's cells too). Returns the cells that differ, as `step cell: ours … excel …`.
+fn restore_replay(rules: SheetRules) -> Vec<String> {
+    let formulas = restore_formulas();
+    let mut diffs = Vec::new();
+    let mut single: Option<Session> = None;
+    for o in results("restore") {
+        let Some(step) = o.get("step").and_then(J::str) else { continue };
+        let (op, at) = step.split_once(' ').unwrap_or((step, ""));
+        let mut cmp = |s: &mut Session, cells: Vec<&J>| {
+            for c in cells {
+                let a = c.get("a").and_then(J::str).unwrap();
+                let (ours, excel) = (our_obs(s, a), excel_obs(c, formulas.iter().any(|f| f == a)));
+                if ours != excel {
+                    diffs.push(format!("{step} {a}: ours {ours:?} excel {excel:?}"));
+                }
+            }
+        };
+        if op == "open" {
+            let mut s = session("undo-restore", rules);
+            cmp(&mut s, o.get("cells").unwrap().list());
+            continue;
+        }
+        let range_step = o.get("cells").is_some();
+        if range_step || single.is_none() {
+            single = Some(session("undo-restore", rules));
+        }
+        let s = single.as_mut().unwrap();
+        s.select_range(at).unwrap();
+        match op {
+            "ClearAll" => s.clear(ClearKind::All),
+            "ClearContents" => s.clear(ClearKind::Contents),
+            "FillDown" => s.fill(true),
+            x => panic!("{x}"),
+        }
+        // the operation did what Excel's did (the probe Excel read before its undo: A1 of a range step, the cell)
+        if let Some(mid) = o.get("afterOp") {
+            let (a, probe) = if let J::Obj(_) = mid { ("A1", mid.get("A1").cloned()) } else { (at, Some(mid.clone())) };
+            let want = match probe {
+                Some(J::Str(x)) => num_key(uo_jsnum::parse::to_number(&x)),
+                _ => String::new(),
+            };
+            assert_eq!(our_obs(s, a).v, want, "{step}: {a} after the operation");
+        }
+        assert!(s.undo(), "{step}: nothing to undo");
+        let cells = if range_step {
+            o.get("cells").unwrap().list()
+        } else {
+            vec![o.get("cell").unwrap(), o.get("C2").unwrap(), o.get("C6").unwrap()]
+        };
+        cmp(s, cells);
+    }
+    diffs
+}
+
+#[test]
+fn undo_restores_the_stored_content_as_excel() {
+    // Excel (results/restore.jsonl): every cell after the undo equals the open's, bit for bit
+    let excel = results("restore");
+    let open = excel.iter().find(|o| o.get("step").and_then(J::str) == Some("open")).unwrap();
+    let key = |c: &J| format!("{:?}", excel_obs(c, true));
+    let base: BTreeMap<String, String> =
+        open.get("cells").unwrap().list().iter().map(|c| (c.get("a").and_then(J::str).unwrap().to_owned(), key(c))).collect();
+    let mut steps = 0;
+    for o in excel.iter().filter(|o| o.get("undo").is_some()) {
+        assert_eq!(o.get("undo").and_then(J::str), Some("ok"));
+        let cells = o.get("cells").map_or_else(|| vec![o.get("cell").unwrap(), o.get("C2").unwrap(), o.get("C6").unwrap()], J::list);
+        for c in cells {
+            assert_eq!(Some(&key(c)), base.get(c.get("a").and_then(J::str).unwrap()), "Excel {:?}", o.get("step"));
+        }
+        steps += 1;
+    }
+    assert_eq!(steps, 18);
+    // the session under Excel's rules: the same cells after its undo
+    let diffs = restore_replay(SheetRules::default());
+    assert!(diffs.is_empty(), "{} cells differ from Excel:\n{}", diffs.len(), diffs.join("\n"));
+}
+
+#[test]
+fn undo_ts_rules_reenter_the_bar_text() {
+    // the frozen TS re-enters the bar text: what the entry rules make of it differs from what the cells held
+    let diffs = restore_replay(SheetRules::ts_strict());
+    let cells = |step: &str| -> Vec<String> {
+        diffs.iter().filter_map(|d| d.strip_prefix(step)?.strip_prefix(' ')?.split(':').next().map(str::to_owned)).collect()
+    };
+    // Clear All: 17-digit numbers rounded to 15, date-times to the second, digit/date/formula/boolean/error/percent
+    // texts typed as such, the legacy formula as `@` = SINGLE, and the formulas reading them (the controls come back)
+    let want = "A1 A2 A3 A4 A5 A6 A8 A9 A10 A12 A13 A14 A15 A18 A20 A21 A22 A23 A24 A26 C1 C3 C8 C6";
+    assert_eq!(cells("ClearAll A1:C30").join(" "), want);
+    // Clear Contents keeps the Text format: the number 123 there comes back as the text "123"
+    assert!(cells("ClearContents A1:C30").contains(&"A11".to_owned()));
+    assert!(cells("ClearAll C1").contains(&"C1".to_owned()));
+}

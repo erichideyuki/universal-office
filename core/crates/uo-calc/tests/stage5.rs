@@ -9,7 +9,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use uo_calc::cell::{FileCell, InlineText};
-use uo_calc::engine::{CalcOptions, CellInput, Engine, EngineInput, EngineOptions, FormulaInput};
+use uo_calc::engine::{CalcOptions, CellInput, DeferredMarks, Engine, EngineInput, EngineOptions, FormulaInput};
 use uo_calc::formula::{FormulaAttrs, FormulaType};
 use uo_calc::store::RowMeta;
 use uo_calc::{Clock, JsString, RandomSource, Scalar, SheetIx, Store, ValueLocale};
@@ -323,7 +323,16 @@ fn set_cells_equals_set_cell() {
             for (row, c, x) in batch.clone() {
                 a.set_cell(&mut st_a, SheetIx(0), row, c, x).unwrap();
             }
-            b.set_cells(&mut st_b, SheetIx(0), batch).unwrap();
+            if step % 2 == 0 {
+                b.set_cells(&mut st_b, SheetIx(0), batch).unwrap();
+            } else {
+                // the same machinery split (the editor session's batched operations): writes, then one marking
+                let mut marks = DeferredMarks::default();
+                for (row, c, x) in batch {
+                    b.set_cell_deferred(&mut st_b, SheetIx(0), row, c, x, &mut marks).unwrap();
+                }
+                b.mark_deferred(&mut st_b, marks);
+            }
             a.check_invariants(&st_a).unwrap();
             b.check_invariants(&st_b).unwrap();
             let ca = format!("{:?}", a.calculate(&mut st_a, CLOCK, &mut ra).unwrap());

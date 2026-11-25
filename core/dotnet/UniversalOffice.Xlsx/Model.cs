@@ -235,4 +235,24 @@ public sealed class XlsxOpenOptions
 
     /// <summary>The seed of <c>RAND</c>/<c>RANDBETWEEN</c> (values differ from Excel's by nature).</summary>
     public ulong RandomSeed { get; set; } = 1;
+
+    /// <summary>The undo steps kept (<see cref="XlsxWorkbook.Undo"/>; the oldest go first). Null, the default: 100, Excel's.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">under 1</exception>
+    public int? HistoryMaxSteps
+    {
+        get => _historyMaxSteps;
+        set => _historyMaxSteps = value is < 1 ? throw new ArgumentOutOfRangeException(nameof(value), value, "at least one step") : value;
+    }
+
+    /// <summary>The bytes all undo and redo steps may hold (a step costs about 5 bytes per cell it changed); over it the oldest
+    /// undo steps go first, the newest stays even alone over it, without a prompt (Excel has none). Null, the default: 1 GiB.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">under 1</exception>
+    public long? HistoryMaxBytes
+    {
+        get => _historyMaxBytes;
+        set => _historyMaxBytes = value is < 1 ? throw new ArgumentOutOfRangeException(nameof(value), value, "at least one byte") : value;
+    }
+
+    private int? _historyMaxSteps;
+    private long? _historyMaxBytes;
 }

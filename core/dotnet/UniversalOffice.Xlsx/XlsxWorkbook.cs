@@ -87,6 +87,8 @@ public sealed class XlsxWorkbook : IDisposable
             Seed = options?.RandomSeed ?? 1,
             HostLocale = locale,
             HostLocaleLen = (nuint)localeLen,
+            HistoryMaxSteps = (ulong)(options?.HistoryMaxSteps ?? 0),
+            HistoryMaxBytes = (ulong)(options?.HistoryMaxBytes ?? 0),
         };
     }
 

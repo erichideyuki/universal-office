@@ -1,0 +1,265 @@
+{
+ "range": "A1:C30",
+ "cells": [
+  [
+   "A1",
+   "n",
+   "12345678901234567",
+   0,
+   "17 digits: the bar shows 15"
+  ],
+  [
+   "A2",
+   "n",
+   "0.30000000000000004",
+   0,
+   "display 0,3"
+  ],
+  [
+   "A3",
+   "n",
+   "0.3333333333333333",
+   0,
+   "1/3: 16 digits"
+  ],
+  [
+   "A4",
+   "n",
+   "123456789.12345679",
+   0,
+   "17 significant digits"
+  ],
+  [
+   "A5",
+   "n",
+   "45672.123456789",
+   1,
+   "date-time under a short-date format (bar to the second)"
+  ],
+  [
+   "A6",
+   "n",
+   "0.1234567891",
+   4,
+   "time under h:mm:ss (bar to the second)"
+  ],
+  [
+   "A7",
+   "n",
+   "1.23456789",
+   5,
+   "control: 0.00, the bar shows every digit"
+  ],
+  [
+   "A8",
+   "n",
+   "0.12345678901234568",
+   6,
+   "percent with 17 digits"
+  ],
+  [
+   "A9",
+   "s",
+   "123",
+   0,
+   "text of digits, General"
+  ],
+  [
+   "A10",
+   "s",
+   "00123",
+   3,
+   "quotePrefix text (the bar shows ')"
+  ],
+  [
+   "A11",
+   "n",
+   "123",
+   2,
+   "number in a Text-format cell"
+  ],
+  [
+   "A12",
+   "s",
+   "1/2",
+   0,
+   "text that types as a date"
+  ],
+  [
+   "A13",
+   "s",
+   "=1+1",
+   0,
+   "text that types as a formula"
+  ],
+  [
+   "A14",
+   "s",
+   "VERDADEIRO",
+   0,
+   "text that types as a boolean (pt-BR)"
+  ],
+  [
+   "A15",
+   "s",
+   "#N/D",
+   0,
+   "text that types as an error (pt-BR)"
+  ],
+  [
+   "A16",
+   "b",
+   "1",
+   0,
+   "control: boolean"
+  ],
+  [
+   "A17",
+   "e",
+   "#DIV/0!",
+   0,
+   "control: error"
+  ],
+  [
+   "A18",
+   "n",
+   "1.2345678901234567e+21",
+   0,
+   "large number, 17 digits"
+  ],
+  [
+   "A19",
+   "n",
+   "45672",
+   1,
+   "control: a whole date"
+  ],
+  [
+   "A20",
+   "s",
+   " 42 ",
+   0,
+   "text with spaces around digits"
+  ],
+  [
+   "A21",
+   "n",
+   "45672.50000001",
+   7,
+   "date-time under dd/mm/yyyy hh:mm"
+  ],
+  [
+   "A22",
+   "n",
+   "1.2345678901234567e-7",
+   8,
+   "scientific 0.00E+00, 17 digits"
+  ],
+  [
+   "A23",
+   "s",
+   "12345678901234567890",
+   0,
+   "text of 20 digits"
+  ],
+  [
+   "A24",
+   "s",
+   "1,5",
+   0,
+   "text that types as a number in pt-BR"
+  ],
+  [
+   "A25",
+   "n",
+   "2.675",
+   0,
+   "control: a short decimal"
+  ],
+  [
+   "A26",
+   "s",
+   "50%",
+   0,
+   "text that types as a percent"
+  ],
+  [
+   "C1",
+   "f",
+   "A7:A8*2",
+   0,
+   "legacy formula, implicit intersection (#VALUE! in row 1; a dynamic one would spill)"
+  ],
+  [
+   "C3",
+   "f",
+   "SUM(A7,A8)",
+   0,
+   "control: a plain formula"
+  ],
+  [
+   "C5",
+   "a",
+   "A7:A8*2",
+   0,
+   "CSE array C5:C6"
+  ],
+  [
+   "C8",
+   "f",
+   "A1*1",
+   0,
+   "formula over the 17-digit number"
+  ],
+  [
+   "C10",
+   "f",
+   "\"x\"&A9",
+   0,
+   "formula over the digit text"
+  ],
+  [
+   "C12",
+   "f",
+   "ISTEXT(A11)",
+   0,
+   "formula: the Text-format cell holds a number"
+  ]
+ ],
+ "read": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10",
+  "A11",
+  "A12",
+  "A13",
+  "A14",
+  "A15",
+  "A16",
+  "A17",
+  "A18",
+  "A19",
+  "A20",
+  "A21",
+  "A22",
+  "A23",
+  "A24",
+  "A25",
+  "A26",
+  "C1",
+  "C3",
+  "C5",
+  "C8",
+  "C10",
+  "C12",
+  "C2",
+  "C6"
+ ]
+}

@@ -2920,8 +2920,166 @@ over the session: no float → int cast); rustfmt on `session/{lanes,history,cel
    and in the facade's options).
 3. Clear's redo (≈ 0.9 s for 1M cells) is mostly the engine's removal of each cell (`set_cell(None)`).
 
+Update: items 1–3 are taken up in "SH5 follow-ups — bulk restore, Excel's undo, caps in the bindings" below (undo restores
+the stored content, Excel's measured behaviour; the deferred marking; the caps in the FFI, C# and wasm options).
+
 ### Process metrics
 
 | Stage | Agent | Wall time | Notes |
 |---|---|---|---|
 | SH5 compact undo (lanes, caps, fast paths, tests, record) | Opus 5.5 | ≈ 45 min wall (22:16–23:01, `date`), ≈ 100 tool calls | Builds in `core/target/sheet-undo` only (release bench ≈ 1 min 10 s–1 min 30 s each, six of them: the baseline, two with temporary timers, three after changes; the debug suite; the wasm count module 53 s). Parity rounds: 0 (the first `edit_parity`/`edit_x1` run after the lanes was equal to the C5b counts). Rework: (1) the bench's first step measure read `history_bytes` deltas, which the dropped redo step skewed — it reads the step's own `bytes`; (2) a Bash heredoc broke a Python patch (written with the file tool instead, the memory note); (3) the lanes test compared NaN styles with `==` (now bit for bit); (4) M5's fixed cap held every compact step (resized from a measured step); (5) clippy: six `is_multiple_of` and one complex type in tests; (6) one release build blocked about 3 minutes while the concurrent SH4 agent had `uo-calc` mid-edit (it did not compile; retried when it did). Incremental directories deleted at the end (no junctions inside); `core/target/sheet-undo` keeps 4.2 GB of build output. |
+
+## SH5 follow-ups — bulk restore, Excel's undo, caps in the bindings (as built) (2026-11-25, Opus 5.5)
+
+The three open items of "SH5 — compact undo": (1) a bulk path for undo/redo and the multi-cell operations, (2) restoring the
+stored content instead of re-entering the bar text — Excel's behaviour, measured, as the default rule — and (3) the history caps
+in the FFI, the C# facade and the wasm editor. `ts_strict()` replays are unchanged (parity below).
+
+### 1. Excel's undo restores the stored content (measured; rule `ts_undo_reenters_text`)
+
+**Measurement** (Excel 365 pt-BR, 16.0 build 20625, language 1046; the "Excel oracle for the M3/M5 questions" rules: invisible,
+alerts off, nothing written through COM, no clipboard, no screen capture, under `tools/parallel/word-lock.mjs` with the default
+`TMP`). New mode `restore` of `tools/excel-m3.ps1`; generator `js/gen-excel-m3.mjs` writes `tests/oracle/excel-m3/in/undo-restore.xlsx`
+and `undo-restore.json` (the cases); results `tests/oracle/excel-m3/results/restore.jsonl` (`--results`). The workbook is opened
+read-only, a ribbon command runs through `CommandBars.ExecuteMso` (which records undo — any COM write would empty the stack), the
+Standard bar's Undo list shows the step ("Limpar", "Preencher"), `ExecuteMso("Undo")` undoes it, and every cell is read back
+(`Value2` with the round-trip `R` format, `Formula`, `Formula2`, `Text`, `NumberFormat`, `PrefixCharacter`, `CurrentArray`,
+`HasSpill`). Steps: Clear All and Clear Contents of `A1:C30`, Fill Down of `A1:A30` (row 1 holds a 17-digit number), and Clear All
+of 15 single cells (one-cell steps).
+
+| Cell | Content (style) | What re-entering the bar text gives (the TS, measured on the session under `ts_strict`) | Excel after undo |
+|---|---|---|---|
+| A1 | 12345678901234567 (bar `12345678901234600`) | rounded to 15 digits | the exact double |
+| A2 | 0.30000000000000004 (bar `0,3`) | 0.3 | exact |
+| A3, A4, A18, A22 | 16–17 significant digits (General, `0.00E+00`) | rounded to 15 | exact |
+| A5, A6, A21 | date-times past the second / the minute (`dd/mm/aaaa`, `hh:mm:ss`, `dd/mm/aaaa hh:mm`) | cut at what the bar shows | exact |
+| A8 | 0.12345678901234568 under `0,00%` | rounded | exact |
+| A9, A23 | texts `123`, `12345678901234567890` | numbers | texts |
+| A10 | `00123` with quotePrefix | the number 123 (Clear All drops the prefix before the re-entry) | the text, prefix kept |
+| A11 | the number 123 in a Text-format (`@`) cell | the text `123` (Clear Contents keeps the format) | the number |
+| A12, A13, A14, A15, A20, A24, A26 | texts `1/2`, `=1+1`, `VERDADEIRO`, `#N/D`, ` 42 `, `1,5`, `50%` | a date, a formula, a boolean, an error, numbers | texts |
+| C1 | legacy formula `A7:A8*2` (implicit intersection, `#VALOR!`) | `=_xlfn.SINGLE(A7:A8)*2` (the bar's `@` typed) | the legacy formula (`Formula2` `=@A7:A8*2`) |
+| C5:C6 | CSE array | (not cleared: the session refuses a write into a multi-cell array) | the array |
+| A7, A16, A17, A19, A25 | controls (`0.00` number, boolean, error, whole date, 2.675) | equal | equal |
+
+**Excel**: in all 18 steps every cell read back equals the open, bit for bit: undo restores the stored value, its type, the
+formula with its kind (legacy, CSE), the format and the prefix. It never re-parses anything.
+
+**Rule.** `SheetRules::ts_undo_reenters_text` (on in `ts_strict()`; off = Excel, the default). Off, a step keeps per cell the code
+of its STORED content (`src/session/stored.rs`) where the TS kept the bar text, in the same lanes (`CellSnap::edit`):
+
+| Code | Content |
+|---|---|
+| empty | no value and no formula (or no cell) |
+| `<` | a member of an array or a data table: left alone while it still is one, emptied otherwise (its anchor fills it at the calculation) |
+| the shortest round-trip text (`12`, `-0`, `0.30000000000000004`, `1.2345678901234568e+21`) | a number |
+| `'` + text, `?0`/`?1`, `#` + `ERROR.TYPE` number | text, boolean, error |
+| `=` + canonical formula | a formula that is not an array (legacy) |
+| `~` + flags (`a` array, `d` dynamic) + `[ref]` (CSE area) + `=` + canonical formula | an array formula |
+
+Undo/redo write the code back (`Session::restore_stored`) when it differs from what the cell holds: the entry's path without the
+entry rules (no parse, no derived format: the step's style is put back after, as before), through the engine's
+`CellInput` directly; a cell of a multi-cell array or data table is refused as an entry is. Numbers and formulas keep the lanes'
+compression (digits two per byte; a filled formula predicted from the cell above/left), so the step sizes are unchanged (4.9 B per
+cell on the bench). Not part of the code: a formula's `ca` attribute (recomputed by the engine) and cell metadata `strip_meta`
+drops (the TS re-entry drops them too).
+
+Tests: `tests/excel_m3.rs` `undo_restores_the_stored_content_as_excel` (Excel's 18 steps equal the open; the session replays
+every step on the same file — Clear All, Clear Contents, Fill Down, one-cell Clear All — and every cell after its undo equals
+Excel's: type, value bit for bit, formula, CSE area) and `undo_ts_rules_reenter_the_bar_text` (under `ts_strict` the Clear All
+step differs exactly on A1 A2 A3 A4 A5 A6 A8 A9 A10 A12 A13 A14 A15 A18 A20 A21 A22 A23 A24 A26 C1 C3 C8 C6, Clear Contents on
+A11 too); `tests/edit_hostile.rs` `excel_undo_restores_the_cells_exactly` (default rules, the 35 committed workbooks × 3 seeds × 30
+random operations of every family: **1,659 steps** undone and redone, the content facet — value bits, text, formula text and kind,
+style, existence — equal to the one before/after the step; the same test under the TS restore fails at its first AutoSum: the
+formulas come back as dynamic arrays); `session::stored::tests` (20,000 random doubles, `-0`, subnormals, `f64::MAX` round trip
+bit for bit; every code decodes).
+
+Not measurable through COM (kept as built, the same rule): the undo of typing, of Paste and of Replace All (COM writes empty the
+stack; the clipboard is forbidden). The rule is uniform: every step restores stored content.
+
+Process note: the first `restore` run ran Fill Down over `A1:C30`, which includes part of the CSE array `C5:C6`; the Excel
+process died there ("RPC server unavailable") — most likely on Excel's "cannot change part of an array" message, which may have
+been shown as a modal window. The script now fills only column A and never clears one cell of the array.
+
+### 2. The bulk path (`Engine::set_cells` split around the session's per-cell work)
+
+`uo-calc` gained `Engine::set_cell_deferred(store, sheet, row, col, input, &mut DeferredMarks)` and
+`Engine::mark_deferred(store, marks)`: `set_cells`' two halves, so the session can do its per-cell bookkeeping (strip, create,
+styles) between the writes. A write next to the previous one grows its area instead of adding one (the marking queries the
+union: the same formulas; 1M cells = a few areas, not 20 MB). Under Excel's rules every multi-cell operation already runs in a
+`CalcBatch` (one calculation per operation); the batch now also holds the deferred marks, and `flush_batch` marks once before its
+calculation. So Fill Down/Right, Clear, paste, Replace All, merge, AutoSum and the undo/redo of all of them write through the
+deferred path; under the TS rules (`ts_recalc_per_cell`) nothing is batched and every write is `set_cell` as before. Equality:
+`tests/stage5.rs` `set_cells_equals_set_cell` now alternates `set_cells` and the split path (the trace, changes, values bit for bit,
+circular set equal to one `set_cell` per cell), plus every session test above.
+
+The restore itself (`restore_stored`) compares a plain value with the store directly (no code built per cell when the engine
+exists), looks the formula/owner records up once, and prunes a file-order sheet once per sheet instead of once per cell.
+
+### Numbers (i5-14600KF shared with other agents, release, giant-1m `A1:CV10000` = 1M number cells; `examples/edit_bench.rs`
+`UO_UNDO=1 UO_UNDO_OP=<n>`: one operation per process; before = HEAD's binary, after = this change, alternated in the same
+minutes; minimum of 3 runs, ms)
+
+| Operation (1M cells unless said) | Before: op / undo / redo | **After: op / undo / redo** | Excel: op / undo | SH5 record (other hour) |
+|---|---|---|---|---|
+| Fill Down | 766 / 470 / 485 | **642 / 209 / 227** | 111 / 62 | 640 / 389 / 401 |
+| Clear All | 588 / 468 / 668 | **523 / 317 / 318** | 50 / 63 | 506 / 397–500 / 878–943 |
+| Clear Contents | 583 / 480 / 653 | **507 / 317 / 311** | — | 896 / 687 / 946 |
+| Bold | 636 / 154 / 172 | **584 / 62 / 78** | — | 1,092 / 270 / 281 |
+| Replace All `5` → `6` (468,559 hits) | 599 / 229 / 244 | **542 / 105 / 116** | — (not observable) | 950 / 328 / 347 |
+| Paste 100 × 100 | 20 / 7 / 6 | **19 / 4 / 5** | — | 34 / 28 / 29 |
+| Fill Down 10,000 | 8 / 6 / 6 | **6 / 4 / 4** | — | 12 / 27 / 28 |
+
+Undo of a 1M-cell Fill is now 3.4× Excel's (was 7.6× in the same hour), of a Clear All 5.0× (was 7.4×); the operations themselves
+gain 5–16% (the deferred marking; the rest of their per-cell cost is the snapshots and the entry's bookkeeping). The step sizes are
+unchanged (4.9 B per cell; 9.5 for Replace All). Peak live bytes are unchanged (28.5 MiB for the 1M-cell Fill/Clear) except Replace
+All, 13.8 → 16.3 MiB (the deferred areas of scattered hits: one per row run). What is left per restored cell (≈ 0.2–0.3 µs): the
+engine's `set_cell_unmarked` (a `Run` per call, the store write; into an empty cell also `ensure_cell`'s creation), the lanes'
+decode, the style/existence pass of the step.
+
+### Parity and tests
+
+Debug, this worktree. `cargo test -p uo-xlsx --all-features --lib --tests`: **179 passed, 0 failed** (29 binaries). `edit_parity`
+(`ts_strict`): **16,064 facets, 16,009 equal, 55 declared (C5b-5), 0 unexplained**, 800/800 call results; utop 880 = 725 + 142 + 11
+(C5b-3) + 2; undo 880/880, redo 880/880 — unchanged. `edit_x1`: **216/216** non-SH1 steps, results 240/240. `excel_m3`: 18/18
+(the two new ones included). `cargo test -p uo-calc --all-features`: **118 passed, 1 ignored** (`stage5` with the split path).
+`cargo test -p uo-ffi`: every binary green except `sheet_abi::m1_every_export_leaves_nothing_ok_refused_or_cancelled` (a 5-byte
+global leak, **pre-existing**: the same failure with this change's `uo-calc`/`uo-xlsx`/`uo-ffi` sources reverted to HEAD
+69566390; the measured block opens an `.xls` the warm-up does not, so likely a lazily built table); the parity digests
+(`tests/parity/sheet-native.tsv`) are **unchanged** (the edit script's undo/redo restores the same cells either way).
+`dotnet test core/dotnet/UniversalOffice.Xlsx.Tests`: **38/38** (digests included). Wasm
+(`cargo build -p uo-wasm --no-default-features --features sheet,sheet-edit,count --target wasm32-unknown-unknown --profile wasm`,
+`node --expose-gc --test crates/uo-wasm/tests/sheet_edit.test.mjs`): **8/8** (M4 and M2 included). Lint: clippy `-D warnings
+--no-deps` native (`uo-xlsx`, `uo-calc`, `uo-ffi`, `--all-targets --all-features`) and wasm32 (`uo-xlsx --all-features --lib`;
+`uo-wasm --features sheet,sheet-edit`) clean; `float-casts.sh` (`CRATES="uo-xlsx uo-calc uo-ffi uo-wasm"`) and `grep-bans.sh` clean
+(the code parse goes through `uo_jsnum::parse::to_number`); rustfmt clean on every touched file (the crates hold older unformatted
+files, left as they were).
+
+### Files
+
+New: `crates/uo-xlsx/src/session/stored.rs`; `tests/oracle/excel-m3/in/undo-restore.xlsx`, `undo-restore.json`,
+`results/restore.jsonl`. Changed: `uo-calc/src/engine/mod.rs` (`DeferredMarks`, `set_cell_deferred`, `mark_deferred`),
+`uo-calc/tests/stage5.rs`; `uo-xlsx/src/rules.rs` (`ts_undo_reenters_text`), `src/session/{history,cell,excel,mod}.rs`,
+`js/gen-excel-m3.mjs` (`RESTORE`, a `styles` option of `book()`), `tools/excel-m3.ps1` (mode `restore`), `tests/excel_m3.rs`,
+`tests/edit_hostile.rs`, `examples/edit_bench.rs` (`UO_UNDO_OP`); `uo-ffi/src/sheet.rs`, `tests/sheet_abi.rs`;
+`uo-wasm/src/sheet_edit.rs`, `js/sheet-editor.mjs`, `tests/sheet_edit.test.mjs`; `dotnet/UniversalOffice.Xlsx/{Model.cs,
+XlsxWorkbook.cs, Native/SheetNative.cs}`, `UniversalOffice.Xlsx.Tests/FacadeTests.cs`; `docs/modules/uo-bindings.md` ("Undo history
+caps"). Nothing in `sheet/` (the TS) changed; the shell's `rust-engine.ts` passes no caps (the defaults).
+
+### What is left
+
+1. Undo/redo of 1M cells is 3.4–5× Excel's: the engine's per-cell write (`Run` setup per `set_cell_unmarked`, a store insert per
+   created cell) is now the floor; a store-level bulk insert of a column run would be the next lever (uo-calc).
+2. The operations themselves stay 5–10× Excel's (Fill Down 642 vs 111 ms): the before/after snapshots and the entry's per-cell
+   bookkeeping (`copy_text` of the same source per target, `sync_styles`, `absorb_changes` per cell) — not undo work.
+3. Clear All / Clear Contents of a range holding a whole CSE array: Excel clears the array, the session refuses every cell of it
+   (the TS rule of entries); the undo then has nothing to restore there. A separate Excel-rule gap.
+4. A formula's `ca` attribute is not in the stored code (the engine recomputes volatility); cell metadata `strip_meta` drops on a
+   rewrite (`cm`/`vm`) are not restored — the TS re-entry loses them too.
+5. `sheet_abi` M1's 5-byte leak (pre-existing, above) belongs to whoever owns the `.xls`/calc lazy state.
+
+### Process metrics
+
+| Stage | Agent | Wall time | Notes |
+|---|---|---|---|
+| SH5 follow-ups (Excel measurement, stored-content undo, deferred marking, caps in FFI/C#/wasm, tests, record) | Opus 5.5 | ≈ 50 min wall (00:58–01:48, `date`), ≈ 110 tool calls | Builds in `core/target/sheet-perf` (warm). Excel: 2 runs of `restore` (the first lost the Excel process on a Fill Down over part of a CSE array — re-scoped). Parity rounds: 0 (the `ts_strict` replays equal at the first run). Rework: (1) array members coded `<` were skipped even when an entry had taken their place (hostile test, AutoSum over a spill) → emptied when they are not members now; (2) the hostile facet read formulas only once the engine existed → the engine is built up front; (3) the legacy formula compares with Excel's `Formula2`; (4) the deferred areas (20 MB per 1M cells) → coalesced; (5) a Bash heredoc broke twice on quotes (memory note) → the file tool; (6) the M1 leak traced to HEAD by reverting the three crates' sources (a diff saved, re-applied with `--include`). |

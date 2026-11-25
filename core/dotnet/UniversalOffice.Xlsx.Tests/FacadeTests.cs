@@ -298,6 +298,32 @@ public class ApiTests
     }
 
     [Fact]
+    public void History_caps_come_from_the_open_options()
+    {
+        static int Undos(XlsxOpenOptions o, int edits)
+        {
+            using var w = XlsxWorkbook.Create(o);
+            for (int i = 1; i <= edits; i++) w.SetCellText(0, 1, i, i.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            int n = 0;
+            while (w.Undo()) n++;
+            return n;
+        }
+        // the defaults: Excel's 100 steps
+        Assert.Equal(5, Undos(Fixtures.Opts("en-US"), 5));
+        Assert.Equal(100, Undos(Fixtures.Opts("en-US"), 120));
+        var o = Fixtures.Opts("en-US");
+        o.HistoryMaxSteps = 3;
+        Assert.Equal(3, Undos(o, 5));
+        // a byte cap under one step keeps only the newest
+        o = Fixtures.Opts("en-US");
+        o.HistoryMaxBytes = 1;
+        Assert.Equal(1, Undos(o, 5));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new XlsxOpenOptions { HistoryMaxSteps = 0 });
+        Assert.Throws<ArgumentOutOfRangeException>(() => new XlsxOpenOptions { HistoryMaxBytes = -1 });
+        Assert.Null(new XlsxOpenOptions().HistoryMaxSteps);
+    }
+
+    [Fact]
     public void A_xls_opens_as_legacy_converts_and_saves_as_xlsx()
     {
         var xls = Fixtures.Read("core/crates/uo-xlsx/tests/captures/workbooks/xls/a-cells.xls");

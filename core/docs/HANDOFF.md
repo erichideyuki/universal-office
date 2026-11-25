@@ -93,8 +93,12 @@ Excel-rules run (12/12).
   `ca="1"` volatiles (partial plans) still pay the slow path.
 - **SH6** (`781e2009`): `uo-xls.wasm` (314 KB gzip, `uo_xls_convert`) loaded only for `.xls`.
 - **SH5** (`bf750e55`): compact undo, ≈ 5 B/cell (was 134; Excel ≈ 12), 100 steps, cap 1 GiB native / 64 MiB wasm,
-  the newest step kept even alone above the cap (as Excel). Open: wire undo/redo to `Engine::set_cells`; restore
-  stored state instead of re-entering texts (Excel) outside `ts_strict`; caps in `UoXlsxOptions` and the C# facade.
+  the newest step kept even alone above the cap (as Excel). Follow-ups (`uo-xlsx.md` "SH5 follow-ups"): undo
+  restores the stored content bit for bit as Excel (measured, `excel-m3/undo-restore`; `ts_undo_reenters_text` in
+  `ts_strict`), multi-cell ops and undo/redo through the deferred bulk path (1M Fill Down undo 470 → 209 ms, Excel
+  62), caps in `UoXlsxOptions` (80 bytes), `XlsxOpenOptions` and the wasm `open`. Open: store-level bulk insert;
+  clearing a whole CSE array (Excel clears it, the session refuses); `uo-ffi` `sheet_abi::m1_every_export…` leaks
+  5 bytes when run ALONE (pre-existing at `69566390`; passes in the full file — a lazily built table).
 - **SH4** (this update): `uo-calc.md` "Stage 5 — evaluator to Excel's speed" — flat instruction lists (`prog.rs`),
   text write path, cached conditional-range walks, `Engine::set_cells`; results bit-identical (differential test
   `tests/stage5.rs`, 1,500 seeded workbooks). Rust/Excel: calc-heavy 0.51, text-50k-ops 0.67, sum-ranges 0.89,
@@ -105,7 +109,7 @@ Excel-rules run (12/12).
 **Still the maintainer's**: push of `rust-core` (the data-grid uses `784b3031`/`842f5b2d`); real Safari; the SH4
 full-recalc redesign for chain/shared.
 
-**Next (not started)**: the SH5 follow-ups above; numfmt/number→text without per-call allocation (text-ts 1.06×);
+**Next (not started)**: the SH5 open items above; numfmt/number→text without per-call allocation (text-ts 1.06×);
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance tables (giant-200k frame budgets); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.
 

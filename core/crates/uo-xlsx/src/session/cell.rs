@@ -86,7 +86,7 @@ pub(crate) fn xf_index(xf: f64) -> Option<usize> {
 
 /// SH5 fast path of `barText` (equal by `tests::integer_edit_text_is_number_edit_text`): the edit text of an integer
 /// under 1e15 in a General cell is its digits (`toExponential(14)` is exact there, nothing to trim or round).
-fn int_edit_text(v: f64) -> Option<Vec<u16>> {
+pub(crate) fn int_edit_text(v: f64) -> Option<Vec<u16>> {
     if v.fract() != 0.0 || !(-1e15 < v && v < 1e15) {
         return None;
     }
@@ -113,7 +113,7 @@ fn int_edit_text(v: f64) -> Option<Vec<u16>> {
 
 /// SH5 fast path of the entry (equal by `tests::plain_integer_entry_is_parse_entry`): plain digits (`-`? then 1-15
 /// ASCII digits, no leading zero) typed in a General cell are that integer, without a format or a text prefix.
-fn plain_int_entry(t: &[u16]) -> Option<f64> {
+pub(crate) fn plain_int_entry(t: &[u16]) -> Option<f64> {
     let (neg, d) = match t.split_first() {
         Some((&45, rest)) => (true, rest),
         _ => (false, t),
@@ -516,7 +516,13 @@ impl Session {
         {
             let crate::book::Book { engine, store, .. } = &mut self.book;
             let Some(e) = engine.as_mut() else { return EditResult::Refused { message: String::new() } };
-            if let Err(err) = e.set_cell(store, ix, r0, c0, input) {
+            // a batched operation (Excel's rules) collects the dependents marking for its one calculation (SH5:
+            // `Engine::set_cells` split around the session's per-cell work)
+            let set = match self.batch.as_mut() {
+                Some(b) => e.set_cell_deferred(store, ix, r0, c0, input, &mut b.marks),
+                None => e.set_cell(store, ix, r0, c0, input),
+            };
+            if let Err(err) = set {
                 return EditResult::Refused { message: format!("{err:?}") };
             }
             // SH8 (Excel): a cleared cell over a line style stays, empty, with style 0

@@ -15,6 +15,9 @@
 #   multi  recalculation count per multi-cell operation: an iterative counter (=A1+1, MaxIterations 1) read after a
 #          single write, an array write, Copy to a range, a formula into a range, FillDown, ClearContents, Replace, Clear.
 #   undo   the UndoHistory registry value and Application.Undo after a COM change.
+#   restore what undo restores (SH5 follow-up): in/undo-restore.xlsx changed by a ribbon command through ExecuteMso
+#          (Clear All, Clear Contents, Fill Down over the range; Clear All of one cell), undone the same way, every
+#          cell read back (Value2 bit for bit, Formula, Formula2, Text, NumberFormat, prefix, array, spill).
 #   wild   Find/Replace wildcards (* ? ~) over the texts of wild.json: Range.Replace (part/whole, match case off/on),
 #          Range.Find + FindNext, replacements with wildcard characters, typed cells (numbers, a date, formulas) searched
 #          in formulas and in values.
@@ -378,6 +381,58 @@ try {
     $s6 = @(@('E1', '=A2*2'), @('A2', '5'), @('A2', '=B2+1'), @('B2', '=A2+1'), @('F1', '7'), @('G1', '=F1*2'), @('H1', '=E1+F1'), @('I1', '=B2*3'), @('J1', '=I1+F1'))
     $ops6 = @('value|F1|8', 'calc', 'full', 'value|B2|3', 'value|F1|9', 'formula|B2|=A2+1', 'value|F1|10', 'full')
     Scenario 'noiter2' $false 100 0.001 $s6 @('A2', 'B2', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1') $ops6
+  } elseif ($Mode -eq 'restore') {
+    # SH5 follow-up: does undo restore the stored values or re-enter the texts? in/undo-restore.xlsx (cases in
+    # undo-restore.json) opened read-only; a ribbon command through ExecuteMso (which records undo) over the range or
+    # over one cell, then ExecuteMso Undo, then every cell read back. Nothing is written through COM (a COM write empties
+    # the undo stack).
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $spec = Get-Content -Raw -Encoding UTF8 -LiteralPath ([string](Join-Path $Dir 'undo-restore.json')) | ConvertFrom-Json
+    $path = [string](Join-Path $Dir 'in\undo-restore.xlsx')
+    function NumR($x) { if ($x -is [double]) { return $x.ToString('R', $inv) }; return (Val $x) }
+    function Obs($ws, [string]$a) {
+      $c = $ws.Range($a)
+      $v = $c.Value2
+      $ty = if ($null -eq $v) { 'empty' } elseif ($v -is [double]) { 'n' } elseif ($v -is [string]) { 's' } elseif ($v -is [bool]) { 'b' } elseif ($v -is [int]) { 'e' } else { [string]$v.GetType().Name }
+      $f2 = ''; try { $f2 = [string]$c.Formula2 } catch { $f2 = 'n/a' }
+      $sp = $false; try { $sp = [bool]$c.HasSpill } catch { }
+      $ca = ''; if ([bool]$c.HasArray) { $ca = [string]$c.CurrentArray.Address($false, $false) }
+      [ordered]@{ a = $a; ty = $ty; v = (NumR $v); f = [string]$c.Formula; f2 = $f2; t = [string]$c.Text; nf = [string]$c.NumberFormat; pre = [string]$c.PrefixCharacter; arr = $ca; spill = $sp }
+    }
+    function ReadAll($ws) { $o = @(); foreach ($a in $spec.read) { $o += (Obs $ws ([string]$a)) }; return , $o }
+    function UndoTop() { $c = $xl.CommandBars.Item('Standard').FindControl([Type]::Missing, 128); $n = 0; $t = ''; try { $n = [int]$c.ListCount; if ($n -gt 0) { $t = [string]$c.List(1) } } catch { }; return [ordered]@{ enabled = [bool]$xl.CommandBars.GetEnabledMso('Undo'); steps = $n; top = $t } }
+    function Mso([string]$id) { try { $xl.CommandBars.ExecuteMso($id); return 'ok' } catch { return ('fail: ' + ($_.Exception.Message -replace '[\r\n\t]+', ' ')) } }
+    $wb = $xl.Workbooks.Open($path, 0, $true)
+    $ws = $wb.Worksheets.Item(1)
+    Emit ([ordered]@{ step = 'open'; cells = (ReadAll $ws) })
+    $wb.Close($false)
+    $single = @('A1', 'A2', 'A5', 'A6', 'A9', 'A11', 'A12', 'A13', 'A14', 'A15', 'A20', 'A23', 'A24', 'A26', 'C1')
+    # Fill Down only over column A: over part of the CSE array Excel refuses with a modal message (the first run of
+    # this mode lost the Excel process there)
+    foreach ($op in @(@('ClearAll', [string]$spec.range), @('ClearContents', [string]$spec.range), @('FillDown', 'A1:A30'))) {
+      $rng = $op[1]; $op = $op[0]
+      $wb = $xl.Workbooks.Open($path, 0, $true)
+      $ws = $wb.Worksheets.Item(1)
+      [void]$ws.Range($rng).Select()
+      $r = Mso $op
+      $mid = [ordered]@{ A1 = (NumR $ws.Range('A1').Value2); A9 = (NumR $ws.Range('A9').Value2); C8 = [string]$ws.Range('C8').Formula }
+      $u0 = UndoTop
+      $ru = Mso 'Undo'
+      Emit ([ordered]@{ step = ($op + ' ' + $rng); op = $r; afterOp = $mid; undoList = $u0; undo = $ru; cells = (ReadAll $ws) })
+      $wb.Close($false)
+    }
+    # one cell at a time (a one-cell step): Clear All, Undo
+    $wb = $xl.Workbooks.Open($path, 0, $true)
+    $ws = $wb.Worksheets.Item(1)
+    foreach ($a in $single) {
+      [void]$ws.Range($a).Select()
+      $r = Mso 'ClearAll'
+      $mid = (NumR $ws.Range($a).Value2)
+      $u0 = UndoTop
+      $ru = Mso 'Undo'
+      Emit ([ordered]@{ step = ('ClearAll ' + $a); op = $r; afterOp = $mid; undoList = $u0; undo = $ru; cell = (Obs $ws $a); C2 = (Obs $ws 'C2'); C6 = (Obs $ws 'C6') })
+    }
+    $wb.Close($false)
   } elseif ($Mode -eq 'undo') {
     $o = [ordered]@{ }
     $o.registryUndoHistory = $null

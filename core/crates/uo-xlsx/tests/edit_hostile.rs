@@ -474,3 +474,84 @@ fn sh5_compact_steps() {
         assert!(s.undo());
     }
 }
+
+/// What a cell holds, for the exact-undo test: style and existence, the formula (text and kind; its value is not
+/// compared, volatiles move) or the value bit for bit; an array member is only its existence (its anchor computes it).
+fn content_facet(s: &mut Session) -> Vec<String> {
+    let mut out = Vec::new();
+    for vi in 0..s.views.len() {
+        let ix = uo_calc::SheetIx(s.views[vi].sheet as u32);
+        let mut cells = Vec::new();
+        let all = uo_calc::Area { sheet: ix, r1: 0, c1: 0, r2: uo_calc::MAX_ROW, c2: uo_calc::MAX_COL };
+        s.book.store.each(all, |r, c, raw| cells.push((r, c, raw.style)));
+        for (r, c, style) in cells {
+            let eng = s.book.engine.as_ref();
+            let what = if let Some(i) = eng.and_then(|e| e.formula_info(ix, r, c)) {
+                let t = eng.and_then(|e| e.formula_text(&s.book.store, ix, r, c)).map(|t| t.as_js().to_string_lossy());
+                format!("f {t:?} array {} dynamic {} area {:?}", i.array, i.dynamic, i.area.filter(|_| !i.dynamic))
+            } else if eng.is_some_and(|e| e.owner_info(ix, r, c).is_some()) {
+                "member".to_owned()
+            } else {
+                let v = match s.book.store.cell_value(ix, r, c) {
+                    Ok(v) => v,
+                    Err(uo_calc::store::NeedSst(i)) => {
+                        s.book.resolve_sst(i).unwrap();
+                        s.book.store.cell_value(ix, r, c).unwrap()
+                    }
+                };
+                match v {
+                    uo_calc::Scalar::Num(x) => format!("n {:016x}", x.to_bits()),
+                    uo_calc::Scalar::Str(uo_calc::StrRef::Pooled(id)) => format!("s {:?}", s.book.store.strings.get(id).to_string_lossy()),
+                    x => format!("{x:?}"),
+                }
+            };
+            out.push(format!("{vi} {r} {c} style {style} {what}"));
+        }
+    }
+    out
+}
+
+/// Excel's undo (SH5 follow-up, the default rules): over random operation sequences, undoing a step gives back exactly
+/// what every cell held before it (values bit for bit, texts, formulas with their kind, styles, which cells exist) and
+/// redoing it exactly what it left — whatever the operation (typing, Fill, paste, Clear, Replace All, merge, formats).
+#[test]
+fn excel_undo_restores_the_cells_exactly() {
+    let seeds: u32 = std::env::var("UO_EDIT_SEEDS").ok().and_then(|v| v.parse().ok()).unwrap_or(3);
+    let (mut checked, mut steps) = (0, 0);
+    for (k, bytes) in workbooks() {
+        for seed in 1..=seeds {
+            let mut r = Rng(seed.wrapping_mul(2_246_822_519) ^ (k.len() as u32) ^ 0x51ED);
+            let lang = if seed % 2 == 0 { "en-US" } else { "pt-BR" };
+            let o = SessionOpts { rules: uo_xlsx::rules::SheetRules::default(), ..opts(lang) };
+            let mut s = Session::open_with(bytes.clone(), o, RandomSource::seeded(u64::from(seed)), Some(Box::new(Fake))).unwrap();
+            // the engine built up front: the facet reads the formulas from it
+            s.recalculate();
+            for i in 0..30 {
+                let n0 = s.undo_entries().count();
+                let before = content_facet(&mut s);
+                let what = step(&mut s, &mut r);
+                steps += 1;
+                if what == "undo" || what == "redo" || s.undo_entries().count() != n0 + 1 {
+                    continue;
+                }
+                let after = content_facet(&mut s);
+                assert!(s.undo());
+                let undone = content_facet(&mut s);
+                assert!(before == undone, "{k} seed {seed} step {i} {what}: undo\n{}", first_diff(&before, &undone));
+                assert!(s.redo());
+                let redone = content_facet(&mut s);
+                assert!(after == redone, "{k} seed {seed} step {i} {what}: redo\n{}", first_diff(&after, &redone));
+                invariants(&s, &format!("{k} seed {seed} step {i} {what}"));
+                checked += 1;
+            }
+        }
+    }
+    eprintln!("Excel undo: {checked} of {steps} random steps undone and redone exactly");
+    assert!(checked > 300);
+}
+
+fn first_diff(a: &[String], b: &[String]) -> String {
+    let only_a: Vec<&String> = a.iter().filter(|x| !b.contains(x)).take(4).collect();
+    let only_b: Vec<&String> = b.iter().filter(|x| !a.contains(x)).take(4).collect();
+    format!("expected {only_a:?}\n     got {only_b:?}")
+}

@@ -24,8 +24,10 @@ const PKG_REL = 'http://schemas.openxmlformats.org/package/2006/relationships';
 const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 const FULL = '<calcPr calcId="191029" fullCalcOnLoad="1"/>';
 
-/** A one-sheet package; styles: xf 0 = default, xf 1 = bold. */
-export function book(sheetData, { calcPr = FULL, sheetPr = '' } = {}) {
+const STYLES = `<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+
+/** A one-sheet package; styles (default `STYLES`): xf 0 = default, xf 1 = bold. */
+export function book(sheetData, { calcPr = FULL, sheetPr = '', styles = STYLES } = {}) {
   const sheet = `${XML}<worksheet xmlns="${NS}" xmlns:r="${NSR}">${sheetPr}<sheetData>${sheetData}</sheetData></worksheet>`;
   const ct = ['<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
     '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>',
@@ -36,7 +38,7 @@ export function book(sheetData, { calcPr = FULL, sheetPr = '' } = {}) {
     ['_rels/.rels', `${XML}<Relationships xmlns="${PKG_REL}"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
     ['xl/workbook.xml', `${XML}<workbook xmlns="${NS}" xmlns:r="${NSR}"><fileVersion appName="xl" lastEdited="7" lowestEdited="7" rupBuild="27425"/><workbookPr/><sheets><sheet name="Plan1" sheetId="1" r:id="rId1"/></sheets>${calcPr}</workbook>`],
     ['xl/_rels/workbook.xml.rels', `${XML}<Relationships xmlns="${PKG_REL}">${rels.join('')}</Relationships>`],
-    ['xl/styles.xml', `${XML}<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ['xl/styles.xml', `${XML}${styles}`],
     ['xl/worksheets/sheet1.xml', sheet],
   ]);
 }
@@ -168,6 +170,78 @@ export const WILD = {
   },
 };
 
+/**
+ * SH5 follow-up: what Excel's undo restores — the stored values or the texts re-entered. One sheet of cells where the
+ * two differ (16–17-digit numbers, numbers whose display is not their value, dates and times under a format, texts that
+ * read as numbers/dates/booleans/errors/formulas when typed, a number in a Text-format cell, a legacy implicit-intersection
+ * formula, a CSE array) plus controls. Mode `restore` of tools/excel-m3.ps1 changes `range` (ribbon Clear All / Clear
+ * Contents, Fill Down) through ExecuteMso, undoes it the same way and reads every cell back.
+ * Styles: xf 1 short date, 2 Text (@), 3 quotePrefix, 4 h:mm:ss, 5 0.00, 6 0.00%, 7 dd/mm/yyyy hh:mm, 8 0.00E+00.
+ */
+const RESTORE_STYLES = `<styleSheet xmlns="${NS}"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy hh:mm"/></numFmts><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" quotePrefix="1"/><xf numFmtId="21" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="11" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** `[ref, kind, content, style, why]`: kind n number, s text (inline), b boolean, e error, f formula, a CSE array (two rows). */
+export const RESTORE = {
+  range: 'A1:C30',
+  cells: [
+    ['A1', 'n', '12345678901234567', 0, '17 digits: the bar shows 15'],
+    ['A2', 'n', '0.30000000000000004', 0, 'display 0,3'],
+    ['A3', 'n', '0.3333333333333333', 0, '1/3: 16 digits'],
+    ['A4', 'n', '123456789.12345679', 0, '17 significant digits'],
+    ['A5', 'n', '45672.123456789', 1, 'date-time under a short-date format (bar to the second)'],
+    ['A6', 'n', '0.1234567891', 4, 'time under h:mm:ss (bar to the second)'],
+    ['A7', 'n', '1.23456789', 5, 'control: 0.00, the bar shows every digit'],
+    ['A8', 'n', '0.12345678901234568', 6, 'percent with 17 digits'],
+    ['A9', 's', '123', 0, 'text of digits, General'],
+    ['A10', 's', '00123', 3, "quotePrefix text (the bar shows ')"],
+    ['A11', 'n', '123', 2, 'number in a Text-format cell'],
+    ['A12', 's', '1/2', 0, 'text that types as a date'],
+    ['A13', 's', '=1+1', 0, 'text that types as a formula'],
+    ['A14', 's', 'VERDADEIRO', 0, 'text that types as a boolean (pt-BR)'],
+    ['A15', 's', '#N/D', 0, 'text that types as an error (pt-BR)'],
+    ['A16', 'b', '1', 0, 'control: boolean'],
+    ['A17', 'e', '#DIV/0!', 0, 'control: error'],
+    ['A18', 'n', '1.2345678901234567e+21', 0, 'large number, 17 digits'],
+    ['A19', 'n', '45672', 1, 'control: a whole date'],
+    ['A20', 's', ' 42 ', 0, 'text with spaces around digits'],
+    ['A21', 'n', '45672.50000001', 7, 'date-time under dd/mm/yyyy hh:mm'],
+    ['A22', 'n', '1.2345678901234567e-7', 8, 'scientific 0.00E+00, 17 digits'],
+    ['A23', 's', '12345678901234567890', 0, 'text of 20 digits'],
+    ['A24', 's', '1,5', 0, 'text that types as a number in pt-BR'],
+    ['A25', 'n', '2.675', 0, 'control: a short decimal'],
+    ['A26', 's', '50%', 0, 'text that types as a percent'],
+    ['C1', 'f', 'A7:A8*2', 0, 'legacy formula, implicit intersection (#VALUE! in row 1; a dynamic one would spill)'],
+    ['C3', 'f', 'SUM(A7,A8)', 0, 'control: a plain formula'],
+    ['C5', 'a', 'A7:A8*2', 0, 'CSE array C5:C6'],
+    ['C8', 'f', 'A1*1', 0, 'formula over the 17-digit number'],
+    ['C10', 'f', '"x"&A9', 0, 'formula over the digit text'],
+    ['C12', 'f', 'ISTEXT(A11)', 0, 'formula: the Text-format cell holds a number'],
+  ],
+  // every cell the mode reads back (the cases, C2 under the legacy formula, the CSE member C6)
+  read: [],
+};
+RESTORE.read = [...RESTORE.cells.map((c) => c[0]), 'C2', 'C6'];
+
+function restoreBook() {
+  const byRow = new Map();
+  for (const [ref, kind, x, st] of RESTORE.cells) {
+    const row = Number(ref.slice(1));
+    const s = st ? ` s="${st}"` : '';
+    let c;
+    if (kind === 'n') c = `<c r="${ref}"${s}><v>${x}</v></c>`;
+    else if (kind === 's') c = `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${esc(x)}</t></is></c>`;
+    else if (kind === 'b') c = `<c r="${ref}"${s} t="b"><v>${x}</v></c>`;
+    else if (kind === 'e') c = `<c r="${ref}"${s} t="e"><v>${esc(x)}</v></c>`;
+    else if (kind === 'f') c = `<c r="${ref}"${s}><f>${esc(x)}</f></c>`;
+    else c = `<c r="${ref}"${s}><f t="array" ref="${ref}:${ref[0]}${row + 1}">${esc(x)}</f></c>`;
+    if (!byRow.has(row)) byRow.set(row, []);
+    byRow.get(row).push(c);
+  }
+  const rows = [...byRow.keys()].sort((a, b) => a - b).map((r) => `<row r="${r}">${byRow.get(r).join('')}</row>`).join('');
+  return book(rows, { styles: RESTORE_STYLES });
+}
+
 function generate() {
   const files = new Map();
   files.set('wild.json', `${JSON.stringify(WILD, null, 1)}\n`);
@@ -175,6 +249,8 @@ function generate() {
   files.set('cases.json', `${JSON.stringify(CASES.map(({ id, q, ops }) => ({ id, q, ops: ops ?? null })), null, 1)}\n`);
   files.set('sh2.json', `${JSON.stringify(SH2, null, 1)}\n`);
   files.set('sh2-pairs.json', `${JSON.stringify(sh2Pairs())}\n`);
+  files.set('in/undo-restore.xlsx', restoreBook());
+  files.set('undo-restore.json', `${JSON.stringify(RESTORE, null, 1)}\n`);
   return files;
 }
 
@@ -195,7 +271,7 @@ function collect(dir) {
  */
 function results(dir) {
   mkdirSync(join(ORACLE_DIR, 'results'), { recursive: true });
-  for (const mode of ['files', 'sh3', 'multi', 'sh2', 'sh2pairs', 'undo', 'wild', 'wildx', 'cycles']) {
+  for (const mode of ['files', 'sh3', 'multi', 'sh2', 'sh2pairs', 'undo', 'wild', 'wildx', 'cycles', 'restore']) {
     const src = join(dir, `excel-m3-${mode}.jsonl`);
     if (!existsSync(src)) continue;
     const lines = readFileSync(src, 'utf8').split(/\r?\n/).filter((l) => l.trim().startsWith('{'));
