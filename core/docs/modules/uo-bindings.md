@@ -7506,3 +7506,146 @@ date parser ignores `date_sep` (the TS never read it): tests type `15/01/2025`, 
 now takes the validated blob.
 
 State at the end: C# 37 of 37 and the 147 digests equal ONLY against digests blessed on the tree as it stood: the parallel Excel-oracle work in `uo-xlsx` (`SheetRules`: `book.rs`, `read/stream.rs`, ...) already changes what the Rust native handle reads, so the committed `sheet-native.tsv` fails in Rust too (`the_native_digests_of_the_fixture_workbooks_are_the_committed_ones`, 62 of 147 differ before and after this work); this work blessed a scratch copy, ran the C# suite green against it, and restored the committed file for that work to re-bless. The pt-BR-equals-none test above is the culture's own proof, independent of it. The workspace `clippy -D warnings` on `uo-xlsx` stops at that work's `read_sheet` (8 arguments), not at this one.
+
+## Sheet export in the browser (as built) (2026-11-25, Opus 5.5)
+
+The Sheet exporters of `uo-xlsx` (`export`, record `uo-xlsx.md` "Export (as built)", "Print pagination — Excel measured", "Drawings on
+paper") in the browser: `<universal-sheet engine="rust">` exports File > Download (PDF, ODS, CSV, TSV, HTML, Markdown, SpreadsheetML 2003)
+and Print through a fourth lazily loaded module, `uo-sheet-export.wasm`; the TS exporters (`sheet-core/src/export` + the converter) stay the
+default engine's and the fallback on any error.
+
+### Code
+
+| Piece | Where |
+|---|---|
+| The module: feature `sheet-export` of `uo-wasm` = `buf` + `uo-xlsx/export` (+ `uo-numfmt`, `uo-opc`, `uo-pdf` for their types); exports `uo_sheet_export_open(ptr, len, flags)` (bit 0 trusted, bit 1 the frozen TS's reading rules; null on failure, then `uo_sheet_export_error()`), `_free`, `_add_font(h, ptr, len, flags 1 bold / 2 italic, name ptr, len)`, `_clear_fonts`, `_run(h, format, options blob) -> UoBuf`, `_live_bytes` (`count` only) | `crates/uo-wasm/src/sheet_export.rs` (the blob layout and the status table in its header) |
+| JS binding: `bindSheetExport(w)` → `open(bytes, { trusted, rules, reserveScale, signal })` → a handle with `addFont`, `clearFonts`, `export(format, opts)`, explicit `free()` + `FinalizationRegistry`; `encodeExportOptions`, `exportReserveBytes`, `localSerial` | `crates/uo-wasm/js/sheet-export.mjs` |
+| Engine glue: `exportWorkbook(xlsx, format, opts, sources)` — the module compiled once (cached by URL, streaming when the server says `application/wasm`), a FRESH instance per export dropped afterwards, the heap reserved first, a trap retried twice with a larger reserve (the `convertXls` pattern of SH6) | `crates/uo-wasm/js/sheet-engine.ts` (`LoadSheetOptions.exportWasm`) |
+| Component: `rust-engine.ts` `exportXlsx` (default source `new URL('uo-sheet-export.wasm', import.meta.url)`), `UniversalSheetElement.exportWithRust(kind, xlsx, { fonts, fullDocument, fileName, filePath })` (undefined = not routed or failed: the caller exports with the TS), `configureExport({ pagination, rules })` (the non-default values are for the TS × Rust harnesses); the bar app (`SheetApp.exportData`, and the PDF of Print) goes through it first | `sheet/packages/sheet/src/{rust-engine.ts, universal-sheet.ts, chrome-app.ts, sheet-engine.d.ts}` |
+| Packaging: `shipSheetWasm` ships `chunks/uo-sheet-export.wasm` (`UO_SHEET_EXPORT_WASM`; export check `uo_sheet_export_open`, never `uo_sheet_open`), notices artifact `wasm-sheet-export` | `tools/build-pkg.mjs`, `core/tools/licenses/gen-notices.mjs`, `core/licenses/{THIRD-PARTY-NOTICES.md, notices.json}`, `docs/publishing.md` |
+
+**Options** = those of the C ABI's `UoXlsxExportOptions` (section "Exporters"): the sheet (index or name; a fraction or a negative index
+is "no such sheet", as `workbook.sheets[i]` of the TS), the TS's `locale` (`FormatLocale`, encoded field by field), the CSV delimiter
+(≤ 16 bytes), HTML `fullDocument`, the converter margin, `pagination` (`excel`, the default, or `converter`), `now`, `fileName` (`&F`),
+`filePath` (`&Z`), `defaultPaper`, `maxPages`, trust. Untrusted by default (dense grid 2^24 cells, 100,000 pages; the reader's bounds are
+`ReadLimits::default()`, already the wasm32 set). **`now` must be finite**: wasm32 has no clock (`uo_xlsx` would read
+`SystemTime::now()`, which traps there), so the binding passes the host's local wall clock (`localSerial()`) unless given; NaN or ∞ is
+status 5.
+
+**Statuses**: 3 unreadable / damaged / malformed, 5 argument (blob, format, delimiter, margin, `now`, no fonts, a font that is not a
+usable TrueType program, a 65th font), 6 no such sheet, 7 a limit (reader, grid, pages, PDF writer), 8 no sheets, 11 null handle, 12 the
+PDF writer's internal refusal; the JS side adds 10 (cancelled) and 14 (no module configured). A `.xls` is NOT read by this module (3): the
+element exports what `saveXlsx()` returns, always a `.xlsx` (a `.xls` was converted once by `uo-xls.wasm`).
+
+**Cancellation**: the exporters have no polling hook (the C ABI reads its flag before the work and before handing the bytes over); the
+binding checks an `AbortSignal` at the same two points. A running export is not interrupted (synchronous, in its own instance).
+
+### Fonts (the TS flow, mirrored)
+
+The TS element's PDF (`chrome-app.ts` `pdf()`) gives `xlsxToPdf` the faces of ONE family as bytes: `pdfFonts(family)` =
+`FontResolver.shared().resolveWithFile([the Normal font])` and `loadFace` per variant (regular, bold, italic, bold italic; a font the
+browser knows only by name becomes its metric-compatible open substitute, as everywhere in the Write/Sheet PDF), else the bundled
+Liberation Sans faces; when `xlsxToPdf` throws with the first set it retries with Liberation Sans. The Rust path takes the SAME function's
+output: `exportWithRust('pdf', …, { fonts: (fallback) => pdfFonts(family, fallback) })` → `addFont` per face; a status 5 (a face the module
+refuses) retries with the fallback set before the TS takes over. There is no "which fonts do you need" phase: the viewer's
+`_needs`/`_font`/`_provide` loop answers canvas MEASUREMENTS of the screen, while the PDF writer measures with the font programs it is
+given (and embeds them), so one phase with bytes is both the TS's design and the module's. Each workbook font takes the given face of its
+family or of its metric-compatible substitute (Calibri → Carlito …), else the face of the same style (`PdfOptions.fonts`).
+
+### The live session
+
+The TS exports its in-memory model: `exportData(kind)` calls `this.el.saveXlsx()` (the edited, unsaved state serialized in memory, never
+written to a file) and hands those bytes to the exporters, which read them again. With `engine="rust"` `saveXlsx()` is already the editor
+session's surgical save (C5b), so the Rust path exports exactly the live session too: the session's bytes go to `uo-sheet-export.wasm`
+(the modules share no memory; the bytes are the interface, as SH6). Measured on giant-1m (wasm, Node 24, `tests/sheet_export_bench.mjs`:
+one edit, then the save; a fresh export instance per format; open + export; one run each):
+
+| | Save after one edit | CSV | ODS | SpreadsheetML | HTML | Markdown | PDF (converter grid) | PDF (Excel pagination) |
+|---|---|---|---|---|---|---|---|---|
+| wasm: export of the saved session, ms | 206 | 724 | 1,846 | 796 | 1,414 | 1,935 | 9,454 | 18,223 |
+| wasm: export of the file's own bytes, ms | — | 686 | 2,005 | 832 | 1,342 | 1,937 | 9,367 | 18,153 |
+| TS (Node, `js/bench-export.mjs`, record "Export (as built)"), ms | (TS save ≈ 1,081) | 1,882 | 3,480 | 1,247 | 2,149 | 2,059 | 16,802 | — |
+| native Rust (same record), ms | 164 | 558 | 975 | 452 | 675 | 894 | 4,229 | — |
+
+The save costs 206 ms per export (1 % of a PDF, 11–28 % of the text formats). A direct path (the export code inside the editor module,
+reading the session's `Book`) would save it and the export's own open, but would put the exporters, `uo-pptx`'s PDF interpreter and the
+PDF writer into the 2.28 MB-gzip editor module that every `engine="rust"` page downloads; not done. The Chromium test below checks that an
+unsaved edit reaches the export.
+
+### Sizes (`cargo build -p uo-wasm --no-default-features --features <f> --target wasm32-unknown-unknown --profile wasm`; gzip = Node zlib level 9)
+
+| Module | Raw B | gzip B | brotli B | sha256 |
+|---|---|---|---|---|
+| `uo-sheet-export.wasm` (`sheet-export`, new) | 4,387,551 | 1,606,802 | 1,165,314 | `50e73a96c86cb42c…0999511ae72c73` |
+| `uo-sheet.wasm` (`sheet`) | 3,877,631 | 1,400,011 | 1,025,580 | `96ced2143915a089…f2c3f64302d92`, **byte-identical** |
+| `uo-sheet-editor.wasm` (`sheet,sheet-edit`) | 6,825,347 | 2,376,037 | 1,659,983 | `4c3ebedf51ac8b40…20201fc301c39bf1e5a`, **byte-identical** |
+| `uo-xls.wasm` (`sheet-xls`) | 811,954 | 316,830 | 253,956 | `0aff2d19c3f708f9…a99978ee01dd9563ff86d`, **byte-identical** |
+
+(Byte-identical = the three built with HEAD's `Cargo.toml`/`lib.rs` before the change and again after it.) The repository ships the cargo
+output: there is no `wasm-opt` step in `build-pkg` or the publish workflow (SW-9); `wasm-opt -Oz` measured here for information: 3,917,001
+raw (−10.7 %), 1,556,161 gzip (−3.2 %), brotli +0.4 %. The module carries the reader, the grid model and the viewer's drawing emission
+(`view`, for the drawings on paper), `uo-charts`, `uo-dml-render`, `uo-pptx`'s PDF interpreter, `uo-pdf`, `uo-fonts` and `uo-image`; no
+calc, no session, no `.xls` converter.
+
+### Memory
+
+One fresh instance per export, dropped afterwards: the page keeps nothing of an export. Heap of the instance after open + export
+(`UO_SHEET_EXPORT_HEAVY=1`, trusted): giant-200k 23.5 MiB (CSV, HTML, Markdown, PDF) to 48.6 MiB (ODS); giant-1m 39.3 MiB (CSV,
+Markdown, PDF) to 389.5 MiB (ODS: the document is held whole, `uo-xlsx.md` "Export (as built)" Left 4). The reserve before the open
+(`EXPORT_RESERVE_MIN` 16 MiB + 8 × the input) covers every committed workbook tested (no `memory.grow` inside the call, asserted); the
+giants' ODS, SpreadsheetML and HTML still grow inside the call (fine everywhere but iOS 15.4, where the trap retry with a larger reserve
+applies, as `convertXls`).
+
+### Decisions (declared)
+
+| # | Decision |
+|---|---|
+| SX-1 | **The PDF paginates as Excel** (`Pagination::Excel`, the default of `uo_xlsx::export`): a declared change from the TS element, whose PDF is the converter's A4 grid. `configureExport({ pagination: 'converter' })` gives the TS's grid (the harness compares with it). Print uses the same PDF. |
+| SX-2 | **Excel's reading rules** (`SheetRules::default`): a malformed sheet (a `<c r>` naming another row, rows out of order) exports as Excel repairs it, as the Rust viewer and editor show it; the TS keeps the file order. `configureExport({ rules: 'ts-strict' })` for the harnesses. |
+| SX-3 | **The `.xlsx` bytes are the interface** (the edited session through its save; no export code in the editor module): "The live session". |
+| SX-4 | **A fresh instance per export**, the compiled module kept (SH6-2's pattern): the heap of a large export is not kept by the page. One handle may run several exports (the API and the tests do; an export never changes what the next writes); the component opens one per export. |
+| SX-5 | **Untrusted by default** in the browser (2^24-cell dense grid, 100,000 pages); the TS has no bound (it hangs or runs out of memory on a whole-sheet merge). |
+| SX-6 | **Text formats come back as strings** to the host (`exportData`'s contract, `host.exportFile`): the module's UTF-8, decoded; a download writes the module's bytes. |
+| SX-7 | **`now` from the host's local clock** in JS (wasm32 has no clock); `&F` = the element's file name, `&Z` = the folder of the host's path (desktop) or empty. |
+
+### Tests
+
+| Test | Result |
+|---|---|
+| `crates/uo-xlsx/tests/export_wasm_cases.rs` (native; `cargo test -p uo-xlsx --features export --test export_wasm_cases`): 65 workbooks (samples, the export traps and test-suite workbooks, x1/dr1/paint1, print-oracle and drawing cases) × the seven formats and both paginations, plus 21 option variants on four of them (delimiters, sheet index/name, missing sheets, the en `FormatLocale`, the HTML fragment, a converter margin with Liberation Sans, Letter as default paper, `maxPages` 1, trusted, no fonts, the TS rules, another `now`): the digest of `uo_xlsx::export` on a FRESH book per case = the committed `crates/uo-wasm/tests/parity/sheet-export-cases.tsv` (`UO_BLESS=1` writes it; first written here) | **540 cases** (31 refusals of 5 classes) |
+| `crates/uo-wasm/tests/sheet_export.test.mjs` (`sheet-export,count` build, `UO_SHEET_EXPORT_WASM`): every case through the module with ONE handle per workbook running all its cases, then in reverse order on a second handle; `demo.xlsx` × 7 formats against the C ABI's committed `sheet-export-native.tsv` (trusted, converter grid, Carlito); refusals (junk, empty, a `.xls`, an unknown format, a delimiter of 17 characters / 18 bytes, margins, no fonts, a non-TrueType font, 65 fonts; raw blobs: version, truncated, a trailing byte, empty, NaN/∞ `now`, pagination 7, index −2, a locale count past the blob; fractions, negatives and missing sheets; an aborted signal at open and at export; freed and null handles at every export); M4: after 3 warm rounds, 20 rounds of every format (both PDFs and a refusal) leave the live bytes exactly, 10,000 open/free + 200 refused opens back to the start, 2,000 handles collected by the finalizer; the reserve on demo, showcase and two drawing workbooks × 6 formats | **540/540 equal to native** (65 workbooks), reverse order 540/540, C ABI 7/7; 8/8 tests (+ 1 opt-in heavy) |
+| `crates/uo-wasm/tests/sheet_export_element.mjs` (the worktree element and its bar app on the fake DOM, `engine="ts"` × `engine="rust"`, 3 scripts × pt-BR/en-US, exported after loading and after the edits, never saved; the bar's own fonts served from the repository's open fonts): CSV, TSV, HTML, Markdown, SpreadsheetML byte-exact, ODS entry by entry, the PDF (converter grid) in `export_parity`'s canonical form; the default PDF (Excel pagination) from the module and different from the TS's; an injected instantiation failure falls back to the TS with the TS's bytes | **97/97** (84 kind × moment comparisons equal, 12 Excel-paginated PDFs, the fallback), 0 fall-backs; fonts: Carlito, Liberation Sans |
+| `crates/uo-wasm/tests/sheet_export_browser.mjs` (headless Chromium 1248 on the PUBLISHED package `sheet/packages/sheet/publish`, over HTTP): the element resolves `chunks/uo-sheet.wasm`, `uo-sheet-editor.wasm` and `uo-sheet-export.wasm` relative to its module; `exportWithRust` of demo.xlsx = the native digests (CSV, TSV, ODS, SpreadsheetML, HTML, Markdown), a PDF; an unsaved edit reaches the CSV; `engine="ts"` is not routed; the export module fetched once | **6/6**, PDF, live edit, not routed, 1 fetch |
+| `crates/uo-wasm/tests/sheet_export_bench.mjs` | "The live session" |
+
+Unchanged and green after the change: `sheet_api` on the viewer (4 + 1 skipped) and editor (5) modules, `sheet_edit` 8/8, `sheet_route`
+5/5, `sheet_xls` 4/4, `sheet_edit_element.mjs` 491/491 + Excel rules 12/12, the sheet package's vitest 117/117 (13 files, run from the
+worktree with a path-mapped config over the main checkout's tools), its `tsc` (only the 6 unresolved `@universal-office/converter` imports
+of the path-mapped config) and the engine glue's strict `tsc` (only C4b's 6 `SheetBook` errors).
+
+### Packaging (checked)
+
+`UO_TOOLS_ROOT=<a checkout with node_modules> UO_SHEET_WASM=… UO_SHEET_EDITOR_WASM=… UO_XLS_WASM=… UO_SHEET_EXPORT_WASM=…
+UO_REQUIRE_ENGINE_WASM=1 node tools/build-pkg.mjs sheet` → `sheet/packages/sheet/publish/` (gitignored): `chunks/uo-sheet.wasm`,
+`uo-sheet-editor.wasm`, `uo-xls.wasm`, `uo-sheet-export.wasm` (byte-equal to the builds), `licenses/uo-sheet-wasm/` with the four
+artifacts' notices, the rust-engine chunk holding the four `new URL("uo-…wasm", import.meta.url)` (the chunk and the modules are both in
+`chunks/`, the Write/Slides pattern), phase 0 intact (`index.js` imports no engine code statically). `npm pack --dry-run`: 54 files,
+6.74 MB packed, 19.2 MB unpacked. This worktree has no `node_modules` and the main checkout's tools lack `converter/node_modules/pdfjs-dist`
+(the earlier stop of SH3/SH6), so `UO_TOOLS_ROOT` pointed at the frozen TS worktree (read only). Never published.
+
+### Left
+
+1. The publish workflow (`.github/workflows/publish-packages.yml`) builds only the Write modules: the four Sheet modules (and the Slides
+   ones) must be added before `@universal-office/sheet` ships with `UO_REQUIRE_ENGINE_WASM=1`.
+2. Real Safari/iOS and WebKit runs of the export path (Chromium only here).
+3. Cancellation inside an export (needs a polling hook in `uo_xlsx::export`; the C ABI has the same limit).
+4. A `.xls` given directly to the module (the component never does; the C ABI accepts one).
+5. Streaming the giants' ODS/SpreadsheetML (389.5 MiB heap for giant-1m's ODS): `uo-xlsx.md` "Export (as built)" Left 4.
+6. The Excel-paginated PDF of giant-1m takes 18 s in wasm (2× the converter grid): "Print pagination" Left 7.
+
+### Process metrics
+
+One agent (Opus 5.5): reading the records and the TS/JS flow ≈ 25 min; the module, the binding and the native case list ≈ 35 min (the first
+wasm run: 540/540 equal); the engine glue and the element ≈ 25 min (one rework: the element harness found the x1 workbooks different — the
+module read them with Excel's rules while the harness's editors use the TS's: `rules` added to `configureExport`); packaging ≈ 15 min (the
+worktree's tools path stops on `pdfjs-dist`: `UO_TOOLS_ROOT` = the frozen worktree); the Chromium test, the suites and the record ≈ 1 h.

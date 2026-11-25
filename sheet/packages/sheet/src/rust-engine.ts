@@ -1,4 +1,4 @@
-import { openSheetWorkbook, convertXls, isCompoundFile, type LoadSheetOptions, type SheetBook } from '@universal-office/sheet-engine';
+import { openSheetWorkbook, convertXls, exportWorkbook, isCompoundFile, type LoadSheetOptions, type SheetBook, type SheetExportOptions } from '@universal-office/sheet-engine';
 import { loadSheetEditorModule, currentSheetEditorModule, type LoadSheetEditorOptions, type SheetEditBook } from '@universal-office/sheet-editor-engine';
 
 /**
@@ -16,6 +16,7 @@ import { loadSheetEditorModule, currentSheetEditorModule, type LoadSheetEditorOp
 const WASM_FILE = 'uo-sheet.wasm';
 const EDITOR_WASM_FILE = 'uo-sheet-editor.wasm';
 const XLS_WASM_FILE = 'uo-xls.wasm';
+const EXPORT_WASM_FILE = 'uo-sheet-export.wasm';
 
 function withDefaults(s: LoadSheetOptions | undefined): LoadSheetOptions {
   return {
@@ -23,6 +24,7 @@ function withDefaults(s: LoadSheetOptions | undefined): LoadSheetOptions {
     wasm: s?.wasm ?? new URL(WASM_FILE, import.meta.url),
     calcWasm: s?.calcWasm ?? new URL(EDITOR_WASM_FILE, import.meta.url),
     xlsWasm: s?.xlsWasm ?? new URL(XLS_WASM_FILE, import.meta.url),
+    exportWasm: s?.exportWasm ?? new URL(EXPORT_WASM_FILE, import.meta.url),
   };
 }
 
@@ -55,4 +57,21 @@ export async function preloadSheetEditor(source: LoadSheetEditorOptions | undefi
 /** The workbook in the editor module (`locale` = the `formula-locale`), or null while the module is not instantiated. */
 export function openSheetEditor(bytes: Uint8Array, locale: string): SheetEditBook | null {
   return currentSheetEditorModule()?.open(bytes, { locale, seed: (Math.random() * 0xffffffff) >>> 0 || 1 }) ?? null;
+}
+
+// ───────────────────────── exporters ─────────────────────────
+// With `engine="rust"` File > Download and Print export with `uo-sheet-export.wasm` (fetched on the first export, a fresh instance per
+// export): the bytes are what `saveXlsx()` returns, so the edited session is exported as it is now, as the TS does. The TS exporters
+// stay the fallback.
+
+export type { SheetExportOptions };
+
+/** The format names of the module by the component's export kinds. */
+const EXPORT_FORMAT: Record<string, string> = { pdf: 'pdf', ods: 'ods', csv: 'csv', tsv: 'tsv', html: 'html', md: 'markdown', xml: 'xml2003' };
+
+/** One export of `xlsx` (`kind`: the component's export kind); rejects on any error (the caller then exports with the TS). */
+export function exportXlsx(xlsx: Uint8Array, kind: string, o: SheetExportOptions, source: LoadSheetOptions | undefined): Promise<Uint8Array> {
+  const format = EXPORT_FORMAT[kind];
+  if (!format) return Promise.reject(new Error(`export: unknown kind ${kind}`));
+  return exportWorkbook(xlsx, format, o, withDefaults(source));
 }

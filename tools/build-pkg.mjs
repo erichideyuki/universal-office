@@ -459,6 +459,7 @@ export function shipSheetWasm(id, dist) {
     { name: 'uo-sheet.wasm', env: 'UO_SHEET_WASM', feature: 'sheet', artifact: 'wasm-sheet', needs: 'uo_sheet_open', never: 'uo_sheet_edit_open' },
     { name: 'uo-sheet-editor.wasm', env: 'UO_SHEET_EDITOR_WASM', feature: 'sheet,sheet-edit', artifact: 'wasm-sheet-editor', needs: 'uo_sheet_edit_open', never: 'uo_xls_convert' },
     { name: 'uo-xls.wasm', env: 'UO_XLS_WASM', feature: 'sheet-xls', artifact: 'wasm-xls', needs: 'uo_xls_convert', never: 'uo_sheet_open' },
+    { name: 'uo-sheet-export.wasm', env: 'UO_SHEET_EXPORT_WASM', feature: 'sheet-export', artifact: 'wasm-sheet-export', needs: 'uo_sheet_export_open', never: 'uo_sheet_open' },
   ];
   let shipped = false;
   for (const m of MODULES) {

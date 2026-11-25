@@ -3327,8 +3327,9 @@ at 70.6/417 MiB. One vitest run overlapped the giant-1m rows for a few seconds.)
 
 `uo-sheet.wasm` (`cargo build -p uo-wasm --features sheet --target wasm32-unknown-unknown --profile wasm`) built before the
 change (the manifests and `lib.rs` of HEAD) and after: identical bytes, 3,877,631 B raw, 1,384,823 B gzip -9, sha256
-`96ced214…3c64302d92`. The default `uo-xlsx` build (the grid-xlsx writer) does not compile the module. A wasm exposure
-(`sheet-export` feature of `uo-wasm`, a separate module) is not built: "Left".
+`96ced214…3c64302d92`. The default `uo-xlsx` build (the grid-xlsx writer) does not compile the module. The wasm exposure is
+its own module since: `uo-sheet-export.wasm` (`uo-wasm` feature `sheet-export`), record `uo-bindings.md` "Sheet export in the
+browser (as built)".
 
 ### Bindings
 
@@ -3350,14 +3351,17 @@ src/calc.rs, fuzz_targets/xlsx_export.rs}`; `docs/modules/{uo-xlsx,uo-bindings}.
 
 1. ~~Excel's print layout for the PDF~~: built and measured, section "Print pagination — Excel measured (as built)" (the
    default of `to_pdf`; this section's PDF is `Pagination::Converter`).
-2. **Wasm exposure** of the exporters (`uo-wasm` feature `sheet-export`, a lazily loaded module like `uo-xls.wasm`, bytes in
-   → bytes out): not built.
+2. ~~Wasm exposure of the exporters~~: built, `uo-sheet-export.wasm` (`uo-wasm` feature `sheet-export`, lazily loaded by
+   `<universal-sheet engine="rust">` on the first export, 1.61 MB gzip; 540 cases byte-equal to this module's native output;
+   `uo-bindings.md` "Sheet export in the browser (as built)").
 3. **Locale of the booleans and of the HTML `lang`**: `VERDADEIRO`/`FALSO` and `lang="pt-BR"` whatever `locale` (as the
    TS); Excel writes the booleans of its UI language. Measure Excel's `SaveAs` xlCSV/xlCSVUTF8 under en-US before changing.
 4. **Streaming ODS/SpreadsheetML**: the document is held whole once (212 MiB for giant-1m ODS); the head is known only after
    the body, so streaming needs a first pass for the automatic styles.
-5. **Export of an edited session** without saving first (the C# facade exports bytes: `XlsxWorkbook.Save()` then
-   `XlsxExport`).
+5. **Export of an edited session** without saving first: in the browser ~~done~~ as the TS does it — the element exports
+   `saveXlsx()`, which with `engine="rust"` is the editor session's in-memory save (206 ms on giant-1m), and the export module
+   reads those bytes (`uo-bindings.md` "Sheet export in the browser", "The live session"; a direct session → exporter path inside
+   one module was not built). The C# facade likewise exports bytes (`XlsxWorkbook.Save()` then `XlsxExport`).
 6. The PDF allocates 1.8 GB over giant-1m (peak 49 MB): a `GridRow` and its texts per page row; reuse the buffers if it
    matters.
 
@@ -3532,7 +3536,8 @@ tools/build-print-oracle.py <excel jsonl>… -- <geom jsonl>…`; the Rust side 
    fonts; Excel's ±0.5-dot column fraction.
 7. **Speed**: giant-200k is 2× the converter (one formatting pass per column band of a row; keeping the formatted row
    across the bands would remove it).
-8. **Wasm exposure** of the exporters (unchanged from "Export (as built)").
+8. ~~Wasm exposure of the exporters~~: `uo-sheet-export.wasm`, the Excel pagination is the browser's default PDF
+   (`uo-bindings.md` "Sheet export in the browser (as built)"; giant-1m takes 18 s there).
 
 ### Process metrics
 
