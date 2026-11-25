@@ -36,9 +36,22 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 const dig = (s) => { const b = Buffer.from(s, 'utf8'); return `${b.length}:${sha(b).slice(0, 32)}`; };
 
 /** The bytes of a capture key (committed groups, the local big groups, the samples). */
+// SH6: a `.xls` of `sheet-viewport-xls.capture` goes through the converter module first (`uo-xls.wasm`, `--xls-wasm`; default
+// core/target/pkg-wasm/uo-xls.wasm): the Rust viewer then reads the `.xlsx` it writes, as `<universal-sheet engine="rust">` does
+const xlsWasm = a.opt('--xls-wasm', join(C.coreDir, 'target', 'pkg-wasm', 'uo-xls.wasm'));
+let xlsConv = null;
+async function xlsToXlsx(bytes) {
+  if (!xlsConv) {
+    const { bindSheetXls } = await import('../../uo-wasm/js/sheet.mjs');
+    xlsConv = bindSheetXls((await WebAssembly.instantiate(readFileSync(xlsWasm), {})).instance.exports);
+  }
+  return xlsConv.convert(bytes);
+}
+
 function bytesOf(key) {
   const m = /^gen\/([^/]+)\/(\d+)$/.exec(key);
   if (key.startsWith('samples/')) return C.readSample(key.slice('samples/'.length));
+  if (key.startsWith('xls/')) return xlsToXlsx(new Uint8Array(readFileSync(join(C.capturesDir, 'workbooks', 'xls', key.slice(4)))));
   if (!m) return null;
   const [, g, n] = m;
   const committed = join(C.capturesDir, 'workbooks', g, `${g}-${n}.xlsx`);
@@ -99,7 +112,7 @@ for (const [key, facets] of cap.records) {
   if (facets.get('open') !== 'ok') continue;
   const hasDrawings = [...facets].some(([f, v]) => f.startsWith('dc') && false) || [...facets].some(([f, v]) => f.startsWith('d') && !f.startsWith('dc') && v !== dig([...Array(Number(facets.get('dc' + f.slice(1)) ?? 0))].map(() => '#call').join('\n')));
   if (!hasDrawings && !all) continue;
-  const bytes = bytesOf(key);
+  const bytes = await bytesOf(key);
   if (!bytes) { stats.missing++; console.log(`missing  ${key}`); continue; }
   stats.workbooks++;
   const book = join(tmp, `${key.replace(/[\\/]/g, '_')}.xlsx`);

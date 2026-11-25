@@ -11,6 +11,7 @@
 use uo_xlsx::book::{Book, ReadLimits};
 use uo_xlsx::grid::cf::CfClock;
 use uo_xlsx::grid::{FontDesc, IdentityEnv, Measurer, ViewportRequest};
+use uo_xlsx::rules::SheetRules;
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
 #[path = "../tests/support/stub_measure.rs"]
@@ -52,7 +53,8 @@ fn main() {
         eprintln!("{}: {e}", a[1]);
         std::process::exit(2)
     });
-    let mut book = match Book::open(&raw, ReadLimits::default()) {
+    // the frozen TS's rules: the capture is the TS element's (the Excel rules move the cells of hostile files, SH1/SH7)
+    let mut book = match Book::open_with_rules(&raw, ReadLimits::default(), SheetRules::ts_strict()) {
         Ok(b) => b,
         Err(e) => {
             eprintln!("open: {e:?}");

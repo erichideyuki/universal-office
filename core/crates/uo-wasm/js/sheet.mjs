@@ -12,7 +12,7 @@
 
 import { bindRender } from './render.mjs';
 
-export const STATUS = { 0: 'ok', 1: 'none', 3: 'the workbook could not be read', 5: 'invalid argument', 6: 'no such sheet', 10: 'the list did not encode', 11: 'null handle', 12: 'measurements needed' };
+export const STATUS = { 0: 'ok', 1: 'none', 3: 'the workbook could not be read', 4: 'the workbook is password-protected', 5: 'invalid argument', 6: 'no such sheet', 10: 'the list did not encode', 7: 'a bound of the conversion was reached', 11: 'null handle', 12: 'measurements needed', 14: 'the calc module is not available', 15: 'the sheet needs the calc module' };
 
 /** An error of a Sheet export: `status` (the table above) and the module's message. */
 export class SheetError extends Error {
@@ -233,8 +233,23 @@ export function bindSheet(w) {
     extent() { const b = take(w.uo_sheet_extent(this.#live())); if (b.status !== 0) return null; const d = dv(b.data); return { width: d.getFloat64(0, true), height: d.getFloat64(8, true) }; }
     /** The hyperlink target of a cell (http, https, mailto, tel; `#ref` inside the workbook) or null. */
     linkAt(sheet, col, row) { const b = take(w.uo_sheet_link_at(this.#live(), sheet, col, row)); return b.status === 0 ? dec.decode(b.data) : null; }
+    /** `{ mode: 'none' | 'partial' | 'full', calc }` of the open-recalc (loads every sheet): `calc` = the recalculation can change
+     * what the file shows (a formula exists), so a module with the calc must open the workbook before its first frame (SH3). */
+    #plan() {
+      const b = take(w.uo_sheet_recalc_plan(this.#live()));
+      if (b.status !== 0) throw new SheetError(b.status, 'recalc plan');
+      return { mode: ['none', 'partial', 'full'][b.data[0]] ?? 'none', calc: b.data[1] === 1 };
+    }
     /** The open-recalc plan: 'none' | 'partial' | 'full'. */
-    recalcPlan() { const b = take(w.uo_sheet_recalc_plan(this.#live())); return ['none', 'partial', 'full'][b.data[0]] ?? 'none'; }
+    recalcPlan() { return this.#plan().mode; }
+    /** Whether the workbook needs the calc before its first frame (the plan is not `none` and a formula exists). */
+    needsCalc() { return this.#plan().calc; }
+    /** Whether sheet `index` shows its final values without the calc, reading only that sheet (false: `needsCalc` decides). */
+    sheetFinal(index) {
+      const b = take(w.uo_sheet_sheet_final(this.#live(), index));
+      if (b.status !== 0) throw new SheetError(b.status, 'sheet final');
+      return b.data[0] === 1;
+    }
   }
 
   return {
@@ -247,5 +262,54 @@ export function bindSheet(w) {
       return new Book(ptr);
     },
     liveBytes: () => (w.uo_sheet_live_bytes ? Number(w.uo_sheet_live_bytes()) : 0),
+  };
+}
+
+/**
+ * The heap reserved before a `.xls` conversion (bytes): `XLS_RESERVE_MIN + XLS_RESERVE_PER_BYTE * input`, times `scale` (the
+ * pattern of `pptReserveBytes`, iOS 15.4's trap on `memory.grow` inside a call). Measured over the committed `.xls` and the 9.4 MiB
+ * benchmark workbook (fresh instance; record uo-xlsx.md "SH3/SH6 — as built"): the input, its stream, the cell arena, the sheet XML
+ * as it grows, the parts and the stored zip — the heap reached 12.6 times the input on the benchmark workbook (124.6 MB for 9.9 MB),
+ * under 1 MiB over the minimum on the small ones.
+ */
+export const XLS_RESERVE_MIN = 8 << 20;
+export const XLS_RESERVE_PER_BYTE = 14;
+/** the cap of one reservation (a larger workbook grows the rest during the call) */
+export const XLS_RESERVE_MAX = 512 << 20;
+export const xlsReserveBytes = (len, scale = 1) => Math.min(XLS_RESERVE_MAX, Math.ceil(scale * (XLS_RESERVE_MIN + XLS_RESERVE_PER_BYTE * len)));
+
+/** The signature of a Compound File (`D0 CF 11 E0 A1 B1 1A E1`): a `.xls` (or another legacy Office file). */
+export function isCompoundFile(bytes) {
+  const sig = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1];
+  return bytes.length >= 8 && sig.every((b, i) => bytes[i] === b);
+}
+
+/**
+ * The `.xls` converter module (`uo-xls.wasm`, feature `sheet-xls`; decision SH6): `convert(xlsBytes)` -> the `.xlsx` bytes (the
+ * parts of the C2 converter, stored). Throws `SheetError` (3 not a workbook, 4 password-protected, 7 a bound). The heap is
+ * reserved first (`xlsReserveBytes`); `lastGrew()` says whether the conversion still grew memory.
+ */
+export function bindSheetXls(w) {
+  const r = bindRender(w);
+  const { Buf, put } = r;
+  let grew = false;
+  const reserve = (n) => {
+    try { w.uo_free_bytes(w.uo_alloc_bytes(n), n); } catch { /* no reserve */ }
+  };
+  return {
+    convert(bytes, opts) {
+      reserve(xlsReserveBytes(bytes.length, opts?.reserveScale ?? 1));
+      const p = bytes.length === 0 ? 0 : put(bytes);
+      const before = w.memory.buffer.byteLength;
+      const ptr = w.uo_xls_convert(p, bytes.length);
+      grew = w.memory.buffer.byteLength !== before;
+      const { status, data } = new Buf(ptr).take();
+      if (status !== 0) throw new SheetError(status, 'xls convert', dec.decode(data));
+      return data;
+    },
+    lastGrew: () => grew,
+    memoryBytes: () => w.memory.buffer.byteLength,
+    /** the live bytes of the module's allocator (the `count` build), or null */
+    liveBytes: () => (w.uo_xls_live_bytes ? Number(w.uo_xls_live_bytes()) : null),
   };
 }

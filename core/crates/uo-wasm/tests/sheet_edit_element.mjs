@@ -156,7 +156,8 @@ const dom = domMod.installFakeDom();
 dom.customElements.define('u-ripple', class extends globalThis.HTMLElement {});
 const mod = await import(pathToFileURL(b.sheet).href);
 const wasm = new Uint8Array(readFileSync(wasmPath));
-mod.UniversalSheetElement.configureEngine({ wasm });
+// the editor module is also the calc module of the viewer path (SH3)
+mod.UniversalSheetElement.configureEngine({ wasm, calcWasm: wasm });
 mod.UniversalSheetElement.configureEditor({ wasm, rules: 'ts-strict' });
 const quiet = (f) => { const w = console.warn, e = console.error; const msgs = []; console.warn = console.error = (...a) => msgs.push(a.map(String).join(' ')); try { return [f(), msgs]; } finally { console.warn = w; console.error = e; } };
 const readWb = (wb) => new Uint8Array(readFileSync(wb.startsWith('x1/') ? join(core, `crates/uo-xlsx/tests/captures/workbooks/x1/x1-${wb.slice(3)}.xlsx`) : join(root, 'sheet/samples', wb.slice(8))));

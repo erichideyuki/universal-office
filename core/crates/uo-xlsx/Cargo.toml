@@ -110,3 +110,8 @@ required-features = ["view"]
 [[example]]
 name = "edit_bench"
 required-features = ["edit"]
+
+# full recalculation of whole workbooks through the session (the Rust side of the Excel reference for SH4)
+[[example]]
+name = "recalc_bench"
+required-features = ["edit"]

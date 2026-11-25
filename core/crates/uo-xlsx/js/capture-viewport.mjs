@@ -8,6 +8,7 @@
 //   node core/crates/uo-xlsx/js/capture-viewport.mjs                 # -> tests/captures/sheet-viewport.capture
 //   node core/crates/uo-xlsx/js/capture-viewport.mjs --lines <dir>   # also every canonical line (gz per workbook) for diagnosis
 //   node core/crates/uo-xlsx/js/capture-viewport.mjs --big           # local: x1-big (400) + paint-big + cf1 -> core/target/sheet-cap/viewport-big.capture
+//   node core/crates/uo-xlsx/js/capture-viewport.mjs --xls           # the committed .xls -> tests/captures/sheet-viewport-xls.capture (SH6)
 //
 // Facets per workbook key: `v<i>@<k>` digest of the canonical lines of sheet i (view index) at state k, `n<i>@<k>` their count.
 //
@@ -42,8 +43,12 @@ globalThis.Date = class FixedDate extends RealDate {
 const a = C.args();
 const root = C.tsRoot(a);
 const BIG = a.flag('--big');
+// SH6 (record "SH3/SH6 — as built"): the committed `.xls` workbooks, which the frozen element converts in `loadXlsx` (its TS
+// converter), into their own capture (`sheet-viewport-xls.capture`; keys `xls/<file>`), replayed by `viewport_parity`'s
+// `ci_viewport_xls` through `uo_xlsx::xls::convert`
+const XLS = a.flag('--xls');
 const LINES_DIR = a.opt('--lines', undefined);
-const outPath = a.opt('--out', BIG ? join(C.bigDir, 'viewport-big.capture') : join(C.capturesDir, 'sheet-viewport.capture'));
+const outPath = a.opt('--out', BIG ? join(C.bigDir, 'viewport-big.capture') : XLS ? join(C.capturesDir, 'sheet-viewport-xls.capture') : join(C.capturesDir, 'sheet-viewport.capture'));
 
 const h = buildHarness(root, join(C.coreDir, 'target', 'sheet-cap', 'harness'));
 const domMod = await import(pathToFileURL(h.dom).href);
@@ -343,7 +348,11 @@ function viewFacets(key, bytes) {
 }
 
 const t0 = performance.now();
-if (!BIG) {
+if (XLS) {
+  const { readdirSync } = await import('node:fs');
+  const xd = join(C.capturesDir, 'workbooks', 'xls');
+  for (const f of readdirSync(xd).filter((n) => n.endsWith('.xls')).sort()) { const key = `xls/${f}`; viewFacets(key, new Uint8Array(readFileSync(join(xd, f)))); results.push(key); }
+} else if (!BIG) {
   for (let i = 0; i < GROUPS.x1.count; i++) { const key = groupKey('x1', i); viewFacets(key, new Uint8Array(readFileSync(join(C.capturesDir, 'workbooks', 'x1', workbookFile('x1', i))))); results.push(key); }
   for (let i = 0; i < PAINT_GROUPS.paint1.count; i++) { const key = paintKey('paint1', i); viewFacets(key, new Uint8Array(buildPaintWorkbook('paint1', i).bytes)); results.push(key); }
   for (let i = 0; i < CF_GROUPS.cf1.count; i++) { const key = cfKey('cf1', i); viewFacets(key, new Uint8Array(readFileSync(join(C.capturesDir, 'workbooks', 'cf1', cfFile('cf1', i))))); results.push(key); }

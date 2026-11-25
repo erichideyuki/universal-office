@@ -497,10 +497,13 @@ drawing objects, history bytes. Fuzz: `xlsx_read` (built in C1a, `core/fuzz/src/
   showing the file's values until the calc module arrives is acceptable (the TS recalculates before the first paint).
   **Excel (2026-11-24)**: with automatic calculation the open returns after the recalculation (cached values never exposed); only
   with manual calculation set before the open does Excel show the file's values: "Excel oracle for the M3/M5 questions" (SH3).
+  **Resolved (2026-11-24)**: decided by the maintainer (no stale frame in automatic mode; manual shows the file's values; the
+  no-recalc path not slower), options measured and built: "SH3/SH6 — as built" (option c with the editor module as the calc module).
 - SH5: the history byte cap (64 MiB wasm32 / 256 MiB native, oldest steps dropped) on top of the 100 steps — accept?
   **Excel (2026-11-24)**: 100 levels (registry default, `UndoHistory` absent); nothing else is observable through COM (automation never
   enters the undo stack): "Excel oracle for the M3/M5 questions" (SH5).
 - SH6: `uo-xls.wasm` as a separate lazily loaded instance (the same question as Slides' SP4) — accept?
+  **Resolved (2026-11-24)**: approved by the maintainer and built: "SH3/SH6 — as built" (`uo-xls.wasm`, 314 KB gzip).
 
 
 ---
@@ -2167,6 +2170,10 @@ insert/delete, macros) and any memory cap cannot be measured without driving the
 the oracle rules). The 100 steps match the TS and the session; whether Excel caps by memory stays undocumented and unmeasured:
 SH5 (the byte cap) remains a maintainer decision.
 
+**Update (same day)**: ribbon commands through `CommandBars.ExecuteMso` DO record undo in an invisible instance, and the Standard
+bar's Undo control lists the steps: depth 100 confirmed, huge operations (up to 32.5M cells, ≈ 0.8 GB of history) kept without a
+cap or a warning — section "Excel as the reference for SH4/SH5".
+
 ### SH3 — cached values before the recalculation (mode `sh3`)
 
 `sh3-fullcalc` (`fullCalcOnLoad`), `sh3-oldcalcid` (`calcId="124519"`), `sh3-current` (`calcId="191029"`): A1=1, B1 `=A1+1` cached
@@ -2337,3 +2344,455 @@ rules only change books with `*`/`?`/`~` in a Replace script or with cycles).
 | Stage | Agent | Wall time | Notes |
 |---|---|---|---|
 | Second pass: wildcards, cycles, element harness (measure, implement, tests, record) | Opus 5.5 | ≈ 46 min wall (20:19-21:05, `date`) | Excel runs as above (two PowerShell alias clashes, one rerun each; two runs to add cases the first results asked for). Rework: (1) the iteration-off freeze did not apply to session-entered formulas: they carry the `ARRAY` flag (dynamic), which a first version excluded; (2) a test summary filtered the new texts and suggested a wrong `*~*` reading — the `wildx` run settled it (Excel is consistent); (3) the multi-cell test's literal `*2` became a wildcard under the new default; (4) Bash heredocs halved backslashes in two edit scripts (scripts written with the file tool instead) |
+
+## Excel as the reference for SH4/SH5 (2026-11-24, Opus 5.5)
+
+The maintainer, before any optimization of the SH4 misses: "vamos comparar com o excel antes de investir em melhorar". Measured
+only (no product code changed): Excel 365 pt-BR 16.0 build 20625, 64-bit (`C:\Program Files\Microsoft Office\Root\Office16`),
+on the machine of every other record (i5-14600KF, 20 logical CPUs, 64 GB), through COM: invisible, alerts/events off, macros
+disabled, nothing brought forward, no clipboard (copies only with a `Destination`), no screen capture, `Quit` at the end, every
+run under `tools/parallel/word-lock.mjs` with the default `TMP`. Excel's `MultiThreadedCalculation` was automatic with 20
+threads; the "1 thread" columns set `Enabled = false` (Rust calculates on one thread) and the script restores the setting.
+
+Files: `tools/excel-perf.ps1` (modes `calc`, `edit`, `view`, `undo`; header = the command line), `examples/recalc_bench.rs` (the
+Rust side of `calc`: `Session::open` + `Session::recalculate`, the engine's full recalc, on the same files), results in
+`tests/oracle/excel-perf/` (`calc.jsonl`, `edit.jsonl`, `view.jsonl`, `undo.jsonl`, `rust-recalc.txt`, `rust-edit.txt`).
+Workbooks: the `gen-workbook.mjs` `CALC_CLASSES` files (`core/target/sheet-cap/bench/*.xlsx`), `sheet/samples/giant-{1m,200k}.xlsx`;
+the A3/A4d classes that exist only in memory (`text-50k` of `benches/a3.rs` = `text-50k-ops` here, `text-fn-50k`, `regex-5k`)
+are built cell for cell through COM. Times: `[Diagnostics.Stopwatch]` around the COM call, 1 warm-up + 7 runs (5 for the edit
+operations), p50 (p95 where it matters); each Excel time includes one COM round trip, 0.5–0.8 ms p50 (`comCallMs`), so Excel
+numbers under ≈ 2 ms are COM-bound. Rust: native release, same day, `CARGO_TARGET_DIR=core/target/sheet-excel3`; TS = the
+records (frozen `ts-ref-092`, Node 24).
+
+```
+node tools/parallel/word-lock.mjs -- powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File core/crates/uo-xlsx/tools/excel-perf.ps1 -Mode calc|edit|view|undo -Out <scratch>
+cargo run -p uo-xlsx --features edit --release --example recalc_bench -- core/target/sheet-cap/bench/<class>.xlsx …
+cargo run -p uo-xlsx --features edit --release --example edit_bench -- sheet/samples/giant-1m.xlsx sheet/samples/giant-200k.xlsx core/target/sheet-cap/bench/calc-heavy-20000.xlsx
+cargo bench -p uo-calc --bench a4d
+```
+
+### SH4 — full recalculation (ms, p50; `Application.CalculateFull` × `Session::recalculate` / the engine benches)
+
+| Workload | Excel 20 thr | Excel 1 thr | TS | Rust native | Rust / Excel 1 thr | Rust / Excel 20 thr |
+|---|---|---|---|---|---|---|
+| chain-100k (file) | 4.04 | 3.95 | 72.7 | 21.3 (session; engine 17.5) | **5.4** | 5.3 |
+| sum-ranges-100k (file) | 5.53 | 37.7 | 199 | 40.7 | 1.08 | 7.4 |
+| lookup-10k×10k (file) | 45.0 (p95 134) | 12.3 | 93.7 | 3.89 | **0.32** | 0.09 |
+| volatile-10k (file) | 2.76 | 2.36 | 18.4 | 4.33 | 1.8 | 1.6 |
+| calc-heavy-20000 (file) | 89.8 | 98.2 (min 53) | 677 | 316 | **3.2** | 3.5 |
+| shared-1m (file) | 17.5 | 35.6 | 1,390 | 202 (session; engine 167) | **5.7** | 11.5 |
+| **text-ts-50k** = `text-50k.xlsx` (UPPER, LEN&"x", SUBSTITUTE, TEXT, LEFT&RIGHT) | 12.8 | 21.3 | 72.8 | 40.5 (engine, a4d); 45.1 (session) | **1.9** | 3.2 |
+| **text-50k-ops** (`A{i}&"x"&i`, A3) | 10.5 | 14.4 | 61.6 | 38.8–40.1 (A3 record) | **2.7** | 3.7 |
+| **text-fn-50k** (A4d) | 12.6 | 22.8 | 66.7 | 38.6 | **1.7** | 3.1 |
+| **regex-5k** (A4d; REGEX* exist in this Excel build) | 11.6 | 17.3 | 6.93 | 7.15 | **0.41** | 0.62 |
+| cycles-iterate (file) | 1.9 | 1.6 | 42.0 | 1.06 | — | — |
+| dynamic-1k (file) | — | — | 9.8 | 0.19 | — | — |
+
+Not comparable: `cycles-iterate` shows `#VALOR!` in every cell in Excel (also with `Iteration` on, 100/0.001; not investigated:
+the timing is of an error sheet); `dynamic-1k` is refused by Excel's strict open (its spill formulas sit in `<c r="E1">` inside
+`<row r="2">` etc. — the SH1 repair case: Excel would drop them). Excel's open of the files (load + its recalc, no cached values):
+chain 415, sum-ranges 594, text-50k 359, calc-heavy 371, shared-1m 1,809 ms.
+
+### SH4 — editor operations (ms, p50; Excel default threads unless said)
+
+| Workload | Excel | TS | Rust native | Rust / Excel |
+|---|---|---|---|---|
+| open giant-1m / giant-200k / calc-heavy (Excel: `Workbooks.Open` read-only, load + recalc; Rust: session open = read, fit, open-recalc) | 422 / 163 / 378 | 2,491 / 400 / 2,602 | 195 / 56.7 / 452 | 0.46 / 0.35 / 1.19 |
+| entry at the head of the 20k chain (calc-heavy), with recalc | 86.2 (p95 98); 1 thr 28.3 (p95 32) | 2,232 | 9.5 (p95 13.7) | **0.34** of 1 thr |
+| entry, isolated cell / a formula (giant-1m) | 0.47 / 0.62 (= one COM call) | 0.043 | 0.003 / 0.006 | below COM resolution |
+| paste 100×100 giant-1m / giant-200k (Excel: `Range.Copy(Destination)`, records NO undo) | 85.7 / 62.0 | 378 / — | 37.7 / 36.8 (with undo) | 0.44 / 0.59 |
+| paste 30×30 calc-heavy | 88.8 | 3,624 | 4.2 | 0.05 |
+| Fill Down 10,000 giant-1m: ribbon (`ExecuteMso FillDown`, records undo) / its undo / `Range.FillDown` (COM, no undo) | 20.3 / 16.6 / 2.5 | 377 / 403 | 29.8 / 20.1 | **1.47** / 1.21 (ribbon) |
+| Fill Down 10,000 giant-200k (same three) | 19.4 / 18.6 / 1.9 | 1,229 | 25.1 / 13.8 | 1.30 / 0.74 |
+| Fill Down B1:B21 calc-heavy (dependents): ribbon / undo / COM; 1 thr: ribbon / undo / COM | 114 / 75 / 56; 89 / 45 / 61 | 25,180 / 23,403 | 268 / 257 | **3.0** / 5.7 (1 thr ribbon / undo) |
+| Fill Down AA1:AA1000 calc-heavy (isolated): ribbon / undo / COM | 55.5 / 51.8 / 2.0 (the ribbon path costs ≈ 50 ms by itself here) | 3,068 | 3.2 / 2.8 | 1.6 (COM) |
+| **Replace All, no hit** (`Cells.Replace`), giant-1m / **giant-200k** / **calc-heavy** | 507 / 109 / 108 (`Cells.Find` no hit: 492 / 107 / 107) | 2,397 / 214 / 620 | 705 / 139 / 117 | **1.39 / 1.28 / 1.08** |
+| save giant-1m / giant-200k / calc-heavy (Excel `SaveCopyAs`) | 446 / 150 / 155 | 1,081 / — / — | 147 / 45 / 78 | 0.33 / 0.30 / 0.50 |
+
+### SH4 — the frame (giant-200k 1080p: emission 1.065 ms vs 1 ms, 81 KB allocated vs 64 KiB, message 51 KB vs 48 KiB)
+
+Excel's paint is not measurable without a visible window (oracle rules: no visible window, no screen capture). What was measured
+(`view`): the invisible instance's window is 1,904 × 927 pt (visible range `A1:AN61`, 2,440 cells); setting `Window.ScrollRow`
+costs **15.3 ms p50 (p95 57) on giant-200k and 12.2 ms on giant-1m with `ScreenUpdating` on**, 0.25–0.43 ms with it off — so
+Excel does lay out and draw the window on each scroll even when it is invisible, ≈ 12–15 ms per scrolled frame, a whole-pipeline
+number (layout + formatting + GDI drawing into the hidden window) where the Rust 1.065 ms is the display-list emission only (the
+canvas raster is the browser's). `Range.Text` per cell over a 54 × 30 block was 1.76 s vs 1.85 s for a trivial property over the
+same cells (COM round trips, ≈ 1 ms per call): Excel's per-cell formatting cost drowns in COM and is NOT measured. Allocation
+and message size have no Excel counterpart.
+
+### SH4 — recommendations per miss
+
+| Miss (budget against the TS) | Excel says | Recommendation |
+|---|---|---|
+| text-result formula write path, 0.54–0.65× TS (budget 0.5×) | Excel 1 thread is **1.7–2.7× faster** than Rust (≈ 0.3–0.45 µs per text formula vs Rust ≈ 0.75 µs); 20 threads 3.1–3.7× | **Excel clearly faster → target = Excel 1 thread × 1.0** (text-ts-50k ≤ 21 ms, text-fn-50k ≤ 23 ms, text-50k-ops ≤ 15 ms ≈ 0.5× of today's Rust; stricter than the TS budget). Same gap without text: chain-100k 5.4×, shared-1m 5.7×, calc-heavy 3.2× — the evaluator itself (A3: ≈ 100 ns per `A1+1`) is the larger lever: the stage-5 "flat instruction lists for hash-consed trees" item, then the string path. |
+| regex functions 1.0× TS (budget ≤ 1.0×) | Rust **0.41×** Excel 1 thread (0.62× of 20 threads) | **Rust ≤ Excel → accept** (no regex work). |
+| Replace All 0.70–0.71× TS (giant-200k, calc-heavy; budget 0.5×) | calc-heavy: Rust 117 vs Excel 108 (1.08×; Excel rules already took it from 443 to 117 = 0.19× TS); giant-200k 1.28×; giant-1m 1.39× | **calc-heavy: accept** (≈ Excel). **giant sheets: Excel moderately faster → target = Excel × 1.0** (giant-200k ≤ 110 ms, giant-1m ≤ 510 ms), low priority (both under a second, one shot per command). |
+| giant-200k frame: emission 1.065 ms (≤ 1 ms), 81 KB/frame (≤ 64 KiB), 51 KB message (≤ 48 KiB) | Excel's comparable cost is not measurable; its scroll-with-redraw of an invisible window is 12–15 ms per frame | **Accept as far as Excel can tell** (Rust's emission is 7% of a 60 fps frame); the allocation is memory churn (open item 1 of C4b: `format_value_parts` into caller buffers), not a speed gap with Excel — the maintainer's call whether the internal budgets stay. |
+
+Elsewhere the comparison favours Rust: chain-head entry (0.34× Excel 1 thread: the reverse index; Excel 20 threads is 3× slower
+than its own 1 thread here), lookups (0.32×), regex, open of the giant books (0.35–0.46×), paste (0.05–0.59×, and Excel's
+COM copy records no undo), save (0.30–0.50×). Excel wins on full recalc of simple formulas (above) and Fill Down (1.3–1.5×
+ribbon on 10,000 cells; 3× with 20,000 dependents, where Excel's recalc of the dependents is the difference). Multi-threading
+helps Excel only on independent formulas (sum-ranges 6.8×, shared-1m 2×) and hurts chains and lookups (lookup 3.7× slower with
+20 threads, chain-head entry 3×).
+
+### SH5 — Excel's undo on huge operations (mode `undo`)
+
+Measurable path found: **ribbon commands run through `Application.CommandBars.ExecuteMso` ("FillDown", "ClearAll",
+"SortAscendingExcel", "Undo") enter the undo stack in an invisible instance**, and the Standard bar's Undo control (id 128, type 6
+= split dropdown: `CommandBars("Standard").FindControl(, 128)`) lists the steps (`ListCount`, `List(i)`: "Preencher", "Limpar",
+"Classificar"); `GetEnabledMso("Undo")` says whether one is available. Observed:
+
+- **Depth**: registry `UndoHistory` absent; 130 ribbon fills → the list holds **100**, and exactly 100 undos are available.
+- **What enters / clears**: every COM write — `Range.Value2`, `Range.Formula`, `Range.Copy(Destination)`, `Range.Replace` — **empties
+  the whole stack** (not only "does not enter it"); `Calculate`, reads and `Select` leave it. So the undo of Replace All and of a
+  paste cannot be observed through COM (Replace has no ribbon command without its dialog; the clipboard paste is forbidden).
+- **Huge single operations are recorded and kept, the older steps too** (5 small steps before each): Fill Down 1M cells 111 ms
+  (undo 62), 4M 267 ms (undo 198), 16M 847–882 ms (undo 708–724), 32.5M (`A1:AE1048576`) 1,597 ms (undo 1,334); Clear All 1M
+  50 ms (undo 63), 16M 450 ms (undo 711); Sort ascending 1M random numbers 1,122 ms (undo 139). No message, no step dropped, every
+  undo restored the cells.
+- **Memory**: the undo of Clear All keeps ≈ **12–13 B per cleared number cell** (16M cells: +199 MB private bytes, −187 MB after the
+  undo). Accumulation: 64M constant cells, then 8 × Clear All of 8M cells → +97 MB per step, **≈ 780 MB of history over 11 steps,
+  none dropped**; undoing all 11 took 5.1 s. No memory cap was reached (the machine has 64 GB; nothing larger was tried).
+  The Rust history costs ≈ 125–135 B per cell (C5b: paste 100×100 → 1.2 MiB, Fill Down 10,000 → +1.3 MiB), ≈ 10× Excel's.
+- **The large-operation alert**: Excel's "Alert the user when a potentially time-consuming operation occurs" (Advanced options;
+  `Application.EnableLargeOperationAlert`, threshold `Application.LargeOperationCellThousandCount` = **33,554** thousand cells, the
+  default) is a **visible modal dialog even in an invisible instance with `DisplayAlerts = false`**: a ribbon Fill Down of
+  `A1:AF1048576` (33,554,432 cells) raised it on the user's screen during this pass; the maintainer answered OK with "don't show
+  again", so the option is now off on this machine (registry `HKCU\…\Excel\Options\AlertForLargeOperations = 0`, the COM property
+  `false`; recorded, not changed back — the maintainer's setting). That run's 11.5 s included the wait and was discarded; the
+  script now refuses any operation at or over the threshold (`fill-31m` replaces it). It is a **before-the-operation "this may take
+  a long time, continue?" prompt (OK/Cancel), not a "cannot undo" warning**; no "Excel cannot undo this action / continue without
+  undo" prompt appeared in any operation measured.
+- **Not measured**: Excel's behaviour at memory exhaustion (whether it then offers "continue without undo"), which operations clear
+  the stack through the UI (save, sheet insert/delete: their COM calls clear it anyway), the undo of Replace All and Paste.
+
+**Recommendations (SH5)**: keep 100 steps (= Excel). Excel has no observable byte cap (≈ 0.8 GB kept) — on native, raise the cap
+(e.g. 1 GiB) or drop it; on wasm keep a cap (the browser's memory, the iOS budget) but make it count for more: the cheapest lever is
+the entry size (≈ 130 B per cell vs Excel's ≈ 12 B: lanes instead of per-cell records), which at 64 MiB would hold ≈ 5M cells
+instead of ≈ 0.5M. Keep "the last entry stays even when alone over the cap" (Excel kept a 32.5M-cell step). No Excel precedent for
+a "cannot undo" warning when the cap drops old steps; if the product wants Excel's only large-operation UI, it is an optional
+confirmation before operations touching ≥ 33,554,000 cells (a host setting, off when the user ticks "don't show again").
+
+### Memory-worthy facts (for the orchestrator)
+
+- Excel's large-operation alert is a visible dialog despite `Visible = false` and `DisplayAlerts = false` (threshold 33,554K cells);
+  this machine now has it off (`AlertForLargeOperations = 0`, the maintainer's choice). Keep COM operations under the threshold.
+- `ExecuteMso` ribbon commands record undo in an invisible Excel; the Standard bar control 128 lists the steps; COM writes clear the
+  whole stack.
+- PowerShell: `if (…) { @(@(a, b)) } else { … }` as an expression unrolls a one-element array of arrays — assign inside the branches.
+
+### Process metrics
+
+| Stage | Agent | Wall time | Notes |
+|---|---|---|---|
+| Excel as the reference for SH4/SH5 (measure, record; no product code) | Opus 5.5 | ≈ 25 min wall (21:36-22:01, `date`) | Excel runs: two probes of the undo path, `undo` ×4 (the first with the 33.5M-cell fill that raised the visible alert; then the accumulation, then two re-runs below the threshold — one refused by a too-strict guard), `calc` ×2 (cycles re-run with iteration), `edit` ×3 (two PowerShell array-unrolling failures on the giant books' Fill Down), `view` ×1; Rust: one release build (1 min 9 s), `recalc_bench`, `edit_bench`, `cargo bench a4d`. Rework: (1) the visible alert (see SH5) — guard added, run discarded and re-measured; (2) the PowerShell unrolling; (3) a Bash heredoc halved backslashes in a patch script (rewritten with the file tool) |
+
+---
+
+## SH3/SH6 — as built (2026-11-24, Opus 5.5)
+
+The two Sheet items of T16 the maintainer decided, in the browser path `<universal-sheet engine="rust">`:
+
+- **SH3** (verbatim): "when the plan needs a recalc, the first frame the user sees must show recalculated values (honour the
+  workbook's `calcPr calcMode="manual"`: then show stored values, as Excel) … No intermediate frame with stale values in automatic
+  mode; the no-recalc path must not get slower." Options to measure: (a) the lazy calc module without painting until it recalculated,
+  (b) the calc back in `uo-sheet.wasm`, (c) a hybrid.
+- **SH6** (verbatim): "`.xls` in a separate lazily loaded `uo-xls.wasm`" — converts/opens `.xls` with `uo_xlsx`, loaded only when a
+  `.xls` is opened under `engine="rust"`, the TS fallback on any error.
+
+### Code map
+
+| Piece | Where |
+|---|---|
+| The exact plan in the viewer: every sheet loaded before the plan (C4b computed it on the active sheet only: a volatile or uncached formula on another sheet was missed), plus `calc` = the plan is not `none` and a formula exists (a full plan over a workbook without formulas calculates nothing: giant-1m/200k, data exports without `calcPr`) | `uo-wasm/src/sheet.rs` (`uo_sheet_recalc_plan` → `mode u8, calc u8`; `has_formula_cells`), `js/sheet.mjs` (`needsCalc`) |
+| The calc viewer skips the engine for a workbook without formulas (its open equals the viewer's: giant-1m 281 → 241 ms in Node) | `uo-wasm/src/sheet.rs` (`open_recalc`, feature `sheet-calc`) |
+| The editor module is a calc module: `sheet-edit` implies `sheet-calc`, so `uo-sheet-editor.wasm`'s viewer exports open with the open-recalc | `uo-wasm/Cargo.toml` |
+| Loader: compiled modules and instances cached by URL and shared with the editor loader (one download and one instance for the calc viewer and the editing session), streaming compile when the server says `application/wasm` | `uo-wasm/js/sheet-engine.ts` (`compileSheetWasm`, `instantiateSheetWasm`), `js/sheet-editor-engine.ts` |
+| The probe (`probeRecalc`): before any module, the zip's central directory, `xl/workbook.xml` (`<calcPr>`, `<fileVersion appName>`) and the first 256 KiB of each worksheet (a `<f>`) through `DecompressionStream('deflate-raw')` | `uo-wasm/js/sheet-engine.ts` |
+| The routing (`openSheetWorkbook`, `SheetRoute`): `probe` (default), `viewer-first`, `prefetch`, `calc-only` — the measured options | `uo-wasm/js/sheet-engine.ts` |
+| `.xls`: `uo-xls.wasm` (feature `sheet-xls` = `uo-xlsx/xls` + `uo-opc`, nothing of the viewer), `uo_xls_convert` → the `.xlsx` bytes (the C2 parts, stored); JS `bindSheetXls` (heap reserve, `lastGrew`), `convertXls` (compiled once, a fresh instance per conversion, trap retry) | `uo-wasm/src/sheet_xls.rs`, `js/sheet.mjs`, `js/sheet-engine.ts` |
+| Component: `.xls` converted once and the `.xlsx` given to the viewer and the editor; the book is set only when it can paint a correct frame (until then, or on any error, the TS engine paints); the editor module after the viewer's first frame (it no longer competes with the viewer's download); the default modules `uo-sheet.wasm`, `uo-sheet-editor.wasm` (the calc module), `uo-xls.wasm` | `sheet/packages/sheet/src/{rust-engine.ts, universal-sheet.ts, sheet-engine.d.ts}` |
+| Packaging: `shipSheetWasm` ships `chunks/uo-sheet.wasm`, `uo-sheet-editor.wasm`, `uo-xls.wasm` next to the Sheet engine chunk (content checks, notices under `licenses/uo-sheet-wasm/`); notices artifacts `wasm-sheet-editor` and `wasm-xls` replace `wasm-sheet-calc` (never shipped) | `tools/build-pkg.mjs`, `core/tools/licenses/gen-notices.mjs`, `core/licenses/` |
+| Harnesses | `uo-xlsx/js/bench-sh3.mjs` (the options in a browser over a throttled link), `js/browser-pixels.mjs --route`, `js/capture-viewport.mjs --xls` + `tests/viewport_parity.rs` `ci_viewport_xls`, `js/compare-drawings.mjs` (`.xls` keys through `uo-xls.wasm`), `uo-wasm/tests/{sheet_route,sheet_xls}.test.mjs` |
+
+### SH3 — the options measured
+
+`js/bench-sh3.mjs`: one page per run in a fresh browser context (no HTTP cache), the engine's JS served as is, the `.wasm` served
+**gzip -9** over a throttled link (one shared link: parallel downloads split the bandwidth; one round trip before the first byte: 20 ms
+at 50 Mbit/s, 40 ms at 10 Mbit/s) or unthrottled (`local`); the clock starts when the workbook's bytes are in memory and stops when
+the first `SheetBook.paint` of a CORRECT frame returned (`openSheetWorkbook` + activation + measurement + emission + painting on a
+1000 x 700 canvas). Bytes = the `.wasm` bytes downloaded (gzip), a speculative download included. Medians of 3 (local) and 2
+(throttled). Headless Chromium 1248 (`UO_PX_EXE`) and WebKit 2311 (Playwright) on the i5-14600KF.
+
+| Option | Route (`SheetRoute`) | Modules |
+|---|---|---|
+| a | `viewer-first`: open in the viewer, the exact plan, then the calc module | `uo-sheet.wasm`, then `uo-sheet-calc.wasm` (1.92 MiB gzip) |
+| a-prefetch | `prefetch`: a, with the calc module downloaded from the start | both, always |
+| b | `calc-only`: the calc in the only module | `uo-sheet-calc.wasm` for every workbook |
+| c | `probe`: the probe picks the module before any download (the viewer's plan behind it) | one of the two |
+| c-editor | c with `uo-sheet-editor.wasm` (2.19 MiB gzip) as the calc module | one of the two |
+
+Cells: first correct frame in ms (wasm MiB downloaded); **bold** = the best of the row. "needs calc" = the viewer's exact plan.
+
+**Chromium** (the first row of a run is cold: giant-1m local `a` 448 ms here, 268 ms in the quiet rerun below)
+
+| Workbook | Link | needs calc | a | a-prefetch | b | c | c-editor |
+|---|---|---|---|---|---|---|---|
+| giant-1m.xlsx | local | no | 448 (1.33) | 315 (3.28) | 303 (1.95) | **269** (1.33) | 270 (1.33) |
+| giant-200k.xlsx | local | no | 125 (1.33) | 149 (3.28) | 128 (1.95) | **118** (1.33) | 119 (1.33) |
+| calc-heavy-20000.xlsx | local | yes | 656 (3.28) | 640 (3.28) | 586 (1.95) | 551 (3.28) | **550** (3.56) |
+| shared-1m.xlsx | local | yes | 3532 (3.28) | 2645 (3.28) | 1757 (1.95) | **1616** (3.28) | 1725 (3.56) |
+| dynamic-1k.xlsx | local | yes | 84 (3.28) | 81 (3.28) | **58** (1.95) | 64 (3.28) | 68 (3.56) |
+| calc-heavy-60000.xls | local | yes | 988 (3.58) | 967 (3.58) | **704** (2.25) | 999 (3.58) | 989 (3.86) |
+| giant-1m.xlsx | 50 Mbit/s | no | 528 (1.33) | 743 (3.28) | 624 (1.95) | **514** (1.33) | 579 (1.33) |
+| giant-200k.xlsx | 50 Mbit/s | no | 363 (1.33) | 590 (3.28) | 455 (1.95) | **361** (1.33) | 364 (1.33) |
+| calc-heavy-20000.xlsx | 50 Mbit/s | yes | 1218 (3.28) | 1131 (3.28) | 896 (1.95) | **879** (1.95) | 934 (2.23) |
+| shared-1m.xlsx | 50 Mbit/s | yes | 3476 (3.28) | 3209 (3.28) | 1976 (1.95) | **1966** (1.95) | 2005 (2.23) |
+| dynamic-1k.xlsx | 50 Mbit/s | yes | 663 (3.28) | 620 (3.28) | 390 (1.95) | **387** (1.95) | 438 (2.23) |
+| calc-heavy-60000.xls | 50 Mbit/s | yes | 1652 (3.58) | 1497 (3.58) | **1118** (2.25) | 1650 (3.58) | 1736 (3.86) |
+| giant-1m.xlsx | 10 Mbit/s | no | **1408** (1.33) | 2548 (3.28) | 1967 (1.95) | 1424 (1.33) | 1415 (1.33) |
+| giant-200k.xlsx | 10 Mbit/s | no | 1271 (1.33) | 2386 (3.28) | 1802 (1.95) | **1265** (1.33) | 1276 (1.33) |
+| calc-heavy-20000.xlsx | 10 Mbit/s | yes | 3816 (3.28) | 3640 (3.28) | 2233 (1.95) | **2217** (1.95) | 2452 (2.23) |
+| shared-1m.xlsx | 10 Mbit/s | yes | 6589 (3.28) | 6213 (3.28) | **3526** (1.95) | 3541 (1.95) | 3952 (2.23) |
+| dynamic-1k.xlsx | 10 Mbit/s | yes | 2928 (3.28) | 2850 (3.28) | 1736 (1.95) | **1733** (1.95) | 1961 (2.23) |
+| calc-heavy-60000.xls | 10 Mbit/s | yes | 4469 (3.58) | 4160 (3.58) | **2679** (2.25) | 4493 (3.58) | 4747 (3.86) |
+| showcase.xlsx | local | no | **46** (1.33) | 51 (3.28) | 53 (1.95) | 47 (1.33) | 47 (1.33) |
+| sheets20.xlsx | local | no | 76 (1.33) | 89 (3.28) | 382 (1.95) | **75** (1.33) | 78 (1.33) |
+| e-charts.xls | local | no | 95 (1.63) | 96 (3.58) | 90 (2.25) | **83** (1.63) | 84 (1.63) |
+| showcase.xlsx | 50 Mbit/s | no | 297 (1.33) | 531 (3.28) | 388 (1.95) | 299 (1.33) | **293** (1.33) |
+| sheets20.xlsx | 50 Mbit/s | no | **316** (1.33) | 542 (3.28) | 724 (1.95) | 324 (1.33) | 329 (1.33) |
+| e-charts.xls | 50 Mbit/s | no | 425 (1.63) | 637 (3.58) | 518 (2.25) | **412** (1.63) | 421 (1.63) |
+| showcase.xlsx | 10 Mbit/s | no | 1191 (1.33) | 2307 (3.28) | 1725 (1.95) | 1202 (1.33) | **1190** (1.33) |
+| sheets20.xlsx | 10 Mbit/s | no | **1216** (1.33) | 2340 (3.28) | 2081 (1.95) | 1235 (1.33) | 1240 (1.33) |
+| e-charts.xls | 10 Mbit/s | no | 1539 (1.63) | 2652 (3.58) | 2076 (2.25) | **1530** (1.63) | 1543 (1.63) |
+
+**WebKit** (throttled rows: medians of 2, a single slow run remains in some, e.g. calc-heavy 10 Mbit/s `c`)
+
+| Workbook | Link | needs calc | a | a-prefetch | b | c | c-editor |
+|---|---|---|---|---|---|---|---|
+| giant-1m.xlsx | local | no | **459** (1.33) | 492 (3.28) | 472 (1.95) | 489 (1.33) | 481 (1.33) |
+| giant-200k.xlsx | local | no | 183 (1.33) | 230 (3.28) | 198 (1.95) | **180** (1.33) | 198 (1.33) |
+| calc-heavy-20000.xlsx | local | yes | 950 (3.28) | 776 (3.28) | **745** (1.95) | 877 (3.28) | 870 (3.56) |
+| dynamic-1k.xlsx | local | yes | 144 (3.28) | 129 (3.28) | **98** (1.95) | 115 (3.28) | 131 (3.56) |
+| calc-heavy-60000.xls | local | yes | 1870 (3.58) | 1283 (3.58) | **1235** (2.25) | 1841 (3.58) | 1860 (3.86) |
+| giant-1m.xlsx | 50 Mbit/s | no | 675 (1.33) | 908 (3.28) | 773 (1.95) | **658** (1.33) | 664 (1.33) |
+| giant-200k.xlsx | 50 Mbit/s | no | 403 (1.33) | 623 (3.28) | 499 (1.95) | **400** (1.33) | 405 (1.33) |
+| calc-heavy-20000.xlsx | 50 Mbit/s | yes | 1432 (3.28) | 1298 (3.28) | 1108 (1.95) | **1071** (1.95) | 1117 (2.23) |
+| dynamic-1k.xlsx | 50 Mbit/s | yes | 676 (3.28) | 629 (3.28) | **396** (1.95) | 441 (1.95) | 478 (2.23) |
+| calc-heavy-60000.xls | 50 Mbit/s | yes | 2456 (3.58) | 2454 (3.58) | **1588** (2.25) | 2586 (3.58) | 2492 (3.86) |
+| giant-1m.xlsx | 10 Mbit/s | no | 1576 (1.33) | 2778 (3.28) | 2177 (1.95) | **1560** (1.33) | 1565 (1.33) |
+| giant-200k.xlsx | 10 Mbit/s | no | **1296** (1.33) | 2415 (3.28) | 1830 (1.95) | 1308 (1.33) | 1301 (1.33) |
+| calc-heavy-20000.xlsx | 10 Mbit/s | yes | 4415 (3.28) | 4175 (3.28) | **2396** (1.95) | 3187 (1.95) | 2661 (2.23) |
+| dynamic-1k.xlsx | 10 Mbit/s | yes | 2958 (3.28) | 2868 (3.28) | **1740** (1.95) | 1765 (1.95) | 2008 (2.23) |
+| calc-heavy-60000.xls | 10 Mbit/s | yes | 5536 (3.58) | 5336 (3.58) | **3446** (2.25) | 5652 (3.58) | 5867 (3.86) |
+| shared-1m.xlsx | local | yes | 27612 (3.28) | - | **14036** (1.95) | - | 16443 (2.23) |
+| showcase.xlsx | local | no | **81** (1.33) | 134 (3.28) | 102 (1.95) | 82 (1.33) | **81** (1.33) |
+| sheets20.xlsx | local | no | 174 (1.33) | 775 (3.28) | 747 (1.95) | 174 (1.33) | **128** (1.33) |
+| e-charts.xls | local | no | **134** (1.63) | 168 (3.58) | 152 (2.25) | 137 (1.63) | 138 (1.63) |
+| showcase.xlsx | 50 Mbit/s | no | **301** (1.33) | 525 (3.28) | 400 (1.95) | 304 (1.33) | **301** (1.33) |
+| sheets20.xlsx | 50 Mbit/s | no | **347** (1.33) | 572 (3.28) | 1040 (1.95) | 348 (1.33) | 349 (1.33) |
+| e-charts.xls | 50 Mbit/s | no | 434 (1.63) | 641 (3.58) | 510 (2.25) | **417** (1.63) | 447 (1.63) |
+| showcase.xlsx | 10 Mbit/s | no | **1201** (1.33) | 2313 (3.28) | 1738 (1.95) | 1632 (1.33) | 1228 (1.33) |
+| sheets20.xlsx | 10 Mbit/s | no | **1245** (1.33) | 2362 (3.28) | 2398 (1.95) | 1255 (1.33) | 1254 (1.33) |
+| e-charts.xls | 10 Mbit/s | no | 1555 (1.63) | 2667 (3.58) | 2070 (2.25) | **1553** (1.63) | 1564 (1.63) |
+
+WebKit `shared-1m` (local, one run): a 27,612 ms (3.28 MiB), b 14,036 ms (1.95), c-editor 16,443 ms (2.23); this build of WebKit runs the
+1M-formula open about 10 times slower than Chromium, so the workbook was measured once and left out of the WebKit table. The WebKit
+50 and 10 Mbit/s rows overlapped with a clippy/test run of this session (the CPU was shared; the order of the options is the same as
+Chromium's).
+
+What the numbers say:
+
+- **a** (the lazy module, no stale frame) is the fastest for the workbooks that need no calc, by definition (it is C4b's path), and
+  the slowest for the ones that do: both modules (3.28 MiB) and two opens — shared-1m 3.5 s instead of 1.7 s locally, calc-heavy at
+  10 Mbit/s 3.8 s instead of 2.2 s (Chromium).
+- **a-prefetch** gains a little on the recalc workbooks and costs every workbook the second module: the no-recalc ones get 0.2–1.1 s
+  slower on a throttled link (the downloads split the bandwidth), and always 3.28 MiB.
+- **b** (the calc back in the one module) is the best on the recalc workbooks and costs every other workbook 0.62 MiB more and the
+  larger compilation: +0.1 s at 50 Mbit/s, +0.5 s (40%) at 10 Mbit/s — against "the no-recalc path must not get slower". It is also
+  over the 1.6 MB budget (2.01 MB gzip -9).
+- **c** is within the noise of the best on every row the probe can see — the no-recalc ones as a, the recalc ones as b — except
+  the `.xls` benchmark workbook, whose partial plan (Excel's current `calcId`; its `RAND`/`NOW` carry `ca="1"`, which makes them
+  partial-plan cells) the probe cannot see: it goes the viewer's way (a's cost). Median of first frame / best of the row: Chromium
+  c 1.00, c-editor 1.02, b 1.09, a 1.14, a-prefetch 1.60; WebKit c 1.01, a 1.03, c-editor 1.04, b 1.13, a-prefetch 1.59. The viewer's
+  download starts with the probe and is cancelled when it says `calc` (SH3-8 below): on a throttled link the recalc rows download
+  only the calc module; unthrottled (`local`) the viewer arrives whole before the cancel, hence 3.28/3.56 MiB in those rows.
+- **b** also reads every sheet before its first frame (the calc module's open decides the plan over the whole workbook): sheets20
+  382 ms against 76 ms in the viewer (Chromium local).
+- **c-editor** = c with the editor module as the calc module: the recalc workbooks download 0.28 MiB more than with the calc
+  module (+0.25 s at 10 Mbit/s, ~10%; +50 ms at 50 Mbit/s). In the component that module is the editor, which it downloads for
+  editing anyway, so the totals per workbook drop (next table).
+
+**Choice: c-editor in the component** (`route: 'probe'` by default; `calcWasm` = `uo-sheet-editor.wasm`, shared by URL with the
+editor loader: one download, one compilation and one instance for the recalculated frame and the editing session).
+`uo-sheet-calc.wasm` stays a build (`sheet-calc`, the measured alternative; a viewer-only host can pass it as `calcWasm`) and is no
+longer packaged. Option b would be the choice only if the recalc workbooks were the common case and 0.62 MiB more for every other
+workbook were acceptable; option a and its prefetch lose on both axes.
+
+What the component downloads per workbook (bench bytes, gzip -9; C4b loaded the editor next to the viewer at once, and the calc
+module whenever the plan was not `none`, also for a full plan over a workbook without formulas):
+
+| Workbook | C4b | Now (c-editor; the editor after the first frame) |
+|---|---|---|
+| no recalc (showcase, sheets20) | 1.33 + 2.23 = 3.56 MiB (both at once) | 1.33, then 2.23 = 3.56 MiB |
+| full plan, no formula (giant-1m, giant-200k) | 1.33 + 2.23 + 1.95 = 5.51 MiB | 3.56 MiB |
+| needs the calc, seen by the probe | 5.51 MiB, the first frame STALE | **2.23 MiB** (one module: the frame and the editor) |
+| needs the calc, partial plan (the viewer decides) | 5.51 MiB, stale first frame | 1.33 + 2.23 = 3.56 MiB |
+| `.xls` | not opened by Rust (the TS converts it) | + 0.30 MiB (`uo-xls.wasm`) |
+
+The C4b path measured (`c4b`: HEAD's `sheet-engine.ts` served from git, with HEAD's modules built from HEAD), Chromium, against
+the choice. "file values" = C4b's first frame showed the file's cached values (the stale frame SH3 removes); C4b downloaded the
+calc module whenever the plan was not `none`, also for the formula-free giants:
+
+| Workbook | Link | C4b first frame | C4b correct frame | Now (c-editor), first = correct frame | C4b MiB | Now MiB |
+|---|---|---|---|---|---|---|
+| giant-1m.xlsx | local | 268 (no formula: correct) | 268 (the calc module still fetched; swapped at 575) | 270 | 3.27 | 1.33 |
+| giant-200k.xlsx | local | 124 (no formula: correct) | 124 (the calc module still fetched; swapped at 258) | 119 | 3.27 | 1.33 |
+| calc-heavy-20000.xlsx | local | 106 (file values) | 645 | 550 | 3.27 | 3.56 |
+| shared-1m.xlsx | local | 1010 (file values) | 2616 | 1725 | 3.27 | 3.56 |
+| dynamic-1k.xlsx | local | 42 (file values) | 88 | 68 | 3.27 | 3.56 |
+| showcase.xlsx | local | 48 | 48 | 47 | 1.33 | 1.33 |
+| sheets20.xlsx | local | 75 | 75 | 78 | 1.33 | 1.33 |
+| giant-1m.xlsx | 50 Mbit/s | 527 (no formula: correct) | 527 (the calc module still fetched; swapped at 1172) | 579 | 3.27 | 1.33 |
+| giant-200k.xlsx | 50 Mbit/s | 374 (no formula: correct) | 374 (the calc module still fetched; swapped at 851) | 364 | 3.27 | 1.33 |
+| calc-heavy-20000.xlsx | 50 Mbit/s | 355 (file values) | 1239 | 934 | 3.27 | 2.23 |
+| shared-1m.xlsx | 50 Mbit/s | 1260 (file values) | 3226 | 2005 | 3.27 | 2.23 |
+| dynamic-1k.xlsx | 50 Mbit/s | 292 (file values) | 684 | 438 | 3.27 | 2.23 |
+| showcase.xlsx | 50 Mbit/s | 302 | 302 | 293 | 1.33 | 1.33 |
+| sheets20.xlsx | 50 Mbit/s | 325 | 325 | 329 | 1.33 | 1.33 |
+| giant-1m.xlsx | 10 Mbit/s | 1423 (no formula: correct) | 1423 (the calc module still fetched; swapped at 3386) | 1415 | 3.27 | 1.33 |
+| giant-200k.xlsx | 10 Mbit/s | 1267 (no formula: correct) | 1267 (the calc module still fetched; swapped at 3131) | 1276 | 3.27 | 1.33 |
+| calc-heavy-20000.xlsx | 10 Mbit/s | 1264 (file values) | 3870 | 2452 | 3.27 | 2.23 |
+| shared-1m.xlsx | 10 Mbit/s | 2163 (file values) | 6577 | 3952 | 3.27 | 2.23 |
+| dynamic-1k.xlsx | 10 Mbit/s | 1191 (file values) | 2945 | 1961 | 3.27 | 2.23 |
+| showcase.xlsx | 10 Mbit/s | 1199 | 1199 | 1190 | 1.33 | 1.33 |
+| sheets20.xlsx | 10 Mbit/s | 1222 | 1222 | 1240 | 1.33 | 1.33 |
+
+The no-recalc rows, quiet, medians of 7 (Chromium local, ms): giant-1m.xlsx: C4b 268/571, a 268, now 277; giant-200k.xlsx: C4b 121/248, a 119, now 119; showcase.xlsx: C4b 51, a 47, now 48; sheets20.xlsx: C4b 76, a 74, now 75 (a/b in
+C4b = first/correct frame). The probe's main-thread work (`xl/workbook.xml` and 256 KiB of the head of each sheet inflated through
+`DecompressionStream`) is the +9 ms of giant-1m (3%); the other rows are within ±4 ms; on a throttled link the no-recalc rows are within
+±2% of C4b's.
+
+### Browser (headless Playwright; `js/browser-pixels.mjs --route target/sh36`: the frozen TS element WITH its open-recalc vs `openSheetWorkbook` with the three modules)
+
+| Run | Browser | Frames | Pixel-identical | Differing |
+|---|---|---|---|---|
+| viewer path: showcase, demo, `dr1-0002`, `dr1-0004` and five `.xls` (`e-charts`, `c-styles`, `f-shapes`, `d-sheet`, `b-book`) converted by `uo-xls.wasm` | Chromium 1248 | 96 | **96** | 0 |
+| same | WebKit 2311 | 96 | **96** | 0 |
+| calc path (the TS element recalculates; Rust in the calc module = the editor module): calc-heavy-20000, dynamic-1k, text-50k and the viewer set, `a-cells.xls`, `biff5-demo.xls` (the first workbook loads the calc module, the next ones open in it) | Chromium 1248 | 87 | 81 | 6 |
+| same | WebKit 2311 | 87 | 81 | 6 |
+
+The 6 differing frames, explained: `dynamic-1k` (3) puts the cells `E1`…`M1` inside `<row r="2">`… (a hostile generator order):
+under Excel's rules (the product default, "Excel oracle", SH1) the cells whose reference names another row are dropped as by
+Excel's repair, so only `D1`'s spill shows, where the frozen TS keeps them all; `a-cells.xls` (3) has a `RAND()` in view (the two
+engines draw different numbers: declared since C4b). No frame showed a cached value where the TS shows a recalculated one.
+### SH6 — `uo-xls.wasm`
+
+`cargo build -p uo-wasm --no-default-features --features sheet-xls --target wasm32-unknown-unknown --profile wasm`: **811,793 B raw,
+314,277 B gzip -9** (the converter of C2, `uo-opc`'s Compound File reader and zip writer, `uo-drawingml`'s OfficeArt reader; no viewer,
+no calc: `uo-wasm`'s `uo-xlsx` dependency lost its unconditional `view` feature, which the `sheet` feature now enables). Loaded only
+when a `.xls` is opened (`isCompoundFile`), compiled once per page, a fresh instance per conversion that is dropped afterwards.
+
+**Handoff: the `.xlsx` bytes, entries stored.** The alternatives were (1) the bytes of an `.xlsx` (the `.ppt` converter's
+interface) or (2) a direct handoff of the parts to new `open_parts` exports of the viewer and the editor. (1) needs nothing new in
+the two modules (the component converts once and gives the same bytes to the viewer, the editor and its save), and its cost is
+small when the zip is stored: `uo_xls_convert` on `calc-heavy-60000.xls` (9.9 MB in, 21.4 MB of `.xlsx` out) takes **133 ms** in
+wasm (Node 24, fresh instance, heap reserve included; native `convert` alone 102 ms, the TS converter 424 ms: C2), the viewer reads
+stored entries without inflating them, and the parts are released one by one as they are copied (peak = the parts plus one part).
+Deflating would shrink what the viewer keeps (about 3 MB instead of 21 MB for that workbook) at hundreds of ms of deflate; not done
+(open item). Errors come back as statuses (3 not a workbook, 4 password-protected, 7 a bound) and the component falls back to the TS
+engine, which converts the file with its own converter.
+
+**Memory**: the conversion heap reaches 12.6 times the input on the benchmark workbook (124.6 MB for 9.9 MB in: the input, its
+stream, the cell arena, the sheet XML as it grows, the parts, the zip); the small files stay within the 8 MiB minimum. The reserve
+before each conversion (`XLS_RESERVE_MIN` 8 MiB + `XLS_RESERVE_PER_BYTE` 14 × input, the iOS 15.4 rule of the `.ppt` converter) keeps
+every committed file and the benchmark workbook from growing memory inside the call; the instance (and its heap) is dropped after
+each conversion, so the page keeps only the `.xlsx` bytes.
+
+**Parity** (the C2 parity carried to wasm and to the frame):
+
+| Check | Input | Result |
+|---|---|---|
+| `tests/sheet_xls.test.mjs`: the wasm output unzipped, part names in order and every part's digest against `xls.capture` (the frozen TS converter) | the 14 committed `.xls` (6 feature workbooks, 3 `xls1`, 4 BIFF5, a sample) | **14 files, 182 parts, all equal** |
+| `viewport_parity` `ci_viewport_xls` (`capture-viewport.mjs --xls`: the frozen element converts in `loadXlsx`; Rust: `uo_xlsx::xls::convert` + the viewer, `ts_strict`) | the 14 committed `.xls`, every sheet, the 4 states + the camera | **125 streams, 44,021 ops, all equal** |
+| `compare-drawings.mjs --capture sheet-viewport-xls.capture` (the `.xls` converted by `uo-xls.wasm`, the drawing phases replayed) | the `.xls` with drawings | 4 workbooks, **30 frames, 39,053 draw lines, all equal** |
+| browser pixels (`browser-pixels.mjs --route`: the frozen element vs `openSheetWorkbook` with `uo-xls.wasm`) | five `.xls` (viewer path) and two (calc path) | see "Browser" |
+
+**M4** (`sheet_xls.test.mjs`, the `count` build): 10,000 refused conversions and 300 conversions of `smoke.xls` in one instance
+leave the live bytes exactly where they were (every `UoBuf` freed by `take()`).
+### Decisions (declared)
+
+| Id | Decision |
+|---|---|
+| SH3-1 | **No frame from a module that has not applied the open-recalc** when it changes something: `openSheetWorkbook` resolves only with a book that can paint a correct first frame (the viewer's, or the calc module's after its open applied the recalculation); the component sets its Rust book only then (the TS engine, which recalculates before its first paint, paints until then). `calcMode="manual"` is the plan `none` (uo-calc's `shouldRecalcOnOpen`): the file's values, as Excel in manual mode. |
+| SH3-2 | **A full plan over a workbook without formulas needs no calc** (giant-1m/200k: no `calcPr`, so "not Excel" → full): the viewer opens them, and the calc viewer builds no engine for them. |
+| SH3-3 | **Per sheet, not per workbook, in the viewer**: the first frame needs only the sheet shown to be final (`uo_sheet_sheet_final`: manual; no formula on it; or nothing of the plan over the sheets read on it and no formula of it that can read another sheet — `!`, `[`, `INDIRECT` or a defined name in its text, conservative). Otherwise the exact plan reads every sheet (`uo_sheet_recalc_plan`; C4b's plan read only the active sheet and missed a candidate elsewhere). A sheet shown later goes through the same test in `SheetBook.activate`; one that can change throws `SheetError` 15 and the component reopens the workbook in the calc module (`route: 'calc-only'`; the TS paints meanwhile). Without this, the exact plan before the first frame cost `sheets20` 299 ms in Node (20 sheets read for nothing). |
+| SH3-4 | **The probe is a router, not the rule**: `probeRecalc` reads only the flags and the head of the sheets; when it says `calc` the workbook needs the calc (a full plan by the flags and a formula seen); everything else goes to the viewer, whose exact plan decides. A wrong `calc` costs bytes (the calc module also opens a workbook that needs nothing), never a stale frame; without `DecompressionStream` (Safari before 16.4) it answers `unknown` (= option a). |
+| SH3-5 | **The editor module is the component's calc module** (c-editor): `sheet-edit` implies `sheet-calc`, the loaders share compiled modules and instances by URL, the component's default `calcWasm` is `uo-sheet-editor.wasm`. `uo-sheet-calc.wasm` is not packaged. |
+| SH3-6 | **The editor after the viewer's first frame** (C5b started both downloads at the load): the viewer's download does not share the link with the editor's; edits before the editor is ready go through the TS engine, as before when the editor was still loading. |
+| SH3-7 | **Streaming compilation** (`WebAssembly.compileStreaming`) when the server sends `application/wasm`, else the bytes (C4b compiled after the whole download). |
+| SH3-8 | **The viewer's download starts with the probe** and is cancelled (`AbortController`) when the probe says `calc`: the probe costs the no-recalc path almost nothing (the +9 ms of giant-1m is its main-thread share) and a recalc workbook only what the link delivered of the viewer meanwhile. |
+| SH6-1 | **The `.xlsx` bytes as the interface** (stored entries; the `.ppt` converter's pattern) instead of a parts handoff: no new open exports in the viewer and the editor, one conversion for both; cost and memory in "SH6". |
+| SH6-2 | **A fresh instance per conversion**, dropped afterwards (the conversion heap, 12.6 × the input on the benchmark workbook, is not kept by the page); the compiled module is kept. |
+
+### Tests
+
+| Test | Result |
+|---|---|
+| `uo-wasm/tests/sheet_route.test.mjs` (new; Node, the viewer + the editor module as the calc module): 7 generated workbooks (full by `fullCalcOnLoad`, not Excel, an old `calcId`; partial by an uncached formula; Excel's current file; manual with `fullCalcOnLoad`; no formula) × the 4 routes — the frame shows the recalculated B1 exactly when the plan changes it and the file's B1 otherwise (manual included); the probe's answers; the probe without `DecompressionStream`; no calc module → refused (status 14), never the file's values; the viewer's exact plan and the probe on the committed `x1`/`cf1`/`dr1`/`paint1` workbooks (the probe never says `calc` for a workbook that needs none); a second sheet that reads the first and has no cached value: shown later → status 15 in the viewer, the recalculated value in the calc module | **5/5** |
+| `uo-wasm/tests/sheet_xls.test.mjs` (new; `UO_XLS_WASM` = the `count` build): parts of the 14 committed `.xls` = `xls.capture`, a frame of each in the viewer; errors; the heap reserve (+ `UO_XLS_HEAVY` = the 9.9 MB benchmark workbook); **M4** | **4/4** |
+| `uo-wasm/tests/sheet_api.test.mjs` on `uo-sheet.wasm` (`count`) / on `uo-sheet-editor.wasm` (`count`, the calc test runs: the editor module is a calc module now) | 4/4 + 1 skipped / **5/5** (M4 10,000 create/drop both) |
+| `uo-wasm/tests/sheet_edit.test.mjs` (the editor module, `count`) | **7/7** (the two failures C5b's second pass noted on 7cd5d95d pass now) |
+| `uo-wasm/tests/sheet_edit_element.mjs` (the worktree element on the fake DOM; `configureEngine({ wasm, calcWasm: wasm })` added) | **491/491 facets, 0 fall-backs**; Excel rules 12/12 |
+| `viewport_parity` (`--features view,xls,facet`): `ci_viewport` / `ci_viewport_xls` (new) / `local_viewport` | 973 streams, 391,378 ops, **0 mismatches** / 14 `.xls`, 125 streams, 44,021 ops, **0 mismatches** / ok |
+| `compare-drawings.mjs`: the main capture / the `.xls` capture through `uo-xls.wasm` | **473/473 frames** (142,047 draw lines) / **30/30 frames** (39,053 lines) |
+| browser pixels | see "Browser" |
+
+### Lint and files
+
+`clippy -D warnings --no-deps` clean: wasm32 `uo-wasm` with `sheet`, `sheet-calc`, `sheet,sheet-edit`, `sheet-xls`, `sheet,sheet-edit,count`,
+`sheet-xls,count`; native `uo-wasm --lib` with `sheet-xls,count`, `sheet,sheet-edit,count`, `sheet-calc`; `uo-xlsx --features
+view,xls,facet --test viewport_parity`. `tests/grep-bans.sh` clean; no float → integer cast in the new Rust (the `as` casts are `usize →
+u64` and `u32 → usize`); rustfmt on the touched Rust files (`uo-wasm/src/{sheet,sheet_xls,buf}.rs`, `uo-xlsx/tests/viewport_parity.rs`,
+`uo-xlsx/examples/view_dump.rs`). `node core/tools/licenses/gen-notices.mjs --check` green (artifacts `wasm-sheet-editor` and `wasm-xls`
+added, `wasm-sheet-calc` removed; `THIRD-PARTY-NOTICES.md` and `notices.json` regenerated). TS: the Sheet package's own `tsc`
+(path-mapped config over the main checkout's TypeScript, `noEmit`) reports nothing in `rust-engine.ts`, `universal-sheet.ts`,
+`sheet-engine.d.ts` (only the 6 unresolved `@universal-office/converter` imports of `sheet-core`/`slides-core`, a mapping the
+config lacks); `sheet-engine.ts`/`sheet-editor-engine.ts` under `strict` + `allowJs`: no error in the new code (6 in C4b's
+`SheetBook`, from the types `allowJs` infers for `sheet.mjs`, as at HEAD).
+
+Files (new): `uo-wasm/src/sheet_xls.rs`, `uo-wasm/tests/{sheet_route,sheet_xls}.test.mjs`, `uo-xlsx/js/bench-sh3.mjs`,
+`uo-xlsx/tests/captures/sheet-viewport-xls.capture` (14 KiB). Changed: `uo-wasm/{Cargo.toml, src/{lib,buf,sheet}.rs,
+js/{sheet.mjs, sheet-engine.ts, sheet-editor-engine.ts}, tests/sheet_edit_element.mjs}`, `uo-xlsx/{tests/viewport_parity.rs,
+examples/view_dump.rs, js/{capture-viewport,compare-drawings,browser-pixels}.mjs}`, `sheet/packages/sheet/src/{rust-engine.ts,
+universal-sheet.ts, sheet-engine.d.ts}`, `tools/build-pkg.mjs` (`shipSheetWasm`), `core/tools/licenses/gen-notices.mjs`,
+`core/licenses/{THIRD-PARTY-NOTICES.md, notices.json}`. **Outside the two items**: `examples/view_dump.rs` opened with the default
+rules since the Excel-rules pass (7cd5d95d), so `compare-drawings.mjs` found 13 frames of `gen/x1/0004` different (a hostile cell
+order moved by SH1/SH7); it now opens with `SheetRules::ts_strict()` like every TS replay (473/473 again).
+
+### Items of earlier sections closed here
+
+C2 open item 3 (the `uo-xls.wasm` binding and a browser run); C4b open items 2 (the SH3 cost in a browser: measured above) and 3
+(packaging: `shipSheetWasm`, exercised alone — the full `build-pkg sheet` in this worktree stops earlier, on `pdfjs-dist` of the
+converter package, which the worktree's tools path does not resolve); C5b open item 5 (the editor module in the ship step).
+
+### Open items
+
+1. **Partial plans the probe cannot see** (Excel's current `calcId` with volatile functions — `ca="1"` is a candidate — or uncached
+   formulas): the workbook goes to the viewer first and then to the calc module (a's cost: `calc-heavy-60000.xls`). Reading the
+   cells' `ca`/`<v>` in the probe (the sheet heads it already inflates) would route most of them directly; not done (two
+   implementations of the plan).
+2. `uo-xls.wasm` writes stored entries: the viewer keeps the whole `.xlsx` (21 MB for the 9.9 MB benchmark workbook). A fast deflate
+   level, or the parts handed over, would cut it; measured cost of the conversion now 133 ms.
+3. The conversion heap (12.6 × the input; C2 open item 5: streaming the sheet XML would cut ~25 MiB of it).
+4. Not run: real Safari 15/iOS (the user's gate), the WebKit run of the new wasm JS tests (`browser/run.mjs` shims do not cover
+   `node:zlib`), the full `build-pkg sheet` (see "Items of earlier sections closed here").
+5. WebKit (Playwright 2311, Windows) opens `shared-1m` ten times slower than Chromium (14–28 s): a WebKit build matter to keep an eye
+   on with real Safari, not an SH3 one.
+
+### Process metrics
+
+| Stage | Agent | Wall time | Notes |
+|---|---|---|---|
+| SH3/SH6 (options built and measured, the choice, `uo-xls.wasm`, parity, tests, record) | Opus 5.5 | ≈ 1 h 10 min wall (21:36–22:46, `date`) | Builds in `core/target/sheet-c4` (the wasm modules about 2 s each after the first, the editor 37 s; `view_dump` release 1 min 25 s). Benchmarks: Chromium 9 workbooks × 5 options × 3 links (≈ 12 min), WebKit (the first run stopped: `shared-1m` takes 15–36 s per open in this WebKit, measured once apart), the C4b baseline from git, quiet reruns of the no-recalc rows (medians of 7). Rework: (1) the exact plan before the first frame cost `sheets20` 299 ms (all 20 sheets read) — found by the C4b baseline comparison; replaced by the per-sheet rule (SH3-3) and the affected rows re-measured; (2) the probe cost the no-recalc path 10–20 ms on giant-1m (256 KiB of sheet XML inflated before the download) — the viewer's download now starts with the probe (cancelled when it says `calc`), c/c-editor re-measured; (3) the first route test assumed a probe on every open (the calc module, once loaded, opens the next workbooks directly); (4) the `.xls` heap reserve measured short (6 × input) on the benchmark workbook: 14 ×; (5) `view_dump` with the Excel rules (outside the item, see Lint); (6) a duplicate constant in `rust-engine.ts` found by the element harness's bundler; (7) the bench's throttle at first ran at a third of its rate (Windows timers): it now budgets real elapsed time; (8) `browser-pixels.mjs`: Git Bash `/d/...` paths reached Node as `D:\d\...` (404 bodies), `UO_PX_EXE` was handed to WebKit too, and in route mode the page's first `loadSheetModule` kept C4b's old viewer as the source (all three fixed in the harness). The concurrent agent measuring Excel edited this record's earlier sections at the same time (appended here at the end only). |

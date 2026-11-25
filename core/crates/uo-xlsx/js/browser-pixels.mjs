@@ -9,8 +9,10 @@
 //        [--out <dir for PNG pairs of the differing frames>]
 //   UO_PLAYWRIGHT=<playwright package dir> (default: the main checkout's sheet/node_modules/playwright)
 //
-// The TS element opens without its open-recalc (`shouldRecalcOnOpen = () => false`): `uo-sheet.wasm` shows the file's values (the
-// calc module is `uo-sheet-calc.wasm`).
+// The TS element opens without its open-recalc (`shouldRecalcOnOpen = () => false`): `uo-sheet.wasm` shows the file's values.
+// `--route <dir>` (SH3/SH6, record "SH3/SH6 — as built"): the Rust side opens through `openSheetWorkbook` with the modules of <dir>
+// (`uo-sheet.wasm`, `uo-sheet-editor.wasm` as the calc module, `uo-xls.wasm`) and the TS element keeps its open-recalc, so a
+// workbook that needs the recalculation is compared recalculated on both sides and a `.xls` is converted by each side's converter.
 import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -24,9 +26,10 @@ const a = C.args();
 const browserName = a.opt('--browser', 'chromium');
 const repo = C.repoDir;
 const root = C.tsRoot(a);
-const wasmPath = resolve(a.opt('--wasm', join(C.coreDir, 'target', 'c4b-uo-sheet.wasm')));
+const wasmPath = resolve(a.opt('--wasm', a.opt('--route') ? join(a.opt('--route'), 'uo-sheet.wasm') : join(C.coreDir, 'target', 'c4b-uo-sheet.wasm')));
 const outDir = a.opt('--out');
 const files = (a.opt('--files') ?? '').split(',').filter(Boolean);
+const routeDir = a.opt('--route');
 const pwDir = process.env.UO_PLAYWRIGHT ?? 'D:/Projects/OfficeNext/sheet/node_modules/playwright';
 const playwright = await import(pathToFileURL(join(pwDir, 'index.mjs')).href);
 
@@ -79,15 +82,17 @@ const samples = files.length ? files.map((f) => resolve(f)) : C.trackedSamples()
   .concat([0, 1, 2, 4, 7].map((i) => join(C.capturesDir, 'workbooks', 'dr1', `dr1-${String(i).padStart(4, '0')}.xlsx`)));
 
 // UO_PX_EXE: an installed browser build when the package's own is not downloaded (headless only)
-const browser = await playwright[browserName].launch({ headless: true, ...(process.env.UO_PX_EXE ? { executablePath: process.env.UO_PX_EXE } : {}) });
+const browser = await playwright[browserName].launch({ headless: true, ...(process.env.UO_PX_EXE && browserName === 'chromium' ? { executablePath: process.env.UO_PX_EXE } : {}) });
 const page = await browser.newPage({ viewport: { width: 1000, height: 700 }, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => console.log('page error:', e.message));
 await page.goto(base + '/');
 await page.addScriptTag({ type: 'module', content: `
   import * as M from '${rel(bundle)}';
   import { loadSheetModule } from '/core/crates/uo-wasm/js/sheet-engine.ts';
+  import * as E from '/core/crates/uo-wasm/js/sheet-engine.ts';
   window.__M = M;
   window.__load = () => loadSheetModule({ wasm: '${rel(wasmPath)}' });
+  window.__route = ${routeDir ? `(b) => E.openSheetWorkbook(b, { wasm: '${rel(join(resolve(routeDir), 'uo-sheet.wasm'))}', calcWasm: '${rel(join(resolve(routeDir), 'uo-sheet-editor.wasm'))}', xlsWasm: '${rel(join(resolve(routeDir), 'uo-xls.wasm'))}' })` : 'null'};
   window.__dbg = ${process.env.UO_PX_DEBUG ? 'true' : 'false'};
   window.__tsRules = ${process.env.UO_PX_OFFICE ? 'false' : 'true'};
   window.__ready = true;
@@ -110,11 +115,12 @@ for (const f of samples) {
     el.setAttribute('formula-locale', 'pt-BR');
     el.style.cssText = `display:block;width:${W}px;height:${H}px`;
     document.body.appendChild(el);
-    el.shouldRecalcOnOpen = () => false;
+    if (!window.__route) el.shouldRecalcOnOpen = () => false;
     el.loadXlsx(bytes);
     await el.drawingsReady?.();
     await new Promise((r) => setTimeout(r, 50));
-    const book = mod.open(bytes);
+    const book = window.__route ? await window.__route(bytes) : mod.open(bytes);
+    const calc = window.__route ? book.calc : null;
     const host = {
       fontStack: (family, b, i) => { const [n, alt] = family.split('|'); return el.fontResolver.cssStack(n, alt ? [alt, 'Arial'] : ['Arial'], M.variantOf(b, i)); },
       shapeFontStack: (family, b, i) => el.shapeFontStack(family, b, i),
@@ -168,7 +174,7 @@ for (const f of samples) {
           }
           if (d > maxd) maxd = d;
         }
-        out.push({ si, k, w: tc.width, h: tc.height, diff, maxd, err, box, ts: diff ? tc.toDataURL() : null, rust: diff ? rc.toDataURL() : null,
+        out.push({ si, k, w: tc.width, h: tc.height, diff, maxd, err, box, calc, ts: diff ? tc.toDataURL() : null, rust: diff ? rc.toDataURL() : null,
           fonts: window.__dbg ? { ts: [...tsFonts].slice(0, 6), rust: [...rustFonts].slice(0, 6) } : undefined });
       }
     }
@@ -191,6 +197,7 @@ server.close();
 let equal = 0;
 for (const x of results) {
   if (x.fonts) console.log(JSON.stringify(x.fonts));
+  if (routeDir && x.k === 0 && x.si === 0) console.log(`${x.file}: Rust module ${x.calc ? 'calc (recalculated at open)' : 'viewer'}`);
   if (x.diff === 0 && !x.err) equal++;
   else console.log(`${x.file} sheet ${x.si} state ${x.k}: ${x.diff} px differ (max channel delta ${x.maxd}, box ${x.box?.join(',')})${x.err ? ` error ${x.err}` : ''}`);
 }

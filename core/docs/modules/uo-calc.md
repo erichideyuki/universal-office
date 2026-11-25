@@ -1673,6 +1673,9 @@ budgets in `uo-xlsx.md`. If the viewer exceeds 1.6 MB gzip, the fallback is a la
   "Excel oracle for the M3/M5 questions" (SH2).
 - SH4: performance gates: recalc ≤ 0.5× TS native / ≤ 0.8× wasm, everything else ≤ 1.0× TS, 10% regression rule —
   accept as the M3/M5 criteria?
+  **Excel measured (2026-11-24)**: Excel 365 on the same workloads — regex: Rust 0.41× Excel (accept); text classes: Excel
+  1 thread 1.7–2.7× faster than Rust (and chain-100k 5.4×, shared-1m 5.7×, calc-heavy 3.2×: the evaluator); Replace All: Rust
+  1.08–1.39× Excel. Tables and a recommendation per miss in `uo-xlsx.md` "Excel as the reference for SH4/SH5".
 - SH7 (found in S0): a duplicate `<row r>` element. The component's paint index REPLACES the row's whole cell map with
   the later element's (`universal-sheet.ts:4228`, `rowMap.set(r.r, cm)`), so the earlier element's cells vanish from
   the TS paint, while the calc (`fromSheetCore` + `SheetStore.set`) and the store facet keep every position, the last
