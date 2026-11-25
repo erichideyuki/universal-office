@@ -162,17 +162,15 @@ fn push_u64(out: &mut Vec<u16>, mut i: u64) {
 /// The general path of [`number_to_text_into`] (`x` finite and non-zero).
 fn number_to_text_general(x: f64, locale: &ValueLocale, out: &mut Vec<u16>) {
     let neg = x < 0.0;
-    // toExponential(14): "d.dddddddddddddde±X"
-    let e14 = uo_jsnum::format::to_exponential(abs(x), 14).unwrap_or_default();
-    let (m, e) = e14.split_once('e').unwrap_or((&e14, "0"));
-    // the mantissa's digits (15) on the stack
+    // toExponential(14) = "d.dddddddddddddde±X": its 15 digits and exponent straight from the digit routine (stage
+    // 5b: no text built and parsed back; the same `DoubleToAscii` call, test `general_text_path_is_unchanged`)
+    let mut d15 = [0u8; 100];
+    let point = uo_jsnum::format::precision_digits(abs(x), 15, &mut d15).unwrap_or(1);
     let mut buf = [0u16; 24];
     let mut n = 0usize;
-    for b in m.bytes().filter(|&b| b != b'.') {
-        if n < buf.len() {
-            buf[n] = u16::from(b);
-            n += 1;
-        }
+    for &b in &d15[..15] {
+        buf[n] = u16::from(b);
+        n += 1;
     }
     while n > 1 && buf[n - 1] == u16::from(b'0') {
         n -= 1;
@@ -183,7 +181,7 @@ fn number_to_text_general(x: f64, locale: &ValueLocale, out: &mut Vec<u16>) {
         n = 1;
     }
     let digits = &buf[..n];
-    let exp = crate::cast::trunc_i64(uo_jsnum::parse::parse_int(e, 10)); // |exp| ≤ 324
+    let exp = i64::from(point) - 1; // |exp| ≤ 324
     let dec = locale.decimal.as_js();
     if neg {
         out.push(u16::from(b'-'));

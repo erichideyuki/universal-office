@@ -22,7 +22,9 @@ pub(crate) use regex::{Pcre, check_budget, compile_pcre, start_budget};
 
 use uo_jsnum::math::{max as js_max, trunc};
 
-use self::format::{FmtValue, MAX_TEXT, fixed_digits, format_for_text, translate_format_code};
+use std::cell::RefCell;
+
+use self::format::{FmtScratch, FmtValue, MAX_TEXT, fixed_digits, format_for_text, translate_format_code};
 use self::js::{Buf, chars, cp_count, has_surr, index_of, last_index_of, slice, slice_from};
 use super::shared::tdl::{SPARSE_CELLS, as_array, existing_scalars, num, scalars_of, txt};
 use super::shared::{R, Stop, arg, bodies, boolean, len, scalar, text};
@@ -36,12 +38,17 @@ use crate::value::{ArrayValue, ErrorCode, Scalar, Value};
 /// The bodies of the family, one list per TS file (`text-format.ts` has none).
 pub(super) const BODIES: &[&[(&str, FnBody)]] = &[TEXT, regex::REGEX, xml::FILTERXML, regional::REGIONAL];
 
-/// Empties the family's per-thread caches (the TEXT `FormatLocale`s, the compiled patterns) and the number-format
-/// parse cache TEXT fills.
+/// Empties the family's per-thread caches (the TEXT `FormatLocale`s, the compiled patterns, TEXT's buffers) and the
+/// number-format parse cache TEXT fills.
 pub fn clear_caches() {
     format::clear_caches();
     regex::clear_caches();
     uo_numfmt::clear_caches();
+    TEXT_SCRATCH.with(|c| {
+        if let Ok(mut c) = c.try_borrow_mut() {
+            *c = TextScratch::default();
+        }
+    });
 }
 
 /// The bodies of `text.ts`.
@@ -127,6 +134,17 @@ fn units(ctx: &dyn FnContext, v: Scalar) -> Result<Vec<u16>, ErrorCode> {
         Scalar::Str(r) => Ok(ctx.text(r).to_utf16()),
         _ => Ok(txt(ctx, v)?.as_js().to_utf16()),
     }
+}
+
+/// [`units`] into a reusable buffer (cleared first).
+fn units_into(ctx: &dyn FnContext, v: Scalar, out: &mut Vec<u16>) -> Result<(), ErrorCode> {
+    out.clear();
+    match v {
+        Scalar::Num(n) => crate::coerce::number_to_text_into(n, ctx.locale(), out),
+        Scalar::Str(r) => ctx.text(r).extend_into(out),
+        _ => txt(ctx, v)?.as_js().extend_into(out),
+    }
+    Ok(())
 }
 
 /// A text value from units.
@@ -897,22 +915,50 @@ fn substitute(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     put_checked(ctx, out.as_slice())
 }
 
+/// The reusable buffers of TEXT (stage 5b): the code's units, a text value's units and the formatting buffers.
+#[derive(Default)]
+struct TextScratch {
+    code: Vec<u16>,
+    value: Vec<u16>,
+    fmt: FmtScratch,
+}
+
+thread_local! {
+    static TEXT_SCRATCH: RefCell<TextScratch> = RefCell::new(TextScratch::default());
+}
+
 fn text_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    let code = units(ctx, sv(a, 1))?;
+    // the thread's buffers (a fresh set if they are in use: TEXT does not re-enter itself, but nothing relies on it)
+    TEXT_SCRATCH.with(|c| match c.try_borrow_mut() {
+        Ok(mut s) => text_fn_in(a, ctx, &mut s),
+        Err(_) => text_fn_in(a, ctx, &mut TextScratch::default()),
+    })
+}
+
+fn text_fn_in(a: &CallArgs<'_>, ctx: &mut dyn FnContext, scr: &mut TextScratch) -> R<Value> {
+    let TextScratch { code, value: vbuf, fmt } = scr;
+    units_into(ctx, sv(a, 1), code)?;
     let v = sv(a, 0);
     let l = ctx.locale();
     enum V {
         N(f64),
-        S(Vec<u16>),
+        S,
     }
+    vbuf.clear();
     let value = match v {
-        Scalar::Bool(b) => V::S((if b { &l.true_text } else { &l.false_text }).as_js().to_utf16()),
+        Scalar::Bool(b) => {
+            (if b { &l.true_text } else { &l.false_text }).as_js().extend_into(vbuf);
+            V::S
+        }
         Scalar::Empty => V::N(0.0),
         Scalar::Str(r) => {
             let s = ctx.text(r);
             match parse_number_text(s, l, ctx.date1904(), ctx.year()) {
                 Some(n) => V::N(n),
-                None => V::S(s.to_utf16()),
+                None => {
+                    s.extend_into(vbuf);
+                    V::S
+                }
             }
         }
         Scalar::Num(n) => V::N(n),
@@ -922,33 +968,35 @@ fn text_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     if code.is_empty() {
         return match value {
             V::N(n) => put_str(ctx, if n < 0.0 { "-" } else { "" }),
-            V::S(s) => put(ctx, &s),
+            V::S => put(ctx, vbuf),
         };
     }
-    // the translation of the code, kept per pass by the engine (a pure function of the code and the locale)
-    let canon = match ctx.pass_cache().and_then(|pc| pc.take_text_format(&code)) {
-        Some(c) => c,
-        None => translate_format_code(&code, ctx.locale()),
+    // the translation of the code, parsed, kept per pass by the engine (a pure function of the code and the locale)
+    let parsed = match ctx.pass_cache().and_then(|pc| pc.text_format(code)) {
+        Some(f) => f,
+        None => {
+            let f = translate_format_code(code, ctx.locale()).map(|canon| uo_numfmt::Format::parse(Some(&canon)));
+            if let Some(pc) = ctx.pass_cache() {
+                pc.put_text_format(code, f.clone());
+            }
+            f
+        }
     };
-    let r = match &canon {
+    match &parsed {
         None => err(ErrorCode::Value),
-        Some(canon) => {
+        Some(f) => {
             let mut out = Buf::new();
             let fv = match &value {
                 V::N(n) => FmtValue::Num(*n),
-                V::S(s) => FmtValue::Str(s),
+                V::S => FmtValue::Str(vbuf),
             };
-            if format_for_text(fv, canon, ctx.locale(), ctx.date1904(), &mut out) {
+            if format_for_text(fv, f, ctx.locale(), ctx.date1904(), fmt, &mut out) {
                 put_checked(ctx, out.as_slice())
             } else {
                 err(ErrorCode::Value)
             }
         }
-    };
-    if let Some(pc) = ctx.pass_cache() {
-        pc.put_text_format(&code, canon);
     }
-    r
 }
 
 fn value_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {

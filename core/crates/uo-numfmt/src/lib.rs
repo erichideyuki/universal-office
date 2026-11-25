@@ -4,7 +4,9 @@
 //! The 1:1 port of `shared/charts/src/numfmt.ts`: same algorithm, same floating-point operation
 //! order, same results (record: `core/docs/modules/uo-numfmt.md`).
 //!
-//! - [`format_value`] / [`format_value_parts`]: the entry points (`formatValue`, `formatValueParts`).
+//! - [`format_value`] / [`format_value_parts`]: the entry points (`formatValue`, `formatValueParts`); their
+//!   `_into` forms write into a reusable [`FormatBuf`] (no allocation once warm) and the `_with` forms take a
+//!   [`Format`] parsed beforehand.
 //! - [`format_general`], [`decimal_digits`]: the General format and the 15-significant-digit rounding.
 //! - [`FormatLocale`], [`pt_br`], [`builtin_format_code`], [`builtin_format`]: locales and numFmtIds.
 //! - [`serial_to_date_ms`], [`utc_fields`]: the OLE serial as a `Date` (UTC).
@@ -22,12 +24,17 @@ mod locale;
 mod parse;
 
 pub use date::{UtcFields, serial_to_date_ms, utc_fields};
-pub use digits::{DEFAULT_GENERAL_BUDGET, MAX_GENERAL_BUDGET, decimal_digits, format_general};
+pub use digits::{DEFAULT_GENERAL_BUDGET, MAX_GENERAL_BUDGET, decimal_digits, decimal_digits_into, format_general};
 pub use emit::FmtPart;
 pub use locale::{FormatLocale, builtin_format, builtin_format_code, pt_br};
 pub use parse::{cache_len, clear_caches};
 
-use parse::{CondOp, Kind, Parsed, U, is_general, parse, u};
+use std::sync::Arc;
+
+use date::DateScratch;
+use digits::GenScratch;
+use emit::{NumScratch, Part, Sink};
+use parse::{CondOp, Kind, Parsed, is_general, parse};
 use uo_jsnum::math;
 
 /// A value to format: a number (numeric or date) or a text.
@@ -163,106 +170,390 @@ fn pick_section(p: &Parsed, x: f64) -> Pick {
     none(false, None, true)
 }
 
+/// A parsed format code, for a caller that formats many values with one code (a column, a style, a TEXT pass):
+/// [`format_value_parts_with`] / [`format_value_with`] skip the per-call lookup of the code in the parse cache.
+/// `None`, an empty code and `General` (any case) are the General format. Cheap to clone (a shared pointer);
+/// `Send + Sync`.
+#[derive(Clone, Debug, Default)]
+pub struct Format {
+    /// `None` = General.
+    parsed: Option<Arc<Parsed>>,
+}
+
+impl Format {
+    /// The General format.
+    #[must_use]
+    pub fn general() -> Format {
+        Format { parsed: None }
+    }
+
+    /// Parses `code` (through the per-thread parse cache, as the formatting functions do).
+    #[must_use]
+    pub fn parse(code: Option<&[u16]>) -> Format {
+        match code.filter(|c| !c.is_empty() && !is_general(c)) {
+            Some(c) => Format { parsed: Some(parse(c)) },
+            None => Format::general(),
+        }
+    }
+
+    /// Whether this is the General format.
+    #[must_use]
+    pub fn is_general(&self) -> bool {
+        self.parsed.is_none()
+    }
+}
+
+/// One part of a [`FormatBuf`] (the borrowed form of [`FmtPart`]).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum PartRef<'a> {
+    /// text
+    Text(&'a [u16]),
+    /// `_x`: the width of x
+    Skip(u16),
+    /// `*x`: repeat x to fill the column
+    Fill(u16),
+    /// a number in General format whose precision depends on the column width
+    General(f64),
+}
+
+/// The scratch of one formatting call (cleared at every call).
+#[derive(Clone, Debug, Default)]
+struct Scratch {
+    raw: Vec<Part>,
+    raw_units: Vec<u16>,
+    num: NumScratch,
+    date: DateScratch,
+    general: GenScratch,
+    gen_text: String,
+}
+
+/// Reusable buffers of the formatting functions: the result of [`format_value_parts_into`] (parts whose texts live
+/// in one unit arena, the colour, the overflow flag) and every scratch vector the engine needs. Keep one per
+/// formatting loop: once warm, formatting allocates nothing (except the rare paths documented on
+/// [`format_value_parts_into`]).
+#[derive(Clone, Debug, Default)]
+pub struct FormatBuf {
+    parts: Vec<Part>,
+    units: Vec<u16>,
+    color: String,
+    has_color: bool,
+    overflow: bool,
+    s: Scratch,
+}
+
+impl FormatBuf {
+    /// Empty buffers.
+    #[must_use]
+    pub fn new() -> FormatBuf {
+        FormatBuf::default()
+    }
+
+    /// Number of parts of the last result.
+    #[must_use]
+    pub fn len(&self) -> usize {
+        self.parts.len()
+    }
+
+    /// The last result has no part.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.parts.is_empty()
+    }
+
+    /// Part `i` of the last result.
+    #[must_use]
+    pub fn part(&self, i: usize) -> Option<PartRef<'_>> {
+        self.parts.get(i).map(|&p| self.view(p))
+    }
+
+    /// The parts of the last result, in order.
+    pub fn parts(&self) -> impl ExactSizeIterator<Item = PartRef<'_>> + '_ {
+        self.parts.iter().map(|&p| self.view(p))
+    }
+
+    fn view(&self, p: Part) -> PartRef<'_> {
+        match p {
+            Part::Text { start, len } => PartRef::Text(self.units.get(start..start + len).unwrap_or(&[])),
+            Part::Skip(c) => PartRef::Skip(c),
+            Part::Fill(c) => PartRef::Fill(c),
+            Part::General(v) => PartRef::General(v),
+        }
+    }
+
+    /// Colour asked by `[Red]`/`[Color12]`... as `#RRGGBB`.
+    #[must_use]
+    pub fn color(&self) -> Option<&str> {
+        self.has_color.then_some(self.color.as_str())
+    }
+
+    /// No applicable section / date out of range: Excel shows "####".
+    #[must_use]
+    pub fn overflow(&self) -> bool {
+        self.overflow
+    }
+
+    /// The last result as an owned [`FormatParts`].
+    #[must_use]
+    pub fn to_parts(&self) -> FormatParts {
+        let parts = self
+            .parts()
+            .map(|p| match p {
+                PartRef::Text(t) => FmtPart::Text(t.to_vec()),
+                PartRef::Skip(c) => FmtPart::Skip(c),
+                PartRef::Fill(c) => FmtPart::Fill(c),
+                PartRef::General(v) => FmtPart::General(v),
+            })
+            .collect();
+        FormatParts { parts, color: self.color().map(str::to_owned), overflow: self.overflow }
+    }
+
+    /// [`format_general`] appended to `out` with this buffer's scratch (no allocation once warm).
+    pub fn general_into(&mut self, x: f64, loc: &FormatLocale, budget: i32, out: &mut String) {
+        digits::general_into(x, loc, budget, out, &mut self.s.general);
+    }
+
+    fn reset(&mut self) {
+        self.parts.clear();
+        self.units.clear();
+        self.color.clear();
+        self.has_color = false;
+        self.overflow = false;
+    }
+
+    fn set_color(&mut self, c: Option<&String>) {
+        self.color.clear();
+        self.has_color = c.is_some();
+        if let Some(c) = c {
+            self.color.push_str(c);
+        }
+    }
+
+    fn set_overflow(&mut self, c: Option<&String>) {
+        self.parts.clear();
+        self.units.clear();
+        self.set_color(c);
+        self.overflow = true;
+    }
+
+    fn one_text(&mut self, s: &[u16]) {
+        // a single text part, kept even when empty (the TS `[{ kind: 'text', text: s }]`)
+        self.units.extend_from_slice(s);
+        self.parts.push(Part::Text { start: 0, len: s.len() });
+    }
+
+    /// `mergeParts(lastFillOnly(raw))` (after a "-" when `minus`) into the result.
+    fn finish_raw(&mut self, minus: bool) {
+        let FormatBuf { parts, units, s, .. } = self;
+        emit::finish(&s.raw, &s.raw_units, minus, &mut Sink { parts, units });
+    }
+}
+
 /// Formats in PARTS (text, `_x`, `*x`, General), for whoever knows the column width (Sheet).
 /// `code` `None` or empty is General.
 #[must_use]
 pub fn format_value_parts(value: Value<'_>, code: Option<&[u16]>, opts: &FormatOptions<'_>) -> FormatParts {
-    let loc = opts.locale.unwrap_or_else(|| pt_br());
+    let mut b = FormatBuf::new();
+    format_value_parts_into(value, code, opts, &mut b);
+    b.to_parts()
+}
+
+/// [`format_value_parts`] into reusable buffers: the result is read from `buf` ([`FormatBuf::parts`],
+/// [`FormatBuf::color`], [`FormatBuf::overflow`]). Once `buf` is warm nothing is allocated, except: a code seen
+/// for the first time (the parse cache), a `[$-F800]`/`[$-F400]` section (the system format is parsed per call),
+/// a non-ASCII AM/PM initial whose case changes.
+pub fn format_value_parts_into(value: Value<'_>, code: Option<&[u16]>, opts: &FormatOptions<'_>, buf: &mut FormatBuf) {
     let code = code.filter(|c| !c.is_empty());
-    let plain = |parts| FormatParts { parts, color: None, overflow: false };
-    let overflow = |color: Option<String>| FormatParts { parts: Vec::new(), color, overflow: true };
-    let s = match value {
+    match value {
         Value::Str(s) => {
-            let one = || plain(vec![FmtPart::Text(s.to_vec())]);
-            let Some(code) = code else { return one() };
-            if is_general(code) {
-                return one();
+            buf.reset();
+            match code {
+                None => buf.one_text(s),
+                Some(c) if is_general(c) => buf.one_text(s),
+                Some(c) => str_parts(s, &parse(c), buf),
             }
-            let p = parse(code);
-            let Some(t) = p.text.and_then(|i| p.secs.get(i)) else { return one() };
-            return FormatParts { parts: emit::emit_text(t, s), color: t.color.clone(), overflow: false };
         }
-        Value::Num(x) => x,
-    };
-    let x = s;
-    if !x.is_finite() {
-        return overflow(None);
+        Value::Num(x) => {
+            // a non-finite number overflows before the code is looked at
+            if !x.is_finite() {
+                buf.reset();
+                buf.set_overflow(None);
+                return;
+            }
+            match code.filter(|c| !is_general(c)) {
+                None => {
+                    buf.reset();
+                    general_parts(x, opts, buf);
+                }
+                Some(c) => num_parts(x, &parse(c), opts, buf),
+            }
+        }
     }
-    let Some(code) = code.filter(|c| !is_general(c)) else {
-        if x == 0.0 && !opts.show_zeros {
-            return plain(Vec::new());
+}
+
+/// [`format_value_parts_into`] with a code parsed beforehand.
+pub fn format_value_parts_with(value: Value<'_>, fmt: &Format, opts: &FormatOptions<'_>, buf: &mut FormatBuf) {
+    match value {
+        Value::Str(s) => {
+            buf.reset();
+            match &fmt.parsed {
+                None => buf.one_text(s),
+                Some(p) => str_parts(s, p, buf),
+            }
         }
-        return plain(vec![FmtPart::General(x)]);
+        Value::Num(x) => {
+            if !x.is_finite() {
+                buf.reset();
+                buf.set_overflow(None);
+                return;
+            }
+            match &fmt.parsed {
+                None => {
+                    buf.reset();
+                    general_parts(x, opts, buf);
+                }
+                Some(p) => num_parts(x, p, opts, buf),
+            }
+        }
+    }
+}
+
+/// A text with a code that is not General: the text section, or the text itself.
+fn str_parts(s: &[u16], p: &Parsed, buf: &mut FormatBuf) {
+    let Some(t) = p.text.and_then(|i| p.secs.get(i)) else {
+        buf.one_text(s);
+        return;
     };
-    let p = parse(code);
-    let pick = pick_section(&p, x);
+    {
+        let Scratch { raw, raw_units, .. } = &mut buf.s;
+        let mut sink = Sink { parts: raw, units: raw_units };
+        sink.clear();
+        emit::emit_text(t, s, &mut sink);
+    }
+    buf.finish_raw(false);
+    buf.set_color(t.color.as_ref());
+}
+
+/// A finite number in General.
+fn general_parts(x: f64, opts: &FormatOptions<'_>, buf: &mut FormatBuf) {
+    if x == 0.0 && !opts.show_zeros {
+        return;
+    }
+    buf.parts.push(Part::General(x));
+}
+
+/// A finite number with a parsed code.
+fn num_parts(x: f64, p: &Parsed, opts: &FormatOptions<'_>, buf: &mut FormatBuf) {
+    buf.reset();
+    let loc = opts.locale.unwrap_or_else(|| pt_br());
+    let pick = pick_section(p, x);
     if !opts.show_zeros && x == 0.0 && !(p.nums.len() >= 3 && pick.sec.is_some() && pick.sec == p.nums.get(2).copied()) {
-        return plain(Vec::new());
+        return;
     }
     let Some(sec) = pick.sec.and_then(|i| p.secs.get(i)) else {
         if pick.overflow {
-            return overflow(None);
+            buf.set_overflow(None);
+            return;
         }
-        return plain(vec![FmtPart::General(pick.general.unwrap_or(x))]);
+        buf.parts.push(Part::General(pick.general.unwrap_or(x)));
+        return;
     };
     let v = if pick.abs { x.abs() } else { x };
     let neg = v < 0.0;
-    let mut out: Vec<FmtPart> = Vec::new();
     let mut over = false;
     let mut nonzero = false;
-    match sec.kind {
-        Kind::Empty => {}
-        Kind::Text => out.push(FmtPart::General(v)), // a number with a text format: General
-        Kind::Gen => emit::emit_general_section(sec, v, &mut out),
-        Kind::Lit => emit::emit_literals(sec, &mut out),
-        Kind::Date => match date::emit_date(sec, v.abs(), loc, opts.date1904, neg) {
-            Some(r) => out.extend(r),
-            None => over = true,
-        },
-        Kind::Num => nonzero = emit::emit_number(sec, v.abs(), loc, &mut out),
+    {
+        let Scratch { raw, raw_units, num, date, .. } = &mut buf.s;
+        let mut out = Sink { parts: raw, units: raw_units };
+        out.clear();
+        match sec.kind {
+            Kind::Empty => {}
+            Kind::Text => out.general(v), // a number with a text format: General
+            Kind::Gen => emit::emit_general_section(sec, v, &mut out),
+            Kind::Lit => emit::emit_literals(sec, &mut out),
+            Kind::Date => over = !date::emit_date(sec, v.abs(), loc, opts.date1904, neg, &mut out, date),
+            Kind::Num => nonzero = emit::emit_number(sec, v.abs(), loc, &mut out, num),
+        }
     }
     if over {
-        return overflow(sec.color.clone());
+        buf.set_overflow(sec.color.as_ref());
+        return;
     }
-    // "-" at the start of the whole section (before the literals); gone when the displayed value rounded to zero
-    if neg && sec.kind == Kind::Num && nonzero {
-        out.insert(0, FmtPart::Text(u("-")));
-    }
+    // "-" at the start of the whole section (before the literals); gone when the displayed value rounded to zero;
     // a single section of only literals also gets the "-"
-    if neg && (sec.kind == Kind::Lit || sec.kind == Kind::Empty) {
-        out.insert(0, FmtPart::Text(u("-")));
-    }
-    FormatParts { parts: emit::merge_parts(emit::last_fill_only(out)), color: sec.color.clone(), overflow: false }
+    let minus = neg && ((sec.kind == Kind::Num && nonzero) || sec.kind == Kind::Lit || sec.kind == Kind::Empty);
+    buf.finish_raw(minus);
+    buf.set_color(sec.color.as_ref());
 }
 
 /// Formats (text + colour). `*x` repeats x up to `col_width_chars` (without it, once) and `_x`
 /// becomes one space, like the Range.Text of a column of unknown width.
 #[must_use]
 pub fn format_value(value: Value<'_>, code: Option<&[u16]>, opts: &FormatOptions<'_>) -> FormatResult {
+    let mut b = FormatBuf::new();
+    let mut text = Vec::new();
+    format_value_into(value, code, opts, &mut b, &mut text);
+    FormatResult { text, color: b.color().map(str::to_owned) }
+}
+
+/// [`format_value`] with the text APPENDED to `out` and the colour left in `buf` ([`FormatBuf::color`]); no
+/// allocation once `buf` and `out` are warm (see [`format_value_parts_into`]).
+pub fn format_value_into(value: Value<'_>, code: Option<&[u16]>, opts: &FormatOptions<'_>, buf: &mut FormatBuf, out: &mut Vec<u16>) {
+    format_value_parts_into(value, code, opts, buf);
+    text_of_parts(opts, buf, out);
+}
+
+/// [`format_value_into`] with a code parsed beforehand.
+pub fn format_value_with(value: Value<'_>, fmt: &Format, opts: &FormatOptions<'_>, buf: &mut FormatBuf, out: &mut Vec<u16>) {
+    format_value_parts_with(value, fmt, opts, buf);
+    text_of_parts(opts, buf, out);
+}
+
+/// The text of the parts in `buf` appended to `out` (`formatValue` after `formatValueParts`).
+fn text_of_parts(opts: &FormatOptions<'_>, buf: &mut FormatBuf, out: &mut Vec<u16>) {
     let loc = opts.locale.unwrap_or_else(|| pt_br());
-    let r = format_value_parts(value, code, opts);
-    if r.overflow {
-        return FormatResult { text: u("#"), color: r.color };
+    if buf.overflow {
+        out.push(u16::from(b'#'));
+        return;
     }
-    let mut out: U = Vec::new();
+    let base = out.len();
     let mut fill: Option<(usize, u16)> = None;
-    for p in &r.parts {
-        match p {
-            FmtPart::Text(s) => out.extend_from_slice(s),
-            FmtPart::Skip(_) => out.push(u16::from(b' ')),
-            FmtPart::General(v) => out.extend(u(&format_general(*v, loc, DEFAULT_GENERAL_BUDGET))),
-            FmtPart::Fill(c) => fill = Some((out.len(), *c)),
+    let FormatBuf { parts, units, s, .. } = buf;
+    for p in parts.iter() {
+        match *p {
+            Part::Text { start, len } => out.extend_from_slice(units.get(start..start + len).unwrap_or(&[])),
+            Part::Skip(_) => out.push(u16::from(b' ')),
+            Part::General(v) => {
+                s.gen_text.clear();
+                digits::general_into(v, loc, DEFAULT_GENERAL_BUDGET, &mut s.gen_text, &mut s.general);
+                out.extend(s.gen_text.encode_utf16());
+            }
+            Part::Fill(c) => fill = Some((out.len() - base, c)),
         }
     }
     if let Some((at, ch)) = fill {
+        let len = out.len() - base;
         let reps = match opts.col_width_chars {
-            Some(w) if uo_jsnum::conv::truthy(w) => math::max(0.0, w - out.len() as f64),
+            Some(w) if uo_jsnum::conv::truthy(w) => math::max(0.0, w - len as f64),
             _ => 1.0,
         };
         let reps = uo_jsnum::conv::js_index(math::trunc(math::min(reps, MAX_FILL_REPS as f64)), MAX_FILL_REPS + 1).unwrap_or(0);
-        let tail = out.split_off(at.min(out.len()));
-        out.extend(std::iter::repeat_n(ch, reps));
-        out.extend(tail);
+        // the repetitions go in at `at`: the tail moves right
+        let at = base + at.min(len);
+        let tail = out.len() - at;
+        out.resize(out.len() + reps, ch);
+        out.copy_within(at..at + tail, at + reps);
+        if let Some(gap) = out.get_mut(at..at + reps) {
+            gap.fill(ch);
+        }
     }
-    FormatResult { text: out, color: r.color }
 }
+
+/// [`format_general`] appended to `out` with the scratch of `buf` (no allocation once both are warm).
+pub fn format_general_into(x: f64, loc: &FormatLocale, budget: i32, buf: &mut FormatBuf, out: &mut String) {
+    buf.general_into(x, loc, budget, out);
+}
+
+#[cfg(test)]
+mod into_tests;
+#[cfg(test)]
+mod reference;

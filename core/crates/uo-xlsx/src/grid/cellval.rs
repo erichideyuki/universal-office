@@ -13,7 +13,7 @@ use uo_calc::key::SheetIx;
 use uo_calc::store::{CellKind as LaneKind, NeedSst, RawCell, Store, ValueTag};
 use uo_calc::strings::JsStr;
 use uo_calc::value::Scalar;
-use uo_numfmt::{FormatLocale, FormatOptions, Value, format_value};
+use uo_numfmt::{FormatBuf, FormatLocale, FormatOptions, Value, format_value_into};
 
 /// The workbook/sheet settings the display of a cell depends on.
 #[derive(Clone, Copy, Debug)]
@@ -291,15 +291,22 @@ pub fn file_text_input<'a>(store: &Store, fc: &FileCell, code: &'a [u16], ctx: &
 /// `displayText`/`formatCell`: the text of an input in a column wide enough (no `####`, `*x` once).
 #[must_use]
 pub fn display_text(inp: &CellTextInput<'_>) -> Vec<u16> {
+    let mut out = Vec::new();
+    display_text_into(inp, &mut FormatBuf::new(), &mut out);
+    out
+}
+
+/// [`display_text`] appended to `out`, with reusable formatting buffers (no allocation once both are warm).
+pub fn display_text_into(inp: &CellTextInput<'_>, buf: &mut FormatBuf, out: &mut Vec<u16>) {
     let opts = FormatOptions { locale: inp.locale, col_width_chars: None, date1904: inp.date1904, show_zeros: inp.show_zeros };
     match inp.kind {
-        CellKind::Number => format_value(Value::Num(inp.num), inp.code, &opts).text,
+        CellKind::Number => format_value_into(Value::Num(inp.num), inp.code, &opts, buf, out),
         CellKind::Text => match inp.code {
             Some(c) if !c.is_empty() => {
-                format_value(Value::Str(inp.str), Some(c), &FormatOptions { show_zeros: true, date1904: false, ..opts }).text
+                format_value_into(Value::Str(inp.str), Some(c), &FormatOptions { show_zeros: true, date1904: false, ..opts }, buf, out);
             }
-            _ => inp.str.to_vec(),
+            _ => out.extend_from_slice(inp.str),
         },
-        CellKind::Bool | CellKind::Error => inp.str.to_vec(),
+        CellKind::Bool | CellKind::Error => out.extend_from_slice(inp.str),
     }
 }

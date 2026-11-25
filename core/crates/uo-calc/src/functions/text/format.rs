@@ -7,7 +7,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use uo_numfmt::{DEFAULT_GENERAL_BUDGET, FmtPart, FormatLocale, FormatOptions, decimal_digits, format_general, format_value_parts};
+use uo_numfmt::{DEFAULT_GENERAL_BUDGET, Format, FormatBuf, FormatLocale, FormatOptions, PartRef, decimal_digits, format_value_parts_with};
 
 use super::js::{Buf, eq_str, index_of, starts_ci, u};
 use crate::locale::ValueLocale;
@@ -756,25 +756,44 @@ pub(super) enum FmtValue<'a> {
     Str(&'a [u16]),
 }
 
-/// `formatForText(value, canonical, locale, date1904)` into `out`: no column width (`*x` writes nothing, `_x` a
-/// space), General with 11 characters. `false` = out of range (negative date or past 9999 → `#VALUE!`).
-pub(super) fn format_for_text(value: FmtValue<'_>, canonical: &[u16], locale: &ValueLocale, date1904: bool, out: &mut Buf) -> bool {
+/// The reusable buffers of TEXT (stage 5b): the number-format engine's [`FormatBuf`] and the General text.
+#[derive(Default)]
+pub(super) struct FmtScratch {
+    pub(super) buf: FormatBuf,
+    pub(super) general: String,
+}
+
+/// `formatForText(value, canonical, locale, date1904)` into `out`, with the canonical code parsed beforehand
+/// (`fmt`, kept per pass with the translation): no column width (`*x` writes nothing, `_x` a space), General with 11
+/// characters. `false` = out of range (negative date or past 9999 → `#VALUE!`). No allocation once `scratch` is warm.
+pub(super) fn format_for_text(
+    value: FmtValue<'_>,
+    fmt: &Format,
+    locale: &ValueLocale,
+    date1904: bool,
+    scratch: &mut FmtScratch,
+    out: &mut Buf,
+) -> bool {
     let loc = format_locale_of(locale);
     let v = match value {
         FmtValue::Num(x) => uo_numfmt::Value::Num(x),
         FmtValue::Str(s) => uo_numfmt::Value::Str(s),
     };
-    let r =
-        format_value_parts(v, Some(canonical), &FormatOptions { locale: Some(&loc), col_width_chars: None, date1904, show_zeros: true });
-    if r.overflow {
+    let FmtScratch { buf, general } = scratch;
+    format_value_parts_with(v, fmt, &FormatOptions { locale: Some(&loc), col_width_chars: None, date1904, show_zeros: true }, buf);
+    if buf.overflow() {
         return false;
     }
-    for p in &r.parts {
-        match p {
-            FmtPart::Text(s) => out.extend(s),
-            FmtPart::Skip(_) => out.push(u16::from(b' ')),
-            FmtPart::General(x) => out.ascii_or_units(&format_general(*x, &loc, DEFAULT_GENERAL_BUDGET)),
-            FmtPart::Fill(_) => {}
+    for i in 0..buf.len() {
+        match buf.part(i) {
+            Some(PartRef::Text(s)) => out.extend(s),
+            Some(PartRef::Skip(_)) => out.push(u16::from(b' ')),
+            Some(PartRef::General(x)) => {
+                general.clear();
+                buf.general_into(x, &loc, DEFAULT_GENERAL_BUDGET, general);
+                out.ascii_or_units(general);
+            }
+            Some(PartRef::Fill(_)) | None => {}
         }
     }
     true

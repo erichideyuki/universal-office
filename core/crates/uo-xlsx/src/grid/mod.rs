@@ -36,7 +36,7 @@ pub mod style;
 pub mod table_style;
 pub mod text;
 
-pub use cellval::{CellCtx, CellRead, display_text, file_text_input, text_input};
+pub use cellval::{CellCtx, CellRead, display_text, display_text_into, file_text_input, text_input};
 pub use entry::{
     Arity, CanonicalSyntax, EditValue, Entry, EntryContext, EntryValue, FmtCategory, FormatLookup, FormulaLang, FormulaLocale,
     FormulaSyntax, NumFmtHint, auto_close, currency_hint, edit_text, error_text, file_prefix, fmt, format_category, infer_formula_format,

@@ -428,14 +428,33 @@ pub fn rgba(c: &str, a: f64) -> String {
     format!("rgba({},{},{},{})", p[0], p[1], p[2], a)
 }
 
-/// The letters of a column number (`colLetters`).
-pub fn col_letters(col: u32) -> Vec<u16> {
-    let mut s: Vec<u16> = Vec::new();
+/// The letters of a column number (`colLetters`) written into a stack buffer (a `u32` column has at most 7 letters).
+pub fn col_letters_in(col: u32, b: &mut [u16; 8]) -> &[u16] {
+    let mut i = b.len();
     let mut c = col;
-    while c > 0 {
-        s.push(65 + u16::try_from((c - 1) % 26).unwrap_or(0));
+    while c > 0 && i > 0 {
+        i -= 1;
+        if let Some(slot) = b.get_mut(i) {
+            *slot = 65 + u16::try_from((c - 1) % 26).unwrap_or(0);
+        }
         c = (c - 1) / 26;
     }
-    s.reverse();
-    s
+    b.get(i..).unwrap_or(&[])
+}
+
+/// The decimal digits of a row number written into a stack buffer.
+pub fn row_digits_in(row: u32, b: &mut [u16; 10]) -> &[u16] {
+    let mut i = b.len();
+    let mut r = row;
+    loop {
+        i -= 1;
+        if let Some(slot) = b.get_mut(i) {
+            *slot = 48 + u16::try_from(r % 10).unwrap_or(0);
+        }
+        r /= 10;
+        if r == 0 || i == 0 {
+            break;
+        }
+    }
+    b.get(i..).unwrap_or(&[])
 }

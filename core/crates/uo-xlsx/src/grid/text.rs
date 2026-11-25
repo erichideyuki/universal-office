@@ -4,11 +4,11 @@
 //! (`wrapLines`), which the automatic row height needs.
 //!
 //! The viewport path allocates nothing per cell once the buffers are warm: [`layout_cell_text`] fills a reusable
-//! [`CellText`]. The one allocation left per formatted cell is `uo_numfmt::format_value_parts`' own parts vector
-//! (that crate is not part of this frontier; recorded as an open item).
+//! [`CellText`], which also keeps the number-format engine's buffers and the parsed codes of the viewport (stage 5b:
+//! `uo_numfmt::format_value_parts_with` into a `FormatBuf`).
 
 use uo_jsnum::math;
-use uo_numfmt::{FmtPart, FormatLocale, FormatOptions, Value, decimal_digits, format_general, format_value_parts};
+use uo_numfmt::{Format, FormatBuf, FormatLocale, FormatOptions, PartRef, Value, decimal_digits_into, format_value_parts_with};
 use uo_text::utf16::{code_points, decode_at};
 
 /// Characters Excel keeps in a cell.
@@ -358,13 +358,84 @@ pub struct CellText {
     pub filled: bool,
     /// Text that may overflow into empty neighbours.
     pub overflows: bool,
+    /// The number-format buffers and parsed codes (stage 5b): a warm layout allocates nothing for formatted cells.
+    /// Boxed so a layout moves it out and back as one pointer (no drop glue over its vectors per cell).
+    fmt: Option<Box<FmtCache>>,
+}
+
+/// Format codes parsed and kept by a [`CellText`] (a viewport has a handful of distinct codes).
+const FMT_CODES: usize = 16;
+
+/// The formatting state a [`CellText`] keeps between cells.
+#[derive(Clone, Debug, Default)]
+struct FmtCache {
+    buf: FormatBuf,
+    /// `(code, parsed)`, at most [`FMT_CODES`], replaced in turn.
+    codes: Vec<(Vec<u16>, Format)>,
+    next: usize,
+    /// The General texts of the parts (UTF-16) and their spans, in part order.
+    gtext: Vec<u16>,
+    gspans: Vec<(usize, usize)>,
+    general: String,
+    joined: Vec<u16>,
+    int: Vec<u8>,
+    frac: Vec<u8>,
+    /// The colour string of the previous cell, reused.
+    spare_color: String,
+}
+
+impl FmtCache {
+    /// The index of the parsed `code` in `codes` (parsed on first use).
+    fn code_index(&mut self, code: &[u16]) -> usize {
+        if let Some(i) = self.codes.iter().position(|(c, _)| c.as_slice() == code) {
+            return i;
+        }
+        let f = Format::parse(Some(code));
+        if self.codes.len() < FMT_CODES {
+            self.codes.push((code.to_vec(), f));
+            return self.codes.len() - 1;
+        }
+        let i = self.next % FMT_CODES;
+        self.next = i + 1;
+        if let Some(slot) = self.codes.get_mut(i) {
+            slot.0.clear();
+            slot.0.extend_from_slice(code);
+            slot.1 = f;
+        }
+        i
+    }
+
+    /// Formats `value` with `code` into `buf`.
+    fn format(&mut self, value: Value<'_>, code: Option<&[u16]>, opts: &FormatOptions<'_>) {
+        let general = Format::general();
+        let fmt = match code.filter(|c| !c.is_empty()) {
+            Some(c) => {
+                let i = self.code_index(c);
+                self.codes.get(i).map_or(&general, |(_, f)| f)
+            }
+            None => &general,
+        };
+        format_value_parts_with(value, fmt, opts, &mut self.buf);
+    }
+
+    /// `formatGeneral(v, loc, budget)` as UTF-16 into `gtext` (cleared first).
+    fn general_units(&mut self, v: f64, loc: &FormatLocale, budget: i32) {
+        self.general.clear();
+        self.buf.general_into(v, loc, budget, &mut self.general);
+        self.gtext.clear();
+        self.gtext.extend(self.general.encode_utf16());
+    }
 }
 
 impl CellText {
     /// Empties it (capacity kept).
     pub fn clear(&mut self) {
         self.text.clear();
-        self.color = None;
+        if let Some(c) = self.color.take()
+            && let Some(f) = self.fmt.as_deref_mut()
+        {
+            f.spare_color = c;
+        }
         self.pieces.clear();
         self.buf.clear();
         self.width = 0.0;
@@ -390,16 +461,67 @@ impl CellText {
         self.buf.resize(self.buf.len() + n, ch);
         self.pieces.push(TextPiece { start, len: u32::try_from(n).unwrap_or(u32::MAX), x });
     }
+
+    /// Sets the colour, reusing the previous cell's string.
+    fn set_color(&mut self, c: Option<&str>, spare: &mut String) {
+        if let Some(old) = self.color.take() {
+            *spare = old;
+        }
+        if let Some(c) = c {
+            let mut s = std::mem::take(spare);
+            s.clear();
+            s.push_str(c);
+            self.color = Some(s);
+        }
+    }
 }
 
 fn is_general_ci(code: &[u16]) -> bool {
     code.len() == 7 && code.iter().zip(b"general").all(|(&u, &g)| u == u16::from(g) || u == u16::from(g.to_ascii_uppercase()))
 }
 
+/// The parts a layout reads: one text, or a formatted result (with its General parts turned into the texts of
+/// `general` when given; without it a General part is passed through, and the layout ignores it).
+enum Parts<'a> {
+    One(&'a [u16]),
+    Buf { buf: &'a FormatBuf, general: Option<GeneralTexts<'a>> },
+}
+
+/// The General parts' texts: the units and one `(start, len)` span per General part, in order.
+type GeneralTexts<'a> = (&'a [u16], &'a [(usize, usize)]);
+
+impl Parts<'_> {
+    fn each(&self, mut f: impl FnMut(PartRef<'_>)) {
+        match self {
+            Parts::One(t) => f(PartRef::Text(t)),
+            Parts::Buf { buf, general } => {
+                let mut g = 0usize;
+                for p in buf.parts() {
+                    match (p, general) {
+                        (PartRef::General(_), Some((text, spans))) => {
+                            let (s, l) = spans.get(g).copied().unwrap_or((0, 0));
+                            g += 1;
+                            f(PartRef::Text(text.get(s..s + l).unwrap_or(&[])));
+                        }
+                        (p, _) => f(p),
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// Layout of the displayed text and its horizontal pieces for a cell of `col_px` px (column or merge width), with
 /// the widths of font `m` (`layoutCellText`). `out` is cleared first.
 pub fn layout_cell_text<M: FontMetrics + ?Sized>(input: &CellTextInput<'_>, m: &M, col_px: f64, out: &mut CellText) {
     out.clear();
+    // the formatting state goes out of `out` for the call (moving vectors: no allocation) and comes back at the end
+    let mut fc = out.fmt.take().unwrap_or_default();
+    layout_in(input, m, col_px, out, &mut fc);
+    out.fmt = Some(fc);
+}
+
+fn layout_in<M: FontMetrics + ?Sized>(input: &CellTextInput<'_>, m: &M, col_px: f64, out: &mut CellText, fc: &mut FmtCache) {
     // useful width: the count of `#` uses the whole column; fit/fill take the indent off
     let full = col_px - cell_margin_px(m.ppem()) - input.edge_px;
     let avail = full - input.indent_px;
@@ -422,31 +544,34 @@ pub fn layout_cell_text<M: FontMetrics + ?Sized>(input: &CellTextInput<'_>, m: &
             let s = input.str.get(..MAX_CELL_CHARS).unwrap_or(input.str);
             let general = input.code.is_none_or(|c| c.is_empty() || is_general_ci(c));
             if general {
-                plain(s, m, None, None, out);
+                plain(s, m, None, None, out, &mut fc.spare_color);
                 return;
             }
             let opts = FormatOptions { locale: input.locale, col_width_chars: None, date1904: false, show_zeros: true };
-            let r = format_value_parts(Value::Str(s), input.code, &opts);
+            fc.format(Value::Str(s), input.code, &opts);
+            let FmtCache { buf, joined, spare_color, .. } = fc;
+            let parts = Parts::Buf { buf, general: None };
             // text with `*x`: fits by the whole column (the indent only shrinks the fill; measured, e13)
-            if r.parts.iter().any(|p| matches!(p, FmtPart::Fill(_))) {
-                fit(&r.parts, r.color, m, avail, full, false, full, out);
+            if buf.parts().any(|p| matches!(p, PartRef::Fill(_))) {
+                fit(&parts, buf.color(), m, avail, full, false, full, out, spare_color);
                 return;
             }
-            if let [FmtPart::Text(t)] = r.parts.as_slice()
-                && t.as_slice() == s
+            if buf.len() == 1
+                && let Some(PartRef::Text(t)) = buf.part(0)
+                && t == s
             {
-                plain(s, m, r.color, None, out);
+                plain(s, m, buf.color(), None, out, spare_color);
                 return;
             }
-            let mut joined: Vec<u16> = Vec::new();
-            for p in &r.parts {
+            joined.clear();
+            for p in buf.parts() {
                 match p {
-                    FmtPart::Text(t) => joined.extend_from_slice(t),
-                    FmtPart::Skip(_) => joined.push(32),
+                    PartRef::Text(t) => joined.extend_from_slice(t),
+                    PartRef::Skip(_) => joined.push(32),
                     _ => {}
                 }
             }
-            plain(&joined, m, r.color, Some(&r.parts), out);
+            plain(joined, m, buf.color(), Some(&parts), out, spare_color);
         }
         CellKind::Number => {
             let v = input.num;
@@ -462,46 +587,56 @@ pub fn layout_cell_text<M: FontMetrics + ?Sized>(input: &CellTextInput<'_>, m: &
             }
             let opts =
                 FormatOptions { locale: input.locale, col_width_chars: None, date1904: input.date1904, show_zeros: input.show_zeros };
-            let r = format_value_parts(Value::Num(v), input.code, &opts);
+            fc.format(Value::Num(v), input.code, &opts);
             let loc = input.locale.unwrap_or_else(|| uo_numfmt::pt_br());
-            if r.overflow {
+            if fc.buf.overflow() {
                 hashes(m, full, false, out);
-                out.color = r.color;
+                out.set_color(fc.buf.color(), &mut fc.spare_color);
                 return;
             }
-            if r.parts.is_empty() {
-                out.color = r.color;
+            if fc.buf.is_empty() {
+                out.set_color(fc.buf.color(), &mut fc.spare_color);
                 return;
             }
-            if let [FmtPart::General(gv)] = r.parts.as_slice() {
-                match general_fit(*gv, m, avail, loc) {
+            let single_general = match fc.buf.part(0) {
+                Some(PartRef::General(gv)) if fc.buf.len() == 1 => Some(gv),
+                _ => None,
+            };
+            if let Some(gv) = single_general {
+                let r = general_fit(gv, m, avail, loc, fc);
+                let FmtCache { buf, gtext, spare_color, .. } = fc;
+                match r {
                     GeneralFit::Hashes => {
                         hashes(m, full, true, out);
-                        out.color = r.color;
+                        out.set_color(buf.color(), spare_color);
                     }
-                    GeneralFit::Fallback(s) => {
+                    GeneralFit::Fallback => {
                         // no slot at all: Excel still shows the rounded digit (without checking the width)
-                        let w = text_width(m, &s, f64::INFINITY);
-                        out.color = r.color;
-                        out.text.extend_from_slice(&s);
-                        out.push_piece(&s, 0.0);
+                        let w = text_width(m, gtext, f64::INFINITY);
+                        out.set_color(buf.color(), spare_color);
+                        out.text.extend_from_slice(gtext);
+                        out.push_piece(gtext, 0.0);
                         out.width = w;
                     }
-                    GeneralFit::Text(s) => {
-                        let parts = [FmtPart::Text(s)];
-                        fit(&parts, r.color, m, avail, full, true, avail, out);
-                    }
+                    GeneralFit::Text => fit(&Parts::One(gtext), buf.color(), m, avail, full, true, avail, out, spare_color),
                 }
                 return;
             }
-            // the General parts as their text, in place (no second vector)
-            let mut parts = r.parts;
-            for p in &mut parts {
-                if let FmtPart::General(x) = *p {
-                    *p = FmtPart::Text(general_text(x, loc, None));
-                }
+            // the General parts as their text (in part order)
+            fc.gtext.clear();
+            fc.gspans.clear();
+            let FmtCache { buf, gtext, gspans, general, spare_color, .. } = fc;
+            for i in 0..buf.len() {
+                let Some(PartRef::General(x)) = buf.part(i) else { continue };
+                // the formatter's General scratch is separate from its parts: the parts stay as they are
+                general.clear();
+                buf.general_into(x, loc, uo_numfmt::DEFAULT_GENERAL_BUDGET, general);
+                let start = gtext.len();
+                gtext.extend(general.encode_utf16());
+                gspans.push((start, gtext.len() - start));
             }
-            fit(&parts, r.color, m, avail, full, false, avail, out);
+            let parts = Parts::Buf { buf, general: Some((gtext, gspans)) };
+            fit(&parts, buf.color(), m, avail, full, false, avail, out, spare_color);
         }
     }
 }
@@ -565,17 +700,19 @@ fn integer_digits_value(a: f64) -> u64 {
     (uo_jsnum::conv::to_uint32(hi) as u64) << 32 | u64::from(uo_jsnum::conv::to_uint32(lo))
 }
 
-fn general_text(v: f64, loc: &FormatLocale, budget: Option<i32>) -> Vec<u16> {
-    format_general(v, loc, budget.unwrap_or(uo_numfmt::DEFAULT_GENERAL_BUDGET)).encode_utf16().collect()
-}
-
 /// Plain text (overflows): one piece, `_x` drawn with the width of x.
-fn plain<M: FontMetrics + ?Sized>(s: &[u16], m: &M, color: Option<String>, parts: Option<&[FmtPart]>, out: &mut CellText) {
+fn plain<M: FontMetrics + ?Sized>(
+    s: &[u16],
+    m: &M,
+    color: Option<&str>,
+    parts: Option<&Parts<'_>>,
+    out: &mut CellText,
+    spare: &mut String,
+) {
+    out.set_color(color, spare);
     if s.is_empty() {
-        out.color = color;
         return;
     }
-    out.color = color;
     out.text.extend_from_slice(s);
     let Some(parts) = parts else {
         out.push_piece(s, 0.0);
@@ -584,16 +721,14 @@ fn plain<M: FontMetrics + ?Sized>(s: &[u16], m: &M, color: Option<String>, parts
         return;
     };
     let mut x = 0.0;
-    for p in parts {
-        match p {
-            FmtPart::Text(t) => {
-                out.push_piece(t, x);
-                x += text_width(m, t, f64::INFINITY);
-            }
-            FmtPart::Skip(ch) => x += f64::from(m.adv(u32::from(*ch))),
-            _ => {}
+    parts.each(|p| match p {
+        PartRef::Text(t) => {
+            out.push_piece(t, x);
+            x += text_width(m, t, f64::INFINITY);
         }
-    }
+        PartRef::Skip(ch) => x += f64::from(m.adv(u32::from(ch))),
+        _ => {}
+    });
     out.width = x;
     out.overflows = true;
 }
@@ -624,48 +759,47 @@ fn hashes<M: FontMetrics + ?Sized>(m: &M, avail: f64, general: bool, out: &mut C
 /// A number/text with parts: checks that it fits (`_x` = a space) and expands the `*x`.
 #[allow(clippy::too_many_arguments)]
 fn fit<M: FontMetrics + ?Sized>(
-    parts: &[FmtPart],
-    color: Option<String>,
+    parts: &Parts<'_>,
+    color: Option<&str>,
     m: &M,
     avail: f64,
     full: f64,
     general: bool,
     fit_avail: f64,
     out: &mut CellText,
+    spare: &mut String,
 ) {
     let mut range_w = 0.0;
     let mut paint_w = 0.0;
     let mut fill_ch: Option<u16> = None;
-    for p in parts {
-        match p {
-            FmtPart::Text(t) => {
-                let w = text_width(m, t, f64::INFINITY);
-                range_w += w;
-                paint_w += w;
-            }
-            FmtPart::Skip(ch) => {
-                range_w += f64::from(m.adv(32));
-                paint_w += f64::from(m.adv(u32::from(*ch)));
-            }
-            FmtPart::Fill(ch) => fill_ch = Some(*ch),
-            FmtPart::General(_) => {}
+    parts.each(|p| match p {
+        PartRef::Text(t) => {
+            let w = text_width(m, t, f64::INFINITY);
+            range_w += w;
+            paint_w += w;
         }
-    }
+        PartRef::Skip(ch) => {
+            range_w += f64::from(m.adv(32));
+            paint_w += f64::from(m.adv(u32::from(ch)));
+        }
+        PartRef::Fill(ch) => fill_ch = Some(ch),
+        PartRef::General(_) => {}
+    });
     if range_w > fit_avail {
         hashes(m, full, general, out);
-        out.color = color;
+        out.set_color(color, spare);
         return;
     }
     let fw = fill_ch.map_or(1.0, |c| math::max(1.0, f64::from(m.adv(u32::from(c)))));
     // the formatted text of Excel has at most 255 characters (measured: `@*.` in a 1,500 px column stops at 255)
     let mut fixed_len = 0usize;
-    for p in parts {
+    parts.each(|p| {
         fixed_len += match p {
-            FmtPart::Text(t) => t.len(),
-            FmtPart::Skip(_) => 1,
+            PartRef::Text(t) => t.len(),
+            PartRef::Skip(_) => 1,
             _ => 0,
         };
-    }
+    });
     let cap = 255usize.saturating_sub(fixed_len) as f64;
     let n_of = |used: f64| -> usize {
         if fill_ch.is_none() {
@@ -677,70 +811,69 @@ fn fit<M: FontMetrics + ?Sized>(
     let n_text = n_of(range_w);
     let n_paint = n_of(paint_w);
     let mut x = 0.0;
-    for p in parts {
-        match p {
-            FmtPart::Text(t) => {
-                out.text.extend_from_slice(t);
-                out.push_piece(t, x);
-                x += text_width(m, t, f64::INFINITY);
-            }
-            FmtPart::Skip(ch) => {
-                out.text.push(32);
-                x += f64::from(m.adv(u32::from(*ch)));
-            }
-            FmtPart::Fill(ch) => {
-                out.text.resize(out.text.len() + n_text, *ch);
-                if n_paint > 0 {
-                    out.push_repeat(*ch, n_paint, x);
-                    x += n_paint as f64 * fw;
-                }
-            }
-            FmtPart::General(_) => {}
+    parts.each(|p| match p {
+        PartRef::Text(t) => {
+            out.text.extend_from_slice(t);
+            out.push_piece(t, x);
+            x += text_width(m, t, f64::INFINITY);
         }
-    }
-    out.color = color;
+        PartRef::Skip(ch) => {
+            out.text.push(32);
+            x += f64::from(m.adv(u32::from(ch)));
+        }
+        PartRef::Fill(ch) => {
+            out.text.resize(out.text.len() + n_text, ch);
+            if n_paint > 0 {
+                out.push_repeat(ch, n_paint, x);
+                x += n_paint as f64 * fw;
+            }
+        }
+        PartRef::General(_) => {}
+    });
+    out.set_color(color, spare);
     out.width = x;
     out.hashes = false;
     out.filled = fill_ch.is_some();
     out.overflows = false;
 }
 
+/// What [`general_fit`] decided; the text is in `FmtCache::gtext`.
 enum GeneralFit {
     Hashes,
-    Fallback(Vec<u16>),
-    Text(Vec<u16>),
+    Fallback,
+    Text,
 }
 
-/// General in a column of `avail` px.
-fn general_fit<M: FontMetrics + ?Sized>(v: f64, m: &M, avail: f64, loc: &FormatLocale) -> GeneralFit {
+/// General in a column of `avail` px (the text in `fc.gtext`).
+fn general_fit<M: FontMetrics + ?Sized>(v: f64, m: &M, avail: f64, loc: &FormatLocale, fc: &mut FmtCache) -> GeneralFit {
     let sign_w = if v < 0.0 { f64::from(m.adv(45)) } else { 0.0 };
     let zero_w = math::max(1.0, f64::from(m.adv(48)));
     let slots = math::floor((avail - sign_w) / zero_w);
-    let full: Vec<u16> = general_text(v, loc, None);
-    let body_len = if v < 0.0 { full.len().saturating_sub(1) } else { full.len() };
-    let s: Vec<u16>;
+    fc.general_units(v, loc, uo_numfmt::DEFAULT_GENERAL_BUDGET);
+    let body_len = if v < 0.0 { fc.gtext.len().saturating_sub(1) } else { fc.gtext.len() };
     if (body_len as f64) <= slots {
-        s = full;
+        // the full text
     } else if slots < 1.0 || slots.is_nan() {
         // no slot: a positive ≥ 0.0001 that rounds to one digit ("7", "1", "0")
         if v >= 1e-4 {
-            let (i, _) = decimal_digits(v, 0);
-            let digits = if i.is_empty() { "0".to_owned() } else { i };
-            if digits.len() == 1 {
-                return GeneralFit::Fallback(digits.encode_utf16().collect());
+            decimal_digits_into(v, 0, &mut fc.int, &mut fc.frac);
+            if fc.int.len() <= 1 {
+                fc.gtext.clear();
+                fc.gtext.push(fc.int.first().map_or(48, |&d| u16::from(d)));
+                return GeneralFit::Fallback;
             }
         }
         return GeneralFit::Hashes;
     } else {
-        s = general_text(v, loc, Some(uo_jsnum::conv::to_int32(slots)));
-        if s.is_empty() {
+        fc.general_units(v, loc, uo_jsnum::conv::to_int32(slots));
+        if fc.gtext.is_empty() {
             return GeneralFit::Hashes;
         }
     }
-    if text_width(m, &s, avail) > avail {
+    if text_width(m, &fc.gtext, avail) > avail {
         return GeneralFit::Hashes;
     }
-    GeneralFit::Text(s)
+    GeneralFit::Text
 }
 
 /// Tokens of `para.match(/[^\s-]*-+|[^\s-]+|\s+/g)`: `(start, end)` unit ranges.

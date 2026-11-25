@@ -127,7 +127,35 @@ the `println!` capture buffer; hostile-length test sizes).
 
 ## Evolution
 
-None proposed. Candidates for later: the quadratic `contains`/`position` scans in `emit_fraction`
+### Stage 5b — formatting into caller buffers (2026-11-25, Opus 5.5; record `uo-calc.md` "Stage 5b")
+
+API additions (the old functions are thin wrappers over them, so every existing caller and the parity harnesses run
+the new code; nothing removed):
+
+| Addition | What |
+|---|---|
+| `FormatBuf` | Reusable result + scratch: parts as `PartRef { Text(&[u16]), Skip, Fill, General }` over one unit arena (`len`, `part(i)`, `parts()`), `color() -> Option<&str>`, `overflow()`, `to_parts()` (the owned `FormatParts`), `general_into` |
+| `format_value_parts_into(value, code, opts, &mut FormatBuf)` / `format_value_into(value, code, opts, &mut FormatBuf, &mut Vec<u16>)` | `format_value_parts` / `format_value` without allocation once the buffers are warm (the text is APPENDED; the colour stays in the buffer) |
+| `Format` (`Format::parse(code)`, `Format::general()`, `is_general`) + `format_value_parts_with` / `format_value_with` | A code parsed once (an `Arc` of the parsed sections, `Send + Sync`): a caller formatting many cells with one code skips the per-call SipHash lookup of the parse cache. The parse cache now holds `Arc`s (was `Rc`) |
+| `format_general_into(x, loc, budget, &mut FormatBuf, &mut String)` | `format_general` appended to a `String` |
+| `decimal_digits_into(v, n_frac, &mut Vec<u8>, &mut Vec<u8>)` | `decimal_digits` into two digit vectors |
+
+Inside: the emission writes into a sink of parts over one arena, adjacent texts joined as they come, and the final
+`mergeParts(lastFillOnly(…))` (with the leading `-`) copies them into the result; the 15 significant digits come from
+`uo_jsnum::format::precision_digits` (the digits `toPrecision(15)` prints, which the TS parses back out of the text);
+dates, scientific exponents and fractions write their numbers through `uo_jsnum::format::with_js_str` (stack); the
+fraction's per-placeholder strings are slices of four number texts in reused vectors. Still allocating (rare): a
+code's first parse, the system formats `[$-F800]`/`[$-F400]` (parsed per call, as before), a non-ASCII AM/PM initial
+whose case changes. Verified: `src/into_tests.rs` (the HEAD engine kept as `src/reference/`, tests only): 60,000 seeded
+cases in debug / 400,000 in release over every format class × 4 locales (pt-BR, an English one, one with `::`
+decimal, non-ASCII AM/PM and accented month names, one with empty names/separators) × date1904 × showZeros × column
+widths, values with subnormals, ±0, ±∞, NaN, 1e21, random bit patterns: the `_into`/`_with` paths with ONE dirty
+buffer reused equal the reference part for part; General with every budget from `i32::MIN` to `i32::MAX` and
+`decimal_digits` with 0–39 places likewise (40,000 / 300,000); a warm pass over nine codes × six values allocates
+**0 B**. The committed parity capture (153,390 + 9,216 facets) and a local big capture (`--n 150000 --seed 7`: 850,378
+cases, 2,551,134 facets) are **0 mismatches**.
+
+Other candidates for later: the quadratic `contains`/`position` scans in `emit_fraction`
 over long placeholder runs could use a set (results unchanged); not worth it at Excel's 255-character
 format limit.
 

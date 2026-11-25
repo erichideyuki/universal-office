@@ -1758,6 +1758,26 @@ instead of seven, the units and advances as varints in one arena), `sym::intern_
 `format_value_parts` allocates its part strings per formatted cell (the remaining 79 KiB, found with a temporary allocation histogram);
 its texts are mostly distinct, so the message carries more units and advances than giant-1m's. Open item 1.
 
+**Stage 5b (2026-11-25, record `uo-calc.md` "Stage 5b").** Formatting into reused buffers (`CellText` keeps the
+`uo_numfmt::FormatBuf` and the parsed codes; the overflow neighbours' display text through `display_text_into`), and
+the measurement the profile found larger than the formatting (≈ 33% of the frame against ≈ 13%): ASCII advances
+merged with the GDI corrections, Excel's ascent/descent per font computed once, a memo of `excel_row_px`/
+`row_descent_px`, header labels and the grid path without allocation. Output identical (view/grid/edit parity
+suites, the `first list` bytes and every message size unchanged). `view_bench`, 1080p zoom 1, before (HEAD) and after
+alternated in the same hour, medians (min):
+
+| Scenario | Emission native (≤ 1 ms) | Emission wasm (≤ 2.5 ms) | Allocated / warm frame (≤ 64 KiB) | Message median (max) (≤ 48 KiB) |
+|---|---|---|---|---|
+| giant-200k | 1.014 (0.941) → **0.558 (0.518) ms: met** | 1.322 (1.233) → **0.915 (0.848) ms** | 58,533 → **5,355 B: met** | 50,978 (54,355) → 50,978 (54,355): **missed by 3.7%** (unchanged by construction) |
+| giant-1m | 0.824 (0.782) → **0.465 (0.440) ms** | 1.138 (1.033) → **0.769 (0.722) ms** | 12,374 → **279 B** | 45,167 (47,947) → 45,167 (47,947) |
+| showcase.xlsx | 0.005 → **0.004 ms** | 0.016 → 0.016 ms | 4,319 → **279 B** | 2,435 (8,589) → 2,435 (8,589) |
+
+At zoom 0.5 giant-200k went from 9.37 ms and 1.13 MB per frame to 4.70 ms and 44 KB. Wasm: `uo-sheet.wasm` built from HEAD and from the change (`--features sheet --profile wasm`), `js/bench-wasm.mjs`, three alternated runs (its message uses the harness's fixed measurer: 48,529 B for giant-200k, unchanged); the module grew 3,847,797 → 3,877,564 B raw, 1,377,544 → 1,384,591 B gzip (budget 1.6 MB: met). `sheet_api` (viewer and `uo-sheet-calc.wasm`) and `sheet_edit` green on the rebuilt modules. The giant-200k message is the
+one budget left: its arena carries ≈ 20,200 values per frame (units and advances, ≈ 1,160 of them two-byte varints,
+the ASCII letters) beside ≈ 1,960 items; making every unit one byte would save ≈ 1.2 KB of the ≈ 1.8 KB needed, so
+the fix is the per-font advance table of open item 1 (≈ 10,000 advance values per frame become a per-frame table),
+a codec change (`slides.uos`, both codecs, `paint-slides.ts`, `validate`, the parity canon) — not stage 5b's.
+
 | Open → first list | Native | Wasm (`uo-sheet.wasm`) | Wasm with the calc (`uo-sheet-calc.wasm`, recalc at open) | Budget |
 |---|---|---|---|---|
 | giant-1m | 173.7 ms | 225.6 ms | 263.2 ms | ≤ 250 ms native, ≤ 500 ms wasm: **met** |
@@ -1829,6 +1849,8 @@ sheet-engine.d.ts, universal-sheet.ts}`, `core/tools/licenses/gen-notices.mjs` +
 1. **giant-200k budgets** (native emission 1.065 ms against 1 ms, 79 KiB allocated against 64 KiB, message 49.8 KiB native / 47.4 KiB
    wasm against 48 KiB): a scratch-buffer entry in `uo-numfmt` (`format_value_parts` into caller buffers) removes the allocation and most
    of the time; the message needs a per-font advance table or `u8` advances for the next step. giant-1m and showcase meet all budgets.
+   **Stage 5b**: emission (0.56 ms) and allocation (5.4 KB) met; the message (50,978 B) is what remains — the per-font
+   advance table (see "Budgets", stage 5b note).
 2. **SH3 cost in a browser**: `uo-sheet-calc.wasm` is a full second viewer (2.04 MB gzip, the viewer reopens the bytes there and swaps
    the book); its fetch/compile time in Chromium/WebKit is not measured, and a workbook that needs the recalc downloads both modules.
    A calc-only module would need the store to cross modules. `wasm-opt` is not applied to either module.

@@ -130,10 +130,94 @@ fn row_at(s: &str, i: usize) -> Option<i32> {
     None
 }
 
+/// A memo of the row metrics (stage 5b): the viewport asks [`excel_row_px`] and [`row_descent_px`] for every cell, and
+/// the answer is a pure function of (name, size, weight) behind a normalisation and table searches. A few entries
+/// replaced in turn; names longer than [`MEMO_NAME`] bytes are not memoized. Results are unchanged by construction.
+const MEMO_NAME: usize = 48;
+const MEMO_SLOTS: usize = 8;
+
+#[derive(Clone, Copy)]
+struct MemoKey {
+    /// `u8::MAX` = no name.
+    len: u8,
+    name: [u8; MEMO_NAME],
+    size: u64,
+    bold: bool,
+}
+
+impl MemoKey {
+    fn of(name: Option<&str>, size_pt: f64, bold: bool) -> Option<MemoKey> {
+        let mut k = MemoKey { len: u8::MAX, name: [0; MEMO_NAME], size: size_pt.to_bits(), bold };
+        if let Some(n) = name {
+            let dst = k.name.get_mut(..n.len())?;
+            dst.copy_from_slice(n.as_bytes());
+            k.len = u8::try_from(n.len()).ok()?;
+        }
+        Some(k)
+    }
+
+    fn eq(&self, o: &MemoKey) -> bool {
+        self.len == o.len && self.size == o.size && self.bold == o.bold && self.name == o.name
+    }
+}
+
+struct Memo {
+    slots: [Option<(MemoKey, i32)>; MEMO_SLOTS],
+    next: usize,
+}
+
+impl Memo {
+    const fn new() -> Memo {
+        Memo { slots: [None; MEMO_SLOTS], next: 0 }
+    }
+
+    fn get(&self, k: &MemoKey) -> Option<i32> {
+        self.slots.iter().flatten().find(|(s, _)| s.eq(k)).map(|&(_, v)| v)
+    }
+
+    fn put(&mut self, k: MemoKey, v: i32) {
+        let i = self.next % MEMO_SLOTS;
+        self.next = i + 1;
+        if let Some(s) = self.slots.get_mut(i) {
+            *s = Some((k, v));
+        }
+    }
+}
+
+thread_local! {
+    static ROW_PX_MEMO: std::cell::RefCell<Memo> = const { std::cell::RefCell::new(Memo::new()) };
+    /// `row_descent_px` (its `None` stored as `i32::MIN`).
+    static ROW_DESC_MEMO: std::cell::RefCell<Memo> = const { std::cell::RefCell::new(Memo::new()) };
+}
+
+fn memoized(
+    memo: &'static std::thread::LocalKey<std::cell::RefCell<Memo>>,
+    name: Option<&str>,
+    size_pt: f64,
+    bold: bool,
+    f: impl FnOnce() -> i32,
+) -> i32 {
+    let Some(k) = MemoKey::of(name, size_pt, bold) else { return f() };
+    if let Some(v) = memo.with(|m| m.try_borrow().ok().and_then(|m| m.get(&k))) {
+        return v;
+    }
+    let v = f();
+    memo.with(|m| {
+        if let Ok(mut m) = m.try_borrow_mut() {
+            m.put(k, v);
+        }
+    });
+    v
+}
+
 /// Height (px) Excel gives a text line in the font: the height of an auto-fitted row whose largest font is this
 /// one, and of each line of a wrapped text (`excelRowPx`). An unmeasured family is Arial.
 #[must_use]
 pub fn excel_row_px(name: Option<&str>, size_pt: f64, bold: bool) -> i32 {
+    memoized(&ROW_PX_MEMO, name, size_pt, bold, || excel_row_px_of(name, size_pt, bold))
+}
+
+fn excel_row_px_of(name: Option<&str>, size_pt: f64, bold: bool) -> i32 {
     let fam = measured_family(name).unwrap_or("arial");
     let p = ppem_of(size_pt);
     let reg = find(ROW_PX, fam).copied().unwrap_or("");
@@ -262,7 +346,10 @@ const SEGOE_DESC: &[(i32, i32)] =
 /// `n·R(font) + max(0, row descent − font descent)`. `None` = a measured family without a known descent.
 #[must_use]
 pub fn row_descent_px(name: Option<&str>, size_pt: f64, bold: bool) -> Option<i32> {
-    with_normalized(name.unwrap_or(""), |fam| row_descent_of(fam, name, size_pt, bold))
+    let v = memoized(&ROW_DESC_MEMO, name, size_pt, bold, || {
+        with_normalized(name.unwrap_or(""), |fam| row_descent_of(fam, name, size_pt, bold)).unwrap_or(i32::MIN)
+    });
+    (v != i32::MIN).then_some(v)
 }
 
 fn row_descent_of(fam: &str, name: Option<&str>, size_pt: f64, bold: bool) -> Option<i32> {

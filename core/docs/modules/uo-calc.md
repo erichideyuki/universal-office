@@ -1559,8 +1559,80 @@ later pass (maintainer decision).
 
 (1) chain-100k 2.1× and shared-1m 2.2× of Excel 1 thread (above). (2) The session wiring of `Engine::set_cells` for SH5's
 huge undo/redo (uo-xlsx). (3) numfmt still allocates per call (`decimal_digits`'s strings, `FmtPart` vectors) and
-`toExponential` once per non-integer number → text: text-ts is at 1.06–1.08× Excel. (4) ACCRINT over 1E8-day spans
-(fuzz slow input, A4c). (5) The fuzz crate's `xlsx_roundtrip` module line (above).
+`toExponential` once per non-integer number → text: text-ts is at 1.06–1.08× Excel — **closed by stage 5b** (below). (4)
+ACCRINT over 1E8-day spans (fuzz slow input, A4c). (5) The fuzz crate's `xlsx_roundtrip` module line (above).
+
+### Stage 5b — formatting without allocation (as built, 2026-11-25, Opus 5.5)
+
+Two measured misses shared one cause: the number formatter and number → text allocated per call (text-ts 1.06× Excel
+1 thread; the giant-200k frame of `uo-xlsx.md` C4b over its emission and allocation budgets). Profiled first with the
+local sampler (the stage 5 tool plus a viewport mode; not committed): text-ts spent ≈ 17% in the heap (`RtlAllocateHeap`
+/`RtlFreeHeap`/`finish_grow`), the TEXT code's units copied per call and numfmt's part strings, digit strings and
+`toPrecision` text being the callers; the giant-200k frame spent ≈ 13% formatting and — the larger part — ≈ 33% in
+measurement: `excel_row_px`/`row_descent_px` normalising the family name and searching the tables for every cell (22%),
+and `adv` binary-searching the GDI corrections for every character (11%).
+
+| Piece | Where | Change |
+|---|---|---|
+| numfmt into caller buffers | `uo-numfmt` (`FormatBuf`, `Format`, `*_into`, `*_with`; record `uo-numfmt.md` "Stage 5b") | The emission writes parts over one unit arena (adjacent texts joined as they come; the final `mergeParts(lastFillOnly(…))` copies them into the result), digits into reused vectors, dates/exponents/fractions through stack number texts; a code parsed once is a shareable `Format`. The old functions are wrappers: every caller and harness runs the new code |
+| 15 significant digits | `uo_jsnum::format::precision_digits` (+ `to_precision_into`, `to_exponential_into`, `to_js_string_into`, `with_js_str`) | `decimalDigits` parsed the digits back out of `toPrecision(15)`'s text, number → text out of `toExponential(14)`'s: both now take the digits and the point from the same `DoubleToAscii` call (tests `uo-jsnum/tests/into.rs`, `general_text_path_is_unchanged`) |
+| TEXT | `functions/text` `text_fn`, `format_for_text`, `PassCache::text_format` | The pass keeps the code's translation PARSED (`uo_numfmt::Format`; was the canonical code, parsed again per call through the SipHash cache); the code's and a text value's units go into thread buffers (`TEXT_SCRATCH`, emptied by `functions::text::clear_caches`), the formatting into a reused `FormatBuf` |
+| Number → text | `coerce::number_to_text_general` | `precision_digits(|x|, 15)` instead of `toExponential(14)` + split + `parseInt`: no allocation left on the general path |
+| Viewport cell text | `uo-xlsx` `grid/text.rs` (`CellText` keeps a boxed `FmtCache`: `FormatBuf`, 16 parsed codes, General texts, the colour string reused), `display_text_into` + `view/region.rs` `HasScratch` (the overflow neighbours' display text) | No allocation per formatted cell; the colour string is recycled |
+| Measurement | `grid/measure.rs` (ASCII advances merged with the GDI corrections at font creation, a correction never overwritten by a measurement; Excel's ascent/descent per font computed once), `grid/metrics.rs` (8-slot memo of `excel_row_px`/`row_descent_px` keyed by name bytes, size bits, weight) | One load per ASCII character; the row metrics once per (font, size, weight) |
+| Headers and grid path | `view/chrome.rs` `col_letters_in`/`row_digits_in`, `view/region.rs` (grid path vector kept in `RegionScratch`) | Labels on the stack, no vector per frame |
+
+Equal by construction and checked: `uo-numfmt/src/into_tests.rs` compares the buffer paths, with one dirty buffer reused
+across calls, against the pre-5b engine kept verbatim under `src/reference/` (tests only) — 60,000 seeded cases (debug)
+/ 400,000 (release) over every format class (General, fixed, grouping, percent, scientific/engineering, fractions with
+fixed and free denominators, dates, times, elapsed, sub-seconds, AM/PM and `a/p`, `[$-F800]`/`[$-F400]`, LCIDs, text
+sections, conditions, colours, `_x`/`*x`, astral and lone-surrogate literals) × pt-BR / English / an odd locale
+(`::` decimal, non-ASCII AM/PM and month names) / empty names × 1904 × showZeros × column widths × values with
+subnormals, ±0, ±∞, NaN, 1e21, random bit patterns; General over every budget class and `decimal_digits` 0–39 places
+(40,000 / 300,000); a warm pass over nine codes × six values allocates 0 B. uo-numfmt's committed parity capture and a
+local `--n 150000 --seed 7` capture (850,378 cases, 2,551,134 facets): 0 mismatches.
+
+Calc: `cargo test -p uo-calc --all-features` (debug) green; release with `UO_A1_BIG=1 … UO_A5_BIG=1`: a1 CI 52,402 / big
+486,022 calls, a2 CI 158,153, calc-order CI + ops + **big 800 workbooks, 11,035,843 values, orders/RAND/cycles/incremental
+all equal**, bank 35,295 / bank-big 70,590, calc-traps 54,097, a5 142,102 + calc-tests big 14,333, stage 5 differential
+1,500 workbooks × 25 steps: **0 mismatches**, except **a2-big: 2** — a parser canon of a structured reference
+(`Tbl[…]` gives `"col1":":"` where the TS has no `col1`), identical on HEAD (sources swapped back and rerun): a
+pre-existing divergence on an input the regenerated capture added (the big captures were not on disk and were
+regenerated from the frozen TS; a2-big is 276,721 records against the older 251,407, the drift noted in "Captures"),
+not stage 5b's — left for the A2 owner. calc-traps-big was regenerated for the 34 functions stage 5b reaches only
+(`--only TEXT,FIXED,DOLLAR,BAHTTEXT,CONCAT,…,UNICODE`, 18,060 calls): the full `--big` run's crashing children wrote a
+2.7 GB WSL crash dump to C: (deleted; the run was stopped). Sheet: `uo-xlsx --all-features --lib --tests` green
+(edit_parity 16,064 facets, 16,009 equal, 55 declared C5b-5, 0 unexplained; view/grid/paint/cf parity suites
+unchanged); `uo-ffi` green, `sheet-native.tsv` unchanged; `uo-jsnum` green (`tests/into.rs`, memory gate extended to the
+new functions); wasm `sheet_api` (viewer 4 + 1 skipped, with the calc 5/5) and `sheet_edit` 8/8 on rebuilt modules.
+Clippy `-D warnings --no-deps` native (`--all-targets --all-features`) and wasm32 (lib, `uo-xlsx` view/calc/edit) clean for
+uo-jsnum, uo-numfmt, uo-calc, uo-xlsx; `grep-bans` and `float-casts` (those four crates; with `uo-xlsx` view/calc/edit
+only the 7 pre-existing hits in `save/`) clean; rustfmt on the touched files.
+
+### Numbers (Stage 5b)
+
+Same machine and method as stage 5 (one workload per process, before = HEAD binaries built at the start of the session,
+before/after alternated in the same hour, the minimum of the per-run p50 over 4 runs × 7 timed recalcs; engine = the
+median of 5 recalcs, minimum over 4 alternated runs). Excel = 1 thread (stage 5 table). The machine was less loaded than
+during stage 5: the "before" column is the comparison, not the stage 5 figures.
+
+| Workload | Excel 1 thr | before (HEAD) | **after** | **after / Excel** |
+|---|---|---|---|---|
+| chain-100k (session) | 3.95 | 7.52 | 7.56 | 1.91 |
+| shared-1m (session) | 35.6 | 73.55 | 73.33 | 2.06 |
+| calc-heavy-20000 (session) | 98.2 | 46.06 | 45.67 | **0.47** |
+| text-50k.xlsx = text-ts (session) | 21.3 | 20.53 | **16.67** | **0.78** |
+| text-ts-50k (engine) | 21.3 | 24.76 | **18.44** | **0.87** |
+| text-50k-ops `A{i}&"x"&i` (engine) | 14.4 | 8.96 | 8.93 | **0.62** |
+| text-fn-50k (engine) | 22.8 | 24.38 | **20.38** | **0.89** |
+| sum-ranges-100k (session) | 37.7 | 30.39 | 30.63 | **0.81** |
+| volatile-10k (session) | 2.36 | 2.34 | 2.33 | **0.99** |
+
+text-ts −19% (session) / −26% (engine) and text-fn −16%; the others are unchanged within the noise (they format
+nothing; text-50k-ops is the integer fast path of stage 5). volatile-10k formats nothing either: its stage 5 figure
+(2.54, 1.08×) was a loaded run; in this hour both builds measure 2.33–2.46 against Excel's 2.36 (its profile is the
+evaluator: per-evaluation compile of the unshared `A{i}*2+i` lists 13%, `eval_program` 13%, `evaluate` 12%). The
+frame budgets of the viewport are in `uo-xlsx.md` C4b "Budgets" (stage 5b note).
 
 ## Frontiers (closed scope per frontier; all Opus)
 
@@ -1773,6 +1845,8 @@ budgets in `uo-xlsx.md`. If the viewer exceeds 1.6 MB gzip, the fallback is a la
   **Stage 5 (2026-11-25, target = Excel 1 thread, approved)**: calc-heavy 0.51×, sum-ranges 0.89×, text-50k-ops 0.67×,
   text-fn 1.01×, text-ts 1.06×, volatile 1.08× of Excel 1 thread; chain-100k 2.1× and shared-1m 2.2× remain (flat profile,
   explained); wasm 0.06–0.38× TS. Section "Stage 5 — evaluator to Excel's speed".
+  **Stage 5b (2026-11-25)**: text-ts 0.78× (session) / 0.87× (engine), text-fn 0.89×, volatile 0.99× of Excel 1 thread;
+  section "Stage 5b — formatting without allocation".
 - SH7 (found in S0): a duplicate `<row r>` element. The component's paint index REPLACES the row's whole cell map with
   the later element's (`universal-sheet.ts:4228`, `rowMap.set(r.r, cm)`), so the earlier element's cells vanish from
   the TS paint, while the calc (`fromSheetCore` + `SheetStore.set`) and the store facet keep every position, the last
@@ -1811,3 +1885,4 @@ Listed in the plan's §16 with the evidence.
 | A4f (logical/info/cube family: 44 bodies, `FnContext::lambda_arity`, the `Memo` of the TS `??=` caches, the LAMBDA fills and bounds, `tests/a4f.rs`, the logical-100k benchmark in both runners, two harness fixes, fuzz seeds) | Opus | ≈ 55 min wall (10:16-11:10) | **0 parity rounds**: the first bank and trap replays of the family were equal (CI bank 517, traps 3,360; release 3,444; big 1,034 + 17,616). Rework found by the tests, benchmarks and fuzz of the same session, all fixed by the same agent: (1) ISEVEN/ISODD's array lift turned an element's Excel error into the whole result through `?` — caught in review before any run (A4c's lesson); (2) T built its empty text on every call → only when a result needs it; (3) the zero-allocation test showed AND/OR over a multi-cell area allocating in the engine (≈ 96 B per call, open item 1) — the one-cell area reads the cell (A4f-5); (4) two tests of other frontiers changed once IF had a body (A4f-8): `a3_robust` incremental = full on a `-0` the TS write-back keeps (traced: a fresh formula cell starts at 0 and `-0 !== 0` is false), and `a4_robust`'s debug bound hit by A4c's RATE over a whole column (6.2 s under load) → whole-column calls skipped in debug, bound 1,500 ms again; (5) the bench's first expectations of array texts (format `a3x1[…;…]`) in `tests/a4f.rs`; (6) a Python patch of a test lost its backslashes (Bash halving) — redone from a file. At the end the crate did not compile for 10 min (A4e mid-edit: `PassCache`, the `conditional`/`database`/`dynamic` modules), so the two last cases of `tests/a4f.rs` `lambda_arity` (ISEVEN/ISODD of an omitted optional parameter, checked against the frozen TS: `#VALUE!` + an internal error) were not run in Rust; everything else above ran green |
 | A5 (legacy `@` rewrite + engine wiring, catalogue, i18n tables generator, translator, add-ins, open-recalc, save/file-form over the store, `a5` capture, calc-tests/Excel-oracle/uo-xlsx-plan replays, robustness/M1/zero-alloc tests, benchmarks in both runners, harness un-deferral in `a3.rs`/`a4.rs`) | Opus | ≈ 1 h 15 min wall (10:33-11:48) | **0 parity rounds on the ported code** (the first replays of the translator and the rewrite were clean except harness slips); rework found by the replays, tests and benchmarks of the same session, all fixed by the same agent: (1) the capture script computed the expected value of half its mutated records with the wrong direction (460 records) and hard-coded the `Intl` decimal of an unknown id (`xx-YY` is `,` on the pt-BR capture machine) — both harness; (2) `implicit.f2.json` ends with a newline the test reader rejected (harness); (3) the add-in test expected `#NAME?` where SINGLE is not ported yet (A4e); (4) translator allocations per name token and per call (270 B/translation) and a rewrite 1.40× the TS (stacks and argument vectors per node) — fixed (0 B, 0.55×); (5) a 100,000-unit run of unbalanced `[` took 79 s (quadratic `matchBracket`, as the TS) → memo (A5-3); (6) clippy (a negated float comparison, a collapsible `if`, a counter loop, a redundant closure); (7) the shared crate did not build for ≈ 35 min while A4e wrote `functions/lookup` — the A5 code was compiled and tested in a scratch copy with the family stubbed (same target dir), then in the crate once it built |
 | Stage 5 — evaluator to Excel's speed (flat instruction lists, text write path, TEXT/numfmt, case tables, conditional walks kept per pass, `Engine::set_cells`, `tests/stage5.rs` differential, `examples/recalc_wasm.rs` + `js/bench-wasm-recalc.mjs`, before/after native + wasm vs Excel 1 thread and the TS) | Opus 5.5 | ≈ 2 h 15 min wall (22:16-00:31, `date`) | 0 parity rounds (every replay and the differential test green at the first run of each change); profile-driven with a local sampling profiler (target/tmp, not committed; a first version deadlocked on the heap lock — it allocated while the calc thread was suspended). Rework: (1) the first compiled lists were kept per distinct tree: +7 MB on text-50k (+140 B/formula) → kept for shared templates only, scratch compile otherwise; the scratch compile allocated its task stack per formula (slower than the tree) → reused; (2) an engine-side direct runner for scalar lists measured 5% slower → dropped; (3) a Python edit truncated `a1.rs` (encoding error after `open('w')`) → restored from git; (4) a bash heredoc halved backslashes in a patch script (memory note) → file tool; (5) the shared machine's load moved timings ±30% and several files in one `recalc_bench` process doubled shared-1m → min over repeated one-file-per-process runs, before/after in the same hour; (6) a4_robust's 1.5 s slowest-call assertion failed once under load (GAMMADIST), green on rerun |
+| Stage 5b — formatting without allocation (uo-numfmt `FormatBuf`/`Format`/`_into`/`_with`, `uo_jsnum` `precision_digits` and the `_into` formatters, TEXT's parsed code per pass and thread buffers, number → text, the viewport's `CellText` formatting state, measurement tables and memo, `src/into_tests.rs` differential against the kept HEAD engine) | Opus 5.5 | ≈ 1 h 15 min wall (02:27-03:42, `date`) | 0 parity rounds (the differential, the parity capture and every suite green at the first run of the engine change; two test-side fixes: a dirty-prefix setup in the new test, a disallowed `powi`). Rework: (1) the viewport first moved its formatting state out of `CellText` with `mem::take` — the drop glue of ~30 empty vectors per cell was 2.8% of the frame → boxed in an `Option`; (2) a thread-local for the overflow neighbours' text would have read as a leak in the M1 tests (they clear only uo-numfmt/uo-text) → buffers in `RegionScratch`; (3) the big captures were missing and were regenerated; the full calc-traps `--big` run filled C: with a 2.7 GB WSL crash dump (memory note) → stopped, dump deleted, regenerated for the 34 reached functions only; (4) Git Bash rewrote the `/mnt/d/…` script path for `wsl` → `MSYS_NO_PATHCONV=1` |

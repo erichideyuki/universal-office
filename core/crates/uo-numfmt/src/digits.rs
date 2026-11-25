@@ -1,6 +1,10 @@
 //! `decimalDigits` and the General format (`formatGeneral`) of `numfmt.ts`.
+//!
+//! Both write into caller buffers ([`decimal_digits_into`], [`general_into`]); the `String`-returning functions are
+//! wrappers over them. The 15 significant digits come straight from `uo_jsnum::format::precision_digits` (the
+//! digits `toPrecision(15)` prints, which the TS parses back out of the text).
 
-use uo_jsnum::format::to_precision;
+use uo_jsnum::format::{precision_digits, with_js_str};
 use uo_jsnum::math;
 use uo_jsnum::parse::to_number;
 
@@ -14,6 +18,22 @@ pub const DEFAULT_GENERAL_BUDGET: i32 = 11;
 /// `budget` characters on a zero run (and throws a `RangeError` past 2^29), Rust would allocate them.
 pub const MAX_GENERAL_BUDGET: i32 = 4096;
 
+/// The digit vectors of one [`decimal_digits_into`] call.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Digits {
+    pub int: Vec<u8>,
+    pub frac: Vec<u8>,
+}
+
+/// Scratch of [`general_into`].
+#[derive(Clone, Debug, Default)]
+pub(crate) struct GenScratch {
+    d: Digits,
+    dec: String,
+    sci: String,
+    tmp: String,
+}
+
 /// `s.slice(a, b)` of a byte vector for non-negative bounds.
 fn slice(v: &[u8], a: usize, b: usize) -> &[u8] {
     let b = b.min(v.len());
@@ -21,9 +41,9 @@ fn slice(v: &[u8], a: usize, b: usize) -> &[u8] {
     v.get(a..b).unwrap_or(&[])
 }
 
-fn ascii(v: &[u8]) -> String {
-    // the digit vectors only ever hold ASCII digits
-    v.iter().map(|&b| char::from(b)).collect()
+/// The digit vectors only ever hold ASCII digits.
+fn ascii_str(v: &[u8]) -> &str {
+    std::str::from_utf8(v).unwrap_or("")
 }
 
 /// Digits of `v` (>= 0) with `n_frac` decimal places, as Excel: only 15 significant digits (the
@@ -32,31 +52,29 @@ fn ascii(v: &[u8]) -> String {
 /// part with `n_frac` digits. Both strings are ASCII digits.
 #[must_use]
 pub fn decimal_digits(v: f64, n_frac: usize) -> (String, String) {
+    let (mut int, mut frac) = (Vec::new(), Vec::new());
+    decimal_digits_into(v, n_frac, &mut int, &mut frac);
+    (String::from_utf8(int).unwrap_or_default(), String::from_utf8(frac).unwrap_or_default())
+}
+
+/// [`decimal_digits`] into two reusable vectors of ASCII digits (both cleared first): no allocation once they
+/// have the room.
+pub fn decimal_digits_into(v: f64, n_frac: usize, int: &mut Vec<u8>, frac: &mut Vec<u8>) {
+    int.clear();
+    frac.clear();
     if v.is_nan() || v <= 0.0 || !v.is_finite() {
-        return (String::new(), "0".repeat(n_frac));
+        frac.resize(n_frac, b'0');
+        return;
     }
-    let Ok(s) = to_precision(v, 15) else { return (String::new(), "0".repeat(n_frac)) };
-    let sb = s.as_bytes();
-    let ei = sb.iter().position(|&b| b == b'e');
-    let mant = ei.map_or(sb, |e| slice(sb, 0, e));
-    // parseInt(s.slice(ei + 1), 10): "+21", "-7"
-    let exp: i64 = ei.map_or(0, |e| {
-        let t = slice(sb, e + 1, sb.len());
-        let (neg, d) = match t.first() {
-            Some(b'-') => (true, slice(t, 1, t.len())),
-            Some(b'+') => (false, slice(t, 1, t.len())),
-            _ => (false, t),
-        };
-        let n = d.iter().take_while(|b| b.is_ascii_digit()).fold(0i64, |a, &b| a * 10 + i64::from(b - b'0'));
-        if neg { -n } else { n }
-    });
-    let dot = mant.iter().position(|&b| b == b'.');
-    let mut digits: Vec<u8> = match dot {
-        Some(d) => [slice(mant, 0, d), slice(mant, d + 1, mant.len())].concat(),
-        None => mant.to_vec(),
+    let mut buf = [0u8; 100];
+    let Some(point0) = precision_digits(v, 15, &mut buf) else {
+        frac.resize(n_frac, b'0');
+        return;
     };
-    // value = 0.d1d2... x 10^point
-    let mut point = dot.unwrap_or(mant.len()) as i64 + exp;
+    // value = 0.d1d2... x 10^point; `int` is the working vector of the digits
+    let digits = int;
+    digits.extend_from_slice(slice(&buf, 0, 15));
+    let mut point = i64::from(point0);
     let mut lead = 0usize;
     while lead + 1 < digits.len() && digits.get(lead) == Some(&b'0') {
         lead += 1;
@@ -66,7 +84,9 @@ pub fn decimal_digits(v: f64, n_frac: usize) -> (String, String) {
     let nf = n_frac as i64;
     let cut = point + nf;
     if cut < 0 {
-        return (String::new(), "0".repeat(n_frac));
+        digits.clear();
+        frac.resize(n_frac, b'0');
+        return;
     }
     let cut = cut as usize;
     if cut < digits.len() {
@@ -99,28 +119,27 @@ pub fn decimal_digits(v: f64, n_frac: usize) -> (String, String) {
     if digits.len() < total {
         digits.resize(total, b'0');
     }
-    let (int_part, frac_part): (&[u8], Vec<u8>) = if point > 0 {
+    if point > 0 {
         let p = point as usize;
-        (slice(&digits, 0, p), slice(&digits, p, p + n_frac).to_vec())
+        frac.extend_from_slice(slice(digits, p, p + n_frac));
+        digits.truncate(p);
     } else {
-        let mut f = vec![b'0'; (-point) as usize];
-        f.extend_from_slice(&digits);
-        f.truncate(n_frac);
-        (&[], f)
-    };
-    let int_part = {
-        let z = int_part.iter().take_while(|&&b| b == b'0').count();
-        slice(int_part, z, int_part.len())
-    };
-    let mut frac = ascii(&frac_part);
-    while frac.len() < n_frac {
-        frac.push('0');
+        frac.resize((-point) as usize, b'0');
+        frac.extend_from_slice(digits);
+        frac.truncate(n_frac);
+        digits.clear();
     }
-    (ascii(int_part), frac)
+    // the integer part without leading zeros
+    let z = digits.iter().take_while(|&&b| b == b'0').count();
+    digits.drain(..z);
+    if frac.len() < n_frac {
+        frac.resize(n_frac, b'0');
+    }
 }
 
-fn trim_zeros_end(s: &str) -> &str {
-    s.trim_end_matches('0')
+/// Length of `s` without its trailing zeros.
+fn trimmed_len(s: &[u8]) -> usize {
+    s.iter().rposition(|&b| b != b'0').map_or(0, |p| p + 1)
 }
 
 /// General format of Excel with `budget` characters (the sign does not count; 11 in a wide column).
@@ -130,92 +149,136 @@ fn trim_zeros_end(s: &str) -> &str {
 /// The TS `budget` is a number; here an `i32` (the callers pass whole numbers).
 #[must_use]
 pub fn format_general(x: f64, loc: &FormatLocale, budget: i32) -> String {
+    let mut out = String::new();
+    general_into(x, loc, budget, &mut out, &mut GenScratch::default());
+    out
+}
+
+/// [`format_general`] appended to `out`.
+pub(crate) fn general_into(x: f64, loc: &FormatLocale, budget: i32, out: &mut String, g: &mut GenScratch) {
     let budget = budget.min(MAX_GENERAL_BUDGET);
     if x == 0.0 {
-        return "0".to_owned();
+        out.push('0');
+        return;
     }
     if !x.is_finite() {
-        return String::new();
+        return;
     }
-    let neg = x < 0.0;
-    let a = x.abs();
-    let body = general_body(a, loc, budget);
-    if body.is_empty() {
-        String::new()
-    } else if neg {
-        format!("-{body}")
-    } else {
-        body
+    let start = out.len();
+    if x < 0.0 {
+        out.push('-');
+    }
+    let body = out.len();
+    general_body(x.abs(), loc, budget, out, g);
+    if out.len() == body {
+        out.truncate(start);
     }
 }
 
-fn general_body(a: f64, loc: &FormatLocale, budget: i32) -> String {
-    let (ip, _) = decimal_digits(a, 0);
-    let int_len = i64::try_from(ip.len().max(1)).unwrap_or(i64::MAX);
+fn general_body(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, g: &mut GenScratch) {
+    let GenScratch { d, dec, sci, tmp } = g;
+    decimal_digits_into(a, 0, &mut d.int, &mut d.frac);
+    let int_len = i64::try_from(d.int.len().max(1)).unwrap_or(i64::MAX);
     let budget64 = i64::from(budget);
     if int_len > budget64 {
-        return sci_general(a, loc, budget);
+        sci_general(a, loc, budget, out, d);
+        return;
     }
     let avail = budget64 - int_len; // room for "," + places
     let decimals = if avail > 1 { avail - 1 } else { 0 };
-    let (i, f) = decimal_digits(a, usize::try_from(decimals).unwrap_or(0));
-    let frac = trim_zeros_end(&f);
-    if (i.is_empty() || i == "0") && frac.is_empty() {
+    decimal_digits_into(a, usize::try_from(decimals).unwrap_or(0), &mut d.int, &mut d.frac);
+    let frac_len = trimmed_len(&d.frac);
+    if (d.int.is_empty() || d.int == b"0") && frac_len == 0 {
         // rounded to zero but the value is not zero -> scientific (if it fits)
-        let sci = sci_general(a, loc, budget);
-        return if sci.is_empty() { "0".to_owned() } else { sci };
+        let before = out.len();
+        sci_general(a, loc, budget, out, d);
+        if out.len() == before {
+            out.push('0');
+        }
+        return;
     }
-    if i64::try_from(i.len()).unwrap_or(i64::MAX) > budget64 {
-        return sci_general(a, loc, budget);
+    if i64::try_from(d.int.len()).unwrap_or(i64::MAX) > budget64 {
+        sci_general(a, loc, budget, out, d);
+        return;
     }
-    let dec = format!(
-        "{}{}",
-        if i.is_empty() { "0" } else { &i },
-        if frac.is_empty() { String::new() } else { format!("{}{frac}", loc.decimal) }
-    );
+    dec.clear();
+    dec.push_str(if d.int.is_empty() { "0" } else { ascii_str(&d.int) });
+    if frac_len > 0 {
+        dec.push_str(&loc.decimal);
+        dec.push_str(ascii_str(slice(&d.frac, 0, frac_len)));
+    }
     if a < 1.0 {
         // narrow column: scientific wins when it represents the value BETTER than the rounded decimal
-        let sci = sci_general(a, loc, budget);
+        sci.clear();
+        sci_general(a, loc, budget, sci, d);
         if !sci.is_empty() {
-            let err = |s: &str| -> f64 { (to_number(&replace_first(s, &loc.decimal, ".")) - a).abs() };
-            let es = err(&sci);
-            let ed = err(&dec);
+            let es = (read_decimal(sci, &loc.decimal, tmp) - a).abs();
+            let ed = (read_decimal(dec, &loc.decimal, tmp) - a).abs();
             if es < ed * (1.0 - 1e-9) || (a < 1e-4 && ed > a * 1e-12 && es <= ed * (1.0 + 1e-9)) {
-                return sci;
+                out.push_str(sci);
+                return;
             }
         }
     }
-    dec
+    out.push_str(dec);
 }
 
-/// `s.replace(pat, rep)` with a string pattern: the first occurrence only (an empty pattern matches at 0).
-fn replace_first(s: &str, pat: &str, rep: &str) -> String {
+/// `Number(s.replace(decimal, '.'))`: `s.replace(pat, rep)` with a string pattern replaces the first occurrence
+/// only (an empty pattern matches at 0).
+fn read_decimal(s: &str, pat: &str, tmp: &mut String) -> f64 {
+    tmp.clear();
     match s.find(pat) {
-        Some(at) => format!("{}{rep}{}", s.get(..at).unwrap_or(""), s.get(at + pat.len()..).unwrap_or("")),
-        None => s.to_owned(),
+        Some(at) => {
+            tmp.push_str(s.get(..at).unwrap_or(""));
+            tmp.push('.');
+            tmp.push_str(s.get(at + pat.len()..).unwrap_or(""));
+        }
+        None => tmp.push_str(s),
     }
+    to_number(tmp)
 }
 
-fn sci_general(a: f64, loc: &FormatLocale, budget: i32) -> String {
+/// The scientific General form appended to `out` (nothing when it does not fit).
+fn sci_general(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, d: &mut Digits) {
     let mut e = math::floor(math::log10(a));
     for _pass in 0..2 {
-        let exp_str = format!("E{}{:0>2}", if e < 0.0 { '-' } else { '+' }, uo_jsnum::format::to_js_string(e.abs()));
+        // `E±dd`: the exponent text on the stack
+        let mut exp = [0u8; 40];
+        let mut exp_len = 0usize;
+        let mut put = |b: u8| {
+            if let Some(slot) = exp.get_mut(exp_len) {
+                *slot = b;
+                exp_len += 1;
+            }
+        };
+        put(b'E');
+        put(if e < 0.0 { b'-' } else { b'+' });
+        with_js_str(e.abs(), |s| {
+            for _ in s.len()..2 {
+                put(b'0');
+            }
+            for b in s.bytes() {
+                put(b);
+            }
+        });
+        let exp_str = ascii_str(slice(&exp, 0, exp_len));
         let room = i64::from(budget) - i64::try_from(exp_str.len()).unwrap_or(i64::MAX); // mantissa digits + ","
         if room < 1 {
-            return String::new();
+            return;
         }
         let dec = if room >= 3 { room - 2 } else { 0 };
-        let (i, f) = decimal_digits(a / math::pow(10.0, e), usize::try_from(dec).unwrap_or(0));
-        if i.len() > 1 {
+        decimal_digits_into(a / math::pow(10.0, e), usize::try_from(dec).unwrap_or(0), &mut d.int, &mut d.frac);
+        if d.int.len() > 1 {
             e += 1.0;
             continue;
         }
-        let frac = trim_zeros_end(&f);
-        return format!(
-            "{}{}{exp_str}",
-            if i.is_empty() { "0" } else { &i },
-            if frac.is_empty() { String::new() } else { format!("{}{frac}", loc.decimal) }
-        );
+        let frac_len = trimmed_len(&d.frac);
+        out.push_str(if d.int.is_empty() { "0" } else { ascii_str(&d.int) });
+        if frac_len > 0 {
+            out.push_str(&loc.decimal);
+            out.push_str(ascii_str(slice(&d.frac, 0, frac_len)));
+        }
+        out.push_str(exp_str);
+        return;
     }
-    String::new()
 }

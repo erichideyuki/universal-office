@@ -1,12 +1,17 @@
 //! Section emission of `numfmt.ts`: decor tokens, digits, scientific, fractions, text and the
 //! merge of parts.
+//!
+//! The emission writes into a [`Sink`]: parts whose texts are ranges of one unit arena, adjacent texts joined as
+//! they come. The TS builds one string per piece and joins adjacent texts at the end (`mergeParts` after
+//! `lastFillOnly`); [`finish`] does that last step, so the parts a caller sees are the same (stage 5b, record
+//! `uo-calc.md` "Stage 5b"). Nothing here allocates once the caller's buffers are warm.
 
-use uo_jsnum::format::to_js_string;
+use uo_jsnum::format::with_js_str;
 use uo_jsnum::math;
 
-use crate::digits::decimal_digits;
+use crate::digits::{Digits, decimal_digits_into};
 use crate::locale::FormatLocale;
-use crate::parse::{Section, Tok, U, u};
+use crate::parse::{Section, Tok};
 
 /// A piece of the formatted text (`FmtPart`). Texts and characters are UTF-16 code units: the TS
 /// indexes `raw[i + 1]` by code unit, so `_` or `*` before a supplementary character takes only its
@@ -23,88 +28,175 @@ pub enum FmtPart {
     General(f64),
 }
 
-impl FmtPart {
-    fn text(s: &str) -> FmtPart {
-        FmtPart::Text(u(s))
+/// A part of a [`Sink`]: a text is a range of the sink's unit arena.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum Part {
+    Text { start: usize, len: usize },
+    Skip(u16),
+    Fill(u16),
+    General(f64),
+}
+
+/// Where the emission writes (see the module comment).
+pub(crate) struct Sink<'a> {
+    pub parts: &'a mut Vec<Part>,
+    pub units: &'a mut Vec<u16>,
+}
+
+impl Sink<'_> {
+    pub(crate) fn clear(&mut self) {
+        self.parts.clear();
+        self.units.clear();
+    }
+
+    /// The last part grows by the `n` units just written at `at` when it is a text, else a text part opens.
+    fn grow(&mut self, at: usize, n: usize) {
+        if let Some(Part::Text { start, len }) = self.parts.last_mut()
+            && *start + *len == at
+        {
+            *len += n;
+            return;
+        }
+        self.parts.push(Part::Text { start: at, len: n });
+    }
+
+    /// Appends text units.
+    pub(crate) fn units(&mut self, s: &[u16]) {
+        let at = self.units.len();
+        self.units.extend_from_slice(s);
+        self.grow(at, s.len());
+    }
+
+    /// Appends a Rust string.
+    pub(crate) fn str(&mut self, s: &str) {
+        let at = self.units.len();
+        self.units.extend(s.encode_utf16());
+        let n = self.units.len() - at;
+        self.grow(at, n);
+    }
+
+    /// Appends ASCII bytes (the digit vectors).
+    pub(crate) fn ascii(&mut self, s: &[u8]) {
+        let at = self.units.len();
+        self.units.extend(s.iter().map(|&b| u16::from(b)));
+        self.grow(at, s.len());
+    }
+
+    /// Appends one ASCII byte.
+    pub(crate) fn byte(&mut self, b: u8) {
+        let at = self.units.len();
+        self.units.push(u16::from(b));
+        self.grow(at, 1);
+    }
+
+    /// Appends `n` copies of a unit.
+    pub(crate) fn repeat(&mut self, c: u16, n: usize) {
+        let at = self.units.len();
+        self.units.resize(at + n, c);
+        self.grow(at, n);
+    }
+
+    /// `String(v).padStart(width, '0')`.
+    pub(crate) fn padded(&mut self, v: f64, width: usize) {
+        with_js_str(v, |s| {
+            let at = self.units.len();
+            self.units.resize(at + width.saturating_sub(s.len()), u16::from(b'0'));
+            self.units.extend(s.bytes().map(u16::from));
+            let n = self.units.len() - at;
+            self.grow(at, n);
+        });
+    }
+
+    pub(crate) fn skip(&mut self, c: u16) {
+        self.parts.push(Part::Skip(c));
+    }
+
+    pub(crate) fn fill(&mut self, c: u16) {
+        self.parts.push(Part::Fill(c));
+    }
+
+    pub(crate) fn general(&mut self, v: f64) {
+        self.parts.push(Part::General(v));
     }
 }
 
-pub(crate) fn push_decor(t: &Tok, out: &mut Vec<FmtPart>) {
+/// `mergeParts(lastFillOnly(raw))`, after an `unshift('-')` when `minus`: `raw` (with its units) → `out` (cleared
+/// first). Only the LAST `*x` counts; empty texts go; adjacent texts join.
+pub(crate) fn finish(raw: &[Part], raw_units: &[u16], minus: bool, out: &mut Sink<'_>) {
+    out.clear();
+    if minus {
+        out.byte(b'-');
+    }
+    let last_fill = raw.iter().rposition(|p| matches!(p, Part::Fill(_)));
+    for (i, p) in raw.iter().enumerate() {
+        match *p {
+            Part::Fill(_) if Some(i) != last_fill => {}
+            Part::Text { start, len } => {
+                if len > 0 {
+                    out.units(raw_units.get(start..start + len).unwrap_or(&[]));
+                }
+            }
+            other => out.parts.push(other),
+        }
+    }
+}
+
+pub(crate) fn push_decor(t: &Tok, out: &mut Sink<'_>) {
     match t {
-        Tok::Lit { s, .. } => out.push(FmtPart::Text(s.clone())),
-        Tok::Skip(c) => out.push(FmtPart::Skip(*c)),
-        Tok::Fill(c) => out.push(FmtPart::Fill(*c)),
+        Tok::Lit { s, .. } => out.units(s),
+        Tok::Skip(c) => out.skip(*c),
+        Tok::Fill(c) => out.fill(*c),
         _ => {}
     }
 }
 
-/// Only the LAST `*x` counts.
-pub(crate) fn last_fill_only(out: Vec<FmtPart>) -> Vec<FmtPart> {
-    let last = out.iter().rposition(|p| matches!(p, FmtPart::Fill(_)));
-    match last {
-        None => out,
-        Some(l) => out.into_iter().enumerate().filter(|(i, p)| !matches!(p, FmtPart::Fill(_)) || *i == l).map(|(_, p)| p).collect(),
-    }
-}
-
-pub(crate) fn merge_parts(out: Vec<FmtPart>) -> Vec<FmtPart> {
-    let mut r: Vec<FmtPart> = Vec::with_capacity(out.len());
-    for p in out {
-        if let FmtPart::Text(s) = &p {
-            if s.is_empty() {
-                continue;
-            }
-            if let Some(FmtPart::Text(prev)) = r.last_mut() {
-                prev.extend_from_slice(s);
-                continue;
-            }
-        }
-        r.push(p);
-    }
-    r
-}
-
-pub(crate) fn emit_text(sec: &Section, text: &[u16]) -> Vec<FmtPart> {
-    let mut out = Vec::new();
+pub(crate) fn emit_text(sec: &Section, text: &[u16], out: &mut Sink<'_>) {
     for t in &sec.toks {
         if matches!(t, Tok::At) {
-            out.push(FmtPart::Text(text.to_vec()));
-        } else {
-            push_decor(t, &mut out);
-        }
-    }
-    merge_parts(last_fill_only(out))
-}
-
-pub(crate) fn emit_literals(sec: &Section, out: &mut Vec<FmtPart>) {
-    for t in &sec.toks {
-        push_decor(t, out);
-    }
-}
-
-pub(crate) fn emit_general_section(sec: &Section, v: f64, out: &mut Vec<FmtPart>) {
-    for t in &sec.toks {
-        if matches!(t, Tok::Gen) {
-            out.push(FmtPart::General(v));
+            out.units(text);
         } else {
             push_decor(t, out);
         }
     }
 }
 
+pub(crate) fn emit_literals(sec: &Section, out: &mut Sink<'_>) {
+    for t in &sec.toks {
+        push_decor(t, out);
+    }
+}
+
+pub(crate) fn emit_general_section(sec: &Section, v: f64, out: &mut Sink<'_>) {
+    for t in &sec.toks {
+        if matches!(t, Tok::Gen) {
+            out.general(v);
+        } else {
+            push_decor(t, out);
+        }
+    }
+}
+
+/// Scratch of the numeric emission: the digit vectors and the fraction's pieces.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct NumScratch {
+    pub d: Digits,
+    pub f: FracScratch,
+}
+
 /// Emits the numeric section; returns whether the DISPLAYED value is non-zero (for the sign).
-pub(crate) fn emit_number(sec: &Section, a: f64, loc: &FormatLocale, out: &mut Vec<FmtPart>) -> bool {
+pub(crate) fn emit_number(sec: &Section, a: f64, loc: &FormatLocale, out: &mut Sink<'_>, s: &mut NumScratch) -> bool {
     let v = a * sec.scale;
     if sec.exp {
-        emit_scientific(sec, v, loc, out);
+        emit_scientific(sec, v, loc, out, &mut s.d);
         return v > 0.0;
     }
     if sec.frac.is_some() {
-        return emit_fraction(sec, v, out);
+        return emit_fraction(sec, v, out, &mut s.f);
     }
-    let (int_str, frac_str) = decimal_digits(v, sec.n_frac);
-    emit_digits(sec, &int_str, &frac_str, loc, out, sec.toks.len());
-    !int_str.is_empty() || frac_str.bytes().any(|b| (b'1'..=b'9').contains(&b))
+    let d = &mut s.d;
+    decimal_digits_into(v, sec.n_frac, &mut d.int, &mut d.frac);
+    emit_digits(sec, &d.int, &d.frac, loc, out, sec.toks.len());
+    !d.int.is_empty() || d.frac.iter().any(|b| (b'1'..=b'9').contains(b))
 }
 
 fn pad_unit(c: u16) -> &'static str {
@@ -117,37 +209,16 @@ fn pad_unit(c: u16) -> &'static str {
     }
 }
 
-/// Appends text to the last part when it is a text, else pushes a new one (the parts reach the caller only through
-/// [`merge_parts`], which joins adjacent texts and drops empty ones: the same result without a string per digit).
-fn put_str(out: &mut Vec<FmtPart>, s: &str) {
-    if let Some(FmtPart::Text(prev)) = out.last_mut() {
-        prev.extend(s.encode_utf16());
-    } else {
-        out.push(FmtPart::Text(s.encode_utf16().collect()));
-    }
-}
-
-/// [`put_str`] of one ASCII byte.
-fn put_byte(out: &mut Vec<FmtPart>, b: u8) {
-    if let Some(FmtPart::Text(prev)) = out.last_mut() {
-        prev.push(u16::from(b));
-    } else {
-        out.push(FmtPart::Text(vec![u16::from(b)]));
-    }
-}
-
 /// Emits the tokens `[0, end)` with the integer/fraction digits spread over the placeholders.
-fn emit_digits(sec: &Section, int_str: &str, frac_str: &str, loc: &FormatLocale, out: &mut Vec<FmtPart>, end: usize) {
+fn emit_digits(sec: &Section, ib: &[u8], fb: &[u8], loc: &FormatLocale, out: &mut Sink<'_>, end: usize) {
     let toks = &sec.toks;
     let n = sec.n_int as i64;
-    let ib = int_str.as_bytes();
     let len = ib.len() as i64;
     let extra = (len - n).max(0);
     let mut int_seen = 0i64;
     let mut frac_seen = 0usize;
     let mut after_pt = false;
     // last significant fraction digit (trailing zeros follow the placeholder's rule)
-    let fb = frac_str.as_bytes();
     let last_sig: i64 = fb.iter().rposition(|&b| b != b'0').map_or(-1, |p| p as i64);
     let sep_after = |pos: i64| -> &str { if sec.group && pos > 0 && pos % 3 == 0 { loc.group.as_str() } else { "" } };
     let digit = |k: i64| -> Option<u8> { usize::try_from(k).ok().and_then(|k| ib.get(k)).copied() };
@@ -155,9 +226,9 @@ fn emit_digits(sec: &Section, int_str: &str, frac_str: &str, loc: &FormatLocale,
         match t {
             Tok::Pt => {
                 if n == 0 && len > 0 {
-                    put_str(out, int_str);
+                    out.ascii(ib);
                 }
-                put_str(out, &loc.decimal);
+                out.str(&loc.decimal);
                 after_pt = true;
             }
             Tok::Dig(c) => {
@@ -170,50 +241,50 @@ fn emit_digits(sec: &Section, int_str: &str, frac_str: &str, loc: &FormatLocale,
                         for q in 0..=extra {
                             let p2 = len - 1 - q;
                             if let Some(d) = digit(q) {
-                                put_byte(out, d);
+                                out.byte(d);
                             }
-                            put_str(out, sep_after(p2));
+                            out.str(sep_after(p2));
                         }
                     } else {
-                        let k = len - 1 - pos; // index into int_str
+                        let k = len - 1 - pos; // index into the integer digits
                         if k >= 0 {
                             if let Some(d) = digit(k) {
-                                put_byte(out, d);
+                                out.byte(d);
                             }
-                            put_str(out, sep_after(pos));
+                            out.str(sep_after(pos));
                         } else if *c == u16::from(b'0') {
-                            put_byte(out, b'0');
-                            put_str(out, sep_after(pos));
+                            out.byte(b'0');
+                            out.str(sep_after(pos));
                         } else if *c == u16::from(b'?') {
-                            put_byte(out, b' ');
+                            out.byte(b' ');
                             if !sep_after(pos).is_empty() {
-                                put_byte(out, b' ');
+                                out.byte(b' ');
                             }
                         } else {
                             // "#" with 0 -> "": an empty text
-                            put_str(out, "");
+                            out.str("");
                         }
                     }
                 } else {
                     let j = frac_seen;
                     frac_seen += 1;
                     if (j as i64) <= last_sig {
-                        put_byte(out, fb.get(j).copied().unwrap_or(b'0'));
+                        out.byte(fb.get(j).copied().unwrap_or(b'0'));
                     } else {
-                        put_str(out, pad_unit(*c));
+                        out.str(pad_unit(*c));
                     }
                 }
             }
-            Tok::Pct => put_str(out, "%"),
+            Tok::Pct => out.byte(b'%'),
             _ => push_decor(t, out),
         }
     }
     if n == 0 && !toks.iter().any(|t| matches!(t, Tok::Pt)) && len > 0 {
-        put_str(out, int_str);
+        out.ascii(ib);
     }
 }
 
-fn emit_scientific(sec: &Section, a: f64, loc: &FormatLocale, out: &mut Vec<FmtPart>) {
+fn emit_scientific(sec: &Section, a: f64, loc: &FormatLocale, out: &mut Sink<'_>, d: &mut Digits) {
     let toks = &sec.toks;
     let exp_at = toks.iter().position(|t| matches!(t, Tok::Exp { .. })).unwrap_or(0);
     let plus = matches!(toks.get(exp_at), Some(Tok::Exp { plus: true }));
@@ -229,21 +300,26 @@ fn emit_scientific(sec: &Section, a: f64, loc: &FormatLocale, out: &mut Vec<FmtP
             e = math::floor(e / ni) * ni;
         }
         mant = a / math::pow(10.0, e);
-        let (ip, _) = decimal_digits(mant, sec.n_frac);
-        if ip.len() > n_int {
+        decimal_digits_into(mant, sec.n_frac, &mut d.int, &mut d.frac);
+        let ip_len = d.int.len();
+        if ip_len > n_int {
             e += if n_int > 1 { ni } else { 1.0 };
             mant = a / math::pow(10.0, e);
-        } else if n_int == 1 && ip.len() > 1 {
+        } else if n_int == 1 && ip_len > 1 {
             e += 1.0;
             mant = a / math::pow(10.0, e);
         }
     }
-    let (int_str, frac_str) = decimal_digits(mant, sec.n_frac);
+    decimal_digits_into(mant, sec.n_frac, &mut d.int, &mut d.frac);
     // zero: every integer placeholder becomes 0
-    let int_arg = if a > 0.0 { int_str } else { "0".repeat(n_int) };
-    emit_digits(sec, &int_arg, &frac_str, loc, out, exp_at);
+    let positive = a > 0.0;
+    if !positive {
+        d.int.clear();
+        d.int.resize(n_int, b'0');
+    }
+    emit_digits(sec, &d.int, &d.frac, loc, out, exp_at);
     // E+ always signed; E- only when the exponent is negative; the sign sticks to the exponent digits
-    out.push(FmtPart::text("E"));
+    out.byte(b'E');
     let sign = if e < 0.0 {
         "-"
     } else if plus {
@@ -253,13 +329,12 @@ fn emit_scientific(sec: &Section, a: f64, loc: &FormatLocale, out: &mut Vec<FmtP
     };
     let exp_toks = toks.get(exp_at + 1..).unwrap_or(&[]);
     let min_exp = exp_toks.iter().filter(|t| matches!(t, Tok::Dig(c) if *c == u16::from(b'0'))).count();
-    let digits = to_js_string(e.abs());
-    let es = format!("{digits:0>min_exp$}");
     let mut done = false;
     for t in exp_toks {
         if matches!(t, Tok::Dig(_)) {
             if !done {
-                out.push(FmtPart::text(&format!("{sign}{es}")));
+                out.str(sign);
+                out.padded(e.abs(), min_exp);
                 done = true;
             }
             continue;
@@ -267,7 +342,7 @@ fn emit_scientific(sec: &Section, a: f64, loc: &FormatLocale, out: &mut Vec<FmtP
         push_decor(t, out);
     }
     if !done && !sign.is_empty() {
-        out.push(FmtPart::text(sign));
+        out.str(sign);
     }
 }
 
@@ -280,38 +355,101 @@ fn ph(toks: &[Tok], i: usize) -> u16 {
     }
 }
 
+/// The number texts a fraction spreads over its placeholders.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Src {
+    Whole,
+    Num,
+    Den,
+    Zero,
+    One,
+}
+
+/// The text of one placeholder: a static pad or a range of one of the number texts (the TS builds a string per
+/// placeholder).
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Piece {
+    Static(&'static str),
+    Digits { src: Src, start: usize, len: usize },
+}
+
+/// Scratch of [`emit_fraction`] (cleared at every call).
+#[derive(Clone, Debug, Default)]
+pub(crate) struct FracScratch {
+    whole: String,
+    num: String,
+    den: String,
+    fixed: String,
+    int_ph: Vec<u16>,
+    num_ph: Vec<u16>,
+    den_ph: Vec<u16>,
+    int_out: Vec<Piece>,
+    num_out: Vec<Piece>,
+    den_out: Vec<Piece>,
+    num_zero: Vec<Piece>,
+    den_one: Vec<Piece>,
+    slots: Vec<bool>,
+    order: Vec<usize>,
+}
+
+/// The number texts of a fraction.
+struct Texts<'a> {
+    whole: &'a str,
+    num: &'a str,
+    den: &'a str,
+}
+
+impl Texts<'_> {
+    fn of(&self, p: Piece) -> &str {
+        match p {
+            Piece::Static(s) => s,
+            Piece::Digits { src, start, len } => {
+                let t = match src {
+                    Src::Whole => self.whole,
+                    Src::Num => self.num,
+                    Src::Den => self.den,
+                    Src::Zero => "0",
+                    Src::One => "1",
+                };
+                t.get(start..start + len).unwrap_or("")
+            }
+        }
+    }
+
+    fn piece(&self, v: &[Piece], k: usize) -> &str {
+        v.get(k).map_or("", |&p| self.of(p))
+    }
+}
+
 fn has_digit(s: &str) -> bool {
     s.bytes().any(|b| b.is_ascii_digit())
 }
 
 /// `rightAlign`: digits right-aligned in the placeholders (the extra ones go in the 1st).
-fn right_align(digits: &str, p: &[u16]) -> Vec<String> {
-    let d = digits.as_bytes();
+fn right_align(src: Src, len: usize, p: &[u16], out: &mut Vec<Piece>) {
+    out.clear();
     let n = p.len();
-    let len = d.len();
-    p.iter()
-        .enumerate()
-        .map(|(j, &c)| {
-            if j == 0 && len > n {
-                return d.get(..len - n + 1).map_or(String::new(), |s| s.iter().map(|&b| char::from(b)).collect());
-            }
-            match (len + j).checked_sub(n).and_then(|k| d.get(k)) {
-                Some(&b) => char::from(b).to_string(),
-                None => pad_unit(c).to_owned(),
-            }
-        })
-        .collect()
+    for (j, &c) in p.iter().enumerate() {
+        if j == 0 && len > n {
+            out.push(Piece::Digits { src, start: 0, len: len - n + 1 });
+            continue;
+        }
+        match (len + j).checked_sub(n).filter(|&k| k < len) {
+            Some(k) => out.push(Piece::Digits { src, start: k, len: 1 }),
+            None => out.push(Piece::Static(pad_unit(c))),
+        }
+    }
 }
 
 /// Denominator: the digits take the `?` from the left and, when short, the non-`?` from the right.
-fn den_of(den_ph: &[u16], d: &str) -> Vec<String> {
+fn den_of(src: Src, den_ph: &[u16], db: usize, slots: &mut Vec<bool>, order: &mut Vec<usize>, res: &mut Vec<Piece>) {
     let n = den_ph.len();
-    let db = d.as_bytes();
-    let mut slots = vec![false; n];
+    slots.clear();
+    slots.resize(n, false);
     let mut count = 0usize;
     let q = u16::from(b'?');
     for j in 0..n {
-        if count >= db.len() {
+        if count >= db {
             break;
         }
         if den_ph.get(j) == Some(&q) {
@@ -322,7 +460,7 @@ fn den_of(den_ph: &[u16], d: &str) -> Vec<String> {
         }
     }
     for j in (0..n).rev() {
-        if count >= db.len() {
+        if count >= db {
             break;
         }
         if den_ph.get(j) != Some(&q) && slots.get(j) == Some(&false) {
@@ -332,23 +470,26 @@ fn den_of(den_ph: &[u16], d: &str) -> Vec<String> {
             count += 1;
         }
     }
-    let order: Vec<usize> = (0..n).filter(|&j| slots.get(j) == Some(&true)).collect();
-    let mut res: Vec<String> = den_ph.iter().map(|&c| pad_unit(c).to_owned()).collect();
+    order.clear();
+    order.extend((0..n).filter(|&j| slots.get(j) == Some(&true)));
+    res.clear();
+    res.extend(den_ph.iter().map(|&c| Piece::Static(pad_unit(c))));
     for (qi, &j) in order.iter().enumerate() {
-        let piece: String = if qi + 1 == order.len() {
-            db.get(qi..).map_or(String::new(), |s| s.iter().map(|&b| char::from(b)).collect())
+        let piece = if qi + 1 == order.len() {
+            Piece::Digits { src, start: qi.min(db), len: db.saturating_sub(qi) }
+        } else if qi < db {
+            Piece::Digits { src, start: qi, len: 1 }
         } else {
-            db.get(qi).map_or(String::new(), |&b| char::from(b).to_string())
+            Piece::Static("")
         };
         if let Some(r) = res.get_mut(j) {
             *r = piece;
         }
     }
-    res
 }
 
 /// Fractions ("# ?/?", "0/x#", "#\:? ?=/=#"...): see the comment of `emitFraction` in numfmt.ts.
-fn emit_fraction(sec: &Section, a: f64, out: &mut Vec<FmtPart>) -> bool {
+fn emit_fraction(sec: &Section, a: f64, out: &mut Sink<'_>, s: &mut FracScratch) -> bool {
     let Some(f) = sec.frac.as_ref() else { return false };
     let toks = &sec.toks;
     let has_int = !f.int_idx.is_empty();
@@ -391,9 +532,34 @@ fn emit_fraction(sec: &Section, a: f64, out: &mut Vec<FmtPart>) -> bool {
         whole += math::floor(best_n / best_d);
         best_n %= best_d;
     }
-    let int_ph: Vec<u16> = f.int_idx.iter().map(|&i| ph(toks, i)).collect();
-    let num_ph: Vec<u16> = f.num_idx.iter().map(|&i| ph(toks, i)).collect();
-    let den_ph: Vec<u16> = if fixed { Vec::new() } else { f.den_idx.iter().map(|&i| ph(toks, i)).collect() };
+    let FracScratch {
+        whole: t_whole,
+        num: t_num,
+        den: t_den,
+        fixed: t_fixed,
+        int_ph,
+        num_ph,
+        den_ph,
+        int_out,
+        num_out,
+        den_out,
+        num_zero,
+        den_one,
+        slots,
+        order,
+    } = s;
+    int_ph.clear();
+    int_ph.extend(f.int_idx.iter().map(|&i| ph(toks, i)));
+    num_ph.clear();
+    num_ph.extend(f.num_idx.iter().map(|&i| ph(toks, i)));
+    den_ph.clear();
+    if !fixed {
+        den_ph.extend(f.den_idx.iter().map(|&i| ph(toks, i)));
+    }
+    t_whole.clear();
+    t_num.clear();
+    t_den.clear();
+    t_fixed.clear();
     let zero_num = best_n == 0.0;
     let c0 = u16::from(b'0');
     let cq = u16::from(b'?');
@@ -402,69 +568,90 @@ fn emit_fraction(sec: &Section, a: f64, out: &mut Vec<FmtPart>) -> bool {
     let suppress = has_int && zero_num && !num_ph.contains(&c0);
     let spaced = last_int_q || num_ph.contains(&cq) || den_ph.first() == Some(&cq);
     // integer part
-    let mut int_out: Vec<String> = Vec::new();
+    int_out.clear();
     if has_int {
         if whole > 0.0 {
-            int_out = right_align(&to_js_string(whole), &int_ph);
+            uo_jsnum::format::to_js_string_into(whole, t_whole);
+            right_align(Src::Whole, t_whole.len(), int_ph, int_out);
         } else {
-            int_out = int_ph.iter().map(|&c| pad_unit(c).to_owned()).collect();
+            int_out.extend(int_ph.iter().map(|&c| Piece::Static(pad_unit(c))));
             let last = int_out.len().saturating_sub(1);
             let num0_not_zero = num_ph.first() != Some(&c0);
             if zero_num
                 && (suppress || last_int_q || num0_not_zero)
-                && int_out.get(last).is_some_and(|s| !has_digit(s))
+                && int_out.get(last).is_some_and(|&p| !has_digit(Texts { whole: "", num: "", den: "" }.of(p)))
                 && let Some(l) = int_out.get_mut(last)
             {
-                *l = "0".to_owned();
+                *l = Piece::Static("0");
             }
         }
     }
-    let int_shows_digit = has_int && int_out.last().is_some_and(|s| has_digit(s));
+    uo_jsnum::format::to_js_string_into(best_n, t_num);
+    if !fixed {
+        uo_jsnum::format::to_js_string_into(best_d, t_den);
+    }
+    uo_jsnum::format::to_js_string_into(f.fixed_den, t_fixed);
+    let tx = Texts { whole: t_whole.as_str(), num: t_num.as_str(), den: t_den.as_str() };
+    let int_shows_digit = has_int && int_out.last().is_some_and(|&p| has_digit(tx.of(p)));
     let last_int: i64 = if has_int { f.int_idx.last().map_or(-1, |&x| x as i64) } else { -1 };
     let num_from = f.num_idx.first().copied().unwrap_or(0);
     let frac_to = f.den_idx.last().copied().unwrap_or(0);
-    let num_out = right_align(&to_js_string(best_n), &num_ph);
-    let den_out: Vec<String> = if fixed { Vec::new() } else { den_of(&den_ph, &to_js_string(best_d)) };
+    right_align(Src::Num, t_num.len(), num_ph, num_out);
+    den_out.clear();
+    if !fixed {
+        den_of(Src::Den, den_ph, t_den.len(), slots, order, den_out);
+    }
     // in the suppression, numerator and denominator take the width of "0" and "1"
-    let num_zero = if suppress { right_align("0", &num_ph) } else { num_out.clone() };
-    let den_one = if suppress && !fixed { den_of(&den_ph, "1") } else { den_out.clone() };
-    let fixed_text = to_js_string(f.fixed_den);
+    let num_zero: &[Piece] = if suppress {
+        right_align(Src::Zero, 1, num_ph, num_zero);
+        num_zero
+    } else {
+        num_out
+    };
+    let den_one: &[Piece] = if suppress && !fixed {
+        den_of(Src::One, den_ph, 1, slots, order, den_one);
+        den_one
+    } else {
+        den_out
+    };
+    let fixed_text = t_fixed.as_str();
     for (i, t) in toks.iter().enumerate() {
         let ii = i as i64;
         if suppress && ii > last_int && i <= frac_to {
             if !spaced {
                 if matches!(t, Tok::Dig(c) if *c == cq) && f.den_idx.contains(&i) {
-                    out.push(FmtPart::text(" "));
+                    out.byte(b' ');
                 }
                 continue;
             }
-            let s: U = match t {
+            // every text in the suppressed range is ASCII or a literal: its width in units as spaces
+            let n: usize = match t {
                 Tok::Dig(c) => {
                     let ni = f.num_idx.iter().position(|&x| x == i);
                     let di = f.den_idx.iter().position(|&x| x == i);
                     if let Some(ni) = ni {
-                        u(num_zero.get(ni).map_or("", String::as_str))
+                        tx.piece(num_zero, ni).len()
                     } else if let Some(di) = di {
-                        u(den_one.get(di).map_or("", String::as_str))
+                        tx.piece(den_one, di).len()
                     } else {
-                        u(pad_unit(*c))
+                        pad_unit(*c).len()
                     }
                 }
-                Tok::Slash => u("/"),
+                Tok::Slash => 1,
                 Tok::Lit { s, .. } => {
                     if fixed && f.den_idx.contains(&i) {
-                        u(&fixed_text)
+                        fixed_text.len()
                     } else {
-                        s.clone()
+                        s.len()
                     }
                 }
-                Tok::Skip(_) => u(" "),
+                Tok::Skip(_) => 1,
                 _ => {
                     push_decor(t, out);
                     continue;
                 }
             };
-            out.push(FmtPart::Text(vec![u16::from(b' '); s.len()]));
+            out.repeat(u16::from(b' '), n);
             continue;
         }
         if has_int && ii > last_int && i < num_from {
@@ -473,8 +660,8 @@ fn emit_fraction(sec: &Section, a: f64, out: &mut Vec<FmtPart>) -> bool {
                 push_decor(t, out);
             } else if last_int_q || num_ph.first() == Some(&cq) {
                 match t {
-                    Tok::Lit { s, .. } => out.push(FmtPart::Text(vec![u16::from(b' '); s.len()])),
-                    Tok::Skip(_) | Tok::Dig(_) => out.push(FmtPart::text(" ")),
+                    Tok::Lit { s, .. } => out.repeat(u16::from(b' '), s.len()),
+                    Tok::Skip(_) | Tok::Dig(_) => out.byte(b' '),
                     _ => push_decor(t, out),
                 }
             }
@@ -482,33 +669,33 @@ fn emit_fraction(sec: &Section, a: f64, out: &mut Vec<FmtPart>) -> bool {
         }
         if matches!(t, Tok::Dig(_)) && f.int_idx.contains(&i) {
             let k = f.int_idx.iter().position(|&x| x == i).unwrap_or(0);
-            out.push(FmtPart::text(int_out.get(k).map_or("", String::as_str)));
+            out.str(tx.piece(int_out, k));
             continue;
         }
         if matches!(t, Tok::Dig(_)) && f.num_idx.contains(&i) {
             let k = f.num_idx.iter().position(|&x| x == i).unwrap_or(0);
-            out.push(FmtPart::text(num_out.get(k).map_or("", String::as_str)));
+            out.str(tx.piece(num_out, k));
             continue;
         }
         if matches!(t, Tok::Slash) {
-            out.push(FmtPart::text("/"));
+            out.byte(b'/');
             continue;
         }
         if f.den_idx.contains(&i) {
             if fixed {
-                out.push(FmtPart::text(&fixed_text));
+                out.str(fixed_text);
                 continue;
             }
             let k = f.den_idx.iter().position(|&x| x == i).unwrap_or(0);
-            out.push(FmtPart::text(den_out.get(k).map_or("", String::as_str)));
+            out.str(tx.piece(den_out, k));
             continue;
         }
         if matches!(t, Tok::Pct) {
-            out.push(FmtPart::text("%"));
+            out.byte(b'%');
             continue;
         }
         if let Tok::Dig(c) = t {
-            out.push(FmtPart::text(pad_unit(*c)));
+            out.str(pad_unit(*c));
             continue;
         }
         push_decor(t, out);
