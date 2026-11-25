@@ -85,6 +85,41 @@ internal static unsafe partial class SheetNative
     [LibraryImport(Library, EntryPoint = "uo_xlsx_mark_saved")]
     internal static partial int MarkSaved(WorkbookHandle workbook);
 
+    internal const uint ExportFullDocument = 2;
+    internal const uint ExportCsv = 0, ExportTsv = 1, ExportOds = 2, ExportXml2003 = 3, ExportHtml = 4, ExportMarkdown = 5, ExportPdf = 6;
+
+    /// <summary><c>UoXlsxExportOptions</c> (core/crates/uo-ffi/src/sheet_export.rs; 88 bytes on 64-bit).</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct ExportOptions
+    {
+        public uint Size;
+        public uint Flags;
+        public int SheetIndex;
+        public byte* SheetName;
+        public nuint SheetNameLen;
+        public byte* Delimiter;
+        public nuint DelimiterLen;
+        public byte* HostLocale;
+        public nuint HostLocaleLen;
+        public double MarginPt;
+        public PdfFont* Fonts;
+        public nuint FontCount;
+    }
+
+    /// <summary><c>UoPdfFont</c> (40 bytes on 64-bit).</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct PdfFont
+    {
+        public byte* Data;
+        public nuint Len;
+        public uint Flags;
+        public byte* Name;
+        public nuint NameLen;
+    }
+
+    [LibraryImport(Library, EntryPoint = "uo_xlsx_export")]
+    internal static partial int Export(byte* data, nuint len, uint format, ExportOptions* options, CancelHandle cancel, out BufferHandle output);
+
     [LibraryImport(Library, EntryPoint = "uo_xls_to_xlsx")]
     internal static partial int XlsToXlsx(byte* data, nuint len, Options* options, out BufferHandle xlsx);
 

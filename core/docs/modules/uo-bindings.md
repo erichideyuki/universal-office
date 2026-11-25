@@ -6921,6 +6921,62 @@ the Docx assembly (about 100 KB of managed code). The alternative, a `UniversalO
 `core/dotnet/UniversalOffice.Native` folders are the stale start of it), is the cleaner shape when a third facade (Xlsx) arrives; it moves files, not
 behaviour. `UniversalOffice.Xlsx` will follow this pattern.
 
+### Exporters (`uo_xlsx_export`, `XlsxExport`)
+
+Rust: `core/crates/uo-ffi/src/sheet_export.rs` (feature `sheet`; it turns on `uo-xlsx/export`), over `uo_xlsx::export` (record `uo-xlsx.md`, "Export (as built)");
+tests `core/crates/uo-ffi/tests/sheet_export_abi.rs` (11), digests `core/crates/uo-ffi/tests/parity/sheet-export-native.tsv`; C#: `XlsxExport.cs`, `Native/SheetNative.cs`,
+tests `core/dotnet/UniversalOffice.Xlsx.Tests/ExportTests.cs`.
+
+**One entry point, no handle**: `uo_xlsx_export(data, len, format, o, cancel, out)` opens the workbook, exports and drops it on its own big-stack thread (a workbook being edited is
+exported from its saved bytes, `Save()`). `format`: `EXPORT_CSV` 0, `EXPORT_TSV` 1, `EXPORT_ODS` 2, `EXPORT_XML2003` 3, `EXPORT_HTML` 4, `EXPORT_MARKDOWN` 5, `EXPORT_PDF` 6 (another
+value = code 9). The output is a `UoBuf`: UTF-8 bytes without a BOM for the text formats, the file for ODS and PDF. A `.xls` (CFB signature) is accepted.
+
+`UoXlsxExportOptions` (`#[repr(C)]`, 88 bytes on 64-bit; offsets 0, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80):
+
+| Field | Meaning |
+|---|---|
+| `u32 size` | `sizeof`; under 48 (the base, through `delimiter_len`) is code 1. A field is read only when `size` covers it: `host_locale` at 64, `margin_pt` at 72, `fonts` at 88; an older, smaller struct takes the defaults (a PDF then has no fonts and is refused) |
+| `u32 flags` | `XLSX_TRUSTED` = 1 (as `UoXlsxOptions`), `EXPORT_FULL_DOCUMENT` = 2 (HTML) |
+| `i32 sheet_index` | >= 0: that sheet (0-based into the workbook's sheet list); -1: by `sheet_name` when non-null, else the format's default (CSV/TSV the active sheet, the others every visible sheet); below -1: code 9 |
+| `sheet_name`, `sheet_name_len` | UTF-8, compared exactly; an empty non-null name is a name (not found: code 9) |
+| `delimiter`, `delimiter_len` | CSV only: UTF-8, at most 16 bytes; null / empty = `;` |
+| `host_locale`, `host_locale_len` | the blob of `uo_xlsx_set_host_locale` (section "Host culture"); empty = the pt-BR display, the data-fidelity target (a bad blob is code 1) |
+| `f64 margin_pt` | PDF: NaN = 36; otherwise finite and >= 0 or code 1 |
+| `fonts`, `font_count` | PDF: `UoPdfFont { data, len, u32 flags (1 bold, 2 italic), name, name_len }` (40 bytes), at most 64, copied into `Arc<[u8]>`; none = code 1 |
+
+**Trust** (`XLSX_TRUSTED` clear, the default): `check_declared_sizes` before a `.xlsx` is read, the browser caps for a `.xls` conversion, the untrusted `ReadLimits`, and
+`ExportLimits { max_grid_cells: 2^24 }` (trusted: the default 2^28). The dense formats (CSV/TSV, ODS, HTML, Markdown, PDF) refuse a sheet whose used rows x columns, merges
+included, pass the cap, so a merge `A1:XFD1048576` is code 5 instead of 17 billion cells (also when trusted: 2^28 < 1.7 x 10^10; a trusted caller may export 27 M cells).
+SpreadsheetML writes a merge as an attribute and walks only the cells that exist: the cap does not apply to it and the output of that workbook is small.
+
+**Error mapping** (`ExportError`): `Read` as the open (`read_error`: 3 / 4 / 5); `Xls` 3; `NoPart` and `BadReference` 3 (a malformed workbook, not an argument); `NoSheets` 2 (the
+workbook cannot be exported); `SheetIndex` and `SheetName` 9; `NoFonts` and `Font` 1; `Limit` 5 (`max` = the grid cap); `Pdf` as the PDF stage of the other exports (`Limit` 5, others
+12); `Zip` as a package error. A raised flag is read before the work and before the bytes are handed over: code 10. C#: 9 -> `ArgumentOutOfRangeException`, 1 -> `ArgumentException`,
+3/4 -> `InvalidDataException`, 5 -> `OfficeLimitExceededException`, 10 -> `OperationCanceledException`.
+
+```csharp
+public static class XlsxExport {                                                 // each call opens, exports, releases; thread-safe
+    public static string ToCsv(byte[] xlsx, XlsxCsvOptions? options = null, CancellationToken ct = default);        // ';', CRLF, active sheet
+    public static string ToTsv(byte[] xlsx, XlsxExportOptions? options = null, CancellationToken ct = default);
+    public static byte[] ToOds(byte[] xlsx, XlsxExportOptions? options = null, CancellationToken ct = default);
+    public static string ToXml2003(byte[] xlsx, XlsxExportOptions? options = null, CancellationToken ct = default);
+    public static string ToHtml(byte[] xlsx, XlsxHtmlOptions? options = null, CancellationToken ct = default);
+    public static string ToMarkdown(byte[] xlsx, XlsxExportOptions? options = null, CancellationToken ct = default);
+    public static byte[] ToPdf(byte[] xlsx, XlsxPdfOptions options, CancellationToken ct = default);               // fonts required: ArgumentException
+}
+public class XlsxExportOptions { int? SheetIndex; string? SheetName; CultureInfo? Culture /* null = pt-BR display, NOT CurrentCulture */; bool Trusted; }
+public class XlsxCsvOptions : XlsxExportOptions { string? Delimiter; }
+public class XlsxHtmlOptions : XlsxExportOptions { bool FullDocument; }
+public class XlsxPdfOptions : XlsxExportOptions { IList<XlsxPdfFont> Fonts; double? MarginPt; }
+public class XlsxPdfFont { byte[] Data; bool Bold, Italic; string? Name; }
+```
+
+`Culture` differs from `XlsxOpenOptions.Culture` on purpose: an export of the same file must not change with the machine, so null is the data-fidelity pt-BR display and a culture
+is passed on explicitly (`HostLocale.Build(culture)`). Tests: the ABI equals `uo_xlsx::export::*` called directly byte for byte (7 formats, `.xlsx` and 4 `.xls`, trusted and
+untrusted, sheet by index and name, delimiter, full document, margin, en-US culture); contract (null pointers, short struct, unknown format, margins, 65 fonts, bad font, bad UTF-8,
+index below -1); cancellation; 7 formats x truncations/bit flips/noise of an `.xlsx` and a `.xls` with 0 crashes; the grid cap; M1 (every format, ok, refused and cancelled, 0 B left). C#:
+the 7 formats equal the native digests of `demo.xlsx` (`UO_BLESS=1 cargo test -p uo-ffi --test sheet_export_abi` writes the file; this file only), errors by class, a `.xls`, cancellation.
+
 ### Relation to the old C#-only port (`dotnet/src/UniversalOffice.Pptx`, namespace `UniversalOffice.Pptx` / `UniversalOffice.Export`)
 
 The plan says the facade replaces it; **nothing is deleted in this wave** (the old project stays the 0.9 reference and what `dotnet/UniversalOffice.sln`
@@ -7175,7 +7231,7 @@ C#: `core/dotnet/UniversalOffice.Xlsx` (+ `.Tests`, `.Smoke`); tests `core/crate
 **Shape of the product.** The facade is the *server* side of the Sheet: open a workbook (or an Excel 97-2003 `.xls`), list sheets, read cells (typed value,
 displayed text, formula in the workbook's language and canonical, style essentials), make the edits a server needs through Excel's own entry rules, recalculate,
 undo/redo, save without losing what the file holds, and convert `.xls` to `.xlsx`. It is deliberately NOT the read model of the old port (columns, comments,
-conditional formats, drawings...) and it has no PDF/HTML/Markdown/CSV/ODS export yet (plan section 9: no TS reference exists for a Sheet PDF).
+conditional formats, drawings...); the exporters (CSV, TSV, ODS, SpreadsheetML 2003, HTML, Markdown, PDF) are one more entry point over `uo-xlsx` `export` (section "Exporters").
 
 ### Exports (all follow section 3: status code, per-thread last error, `UoBuf` out, sized option structs, `UoCancel`, panics caught)
 
@@ -7194,6 +7250,7 @@ conditional formats, drawings...) and it has no PDF/HTML/Markdown/CSV/ODS export
 | `uo_xlsx_undo(wb, u8* did)`, `uo_xlsx_redo(...)`, `uo_xlsx_recalculate(wb)`, `uo_xlsx_mark_saved(wb)` | history, F9, clears the dirty flag |
 | `uo_xlsx_save(wb, cancel, UoBuf**)` | the surgical save (`Session::save`): untouched sheets' parts copied as they were, calc chain / `calcPr` / `cm` metadata / XfPool styles patched; a legacy `.xls` comes out converted |
 | `uo_xls_to_xlsx(data, len, options, UoBuf**)` | `.xls` -> `.xlsx` bytes; anything without the CFB signature is code 3 |
+| `uo_xlsx_export(data, len, format, const UoXlsxExportOptions*, const UoCancel*, UoBuf**)` | a `.xlsx` / `.xls` as CSV, TSV, ODS, SpreadsheetML 2003, HTML, Markdown or PDF in one call, no handle (section "Exporters") |
 
 Wire format of the buffers: little-endian, strings `u32` byte length (`0xFFFF_FFFF` = null) + UTF-8; the layouts are in the module header of `sheet.rs`
 (`info`, `range`, `edit`) and read by `core/dotnet/UniversalOffice.Xlsx/Native/SheetWire.cs`. Sheets are the worksheets with a part, 0-based; rows and columns 1-based
@@ -7350,7 +7407,17 @@ Nothing is deleted or switched (the old project stays the 0.9 reference and what
 | `XlsxReader.ReadWorksheet` -> `Worksheet { Rows, Cells, Cols, Panes, Hyperlinks, CondFormats, Comments, Drawings }`, `ReadSharedStrings` | `ReadRange`/`ReadSheet`/`GetCell` -> `XlsxCell` (kind, value, display text, formula, style essentials) | **mapped for cells**; column widths, row heights, hyperlinks, comments, conditional formats, drawings/charts, tables, validations **dropped** (do not cross the ABI) |
 | `XlsxSerialize.SetCellNumber/SetCellInlineText/SetCellSharedText/SetCellFormula`, `UpdateWorksheetXml`, `SerializeSheetData/Cols` | `SetCellText` (entry rules: number, date, text, formula in the language), `Save()` | **mapped, shape changed**: one typed entry instead of four setters, and the save is the surgical one (calc chain, dependents, styles) instead of a text rewrite of one sheet |
 | `A1` helpers (`A1.Col/Ref`...) | `XlsxRange.Parse/ToString/ColumnName` | **mapped** |
-| `XlsxPdf.ToPdf`, `XlsxHtml.ToHtml`, `XlsxMarkdown.ToMarkdown`, `XlsxCsv.ToCsv/ToTsv`, `XlsxOds.ToOds/BuildContentXml`, `XlsxXml2003.ToXml2003`, `SheetExportOptions`/`SheetPdfOptions` | - | **not covered**: no Rust export of Sheet exists (plan section 9, no TS reference). CSV/TSV is a loop over `ReadSheet(...).Display` for a caller who needs it now; the others wait for the Rust exporters |
+| `XlsxCsv.ToCsv(bytes, opts, delimiter)` / `ToTsv(bytes, opts)` | `XlsxExport.ToCsv(xlsx, XlsxCsvOptions? { Delimiter })` / `ToTsv(xlsx, XlsxExportOptions?)` | **mapped** (the delimiter moved into the options; the default stays `;`, CRLF after every line) |
+| `XlsxOds.ToOds(bytes, opts)` | `XlsxExport.ToOds(xlsx, XlsxExportOptions?)` | **mapped** |
+| `XlsxOds.BuildContentXml(bytes, opts)` | - | **not kept**: it existed only to compare `content.xml` byte for byte with the TS in the 0.9 parity tests; the Rust side compares the whole ODS (`uo-xlsx` `tests/export_parity.rs`) and the facade a digest of the file, so the half-product has no caller |
+| `XlsxXml2003.ToXml2003(bytes, opts)` | `XlsxExport.ToXml2003(xlsx, XlsxExportOptions?)` | **mapped** |
+| `XlsxHtml.ToHtml(bytes, opts, fullDocument)` | `XlsxExport.ToHtml(xlsx, XlsxHtmlOptions? { FullDocument })` | **mapped** (the flag moved into the options) |
+| `XlsxMarkdown.ToMarkdown(bytes, opts)` | `XlsxExport.ToMarkdown(xlsx, XlsxExportOptions?)` | **mapped** |
+| `XlsxPdf.ToPdf(bytes, SheetPdfOptions?)` | `XlsxExport.ToPdf(xlsx, XlsxPdfOptions)` | **mapped, shape changed**: the options are required and so are the fonts (`ArgumentException` when empty); `MarginPt` is nullable (null = 36) |
+| `SheetExportOptions { SheetIndex, SheetName, Locale }` | `XlsxExportOptions { SheetIndex, SheetName, Culture, Trusted }` | **mapped, shape changed**: the picks are the same (the index wins over the name; a missing sheet is `ArgumentOutOfRangeException`); `Locale` (a `FormatLocale` of the old formatter) becomes a `CultureInfo`, null = the pt-BR display, NOT the thread's culture; `Trusted` is new (untrusted by default, grid cap 2^24 cells) |
+| `SheetPdfOptions { Fonts, MarginPt }` | `XlsxPdfOptions : XlsxExportOptions { Fonts, MarginPt }` | **mapped** |
+| `PdfFontSource` (`UniversalOffice.Pdf`) | `XlsxPdfFont { Data, Bold, Italic, Name }` | **mapped**: the font bytes cross the ABI (copied once per call); the old class kept parsed programs |
+| `SheetModelOps` (`LoadModel`, `SelectSheets`, `BuildGrid`, `GetDisplayValue`, `ColWidthsPx`, `RowHeightsPt`...), `CellValueOps` (`GetTypedValue`, `IsoDate`...), `SheetModel`/`SheetGrid`/`SelectedSheet` | - | **internals, not kept**: they were `public` only so the exporters could share them; in Rust they live in `uo-xlsx` `export` (`model.rs`, `cellvalue.rs`; `TypedKind`, `iso_date`, `col_widths_px`, `row_heights_pt` are `pub` there) and read through the one reader and the one formatter. A caller who wanted a cell's display text uses `ReadRange(...).Display` |
 | (none) | `.xls` as input of `Open`, `XlsConverter.ToXlsx`, `IsLegacyXls`, `Undo/Redo/Recalculate`, `Merge/Unmerge/Clear/SetNumberFormat/AddSheet`, `Formula`/`CanonicalFormula` in `pt-BR`/`en-US`, `CancellationToken` | **new** |
 
 ### Parity and tests
@@ -7389,7 +7456,7 @@ Windows, i5-14600KF, tree of 2026-11-24. Rust tests are the debug build with glo
 
 ### Not covered (counted)
 
-1. Sheet PDF / HTML / Markdown / CSV / ODS / XML 2003 through Rust (old `XlsxPdf`, `XlsxHtml`, `XlsxMarkdown`, `XlsxCsv`, `XlsxOds`, `XlsxXml2003`): no Rust exporter and no TS reference (plan section 9).
+1. (closed by the exporters, section "Exporters"; what the exporters leave is in the `uo-xlsx` record, "Export (as built)", "Left".)
 2. Switching the old `dotnet/src/UniversalOffice.Xlsx` project; NuGet id/version/publish (`UniversalOffice.Xlsx` still packs as `0.10.0-dev`, a pack was not exercised); the shared `UniversalOffice.Native` package.
 3. (closed 2026-11-24 by the host culture, section "Host culture"; what stays open there is listed in its own table.)
 4. The read model beyond cells: column widths, row heights (the grid's fit), hyperlinks, comments, conditional formats and their computed styles, data validations, tables, defined names, drawings and charts.

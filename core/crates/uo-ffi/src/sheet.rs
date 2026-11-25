@@ -128,11 +128,11 @@ unsafe impl Send for UoWorkbook {}
 
 // ───────────────────────────── errors ─────────────────────────────
 
-fn other(code: i32, at: i32, max: u64, message: String) -> JobError {
+pub(crate) fn other(code: i32, at: i32, max: u64, message: String) -> JobError {
     JobError::Other { code, stage: at, max, message }
 }
 
-fn opc_error(e: &OpcError, at: i32) -> JobError {
+pub(crate) fn opc_error(e: &OpcError, at: i32) -> JobError {
     match e {
         OpcError::Limit { max, .. } => other(code::LIMIT_EXCEEDED, at, *max, e.to_string()),
         OpcError::Xml { .. } => other(code::XML, at, 0, e.to_string()),
@@ -140,7 +140,7 @@ fn opc_error(e: &OpcError, at: i32) -> JobError {
     }
 }
 
-fn read_error(e: &ReadError, at: i32) -> JobError {
+pub(crate) fn read_error(e: &ReadError, at: i32) -> JobError {
     match e {
         ReadError::Opc(o) => opc_error(o, at),
         ReadError::NotWorkbook => other(code::INVALID_DATA, at, 0, e.to_string()),
@@ -166,18 +166,18 @@ fn save_error(e: &SaveError, at: i32) -> JobError {
     }
 }
 
-fn xls_error(e: &XlsError) -> JobError {
+pub(crate) fn xls_error(e: &XlsError) -> JobError {
     match e {
         XlsError::Limit(_) => other(code::LIMIT_EXCEEDED, stage::READ, 0, e.to_string()),
         XlsError::Format(_) | XlsError::Encrypted => other(code::INVALID_DATA, stage::READ, 0, e.to_string()),
     }
 }
 
-fn cancelled(cancel: Option<&Arc<AtomicBool>>) -> bool {
+pub(crate) fn cancelled(cancel: Option<&Arc<AtomicBool>>) -> bool {
     cancel.is_some_and(|c| c.load(Ordering::Relaxed))
 }
 
-fn out_of_range(what: &str) -> JobError {
+pub(crate) fn out_of_range(what: &str) -> JobError {
     other(code::ARGUMENT_OUT_OF_RANGE, stage::NONE, 0, what.to_owned())
 }
 
@@ -214,7 +214,7 @@ fn utf16(units: &[u16]) -> String {
 // ───────────────────────────── open ─────────────────────────────
 
 /// The read bounds of a trust level.
-fn read_limits(trusted: bool) -> ReadLimits {
+pub(crate) fn read_limits(trusted: bool) -> ReadLimits {
     let d = ReadLimits::default();
     if trusted {
         d
@@ -230,7 +230,7 @@ fn read_limits(trusted: bool) -> ReadLimits {
 }
 
 /// Refuses a package whose central directory declares more than the untrusted caps (nothing is inflated).
-fn check_declared_sizes(bytes: &[u8]) -> Result<(), JobError> {
+pub(crate) fn check_declared_sizes(bytes: &[u8]) -> Result<(), JobError> {
     let entries = uo_opc::zip::read(bytes, OpcLimits::NATIVE.max_entries).map_err(|e| opc_error(&e, stage::READ))?;
     let mut total = 0u64;
     for e in &entries {
@@ -256,7 +256,7 @@ fn check_declared_sizes(bytes: &[u8]) -> Result<(), JobError> {
 }
 
 /// A `.xls` as the bytes of the equivalent `.xlsx`.
-fn xls_to_xlsx_bytes(bytes: &[u8], trusted: bool) -> Result<Vec<u8>, JobError> {
+pub(crate) fn xls_to_xlsx_bytes(bytes: &[u8], trusted: bool) -> Result<Vec<u8>, JobError> {
     let d = XlsLimits::default();
     let limits = if trusted {
         d
@@ -328,7 +328,7 @@ fn options(o: *const UoXlsxOptions) -> Result<Opts, JobError> {
 }
 
 /// The host culture of a blob: none for an empty one, a refusal (argument) for a hostile or unknown one.
-fn host_locale(blob: &[u8]) -> Result<Option<uo_xlsx::session::HostFormat>, JobError> {
+pub(crate) fn host_locale(blob: &[u8]) -> Result<Option<uo_xlsx::session::HostFormat>, JobError> {
     if blob.is_empty() {
         return Ok(None);
     }

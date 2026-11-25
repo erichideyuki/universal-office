@@ -26,6 +26,8 @@ pub mod server;
 #[cfg(feature = "sheet")]
 pub mod sheet;
 #[cfg(feature = "sheet")]
+pub mod sheet_export;
+#[cfg(feature = "sheet")]
 pub mod sheet_locale;
 pub mod slides;
 

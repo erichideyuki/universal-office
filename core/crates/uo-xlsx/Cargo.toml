@@ -33,6 +33,9 @@ uo-charts = { path = "../uo-charts", optional = true }
 regress = { path = "../../vendor/regress", optional = true, default-features = false, features = ["std", "utf16", "prohibit-unsafe"] }
 # feature `facet`: the digest of long strings in the canonical JSON
 uo-testkit = { path = "../uo-testkit", optional = true }
+# feature `export`: the PDF writer (Type0 fonts, subsets) and the converter's font program of the Sheet PDF export
+uo-pdf = { path = "../uo-pdf", optional = true }
+uo-fonts = { path = "../uo-fonts", optional = true }
 
 # Architecture pass 2026-11-24 (record uo-xlsx.md "Track C architecture"). The default (no feature) is the
 # from-scratch writer, unchanged.
@@ -53,6 +56,9 @@ grid = ["read", "dep:uo-text"]
 view = ["grid", "dep:uo-render", "dep:rustc-hash", "dep:uo-dml-render", "dep:uo-charts"]
 # editor session: operations, change-set undo, save (C5)
 edit = ["grid", "save"]
+# the exporters CSV/TSV, ODS, SpreadsheetML 2003, HTML, Markdown and PDF (`src/export/`, record "Export (as built)"); an
+# opt-in of the server/.NET build, never in the viewer or editor wasm. A `.xls` input is accepted when `xls` is also on.
+export = ["read", "dep:uo-pdf", "dep:uo-fonts"]
 
 [dev-dependencies]
 uo-alloc = { path = "../uo-alloc", features = ["global"] }
@@ -115,3 +121,8 @@ required-features = ["edit"]
 [[example]]
 name = "recalc_bench"
 required-features = ["edit"]
+
+# the exporters' benchmark (record "Export (as built)", "Benchmarks"; the TS side is js/bench-export.mjs)
+[[example]]
+name = "export_bench"
+required-features = ["export", "xls"]

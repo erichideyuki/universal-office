@@ -119,6 +119,13 @@ full-recalc redesign for chain/shared.
   bit; `SheetRules::ts_clear_refuses_arrays` in `ts_strict`). Not measurable through COM (Excel's process dies on the
   array modal): fill/paste/replace over arrays, a clear over part of an array — the TS refusal stays.
 
+- **Export** (`uo-xlsx.md` "Export (as built)"): `uo-xlsx` feature `export` = `sheet-core/src/export` + the vendor
+  converter's xlsx HTML/Markdown/PDF (the converter is replaced). CSV/TSV/XML 2003/HTML/Markdown byte-exact, ODS per
+  entry, PDF by canonical form: CI 3,205 equal + 132 declared (EX-2: `.xls` accepted where the converter refuses), big
+  12,576 equal, 0 unexplained. giant-1m 2.3–4× faster than the TS, peak 15–212 MiB vs 1.4–2.9 GB. `uo_xlsx_export` +
+  C# `XlsxExport.To*`; `uo-sheet.wasm` unchanged. Left: Excel print pagination for the PDF (never in the TS), a wasm
+  `sheet-export` module, streaming ODS/XML 2003, export of an unsaved session, booleans/`lang` fixed to pt-BR (TS).
+
 **Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.

@@ -1,0 +1,347 @@
+[
+ {
+  "fn": "xlsxToCsv",
+  "wb": "export-tests/338a58444b2505f1.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToOds",
+  "wb": "export-tests/2bb5745536bd68d4.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "samples/showcase.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "export-tests/338a58444b2505f1.xlsx",
+  "opts": {
+   "delimiter": ","
+  }
+ },
+ {
+  "fn": "xlsxToMarkdown",
+  "wb": "export-tests/deaa1e359590dc19.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "fonts": []
+  }
+ },
+ {
+  "fn": "xlsxToTsv",
+  "wb": "export-tests/e7ac648d392bc2f5.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "export-tests/5413cd27375836ed.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToOds",
+  "wb": "samples/showcase.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "export-tests/b84aa2f37f8195c6.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToMarkdown",
+  "wb": "export-tests/38a390a569e6d8f5.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "export-tests/02110da9505febc3.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToMarkdown",
+  "wb": "samples/showcase.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "export-tests/02110da9505febc3.xlsx",
+  "opts": {
+   "delimiter": ","
+  }
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "export-tests/f33628a5d87f1ea8.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "samples/gaps-smoke.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToMarkdown",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "Datas"
+  }
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "fonts": [
+    {
+     "bold": false,
+     "italic": false,
+     "name": "AptosNarrow"
+    },
+    {
+     "bold": true,
+     "italic": false,
+     "name": "AptosNarrowBold"
+    },
+    {
+     "bold": false,
+     "italic": true,
+     "name": "AptosNarrowItalic"
+    },
+    {
+     "bold": true,
+     "italic": true,
+     "name": "AptosNarrowBoldItalic"
+    }
+   ]
+  }
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "TextoENumeros"
+  }
+ },
+ {
+  "fn": "xlsxToXml2003",
+  "wb": "export-tests/2bb5745536bd68d4.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToMarkdown",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "Mesclar"
+  }
+ },
+ {
+  "fn": "xlsxToXml2003",
+  "wb": "samples/showcase.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": 1
+  }
+ },
+ {
+  "fn": "xlsxToHtml",
+  "wb": "export-tests/62a1cab0006025b1.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToHtml",
+  "wb": "export-tests/deaa1e359590dc19.xlsx",
+  "opts": {
+   "fullDocument": true
+  }
+ },
+ {
+  "fn": "xlsxToHtml",
+  "wb": "samples/showcase.xlsx",
+  "opts": null
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "TextoENumeros"
+  }
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "NãoExiste"
+  }
+ },
+ {
+  "fn": "xlsxToHtml",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "Mesclar"
+  }
+ },
+ {
+  "fn": "xlsxToHtml",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "Formatacao"
+  }
+ },
+ {
+  "fn": "xlsxToCsv",
+  "wb": "samples/showcase.xlsx",
+  "opts": {
+   "sheet": "TextoENumeros"
+  }
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "samples/gaps-smoke.xlsx",
+  "opts": {
+   "fonts": [
+    {
+     "bold": false,
+     "italic": false,
+     "name": "AptosNarrow"
+    },
+    {
+     "bold": true,
+     "italic": false,
+     "name": "AptosNarrowBold"
+    },
+    {
+     "bold": false,
+     "italic": true,
+     "name": "AptosNarrowItalic"
+    },
+    {
+     "bold": true,
+     "italic": true,
+     "name": "AptosNarrowBoldItalic"
+    }
+   ]
+  }
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "samples/gaps-smoke.xlsx",
+  "opts": {
+   "fonts": [
+    {
+     "bold": false,
+     "italic": false,
+     "name": "AptosNarrow"
+    },
+    {
+     "bold": true,
+     "italic": false,
+     "name": "AptosNarrowBold"
+    },
+    {
+     "bold": false,
+     "italic": true,
+     "name": "AptosNarrowItalic"
+    },
+    {
+     "bold": true,
+     "italic": true,
+     "name": "AptosNarrowBoldItalic"
+    }
+   ],
+   "sheet": 0
+  }
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "export-tests/e81c0afaa9d70181.xlsx",
+  "opts": {
+   "fonts": [
+    {
+     "bold": false,
+     "italic": false,
+     "name": "AptosNarrow"
+    },
+    {
+     "bold": true,
+     "italic": false,
+     "name": "AptosNarrowBold"
+    },
+    {
+     "bold": false,
+     "italic": true,
+     "name": "AptosNarrowItalic"
+    },
+    {
+     "bold": true,
+     "italic": true,
+     "name": "AptosNarrowBoldItalic"
+    }
+   ]
+  }
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "export-tests/6cc878f9822bf566.xlsx",
+  "opts": {
+   "fonts": [
+    {
+     "bold": false,
+     "italic": false,
+     "name": "AptosNarrow"
+    },
+    {
+     "bold": true,
+     "italic": false,
+     "name": "AptosNarrowBold"
+    },
+    {
+     "bold": false,
+     "italic": true,
+     "name": "AptosNarrowItalic"
+    },
+    {
+     "bold": true,
+     "italic": true,
+     "name": "AptosNarrowBoldItalic"
+    }
+   ]
+  }
+ },
+ {
+  "fn": "xlsxToPdf",
+  "wb": "export-tests/ba3b8192c72b30cd.xlsx",
+  "opts": {
+   "fonts": [
+    {
+     "bold": false,
+     "italic": false,
+     "name": "AptosNarrow"
+    },
+    {
+     "bold": true,
+     "italic": false,
+     "name": "AptosNarrowBold"
+    },
+    {
+     "bold": false,
+     "italic": true,
+     "name": "AptosNarrowItalic"
+    },
+    {
+     "bold": true,
+     "italic": true,
+     "name": "AptosNarrowBoldItalic"
+    }
+   ]
+  }
+ }
+]
