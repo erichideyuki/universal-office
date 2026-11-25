@@ -136,6 +136,10 @@ pub fn build_engine(book: &mut Book, opts: &EngineOptions) -> Result<(), ReadErr
     book.load_all()?;
     prepare_store(book);
     let input = engine_input(book);
+    // the book's rules decide the circular references (Excel's unless `ts_circular`)
+    let mut opts = opts.clone();
+    opts.excel_circular = !book.rules.ts_circular;
+    let opts = &opts;
     let Book { store, sst, pkg, cx, run_props, .. } = book;
     let engine = match sst.as_ref() {
         Some(index) => {

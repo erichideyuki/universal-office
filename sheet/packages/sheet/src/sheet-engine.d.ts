@@ -65,7 +65,7 @@ declare module '@universal-office/sheet-editor-engine' {
     readonly state?: SheetEditState;
   }
 
-  export interface LoadSheetEditorOptions { wasm?: Bytes }
+  export interface LoadSheetEditorOptions { wasm?: Bytes; rules?: 'excel' | 'ts-strict' }
 
   export interface SheetEditState {
     sheet: number; col: number; row: number; range: [number, number, number, number];

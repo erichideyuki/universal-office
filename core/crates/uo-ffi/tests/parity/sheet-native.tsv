@@ -5,15 +5,15 @@ core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0003.xlsx	11452:cdbe05130f111
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0004.xlsx	13895:ecc4eb525a67e33de65cc32b86d9f4f3	10188:3d3407ba2bcd24ce838657fd0f873993	24701:eee1ae29dcac42140712f5460c717a31
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0005.xlsx	22663:081b698d26221f25c85bb7c1c5296275	6922:e9692b5a2ad4b3d03697eb194cc83b2d	30013:0d6091538aea5beda981dcc204e206ce
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0006.xlsx	8646:7a3f8cfae2ae19c8485a863d74db87ae	6845:bbdf6787107f2fe6660afacfd443b68c	16020:bb57a8f823536c31791e61b7d88a6705
-core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0007.xlsx	44221:51127993584bc5f331ccb5416e85b891	11142:5ffa7fe3790c5985c68cd48ce0cb404b	55954:59285216e3a1fe7f1f3664309c29c8fb
-core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0008.xlsx	32465:960c2fbc7eaa3c66c01c340a0ac76f48	8911:cd81180c73c3813d4bb310ca506eea87	41856:3555f9fc147d8d98df48b508f1f86d76
+core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0007.xlsx	44221:51127993584bc5f331ccb5416e85b891	11142:5ffa7fe3790c5985c68cd48ce0cb404b	55956:6819810f97edf3bc6e780f3ffe2768ad
+core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0008.xlsx	32465:6755c96b342eea5112841bb4f9d3f21b	8908:f07aa0c5b0fdaaaf887021b7a5237ff9	41857:064e5a9a297637ee2a4b6e1128cfa31d
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0009.xlsx	28412:82794da9ec2b9c5f8117148d8155572e	14315:fa35a2ba4cfef4f7371eab419135fdb2	43189:4cbe9a92c51440ae3a6f444961f888fc
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0010.xlsx	9592:80f30dde13089c1c9de8395c3338dcbd	6697:17a2fb54d0f531c37d091bef413f5a7d	16747:6850a2299ed1c9dff0ea9173fd43dd30
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0011.xlsx	12741:868a805b75fe162298573860e517e352	5506:e8c7a952a4feffa5cf588bf77db9b4b0	19245:d88c5e9b0e8ba28916f0267b3c67becb
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0012.xlsx	16399:7c697722e985f17268f94e50e7578117	10496:500c524edf233f3ffce1c669f67fd880	27435:4bf9ff135087daed632d18e3c2596013
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0013.xlsx	8336:7fcb9e80433665a5ffed4b658cf9c7bd	6311:69d1d1174d4de7b425d9e165423c27e7	15428:5f7737bc06a4bcc77a342cfb450fd210
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0014.xlsx	10480:90bb5b875d71af02b2b8b5974e96ac80	6897:94ad48bab3ff60116c3525783c032725	18365:39ea5b356bf5f5084f2aaafb8b851990
-core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0015.xlsx	34612:d7c280db993b0e3ffe449bdb5f5031e2	16285:d702482ba1e2847e3ba70bc13e3ba52b	51879:f46b371459f706ebb23d40e0416e4e43
+core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0015.xlsx	34612:d7c280db993b0e3ffe449bdb5f5031e2	16285:d702482ba1e2847e3ba70bc13e3ba52b	51882:a943155533e46d97953a80c762b2a998
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0016.xlsx	20074:45106ce4772385d379d7382557570650	9725:d68e4f9258a26ab3fb50febdfaa4367f	30357:3dd5a5bb39bf92833fbd377f8c374d62
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0017.xlsx	13220:f4075de0fba3ed0240ace722839bcff4	6411:e117bc009bdcb2308f37658494f6cfb4	20802:134db1078164bcc072c4f97a94d4201a
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0018.xlsx	11863:624ca98ef82225889d8b32776b2b769b	6910:d5ea7f068d94e99f3696f5f284b3e3b1	19326:14d9759c7f05d63a2dd41be394cb63a9
@@ -26,7 +26,7 @@ core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0024.xlsx	21200:474bebfffb93e
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0025.xlsx	17015:f761b42c21426d1ac2b78b67790db800	8029:11d109eab0af937136a377986adbdb0c	25585:aad213e9abbebfe258f54b7b8a2f7690
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0026.xlsx	34116:83765a0534a8840e3997920a0c840376	15524:328933e3474a69ff205c6347f45f9700	50194:6d3c96c81d7b96959a6edae646ce0360
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0027.xlsx	44109:b41c7e029e47cef27ad11561e471e3af	10145:13a761b4f47a1dacf2a42485e458eefc	54680:624368dc593c8c2397de4d4286887c2c
-core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0028.xlsx	38835:8e161a9a70330d8240a9899dd0e31118	13080:9dca2d46cae79920f80ee554417d8e39	52843:7a67ea6b481e25f0c7570b48258f2f80
+core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0028.xlsx	38835:8e161a9a70330d8240a9899dd0e31118	13080:9dca2d46cae79920f80ee554417d8e39	52843:1acad95964d7680c16f43a1c5353974b
 core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0029.xlsx	33961:d2061526bc1b8ff903cb43ba40c458b7	16169:b848432bf74196adb201710cb9e4551b	51093:f50a5ef66381297695d0a950ffdf3784
 sheet/samples/demo.xlsx	1652:7b67d18078c87ca2d959bf201cef264b	7627:f7150a26955fda69617756da07abd8d6	9597:5b2493dc4567a5c59ddd4697de0094e9
 sheet/samples/gaps-smoke.xlsx	1312:79b3ff06aec12c8c9ff8568b5c9bbd9e	4639:637266ef644a38895fae8e5d219f669e	6655:a370963acb42c449ff130290995c37bd
@@ -46,4 +46,4 @@ core/crates/uo-xlsx/tests/captures/workbooks/xls/f-shapes.xls	14620:9006d3f5732e
 core/crates/uo-xlsx/tests/captures/workbooks/xls/smoke.xls	2008:ed3e724ccdf28c690ef3603214b4eeac	4594:76721e22236186aad51e971cbaad362a	7264:f0534e1ada1c51c92337c814c734c033
 core/crates/uo-xlsx/tests/captures/workbooks/xls/xls1-0040.xls	52942:8b8b974da9f604fd8443441acd7c1160	10179:cf165630e2b09c8dcad1e72cedfa1902	63754:fef6bbed8ffd064761c6fa143327217d
 core/crates/uo-xlsx/tests/captures/workbooks/xls/xls1-0058.xls	14478:eca8b858f3237947dece18627749a641	7397:ffa8a5fcf265f9f34057d2f8fc92f701	22451:b59899701fb6134a2daebfffba23f4ee
-core/crates/uo-xlsx/tests/captures/workbooks/xls/xls1-0073.xls	33325:e0978a411187737a6e043804a1949184	10942:107bd3650efce3e255064088ebed6681	44851:271843609474c5e688dc07e77007882c
+core/crates/uo-xlsx/tests/captures/workbooks/xls/xls1-0073.xls	33326:c019e9f431a2b4cd344a7dd0caeb7a52	10939:fa3b7ce41cd6d13a5f39ee69178dc15c	44847:d4d406e7fb099db8addb3e5381d89319

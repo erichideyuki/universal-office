@@ -12,7 +12,14 @@ export { SheetEditError };
 
 type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 
-export interface LoadSheetEditorOptions { wasm?: Bytes }
+export interface LoadSheetEditorOptions {
+  wasm?: Bytes;
+  /**
+   * The behaviour rules of the sessions opened afterwards: `'excel'` (the default: Excel as measured) or `'ts-strict'` (the frozen
+   * TS's, only for the TS × Rust harness `tests/sheet_edit_element.mjs`). Each load call with the option replaces it.
+   */
+  rules?: 'excel' | 'ts-strict';
+}
 
 /** What the host (the component) gives the painter and the measurement loop (the viewer's `SheetHost`). */
 export interface SheetHost {
@@ -41,9 +48,11 @@ async function fetchBytes(src: Bytes): Promise<Uint8Array | ArrayBuffer> {
 type Ue = ReturnType<typeof bindSheetEditor>;
 let current: Ue | null = null;
 let loading: Promise<Ue> | null = null;
+let rules: 'excel' | 'ts-strict' = 'excel';
 
 /** Loads (once per page) the editor module. */
 export function loadSheetEditorModule(opts: LoadSheetEditorOptions): Promise<SheetEditorModule> {
+  if (opts.rules) rules = opts.rules;
   if (current) return Promise.resolve(new SheetEditorModule(current));
   loading ??= (async () => {
     if (opts.wasm === undefined) throw new Error('loadSheetEditorModule: no wasm source');
@@ -62,7 +71,7 @@ export class SheetEditorModule {
   constructor(ue: Ue) { this.#ue = ue; }
   /** Opens a workbook for editing (`locale` = the `formula-locale`; empty bytes = the blank workbook). */
   open(bytes: Uint8Array, opts: { locale?: string; seed?: number; nowSerial?: number } = {}): SheetEditBook {
-    return new SheetEditBook(this.#ue.open(bytes, opts));
+    return new SheetEditBook(this.#ue.open(bytes, { ...opts, rules }));
   }
 }
 

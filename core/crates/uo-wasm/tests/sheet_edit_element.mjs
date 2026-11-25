@@ -4,7 +4,9 @@
 // below, pt-BR and en-US) are driven through the element's PUBLIC API. After every step the two elements are compared:
 // the saved package (every part decompressed: name + bytes), the store-relevant text of each sheet (`debugCellDisplays`),
 // the selection, undo/redo availability and `isDirty()`; and the Rust element must have edited through the module (no
-// fall back to the TS path). No browser, no window.
+// fall back to the TS path). No browser, no window. The Rust sessions of the comparison open with the frozen TS's rules
+// (`configureEditor({ rules: 'ts-strict' })`: the product default is Excel's, which differs from the TS by design — record
+// "Excel oracle for the M3/M5 questions"); a last run under Excel's rules checks only what Excel defines (no TS).
 //
 //   cargo build -p uo-wasm --no-default-features --features sheet,sheet-edit,count --target wasm32-unknown-unknown --profile wasm
 //   UO_WASM_PATH=<that .wasm> [UO_ESBUILD=<esbuild bin>] node core/crates/uo-wasm/tests/sheet_edit_element.mjs [--only <substr>]
@@ -155,7 +157,7 @@ dom.customElements.define('u-ripple', class extends globalThis.HTMLElement {});
 const mod = await import(pathToFileURL(b.sheet).href);
 const wasm = new Uint8Array(readFileSync(wasmPath));
 mod.UniversalSheetElement.configureEngine({ wasm });
-mod.UniversalSheetElement.configureEditor({ wasm });
+mod.UniversalSheetElement.configureEditor({ wasm, rules: 'ts-strict' });
 const quiet = (f) => { const w = console.warn, e = console.error; const msgs = []; console.warn = console.error = (...a) => msgs.push(a.map(String).join(' ')); try { return [f(), msgs]; } finally { console.warn = w; console.error = e; } };
 const readWb = (wb) => new Uint8Array(readFileSync(wb.startsWith('x1/') ? join(core, `crates/uo-xlsx/tests/captures/workbooks/x1/x1-${wb.slice(3)}.xlsx`) : join(root, 'sheet/samples', wb.slice(8))));
 
@@ -235,4 +237,48 @@ if (!only) {
 }
 console.log(`sheet editor element: ${totals.scripts} scripts, ${totals.steps} steps, ${totals.compared} facets compared, ${totals.equal} equal, ${totals.fallbacks} fall-backs`);
 for (const m of totals.mismatches.slice(0, 40)) console.log(`  ${m}`);
-process.exitCode = totals.mismatches.length ? 1 : 0;
+
+// ---------------------------------------------------------------- Excel's rules (the product default): Excel's answers only
+// What Excel 365 did (tests/oracle/excel-m3/results: wild.jsonl, cycles.jsonl, multi.jsonl) on an empty book with iteration
+// on (1 sweep): Find/Replace wildcards and case table, a circular cell recalculated by every calculation, one calculation per
+// multi-cell operation.
+const excel = { checks: 0, ok: 0, fails: [] };
+if (!only || 'excel-rules'.includes(only)) {
+  mod.UniversalSheetElement.configureEditor({ wasm, rules: 'excel' });
+  const el = await make('rust', new Uint8Array(readFileSync(join(core, 'crates/uo-xlsx/tests/oracle/excel-m3/in/cy-iter1.xlsx'))), 'pt-BR');
+  const check = (name, got, want) => {
+    excel.checks++;
+    if (JSON.stringify(got) === JSON.stringify(want)) excel.ok++;
+    else excel.fails.push(`${name}: got ${JSON.stringify(got)}, Excel ${JSON.stringify(want)}`);
+  };
+  const shown = (ref) => quiet(() => el.debugCellDisplays())[0].find((d) => d.ref === ref)?.display ?? null;
+  const texts = ['abcabc', 'a*c', 'banana', 'İstanbul', 'x\u{10400}y'];
+  for (let i = 0; i < texts.length; i++) quiet(() => { sel(el, `A${i + 1}`); el.setActiveCellText(texts[i]); });
+  check('replace a*c (lazy star)', [quiet(() => el.replaceAll('a*c', '{}'))[0], shown('A1'), shown('A2'), shown('A3')], [2, '{}{}', '{}', 'banana']);
+  quiet(() => el.undo());
+  check('replace ~* (escaped star)', [quiet(() => el.replaceAll('~*', '#'))[0], shown('A2')], [1, 'a#c']);
+  quiet(() => el.undo());
+  check('replace a* (a trailing star runs to the end)', [quiet(() => el.replaceAll('a*', '{}'))[0], shown('A3')], [4, 'b{}']);
+  quiet(() => el.undo());
+  check('whole x??y (? = one UTF-16 unit)', [quiet(() => el.replaceAll('x?y', 'no', { wholeCell: true }))[0], quiet(() => el.replaceAll('x??y', 'ok', { wholeCell: true }))[0], shown('A5')], [0, 1, 'ok']);
+  quiet(() => el.undo());
+  check('a lone ~ finds nothing', quiet(() => el.replaceAll('~', '{}'))[0], 0);
+  quiet(() => sel(el, 'A1'));
+  check('case table: i + combining dot is not İ', quiet(() => el.find('i̇'))[0], null);
+  check('case table: ISTANBUL is not İstanbul', quiet(() => el.find('ISTANBUL'))[0], null);
+  check('case table: İSTANBUL', quiet(() => el.find('İSTANBUL'))[0]?.ref ?? null, 'A4');
+  // B1 =B1+1 with one sweep: +1 per calculation, also when nothing it reads changed
+  quiet(() => { sel(el, 'B1'); el.setActiveCellText('=B1+1'); });
+  check('cycle entered', shown('B1'), '1');
+  quiet(() => { sel(el, 'C1'); el.setActiveCellText('5'); });
+  check('cycle after an edit elsewhere', shown('B1'), '2');
+  quiet(() => el.recalculate());
+  check('cycle after recalculate', shown('B1'), '3');
+  quiet(() => { sel(el, 'D1'); el.paste('7\r\n'.repeat(10)); });
+  check('cycle after a 10-cell paste (one calculation)', shown('B1'), '4');
+  if (!el.rustEditor) excel.fails.push('the Excel-rules element fell back to TS');
+  el.remove();
+  console.log(`sheet editor element, Excel rules: ${excel.checks} checks, ${excel.ok} as Excel`);
+  for (const m of excel.fails) console.log(`  ${m}`);
+}
+process.exitCode = totals.mismatches.length || excel.fails.length ? 1 : 0;

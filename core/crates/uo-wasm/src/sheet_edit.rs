@@ -17,6 +17,7 @@ use uo_calc::{Clock, RandomSource};
 use uo_xlsx::grid::cf::CfClock;
 use uo_xlsx::grid::{FontId, IdentityEnv, MeasureTable, NumberFormatKind, ViewportRequest};
 use uo_xlsx::read::model::{Border, BorderEdge};
+use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{AutoSum, BorderKind, ClearKind, EditResult, FindOptions, MergeKind, NumFmtArg, Session, SessionOpts};
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
@@ -51,7 +52,8 @@ fn set_last(code: i32, msg: String) {
 }
 
 /// Opens a workbook for editing. `locale` is the `formula-locale` (`pt-BR`, `en-US`…); the clock is the host's (the date of
-/// the conditional formats and `now_serial` for `NOW()`/`TODAY()`); `seed` seeds `RAND()`. Null on failure (`uo_sheet_edit_error`).
+/// the conditional formats and `now_serial` for `NOW()`/`TODAY()`); `seed` seeds `RAND()`. `rules`: 0 = Excel's rules (the product),
+/// 1 = the frozen TS's (`SheetRules::ts_strict`, for the TS × Rust harnesses only). Null on failure (`uo_sheet_edit_error`).
 ///
 /// # Safety
 /// `ptr`/`len` and `lptr`/`llen` must each come from one call to `uo_alloc_bytes(len)`, filled and not consumed yet.
@@ -68,6 +70,7 @@ pub unsafe extern "C" fn uo_sheet_edit_open(
     seconds: f64,
     now_serial: f64,
     seed: u32,
+    rules: u32,
 ) -> *mut UoSheetEditor {
     // SAFETY: the caller guarantees both buffers came from uo_alloc_bytes and are filled.
     let (bytes, locale) = unsafe { (take_bytes(ptr, len), take_bytes(lptr, llen)) };
@@ -76,6 +79,7 @@ pub unsafe extern "C" fn uo_sheet_edit_open(
         locale: if locale.is_empty() { "pt-BR".to_owned() } else { locale },
         clock: Clock { now_serial },
         year,
+        rules: if rules == 1 { SheetRules::ts_strict() } else { SheetRules::excel() },
         ..SessionOpts::default()
     };
     let random = RandomSource::seeded(u64::from(seed.max(1)));

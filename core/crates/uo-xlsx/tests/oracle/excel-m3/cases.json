@@ -155,6 +155,26 @@
   "ops": null
  },
  {
+  "id": "cy-iter1",
+  "q": "CY",
+  "ops": null
+ },
+ {
+  "id": "cy-iter5",
+  "q": "CY",
+  "ops": null
+ },
+ {
+  "id": "cy-iter100",
+  "q": "CY",
+  "ops": null
+ },
+ {
+  "id": "cy-noiter",
+  "q": "CY",
+  "ops": null
+ },
+ {
   "id": "sh3-fullcalc",
   "q": "SH3",
   "ops": null

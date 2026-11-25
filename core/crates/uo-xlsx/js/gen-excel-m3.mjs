@@ -93,6 +93,12 @@ export const CASES = [
     xml: `<row r="1"><c r="A1"><f>A1+1</f></c><c r="B1"><f>RAND()</f></c><c r="G1"><f>G1+1+0*RAND()</f></c><c r="K1"><f>SUM(C1:J10)</f></c></row>`,
     calcPr: '<calcPr calcId="191029" fullCalcOnLoad="1" iterate="1" iterateCount="1" iterateDelta="0.001"/>',
   },
+  // ---- circular references: empty books with the iteration settings of the `cycles` scenarios (the session test replays
+  // the Excel entries and operations on them)
+  { id: 'cy-iter1', q: 'CY', xml: '', calcPr: '<calcPr calcId="191029" iterate="1" iterateCount="1" iterateDelta="0.001"/>' },
+  { id: 'cy-iter5', q: 'CY', xml: '', calcPr: '<calcPr calcId="191029" iterate="1" iterateCount="5" iterateDelta="0.001"/>' },
+  { id: 'cy-iter100', q: 'CY', xml: '', calcPr: '<calcPr calcId="191029" iterate="1" iterateCount="100" iterateDelta="0.001"/>' },
+  { id: 'cy-noiter', q: 'CY', xml: '', calcPr: '<calcPr calcId="191029"/>' },
   // ---- SH3: cached values of a workbook that recalculates on open
   { id: 'sh3-fullcalc', q: 'SH3', xml: `<row r="1">${v('A1', 1)}<c r="B1"><f>A1+1</f><v>99</v></c><c r="C1"><f>RAND()</f><v>5</v></c></row>`, calcPr: '<calcPr calcId="191029" fullCalcOnLoad="1"/>' },
   { id: 'sh3-oldcalcid', q: 'SH3', xml: `<row r="1">${v('A1', 1)}<c r="B1"><f>A1+1</f><v>99</v></c><c r="C1"><f>RAND()</f><v>5</v></c></row>`, calcPr: '<calcPr calcId="124519"/>' },
@@ -133,8 +139,38 @@ export function sh2Pairs() {
   return { unicode: process.versions.unicode, pairs };
 }
 
+/**
+ * Find/Replace wildcards (`*`, `?`, `~`): texts written as text in A1:A<n>, the queries Excel's Range.Replace (part and
+ * whole cell, match case off and on) and Range.Find/FindNext run over them, replacement texts with wildcard characters,
+ * and `vals`: typed cells (numbers, a date, formulas, a boolean) searched through Find in formulas and in values and
+ * changed through Replace (mode `wild` of tools/excel-m3.ps1).
+ */
+export const WILD = {
+  texts: ['abc', 'aXc', 'ac', 'abbc', 'a*c', 'a?c', 'a~c', 'a~*c', 'x𐐀y', 'xéy', 'XÉY', 'a(b)c(d)e', 'banana', 'abcabc',
+    '~', 'a~', '*', '?', 'a\nb', 'İstanbul', 'ab', 'aaa', 'x𐐀𐐀y', 'é', '~~', 'a~b', 'AbC', 'x\uD800y', 'a~?c', 'b',
+    // second pass: backtracking (the first fit of each piece after a lazy star)
+    'aab', 'abxbc', 'abcabxd', 'a*b*c', 'xaaab'],
+  queries: ['a*c', 'a?c', 'a??c', '*', '?', '??', 'a*', '*c', '*b*', '~*', '~?', '~~', '~', 'a~', 'a~c', 'a~~c', 'a~*c',
+    '~a', 'a~b', 'x?y', 'x??y', 'x*y', '(*)', 'b*c', 'an*a', 'a*a', '?a', 'a?', '*a', 'a**c', '*?', '?*', 'ABC', 'a?C',
+    '~*~?', 'a?b', 'a*b', 'X?Y', 'i*', 'e?', '*~', 'a~?c', 'b?', 'a*~', 'a~~', 'x?', 'b',
+    '*ab', 'a*bc', 'a*b?d', '?*?', '*?*', 'a*?', '*~*', 'a*a*b', 'x*a?b'],
+  // third pass (mode `wildx`): an escaped wildcard right after a star (`*~*` matched only "a*b*c" in part, nothing whole)
+  x: {
+    texts: ['*', 'a*', 'a*c', '*a', 'a*b*c', 'a**c', '~', 'a~', 'a~c', '?', 'a?', 'a?b?c', '**', 'a~b~c', 'ab', 'a*b', 'xa*b*c'],
+    queries: ['*~*', '*~?', '*~~', 'x*~*', '*~*c', '*~*~*', '?~*', 'a~*', '*a~*', '*b~*', 'a*~*', '*~*b', '**~*', '*?~*', '~**'],
+  },
+  repl: [['b', '*'], ['b', '~*'], ['b', '?'], ['b', '~'], ['b', '~~'], ['a*c', '[*]'], ['?', '#'], ['*', ''], ['b*', '']],
+  vals: {
+    queries: ['1*5', '1?3*', '*,5', '*.5', '1.234*', '1234,5', '1234.5', '*2025', '15/*', '=*', 'A1*', '*A1*', 'SOMA*', 'SUM*',
+      '*def', 'abc*', '50%', '0,5', '*%', 'VERD*', 'TRUE', '-7*', '2469', '12?45', '?2345', '*', '45672', '*;*', '*,*'],
+    replace: [['1*5', '{}'], ['SOMA', 'MÁXIMO'], ['SUM', 'MAX'], ['1234,5', '99'], ['1234.5', '99'], ['/2025', '/2026'],
+      ['2', '9'], ['A?', 'B1'], ['*', 'x']],
+  },
+};
+
 function generate() {
   const files = new Map();
+  files.set('wild.json', `${JSON.stringify(WILD, null, 1)}\n`);
   for (const c of CASES) files.set(`in/${c.id}.xlsx`, book(c.xml, { calcPr: c.calcPr ?? FULL }));
   files.set('cases.json', `${JSON.stringify(CASES.map(({ id, q, ops }) => ({ id, q, ops: ops ?? null })), null, 1)}\n`);
   files.set('sh2.json', `${JSON.stringify(SH2, null, 1)}\n`);
@@ -159,7 +195,7 @@ function collect(dir) {
  */
 function results(dir) {
   mkdirSync(join(ORACLE_DIR, 'results'), { recursive: true });
-  for (const mode of ['files', 'sh3', 'multi', 'sh2', 'sh2pairs', 'undo']) {
+  for (const mode of ['files', 'sh3', 'multi', 'sh2', 'sh2pairs', 'undo', 'wild', 'wildx', 'cycles']) {
     const src = join(dir, `excel-m3-${mode}.jsonl`);
     if (!existsSync(src)) continue;
     const lines = readFileSync(src, 'utf8').split(/\r?\n/).filter((l) => l.trim().startsWith('{'));

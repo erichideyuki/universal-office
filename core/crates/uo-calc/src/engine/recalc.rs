@@ -789,9 +789,39 @@ impl Run<'_> {
                     continue;
                 }
             }
-            match self.evaluate(f) {
+            // Excel's rules, iteration off: a formula that reads a cycle (or a formula left uncalculated by one) keeps
+            // its value; its value before the evaluation is put back
+            let freeze = self.g.excel_circular && self.g.iterate.is_none() && !self.g.frozen.is_empty();
+            let before = if freeze {
+                self.g.taint.set(false);
+                self.cell_value(f)
+            } else {
+                Scalar::Empty
+            };
+            // a pooled text kept to be put back must outlive the evaluation's write
+            let held = match before {
+                Scalar::Str(StrRef::Pooled(id)) if freeze => {
+                    self.store.strings.retain(id);
+                    Some(id)
+                }
+                _ => None,
+            };
+            let res = self.evaluate(f);
+            let kept = res.is_ok() && freeze && self.g.taint.get();
+            if kept {
+                self.keep_uncalculated(f, before);
+            }
+            if let Some(id) = held {
+                self.store.strings.release(id);
+            }
+            match res {
                 Ok(()) => {
-                    self.g.recs[f as usize].set(fl::COMPUTED, true);
+                    if !kept {
+                        if self.g.excel_circular {
+                            self.g.frozen.remove(&f);
+                        }
+                        self.g.recs[f as usize].set(fl::COMPUTED, true);
+                    }
                     self.g.set_dirty(f, false);
                     self.pop(&mut stack);
                 }
@@ -816,6 +846,7 @@ impl Run<'_> {
                     }
                     // a real cycle g … f: the previous values stay
                     let members: Vec<u32> = stack[i..].iter().map(|&(x, _)| x).collect();
+                    let excel_off = self.g.excel_circular && self.g.iterate.is_none();
                     for &m in &members {
                         let r = &mut self.g.recs[m as usize];
                         if !r.has(fl::CIRC) {
@@ -823,13 +854,19 @@ impl Run<'_> {
                             self.g.circular.push(m);
                         }
                         let r = *r;
-                        if !r.has(fl::COMPUTED)
-                            && let Some(&v) = self.g.cached.get(&m)
-                        {
-                            // not calculated yet: the "previous value" is the file's (`rec.v = m.cached`)
+                        if excel_off {
+                            self.g.frozen.insert(m);
+                        }
+                        if !r.has(fl::COMPUTED) {
                             let c = u32::from(r.col);
-                            if self.g.view(self.store, SheetIx(r.sheet), r.row, c).is_some() {
-                                self.store_write(r.sheet, r.row, c, v);
+                            if let Some(&v) = self.g.cached.get(&m) {
+                                // not calculated yet: the "previous value" is the file's (`rec.v = m.cached`)
+                                if self.g.view(self.store, SheetIx(r.sheet), r.row, c).is_some() {
+                                    self.store_write(r.sheet, r.row, c, v);
+                                }
+                            } else if excel_off {
+                                // Excel: a formula entered into a circular reference shows 0
+                                self.put(m, Scalar::Num(0.0));
                             }
                         }
                     }
@@ -908,10 +945,115 @@ impl Run<'_> {
             }
         }
         if self.g.iterate.is_some() && !self.g.circular.is_empty() {
-            self.iterate_cycles();
+            if self.g.excel_circular {
+                self.iterate_cycles_excel();
+            } else {
+                self.iterate_cycles();
+            }
         }
         self.g.pass_cache.clear();
         self.st.clear_pass();
+    }
+
+    /// Excel's rules, iteration off: `f` read a formula left uncalculated by a circular reference, so it stays
+    /// uncalculated too — its value before the evaluation is put back (a formula never calculated: the file's value,
+    /// else 0) and it joins `Graph::frozen`.
+    fn keep_uncalculated(&mut self, f: u32, before: Scalar) {
+        let r = self.g.recs[f as usize];
+        let v = if r.has(fl::COMPUTED) { before } else { self.g.cached.get(&f).copied().unwrap_or(Scalar::Num(0.0)) };
+        self.put(f, v);
+        self.g.frozen.insert(f);
+    }
+
+    /// Excel's iterative calculation (measured, `EngineOptions::excel_circular`): the cycles found by the pass AND every
+    /// formula that depends on them (the static graph, transitively) are swept together in sheet order (Gauss-Seidel: a
+    /// dependent placed before a member reads the member's value of the previous sweep), up to `count` sweeps, stopping
+    /// after the first sweep whose largest change among them is below `delta` (the first sweep included).
+    fn iterate_cycles_excel(&mut self) {
+        let Some((count, delta)) = self.g.iterate else { return };
+        let mut chain = self.g.circular.clone();
+        let mut queue: Vec<Area> = chain.iter().map(|&f| self.g.area_of(f)).collect();
+        self.ensure_rev();
+        self.g.epoch = self.g.epoch.wrapping_add(1);
+        let epoch = self.g.epoch;
+        let mut hits = Vec::new();
+        while let Some(a) = queue.pop() {
+            hits.clear();
+            if let Some(ix) = self.g.rev.as_ref().and_then(|r| r.get(a.sheet.0 as usize)) {
+                ix.query(a, &mut hits);
+            }
+            for &f in &hits {
+                let r = &mut self.g.recs[f as usize];
+                if r.seen == epoch || r.has(fl::DATATABLE) {
+                    continue;
+                }
+                r.seen = epoch;
+                chain.push(f);
+                queue.push(self.g.area_of(f));
+            }
+        }
+        chain.sort_unstable_by_key(|&f| self.g.order_key(f));
+        chain.dedup();
+        self.g.computing = true;
+        self.g.pass = self.g.pass.wrapping_add(1);
+        for &m in &chain {
+            self.g.set_dirty(m, false);
+            if !self.g.recs[m as usize].has(fl::STALE) {
+                self.g.recs[m as usize].set(fl::STALE, true);
+                self.g.stale.push(m);
+            }
+        }
+        let mut scratch = Scratch::default();
+        for _ in 0..count {
+            let mut max_delta = 0.0f64;
+            self.g.pass_cache.clear();
+            self.st.clear_pass();
+            for &m in &chain {
+                if !self.g.recs[m as usize].has(fl::LIVE) {
+                    continue;
+                }
+                let v0 = self.cell_value(m);
+                for _ in 0..10_000 {
+                    match self.evaluate(m) {
+                        Ok(()) => {
+                            self.g.recs[m as usize].set(fl::COMPUTED, true);
+                            break;
+                        }
+                        Err(g) if (g as usize) < self.g.recs.len() => self.compute_root(g, &mut scratch),
+                        Err(_) => break,
+                    }
+                }
+                let v1 = self.cell_value(m);
+                match (v0, v1) {
+                    (Scalar::Num(a), Scalar::Num(b)) => max_delta = uo_jsnum::math::max(max_delta, (b - a).abs()),
+                    (a, b) => {
+                        if !self.same(a, b) {
+                            max_delta = f64::INFINITY;
+                        }
+                    }
+                }
+            }
+            if max_delta < delta {
+                break;
+            }
+        }
+        self.g.computing = false;
+        for f in core::mem::take(&mut self.g.stale) {
+            self.g.recs[f as usize].set(fl::STALE, false);
+        }
+        for &m in &chain {
+            self.g.set_dirty(m, false);
+        }
+        if self.g.dirty_total > 0 {
+            let circ = self.g.circular.clone();
+            self.compute_dirty();
+            for c in circ {
+                if !self.g.recs[c as usize].has(fl::CIRC) {
+                    self.g.recs[c as usize].set(fl::CIRC, true);
+                    self.g.circular.push(c);
+                }
+            }
+        }
     }
 
     fn cell_value(&self, f: u32) -> Scalar {

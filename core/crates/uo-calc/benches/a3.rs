@@ -9,7 +9,8 @@
 //! (ROUND/MOD/POWER/SQRT/INT/ABS/SIN); with the A4b bodies: stats-10k (AVERAGE, STDEV.S, MEDIAN, PERCENTILE, RANK.EQ,
 //! CORREL, SLOPE over 1,000–10,000-row windows); per class the engine build, the full recalc (median of 5 after one warm-up), the engine's
 //! heap and the live bytes the build added (store excluded); the edit latency on a 20k chain and on an isolated cell
-//! (p50 / p95 of 20).
+//! (p50 / p95 of 20). `calculate` (nothing dirty) is timed for the volatiles and the cycles; `UO_EXCEL_CIRCULAR=1` runs
+//! the engine with Excel's circular references (`EngineOptions::excel_circular`).
 #![allow(clippy::unwrap_used)]
 
 use std::hint::black_box;
@@ -242,7 +243,9 @@ const CLOCK: Clock = Clock { now_serial: 45658.5 };
 fn main() {
     let only: Vec<String> = std::env::args().skip(1).filter(|a| !a.starts_with('-')).collect();
     let want = |n: &str| only.is_empty() || only.iter().any(|o| o == n);
-    let opts = EngineOptions::new(ValueLocale::pt_br());
+    let mut opts = EngineOptions::new(ValueLocale::pt_br());
+    // `UO_EXCEL_CIRCULAR=1`: Excel's circular references (every calculation sweeps the cycles and their dependents)
+    opts.excel_circular = std::env::var_os("UO_EXCEL_CIRCULAR").is_some();
     let mut rnd = RandomSource::seeded(1);
     println!("class | formulas | build ms | recalc ms | calculate ms | engine heap MB | build live MB");
     for name in [
@@ -276,7 +279,7 @@ fn main() {
                 t.elapsed().as_secs_f64() * 1e3
             })
             .collect();
-        let calc_ms = if name == "volatile-10k" {
+        let calc_ms = if name == "volatile-10k" || name == "cycles-iterate" {
             let r: Vec<f64> = (0..5)
                 .map(|_| {
                     let t = Instant::now();

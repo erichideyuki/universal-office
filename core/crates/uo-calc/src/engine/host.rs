@@ -80,6 +80,9 @@ impl Graph {
             if r.has(fl::DIRTY) && !r.has(fl::STALE) {
                 return Err(Throw::NeedCell(u64::from(p)));
             }
+            if !self.frozen.is_empty() && self.frozen.contains(&p) {
+                self.taint.set(true);
+            }
         }
         Ok(())
     }

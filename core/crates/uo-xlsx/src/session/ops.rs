@@ -10,6 +10,7 @@ use uo_calc::store::RowMeta;
 
 use super::cell::{format_of, xf_index};
 use super::excel::{excel_fold, excel_fold_units};
+use super::glob::Glob;
 use super::history::SheetSnap;
 use super::{EditResult, MAX_COLS, MAX_FORMAT_CELLS, MAX_ROWS, Rect, Session, SessionError, View};
 use crate::grid::{
@@ -326,6 +327,77 @@ fn lower(s: &[u16]) -> Vec<u16> {
 
 fn contains(hay: &[u16], needle: &[u16]) -> bool {
     needle.is_empty() || hay.windows(needle.len()).any(|w| w == needle)
+}
+
+/// How one Find/Replace compares texts (built once per operation from the query, the options and the rules).
+struct Search<'q> {
+    query: &'q [u16],
+    o: FindOptions,
+    /// Excel's case table (SH2) instead of the TS's case mappings.
+    excel_case: bool,
+    /// Excel's wildcards (the query compiled; `None` = the TS's literal match).
+    glob: Option<Glob>,
+}
+
+impl Search<'_> {
+    /// The case folding of the wildcard match: identity with "match case", else Excel's table, else (the TS case rules
+    /// with wildcards) the RegExp `i` canonicalization, all one unit for one unit.
+    fn fold(&self, u: u16) -> u16 {
+        if self.o.match_case {
+            u
+        } else if self.excel_case {
+            excel_fold(u)
+        } else {
+            canon(u)
+        }
+    }
+
+    fn folded(&self, s: &[u16]) -> Vec<u16> {
+        s.iter().map(|&u| self.fold(u)).collect()
+    }
+
+    /// Nothing can match (an empty query, or a wildcard pattern that reduces to nothing: a lone `~`).
+    fn is_empty(&self) -> bool {
+        self.query.is_empty() || self.glob.as_ref().is_some_and(Glob::is_empty)
+    }
+
+    /// The cell text `s` matches.
+    fn matches(&self, s: &[u16]) -> bool {
+        let (query, o) = (self.query, &self.o);
+        if let Some(g) = &self.glob {
+            let t = self.folded(s);
+            return if o.whole_cell { g.whole(&t) } else { g.find(&t, 0).is_some() };
+        }
+        if self.excel_case && !o.match_case {
+            // SH2: Excel's measured case table, unit by unit
+            let (s, q) = (excel_fold_units(s), excel_fold_units(query));
+            return if o.whole_cell { s == q } else { contains(&s, &q) };
+        }
+        if o.whole_cell {
+            return if o.match_case { s == query } else { lower(s) == lower(query) };
+        }
+        if o.match_case { contains(s, query) } else { contains(&lower(s), &lower(query)) }
+    }
+
+    /// The edit text with the query replaced (`replaceIn`); `None` when it does not match.
+    fn replaced(&self, edit: &[u16], repl: &[u16]) -> Option<Vec<u16>> {
+        let (query, o) = (self.query, &self.o);
+        if let Some(g) = &self.glob {
+            let t = self.folded(edit);
+            return if o.whole_cell { g.whole(&t).then(|| repl.to_vec()) } else { g.replace(edit, &t, repl) };
+        }
+        if o.whole_cell {
+            let eq = if o.match_case {
+                edit == query
+            } else if self.excel_case {
+                excel_fold_units(edit) == excel_fold_units(query)
+            } else {
+                lower(edit) == lower(query)
+            };
+            return eq.then(|| repl.to_vec());
+        }
+        replace_literal(edit, query, repl, o.match_case, self.excel_case)
+    }
 }
 
 /// The non-unicode `i` flag's `Canonicalize` (ECMAScript 22.2.2.7.3): upper case when it is one unit and does not
@@ -1148,16 +1220,14 @@ impl Session {
         if values { self.format_cell_text(vi, col, row) } else { self.bar_text(vi, col, row).edit }
     }
 
-    fn matches(excel: bool, query: &[u16], o: &FindOptions, s: &[u16]) -> bool {
-        if excel && !o.match_case {
-            // SH2: Excel's measured case table, unit by unit
-            let (s, q) = (excel_fold_units(s), excel_fold_units(query));
-            return if o.whole_cell { s == q } else { contains(&s, &q) };
+    /// The comparison of one Find/Replace under the session's rules (SH2 case table, wildcards).
+    fn search<'q>(&self, query: &'q [u16], o: FindOptions) -> Search<'q> {
+        let r = &self.opts.rules;
+        let mut srch = Search { query, o, excel_case: !r.ts_find_case, glob: None };
+        if !r.ts_find_wildcards {
+            srch.glob = Some(Glob::new(query, |u| srch.fold(u)));
         }
-        if o.whole_cell {
-            return if o.match_case { s == query } else { lower(s) == lower(query) };
-        }
-        if o.match_case { contains(s, query) } else { contains(&lower(s), &lower(query)) }
+        srch
     }
 
     fn is_chartsheet(&self, vi: usize) -> bool {
@@ -1166,7 +1236,8 @@ impl Session {
 
     /// `find(query, opts)`: the next (or previous) matching cell from the active one, row by row; selects it.
     pub fn find(&mut self, query: &[u16], o: FindOptions) -> Option<(usize, String)> {
-        if query.is_empty() || self.views.is_empty() {
+        let srch = self.search(query, o);
+        if srch.is_empty() || self.views.is_empty() {
             return None;
         }
         let n = self.views.len();
@@ -1197,7 +1268,7 @@ impl Session {
                     continue;
                 }
                 let t = self.search_text(sheet, col, row, o.look_in_values);
-                if !Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
+                if !srch.matches(&t) {
                     continue;
                 }
                 if sheet != self.sel.sheet {
@@ -1213,7 +1284,7 @@ impl Session {
                         continue;
                     }
                     let t = self.search_text(sheet, col, row, o.look_in_values);
-                    if !Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
+                    if !srch.matches(&t) {
                         continue;
                     }
                     self.activate(col, row);
@@ -1226,26 +1297,9 @@ impl Session {
     }
 
     /// `replaceIn`: the edit text of one cell with the query replaced; `false` when it did not match.
-    fn replace_in(&mut self, vi: usize, col: u32, row: u32, query: &[u16], repl: &[u16], o: &FindOptions) -> bool {
+    fn replace_in(&mut self, vi: usize, col: u32, row: u32, srch: &Search<'_>, repl: &[u16]) -> bool {
         let edit = self.bar_text(vi, col, row).edit;
-        let next = if o.whole_cell {
-            let eq = if o.match_case {
-                edit == query
-            } else if !self.opts.rules.ts_find_case {
-                excel_fold_units(&edit) == excel_fold_units(query)
-            } else {
-                lower(&edit) == lower(query)
-            };
-            if !eq {
-                return false;
-            }
-            repl.to_vec()
-        } else {
-            match replace_literal(&edit, query, repl, o.match_case, !self.opts.rules.ts_find_case) {
-                Some(n) => n,
-                None => return false,
-            }
-        };
+        let Some(next) = srch.replaced(&edit, repl) else { return false };
         if next == edit {
             return false;
         }
@@ -1258,14 +1312,15 @@ impl Session {
 
     /// `replace(query, replacement, opts)`: in the active cell (when it matches), then the next occurrence.
     pub fn replace(&mut self, query: &[u16], repl: &[u16], o: FindOptions) -> Option<(usize, String)> {
-        if query.is_empty() {
+        let srch = self.search(query, o);
+        if srch.is_empty() {
             return None;
         }
         let (vi, col, row) = (self.sel.sheet, self.sel.col, self.sel.row);
         if vi < self.views.len() && self.cell_exists(vi, col, row) {
             let t = self.search_text(vi, col, row, false);
-            if Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
-                self.record("replace", &[(col, row)], false, |s| s.replace_in(vi, col, row, query, repl, &o));
+            if srch.matches(&t) {
+                self.record("replace", &[(col, row)], false, |s| s.replace_in(vi, col, row, &srch, repl));
                 self.after_cells();
             }
         }
@@ -1274,7 +1329,8 @@ impl Session {
 
     /// `replaceAll(query, replacement, opts)`: the active sheet (or all); one undo entry; the count of changed cells.
     pub fn replace_all(&mut self, query: &[u16], repl: &[u16], o: FindOptions) -> usize {
-        if query.is_empty() {
+        let srch = self.search(query, o);
+        if srch.is_empty() {
             return 0;
         }
         let sheets: Vec<usize> = if o.all_sheets { (0..self.views.len()).collect() } else { vec![self.sel.sheet] };
@@ -1290,7 +1346,7 @@ impl Session {
             let mut hits = Vec::new();
             for (col, row) in self.cells_in(sheet, Rect { c1: 1, r1: 1, c2: MAX_COLS, r2: MAX_ROWS }) {
                 let t = self.search_text(sheet, col, row, false);
-                if Self::matches(!self.opts.rules.ts_find_case, query, &o, &t) {
+                if srch.matches(&t) {
                     hits.push((col, row));
                 }
             }
@@ -1299,7 +1355,7 @@ impl Session {
             }
             before.push(SheetSnap { sheet, cells: Some(self.snap_cells(sheet, &hits)), structure: None });
             for &(col, row) in &hits {
-                if self.replace_in(sheet, col, row, query, repl, &o) {
+                if self.replace_in(sheet, col, row, &srch, repl) {
                     count += 1;
                 }
             }
