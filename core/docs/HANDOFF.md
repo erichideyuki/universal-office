@@ -130,6 +130,12 @@ full-recalc redesign for chain/shared.
   to PDF" (600 dpi): 97 cases, 84 within 0.5 pt (35,190 text runs), 13 declared, 0 unexplained. Left: charts/pictures/
   `&G` on paper, rich-text runs, `####`/General shortening, re-fit of wrapped rows, other printers, giant-200k 2× the
   converter's time.
+- **Drawings on paper** (`uo-xlsx.md` "Drawings on paper — Excel measured"): charts, chart sheets, pictures, EMF,
+  shapes, text boxes, groups, connectors and `&G` print through the viewer's C4b emission + the Slides PDF interpreter
+  (`uo-pptx` `pdf` `with_overlay`). 44 cases: 38 equal + 6 declared, 0 unexplained; pictures 48/57 within 0.5 pt with
+  identical pixels; raster agreement 0.97. Left: four `uo-charts` rules seen on paper (rich title default font, bar/pie
+  data-label placement, top-legend spacing), inline `&G` beside text, form controls/CF/table styles/sparklines on paper,
+  raster shadows, rich-text cell runs.
 
 **Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs

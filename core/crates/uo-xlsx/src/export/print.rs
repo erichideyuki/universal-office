@@ -19,6 +19,10 @@ use super::print_metrics::{DEV, DPI, FamilyMetrics, PFont, PT, emp, known};
 use super::print_setup::{PT_BR_DEFAULT_MARGINS, Rect, Setup, paper_dots, read_setup};
 use super::{ExportError, PdfOptions};
 use crate::book::Book;
+use crate::view::drawing::{Drawings, PrintPlaced};
+
+#[path = "print_draw.rs"]
+mod draw;
 use crate::read::model::{BorderEdge, Font, Styles};
 
 // ───────────────────────────── fonts ─────────────────────────────
@@ -193,6 +197,12 @@ struct SheetPlan {
     facts: RowFacts,
     /// The theme's minor font (`&"-,…"` in a header): Aptos Narrow without a theme.
     minor_font: String,
+    /// The sheet's index in the workbook.
+    index: usize,
+    /// The printed drawings and `&G` pictures.
+    draws: draw::SheetDraws,
+    /// The drawing orders that do not print (`fPrintsWithSheet="0"`).
+    no_print: Vec<f64>,
 }
 
 /// The row facts of a sheet: `(row0 → meta)` and the fonts of each row's cells (for the auto height).
@@ -216,6 +226,8 @@ struct SheetGeom {
     row_s: f64,
     col_px: Vec<f64>,
     hidden_cols: Vec<bool>,
+    /// The default column width (px) past the table.
+    def_px: f64,
 }
 
 impl SheetGeom {
@@ -228,7 +240,7 @@ impl SheetGeom {
         if self.hidden_cols.get(i).copied().unwrap_or(false) {
             return 0.0;
         }
-        let px = self.col_px.get(i).copied().unwrap_or_else(|| self.col_px.last().copied().unwrap_or(64.0));
+        let px = self.col_px.get(i).copied().unwrap_or(self.def_px);
         px * normal.p().mdw() / self.mdw_s
     }
 
@@ -446,10 +458,8 @@ fn plan_at(styles: &Styles, geom: &SheetGeom, facts: &RowFacts, setup: &Setup, r
     // the grid is laid out at 100 % and scaled linearly (rows rounded to the dot); the fonts are created at the zoom
     let n100 = geom.normal(o.fonts, 100.0);
     let k = zoom / 100.0;
-    let row_at = |r: u32| math::round(geom.row_dots(styles, r, facts, &n100) * k);
-    // a zoomed column is a whole number of dots, rounded up (measured at 10-150 %; 400 % is one dot wider); at 100 % the
-    // width keeps its fraction
-    let col_at = |c: u32| if k == 1.0 { geom.col_dots(c, &n100) } else { math::ceil(geom.col_dots(c, &n100) * k - 1e-9) };
+    let row_at = |r: u32| row_at(geom, styles, facts, &n100, k, r);
+    let col_at = |c: u32| col_at(geom, c, &n100, k);
     let (pw, ph) = paper_dots(setup.paper).unwrap_or((4961.0, 7016.0));
     let (page_w, page_h) = if setup.landscape { (ph, pw) } else { (pw, ph) };
     let m = setup.margins.map(|x| math::round(x * DPI));
@@ -498,7 +508,17 @@ fn plan_at(styles: &Styles, geom: &SheetGeom, facts: &RowFacts, setup: &Setup, r
     Planned { normal, areas, pages, title_rows, title_cols, heading_w, heading_h, page_w, page_h }
 }
 
-/// The row-number column width and the column-letter row height (dots).
+/// The printed height (dots) of 1-based row `r` at zoom `k` (1 = 100 %): laid out at 100 % and scaled, rounded to the dot.
+fn row_at(geom: &SheetGeom, styles: &Styles, facts: &RowFacts, n100: &RFont, k: f64, r: u32) -> f64 {
+    math::round(geom.row_dots(styles, r, facts, n100) * k)
+}
+
+/// The printed width (dots) of 1-based column `c` at zoom `k`: a zoomed column is a whole number of dots, rounded up
+/// (measured at 10-150 %; 400 % is one dot wider); at 100 % the width keeps its fraction.
+fn col_at(geom: &SheetGeom, c: u32, n100: &RFont, k: f64) -> f64 {
+    if k == 1.0 { geom.col_dots(c, n100) } else { math::ceil(geom.col_dots(c, n100) * k - 1e-9) }
+}
+
 /// The row-number column width and the column-letter row height (dots at 100 %): at least three digits of the
 /// Normal font plus four device units (measured: 173 dots for Calibri 11 with 70 or 130 rows), and a default row.
 fn headings_size(normal: &RFont, ranges: &[Rect]) -> (f64, f64) {
@@ -517,15 +537,14 @@ fn plan_sheet(
     let index = grid.index;
     let setup = read_setup(book, index, o.default_margins, o.default_paper);
     let (used, facts) = scan(book, ctx, grid, index);
-    let ranges: Vec<Rect> = if setup.areas.is_empty() { used.into_iter().collect() } else { setup.areas.clone() };
-    if ranges.is_empty() {
+    let ws = worksheet(book, index);
+    let chartsheet = ws.chartsheet.is_some();
+    let no_print = draw::no_print_orders(book, index);
+    let printing = if setup.draft { Vec::new() } else { draw::printing(ws, &no_print) };
+    if used.is_none() && setup.areas.is_empty() && printing.is_empty() && !chartsheet {
         return Ok(None);
     }
-    for r in &ranges {
-        check_cells(f64::from(r.r1 - r.r0 + 1), f64::from(r.c1 - r.c0 + 1), limits)?;
-    }
     let styles = &book.styles;
-    let ws = worksheet(book, index);
     let f0 = styles.fonts.first();
     let families = font_families(book);
     let normal_name = families.first().cloned().flatten().unwrap_or_else(|| "Calibri".to_owned());
@@ -534,7 +553,23 @@ fn plan_sheet(
     let mdw_i = crate::grid::excel_mdw(Some(&normal_name), normal_size).unwrap_or(7);
     let mdw_s = f64::from(mdw_i);
     let row_s = f64::from(crate::grid::excel_row_px(Some(&normal_name), normal_size, normal_bold).max(1));
-    let max_c = ranges.iter().map(|r| r.c1).chain(setup.title_cols.map(|t| t.1)).max().unwrap_or(1);
+    // the column table reaches the printed range, the titles and every column an anchor names
+    let anchor_cols = printing
+        .iter()
+        .flat_map(|(_, a, _)| [a.from.col, a.to.col])
+        .filter(|c| c.is_finite() && *c >= 0.0)
+        .map(|c| uo_jsnum::conv::to_uint32(math::min(c, 16_383.0)) + 1)
+        .max()
+        .unwrap_or(1);
+    let max_c = used
+        .iter()
+        .chain(setup.areas.iter())
+        .map(|r| r.c1)
+        .chain(setup.title_cols.map(|t| t.1))
+        .chain(std::iter::once(anchor_cols))
+        .max()
+        .unwrap_or(1)
+        .min(16_384);
     let sfp = ws.sheet_format_pr.as_ref();
     let def_px = crate::grid::default_col_px(mdw_i, sfp.and_then(|s| s.default_col_width), sfp.and_then(|s| s.base_col_width));
     let mut col_px = vec![def_px; max_c as usize];
@@ -570,7 +605,61 @@ fn plan_sheet(
         row_s,
         col_px,
         hidden_cols,
+        def_px,
     };
+    // without a print area the printed range reaches the bottom-right cell of every printed object (measured: a picture or
+    // a chart beyond the data, a sheet with only a shape)
+    let used = if setup.areas.is_empty() && !chartsheet && !printing.is_empty() {
+        let n100 = geom.normal(o.fonts, 100.0);
+        let (brs, _) = draw::bottom_right_cells(ws, &no_print, &geom, styles, &facts, &n100);
+        brs.into_iter().fold(used, |acc, (c, r)| match acc {
+            Some(u) => Some(Rect { r0: u.r0, c0: u.c0, r1: u.r1.max(r), c1: u.c1.max(c) }),
+            None => Some(Rect { r0: 1, c0: 1, r1: r, c1: c }),
+        })
+    } else {
+        used
+    };
+    let ranges: Vec<Rect> = if chartsheet {
+        Vec::new()
+    } else if setup.areas.is_empty() {
+        used.into_iter().collect()
+    } else {
+        setup.areas.clone()
+    };
+    if ranges.is_empty() && !chartsheet {
+        return Ok(None);
+    }
+    for r in &ranges {
+        check_cells(f64::from(r.r1 - r.r0 + 1), f64::from(r.c1 - r.c0 + 1), limits)?;
+    }
+    if chartsheet {
+        // a chart sheet: one page, its chart from the margins (no cells, no zoom)
+        let Planned { normal, page_w, page_h, .. } = plan_at(styles, &geom, &facts, &setup, &[], o, 100.0);
+        let mut plan = SheetPlan {
+            name: grid.name.clone(),
+            first_number: setup.first_page.unwrap_or(f64::NAN),
+            hf_zoom: 100.0,
+            setup,
+            zoom: 100.0,
+            page_w,
+            page_h,
+            areas: vec![AreaPlan { rows: Vec::new(), cols: Vec::new() }],
+            pages: vec![PagePlan { area: 0, rows: Band { from: 0, to: 0 }, cols: Band { from: 0, to: 0 } }],
+            title_rows: Vec::new(),
+            title_cols: Vec::new(),
+            heading_w: 0.0,
+            heading_h: 0.0,
+            minor_font: book.cx.theme.minor.clone().unwrap_or_else(|| "Aptos Narrow".to_owned()),
+            index,
+            draws: draw::SheetDraws::default(),
+            no_print,
+            normal: normal.clone(),
+            geom,
+            facts,
+        };
+        plan.draws = draw::plan_draws(book, index, &plan, styles, &normal);
+        return Ok(Some(plan));
+    }
     // the zoom: the scale, or the largest whole percent that fits the pages asked (Excel's estimate, then checked)
     let mut zoom = setup.scale;
     if let Some((fw, fh)) = setup.fit {
@@ -599,22 +688,11 @@ fn plan_sheet(
             zoom -= 1.0;
         }
     }
-    let Planned { normal, areas, mut pages, title_rows, title_cols, heading_w, heading_h, page_w, page_h } =
+    let Planned { normal, areas, pages, title_rows, title_cols, heading_w, heading_h, page_w, page_h } =
         plan_at(styles, &geom, &facts, &setup, &ranges, o, zoom);
-    // without a print area Excel leaves out the empty pages at the end (measured: cal-*; an empty page between two
-    // printed ones stays)
-    if setup.areas.is_empty() {
-        while pages.len() > 1 {
-            let Some(last) = pages.last() else { break };
-            let Some(area) = areas.get(last.area) else { break };
-            if page_has_content(ctx, grid, area, last) {
-                break;
-            }
-            pages.pop();
-        }
-    }
     let hf_zoom = if setup.hf.scale_with_doc { zoom } else { 100.0 };
-    Ok(Some(SheetPlan {
+    let n100 = geom.normal(o.fonts, 100.0);
+    let mut plan = SheetPlan {
         name: grid.name.clone(),
         first_number: setup.first_page.unwrap_or(f64::NAN),
         setup,
@@ -632,7 +710,34 @@ fn plan_sheet(
         geom,
         facts,
         minor_font: book.cx.theme.minor.clone().unwrap_or_else(|| "Aptos Narrow".to_owned()),
-    }))
+        index,
+        draws: draw::SheetDraws::default(),
+        no_print,
+    };
+    plan.draws = draw::plan_draws(book, index, &plan, styles, &n100);
+    // without a print area Excel leaves out the empty pages at the end (measured: cal-*; an empty page between two
+    // printed ones stays; a page with only a drawing prints)
+    if plan.setup.areas.is_empty() {
+        while plan.pages.len() > 1 {
+            let Some(last) = plan.pages.last() else { break };
+            let Some(area) = plan.areas.get(last.area) else { break };
+            if page_has_content(ctx, grid, area, last) || plan.covers_drawing(last) {
+                break;
+            }
+            plan.pages.pop();
+        }
+    }
+    Ok(Some(plan))
+}
+
+impl SheetPlan {
+    /// Whether a printed object covers part of a page's band.
+    fn covers_drawing(&self, page: &PagePlan) -> bool {
+        let (Some(area), Some(e)) = (self.areas.get(page.area), self.draws.edges.as_ref()) else { return false };
+        let (Some(c0), Some(c1)) = (area.cols.get(page.cols.from), area.cols.get(page.cols.to.saturating_sub(1))) else { return false };
+        let (Some(r0), Some(r1)) = (area.rows.get(page.rows.from), area.rows.get(page.rows.to.saturating_sub(1))) else { return false };
+        self.draws.covers([e.col_edge(c0.0 - 1), e.col_edge(c1.0)], [e.row_edge(r0.0 - 1), e.row_edge(r1.0)])
+    }
 }
 
 // ───────────────────────────── page items ─────────────────────────────
@@ -651,7 +756,7 @@ pub(crate) struct TextItem {
     pub strike: bool,
 }
 
-/// What a page paints, in dots.
+/// What a page paints, in dots (the drawings in points: they are emitted as a Slides list of the page).
 #[derive(Default)]
 pub(crate) struct PageItems {
     pub w: f64,
@@ -659,6 +764,12 @@ pub(crate) struct PageItems {
     pub fills: Vec<([f64; 4], String)>,
     pub lines: Vec<([f64; 4], f64, String, &'static [f64])>,
     pub texts: Vec<TextItem>,
+    /// The sheet (workbook index) and the zoom (1 = 100 %) of the drawings.
+    pub sheet: usize,
+    pub zf: f64,
+    /// The objects of the page in their panes, then the `&G` pictures (box, image part).
+    pub draws: Vec<PrintPlaced>,
+    pub pictures: Vec<(crate::view::drawing::Rect, String)>,
 }
 
 /// A run as the oracle compares it (points, from the top).
@@ -670,12 +781,25 @@ pub struct PrintedRun {
     pub size: f64,
 }
 
+/// A picture as the oracle compares it: its box on the page (points from the top: `x0, y0, x1, y1`, the transform of the
+/// list applied) and its pixel size (0 for a vector picture).
+#[derive(Clone, Debug, PartialEq)]
+pub struct PrintedImage {
+    pub rect: [f64; 4],
+    pub px: (u32, u32),
+}
+
 /// A page as the oracle compares it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PrintedPage {
     pub width: f64,
     pub height: f64,
     pub runs: Vec<PrintedRun>,
+    /// The visible part of every printed object (points from the top: `x0, y0, x1, y1`), in paint order.
+    pub drawings: Vec<[f64; 4]>,
+    /// The whole box of every object drawn on the page (a chart's labels past the pane are written, clipped).
+    pub objects: Vec<[f64; 4]>,
+    pub images: Vec<PrintedImage>,
 }
 
 /// Border width (dots) and dash per edge style (Excel prints a thin edge 8 dots wide).
@@ -751,7 +875,7 @@ fn layout_page(
     let y0 = m[2] + if setup.center_v { math::max(0.0, (avail_h - (content_h + 2.0 * DEV)) / 2.0) } else { 0.0 };
     let pcols = place(&plan.title_cols, cols, with_tc, x0 + plan.heading_w);
     let prows = place(&plan.title_rows, rows, with_tr, y0 + plan.heading_h);
-    let mut items = PageItems { w: plan.page_w, h: plan.page_h, ..PageItems::default() };
+    let mut items = PageItems { w: plan.page_w, h: plan.page_h, sheet: plan.index, zf: plan.zoom / 100.0, ..PageItems::default() };
     let right = pcols.last().map_or(x0, |c| c.1 + c.2);
     let bottom = prows.last().map_or(y0, |r| r.1 + r.2);
 
@@ -917,6 +1041,16 @@ fn layout_page(
                 },
             );
         }
+    }
+    // the drawings: every pane (title rows/columns, the body) draws the objects that reach it, clipped to it
+    if plan.draws.chartsheet {
+        items.draws = plan.draws.place_chartsheet(m, plan.page_w, plan.page_h);
+    } else if let Some(e) = plan.draws.edges.as_ref()
+        && !plan.draws.objs.is_empty()
+    {
+        let rs = draw::segs(&prows, &plan.title_rows, with_tr, &|r| e.row_edge(r));
+        let cs = draw::segs(&pcols, &plan.title_cols, with_tc, &|c| e.col_edge(c));
+        items.draws = plan.draws.place(&rs, &cs);
     }
     header_footer(&mut items, pc, fonts, o);
     items
@@ -1169,6 +1303,8 @@ struct HfSection {
     lines: Vec<Vec<HfRun>>,
     /// No formatting code and one line: Excel draws it 8 dots inside.
     plain: bool,
+    /// `&G`: the section's picture.
+    image: bool,
 }
 
 fn parse_hf(s: &str, page: f64, total: f64, sheet: &str, f: &Fields<'_>, minor: &str) -> [HfSection; 3] {
@@ -1271,7 +1407,11 @@ fn parse_hf(s: &str, page: f64, total: f64, sheet: &str, f: &Fields<'_>, minor: 
             'A' | 'a' => push(&mut secs, cur, &st, sheet),
             'F' | 'f' => push(&mut secs, cur, &st, f.file_name),
             'Z' | 'z' => push(&mut secs, cur, &st, f.file_path),
-            'G' | 'g' => {}
+            'G' | 'g' => {
+                if let Some(sec) = secs.get_mut(cur) {
+                    sec.image = true;
+                }
+            }
             'B' | 'b' => {
                 st.bold = !st.bold;
                 styled(&mut secs, cur);
@@ -1361,13 +1501,17 @@ fn header_footer(items: &mut PageItems, pc: &PageCtx<'_>, fonts: &Fonts, f: &Fie
     let plan = pc.plan;
     let hf = &plan.setup.hf;
     let even = pc.number.is_finite() && math::rem(pc.number, 2.0) == 0.0;
-    let (head, foot) = if hf.different_first && pc.first_of_sheet {
-        (hf.first_header.as_deref(), hf.first_footer.as_deref())
+    let (head, foot, variant) = if hf.different_first && pc.first_of_sheet {
+        (hf.first_header.as_deref(), hf.first_footer.as_deref(), "FIRST")
     } else if hf.different_odd_even && even {
-        (hf.even_header.as_deref(), hf.even_footer.as_deref())
+        (hf.even_header.as_deref(), hf.even_footer.as_deref(), "EVEN")
     } else {
-        (hf.odd_header.as_deref(), hf.odd_footer.as_deref())
+        (hf.odd_header.as_deref(), hf.odd_footer.as_deref(), "")
     };
+    // a `&G` picture is scaled like the cells: the column / row ratio of the printer at the header zoom (measured)
+    let n100 = plan.geom.normal(fonts, 100.0);
+    let kh = plan.hf_zoom / 100.0;
+    let pic_k = (n100.p().mdw() / plan.geom.mdw_s * kh, n100.p().row() / plan.geom.row_s * kh);
     let m = plan.setup.margins.map(|x| math::round(x * DPI));
     let (left, right) =
         if hf.align_with_margins { (m[0], plan.page_w - m[1]) } else { (math::round(0.75 * DPI), plan.page_w - math::round(0.75 * DPI)) };
@@ -1375,6 +1519,12 @@ fn header_footer(items: &mut PageItems, pc: &PageCtx<'_>, fonts: &Fonts, f: &Fie
         let Some(text) = text.filter(|t| !t.is_empty()) else { continue };
         let secs = parse_hf(text, pc.number, pc.total, &plan.name, f, &plan.minor_font);
         for (k, sec) in secs.iter().enumerate() {
+            if sec.image
+                && let Some(p) =
+                    plan.draws.hf_picture(is_head, k, variant, (left, right), if is_head { m[4] } else { plan.page_h - m[5] }, pic_k)
+            {
+                items.pictures.push((p.r, p.part.to_owned()));
+            }
             if sec.lines.iter().all(Vec::is_empty) {
                 continue;
             }
@@ -1526,12 +1676,87 @@ fn fields(opts: &PdfOptions, loc: &uo_numfmt::FormatLocale) -> (String, String) 
     (fmt("dd/mm/yyyy"), fmt("hh:mm"))
 }
 
-/// Lays out every page, calling `paint` with each.
+/// The drawings' state of an export: the viewer's drawing caches over the book (parsed objects, chart models, the media
+/// table, the measure table) and the caller fonts as the face set the emission measures with and the PDF embeds.
+struct DrawCtx {
+    dr: Drawings,
+}
+
+/// The caller fonts as the face set the drawings measure with and the PDF embeds (fallback: Liberation Sans when given,
+/// the shared fonts rule, else the first family).
+fn face_set(opts: &PdfOptions) -> uo_pptx::pdf::FaceSet {
+    let mut families = Vec::new();
+    let mut faces = Vec::new();
+    for f in &opts.fonts {
+        let Ok(face) = uo_fonts::Face::parse(f.bytes.clone(), &FontLimits::default()) else { continue };
+        let family = uo_fonts::info::face_info(&f.bytes)
+            .ok()
+            .map(|fi| String::from_utf16_lossy(&fi.names.family))
+            .filter(|s| !s.is_empty())
+            .unwrap_or_default();
+        families.push(lower(&family));
+        faces.push((family, f.bold, f.italic, std::sync::Arc::new(face)));
+    }
+    // the fallback face: Liberation Sans when given (the shared fonts rule), else the first
+    let fallback = families.iter().find(|f| f.as_str() == "liberation sans").or_else(|| families.first()).cloned().unwrap_or_default();
+    let mut set = uo_pptx::pdf::FaceSet::new(&fallback);
+    for (family, bold, italic, face) in faces {
+        set.insert(&family, bold, italic, face);
+    }
+    set
+}
+
+impl DrawCtx {
+    /// The drawings of a page as one Slides list (the measure rounds answered from the face set); `None` without any.
+    fn emit(
+        &mut self,
+        book: &Book,
+        items: &PageItems,
+        faces: &uo_pptx::pdf::FaceSet,
+    ) -> Option<(uo_render::slides::SlidesList, uo_render::slides::SlidesResources)> {
+        if items.draws.is_empty() && items.pictures.is_empty() {
+            return None;
+        }
+        let ws = worksheet(book, items.sheet);
+        let pics: Vec<crate::view::drawing::PrintPicture<'_>> =
+            items.pictures.iter().map(|(r, p)| crate::view::drawing::PrintPicture { r: *r, part: p }).collect();
+        let rounds = uo_dml_render::text::MAX_ROUNDS;
+        for round in 0..=rounds {
+            let mut res = uo_render::slides::SlidesResources::new();
+            let mut caches = uo_dml_render::emit::EmitCaches::new();
+            let (list, needs) = crate::view::drawing::emit_print_page(
+                &mut self.dr,
+                book,
+                items.sheet,
+                ws,
+                &items.draws,
+                &pics,
+                items.zf,
+                (items.w * PT, items.h * PT),
+                &mut res,
+                &mut caches,
+            );
+            if needs.is_empty() || round == rounds {
+                return Some((list, res));
+            }
+            let src = crate::view::source::BookSource { pkg: &book.pkg, cache: &self.dr.src, rules: self.dr.rules };
+            uo_pptx::pdf::fill_measures_with(faces, &mut self.dr.table, &needs, &uo_pptx::pdf::MeasureRules::default(), &src);
+        }
+        None
+    }
+}
+
+/// A page laid out: its items and the Slides list of its drawings.
+type Laid = (PageItems, Option<(uo_render::slides::SlidesList, uo_render::slides::SlidesResources)>);
+
+/// Lays out every page, calling `paint` with each (and the package the drawings' parts come from).
 fn run(
     book: &mut Book,
     opts: &PdfOptions,
     fonts: &Fonts,
-    mut paint: impl FnMut(PageItems) -> Result<(), ExportError>,
+    dc: &mut DrawCtx,
+    faces: &uo_pptx::pdf::FaceSet,
+    mut paint: impl FnMut(Laid, &dyn uo_dml_render::PartSource) -> Result<(), ExportError>,
 ) -> Result<(), ExportError> {
     let job = plan_job(book, opts, fonts)?;
     let loc = opts.base.locale.clone().unwrap_or_else(|| uo_numfmt::pt_br().clone());
@@ -1553,11 +1778,18 @@ fn run(
         for (k, page) in plan.pages.iter().enumerate() {
             let pc = PageCtx { plan: &plan, page, number, total: job.total, first_of_sheet: k == 0 };
             let items = layout_page(&pc, &mut ctx, &mut grid, fonts, &f, &mut fcache);
-            paint(items)?;
+            let list = dc.emit(book, &items, faces);
+            let src = crate::view::source::BookSource { pkg: &book.pkg, cache: &dc.dr.src, rules: dc.dr.rules };
+            paint((items, list), &src)?;
             number += 1.0;
         }
     }
     Ok(())
+}
+
+/// The Slides PDF options of the drawings: the caller fonts, the export's cancellation (none) and limits.
+fn overlay_options(faces: &uo_pptx::pdf::FaceSet) -> uo_pptx::pdf::PdfOptions<'_> {
+    uo_pptx::pdf::PdfOptions::new(faces)
 }
 
 /// The PDF.
@@ -1565,21 +1797,46 @@ pub(crate) fn to_pdf(book: &mut Book, opts: &PdfOptions) -> Result<Vec<u8>, Expo
     if opts.fonts.is_empty() {
         return Err(ExportError::NoFonts);
     }
-    let mut doc = PdfDocument::new(Vec::new(), true);
-    let fonts = Fonts::load(&mut doc, opts)?;
-    run(book, opts, &fonts, |items| paint_page(&mut doc, &fonts, &items))?;
-    Ok(doc.build()?)
+    let mut dc = DrawCtx { dr: Drawings::default() };
+    let faces = face_set(opts);
+    let popts = overlay_options(&faces);
+    uo_pptx::pdf::with_overlay(&popts, |ov| {
+        let Some(doc) = ov.document() else { return Err(ExportError::Pdf(uo_pdf::PdfError::Invalid("the document is closed"))) };
+        let fonts = Fonts::load(doc, opts)?;
+        run(book, opts, &fonts, &mut dc, &faces, |(items, list), src| {
+            let drawn = match &list {
+                Some((l, r)) => Some(ov.paint(l, r, src).map_err(pdf_fail)?),
+                None => None,
+            };
+            let Some(doc) = ov.document() else { return Err(ExportError::Pdf(uo_pdf::PdfError::Invalid("the document is closed"))) };
+            paint_page(doc, &fonts, &items, drawn.as_ref())
+        })?;
+        ov.build().map_err(pdf_fail)
+    })
 }
 
-/// The text runs of every page (the oracle replay).
+fn pdf_fail(e: uo_pptx::pdf::PdfFail) -> ExportError {
+    match e {
+        uo_pptx::pdf::PdfFail::Pdf(e) => ExportError::Pdf(e),
+        other => ExportError::Pdf(uo_pdf::PdfError::Invalid(if matches!(other, uo_pptx::pdf::PdfFail::NoVisibleSlides) {
+            "no page"
+        } else {
+            "the drawings could not be painted"
+        })),
+    }
+}
+
+/// The text runs of every page and its drawings (the oracle replay).
 pub(crate) fn printed_pages(book: &mut Book, opts: &PdfOptions) -> Result<Vec<PrintedPage>, ExportError> {
     if opts.fonts.is_empty() {
         return Err(ExportError::NoFonts);
     }
     let mut doc = PdfDocument::new(Vec::new(), true);
     let fonts = Fonts::load(&mut doc, opts)?;
+    let mut dc = DrawCtx { dr: Drawings::default() };
+    let faces = face_set(opts);
     let mut out = Vec::new();
-    run(book, opts, &fonts, |items| {
+    run(book, opts, &fonts, &mut dc, &faces, |(items, list), src| {
         let mut runs = Vec::new();
         for t in &items.texts {
             // what is visible: Excel writes clipped runs too, the comparison keeps those whose origin is on the page
@@ -1590,7 +1847,20 @@ pub(crate) fn printed_pages(book: &mut Book, opts: &PdfOptions) -> Result<Vec<Pr
             }
             runs.push(PrintedRun { text: String::from_utf16_lossy(&t.text), x: r2(t.x * PT), base: r2(t.base * PT), size: r2(t.size_pt) });
         }
-        out.push(PrintedPage { width: r2(items.w * PT), height: r2(items.h * PT), runs });
+        // the visible part of every placed object, and the pictures the list draws
+        let mut drawings = Vec::new();
+        let objects = items.draws.iter().map(|p| [r2(p.r.x), r2(p.r.y), r2(p.r.x + p.r.w), r2(p.r.y + p.r.h)]).collect();
+        for p in &items.draws {
+            let x0 = math::max(p.r.x, p.clip.x);
+            let y0 = math::max(p.r.y, p.clip.y);
+            let x1 = math::min(p.r.x + p.r.w, p.clip.x + p.clip.w);
+            let y1 = math::min(p.r.y + p.r.h, p.clip.y + p.clip.h);
+            if x1 > x0 && y1 > y0 {
+                drawings.push([r2(x0), r2(y0), r2(x1), r2(y1)]);
+            }
+        }
+        let images = list.as_ref().map(|(l, r)| draw::list_images(l, r, src)).unwrap_or_default();
+        out.push(PrintedPage { width: r2(items.w * PT), height: r2(items.h * PT), runs, drawings, objects, images });
         Ok(())
     })?;
     Ok(out)
@@ -1600,7 +1870,7 @@ fn r2(x: f64) -> f64 {
     math::round(x * 100.0) / 100.0
 }
 
-fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems) -> Result<(), ExportError> {
+fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, drawn: Option<&(u64, Vec<u8>)>) -> Result<(), ExportError> {
     let mut page = doc.add_page(items.w * PT, items.h * PT);
     for (r, color) in &items.fills {
         page.fill_rect(r[0] * PT, r[1] * PT, r[2] * PT, r[3] * PT, &hex_color(color));
@@ -1640,6 +1910,10 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems) 
         if t.clip.is_some() {
             page.pop_clip();
         }
+    }
+    // the drawings over the cells (Excel: cells, gridlines, then the objects)
+    if let Some((ops, content)) = drawn {
+        page.raw(*ops, content);
     }
     page.finish()?;
     Ok(())

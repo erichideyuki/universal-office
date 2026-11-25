@@ -66,6 +66,13 @@ function SetupObs($ws) {
   # the print geometry Excel reports per column/row (points)
   $o.colW = @(); foreach ($c in 1..12) { $o.colW += [double]$ws.Columns.Item($c).Width }
   $o.rowH = @(); foreach ($r in 1..10) { $o.rowH += [double]$ws.Rows.Item($r).Height }
+  # the drawing objects as Excel placed them on the sheet (points, the screen geometry) and whether they print
+  try {
+    $o.shapes = @(); foreach ($s in $ws.Shapes) {
+      $po = $null; try { $po = [bool]$s.DrawingObject.PrintObject } catch { }
+      $o.shapes += ,@([string]$s.Name, [int]$s.Type, [double]$s.Left, [double]$s.Top, [double]$s.Width, [double]$s.Height, [int]$s.Placement, $po, [string]$s.TopLeftCell.Address($false, $false), [string]$s.BottomRightCell.Address($false, $false))
+    }
+  } catch { $o.shapesError = (Msg $_) }
   return $o
 }
 
