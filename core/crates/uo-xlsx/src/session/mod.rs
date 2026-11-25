@@ -14,6 +14,7 @@
 
 mod cell;
 mod excel;
+mod glob;
 mod history;
 mod ops;
 mod pkg;

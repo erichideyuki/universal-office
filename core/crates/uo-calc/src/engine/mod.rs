@@ -202,13 +202,26 @@ pub struct EngineOptions {
     pub file_name: Option<JsString>,
     /// Record the evaluation order (parity; [`Engine::take_trace`]).
     pub trace: bool,
+    /// Excel's circular references (measured, record `uo-calc.md` "A3 — circular references under Excel's rules"; the
+    /// host's switch, uo-xlsx `SheetRules::ts_circular` off) instead of the TS's: every calculation recalculates the
+    /// cycles of the previous one even when nothing they read changed; with iteration on, each sweep evaluates the cycles
+    /// AND their dependents in sheet order and stops after any sweep whose largest change is below the limit; with
+    /// iteration off, the cycles and every formula that reads one (transitively, as last calculated) keep their values,
+    /// a formula entered into that state showing 0. `false` (the default here) = the frozen TS.
+    pub excel_circular: bool,
 }
 
 impl EngineOptions {
     /// Options with a locale and nothing else.
     #[must_use]
     pub fn new(values: ValueLocale) -> Self {
-        Self { hooks: HostHooks { values, regional_decimal: None }, ignore_cache: false, file_name: None, trace: false }
+        Self {
+            hooks: HostHooks { values, regional_decimal: None },
+            ignore_cache: false,
+            file_name: None,
+            trace: false,
+            excel_circular: false,
+        }
     }
 }
 
@@ -374,6 +387,13 @@ pub(crate) struct Graph {
     pub epoch: u32,
     pub stale: Vec<u32>,
     pub circular: Vec<u32>,
+    /// [`EngineOptions::excel_circular`].
+    pub excel_circular: bool,
+    /// Excel's rules with iteration off: the formulas left uncalculated by a circular reference (its members and what
+    /// reads them), kept across calculations until one evaluates without reading another.
+    pub frozen: std::collections::HashSet<u32>,
+    /// Set by a read of a [`Graph::frozen`] formula during an evaluation.
+    pub taint: core::cell::Cell<bool>,
     pub internal_errors: Vec<InternalError>,
     pub not_ported: Vec<(SheetIx, u32, u32, FnIx)>,
     pub spill_changed: Vec<Area>,
@@ -440,6 +460,7 @@ impl Engine {
         g.locale = Some(opts.hooks.values.clone());
         g.date1904 = store.date1904;
         g.ignore_cache = opts.ignore_cache;
+        g.excel_circular = opts.excel_circular;
         g.dyn_cm = input.dynamic_cm.clone();
         g.next_seq = 1;
         if input.calc.iterate {
@@ -1064,9 +1085,17 @@ impl Engine {
         self.run_with(store, clock, random, |run| run.run())
     }
 
-    /// Dirty formulas + volatiles and their dependents (`calculate`, `engine.ts:688-693`).
+    /// Dirty formulas + volatiles and their dependents (`calculate`, `engine.ts:688-693`); under
+    /// [`EngineOptions::excel_circular`] also the circular references of the previous calculation.
     pub fn calculate(&mut self, store: &mut Store, clock: Clock, random: &mut RandomSource) -> Result<Changes> {
         self.run_with(store, clock, random, |run| {
+            if run.g.excel_circular {
+                for f in run.g.circular.clone() {
+                    if run.g.recs[f as usize].has(fl::LIVE) {
+                        run.g.set_dirty(f, true);
+                    }
+                }
+            }
             if run.g.volatile_count > 0 {
                 let mut vol = Vec::new();
                 for i in 0..run.g.recs.len() as u32 {
@@ -1342,6 +1371,9 @@ impl Engine {
     /// the stack or stale between calls.
     pub fn check_invariants(&self, store: &Store) -> core::result::Result<(), String> {
         let g = &self.g;
+        if let Some(f) = g.frozen.iter().find(|&&f| !g.recs.get(f as usize).is_some_and(|r| r.has(fl::LIVE))) {
+            return Err(format!("frozen formula {f} is not live"));
+        }
         let mut dirty = 0u64;
         let mut live = 0u32;
         for (i, r) in g.recs.iter().enumerate() {

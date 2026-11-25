@@ -569,8 +569,8 @@ fn multi_cell_writes_calculate_once_per_operation() {
 #[test]
 fn multi_cell_values_equal_without_volatiles() {
     // without volatile or iterative formulas one calculation per operation gives the TS values: a chain filled down,
-    // a pasted block read by sums, Replace All over formulas
-    let ops = |s: &mut Session| {
+    // a pasted block read by sums, Replace All over formulas (`~*2` under Excel's wildcards: the literal `*2`)
+    let ops = |s: &mut Session, star2: &str| {
         s.set_cell_value(1, 1, &u16s("1"));
         s.set_cell_value(2, 1, &u16s("=A1*2"));
         s.select_range("A2:A30").unwrap();
@@ -578,7 +578,7 @@ fn multi_cell_values_equal_without_volatiles() {
         s.select_range("B1:B30").unwrap();
         s.fill(true);
         s.set_cell_value(3, 1, &u16s("=SUM(A1:B30)"));
-        let _ = s.replace_all(&u16s("*2"), &u16s("*3"), FindOptions::default());
+        let _ = s.replace_all(&u16s(star2), &u16s("*3"), FindOptions::default());
         s.select_range("A5:A9").unwrap();
         s.clear(ClearKind::Contents);
         s.undo();
@@ -588,8 +588,8 @@ fn multi_cell_values_equal_without_volatiles() {
     let mut a = Session::new_blank(SessionOpts::default(), RandomSource::seeded(3)).unwrap();
     let ts = SessionOpts { rules: SheetRules::ts_strict(), ..SessionOpts::default() };
     let mut b = Session::new_blank(ts, RandomSource::seeded(3)).unwrap();
-    ops(&mut a);
-    ops(&mut b);
+    ops(&mut a, "~*2");
+    ops(&mut b, "*2");
     for r in 1..=30 {
         for c in ["A", "B", "C"] {
             let at = format!("{c}{r}");
@@ -662,4 +662,400 @@ fn typed_dates_take_the_host_date_separator() {
             assert_eq!(got, want, "{text} ({})", if excel { "Excel rules" } else { "TS rules" });
         }
     }
+}
+
+// ---------------------------------------------------------------- circular references (mode `cycles`)
+
+/// One `cycles` scenario of tools/excel-m3.ps1: the empty book with its iteration settings, the formulas entered one by
+/// one, the cells observed, the operations (pt-BR formulas: `RAND` = `ALEATÓRIO`).
+struct Cy {
+    book: &'static str,
+    entries: Vec<(&'static str, &'static str)>,
+    cells: Vec<&'static str>,
+    ops: Vec<&'static str>,
+}
+
+fn cycle_scenario(name: &str) -> Cy {
+    let ops = vec![
+        "value|Z1|1",
+        "value|Z1|1",
+        "value|E1|6",
+        "calc",
+        "sheetcalc",
+        "rangecalc|Z1",
+        "rangecalc|A1",
+        "full",
+        "rebuild",
+        "formula|Z2|=1+1",
+        "clear|Z1",
+        "value|Z1|2",
+    ];
+    let s1 = vec![
+        ("E1", "5"),
+        ("A1", "=A1+1"),
+        ("C1", "=C1+1"),
+        ("B1", "=A1*10"),
+        ("D1", "=D1+1+0*ALEATÓRIO()"),
+        ("F1", "=E1*2"),
+        ("H1", "=H1*0+E1+H1/1000"),
+        ("I1", "=J1+1"),
+        ("J1", "=I1+1"),
+    ];
+    let c1 = vec!["A1", "B1", "C1", "D1", "F1", "H1", "I1", "J1"];
+    let s3 = vec![("A1", "=B1/2+1"), ("B1", "=A1"), ("C1", "=A1*3")];
+    let ops3 = vec!["value|Z1|1", "calc", "value|Z1|2", "full", "value|Z1|3"];
+    let s5 = vec![("B2", "=B2+1"), ("A1", "=B2*10"), ("C3", "=B2*10"), ("A5", "=A1+1"), ("A4", "=C3+1")];
+    let c5 = vec!["A1", "B2", "C3", "A4", "A5"];
+    let ops5 = vec!["value|Z1|1", "value|Z1|2", "calc", "full"];
+    match name {
+        "iter1" => Cy { book: "cy-iter1", entries: s1, cells: c1, ops },
+        "iter5" => Cy { book: "cy-iter5", entries: s1, cells: c1, ops },
+        "converge100" => Cy { book: "cy-iter100", entries: s3, cells: vec!["A1", "B1", "C1"], ops: ops3 },
+        "converge1" => Cy { book: "cy-iter1", entries: s3, cells: vec!["A1", "B1", "C1"], ops: ops3 },
+        "lag1" => Cy { book: "cy-iter1", entries: s5, cells: c5, ops: ops5 },
+        "lag5" => Cy { book: "cy-iter5", entries: s5, cells: c5, ops: ops5 },
+        "noiter" => Cy {
+            book: "cy-noiter",
+            entries: vec![("C2", "5"), ("A1", "=A1+1"), ("A2", "=B2+1"), ("B2", "=A2+C2"), ("D1", "=A1+A2+100")],
+            cells: vec!["A1", "A2", "B2", "C2", "D1"],
+            // the session cannot switch the iteration on (`calcPr` is the file's): the steps before Excel's `iterate|1`
+            ops: vec!["value|Z1|1", "calc", "full", "value|C2|6", "value|Z1|2"],
+        },
+        _ => Cy {
+            book: "cy-noiter",
+            entries: vec![
+                ("E1", "=A2*2"),
+                ("A2", "5"),
+                ("A2", "=B2+1"),
+                ("B2", "=A2+1"),
+                ("F1", "7"),
+                ("G1", "=F1*2"),
+                ("H1", "=E1+F1"),
+                ("I1", "=B2*3"),
+                ("J1", "=I1+F1"),
+            ],
+            cells: vec!["A2", "B2", "E1", "F1", "G1", "H1", "I1", "J1"],
+            ops: vec!["value|F1|8", "calc", "full", "value|B2|3", "value|F1|9", "formula|B2|=A2+1", "value|F1|10", "full"],
+        },
+    }
+}
+
+type Steps = Vec<(String, Vec<Option<f64>>)>;
+
+/// Replays one scenario on the session; per step the values of the observed cells (`None` = empty).
+fn cycle_replay(name: &str, rules: SheetRules) -> Steps {
+    let cy = cycle_scenario(name);
+    let mut s = session(cy.book, rules);
+    let mut out = Vec::new();
+    let snap = |s: &Session, step: String, out: &mut Steps| out.push((step, cy.cells.iter().map(|c| value_of(s, c)).collect()));
+    for (r, f) in &cy.entries {
+        let (c, row) = a1(r);
+        assert!(s.set_cell_value(c, row, &u16s(f)).ok(), "{name}: {r} {f}");
+        snap(&s, format!("enter {r} {f}"), &mut out);
+    }
+    for op in &cy.ops {
+        let p: Vec<&str> = op.split('|').collect();
+        match p[0] {
+            "value" | "formula" => {
+                let (c, row) = a1(p[1]);
+                assert!(s.set_cell_value(c, row, &u16s(p[2])).ok());
+            }
+            "clear" => {
+                s.select_range(p[1]).unwrap();
+                s.clear(ClearKind::Contents);
+            }
+            // F9 (Calculate), the sheet's and a range's Calculate, Ctrl+Alt+F9 and the rebuild: the session's one recalculation
+            _ => s.recalculate(),
+        }
+        snap(&s, (*op).to_owned(), &mut out);
+    }
+    out
+}
+
+fn excel_cycle_steps(name: &str) -> Steps {
+    let cy = cycle_scenario(name);
+    results("cycles")
+        .iter()
+        .filter(|o| o.get("scenario").and_then(J::str) == Some(name))
+        .map(|o| {
+            let vals = cy.cells.iter().map(|c| o.get(c).and_then(J::str).map(uo_jsnum::parse::to_number)).collect();
+            (o.get("step").and_then(J::str).unwrap().replace("RAND()", "ALEATÓRIO()"), vals)
+        })
+        .collect()
+}
+
+#[test]
+fn cycles_recalculate_on_every_calculation_as_excel() {
+    let mut steps = 0;
+    for name in ["iter1", "iter5", "converge100", "converge1", "lag1", "lag5", "noiter", "noiter2"] {
+        let want = excel_cycle_steps(name);
+        let got = cycle_replay(name, SheetRules::default());
+        assert!(got.len() <= want.len() && got.len() >= 8, "{name}: {} steps of {}", got.len(), want.len());
+        for (g, w) in got.iter().zip(&want) {
+            assert_eq!(g.0, w.0, "{name}: step order");
+            assert_eq!(g.1, w.1, "{name}, {}: the values of {:?}", g.0, cycle_scenario(name).cells);
+            steps += 1;
+        }
+    }
+    assert_eq!(steps, 21 + 21 + 8 + 8 + 9 + 9 + 10 + 17);
+}
+
+#[test]
+fn cycles_ts_rules_recalculate_only_what_changed() {
+    // the TS: a cycle nothing touched keeps its value (A1 `=A1+1` stays at 1 while Excel counts the entries)
+    let got = cycle_replay("iter1", SheetRules::ts_strict());
+    let want = excel_cycle_steps("iter1");
+    assert_eq!(got[2].1[0], Some(1.0), "TS: A1 after entering C1");
+    assert_eq!(want[2].1[0], Some(2.0), "Excel: A1 after entering C1");
+    // the TS: a dependent of a cycle with iteration off is calculated (D1 = A1 + A2 + 100); Excel leaves it at 0
+    let got = cycle_replay("noiter", SheetRules::ts_strict());
+    assert_eq!(got[4].1[4], Some(101.0));
+    assert_eq!(excel_cycle_steps("noiter")[4].1[4], Some(0.0));
+}
+
+// ---------------------------------------------------------------- Find/Replace wildcards (modes `wild`, `wildx`)
+
+fn wild_json() -> J {
+    parse_json(&std::fs::read_to_string(oracle().join("wild.json")).unwrap())
+}
+
+fn strs(j: &J) -> Vec<String> {
+    j.list().into_iter().map(|x| x.str().unwrap().to_owned()).collect()
+}
+
+/// A blank session with `texts` in A1:A<n> (as text).
+fn texts_session(texts: &[String], rules: SheetRules) -> Session {
+    let mut s = Session::new_blank(SessionOpts { rules, ..SessionOpts::default() }, RandomSource::seeded(1)).unwrap();
+    for (i, tx) in texts.iter().enumerate() {
+        let units: Vec<u16> = tx.encode_utf16().collect();
+        assert!(s.set_cell_value(1, u32::try_from(i + 1).unwrap(), &units).ok(), "{tx:?}");
+    }
+    s
+}
+
+fn col_a(s: &mut Session, n: usize) -> Vec<Vec<u16>> {
+    (0..n).map(|i| s.bar_text(0, 1, u32::try_from(i + 1).unwrap()).edit).collect()
+}
+
+/// The Replace runs of a `wild`/`wildx` results file against the session's Replace All (one undo per run).
+fn replace_runs(mode: &str, texts: &[String]) -> usize {
+    let mut s = texts_session(texts, SheetRules::default());
+    let base = col_a(&mut s, texts.len());
+    // the texts as the session stores them (a lone surrogate included)
+    for (i, tx) in texts.iter().enumerate() {
+        assert_eq!(String::from_utf16_lossy(&base[i]), *tx, "stored {i}");
+    }
+    let mut runs = 0;
+    for o in results(mode).iter().filter(|o| o.get("kind").and_then(J::str) == Some("replace")) {
+        let q = o.get("q").and_then(J::str).unwrap();
+        let whole = o.get("look").and_then(J::str) == Some("whole");
+        let case = o.get("case") == Some(&J::Bool(true));
+        let mut want: BTreeMap<usize, String> = BTreeMap::new();
+        for h in o.get("hits").map(J::list).unwrap_or_default() {
+            want.insert(
+                uo_jsnum::conv::to_uint32(h.get("i").and_then(J::num).unwrap()) as usize,
+                h.get("now").and_then(J::str).unwrap().to_owned(),
+            );
+        }
+        let opts = FindOptions { whole_cell: whole, match_case: case, ..FindOptions::default() };
+        let n = s.replace_all(&u16s(q), &u16s("{}"), opts);
+        let now = col_a(&mut s, texts.len());
+        let got: BTreeMap<usize, String> =
+            now.iter().enumerate().filter(|(i, t)| **t != base[*i]).map(|(i, t)| (i, String::from_utf16_lossy(t))).collect();
+        assert_eq!(got, want, "query {q:?} ({}, case {case})", if whole { "whole" } else { "part" });
+        assert_eq!(n, want.len());
+        if n > 0 {
+            assert!(s.undo());
+        }
+        runs += 1;
+    }
+    runs
+}
+
+#[test]
+fn wildcards_replace_as_excel() {
+    let w = wild_json();
+    let texts = strs(w.get("texts").unwrap());
+    // 56 queries × part/whole × match case off/on
+    assert_eq!(replace_runs("wild", &texts), 224);
+    let x = w.get("x").unwrap();
+    assert_eq!(replace_runs("wildx", &strs(x.get("texts").unwrap())), 30);
+}
+
+#[test]
+fn wildcards_find_as_excel() {
+    let w = wild_json();
+    let texts = strs(w.get("texts").unwrap());
+    let mut s = texts_session(&texts, SheetRules::default());
+    let mut runs = 0;
+    for o in results("wild").iter().filter(|o| o.get("kind").and_then(J::str) == Some("find")) {
+        let q = o.get("q").and_then(J::str).unwrap();
+        let whole = o.get("look").and_then(J::str) == Some("whole");
+        let mut want: Vec<usize> = o
+            .get("found")
+            .map(J::list)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|x| uo_jsnum::conv::to_uint32(x.num().unwrap()) as usize)
+            .collect();
+        want.sort_unstable();
+        if q == "~" {
+            // Excel's Range.Find of a pattern that reduces to nothing returns the After cell (A<n> here) while its Replace
+            // finds nothing: the session finds nothing for both (declared)
+            assert_eq!(want, vec![texts.len() - 1]);
+            want.clear();
+        }
+        // every match, from the last cell (the After of the Excel run) until the search wraps
+        let opts = FindOptions { whole_cell: whole, ..FindOptions::default() };
+        let mut got = Vec::new();
+        s.select_range(&format!("A{}", texts.len())).unwrap();
+        while let Some((_, a)) = s.find(&u16s(q), opts) {
+            let row = a1(&a).1 as usize - 1;
+            if got.contains(&row) {
+                break;
+            }
+            got.push(row);
+        }
+        got.sort_unstable();
+        assert_eq!(got, want, "find {q:?} ({})", if whole { "whole" } else { "part" });
+        runs += 1;
+    }
+    assert_eq!(runs, 112);
+}
+
+#[test]
+fn wildcards_replacement_text_is_literal() {
+    let w = wild_json();
+    let texts = strs(w.get("texts").unwrap());
+    let mut s = texts_session(&texts, SheetRules::default());
+    let base = col_a(&mut s, texts.len());
+    let mut runs = 0;
+    for o in results("wild").iter().filter(|o| o.get("kind").and_then(J::str) == Some("repl")) {
+        let (q, r) = (o.get("q").and_then(J::str).unwrap(), o.get("r").and_then(J::str).unwrap());
+        let want: BTreeMap<usize, String> = o
+            .get("hits")
+            .map(J::list)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|h| {
+                (
+                    uo_jsnum::conv::to_uint32(h.get("i").and_then(J::num).unwrap()) as usize,
+                    h.get("now").and_then(J::str).unwrap().to_owned(),
+                )
+            })
+            .collect();
+        let n = s.replace_all(&u16s(q), &u16s(r), FindOptions::default());
+        let got: BTreeMap<usize, String> = col_a(&mut s, texts.len())
+            .iter()
+            .enumerate()
+            .filter(|(i, t)| **t != base[*i])
+            .map(|(i, t)| (i, String::from_utf16_lossy(t)))
+            .collect();
+        assert_eq!(got, want, "{q:?} -> {r:?}");
+        if n > 0 {
+            assert!(s.undo());
+        }
+        runs += 1;
+    }
+    assert_eq!(runs, 9);
+}
+
+/// The typed cells of the `wild` run's `vals` (what Excel's formula bar shows: the local formula, the date, the percent),
+/// entered in a pt-BR session.
+fn vals_session() -> Session {
+    let mut s = Session::new_blank(SessionOpts::default(), RandomSource::seeded(1)).unwrap();
+    let cells = ["1234,5", "15/01/2025", "=A1*2", "=\"abc\"&\"def\"", "50%", "VERDADEIRO", "=SOMA(A1;A3)", "12345", "1*5", "-7,25"];
+    for (i, t) in cells.iter().enumerate() {
+        assert!(s.set_cell_value(1, u32::try_from(i + 1).unwrap(), &u16s(t)).ok(), "{t}");
+    }
+    s
+}
+
+#[test]
+fn wildcards_on_numbers_dates_and_formulas() {
+    let res = results("wild");
+    let mut s = vals_session();
+    // Find in formulas searches the formula bar: the local formula, a date as a date, a percent as a percent
+    let setup = res.iter().find(|o| o.get("kind").and_then(J::str) == Some("vals-setup")).unwrap();
+    let bar: Vec<String> = (1..=10).map(|r| String::from_utf16_lossy(&s.bar_text(0, 1, r).edit)).collect();
+    let fl: Vec<String> = setup.get("cells").unwrap().list().iter().map(|c| c.get("fl").and_then(J::str).unwrap().to_owned()).collect();
+    for i in [0usize, 2, 3, 6, 7, 8, 9] {
+        assert_eq!(bar[i], fl[i], "A{}", i + 1);
+    }
+    assert_eq!((bar[1].as_str(), bar[4].as_str(), bar[5].as_str()), ("15/01/2025", "50%", "VERDADEIRO"));
+    // Find in values: the session searches the formatted value; Excel's run had mangled formats on A1/A2/A7 (the COM
+    // NumberFormat is local) and A6 too narrow (`#########`): those four cells are left out of the values comparison
+    let same_display = |a: &str| !matches!(a, "A1" | "A2" | "A6" | "A7");
+    let mut runs = 0;
+    for o in res.iter().filter(|o| o.get("kind").and_then(J::str) == Some("vals-find")) {
+        let q = o.get("q").and_then(J::str).unwrap();
+        let values = o.get("lookIn").and_then(J::str) == Some("values");
+        let whole = o.get("look").and_then(J::str) == Some("whole");
+        let mut want: Vec<String> = o.get("found").map(J::list).unwrap_or_default().iter().map(|x| x.str().unwrap().to_owned()).collect();
+        let opts = FindOptions { whole_cell: whole, look_in_values: values, ..FindOptions::default() };
+        let mut got = Vec::new();
+        s.select_range("A10").unwrap();
+        while let Some((_, a)) = s.find(&u16s(q), opts) {
+            if got.contains(&a) {
+                break;
+            }
+            got.push(a);
+        }
+        if values {
+            want.retain(|a| same_display(a));
+            got.retain(|a| same_display(a));
+        }
+        want.sort();
+        got.sort();
+        assert_eq!(got, want, "find {q:?} in {} ({})", if values { "values" } else { "formulas" }, if whole { "whole" } else { "part" });
+        runs += 1;
+    }
+    assert_eq!(runs, 29 * 4);
+    // Replace works on the formula bar text: what each cell holds afterwards
+    let base: Vec<J> = setup.get("cells").unwrap().list().into_iter().cloned().collect();
+    let mut reps = 0;
+    for o in res.iter().filter(|o| o.get("kind").and_then(J::str) == Some("vals-replace")) {
+        let (q, r) = (o.get("q").and_then(J::str).unwrap(), o.get("r").and_then(J::str).unwrap());
+        let whole = o.get("look").and_then(J::str) == Some("whole");
+        let mut want = base.clone();
+        for c in o.get("changed").unwrap().list() {
+            let a = c.get("a").and_then(J::str).unwrap();
+            let i = a[1..].parse::<usize>().unwrap() - 1;
+            want[i] = c.clone();
+        }
+        let mut s = vals_session();
+        let _ = s.replace_all(&u16s(q), &u16s(r), FindOptions { whole_cell: whole, ..FindOptions::default() });
+        for (i, w) in want.iter().enumerate() {
+            let a = format!("A{}", i + 1);
+            let wfl = w.get("fl").and_then(J::str).unwrap();
+            let our_bar = String::from_utf16_lossy(&s.bar_text(0, 1, u32::try_from(i + 1).unwrap()).edit);
+            let ctx = format!("{q:?} -> {r:?} ({}), {a}", if whole { "whole" } else { "part" });
+            let formula = wfl.starts_with('=');
+            if formula {
+                assert_eq!(our_bar, wfl, "{ctx}: formula");
+            }
+            match w.get("v") {
+                Some(J::Num(x)) => assert_eq!(value_of(&s, &a), Some(*x), "{ctx}: value"),
+                Some(J::Str(t)) if !formula => assert_eq!(&our_bar, t, "{ctx}: text"),
+                Some(J::Bool(true)) => assert_eq!(our_bar, "VERDADEIRO", "{ctx}"),
+                _ => {}
+            }
+        }
+        reps += 1;
+    }
+    assert_eq!(reps, 18);
+}
+
+#[test]
+fn wildcards_ts_rules_match_literally() {
+    let texts: Vec<String> = ["a*c", "abc", "a?c", "~"].iter().map(|s| (*s).to_owned()).collect();
+    let mut s = texts_session(&texts, SheetRules::ts_strict());
+    // the TS: `*` and `?` are characters
+    assert_eq!(s.replace_all(&u16s("a*c"), &u16s("{}"), FindOptions::default()), 1);
+    assert!(s.undo());
+    assert_eq!(s.replace_all(&u16s("~"), &u16s("{}"), FindOptions::default()), 1);
+    let mut s = texts_session(&texts, SheetRules::default());
+    assert_eq!(s.replace_all(&u16s("a*c"), &u16s("{}"), FindOptions::default()), 3);
+    assert!(s.undo());
+    assert_eq!(s.replace_all(&u16s("~"), &u16s("{}"), FindOptions::default()), 0);
 }

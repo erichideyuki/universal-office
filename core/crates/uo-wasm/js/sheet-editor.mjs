@@ -170,12 +170,15 @@ export function bindSheetEditor(w) {
   }
 
   return {
-    /** Opens `bytes` (empty = the blank workbook); `opts`: `locale` (the `formula-locale`), `clock`, `nowSerial`, `seed`. */
+    /**
+     * Opens `bytes` (empty = the blank workbook); `opts`: `locale` (the `formula-locale`), `clock`, `nowSerial`, `seed`, `rules`
+     * (`'excel'`, the default, or `'ts-strict'`: the frozen TS's behaviour, for the TS × Rust harnesses only).
+     */
     open(bytes, opts = {}) {
       const c = opts.clock ?? { year: 2025, month: 1, day: 15, seconds: 43200 };
       const [p, n] = arg(bytes ?? new Uint8Array());
       const [lp, ln] = arg(enc.encode(opts.locale ?? 'pt-BR'));
-      const ptr = w.uo_sheet_edit_open(p, n, lp, ln, c.year, c.month, c.day, c.seconds, opts.nowSerial ?? 45672.5, (opts.seed ?? 1) >>> 0);
+      const ptr = w.uo_sheet_edit_open(p, n, lp, ln, c.year, c.month, c.day, c.seconds, opts.nowSerial ?? 45672.5, (opts.seed ?? 1) >>> 0, opts.rules === 'ts-strict' ? 1 : 0);
       if (ptr === 0) { const e = take(w.uo_sheet_edit_error()); throw new SheetEditError(e.status, 'open', dec.decode(e.data)); }
       return new SheetEditor(ptr);
     },

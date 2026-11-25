@@ -156,7 +156,24 @@ test('the viewport shows the edit', () => {
   ed.cmd('enter', 'Zebra-Uniq-77');
   const tables2 = newTables();
   const after = decodeSlidesList(ed.viewport(q, measurer), tables2);
-  const textOf = (list) => list.items.filter((i) => i.op === 'glyphRun').map((i) => list.texts.slice(i.text.start, i.text.start + i.text.len)).join('|');
+  // the texts of the frame: glyph runs carry their text; a plain cell text (CellText, C4b) carries its UTF-16 units at the
+  // head of its span of the advances stream (the painter's cursor, paint-slides.ts)
+  const textOf = (list) => {
+    const out = [];
+    let cur = 0;
+    for (const i of list.items) {
+      if (i.op === 'glyphRun') {
+        out.push(list.texts.slice(i.text.start, i.text.start + i.text.len));
+        cur = i.advances.start + i.advances.len;
+      } else if (i.op === 'cellText') {
+        let t = '';
+        for (let k = 0; k < i.units; k++) t += String.fromCharCode(list.advances[cur + k]);
+        out.push(t);
+        cur += i.len;
+      }
+    }
+    return out.join('|');
+  };
   assert.ok(!textOf(before).includes('Zebra-Uniq-77'));
   assert.ok(textOf(after).includes('Zebra-Uniq-77'), 'the frame after the edit has the new text');
   assert.ok(ed.extent(0, measurer).width > 0);

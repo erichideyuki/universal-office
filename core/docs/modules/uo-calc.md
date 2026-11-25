@@ -598,6 +598,61 @@ B each; filled-down and retyped formulas are deduplicated) — an arena compacti
 `calc-tests` Engine calls (24 engines, 159 calls) are not replayed yet: almost all of them go through function bodies —
 A4 adds the replay together with the bodies; (3) the wasm edit-latency number (C4).
 
+### A3 — circular references under Excel's rules (2026-11-24, Opus 5.5)
+
+The maintainer's rule (Excel over the TS, the TS kept for replays) applied to cycles, after the M3/M5 oracle saw a circular
+counter move on every operation. Measured through Excel 365 pt-BR COM (`uo-xlsx/tools/excel-m3.ps1 -Mode cycles`; inputs,
+results and the replay in `uo-xlsx/tests/oracle/excel-m3/`, `tests/excel_m3.rs`; record `uo-xlsx.md` "Excel oracle for the
+M3/M5 questions", second pass). Formulas entered one by one into a fresh book, then: a value written elsewhere, F9
+(`Application.Calculate`), `Worksheet.Calculate`, `Range.Calculate` of an unrelated cell and of a member, Ctrl+Alt+F9
+(`CalculateFull`), `CalculateFullRebuild`, a formula entered elsewhere, a Clear Contents elsewhere.
+
+What Excel does:
+
+- **Iteration on: every calculation recalculates every cycle**, touched or not, volatile or not: `=A1+1` advances by
+  `MaxIterations` on each of the operations above (all nine kinds, including the calculation of an unrelated range), the same
+  for a second untouched cycle, a cycle with `RAND` (not twice), a two-cell cycle and a converging one.
+- **The sweeps take the cycle's dependents too, in sheet order** (Gauss-Seidel over cycle + dependents): `A1 =B2*10` with
+  `B2 =B2+1` shows 10 × the value of `B2` BEFORE the last sweep (A1 comes first in the sheet), while `C3 =B2*10` shows the
+  final one; with 5 sweeps, `A1` = 90 when `B2` = 10.
+- **The change limit is tested after every sweep, the first one included**, over the cycle AND its dependents: a converged
+  `A1 =B1/2+1`, `B1 =A1` moves by exactly one sweep per calculation (2 − 2⁻¹¹, 2 − 2⁻¹², …); entering `C1 =A1*3` costs two
+  sweeps (C1's change 3 × 2⁻¹¹ is above 0.001); a never-converging counter runs all `MaxIterations`. The first sweep starts from
+  the members' previous values (a new member's is 0).
+- **Iteration off: the cycle and everything that reads it stay uncalculated** — the members keep their values (a value written
+  into their inputs changes nothing), a formula entered into a cycle shows 0 (also when the cell held 3 before), and a formula
+  that reads a member or such a frozen formula keeps its value (0 when just entered: `D1 =A1+A2+100` → 0) even when its other
+  inputs change (`H1 =E1+F1` stays when `F1` changes); unrelated formulas calculate. Breaking the cycle (a constant into a
+  member) recalculates the whole chain.
+
+In code (`EngineOptions::excel_circular`, default `false` = the TS; uo-xlsx sets it from `SheetRules::ts_circular`, so Excel's
+by default in the product):
+
+| Piece | Where |
+|---|---|
+| The previous calculation's cycles are marked dirty at the start of every `calculate` (`recalc` already marks everything) | `Engine::calculate` |
+| Iteration on: `iterate_cycles_excel` — the chain = the cycles found by the pass + their static transitive dependents (the reverse index, as `markDependents`), sorted by sheet order, all `STALE` while sweeping (a read takes the current value); up to `count` sweeps; stop after a sweep whose largest change over the chain is below `delta`; no separate dependents pass | `recalc.rs` |
+| Iteration off: `Graph::frozen` (members + what read them, kept across calculations); `Graph::check` marks a read of a frozen formula (`taint`); `compute_root` puts back the value from before the evaluation of a tainted formula (`keep_uncalculated`: a never-calculated formula → the file's value, else 0) and drops a formula from the set when it evaluates clean; a member never calculated and without a file value is written 0 | `host.rs`, `recalc.rs` |
+
+Declared limits: the chain is the static graph (a dependent through `INDIRECT`/`OFFSET` is calculated after the sweeps, as
+before); a frozen dynamic array keeps only its anchor's value (its spill is whatever the evaluation placed; not measured);
+switching the iteration on or off at run time is not a session operation (the book's `calcPr` decides at the open).
+
+Tests: `uo-xlsx` `excel_m3::cycles_recalculate_on_every_calculation_as_excel` (8 scenarios, 103 steps, every observed value
+bit for bit equal to Excel's) and `cycles_ts_rules_recalculate_only_what_changed`; `uo-calc` `a3_robust::wide_cycle` (the
+50,000-cell ring under both rules, iteration on and off) and `hostile_workbooks` (every even seed with `excel_circular`:
+invariants after every call; `check_invariants` also checks that the frozen set holds live formulas only). The TS-parity
+replays (`a3`, `calc_order_*`) keep the default `false`.
+
+Cost (`benches/a3.rs`, native release, i5-14600KF, medians of 5; `UO_EXCEL_CIRCULAR=1` = Excel's rules; same build, same
+run): cycles-iterate (1,000 two-cell converging cycles, 100 sweeps / 0.001) recalc **1.38 → 0.99 ms** (the first sweep may now
+stop, and there is no separate dependents pass) and an untouched `calculate` **0.00 → 1.01 ms** — the price of the rule: every
+calculation (every edit) of a book with cycles sweeps them; chain-100k recalc 18.75 / 19.16 ms, volatile-10k recalc / calculate
+3.87 / 4.49 → 4.03 / 4.60 ms, edit at the head of a 20k chain p50/p95 5.26 / 6.29 → 5.38 / 6.42 ms, isolated edit 0.00 ms
+(books without cycles: within the run-to-run noise; the only work added is one empty-list check per `calculate` and one
+empty-set check per formula read). Memory: `frozen` (a hash set of the uncalculated formulas, iteration off only) and the chain
+vector of a sweep; `heap_bytes` counts the set.
+
 ## A4a — as built (2026-11-24, Opus)
 
 Two things: **the shared function layer** every family uses (so A4b–A4f run in parallel, each owning one module) and

@@ -19,6 +19,11 @@ pub struct SheetRules {
     /// case table (1,031 classes; no special casing: `İ`, `ı`, `ſ`, `ß` match only themselves; nothing astral; the
     /// Unicode 8+ pairs are absent): [`crate::session`]'s `excel_fold`.
     pub ts_find_case: bool,
+    /// Find/Replace wildcards: the TS matches `*`, `?` and `~` literally. Excel (measured, `wild` mode) reads them as a
+    /// glob: `*` any run (empty included), `?` one UTF-16 unit, `~` makes the next unit literal (whatever it is; a
+    /// trailing `~` is dropped); in part of a cell the leftmost, shortest match (a pattern ending in `*` runs to the end of
+    /// the text), Replace substituting every such match: `session/glob.rs`.
+    pub ts_find_wildcards: bool,
     /// Multi-cell writes (paste, Fill, Clear, Replace All, merge, AutoSum, undo/redo of them): the TS recalculates after
     /// every cell; Excel once per operation (measured with a volatile and a circular counter: +1 per operation).
     pub ts_recalc_per_cell: bool,
@@ -29,13 +34,29 @@ pub struct SheetRules {
     /// regional date separator (the host's `ValueLocale::date_sep`: `15.01.2025` under de-DE). Asserted from Excel's
     /// behaviour, not measured here (the oracle machine is pt-BR, whose separator `/` the TS set already has).
     pub ts_date_entry: bool,
+    /// Circular references (`uo_calc::engine::EngineOptions::excel_circular`): the TS recalculates a cycle only when
+    /// something it reads changed (dirty or volatile), sweeps only the cycle (its dependents after, with the final
+    /// values), always sweeps twice before testing the change limit, and with iteration off calculates the formulas that
+    /// read a cycle. Excel (measured, `cycles` mode) recalculates every cycle on every calculation (an edit anywhere,
+    /// F9, Ctrl+Alt+F9), sweeps the cycles together with their dependents in sheet order, stops after the first sweep
+    /// whose largest change is below `iterateDelta`, and with iteration off leaves the cycle and everything that reads
+    /// it uncalculated (a formula entered there shows 0).
+    pub ts_circular: bool,
 }
 
 impl SheetRules {
     /// Every switch on: the frozen TS behaviour, for parity replays only.
     #[must_use]
     pub fn ts_strict() -> SheetRules {
-        SheetRules { ts_cell_positions: true, ts_find_case: true, ts_recalc_per_cell: true, ts_clear_drops_cell: true, ts_date_entry: true }
+        SheetRules {
+            ts_cell_positions: true,
+            ts_find_case: true,
+            ts_find_wildcards: true,
+            ts_recalc_per_cell: true,
+            ts_clear_drops_cell: true,
+            ts_date_entry: true,
+            ts_circular: true,
+        }
     }
 
     /// Excel as measured (the default).

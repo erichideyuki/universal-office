@@ -2051,9 +2051,9 @@ node core/crates/uo-xlsx/js/gen-excel-case.mjs
 `SheetRules` (feature `read`), the shape of the Slides `SlidesRules`: every `ts_*` switch off = Excel (the `Default`);
 `SheetRules::ts_strict()` = all on, the frozen TS. Threaded through `Book::{open_with_rules, open_owned_with_rules,
 from_package_with_rules}` (`Book::open` and the other constructors use the default) and `SessionOpts::rules` (`Session::open`
-passes it to the book). The FFI and wasm handles build `SessionOpts`/`Book` with the defaults, so they now run Excel's rules (the
-element harness `uo-wasm/tests/sheet_edit_element.mjs`, TS × Rust, was not re-run: on scripts with volatile formulas, multi-cell
-writes or non-ASCII case it now differs from the TS by design).
+passes it to the book). The FFI and wasm handles build `SessionOpts`/`Book` with the defaults, so they run Excel's rules; the
+editor module's open takes a `rules` argument (`uo_sheet_edit_open(…, seed, rules)`: 1 = `ts_strict`) that only the TS × Rust
+element harness sets (second pass, below).
 
 | Switch | Question | TS (`ts_strict`) | Excel (default) |
 |---|---|---|---|
@@ -2061,6 +2061,8 @@ writes or non-ASCII case it now differs from the TS by design).
 | `ts_find_case` | SH2 | find: `toLocaleLowerCase()` (root, full mapping) + `includes`; replace: the RegExp `i` canonicalization | one measured per-UTF-16-unit case table for both |
 | `ts_recalc_per_cell` | multi-cell writes (C5b open item 1) | a calculation after every written cell | one calculation per operation |
 | `ts_clear_drops_cell` | SH8 (found here) | Clear Contents deletes an unstyled cell | the cell stays, empty, style 0, when its row/column has a default style |
+| `ts_find_wildcards` | Find/Replace wildcards (second pass) | `*`, `?`, `~` are characters | Excel's glob (below): `session/glob.rs` |
+| `ts_circular` | circular references (second pass; uo-calc `EngineOptions::excel_circular`) | a cycle is recalculated only when dirty or volatile; the dependents after the sweeps; ≥ 2 sweeps; iteration off still calculates what reads a cycle | every calculation recalculates every cycle; the sweeps take the dependents in sheet order and stop after any sweep under the limit; iteration off leaves the cycle and what reads it uncalculated |
 
 ### SH1 and SH7 — where cells land (mode `files`, 25 workbooks)
 
@@ -2132,8 +2134,8 @@ Greek symbol variants (`ϐ`, `ϑ`, `ϕ`, `ϖ`, `ϰ`, `ϱ`) do not match. Windows
 plain and linguistic, alone or combined) each disagree on 130–164 pairs: Excel carries its own table. The rule in code:
 `src/session/excel_case.rs` (generated from the run: 1,041 `(unit, representative)` entries, about 4 KB) and `excel_fold` (binary
 search), used for find, Replace and Replace All, part and whole cell, when "match case" is off (`ts_find_case` off). Measured
-through Replace; Find is assumed to share the comparison. Not covered, noticed: Excel's Find/Replace treats `*`, `?`, `~` as
-wildcards; the TS (and the session) match them literally — to measure in a later pass.
+through Replace; Find is assumed to share the comparison (the second pass confirmed it: Find and Replace hit the same cells on 112 runs).
+Excel's Find/Replace wildcards `*`, `?`, `~`, which the TS matches literally: measured in the second pass (below).
 
 ### Multi-cell writes — one calculation per operation (mode `multi`, `in/mc-counters.xlsx`)
 
@@ -2152,9 +2154,9 @@ an entry with more than one cell (`restore_snaps`; the row heights fit after the
 calculation and result. The undo of a multi-cell operation is not observable through COM (SH5 below); one calculation is the
 natural reading of one operation.
 
-Also observed and NOT changed (calc engine; for the maintainer): Excel recalculates a circular reference on every calculation even
-when nothing it reads changed (A1 `=A1+1`, not volatile, moved +1 per operation); the uo-calc engine, as the TS, recalculates only
-dirty and volatile formulas (in the session test A1 stays at its open value under both rules).
+Also observed here: Excel recalculates a circular reference on every calculation even when nothing it reads changed (A1 `=A1+1`,
+not volatile, moved +1 per operation); the uo-calc engine, as the TS, recalculated only dirty and volatile formulas — measured
+and implemented in the second pass (below, `ts_circular`).
 
 ### SH5 — undo depth (mode `undo`)
 
@@ -2248,3 +2250,90 @@ calc-heavy) moves to about 0.19× (120 vs the TS's 620 ms of the C5b table).
 | Stage | Agent | Wall time | Notes |
 |---|---|---|---|
 | Excel oracle + Excel rules (measure, implement, tests, record) | Opus 5.5 | ≈ 52 min wall (19:03-19:55, `date`) | Excel runs: `files` ×3 (the second and third added the cases the first results asked for: the column check after a dropped cell, rows 5/3/6, merged rows' attributes), `sh3`, `sh2`, `sh2pairs` (7 s), `multi` ×3 (a PowerShell enum error on `CutCopyMode`, then the clipboard step replaced), `undo` ×2; no Excel window or prompt. Rework: (1) the first test run with the Excel default failed 9 parity binaries as expected → `ts_strict` threaded into them; (2) `edit_parity` still differed on 10 facets: `add_sheet`/`new_workbook` reopened the book with the default rules → they take the session's; (3) the saved-XML comparison of SH1 found the formula `<v>0</v>` difference (not in scope, recorded); (4) clippy: `read_sheet` 8 arguments (allowed, as three other readers), two disallowed methods in the test's JSON reader; (5) a Bash heredoc halved backslashes in a test line (fixed through Python with `chr(92)`, the memory note); (6) the orchestrator's two additions (host date separator; the facade digests, classified with a temporary hook) |
+
+### Second pass (2026-11-24, Opus 5.5): wildcards, circular references, the element harness
+
+Three follow-ups of the first pass, same oracle rules (Excel 365 pt-BR 16.0 build 20625 through COM, invisible, under
+`word-lock` with the default `TMP`, no clipboard, no screen, `Quit` at the end). New modes of `tools/excel-m3.ps1`: `wild`
+(Find/Replace wildcards over the texts of `wild.json`, plus typed cells), `wildx` (escaped wildcards after a star), `cycles`
+(circular references); `js/gen-excel-m3.mjs` writes `wild.json` and the four empty books `in/cy-*.xlsx` (iteration 1, 5, 100
+sweeps and off) and collects `results/{wild,wildx,cycles}.jsonl`. Runs: `cycles` ×3 (an alias clash: `R` is
+`Invoke-History`; then the lag and iteration-off scenarios added), `wild` ×3 (an alias clash: `Diff` is `Compare-Object`; then
+backtracking cases added), `wildx` ×1; each under a minute, no window or prompt.
+
+#### Wildcards (`ts_find_wildcards`; modes `wild`, `wildx`)
+
+`wild`: 35 texts written as text in A1:A35, 56 queries, `Range.Replace(q, "{}")` part and whole, match case off and on (224
+runs), `Range.Find` + `FindNext` from the last cell (112 runs), 9 replacements containing wildcard characters; then ten typed
+cells (a number, a date, formulas, a percent, a boolean, a text) searched by `Find` in formulas and in values (116 runs) and
+changed by `Replace` (18 runs). `wildx`: 17 texts × 15 patterns with `~*`/`~?`/`~~` after a star (30 runs). Findings:
+
+| Question | Excel |
+|---|---|
+| `*` | any run of units, empty included; `a**c` = `a*c` |
+| `?` | **one UTF-16 unit**: `x?y` does not find `x𐐀y`, `x??y` does; Replace of `x?` in `x𐐀y` leaves the low surrogate alone (`{}\uDC00y`); a lone surrogate is one unit; `e?` finds `e` + U+0301 |
+| `~` | the next unit is literal whatever it is (`~*`, `~?`, `~~`, and `~a` = `a`, `a~b` = `ab`); a trailing `~` is dropped (`a~` = `a`, `*~` = `*`); a lone `~` is empty: Replace finds nothing (`Range.Find` returns the After cell — not followed) |
+| part-of-cell matches | the leftmost start, then the **shortest** match (lazy stars: `a*c` in `abcabc` → `{}{}`, `(*)` in `a(b)c(d)e` → `a{}c{}e`, `*a` in `banana` → `{}{}{}`, `*?` in `abc` → `{}{}{}`), with backtracking (`a*bc` finds `abxbc`, `*ab` finds `aab`) — **except a pattern ending in `*`, which runs to the end** (`a*` in `banana` → `b{}`, `?*` and `*b*` → the whole text); never an empty match |
+| whole cell | the whole text matches the pattern |
+| match case | off: the SH2 table applies to the literal units (`ABC` finds `AbC`, `X?Y` finds `xéy`); on: exact units |
+| replacement text | literal: `*`, `?`, `~` are inserted as typed |
+| Find in formulas | the formula bar: the local formula (`=SOMA(A1;A3)`, not `SUM`), a date as `15/01/2025` (not the serial), a percent as `50%`, `VERDADEIRO`, a number as `1234,5` (`1234.5` finds nothing) — what `bar_text` gives |
+| Find in values | the displayed text (Excel's run also showed `#########` for a too narrow boolean: a column-width effect the session's `format_cell_text`, wide column, does not reproduce — declared) |
+| Replace | always on the formula bar text, then entered again: `/2025` → `/2026` gives the date 15/01/2026, `2` → `9` turns `15/01/2025` into the date 15/01/9095 and `=A1*2` into `=A1*9`; a replacement that makes an invalid formula leaves the cell alone (`A?` → `B1` in `=SOMA(A1;A3)`) — the session refuses that entry too |
+
+Rule in code: `src/session/glob.rs` (`Glob`: the pattern as fixed-length pieces between stars; each piece placed at its first
+fit after the previous one — the first fits give the shortest end, and when the rest does not fit after the first start it
+fits after no later one, so no backtracking search: `O(text × pattern)`, a test runs a 200-star pattern over 20,000 units),
+used by `find`, `replace` and `replace_all` through `Search` in `session/ops.rs` (built once per operation: the case folding of
+SH2 with match case off, identity with it on; the TS rules keep the literal comparison). Matching runs on folded units and
+Replace copies the original units around the matches (the folding keeps lengths).
+
+#### Circular references (`ts_circular`; mode `cycles`)
+
+Eight scenarios (iteration with 1, 5 and 100 sweeps and off; counters, a two-cell cycle, a converging cycle, a volatile cycle,
+dependents before and after a member, frozen dependents, a cycle broken and re-made) × (formulas entered one by one, a value
+written elsewhere, F9, `Worksheet.Calculate`, `Range.Calculate` of an unrelated cell and of a member, Ctrl+Alt+F9,
+`CalculateFullRebuild`, a formula and a Clear Contents elsewhere, switching the iteration). Findings and the rule in code:
+`uo-calc.md` "A3 — circular references under Excel's rules". In short: with iteration on every calculation recalculates every
+cycle (an edit anywhere, F9, the calculation of an unrelated range, the full ones alike), the sweeps include the cycle's
+dependents in sheet order and stop after the first sweep under the change limit; with iteration off the cycle and what reads it
+stay uncalculated (a formula entered there shows 0). uo-xlsx threads it: `build_engine` sets `EngineOptions::excel_circular =
+!rules.ts_circular` (so the wasm viewer's open-recalc and the FFI follow the book's rules too).
+
+#### The element harness (`uo-wasm/tests/sheet_edit_element.mjs`)
+
+The editor module's open takes the rules (`uo_sheet_edit_open(…, seed, rules)`, `rules` 1 = `ts_strict`); the JS binding passes
+`open(bytes, { rules: 'ts-strict' })`, `js/sheet-editor-engine.ts` takes `rules` in `LoadSheetEditorOptions` (each load call with
+it replaces it; default `'excel'`), and the element passes `configureEditor(source)` through unchanged (the ambient type in
+`sheet/packages/sheet/src/sheet-engine.d.ts` gains the optional field). Only the harness sets it: the comparison runs with
+`configureEditor({ wasm, rules: 'ts-strict' })` — **10 scripts, 98 steps, 491/491 facets equal, 0 fall-backs** (as C5b). A last run under Excel's rules (no TS) opens `in/cy-iter1.xlsx` in
+the Rust element and checks what Excel answered: wildcard Replace All (lazy star, escaped star, trailing star, `?` per unit,
+a lone `~`), the case table (`i̇`, `ISTANBUL` vs `İstanbul`), a circular `=B1+1` moving by one on an edit elsewhere, on
+Recalculate and on a 10-cell paste (one calculation) — **12/12 as Excel**. Build: `cargo build -p uo-wasm --no-default-features --features
+sheet,sheet-edit,count --target wasm32-unknown-unknown --profile wasm` (6,718,152 B with `count`). `tests/sheet_edit.test.mjs`: 5 of 7
+pass; "the viewport shows the edit" (the frame after typing into A1 of `showcase.xlsx` lacks the text) and, as its consequence, the
+M4 finalizer count (that test's editor is never freed) fail **on HEAD 7cd5d95d as well** (built from `git archive HEAD` and run with
+the same test file): not this pass's, left for the C4b/C5b owners.
+
+#### Tests
+
+`tests/excel_m3.rs` (16 tests, `cargo test -p uo-xlsx --features edit --test excel_m3`): the 9 of the first pass (the
+multi-cell values test now replaces `~*2` under Excel's wildcards — the literal `*2` it meant) and
+`wildcards_replace_as_excel` (224 `wild` + 30 `wildx` Replace All runs, cell for cell), `wildcards_find_as_excel` (112 runs: every
+match from the last cell to the wrap), `wildcards_replacement_text_is_literal` (9), `wildcards_on_numbers_dates_and_formulas`
+(the formula-bar texts, 116 Find runs in formulas and values, 18 Replace runs: formulas, values and texts afterwards),
+`wildcards_ts_rules_match_literally`, `cycles_recalculate_on_every_calculation_as_excel` (103 steps bit for bit),
+`cycles_ts_rules_recalculate_only_what_changed`. Unit tests `session::glob::tests` (3). Every TS-parity replay opens with
+`ts_strict()` (now including `ts_find_wildcards` and `ts_circular`) and stays green. Results (2026-11-24, debug, this worktree): `cargo test -p uo-xlsx --features edit,view,xls,facet`
+**165 passed, 0 failed, 2 ignored** (29 binaries; `excel_m3` 16, `session::glob` 3); `cargo test -p uo-calc` **112 passed, 1
+ignored** (+ `a3_robust` re-run after its change: 7/7). `clippy -D warnings --no-deps`: native `--all-targets --all-features` on
+`uo-calc` and `uo-xlsx`, wasm32 `--lib --all-features` on both, `uo-wasm` (`sheet,sheet-edit,count`) wasm32 and native `--lib`;
+`grep-bans.sh`, `float-casts.sh` (`CRATES="uo-xlsx uo-calc uo-wasm"`) and `gen-excel-m3.mjs --check` clean; rustfmt on the new and
+edited files. Not run: `uo-ffi` (`sheet_abi`'s digests already wait for the re-bless of the first pass; the wildcard and cycle
+rules only change books with `*`/`?`/`~` in a Replace script or with cycles).
+
+#### Process metrics
+
+| Stage | Agent | Wall time | Notes |
+|---|---|---|---|
+| Second pass: wildcards, cycles, element harness (measure, implement, tests, record) | Opus 5.5 | ≈ 46 min wall (20:19-21:05, `date`) | Excel runs as above (two PowerShell alias clashes, one rerun each; two runs to add cases the first results asked for). Rework: (1) the iteration-off freeze did not apply to session-entered formulas: they carry the `ARRAY` flag (dynamic), which a first version excluded; (2) a test summary filtered the new texts and suggested a wrong `*~*` reading — the `wildx` run settled it (Excel is consistent); (3) the multi-cell test's literal `*2` became a wildcard under the new default; (4) Bash heredocs halved backslashes in two edit scripts (scripts written with the file tool instead) |

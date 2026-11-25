@@ -126,11 +126,14 @@ fn deep_chain_no_recursion() {
 #[test]
 fn wide_cycle() {
     let n: u32 = 50_000;
-    for iterate in [false, true] {
+    // the TS's and Excel's circular references (`excel_circular`), iteration off and on
+    for (iterate, excel) in [(false, false), (true, false), (false, true), (true, true)] {
         let cells: Vec<(u32, u32, In)> = (0..n).map(|i| (i, 0, In::F(format!("A{}*0.5+1", (i + 1) % n + 1), None, None, false))).collect();
         let mut st = store_of(&[cells]);
         let calc = CalcOptions { iterate, iterate_count: Some(100.0), iterate_delta: Some(0.001) };
-        let mut e = Engine::new(&mut st, &input(1, calc), &opts(), None).unwrap();
+        let mut o = opts();
+        o.excel_circular = excel;
+        let mut e = Engine::new(&mut st, &input(1, calc), &o, None).unwrap();
         let t = std::time::Instant::now();
         e.recalc(&mut st, CLOCK, &mut RandomSource::seeded(1)).unwrap();
         assert!(t.elapsed().as_secs() < 30);
@@ -320,6 +323,8 @@ fn hostile(seed: u64) {
     let calc = CalcOptions { iterate: r.one_in(2), iterate_count: Some(f64::from(r.below(50) as u32)), iterate_delta: Some(0.01) };
     let mut o = opts();
     o.ignore_cache = r.one_in(4);
+    // every other workbook with Excel's circular references (no draw: the workbooks stay the same)
+    o.excel_circular = seed.is_multiple_of(2);
     let mut e = Engine::new(&mut st, &input(ns, calc), &o, None).unwrap();
     let mut rnd = RandomSource::seeded(seed);
     e.recalc(&mut st, CLOCK, &mut rnd).unwrap();

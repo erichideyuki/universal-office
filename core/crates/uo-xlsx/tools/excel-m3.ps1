@@ -15,6 +15,11 @@
 #   multi  recalculation count per multi-cell operation: an iterative counter (=A1+1, MaxIterations 1) read after a
 #          single write, an array write, Copy to a range, a formula into a range, FillDown, ClearContents, Replace, Clear.
 #   undo   the UndoHistory registry value and Application.Undo after a COM change.
+#   wild   Find/Replace wildcards (* ? ~) over the texts of wild.json: Range.Replace (part/whole, match case off/on),
+#          Range.Find + FindNext, replacements with wildcard characters, typed cells (numbers, a date, formulas) searched
+#          in formulas and in values.
+#   cycles circular references: which calculations (an edit elsewhere, Calculate, CalculateFull…) recompute a cycle,
+#          with iteration on (MaxIterations 1, 5, 100) and off.
 param(
   [Parameter(Mandatory = $true)][string]$Mode,
   [Parameter(Mandatory = $true)][string]$Dir,
@@ -67,7 +72,7 @@ try {
   if ($Mode -eq 'files') {
     $cases = [IO.File]::ReadAllText((Join-Path $Dir 'cases.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
     foreach ($c in $cases) {
-      if ($c.q -eq 'SH3' -or $c.q -eq 'MC') { continue }
+      if ($c.q -eq 'SH3' -or $c.q -eq 'MC' -or $c.q -eq 'CY') { continue }
       $path = [string](Join-Path (Join-Path $Dir 'in') ($c.id + '.xlsx'))
       $o = [ordered]@{ id = $c.id; strict = 'open'; repaired = $false }
       $wb = $null
@@ -194,6 +199,185 @@ try {
     $ws.Range('C1:C10').Value2 = $arr; Snap 'array write C1:C10 again'
     $xl.Iteration = $false
     $wb.Close($false)
+  } elseif ($Mode -eq 'wild') {
+    # wildcards: Range.Replace over the texts of wild.json (part/whole, match case off/on), Range.Find + FindNext (part/whole,
+    # case off), replacement texts with wildcard characters, then typed cells (vals): Find in formulas and values, Replace
+    $t = [IO.File]::ReadAllText((Join-Path $Dir 'wild.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
+    $texts = @($t.texts)
+    $n = $texts.Count
+    $wb = $xl.Workbooks.Add()
+    $ws = $wb.Worksheets.Item(1)
+    $rng = $ws.Range("A1:A$n")
+    $rng.NumberFormat = '@'
+    $arr = New-Object 'object[,]' $n, 1
+    for ($i = 0; $i -lt $n; $i++) { $arr[$i, 0] = [string]$texts[$i] }
+    $rng.Value2 = $arr
+    $back = $rng.Value2
+    $stored = @()
+    for ($i = 0; $i -lt $n; $i++) { if ([string]$back[($i + 1), 1] -ne [string]$arr[$i, 0]) { $stored += $i } }
+    Emit ([ordered]@{ kind = 'setup'; n = $n; notStoredAsWritten = $stored })
+    function DiffHits() {
+      $back = $rng.Value2
+      $hits = @()
+      for ($i = 0; $i -lt $n; $i++) { $now = [string]$back[($i + 1), 1]; if ($now -ne [string]$arr[$i, 0]) { $hits += [ordered]@{ i = $i; now = $now } } }
+      return , $hits
+    }
+    foreach ($case in $false, $true) {
+      foreach ($look in 2, 1) {
+        foreach ($q in $t.queries) {
+          $rng.Value2 = $arr
+          # Replace(What, Replacement, LookAt (1 whole, 2 part), SearchOrder (1 rows), MatchCase, MatchByte)
+          [void]$rng.Replace([string]$q, '{}', $look, 1, $case, $false)
+          Emit ([ordered]@{ kind = 'replace'; q = [string]$q; look = $(if ($look -eq 1) { 'whole' } else { 'part' }); case = $case; hits = (DiffHits) })
+        }
+      }
+    }
+    $rng.Value2 = $arr
+    foreach ($look in 2, 1) {
+      foreach ($q in $t.queries) {
+        # Find(What, After, LookIn (-4123 formulas), LookAt, SearchOrder, SearchDirection (1 next), MatchCase, MatchByte)
+        $found = @()
+        $c = $rng.Find([string]$q, $rng.Cells.Item($n, 1), -4123, $look, 1, 1, $false, $false)
+        if ($c) {
+          $a0 = [string]$c.Address($false, $false)
+          do { $found += ([int]$c.Row - 1); $c = $rng.FindNext($c) } while ($c -and [string]$c.Address($false, $false) -ne $a0 -and $found.Count -le $n)
+        }
+        Emit ([ordered]@{ kind = 'find'; q = [string]$q; look = $(if ($look -eq 1) { 'whole' } else { 'part' }); found = $found })
+      }
+    }
+    foreach ($p in $t.repl) {
+      $rng.Value2 = $arr
+      [void]$rng.Replace([string]$p[0], [string]$p[1], 2, 1, $false, $false)
+      Emit ([ordered]@{ kind = 'repl'; q = [string]$p[0]; r = [string]$p[1]; hits = (DiffHits) })
+    }
+    $wb.Close($false)
+    # typed cells: what Find searches in formulas and in values, what Replace changes
+    $wb = $xl.Workbooks.Add()
+    $ws = $wb.Worksheets.Item(1)
+    $vr = $ws.Range('A1:A10')
+    function SetupVals() {
+      [void]$ws.Cells.Clear()
+      $ws.Range('A1').Value2 = 1234.5; $ws.Range('A1').NumberFormat = '#,##0.00'
+      $ws.Range('A2').Value2 = 45672; $ws.Range('A2').NumberFormat = 'dd/mm/yyyy'
+      $ws.Range('A3').Formula = '=A1*2'
+      $ws.Range('A4').Formula = '="abc"&"def"'
+      $ws.Range('A5').Value2 = 0.5; $ws.Range('A5').NumberFormat = '0%'
+      $ws.Range('A6').Value2 = $true
+      $ws.Range('A7').Formula = '=SUM(A1,A3)'
+      $ws.Range('A8').Value2 = 12345
+      $ws.Range('A9').NumberFormat = '@'; $ws.Range('A9').Value2 = '1*5'
+      $ws.Range('A10').Value2 = -7.25
+    }
+    function ValsObs() { $o = @(); foreach ($c in $vr.Cells) { $o += [ordered]@{ a = [string]$c.Address($false, $false); f = [string]$c.Formula; fl = [string]$c.FormulaLocal; v = (Val $c.Value2); t = [string]$c.Text } }; return , $o }
+    SetupVals
+    $base = ValsObs
+    Emit ([ordered]@{ kind = 'vals-setup'; cells = $base })
+    foreach ($lookIn in -4123, -4163) {
+      foreach ($look in 2, 1) {
+        foreach ($q in $t.vals.queries) {
+          $found = @()
+          $c = $vr.Find([string]$q, $vr.Cells.Item(10, 1), $lookIn, $look, 1, 1, $false, $false)
+          if ($c) {
+            $a0 = [string]$c.Address($false, $false)
+            do { $found += [string]$c.Address($false, $false); $c = $vr.FindNext($c) } while ($c -and [string]$c.Address($false, $false) -ne $a0 -and $found.Count -le 10)
+          }
+          Emit ([ordered]@{ kind = 'vals-find'; q = [string]$q; lookIn = $(if ($lookIn -eq -4123) { 'formulas' } else { 'values' }); look = $(if ($look -eq 1) { 'whole' } else { 'part' }); found = $found })
+        }
+      }
+    }
+    foreach ($p in $t.vals.replace) {
+      foreach ($look in 2, 1) {
+        SetupVals
+        [void]$vr.Replace([string]$p[0], [string]$p[1], $look, 1, $false, $false)
+        $now = ValsObs
+        $ch = @()
+        for ($i = 0; $i -lt 10; $i++) { if (($now[$i] | ConvertTo-Json -Compress) -ne ($base[$i] | ConvertTo-Json -Compress)) { $ch += $now[$i] } }
+        Emit ([ordered]@{ kind = 'vals-replace'; q = [string]$p[0]; r = [string]$p[1]; look = $(if ($look -eq 1) { 'whole' } else { 'part' }); changed = $ch })
+      }
+    }
+    $wb.Close($false)
+  } elseif ($Mode -eq 'wildx') {
+    # the third wildcard pass: wild.json's `x` texts and queries, Replace part/whole (match case off)
+    $t = ([IO.File]::ReadAllText((Join-Path $Dir 'wild.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json).x
+    $texts = @($t.texts)
+    $n = $texts.Count
+    $wb = $xl.Workbooks.Add()
+    $ws = $wb.Worksheets.Item(1)
+    $rng = $ws.Range("A1:A$n")
+    $rng.NumberFormat = '@'
+    $arr = New-Object 'object[,]' $n, 1
+    for ($i = 0; $i -lt $n; $i++) { $arr[$i, 0] = [string]$texts[$i] }
+    foreach ($look in 2, 1) {
+      foreach ($q in $t.queries) {
+        $rng.Value2 = $arr
+        [void]$rng.Replace([string]$q, '{}', $look, 1, $false, $false)
+        $back = $rng.Value2
+        $hits = @()
+        for ($i = 0; $i -lt $n; $i++) { $now = [string]$back[($i + 1), 1]; if ($now -ne [string]$arr[$i, 0]) { $hits += [ordered]@{ i = $i; now = $now } } }
+        Emit ([ordered]@{ kind = 'replace'; q = [string]$q; look = $(if ($look -eq 1) { 'whole' } else { 'part' }); hits = $hits })
+      }
+    }
+    $wb.Close($false)
+  } elseif ($Mode -eq 'cycles') {
+    # circular references: which calculations recompute a cycle whose inputs did not change (iteration on: counters
+    # =X+1 advance by MaxIterations per recomputation; iteration off: what the members show)
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    function NumR($x) { if ($x -is [double]) { return $x.ToString('R', $inv) }; return (Val $x) }
+    function Scenario([string]$name, [bool]$iterate, [int]$maxIt, [double]$maxChange, $formulas, $cells, $ops) {
+      $wb = $xl.Workbooks.Add()
+      $ws = $wb.Worksheets.Item(1)
+      $xl.Iteration = $iterate
+      $xl.MaxIterations = $maxIt
+      $xl.MaxChange = $maxChange
+      function Snap([string]$step) {
+        $o = [ordered]@{ scenario = $name; step = $step }
+        foreach ($a in $cells) { $o[$a] = (NumR $ws.Range($a).Value2) }
+        $cr = $null
+        try { $r = $ws.CircularReference; if ($r) { $cr = [string]$r.Address($false, $false) } } catch { $cr = 'err' }
+        $o.circ = $cr
+        Emit $o
+      }
+      foreach ($f in $formulas) { $ws.Range($f[0]).Formula = [string]$f[1]; Snap ('enter ' + $f[0] + ' ' + $f[1]) }
+      foreach ($op in $ops) {
+        $k, $a, $x = ([string]$op).Split('|')
+        switch ($k) {
+          'value' { $ws.Range($a).Value2 = [double]$x }
+          'formula' { $ws.Range($a).Formula = [string]$x }
+          'clear' { [void]$ws.Range($a).ClearContents() }
+          'calc' { $xl.Calculate() }
+          'sheetcalc' { [void]$ws.Calculate() }
+          'rangecalc' { [void]$ws.Range($a).Calculate() }
+          'full' { $xl.CalculateFull() }
+          'rebuild' { $xl.CalculateFullRebuild() }
+          'iterate' { $xl.Iteration = ($a -eq '1') }
+        }
+        Snap ([string]$op)
+      }
+      $wb.Close($false)
+    }
+    $ops = @('value|Z1|1', 'value|Z1|1', 'value|E1|6', 'calc', 'sheetcalc', 'rangecalc|Z1', 'rangecalc|A1', 'full', 'rebuild', 'formula|Z2|=1+1', 'clear|Z1', 'value|Z1|2')
+    $s1 = @(@('E1', '5'), @('A1', '=A1+1'), @('C1', '=C1+1'), @('B1', '=A1*10'), @('D1', '=D1+1+0*RAND()'), @('F1', '=E1*2'), @('H1', '=H1*0+E1+H1/1000'), @('I1', '=J1+1'), @('J1', '=I1+1'))
+    $c1 = @('A1', 'B1', 'C1', 'D1', 'F1', 'H1', 'I1', 'J1')
+    Scenario 'iter1' $true 1 0.001 $s1 $c1 $ops
+    Scenario 'iter5' $true 5 0.001 $s1 $c1 $ops
+    # a convergent two-cell cycle (fixed point A1 = 2): does a calculation that touches nothing move it further?
+    $s3 = @(@('A1', '=B1/2+1'), @('B1', '=A1'), @('C1', '=A1*3'))
+    Scenario 'converge100' $true 100 0.001 $s3 @('A1', 'B1', 'C1') @('value|Z1|1', 'calc', 'value|Z1|2', 'full', 'value|Z1|3')
+    Scenario 'converge1' $true 1 0.001 $s3 @('A1', 'B1', 'C1') @('value|Z1|1', 'calc', 'value|Z1|2', 'full', 'value|Z1|3')
+    # iteration off: a self-reference, a cycle reading a constant, a dependent; then switching iteration on and off
+    $s4 = @(@('C2', '5'), @('A1', '=A1+1'), @('A2', '=B2+1'), @('B2', '=A2+C2'), @('D1', '=A1+A2+100'))
+    $ops4 = @('value|Z1|1', 'calc', 'full', 'value|C2|6', 'value|Z1|2', 'iterate|1', 'value|Z1|3', 'calc', 'iterate|0', 'value|Z1|4', 'calc', 'full')
+    Scenario 'noiter' $false 100 0.001 $s4 @('A1', 'A2', 'B2', 'C2', 'D1') $ops4
+    # iteration on: dependents before and after a member in sheet order (are they part of the sweeps?)
+    $s5 = @(@('B2', '=B2+1'), @('A1', '=B2*10'), @('C3', '=B2*10'), @('A5', '=A1+1'), @('A4', '=C3+1'))
+    $ops5 = @('value|Z1|1', 'value|Z1|2', 'calc', 'full')
+    Scenario 'lag1' $true 1 0.001 $s5 @('A1', 'B2', 'C3', 'A4', 'A5') $ops5
+    Scenario 'lag5' $true 5 0.001 $s5 @('A1', 'B2', 'C3', 'A4', 'A5') $ops5
+    # iteration off: a dependent computed before the cycle forms, one entered after, a dependent of a dependent, an
+    # unrelated formula; then the cycle broken
+    $s6 = @(@('E1', '=A2*2'), @('A2', '5'), @('A2', '=B2+1'), @('B2', '=A2+1'), @('F1', '7'), @('G1', '=F1*2'), @('H1', '=E1+F1'), @('I1', '=B2*3'), @('J1', '=I1+F1'))
+    $ops6 = @('value|F1|8', 'calc', 'full', 'value|B2|3', 'value|F1|9', 'formula|B2|=A2+1', 'value|F1|10', 'full')
+    Scenario 'noiter2' $false 100 0.001 $s6 @('A2', 'B2', 'E1', 'F1', 'G1', 'H1', 'I1', 'J1') $ops6
   } elseif ($Mode -eq 'undo') {
     $o = [ordered]@{ }
     $o.registryUndoHistory = $null

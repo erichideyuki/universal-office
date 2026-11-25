@@ -242,6 +242,7 @@ impl Graph {
         }
         self.areas.remove(&fid);
         self.cached.remove(&fid);
+        self.frozen.remove(&fid);
         self.alt_text.remove(&fid);
         self.recs[fid as usize].flags = 0;
         self.free.push(fid);
@@ -294,5 +295,6 @@ impl Graph {
             + self.analysis.capacity() * 12
             + self.consed.capacity() * 32
             + self.consed.values().map(|v| v.capacity() * 8).sum::<usize>()
+            + self.frozen.capacity() * 12
     }
 }
