@@ -8,7 +8,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::cast_possible_truncation, clippy::too_many_lines)]
 #![cfg(feature = "edit")]
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use uo_calc::value::Scalar;
@@ -1248,4 +1248,99 @@ fn undo_ts_rules_reenter_the_bar_text() {
     // Clear Contents keeps the Text format: the number 123 there comes back as the text "123"
     assert!(cells("ClearContents A1:C30").contains(&"A11".to_owned()));
     assert!(cells("ClearAll C1").contains(&"C1".to_owned()));
+}
+
+// ---------------------------------------------------------------- clearing whole arrays
+
+/// One cell of `results/cleararrays.jsonl` or of the session: type, value, the formula of a CSE/plain formula cell, the
+/// CSE area, whether the cell has a number format.
+fn clear_obs_excel(o: &J) -> (String, String, String, String, bool) {
+    let a = o.get("a").and_then(J::str).unwrap();
+    let e = excel_obs(o, true);
+    // the data table's `=TABELA(,M10)` (localized) and its whole-table `CurrentArray` are not compared; a dynamic
+    // anchor's formula is (the members show it too in Excel, not in the engine's record)
+    let dt = a.starts_with('O') && a != "O10";
+    let f = if dt || (a.starts_with('K') && a != "K1") || !e.f.starts_with('=') { String::new() } else { e.f };
+    let arr = if dt { String::new() } else { e.arr };
+    (a.to_owned(), format!("{}:{}", e.ty, e.v), f.replace("SEQUENCE", "_xlfn.SEQUENCE"), arr, o.get("nf").and_then(J::str) != Some("Geral"))
+}
+
+fn clear_obs_ours(s: &mut Session, a: &str) -> (String, String, String, String, bool) {
+    let o = our_obs(s, a);
+    let (c, r) = a1(a);
+    let dt = a.starts_with('O') && a != "O10";
+    let f = if dt || (a.starts_with('K') && a != "K1") { String::new() } else { o.f };
+    let styled = s.book.store.style_at(SheetIx(0), r - 1, c - 1) != 0.0;
+    (a.to_owned(), format!("{}:{}", o.ty, o.v), f, if dt { String::new() } else { o.arr }, styled)
+}
+
+/// Every step of `results/cleararrays.jsonl` replayed on `in/clear-arrays.xlsx` under `rules`: the cells after the
+/// clear, after its undo and after the redo against Excel's. Returns the differences as `step after|undo cell: ours … excel …`.
+fn clear_arrays_replay(rules: SheetRules) -> Vec<String> {
+    let mut diffs = Vec::new();
+    for o in results("cleararrays") {
+        let Some(step) = o.get("step").and_then(J::str) else { continue };
+        let mut s = session("clear-arrays", rules);
+        let cmp = |s: &mut Session, phase: &str, cells: &J| -> Vec<String> {
+            let mut out = Vec::new();
+            for c in cells.list() {
+                let (want, a) = (clear_obs_excel(c), c.get("a").and_then(J::str).unwrap());
+                let ours = clear_obs_ours(s, a);
+                if ours != want {
+                    out.push(format!("{step} {phase} {a}: ours {ours:?} excel {want:?}"));
+                }
+            }
+            out
+        };
+        if step == "open" {
+            diffs.extend(cmp(&mut s, "open", o.get("cells").unwrap()));
+            continue;
+        }
+        assert_eq!(o.get("op").and_then(J::str), Some("ok"), "{step}");
+        assert_eq!(o.get("undo").and_then(J::str), Some("ok"), "{step}");
+        let (op, at) = step.split_once(' ').unwrap();
+        s.select_range(at).unwrap();
+        s.clear(match op {
+            "ClearAll" => ClearKind::All,
+            "ClearContents" => ClearKind::Contents,
+            "ClearFormats" => ClearKind::Formats,
+            x => panic!("{x}"),
+        });
+        diffs.extend(cmp(&mut s, "after", o.get("after").unwrap()));
+        if !s.undo() {
+            diffs.push(format!("{step}: nothing to undo"));
+        }
+        diffs.extend(cmp(&mut s, "undo", o.get("cells").unwrap()));
+        // the redo gives the operation's result again (not measured in Excel: compared with its state after the clear)
+        if s.redo() {
+            diffs.extend(cmp(&mut s, "redo", o.get("after").unwrap()));
+        }
+    }
+    diffs
+}
+
+#[test]
+fn clearing_whole_arrays_as_excel() {
+    // Excel (results/cleararrays.jsonl): a clear over a range holding a whole CSE array, dynamic spill or data table
+    // clears it (the formulas reading it recalculate), and its undo restores everything
+    let diffs = clear_arrays_replay(SheetRules::default());
+    assert!(diffs.is_empty(), "{} cells differ from Excel:\n{}", diffs.len(), diffs.join("\n"));
+}
+
+#[test]
+fn clearing_whole_arrays_ts_rules_keep_them() {
+    // the frozen TS refuses every cell of a multi-cell CSE array, as an entry there: Clear All / Clear Contents over the
+    // four ranges holding a CSE array keep it (and H1, which reads them); the rest equals Excel — a dynamic spill, the
+    // data table (read without its formula: its results are constants to the engine), Clear Formats and every undo
+    let diffs = clear_arrays_replay(SheetRules::ts_strict());
+    let mut steps = BTreeSet::new();
+    for d in &diffs {
+        let cell = d.split(' ').nth(3).unwrap_or("");
+        let kept = (d.contains(" after ") || d.contains(" redo ")) && matches!(cell, "C1:" | "C2:" | "E1:" | "E2:" | "E3:" | "H1:");
+        assert!(kept || d.ends_with("nothing to undo"), "{d}");
+        steps.insert(d.split(' ').take(2).collect::<Vec<_>>().join(" ").trim_end_matches(':').to_owned());
+    }
+    let want: BTreeSet<String> =
+        ["C1:C2", "C1:D4", "C1:E3", "A1:G3"].iter().flat_map(|r| [format!("ClearAll {r}"), format!("ClearContents {r}")]).collect();
+    assert_eq!(steps, want);
 }

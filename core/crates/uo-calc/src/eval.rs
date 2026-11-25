@@ -1445,7 +1445,13 @@ impl Evaluator<'_> {
                 .map(|r| (JsString::from_str_js(r.row), JsString::from_str_js(r.col)))
                 .or_else(|| (&*loc.id == "pt-BR").then(|| (JsString::from_str_js("L"), JsString::from_str_js("C")))),
         };
-        let o = ParseOptions { r1c1: !a1, letters: letters.as_ref().map(|(r, c)| (r.as_js(), c.as_js())), row: s.row, col: s.col };
+        let o = ParseOptions {
+            r1c1: !a1,
+            letters: letters.as_ref().map(|(r, c)| (r.as_js(), c.as_js())),
+            row: s.row,
+            col: s.col,
+            ..Default::default()
+        };
         let mark = self.ast.mark();
         let mut parser = core::mem::take(&mut self.st.parser);
         let parsed = parser.parse(self.ast, text, &o);

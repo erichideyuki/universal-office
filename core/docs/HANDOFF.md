@@ -112,10 +112,14 @@ full-recalc redesign for chain/shared.
 - **Stage 5b** (`uo-calc.md` "Stage 5b — formatting without allocation"): `uo-numfmt` `FormatBuf`/`Format` (`_into`),
   `uo-jsnum` `_into` formatters, viewer measurement memoized. Rust/Excel: text-ts 0.78, text-fn 0.89, volatile 0.99;
   giant-200k emission 1.014 → 0.558 ms, 58.5 KB → 5.4 KB allocated/frame; its message (50,978 B) still misses the
-  48 KiB budget by 3.7 % (needs a per-font advance table = codec change). Found: a2-big (regenerated captures) has 2
-  pre-existing mismatches in a structured-reference parse (`Tbl[…]`), same at HEAD — open.
+  48 KiB budget by 3.7 % (needs a per-font advance table = codec change).
+- **Fixes after 5b**: a2-big's 2 mismatches were a TS bug (`Tbl[[:]]` = the column ":" in Excel, measured; the TS
+  drops it) — default parse = Excel, `ParseOptions::ts_table_colon` for the replays (a2-big 687,774 equal). Clearing a
+  range holding whole CSE arrays / spill anchors / data tables clears them as Excel (24 steps measured, undo bit for
+  bit; `SheetRules::ts_clear_refuses_arrays` in `ts_strict`). Not measurable through COM (Excel's process dies on the
+  array modal): fill/paste/replace over arrays, a clear over part of an array — the TS refusal stays.
 
-**Next (not started)**: the SH5 open items above; the a2-big `Tbl[…]` parse mismatches;
+**Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.
 

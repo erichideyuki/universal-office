@@ -128,7 +128,13 @@ impl Opts {
         }
     }
     fn get(&self) -> ParseOptions<'_> {
-        ParseOptions { r1c1: self.r1c1, letters: self.letters.as_ref().map(|(r, c)| (r.as_js(), c.as_js())), row: self.row, col: self.col }
+        ParseOptions {
+            r1c1: self.r1c1,
+            letters: self.letters.as_ref().map(|(r, c)| (r.as_js(), c.as_js())),
+            row: self.row,
+            col: self.col,
+            ts_table_colon: true,
+        }
     }
 }
 
@@ -192,7 +198,7 @@ impl Mock {
             let name = js(&n[1]);
             let node = match &n[2] {
                 J::Null => None,
-                t => Some(parser.parse(ast, js(t).as_js(), &ParseOptions::default()).unwrap()),
+                t => Some(parser.parse(ast, js(t).as_js(), &ParseOptions { ts_table_colon: true, ..Default::default() }).unwrap()),
             };
             names.insert((scope, upper(name.as_js())), node);
         }
@@ -576,7 +582,7 @@ fn replay_a2(path: &Path) -> uo_testkit::Report {
                 rep.check(key, "pr5", &print_json(&ast, n, &PrintOptions { row: 3, col: 1, ui: true, ..Default::default() }));
                 let t = print_formula(&ast, n, &PrintOptions { row, col, ..Default::default() });
                 let mut ast2 = Ast::new();
-                let po = ParseOptions { row, col, ..Default::default() };
+                let po = ParseOptions { row, col, ts_table_colon: true, ..Default::default() };
                 let rt = match parser.parse(&mut ast2, t.as_js(), &po) {
                     Ok(m) => clip(canon::node(&ast2, m), 4096),
                     Err(e) => throw_text(e.kind, e.pos),
@@ -589,7 +595,9 @@ fn replay_a2(path: &Path) -> uo_testkit::Report {
                 let arr = input.get("arr").unwrap().bool();
                 let mock = if js(input.get("loc").unwrap()).as_js().eq_str("pt") { &mut mock_pt } else { &mut mock_en };
                 let mark = base.mark();
-                let n = parser.parse(&mut base, f.as_js(), &ParseOptions { row: at[1], col: at[2], ..Default::default() }).unwrap();
+                let n = parser
+                    .parse(&mut base, f.as_js(), &ParseOptions { row: at[1], col: at[2], ts_table_colon: true, ..Default::default() })
+                    .unwrap();
                 let got = {
                     let mut ev = Evaluator { ast: &mut base, host: mock, st: &mut st };
                     let r = ev.eval_formula(n, SheetIx(at[0]), at[1], at[2], arr);
@@ -1139,5 +1147,55 @@ fn a2_calc_tests() {
             eprintln!("  {b}");
         }
         assert!(bad.is_empty());
+    }
+}
+
+/// a2-big's two mismatches (`p#93572`/`p#93573`, `Tbl[:]` in A1 and R1C1): the round trip re-parses the printed
+/// `Tbl[[:]]`, where the frozen TS's `parseTableSpec` drops the column `:` (its separator marker is the same string).
+/// Excel reads the column (`tests/oracle/excel-structref.jsonl`, `tools/excel-structref.ps1`): the default parse;
+/// `ParseOptions::ts_table_colon` keeps the TS for the replays.
+#[test]
+fn a2_table_colon_column() {
+    let canon_of = |f: &str, ts: bool| -> String {
+        let mut ast = Ast::new();
+        let n = FormulaParser::new()
+            .parse(&mut ast, JsStr::Latin1(f.as_bytes()), &ParseOptions { ts_table_colon: ts, ..Default::default() })
+            .unwrap();
+        canon::node(&ast, n)
+    };
+    let tbl = |items: &str, cols: &str| format!("{{{cols}\"items\":[{items}],\"pos\":3,\"t\":\"table\",\"table\":\"Tbl\"}}");
+    // the captured records: `Tbl[:]` parses to the column `:` on both sides, prints `Tbl[[:]]`, which the TS re-reads
+    // as the whole data
+    for ts in [false, true] {
+        let mut ast = Ast::new();
+        let n = FormulaParser::new().parse(&mut ast, JsStr::Latin1(b"Tbl[:]"), &ParseOptions { ts_table_colon: ts, ..Default::default() });
+        let n = n.unwrap();
+        assert_eq!(canon::node(&ast, n), tbl("", "\"col1\":\":\","));
+        assert_eq!(print_formula(&ast, n, &PrintOptions::default()).as_js().to_string_lossy(), "Tbl[[:]]");
+    }
+    let this_row = "\"#This Row\"";
+    // [formula, Excel (default), TS]
+    let cases = [
+        ("Tbl[[:]]", tbl("", "\"col1\":\":\","), tbl("", "")),
+        ("Tbl[[#Data],[:]]", tbl("\"#Data\"", "\"col1\":\":\","), tbl("\"#Data\"", "")),
+        ("Tbl[[A]:[:]]", tbl("", "\"col1\":\"A\",\"col2\":\":\","), tbl("", "\"col1\":\"A\",")),
+        ("Tbl[[:]:[B]]", tbl("", "\"col1\":\":\",\"col2\":\"B\","), tbl("", "\"col1\":\"B\",")),
+        ("Tbl[@[:]]", tbl(this_row, "\"col1\":\":\","), tbl(this_row, "")),
+    ];
+    for (f, excel, ts) in &cases {
+        assert_eq!(&canon_of(f, false), excel, "{f} (Excel)");
+        assert_eq!(&canon_of(f, true), ts, "{f} (TS)");
+    }
+    // Excel's answers over a table A1:C4 with the headers A, `:`, B (data 1–9): one column `:` (2+5+8), two columns
+    let oracle = include_str!("oracle/excel-structref.jsonl");
+    for want in [
+        r#""in":"=COLUMNS(Tbl[[:]])","ok":true,"f":"=COLUMNS(Tbl[:])","f2":"=COLUMNS(Tbl[:])","v":1"#,
+        r#""in":"=SUM(Tbl[[:]])","ok":true,"f":"=SUM(Tbl[:])","f2":"=SUM(Tbl[:])","v":15"#,
+        r#""in":"=SUM(Tbl[[#Data],[:]])","ok":true,"f":"=SUM(Tbl[[#Data],[:]])","f2":"=SUM(Tbl[[#Data],[:]])","v":15"#,
+        r#""in":"=COLUMNS(Tbl[[A]:[:]])","ok":true,"f":"=COLUMNS(Tbl[[A]:[:]])","f2":"=COLUMNS(Tbl[[A]:[:]])","v":2"#,
+        r#""in":"=COLUMNS(Tbl[[:]:[B]])","ok":true,"f":"=COLUMNS(Tbl[[:]:[B]])","f2":"=COLUMNS(Tbl[[:]:[B]])","v":2"#,
+        r#""in":"=Tbl[@[:]]","at":"E3","ok":true,"f":"=Tbl[@[:]]","f2":"=Tbl[@[:]]","v":5"#,
+    ] {
+        assert!(oracle.contains(want), "oracle: {want}");
     }
 }

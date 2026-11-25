@@ -472,6 +472,30 @@ medians of 7, ns per formula):
 These are the first A2 records (the 10% regression rule starts from them). Wasm numbers come with the `sheet` suite of
 `tools/bench/speed` when the engine is wired into `uo-sheet.wasm`.
 
+### a2-big structured-reference fix (2026-11-25, Opus 5.5)
+
+The 2 a2-big mismatches left by stage 5b (`p#93572`, `p#93573`: `Tbl[:]` in A1 and in R1C1 with letters) were the
+round trip, not the parse: both sides read `Tbl[:]` as the column `:` and print it `Tbl[[:]]`; re-reading `Tbl[[:]]`,
+the frozen TS's `parseTableSpec` (`parse.ts:293`) drops the column. Its `groups()` pushes the string `':'` both for a
+separator and for a bracketed group whose text is `:`, and `addCols` skips every `':'` — so `Tbl[[:]]` becomes the
+table's data, `Tbl[[#Data],[:]]` its `#Data`, `Tbl[[A]:[:]]` column `A` alone, `Tbl[[:]:[B]]` column `B`, `Tbl[@[:]]`
+the whole row. The Rust (`Group::Colon` / `Group::Part`) already kept the two apart.
+
+**Excel** (365 pt-BR, build 20625; `tools/excel-structref.ps1` through `tools/parallel/word-lock.mjs`, its own invisible
+instance, results `tests/oracle/excel-structref.jsonl`): a table `Tbl` with the headers `A`, `:`, `B` over 1–9.
+`SUM(Tbl[[:]])` = 15 and `COLUMNS(…)` = 1 (the column `:`; Excel prints it back as `Tbl[:]`), `SUM(Tbl[[#Data],[:]])` = 15,
+`COLUMNS(Tbl[[A]:[:]])` = 2, `COLUMNS(Tbl[[:]:[B]])` = 2, `Tbl[@[:]]` on the 2nd data row = 5: Excel reads the column
+every time, as the Rust did. Also measured: `Tbl[:]` is accepted (the column `:`); `Tbl[@:]` is **refused** by Excel
+while the TS and the Rust read it as `[@[:]]` (left as is: a rejection rule the TS does not have, outside the 2 cases).
+
+**Fix**: the default parse stays Excel's; `ParseOptions::ts_table_colon` (off by default; `groups()` turns a bracketed
+`:` into a separator, as the TS) keeps the TS for the A2 replays — `tests/a2.rs` sets it on every parse of the
+captures. Regression test `a2_table_colon_column` (`tests/a2.rs`): `Tbl[:]` and its print, the five inputs above under
+both settings, and the Excel answers from the oracle file. Release `UO_A2_BIG=1`: **a2-big 687,774 facets equal, 0
+mismatches** (a2 CI, calc-tests CI/big equal as before). The engine, the session's entry and `eval.rs` parse with the
+default (Excel), which is the parse they had before (the Rust already read the column), so the other replays are
+unaffected.
+
 ## A3 — as built (2026-11-24, Opus)
 
 Code (`core/crates/uo-calc/src/engine/`): `mod.rs` (types, `Engine::new` = the TS constructor + `load` in FILE order,

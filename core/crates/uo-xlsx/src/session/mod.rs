@@ -260,6 +260,9 @@ pub struct Session {
     pub internal_errors: Vec<InternalError>,
     /// A multi-cell write in progress under the Excel rules (one calculation at its end).
     pub(crate) batch: Option<excel::CalcBatch>,
+    /// A clear in progress under Excel's rule (`SheetRules::ts_clear_refuses_arrays` off): its range, 1-based. A
+    /// multi-cell CSE array or data table that lies whole inside it is cleared instead of refused.
+    pub(crate) clear_scope: Option<Rect>,
 }
 
 impl std::fmt::Debug for Session {
@@ -311,6 +314,7 @@ impl Session {
             translator: std::cell::RefCell::new(uo_calc::i18n::Translator::new()),
             internal_errors: Vec::new(),
             batch: None,
+            clear_scope: None,
         };
         s.load()?;
         Ok(s)

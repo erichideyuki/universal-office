@@ -21,6 +21,9 @@
 #   wild   Find/Replace wildcards (* ? ~) over the texts of wild.json: Range.Replace (part/whole, match case off/on),
 #          Range.Find + FindNext, replacements with wildcard characters, typed cells (numbers, a date, formulas) searched
 #          in formulas and in values.
+#   cleararrays  clearing whole arrays: in/clear-arrays.xlsx (clear-arrays.json) cleared by a ribbon command through
+#          ExecuteMso (Clear All, Clear Contents, Clear Formats) over ranges that hold every array they touch whole
+#          (CSE, dynamic, data table; never part of one), read, undone (ExecuteMso Undo), read again.
 #   cycles circular references: which calculations (an edit elsewhere, Calculate, CalculateFull…) recompute a cycle,
 #          with iteration on (MaxIterations 1, 5, 100) and off.
 param(
@@ -63,14 +66,24 @@ function NewestRepairLog([datetime]$since) {
   return $null
 }
 
+Add-Type -Namespace UoOracle -Name Win -MemberDefinition '[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(System.IntPtr hWnd, out uint pid);'
+$before = @(Get-Process -Name EXCEL -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
 $xl = New-Object -ComObject Excel.Application
+$xlPid = [uint32]0
+[void][UoOracle.Win]::GetWindowThreadProcessId([IntPtr][int64]$xl.Hwnd, [ref]$xlPid)
+if ($before -contains [int]$xlPid) {
+  # an Excel that was running before (someone's own): never Quit or touch it
+  Emit ([ordered]@{ error = 'attached to an Excel that was already running'; pid = $xlPid })
+  [void][Runtime.InteropServices.Marshal]::ReleaseComObject($xl)
+  exit 2
+}
 $xl.Visible = $false
 $xl.DisplayAlerts = $false
 $xl.ScreenUpdating = $false
 $xl.EnableEvents = $false
 $xl.AutomationSecurity = 3
 $xl.AskToUpdateLinks = $false
-Emit ([ordered]@{ excel = [string]$xl.Version; build = [string]$xl.Build; lang = [int]$xl.LanguageSettings.LanguageID(2) })
+Emit ([ordered]@{ excel = [string]$xl.Version; build = [string]$xl.Build; lang = [int]$xl.LanguageSettings.LanguageID(2); pid = $xlPid })
 try {
   if ($Mode -eq 'files') {
     $cases = [IO.File]::ReadAllText((Join-Path $Dir 'cases.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -433,6 +446,48 @@ try {
       Emit ([ordered]@{ step = ('ClearAll ' + $a); op = $r; afterOp = $mid; undoList = $u0; undo = $ru; cell = (Obs $ws $a); C2 = (Obs $ws 'C2'); C6 = (Obs $ws 'C6') })
     }
     $wb.Close($false)
+  } elseif ($Mode -eq 'cleararrays') {
+    # Clearing whole arrays (record "Clearing whole arrays — Excel measured"): in/clear-arrays.xlsx (cases in
+    # clear-arrays.json) opened read-only for each step. `cleararrays`: a ribbon clear through ExecuteMso over a range that
+    # holds every array it touches whole (never part of one: Excel's modal "You can't change part of an array" would kill
+    # the COM process), the cells read, ExecuteMso Undo, the cells read again. A Fill Right (ExecuteMso) of B1:C2 —
+    # B1:B2 into the whole array C1:C2 — lost the Excel process ("RPC server unavailable", 2026-11-25): the step was
+    # removed, and Copy/Replace over an array were not tried after it.
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $spec = Get-Content -Raw -Encoding UTF8 -LiteralPath ([string](Join-Path $Dir 'clear-arrays.json')) | ConvertFrom-Json
+    $path = [string](Join-Path $Dir 'in\clear-arrays.xlsx')
+    function NumR($x) { if ($x -is [double]) { return $x.ToString('R', $inv) }; return (Val $x) }
+    function Obs($ws, [string]$a) {
+      $c = $ws.Range($a)
+      $v = $c.Value2
+      $ty = if ($null -eq $v) { 'empty' } elseif ($v -is [double]) { 'n' } elseif ($v -is [string]) { 's' } elseif ($v -is [bool]) { 'b' } elseif ($v -is [int]) { 'e' } else { [string]$v.GetType().Name }
+      $f2 = ''; try { $f2 = [string]$c.Formula2 } catch { $f2 = 'n/a' }
+      $sp = $false; try { $sp = [bool]$c.HasSpill } catch { }
+      $ca = ''; if ([bool]$c.HasArray) { $ca = [string]$c.CurrentArray.Address($false, $false) }
+      [ordered]@{ a = $a; ty = $ty; v = (NumR $v); f = [string]$c.Formula; f2 = $f2; nf = [string]$c.NumberFormat; arr = $ca; spill = $sp }
+    }
+    function ReadAll($ws) { $o = @(); foreach ($a in $spec.read) { $o += (Obs $ws ([string]$a)) }; return , $o }
+    function UndoTop() { $c = $xl.CommandBars.Item('Standard').FindControl([Type]::Missing, 128); $n = 0; $t = ''; try { $n = [int]$c.ListCount; if ($n -gt 0) { $t = [string]$c.List(1) } } catch { }; return [ordered]@{ enabled = [bool]$xl.CommandBars.GetEnabledMso('Undo'); steps = $n; top = $t } }
+    function Mso([string]$id) { try { $xl.CommandBars.ExecuteMso($id); return 'ok' } catch { return ('fail: ' + ($_.Exception.Message -replace '[\r\n\t]+', ' ')) } }
+    $wb = $xl.Workbooks.Open($path, 0, $true)
+    $ws = $wb.Worksheets.Item(1)
+    Emit ([ordered]@{ step = 'open'; cells = (ReadAll $ws) })
+    $wb.Close($false)
+    if ($Mode -eq 'cleararrays') {
+      foreach ($rng in $spec.ranges) {
+        foreach ($op in $spec.ops) {
+          $wb = $xl.Workbooks.Open($path, 0, $true)
+          $ws = $wb.Worksheets.Item(1)
+          [void]$ws.Range([string]$rng).Select()
+          $r = Mso ([string]$op)
+          $after = ReadAll $ws
+          $u0 = UndoTop
+          $ru = Mso 'Undo'
+          Emit ([ordered]@{ step = ([string]$op + ' ' + [string]$rng); op = $r; undoList = $u0; after = $after; undo = $ru; cells = (ReadAll $ws) })
+          $wb.Close($false)
+        }
+      }
+    }
   } elseif ($Mode -eq 'undo') {
     $o = [ordered]@{ }
     $o.registryUndoHistory = $null

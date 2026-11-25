@@ -1192,7 +1192,10 @@ impl Session {
             ClearKind::All => "clearAll",
         };
         let cells2 = cells.clone();
+        // Excel (measured, `cleararrays`): a CSE array or data table lying whole inside the range is cleared with it
+        let scope = (!self.opts.rules.ts_clear_refuses_arrays && what != ClearKind::Formats).then_some(r);
         self.record(label, &cells, what != ClearKind::Contents && whole, |s| {
+            s.clear_scope = scope;
             for &(col, row) in &cells2 {
                 if what != ClearKind::Formats {
                     s.set_cell_value(col, row, &[]);
@@ -1202,6 +1205,7 @@ impl Session {
                     s.drop_if_empty(vi, col, row);
                 }
             }
+            s.clear_scope = None;
             if what != ClearKind::Contents && whole {
                 s.set_line_styles(vi, &StyleOp::Zero, &mut HashMap::new());
             }
