@@ -99,8 +99,14 @@ struct TableFont {
     desc: FontDesc,
     /// The GDI corrections decoded: (code point, px), sorted.
     fixes: Box<[(u32, u8)]>,
-    /// Measured advances of ASCII (−1 = not measured).
+    /// Advances of ASCII (−1 = not measured): the GDI corrections first (they win over a measurement), then what the
+    /// shell measured; one load per character (stage 5b: the corrections were a binary search per character).
     ascii: [i16; 128],
+    /// The ASCII code points [`Self::ascii`] holds a GDI correction for (bit per code point): never overwritten.
+    ascii_fixed: u128,
+    /// Excel's (ascent, descent) of the font (`xl_ascent_descent`) when its family has a descent table: a pure
+    /// function of the metric family, size and weight, computed once.
+    xl_box: Option<(i32, i32)>,
     other: HashMap<u32, i32>,
     strings: HashMap<Vec<u16>, i32>,
     /// `'Hg'` box (ascent, descent) rounded, when the shell gave it.
@@ -234,7 +240,27 @@ impl MeasureTable {
             ppem,
             metric: metric.into(),
         };
-        self.fonts.push(TableFont { desc, fixes, ascii: [-1; 128], other: HashMap::new(), strings: HashMap::new(), hg_box: None });
+        let mut ascii = [-1i16; 128];
+        let mut ascii_fixed = 0u128;
+        for &(c, w) in fixes.iter() {
+            if let Some(slot) = ascii.get_mut(c as usize) {
+                *slot = i16::from(w);
+                ascii_fixed |= 1u128 << c;
+            }
+        }
+        let size = desc.size_pt * desc.zoom;
+        let xl_box =
+            row_descent_px(Some(&desc.metric), size, desc.bold).map(|d| (excel_row_px(Some(&desc.metric), size, desc.bold) - d, d));
+        self.fonts.push(TableFont {
+            desc,
+            fixes,
+            ascii,
+            ascii_fixed,
+            xl_box,
+            other: HashMap::new(),
+            strings: HashMap::new(),
+            hg_box: None,
+        });
         FontId(u32::try_from(self.fonts.len() - 1).unwrap_or(0))
     }
 
@@ -254,7 +280,10 @@ impl MeasureTable {
     pub fn provide_advance(&mut self, id: FontId, cp: u32, px: i32) {
         let Some(f) = self.fonts.get_mut(id.0 as usize) else { return };
         if cp < 128 {
-            f.ascii[cp as usize] = i16::try_from(px).unwrap_or(i16::MAX);
+            // a GDI correction wins over a measurement (`adv` looks the corrections up first)
+            if f.ascii_fixed & (1u128 << cp) == 0 {
+                f.ascii[cp as usize] = i16::try_from(px).unwrap_or(i16::MAX);
+            }
         } else if f.other.len() < MAX_CHARS_PER_FONT {
             f.other.insert(cp, px);
         }
@@ -400,9 +429,8 @@ impl CellFont<'_> {
     #[must_use]
     pub fn xl_ascent_descent(&self) -> (i32, i32) {
         let Some(f) = self.font() else { return (0, 0) };
-        let size = f.desc.size_pt * f.desc.zoom;
-        match row_descent_px(Some(&f.desc.metric), size, f.desc.bold) {
-            Some(d) => (excel_row_px(Some(&f.desc.metric), size, f.desc.bold) - d, d),
+        match f.xl_box {
+            Some(b) => b,
             None => {
                 let (a, d) = self.hg_box();
                 (a + 1, d + 2)
@@ -418,16 +446,19 @@ impl FontMetrics for CellFont<'_> {
 
     fn adv(&self, cp: u32) -> i32 {
         let Some(f) = self.font() else { return 0 };
-        if let Ok(i) = f.fixes.binary_search_by_key(&cp, |&(c, _)| c) {
-            return f.fixes.get(i).map_or(0, |&(_, w)| i32::from(w));
-        }
         if cp < 128 {
+            // the GDI correction or the measurement, merged in one table
             let w = f.ascii.get(cp as usize).copied().unwrap_or(-1);
             if w >= 0 {
                 return i32::from(w);
             }
-        } else if let Some(&w) = f.other.get(&cp) {
-            return w;
+        } else {
+            if let Ok(i) = f.fixes.binary_search_by_key(&cp, |&(c, _)| c) {
+                return f.fixes.get(i).map_or(0, |&(_, w)| i32::from(w));
+            }
+            if let Some(&w) = f.other.get(&cp) {
+                return w;
+            }
         }
         self.table.ask_char(self.id.0, cp);
         0

@@ -18,7 +18,7 @@ use std::borrow::Cow;
 use std::hint::black_box;
 
 use uo_alloc::{assert_flat, measure, soak};
-use uo_jsnum::{conv, math, object, parse, text};
+use uo_jsnum::{conv, format, math, object, parse, text};
 
 /// Runs `$call` under `measure` with its output black-boxed; asserts 0 bytes allocated and no peak.
 macro_rules! zero {
@@ -461,4 +461,24 @@ fn m2_soak_hostile_short() {
 #[ignore = "1,000 iterations over 8 hostile strings of 64 KB: cargo test -p uo-jsnum --release -- --ignored m2_soak_hostile_1000"]
 fn m2_soak_hostile_1000() {
     soak_hostile(1000, 65_536);
+}
+
+/// Stage 5b: the buffer forms of the number → text functions allocate nothing once the buffer has the room.
+#[test]
+fn m1_stage5b_buffer_forms_allocate_nothing() {
+    uo_jsnum::clear_caches();
+    let mut s = String::with_capacity(256);
+    let mut d = [0u8; 100];
+    for &x in &GRID {
+        for p in [1u32, 15, 21, 100] {
+            s.clear();
+            zero!("format::to_precision_into", format::to_precision_into(black_box(x), p, &mut s).is_ok());
+            s.clear();
+            zero!("format::to_exponential_into", format::to_exponential_into(black_box(x), p, &mut s).is_ok());
+            zero!("format::precision_digits", format::precision_digits(black_box(x), p, &mut d));
+        }
+        s.clear();
+        zero!("format::to_js_string_into", format::to_js_string_into(black_box(x), &mut s));
+        zero!("format::with_js_str", format::with_js_str(black_box(x), str::len));
+    }
 }

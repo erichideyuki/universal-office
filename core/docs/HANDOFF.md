@@ -109,8 +109,14 @@ Excel-rules run (12/12).
 **Still the maintainer's**: push of `rust-core` (the data-grid uses `784b3031`/`842f5b2d`); real Safari; the SH4
 full-recalc redesign for chain/shared.
 
-**Next (not started)**: the SH5 open items above; numfmt/number→text without per-call allocation (text-ts 1.06×);
-ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance tables (giant-200k frame budgets); fuzz runs
+- **Stage 5b** (`uo-calc.md` "Stage 5b — formatting without allocation"): `uo-numfmt` `FormatBuf`/`Format` (`_into`),
+  `uo-jsnum` `_into` formatters, viewer measurement memoized. Rust/Excel: text-ts 0.78, text-fn 0.89, volatile 0.99;
+  giant-200k emission 1.014 → 0.558 ms, 58.5 KB → 5.4 KB allocated/frame; its message (50,978 B) still misses the
+  48 KiB budget by 3.7 % (needs a per-font advance table = codec change). Found: a2-big (regenerated captures) has 2
+  pre-existing mismatches in a structured-reference parse (`Tbl[…]`), same at HEAD — open.
+
+**Next (not started)**: the SH5 open items above; the a2-big `Tbl[…]` parse mismatches;
+ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.
 
 ## Update 2026-11-24 — Sheet task 0 (preconditions of `slides-sheet-port-plan.md` §0 for tracks A and C)

@@ -32,9 +32,10 @@ pub struct PassCache {
     gathers: HashMap<Area, Walk>,
     /// Gathers are not kept nor answered (Excel's frozen circular references: a read must see the frozen set).
     pub(crate) gathers_off: bool,
-    /// TEXT's last format code and its canonical translation (stage 5: a column of TEXT with one code translates it
-    /// once per pass; the translation is a pure function of the code and the engine's locale).
-    text_format: Option<(Vec<u16>, Option<Vec<u16>>)>,
+    /// TEXT's last format code and its canonical translation, parsed by the number-format engine (stage 5: a column
+    /// of TEXT with one code translates it once per pass; stage 5b: and parses it once — the translation is a pure
+    /// function of the code and the engine's locale). `None` = the code does not translate (`#VALUE!`).
+    text_format: Option<(Vec<u16>, Option<uo_numfmt::Format>)>,
 }
 
 impl Default for PassCache {
@@ -100,25 +101,24 @@ impl PassCache {
         }
     }
 
-    /// The translation kept for a TEXT format code, taken out (`None` = not this code).
-    pub(crate) fn take_text_format(&mut self, code: &[u16]) -> Option<Option<Vec<u16>>> {
-        match self.text_format.take() {
-            Some((c, t)) if c == code => {
-                self.text_format = Some((c, None));
-                Some(t)
-            }
-            other => {
-                self.text_format = other;
-                None
-            }
+    /// The parsed translation kept for a TEXT format code (`None` = not this code; `Some(None)` = it does not
+    /// translate). A shared handle: no allocation.
+    pub(crate) fn text_format(&self, code: &[u16]) -> Option<Option<uo_numfmt::Format>> {
+        match &self.text_format {
+            Some((c, f)) if c == code => Some(f.clone()),
+            _ => None,
         }
     }
 
-    /// Keeps the translation of a TEXT format code (after [`PassCache::take_text_format`]).
-    pub(crate) fn put_text_format(&mut self, code: &[u16], canon: Option<Vec<u16>>) {
+    /// Keeps the parsed translation of a TEXT format code (the previous code's vector is reused).
+    pub(crate) fn put_text_format(&mut self, code: &[u16], fmt: Option<uo_numfmt::Format>) {
         match &mut self.text_format {
-            Some((c, t)) if c == code => *t = canon,
-            slot => *slot = Some((code.to_vec(), canon)),
+            Some((c, f)) => {
+                c.clear();
+                c.extend_from_slice(code);
+                *f = fmt;
+            }
+            slot => *slot = Some((code.to_vec(), fmt)),
         }
     }
 

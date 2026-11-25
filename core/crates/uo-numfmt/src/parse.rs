@@ -3,7 +3,7 @@
 
 use std::cell::RefCell;
 use std::collections::HashMap;
-use std::rc::Rc;
+use std::sync::Arc;
 
 use uo_jsnum::parse::{parse_float, parse_int, parse_int_utf16, to_number};
 use uo_jsnum::text::is_js_space_unit;
@@ -133,7 +133,7 @@ pub(crate) const CACHE_MAX_CODE_UNITS: usize = 4096;
 pub(crate) const CACHE_MAX_ENTRIES: usize = 2000;
 
 thread_local! {
-    static CACHE: RefCell<HashMap<U, Rc<Parsed>>> = RefCell::new(HashMap::new());
+    static CACHE: RefCell<HashMap<U, Arc<Parsed>>> = RefCell::new(HashMap::new());
 }
 
 /// Empties the parse cache of the calling thread.
@@ -183,7 +183,7 @@ fn split_sections(code: &[u16]) -> Vec<U> {
     out
 }
 
-pub(crate) fn parse(code: &[u16]) -> Rc<Parsed> {
+pub(crate) fn parse(code: &[u16]) -> Arc<Parsed> {
     if let Some(p) = CACHE.with(|c| c.try_borrow().ok().and_then(|c| c.get(code).cloned())) {
         return p;
     }
@@ -199,14 +199,14 @@ pub(crate) fn parse(code: &[u16]) -> Rc<Parsed> {
         nums = (0..secs.len()).filter(|&i| i != ti).collect();
     }
     let has_cond = nums.iter().any(|&i| secs.get(i).is_some_and(|s| s.cond.is_some()));
-    let p = Rc::new(Parsed { secs, text, nums, has_cond });
+    let p = Arc::new(Parsed { secs, text, nums, has_cond });
     if code.len() <= CACHE_MAX_CODE_UNITS {
         CACHE.with(|c| {
             if let Ok(mut c) = c.try_borrow_mut() {
                 if c.len() > CACHE_MAX_ENTRIES {
                     *c = HashMap::new();
                 }
-                c.insert(code.to_vec(), Rc::clone(&p));
+                c.insert(code.to_vec(), Arc::clone(&p));
             }
         });
     }

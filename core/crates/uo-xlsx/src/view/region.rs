@@ -8,8 +8,8 @@ use uo_jsnum::math::{max, round};
 use uo_render::slides::{Align, Baseline, FillRule, PathOp, SItem};
 
 use super::chrome::{
-    COL_HEADER_BG, CORNER_BG, GRID_LINE, HEADER_H, HEADER_LINE, HEADER_W, ROW_HEADER_BG, TEXT, col_letters, emit_bar,
-    emit_comment_indicator, emit_diagonals, emit_fill, emit_filter_arrow, emit_icon, emit_spill_border, emit_table_handle, mix, rgba,
+    COL_HEADER_BG, CORNER_BG, GRID_LINE, HEADER_H, HEADER_LINE, HEADER_W, ROW_HEADER_BG, TEXT, emit_bar, emit_comment_indicator,
+    emit_diagonals, emit_fill, emit_filter_arrow, emit_icon, emit_spill_border, emit_table_handle, mix, rgba,
 };
 use super::out::Out;
 use super::text::{Fnt, TextArgs, TextScratch, Underline, paint_cell_text, paint_error_mark};
@@ -21,7 +21,7 @@ use crate::grid::style::{HAlign, StyleTable};
 use crate::grid::text::CellText;
 use crate::grid::{
     CellCtx, CellPaint, CellView, CfPaint, FontEnv, FormulaLang, Geometry, Laid, MeasureTable, MergeHit, PaintBook, PaintFrame,
-    PaintInputs, PxEdges, SheetGrid, SheetPaint, cell_xf_index, display_text, excel_row_px, layout_cell_final, text_input,
+    PaintInputs, PxEdges, SheetGrid, SheetPaint, cell_xf_index, excel_row_px, layout_cell_final, text_input,
 };
 use crate::read::model::Worksheet;
 
@@ -39,6 +39,15 @@ pub struct Dc {
     outside: bool,
 }
 
+/// The buffers of [`has_content`]: the cell's text units and its display text with the formatting buffers (stage 5b:
+/// no allocation per neighbour).
+#[derive(Default)]
+pub(super) struct HasScratch {
+    units: Vec<u16>,
+    text: Vec<u16>,
+    fmt: uo_numfmt::FormatBuf,
+}
+
 /// Reused buffers of a region.
 #[derive(Default)]
 pub struct RegionScratch {
@@ -50,8 +59,10 @@ pub struct RegionScratch {
     units: Vec<u16>,
     ct: CellText,
     cross_drawn: Vec<(u32, u32)>,
-    /// the text of a neighbour tested for content (overflow, centre across)
-    pub(super) has: Vec<u16>,
+    /// the buffers of a neighbour tested for content (overflow, centre across)
+    pub(super) has: HasScratch,
+    /// the grid lines' path
+    ops: Vec<PathOp>,
 }
 
 /// Everything the emission reads, borrowed field by field.
@@ -306,7 +317,9 @@ fn paint_region(
         g.o.line_width(1.0);
         g.o.begin_path();
         let pt = |x: f64, y: f64| uo_render::slides::Pair { x, y };
-        let mut ops: Vec<PathOp> = Vec::with_capacity((n_c + n_r) * 2);
+        let mut ops = std::mem::take(&mut g.cells.ops);
+        ops.clear();
+        ops.reserve((n_c + n_r) * 2);
         for col in first_col..=last_col + 1 {
             let gx = round(g.cells.xe.get((col - 1 - c0) as usize).copied().unwrap_or(0.0) - sx) + 0.5;
             ops.push(PathOp::MoveTo(pt(gx, y)));
@@ -318,6 +331,7 @@ fn paint_region(
             ops.push(PathOp::LineTo(pt(x + w, gy)));
         }
         g.o.path(&ops);
+        g.cells.ops = ops;
         g.o.stroke();
     }
 
@@ -820,14 +834,15 @@ fn has_content(
     ix: SheetIx,
     col: u32,
     row: u32,
-    scratch: &mut Vec<u16>,
+    scratch: &mut HasScratch,
 ) -> bool {
     if !grid.merges.is_empty() && grid.merges.merge_at(col, row).is_some() {
         return true;
     }
     let Some(cell) = store.get(ix, row - 1, col - 1) else { return false };
     let xf = styles.xf(cell_xf_index(store, ix, row - 1, col - 1, cell));
-    match text_input(store, ix, row - 1, col - 1, cell, &xf.code16, &ctx, scratch) {
+    let HasScratch { units, text, fmt } = scratch;
+    match text_input(store, ix, row - 1, col - 1, cell, &xf.code16, &ctx, units) {
         // the common cases without building the text (C4b: the overflow tests of a frame allocated per neighbour): a number
         // in General is empty only as a hidden zero, a text without a format only when empty
         crate::grid::CellRead::Input(inp)
@@ -840,7 +855,11 @@ fn has_content(
         {
             !inp.str.is_empty()
         }
-        crate::grid::CellRead::Input(inp) => !display_text(&inp).is_empty(),
+        crate::grid::CellRead::Input(inp) => {
+            text.clear();
+            crate::grid::display_text_into(&inp, fmt, text);
+            !text.is_empty()
+        }
         _ => {
             let _ = ws;
             false
@@ -866,7 +885,7 @@ pub(super) fn overflow_extent(
     row: u32,
     dir: i32,
     need: f64,
-    scratch: &mut Vec<u16>,
+    scratch: &mut HasScratch,
 ) -> f64 {
     let max_col = grid.max_col;
     let mut ext = 0.0;
@@ -891,7 +910,7 @@ pub(super) fn overflow_extent(
 }
 
 /// `centerAcrossExtent`.
-fn center_across_extent(g: &Rg<'_>, col: u32, row: u32, scratch: &mut Vec<u16>) -> f64 {
+fn center_across_extent(g: &Rg<'_>, col: u32, row: u32, scratch: &mut HasScratch) -> f64 {
     let max_col = g.grid.max_col;
     let mut ext = 0.0;
     let mut c = col + 1;
@@ -1007,7 +1026,8 @@ fn paint_headers(g: &mut Rg<'_>, p: &ViewParams, w_all: f64, h_all: f64, fw: f64
                 g.o.fill_rect(left, HEADER_H - 2.0, w, 2.0);
             }
             g.o.fill_style_sym(if in_range { s_fg_sel } else { s_muted });
-            fill_text(&mut g.o, &col_letters(c), left + w / 2.0, HEADER_H / 2.0);
+            let mut lb = [0u16; 8];
+            fill_text(&mut g.o, super::chrome::col_letters_in(c, &mut lb), left + w / 2.0, HEADER_H / 2.0);
         }
         g.o.restore();
     };
@@ -1034,8 +1054,8 @@ fn paint_headers(g: &mut Rg<'_>, p: &ViewParams, w_all: f64, h_all: f64, fw: f64
                 g.o.fill_rect(HEADER_W - 2.0, top, 2.0, h);
             }
             g.o.fill_style_sym(if in_range { s_fg_sel } else { s_muted });
-            let digits: Vec<u16> = r.to_string().encode_utf16().collect();
-            fill_text(&mut g.o, &digits, HEADER_W / 2.0, top + h / 2.0);
+            let mut db = [0u16; 10];
+            fill_text(&mut g.o, super::chrome::row_digits_in(r, &mut db), HEADER_W / 2.0, top + h / 2.0);
         }
         g.o.restore();
     };

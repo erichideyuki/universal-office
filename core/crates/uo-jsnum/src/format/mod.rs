@@ -55,6 +55,21 @@ pub fn to_js_string(x: f64) -> String {
     buffer.format(x).to_owned()
 }
 
+/// [`to_js_string`] appended to `out` (no allocation once `out` has the room).
+pub fn to_js_string_into(x: f64, out: &mut String) {
+    with_js_str(x, |s| out.push_str(s));
+}
+
+/// [`to_js_string`] handed to `f` as a `&str` built on the stack (never allocates).
+pub fn with_js_str<R>(x: f64, f: impl FnOnce(&str) -> R) -> R {
+    if let Some(n) = small_integer(x) {
+        let mut digits = [0u8; 20];
+        return f(integer_text(n, &mut digits));
+    }
+    let mut buffer = ryu_js::Buffer::new();
+    f(buffer.format(x))
+}
+
 /// The integer fast path of `Number::toString` (wave 6, L: the layout keys its glyph runs by their
 /// numbers, mostly integral): an integral `x` with `|x| < 2^53` prints as its decimal digits — every
 /// integer there is a double, its neighbours are at most 1 away, so the shortest round-trip digits
@@ -156,7 +171,11 @@ impl Text {
 
     /// The text built (ASCII only).
     fn finish(&self) -> String {
-        core::str::from_utf8(self.as_bytes()).unwrap_or("").to_owned()
+        self.as_str().to_owned()
+    }
+
+    fn as_str(&self) -> &str {
+        core::str::from_utf8(self.as_bytes()).unwrap_or("")
     }
 }
 
@@ -168,10 +187,14 @@ fn part(bytes: &[u8], from: i32, n: i32) -> &[u8] {
 
 /// `NaN` and the infinities, which the three methods answer before looking at the digits.
 fn non_finite(x: f64) -> Option<String> {
+    non_finite_str(x).map(str::to_owned)
+}
+
+fn non_finite_str(x: f64) -> Option<&'static str> {
     if x.is_nan() {
-        Some("NaN".to_owned())
+        Some("NaN")
     } else if x.is_infinite() {
-        Some(if x < 0.0 { "-Infinity" } else { "Infinity" }.to_owned())
+        Some(if x < 0.0 { "-Infinity" } else { "Infinity" })
     } else {
         None
     }
@@ -272,6 +295,25 @@ pub fn to_exponential(x: f64, digits: u32) -> Result<String, RangeError> {
     if let Some(text) = non_finite(x) {
         return Ok(text);
     }
+    let mut builder = Text::new();
+    exponential_text(x, digits, &mut builder)?;
+    Ok(builder.finish())
+}
+
+/// [`to_exponential`] appended to `out` (no allocation once `out` has the room; on a `RangeError` nothing is
+/// written).
+pub fn to_exponential_into(x: f64, digits: u32, out: &mut String) -> Result<(), RangeError> {
+    if let Some(text) = non_finite_str(x) {
+        out.push_str(text);
+        return Ok(());
+    }
+    let mut builder = Text::new();
+    exponential_text(x, digits, &mut builder)?;
+    out.push_str(builder.as_str());
+    Ok(())
+}
+
+fn exponential_text(x: f64, digits: u32, builder: &mut Text) -> Result<(), RangeError> {
     if digits > MAX_FRACTION_DIGITS {
         return Err(RangeError);
     }
@@ -291,9 +333,8 @@ pub fn to_exponential(x: f64, digits: u32) -> Result<String, RangeError> {
     let decimal_rep = digits.buffer.digits(digits.length);
 
     let exponent = digits.point - 1;
-    let mut builder = Text::new();
-    create_exponential_representation(decimal_rep, exponent, negative, f + 1, &mut builder);
-    Ok(builder.finish())
+    create_exponential_representation(decimal_rep, exponent, negative, f + 1, builder);
+    Ok(())
 }
 
 /// `x.toPrecision(precision)` (`DoubleToPrecisionStringView`). `NaN` and the infinities are
@@ -303,6 +344,45 @@ pub fn to_precision(x: f64, precision: u32) -> Result<String, RangeError> {
     if let Some(text) = non_finite(x) {
         return Ok(text);
     }
+    let mut builder = Text::new();
+    precision_text(x, precision, &mut builder)?;
+    Ok(builder.finish())
+}
+
+/// [`to_precision`] appended to `out` (no allocation once `out` has the room; on a `RangeError` nothing is
+/// written).
+pub fn to_precision_into(x: f64, precision: u32, out: &mut String) -> Result<(), RangeError> {
+    if let Some(text) = non_finite_str(x) {
+        out.push_str(text);
+        return Ok(());
+    }
+    let mut builder = Text::new();
+    precision_text(x, precision, &mut builder)?;
+    out.push_str(builder.as_str());
+    Ok(())
+}
+
+/// The significant digits `x.toPrecision(precision)` prints, without the text around them: the digits of `|x|`
+/// (ASCII, padded with zeros to `precision`) are written to the start of `out` and the decimal point position is
+/// returned (`|x| = 0.d1d2… × 10^point`). `None` for NaN, the infinities and a `precision` outside 1..=100. The same
+/// digits as `toPrecision(precision)` and `toExponential(precision - 1)` (one `DoubleToAscii` call); never
+/// allocates.
+pub fn precision_digits(x: f64, precision: u32, out: &mut [u8; 100]) -> Option<i32> {
+    if !x.is_finite() || !(1..=MAX_FRACTION_DIGITS).contains(&precision) {
+        return None;
+    }
+    let p = precision as usize;
+    let digits = dtoa::double_to_ascii(x.abs(), Mode::Precision, precision as i32);
+    let rep = digits.buffer.digits(digits.length);
+    out.fill(b'0');
+    let n = rep.len().min(p);
+    if let (Some(dst), Some(src)) = (out.get_mut(..n), rep.get(..n)) {
+        dst.copy_from_slice(src);
+    }
+    Some(digits.point)
+}
+
+fn precision_text(x: f64, precision: u32, builder: &mut Text) -> Result<(), RangeError> {
     if !(1..=MAX_FRACTION_DIGITS).contains(&precision) {
         return Err(RangeError);
     }
@@ -323,9 +403,8 @@ pub fn to_precision(x: f64, precision: u32) -> Result<String, RangeError> {
 
     let exponent = decimal_point - 1;
 
-    let mut builder = Text::new();
     if exponent < -6 || exponent >= p {
-        create_exponential_representation(decimal_rep, exponent, negative, p, &mut builder);
+        create_exponential_representation(decimal_rep, exponent, negative, p, builder);
     } else {
         // Use fixed notation.
         if negative {
@@ -352,5 +431,5 @@ pub fn to_precision(x: f64, precision: u32) -> Result<String, RangeError> {
             }
         }
     }
-    Ok(builder.finish())
+    Ok(())
 }

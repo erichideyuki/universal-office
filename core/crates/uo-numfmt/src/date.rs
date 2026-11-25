@@ -2,15 +2,15 @@
 //! reads through `Date`. Every `Date` use of the TS is UTC (`Date.UTC`, `getUTC*`): the host time
 //! zone never matters, so there is no time-zone input.
 
-use uo_jsnum::format::{to_js_string, to_precision};
+use uo_jsnum::format::{to_precision_into, with_js_str};
 use uo_jsnum::math;
 use uo_jsnum::parse::to_number;
 use uo_text::case::{to_lowercase, to_uppercase};
 
-use crate::digits::decimal_digits;
-use crate::emit::{FmtPart, push_decor};
+use crate::digits::{Digits, decimal_digits_into};
+use crate::emit::{Sink, push_decor};
 use crate::locale::{FormatLocale, lang_names, pt_br};
-use crate::parse::{Section, Tok, U, parse_section, u};
+use crate::parse::{Section, Tok, parse_section, u};
 
 /// Last valid serial of Excel (31/12/9999).
 const MAX_SERIAL: f64 = 2_958_465.0;
@@ -165,17 +165,36 @@ fn is_hms(c: u8) -> bool {
     matches!(c, b'h' | b'm' | b's')
 }
 
-/// `String(v).padStart(n, '0')`
-fn pad(v: f64, n: usize) -> String {
-    format!("{:0>n$}", to_js_string(v))
+/// Scratch of [`emit_date`].
+#[derive(Clone, Debug, Default)]
+pub(crate) struct DateScratch {
+    d: Digits,
+    txt: String,
 }
 
-fn text(s: &str) -> FmtPart {
-    FmtPart::Text(u(s))
+/// The first code unit of `s`, lower- or upper-cased (the TS `s[0].toLowerCase()`); nothing for an empty name.
+fn put_first_cased(s: &str, lower: bool, out: &mut Sink<'_>) {
+    let Some(first) = s.encode_utf16().next() else { return };
+    match u8::try_from(first) {
+        Ok(b) if b.is_ascii() => out.byte(if lower { b.to_ascii_lowercase() } else { b.to_ascii_uppercase() }),
+        _ => {
+            let one = [first];
+            let cased = if lower { to_lowercase(&one) } else { to_uppercase(&one) };
+            out.units(&cased);
+        }
+    }
 }
 
-/// `None` = out of range (negative date or beyond 9999) -> "####".
-pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date1904: bool, neg: bool) -> Option<Vec<FmtPart>> {
+/// `false` = out of range (negative date or beyond 9999) -> "####".
+pub(crate) fn emit_date(
+    sec0: &Section,
+    serial: f64,
+    loc0: &FormatLocale,
+    date1904: bool,
+    neg: bool,
+    out: &mut Sink<'_>,
+    scr: &mut DateScratch,
+) -> bool {
     let replaced;
     let mut sec = sec0;
     if sec0.lcid == Some(0xf800) || sec0.lcid == Some(0xf400) {
@@ -192,12 +211,13 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
     }
     let loc = locale_for(sec.lcid, loc0);
     // Elapsed time (measured in Excel): see numfmt.ts for the rules
-    let els: Vec<(usize, u8, usize)> =
-        sec.toks.iter().enumerate().filter_map(|(i, t)| if let Tok::El { c, n } = t { Some((i, *c, *n)) } else { None }).collect();
+    let mut els = sec.toks.iter().enumerate().filter_map(|(i, t)| if let Tok::El { c, .. } = t { Some((i, *c)) } else { None });
+    let first_el = els.next();
+    let more_els = els.next().is_some();
     let mut un: Option<u8> = None;
-    if let Some(&(at, c0, _)) = els.first() {
-        if els.len() > 1 {
-            return None;
+    if let Some((at, c0)) = first_el {
+        if more_els {
+            return false;
         }
         let mut uu = c0;
         for t in &sec.toks {
@@ -211,7 +231,7 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
         un = Some(uu);
         // common h or common part of the unit itself before the bracket -> invalid
         if sec.toks.iter().take(at).any(|t| matches!(t, Tok::Dt { c, .. } if *c == b'h' || *c == uu)) {
-            return None;
+            return false;
         }
     }
     if neg {
@@ -225,12 +245,12 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
                 })
             });
             if !ok {
-                return None;
+                return false;
             }
         }
-        let mut r = emit_date(sec0, serial, loc0, date1904, false)?;
-        r.insert(0, text("-"));
-        return Some(r);
+        // the "-" first: an out-of-range result discards every part anyway
+        out.byte(b'-');
+        return emit_date(sec0, serial, loc0, date1904, false, out, scr);
     }
     // precision: requested fraction of a second (.0/.00/.000) or whole second
     let mut sub = 0usize;
@@ -241,12 +261,12 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
     }
     let unit = math::pow(10.0, sub as f64);
     // round the serial to the second (or the requested fraction) over 15 significant digits
-    let (ticks_int, _) = decimal_digits(serial * 86_400.0 * unit, 0);
-    let ticks = to_number(if ticks_int.is_empty() { "0" } else { &ticks_int });
+    decimal_digits_into(serial * 86_400.0 * unit, 0, &mut scr.d.int, &mut scr.d.frac);
+    let ticks = to_number(if scr.d.int.is_empty() { "0" } else { std::str::from_utf8(&scr.d.int).unwrap_or("") });
     let day_n = math::floor(ticks / (86_400.0 * unit));
     let sod_ticks = ticks - day_n * 86_400.0 * unit;
     if day_n > MAX_SERIAL + if date1904 { -1462.0 } else { 0.0 } || serial < 0.0 {
-        return None;
+        return false;
     }
     // calendar (the 1900 bug: 60 = 29/02/1900; serial 0 = 00/01/1900)
     let dn = i64::from(uo_jsnum::conv::to_int32(day_n)); // 0 <= day_n <= MAX_SERIAL here
@@ -275,7 +295,11 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
     let total_sec = math::floor(ticks / unit);
     // register of the elapsed time: the value, or the remainder of the seconds rounding
     let mut from_value = true;
-    let secs15 = to_precision(serial * 86_400.0 * unit, 15).map_or(f64::NAN, |s| to_number(&s));
+    scr.txt.clear();
+    let secs15 = match to_precision_into(serial * 86_400.0 * unit, 15, &mut scr.txt) {
+        Ok(()) => to_number(&scr.txt),
+        Err(_) => f64::NAN,
+    };
     let rest = (secs15 + 0.5) % if sub > 0 { unit } else { 60.0 };
     let elapsed = |from_value: bool, c: u8| -> f64 {
         if from_value {
@@ -294,14 +318,14 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
         )
     };
     let (yrf, mof, dayf) = (yr as f64, mo as f64, day as f64);
-    let mut out: Vec<FmtPart> = Vec::new();
     for t0 in &sec.toks {
-        let mut t = t0.clone();
+        let common;
+        let mut t = t0;
         if let Some(uu) = un
-            && let Tok::Dt { c, n } | Tok::El { c, n } = &t
+            && let Tok::Dt { c, n } | Tok::El { c, n } = t0
             && is_hms(*c)
         {
-            let (c, n, is_el) = (*c, *n, matches!(t, Tok::El { .. }));
+            let (c, n, is_el) = (*c, *n, matches!(t0, Tok::El { .. }));
             if c == uu {
                 let width = if is_el {
                     n
@@ -310,66 +334,79 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
                 } else {
                     1
                 };
-                out.push(text(&pad(elapsed(from_value, uu), width)));
+                out.padded(elapsed(from_value, uu), width);
                 continue;
             }
             if is_el {
-                t = Tok::Dt { c, n }; // bracket of a smaller unit = common part
+                common = Tok::Dt { c, n }; // bracket of a smaller unit = common part
+                t = &common;
             }
         }
         if matches!(t, Tok::Dt { .. } | Tok::Subsec(_) | Tok::AmPm { .. }) {
             from_value = false;
         }
-        match &t {
+        match t {
             Tok::Dt { c, n } => {
                 let n = *n;
                 match *c {
-                    b'y' => out.push(text(&if n <= 2 { pad(yrf % 100.0, 2) } else { to_js_string(yrf) })),
-                    b'e' => out.push(text(&to_js_string(yrf))),
+                    b'y' => {
+                        if n <= 2 {
+                            out.padded(yrf % 100.0, 2);
+                        } else {
+                            out.padded(yrf, 0);
+                        }
+                    }
+                    b'e' => out.padded(yrf, 0),
                     b'g' => {} // era (Gregorian calendar: empty)
-                    b'b' => out.push(text(&if n <= 2 { pad((yrf + 543.0) % 100.0, 2) } else { to_js_string(yrf + 543.0) })),
+                    b'b' => {
+                        if n <= 2 {
+                            out.padded((yrf + 543.0) % 100.0, 2);
+                        } else {
+                            out.padded(yrf + 543.0, 0);
+                        }
+                    }
                     b'M' => {
                         let mi = usize::try_from(mo).unwrap_or(0);
-                        let s: U = if n == 1 {
-                            u(&to_js_string(mof + 1.0))
+                        if n == 1 {
+                            out.padded(mof + 1.0, 0);
                         } else if n == 2 {
-                            u(&pad(mof + 1.0, 2))
+                            out.padded(mof + 1.0, 2);
                         } else if n == 3 {
-                            u(loc.months_short.get(mi).map_or("", String::as_str))
+                            out.str(loc.months_short.get(mi).map_or("", String::as_str));
                         } else if n == 4 {
-                            u(loc.months_long.get(mi).map_or("", String::as_str))
+                            out.str(loc.months_long.get(mi).map_or("", String::as_str));
                         } else {
-                            let l = u(loc.months_long.get(mi).map_or("", String::as_str));
-                            l.get(..1).unwrap_or(&[]).to_vec()
-                        };
-                        out.push(FmtPart::Text(s));
+                            // the first code unit of the long name
+                            let first = loc.months_long.get(mi).and_then(|l| l.encode_utf16().next());
+                            out.units(first.as_slice());
+                        }
                     }
-                    b'm' => out.push(text(&if n >= 2 { pad(min, 2) } else { to_js_string(min) })),
+                    b'm' => out.padded(min, if n >= 2 { 2 } else { 0 }),
                     b'd' => {
                         let wi = usize::try_from(wd).unwrap_or(0);
-                        out.push(text(&if n == 1 {
-                            to_js_string(dayf)
+                        if n == 1 {
+                            out.padded(dayf, 0);
                         } else if n == 2 {
-                            pad(dayf, 2)
+                            out.padded(dayf, 2);
                         } else if n == 3 {
-                            loc.days_short.get(wi).cloned().unwrap_or_default()
+                            out.str(loc.days_short.get(wi).map_or("", String::as_str));
                         } else {
-                            loc.days_long.get(wi).cloned().unwrap_or_default()
-                        }));
+                            out.str(loc.days_long.get(wi).map_or("", String::as_str));
+                        }
                     }
                     b'a' => {
                         let wi = usize::try_from(wd).unwrap_or(0);
-                        out.push(text(if n == 3 {
+                        out.str(if n == 3 {
                             loc.days_short.get(wi).map_or("", String::as_str)
                         } else {
                             loc.days_long.get(wi).map_or("", String::as_str)
-                        }));
+                        });
                     }
                     b'h' => {
                         let hv = if has12 { h12 } else { h24 };
-                        out.push(text(&if n >= 2 { pad(hv, 2) } else { to_js_string(hv) }));
+                        out.padded(hv, if n >= 2 { 2 } else { 0 });
                     }
-                    b's' => out.push(text(&if n >= 2 { pad(sec2, 2) } else { to_js_string(sec2) })),
+                    b's' => out.padded(sec2, if n >= 2 { 2 } else { 0 }),
                     _ => {}
                 }
             }
@@ -379,29 +416,38 @@ pub(crate) fn emit_date(sec0: &Section, serial: f64, loc0: &FormatLocale, date19
                     b'm' => math::floor(total_sec / 60.0),
                     _ => total_sec,
                 };
-                out.push(text(&pad(val, *n)));
+                out.padded(val, *n);
             }
             Tok::Subsec(n) => {
-                let digits = pad(sub_val, sub);
-                let mut d: String = digits.chars().take(*n).collect();
-                while d.chars().count() < *n {
-                    d.push('0');
-                }
-                out.push(text(&format!("{}{d}", loc.decimal)));
+                // `String(sub).padStart(sub, '0')`, its first n characters, padded with zeros to n
+                let n = *n;
+                out.str(loc.decimal);
+                with_js_str(sub_val, |s| {
+                    let pad = sub.saturating_sub(s.len());
+                    let mut k = 0usize;
+                    for b in std::iter::repeat_n(b'0', pad).chain(s.bytes()) {
+                        if k >= n {
+                            break;
+                        }
+                        out.byte(b);
+                        k += 1;
+                    }
+                    for _ in k..n {
+                        out.byte(b'0');
+                    }
+                });
             }
             Tok::AmPm { full, lower } => {
-                let s = u(if h24 < 12.0 { &loc.ampm[0] } else { &loc.ampm[1] });
+                let s = if h24 < 12.0 { &loc.ampm[0] } else { &loc.ampm[1] };
                 if *full {
-                    out.push(FmtPart::Text(s));
+                    out.str(s);
                 } else {
                     // the first code unit; the TS throws a TypeError on an empty AM/PM name: nothing here
-                    let first = s.get(..1).unwrap_or(&[]);
-                    let cased = if *lower { to_lowercase(first) } else { to_uppercase(first) };
-                    out.push(FmtPart::Text(cased.into_owned()));
+                    put_first_cased(s, *lower, out);
                 }
             }
-            other => push_decor(other, &mut out),
+            other => push_decor(other, out),
         }
     }
-    Some(out)
+    true
 }
