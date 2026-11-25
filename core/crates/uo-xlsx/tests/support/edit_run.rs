@@ -1064,7 +1064,7 @@ fn stack_text<'a>(entries: impl Iterator<Item = &'a uo_xlsx::session::UndoEntry>
                     .collect::<Vec<_>>()
                     .join(",")
             };
-            format!("{}[{}>{}]", e.label, shape(&e.before), shape(&e.after))
+            format!("{}[{}>{}]", e.label, shape(&e.before()), shape(&e.after()))
         })
         .collect();
     format!("{}:{}", e.len(), e.join(" "))
@@ -1195,7 +1195,7 @@ pub fn entry_json(e: &uo_xlsx::session::UndoEntry, with_view_maps: bool) -> Stri
             .collect();
         format!("[{}]", items.join(","))
     };
-    format!("{{\"after\":{},\"before\":{},\"label\":{}}}", snaps(&e.after), snaps(&e.before), uo_jsnum::json::string(e.label))
+    format!("{{\"after\":{},\"before\":{},\"label\":{}}}", snaps(&e.after()), snaps(&e.before()), uo_jsnum::json::string(e.label))
 }
 
 /// Drops `colWidths`, `rowHeights`, `hiddenCols`, `hiddenRows` from a struct JSON (top level of the object).
@@ -1502,7 +1502,7 @@ pub fn replay_capture(only: Option<&str>, verbose: bool) -> Totals {
                 // size maps in another insertion order (C5b-3)
                 if kind == "utop"
                     && !utop_jsons.contains_key(w.as_str())
-                    && s.undo_entries().last().is_some_and(|e| e.before.iter().any(|x| x.structure.is_some()))
+                    && s.undo_entries().last().is_some_and(|e| e.before().iter().any(|x| x.structure.is_some()))
                     && w.split(':').next() == g.split(':').next()
                 {
                     e.1 += 1;

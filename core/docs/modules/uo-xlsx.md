@@ -318,7 +318,7 @@ Sonnet, closed scope (plan §7 C2). `uo-xls.wasm` is a separate, lazily loaded i
 - **Undo = the TS change set**, not a store snapshot (`universal-sheet.ts:1900-2040`): per touched cell the edit
   text + style + existence, restored by RE-ENTERING the text through the same `edit` path (formats and xfs follow the
   same derivation), plus `StructSnap` for cols/rows/merges/panes/grid (`universal-sheet.ts:1968-1983, 4439-4452`).
-  100 steps (`UNDO_LIMIT`, 4431) + a byte cap (new; 64 MiB wasm32 / 256 MiB native, oldest dropped first). Plan
+  100 steps (`UNDO_LIMIT`, 4431) + a byte cap (new; 64 MiB wasm32 / 1 GiB native since SH5, oldest dropped first). Plan
   §7's "snapshot undo" is corrected: a snapshot of a 1M-cell store would cost what the change set avoids.
 - `addSheet` re-saves and reopens the package (`universal-sheet.ts:2118-2122`): kept (the store is rebuilt by the
   reader).
@@ -499,9 +499,12 @@ drawing objects, history bytes. Fuzz: `xlsx_read` (built in C1a, `core/fuzz/src/
   with manual calculation set before the open does Excel show the file's values: "Excel oracle for the M3/M5 questions" (SH3).
   **Resolved (2026-11-24)**: decided by the maintainer (no stale frame in automatic mode; manual shows the file's values; the
   no-recalc path not slower), options measured and built: "SH3/SH6 — as built" (option c with the editor module as the calc module).
-- SH5: the history byte cap (64 MiB wasm32 / 256 MiB native, oldest steps dropped) on top of the 100 steps — accept?
+- SH5: the history byte cap (64 MiB wasm32 / 1 GiB native since SH5, oldest steps dropped) on top of the 100 steps — accept?
   **Excel (2026-11-24)**: 100 levels (registry default, `UndoHistory` absent); nothing else is observable through COM (automation never
   enters the undo stack): "Excel oracle for the M3/M5 questions" (SH5).
+  **Resolved (2026-11-24)**: decided by the maintainer after "Excel as the reference for SH4/SH5" (100 steps, native cap 1 GiB, wasm32
+  64 MiB, the newest step always kept, no prompt) and built with compact steps (≈ 5 B per cell instead of ≈ 130; the wasm32 cap now
+  holds ≈ 13M cells of bulk history): "SH5 — compact undo (as built)".
 - SH6: `uo-xls.wasm` as a separate lazily loaded instance (the same question as Slides' SP4) — accept?
   **Resolved (2026-11-24)**: approved by the maintainer and built: "SH3/SH6 — as built" (`uo-xls.wasm`, 314 KB gzip).
 
@@ -1889,7 +1892,7 @@ count`, `freeze_panes(cols?, rows?)`, `set_show_gridlines`, `set_column_width(ch
 The TS change set, as T8: an entry holds per touched cell `{col, row, edit text, style, exists}` and, for structural actions, a
 `StructSnap` (`ws.cols`, the row attributes, merges, pane, grid lines and the view's sizes as runs, frozen panes); undo re-enters the
 text through `calc_edit` only when the bar text differs, so formats, spills and dependents follow the same path as typing. 100 entries
-(`HistoryLimits::max_steps`) and a byte cap (`max_bytes`: 64 MiB on wasm32, 256 MiB native) over undo + redo; the oldest undo entries
+(`HistoryLimits::max_steps`) and a byte cap (`max_bytes`: 64 MiB on wasm32, 1 GiB native since SH5 ("SH5 — compact undo")) over undo + redo; the oldest undo entries
 go first, the last one stays even when alone over the cap (SH5). `redo` pushes back without the step cap, as the TS.
 
 ### Decisions (declared)
@@ -2796,3 +2799,129 @@ converter package, which the worktree's tools path does not resolve); C5b open i
 | Stage | Agent | Wall time | Notes |
 |---|---|---|---|
 | SH3/SH6 (options built and measured, the choice, `uo-xls.wasm`, parity, tests, record) | Opus 5.5 | ≈ 1 h 10 min wall (21:36–22:46, `date`) | Builds in `core/target/sheet-c4` (the wasm modules about 2 s each after the first, the editor 37 s; `view_dump` release 1 min 25 s). Benchmarks: Chromium 9 workbooks × 5 options × 3 links (≈ 12 min), WebKit (the first run stopped: `shared-1m` takes 15–36 s per open in this WebKit, measured once apart), the C4b baseline from git, quiet reruns of the no-recalc rows (medians of 7). Rework: (1) the exact plan before the first frame cost `sheets20` 299 ms (all 20 sheets read) — found by the C4b baseline comparison; replaced by the per-sheet rule (SH3-3) and the affected rows re-measured; (2) the probe cost the no-recalc path 10–20 ms on giant-1m (256 KiB of sheet XML inflated before the download) — the viewer's download now starts with the probe (cancelled when it says `calc`), c/c-editor re-measured; (3) the first route test assumed a probe on every open (the calc module, once loaded, opens the next workbooks directly); (4) the `.xls` heap reserve measured short (6 × input) on the benchmark workbook: 14 ×; (5) `view_dump` with the Excel rules (outside the item, see Lint); (6) a duplicate constant in `rust-engine.ts` found by the element harness's bundler; (7) the bench's throttle at first ran at a third of its rate (Windows timers): it now budgets real elapsed time; (8) `browser-pixels.mjs`: Git Bash `/d/...` paths reached Node as `D:\d\...` (404 bodies), `UO_PX_EXE` was handed to WebKit too, and in route mode the page's first `loadSheetModule` kept C4b's old viewer as the source (all three fixed in the harness). The concurrent agent measuring Excel edited this record's earlier sections at the same time (appended here at the end only). |
+
+---
+
+## SH5 — compact undo (as built) (2026-11-24, Opus 5.5)
+
+The maintainer's decision after "Excel as the reference for SH4/SH5": keep Excel's 100 steps, raise the native byte cap to 1 GiB, keep
+64 MiB on wasm32 but make it hold far more cells by shrinking the step, keep "the newest step stays even alone over the cap", no
+"cannot undo" prompt (Excel has none). What a step holds and what undo/redo do with it are unchanged: the TS change set (per touched
+cell the edit text, `cell.style`, whether the cell existed, before and after; the `StructSnap`), restored by re-entering the text
+through `calc_edit` when the bar differs. Only the representation and the cost of the restore path changed.
+
+### Layout (`src/session/lanes.rs`; `history.rs` keeps the entry, the caps and the restore)
+
+An entry is `UndoEntry { label, sel, bytes, sheets: Vec<SheetStep> }`; a `SheetStep` is `{ sheet, cells: Option<Cells>, before,
+after: Option<Box<StructSnap>> }`. `Cells` is ONE `Box<[u8]>` with seven sections (offsets `[u32; 7]`) and the cell count:
+
+| Section | Encoding |
+|---|---|
+| positions | the visiting order as row-major rectangles `(c1, r1, w, h)`, greedily grown from the `at` list (an incomplete last row splits off); varints, rows and columns delta-coded against the previous rectangle (zigzag): a range is a few bytes whatever its size, an isolated cell (Replace All hits) ≈ 3 B; any order, duplicates included, decodes back exactly |
+| before / after texts | runs `(count << 3 \| kind)`: empty; as the other side at the same position (after only); as the previous cell; the cell above in the rectangle (`UP`) or to the left (`LEFT`) with its relative A1 references moved by one row/column (a constant: the same text); a repeat of a recent literal (4,096-slot direct-mapped table while encoding, the ordinal while decoding); a literal — number-like texts (`0-9 , . - / :` and space) two characters per byte, Latin-1 one byte per character, otherwise UTF-16 |
+| before / after styles | runs `(count << 2 \| kind)`: absent; as the other side; an integer xf (varint); any other `f64` by its bits (`-0`, NaN, 1.5 survive bit for bit) |
+| before / after existence | runs: no; yes; as the other side |
+
+The reference mover is a lexical scan (string literals and quoted names skipped, `$` anchors kept, a reference must stand alone and not
+precede `(`), a pure function of the text: the encoder keeps a prediction only when it reproduces the recorded text exactly and the
+decoder runs the same function, so decoding returns the recorded texts bit for bit whatever the formula (a reference it cannot move,
+`1:1`, an unquoted sheet name that looks like a cell, falls back to a literal). Recording streams: the before side is encoded while the
+cells are read (`Pending::record`), the after side is encoded against the before side decoded alongside (`Pending::finish`, which also
+gives the TS `same` test: every edit text and style `==`); no per-cell record exists at any time. `UndoEntry::before()` / `after()`
+decode a step into the TS `SheetSnap`/`CellSnap` records (the parity facets and the hosts' inspection); undo/redo walk a `Cursor`
+over the lanes (≈ 60 ns per cell to decode). `bytes` is the heap the entry owns (tested: a clone of a step allocates exactly
+`bytes − size_of::<UndoEntry>()`).
+
+### B per cell (`history_bytes` of the step; giant-1m `A1:CV10000`, 1M number cells; `examples/edit_bench.rs` with `UO_UNDO=1`)
+
+| Operation | Cells | Before (C5b) | Now | Excel (measured) |
+|---|---|---|---|---|
+| Fill Down (`A1:CV10000`) | 999,900 | 133.8 | **4.9** | — |
+| Clear All | 1,000,000 | 125.8 | **4.9** | ≈ 12–13 (Clear All, 16M cells) |
+| Clear Contents | 1,000,000 | 125.8 | **4.9** | — |
+| Bold (format) | 1,000,000 | 139.6 | **4.9** | — |
+| Paste 100 × 100 | 10,000 | 121.9 | **3.9** | — |
+| Replace All `5` → `6` (468,559 hits, scattered) | 468,559 | 139.6 | **9.5** | — |
+| Fill Down 10,000 (one column) | 9,999 | 133.8 | **4.9** | — |
+
+The 4.9 B are the before side's 7–8 digit numbers (one length byte + four packed bytes); the after side of a Fill is one `UP` run, of
+a Clear one empty run, of a format one "as the other side" run plus one style run. `tests/edit_hostile.rs::sh5_compact_steps` gates
+≤ 16 B per cell for Fill Down, Clear All, Clear Contents, Bold and Borders over a 200 × 50 block of numbers with a column of formulas
+and some texts (measured 3.96–3.97 B per cell). Peak live bytes during the 1M-cell Fill fell from 146.3 to 28.5 MiB (the remaining peak is the operation's own position
+lists).
+
+### Caps
+
+`SessionOpts::history: HistoryLimits { max_steps: 100, max_bytes }`, defaults `HistoryLimits::NATIVE_MAX_BYTES` = 1 GiB and
+`HistoryLimits::WASM_MAX_BYTES` = 64 MiB (wasm32); the hosts may override both. At ≈ 5 B per cell the wasm32 cap holds ≈ 13M cells of
+bulk-operation history (≈ 0.5M before), the native cap ≈ 200M. Oldest undo steps go first; the newest stays even when alone over the
+cap; no prompt. The wasm editor module (`uo_sheet_edit_open`) and the FFI (`uo-ffi/src/sheet.rs`, `UoXlsxOptions`) build their
+sessions with the defaults: exposing the caps there needs a new field in the versioned C ABI struct and in the C# facade (not done:
+not trivial, listed).
+
+### Speed (native i5-14600KF, release, giant-1m, medians of 2 runs; Excel from "SH5 — Excel's undo on huge operations")
+
+| Operation (1M cells unless said) | Before: op / undo / redo (ms) | Now: op / undo / redo (ms) | Excel: op / undo (ms) |
+|---|---|---|---|
+| Fill Down | 3,460 / 3,545 / 3,392 | **640 / 389 / 401** | 111 / 62 (1M); 847–882 / 708–724 (16M) |
+| Clear All | 2,245 / 2,371 / 2,355 | **506 / 397–500 / 878–943** | 50 / 63 (1M); 450 / 711 (16M) |
+| Clear Contents | 2,247 / 2,373 / 2,376 | **896 / 687 / 946** | — |
+| Bold | 2,797 / 1,149 / 1,153 | **1,092 / 270 / 281** | — |
+| Replace All (468,559 hits) | 3,977 / 1,699 / 1,642 | **950 / 328 / 347** | — (not observable through COM) |
+| Paste 100 × 100 | 138 / 41 / 43 | **34 / 28 / 29** | — |
+| Fill Down 10,000 | 88 / 58 / 58 | **12 / 27 / 28** | — |
+
+Undo of a 1M-cell Fill is now ≈ 6× Excel's (was 57×), of a Clear All 6–8× (was 38×). Where the time went (temporary timers, removed):
+the restore re-entered every text through `parse_entry` (≈ 1.4 µs per number) and read every bar text through `number_edit_text`
+(≈ 0.75 µs) and `format_category` (≈ 0.3 µs). Three exact fast paths in the session (`cell.rs`) cut that, each equal to the general
+path by a test: `general_xf` (the cell's format is General — `numFmtId` 0, no custom code 0, the built-in code `General` — without
+building the code string; `tests::general_xf_is_the_general_category`), `int_edit_text` (the bar text of an integer under 1e15 in a
+General cell is its digits; `tests::integer_edit_text_is_number_edit_text`, 20,000 drawn values and the edges, both decimal marks) and
+`plain_int_entry` (an entry of plain digits, `-`? and 1–15 digits without a leading zero, in a General cell is that integer without a
+format; `tests::plain_integer_entry_is_parse_entry`, 20,000 drawn texts × pt-BR/en-US × both date-separator rules against
+`parse_entry`), plus the empty entry, which `parse_entry` clears before reading anything else. They also speed up every operation's
+snapshots (the Fill itself 3.5 s → 0.64 s). What is left per cell: the engine's `set_cell` (≈ 0.35 µs over a value, ≈ 0.7 µs into an
+empty cell; `uo-calc`), ≈ 0.5 µs of entry bookkeeping, ≈ 0.06 µs of decoding. Reaching Excel's 60 ns per cell needs a bulk restore
+into the store (an engine "set many" in `uo-calc`) and, if it restored the stored values instead of re-entering the texts, a behaviour
+change (the TS re-entry of a 16–17-digit number is lossy; Excel restores the exact values): both outside this item, left for the
+maintainer (open item 1).
+
+### Parity and tests (debug, this worktree)
+
+The undo facets compare what undo/redo RESTORE, decoded from the lanes (`entry_json`/`stack_text` read `UndoEntry::before()` /
+`after()`), with the same content and canonical JSON as before; nothing compared was dropped. `sheet-edit` (`edit_parity`,
+`ts_strict`): **16,064 facets, 16,009 equal, 55 declared (C5b-5), 0 unexplained**; utop 880/880 = **725 exact + 153 under C5b-3 (142
+size maps in insertion order + 11 long structural entries) + 2 under T11**; undo 880/880, redo 880/880; 800/800 call results.
+`sheet-x1` (`edit_x1`, `ts_strict`): **216/216** non-SH1 steps, results 240/240. `cargo test -p uo-xlsx --features edit,view,xls,facet`: **174 passed, 0 failed, 2 ignored** (30 binaries;
+`excel_m3`, `edit_hostile` with its 4,200 random steps and M1/M2, every `*_parity` and `*_memory`). New tests: `session::lanes::tests`
+(positions in any order with duplicates; the reference mover; lanes round trip bit for bit — NaN and `-0` styles, astral and lone
+units, tabs and newlines, the literal repeats — with the compression bounds), the three fast-path equivalences in
+`session::cell::tests`, `edit_hostile::sh5_compact_steps` (B per cell ≤ 16, `bytes` = the heap the step owns, decoded side sizes,
+undo/redo/undo of each). **M5** (`m5_history_byte_cap_holds`) had to change: its fixed 64 KiB cap now held all 60 compact format steps,
+so the cap is five measured steps (1,575 B): 4 of 60 kept; the step cap keeps 100 of 150 as before. wasm
+(`cargo build -p uo-wasm --no-default-features --features sheet,sheet-edit,count --target wasm32-unknown-unknown --profile wasm`,
+`node --expose-gc --test crates/uo-wasm/tests/sheet_edit.test.mjs`): **7/7** including M4 (10,000 editors, free and finalizer, live
+bytes back) and M2 (600 edits with undo/redo flat). `cargo check -p uo-ffi` builds unchanged (it does not read the entries).
+
+### Lint and files
+
+`clippy -D warnings --no-deps` clean native (`uo-xlsx --features edit,view,xls,facet --all-targets`) and wasm32 (`uo-xlsx
+--all-features --lib`); `grep-bans.sh` clean; `float-casts.sh` (`CRATES=uo-xlsx`, plus the same lint run with `--features edit,view,xls`
+over the session: no float → int cast); rustfmt on `session/{lanes,history,cell}.rs` and `examples/edit_bench.rs` (`ops.rs`,
+`tests/edit_hostile.rs`, `tests/support/edit_run.rs` already formatted). Files: new `src/session/lanes.rs`; changed
+`src/session/{history,cell,ops,mod}.rs`, `tests/support/edit_run.rs` (the facets read `before()`/`after()`), `tests/edit_hostile.rs`
+(M5 sizing, `sh5_compact_steps`), `examples/edit_bench.rs` (`UO_UNDO=1`). Nothing outside `uo-xlsx` changed.
+
+### Open items
+
+1. Undo/redo of 1M-cell operations is 6–8× Excel's: the remaining cost is the per-cell `set_cell` of the engine and the entry's
+   bookkeeping; a bulk restore needs a `uo-calc` API (and a maintainer decision if it restores values instead of texts).
+2. The caps are `SessionOpts` fields; the wasm editor module and the FFI/C# facade do not expose them yet (a field in `UoXlsxOptions`
+   and in the facade's options).
+3. Clear's redo (≈ 0.9 s for 1M cells) is mostly the engine's removal of each cell (`set_cell(None)`).
+
+### Process metrics
+
+| Stage | Agent | Wall time | Notes |
+|---|---|---|---|
+| SH5 compact undo (lanes, caps, fast paths, tests, record) | Opus 5.5 | ≈ 45 min wall (22:16–23:01, `date`), ≈ 100 tool calls | Builds in `core/target/sheet-undo` only (release bench ≈ 1 min 10 s–1 min 30 s each, six of them: the baseline, two with temporary timers, three after changes; the debug suite; the wasm count module 53 s). Parity rounds: 0 (the first `edit_parity`/`edit_x1` run after the lanes was equal to the C5b counts). Rework: (1) the bench's first step measure read `history_bytes` deltas, which the dropped redo step skewed — it reads the step's own `bytes`; (2) a Bash heredoc broke a Python patch (written with the file tool instead, the memory note); (3) the lanes test compared NaN styles with `==` (now bit for bit); (4) M5's fixed cap held every compact step (resized from a measured step); (5) clippy: six `is_multiple_of` and one complex type in tests; (6) one release build blocked about 3 minutes while the concurrent SH4 agent had `uo-calc` mid-edit (it did not compile; retried when it did). Incremental directories deleted at the end (no junctions inside); `core/target/sheet-undo` keeps 4.2 GB of build output. |

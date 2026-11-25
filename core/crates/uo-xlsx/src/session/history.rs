@@ -1,30 +1,43 @@
 //! Undo/redo as the TS CHANGE SET (`universal-sheet.ts:1900-2062`): `record`, `pushUndo`, `snapCells`,
-//! `structSnap`, `restoreSnaps`, `restoreStruct`, `restoreSelection`. Bounded by 100 entries (`UNDO_LIMIT`) and a
-//! byte cap (T8; oldest dropped first).
+//! `structSnap`, `restoreSnaps`, `restoreStruct`, `restoreSelection`. Bounded by 100 entries (`UNDO_LIMIT`, Excel's
+//! depth) and a byte cap (1 GiB native, 64 MiB wasm32; oldest dropped first, the newest step always kept).
+//!
+//! SH5: a step keeps the same content as the TS entry (per touched cell the edit text, `cell.style` and whether it
+//! existed, before and after; the structure), stored as compact lanes ([`super::lanes`]: a few bytes per cell instead
+//! of ≈ 130 B); [`UndoEntry::before`] / [`UndoEntry::after`] decode it into the TS records.
 
 use uo_calc::store::RowMeta;
 
+use super::lanes::{Cells, Pending};
 use super::{Rect, Selection, Session};
 use crate::grid::Runs;
 use crate::read::model::{ColDef, PaneInfo};
 
-/// Bounds of the history.
+/// Bounds of the history (SH5: Excel keeps 100 steps and showed no memory cap up to ≈ 0.8 GB of history; the hosts
+/// may override both through [`super::SessionOpts::history`]).
 #[derive(Clone, Copy, Debug)]
 pub struct HistoryLimits {
     /// Steps (100, the TS and Excel).
     pub max_steps: usize,
-    /// Bytes of all entries (undo + redo; the oldest undo entries go first).
+    /// Bytes of all entries (undo + redo; the oldest undo entries go first, the newest stays even alone over it).
     pub max_bytes: usize,
+}
+
+impl HistoryLimits {
+    /// The byte cap of a wasm32 build (the browser's memory, the iOS budget): 64 MiB.
+    pub const WASM_MAX_BYTES: usize = 64 << 20;
+    /// The byte cap of a native build: 1 GiB.
+    pub const NATIVE_MAX_BYTES: usize = 1 << 30;
 }
 
 impl Default for HistoryLimits {
     fn default() -> Self {
-        let max_bytes = if cfg!(target_arch = "wasm32") { 64 << 20 } else { 256 << 20 };
+        let max_bytes = if cfg!(target_arch = "wasm32") { Self::WASM_MAX_BYTES } else { Self::NATIVE_MAX_BYTES };
         HistoryLimits { max_steps: 100, max_bytes }
     }
 }
 
-/// One cell before/after an action (`CellSnap`, `universal-sheet.ts:4436`).
+/// One cell before/after an action (`CellSnap`, `universal-sheet.ts:4436`): what a step restores, decoded.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CellSnap {
     /// 1-based column.
@@ -81,7 +94,18 @@ pub struct StructSnap {
     pub frozen_rows: u32,
 }
 
-/// One sheet of an undo entry (`SheetSnap`).
+impl StructSnap {
+    fn heap_bytes(&self) -> usize {
+        std::mem::size_of::<StructSnap>()
+            + self.cols.capacity() * std::mem::size_of::<ColDef>()
+            + self.rows.capacity() * std::mem::size_of::<(u32, RowAttrs)>()
+            + self.merges.iter().map(|m| m.capacity() + std::mem::size_of::<String>()).sum::<usize>()
+            + (self.col_widths.runs().len() + self.row_heights.runs().len()) * 24
+            + (self.hidden_cols.runs().len() + self.hidden_rows.runs().len()) * 12
+    }
+}
+
+/// One sheet of an undo entry, decoded (`SheetSnap` of the TS).
 #[derive(Clone, Debug, PartialEq)]
 pub struct SheetSnap {
     /// View index.
@@ -92,56 +116,87 @@ pub struct SheetSnap {
     pub structure: Option<Box<StructSnap>>,
 }
 
+/// One sheet of a step as kept: the cells of both sides in lanes, the structure before and after.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct SheetStep {
+    pub(crate) sheet: usize,
+    pub(crate) cells: Option<Cells>,
+    pub(crate) before: Option<Box<StructSnap>>,
+    pub(crate) after: Option<Box<StructSnap>>,
+}
+
+impl SheetStep {
+    fn heap_bytes(&self) -> usize {
+        std::mem::size_of::<SheetStep>()
+            + self.cells.as_ref().map_or(0, Cells::heap_bytes)
+            + self.before.as_ref().map_or(0, |s| s.heap_bytes())
+            + self.after.as_ref().map_or(0, |s| s.heap_bytes())
+    }
+
+    fn snap(&self, after: bool) -> SheetSnap {
+        SheetSnap {
+            sheet: self.sheet,
+            cells: self.cells.as_ref().map(|c| c.snaps(after)),
+            structure: if after { self.after.clone() } else { self.before.clone() },
+        }
+    }
+}
+
 /// One undo step (`UndoEntry`).
 #[derive(Clone, Debug, PartialEq)]
 pub struct UndoEntry {
     /// Label key of the action (`typing`, `format`, `merge`…).
     pub label: &'static str,
-    /// Before.
-    pub before: Vec<SheetSnap>,
-    /// After.
-    pub after: Vec<SheetSnap>,
     /// The selection after the action (restored by undo and redo).
     pub sel: Selection,
-    /// Bytes this entry holds (the byte cap's measure).
+    /// Bytes this entry holds (the byte cap's measure: the heap it owns).
     pub bytes: usize,
-}
-
-fn snap_bytes(s: &SheetSnap) -> usize {
-    let mut n = std::mem::size_of::<SheetSnap>();
-    if let Some(c) = &s.cells {
-        n += c.iter().map(|x| std::mem::size_of::<CellSnap>() + x.edit.len() * 2).sum::<usize>();
-    }
-    if let Some(st) = &s.structure {
-        n += std::mem::size_of::<StructSnap>()
-            + st.cols.len() * std::mem::size_of::<ColDef>()
-            + st.rows.len() * std::mem::size_of::<(u32, RowAttrs)>()
-            + st.merges.iter().map(|m| m.len() + 24).sum::<usize>()
-            + (st.col_widths.runs().len() + st.row_heights.runs().len()) * 24
-            + (st.hidden_cols.runs().len() + st.hidden_rows.runs().len()) * 12;
-    }
-    n
+    pub(crate) sheets: Vec<SheetStep>,
 }
 
 impl UndoEntry {
+    /// What undo restores, per sheet (the TS `before`, decoded).
+    #[must_use]
+    pub fn before(&self) -> Vec<SheetSnap> {
+        self.sheets.iter().map(|s| s.snap(false)).collect()
+    }
+
+    /// What redo restores, per sheet (the TS `after`, decoded).
+    #[must_use]
+    pub fn after(&self) -> Vec<SheetSnap> {
+        self.sheets.iter().map(|s| s.snap(true)).collect()
+    }
+
+    /// Cells of the step (one side, all sheets).
+    #[must_use]
+    pub fn cells(&self) -> usize {
+        self.sheets.iter().map(|s| s.cells.as_ref().map_or(0, Cells::len)).sum()
+    }
+
     fn measure(&mut self) {
-        self.bytes = std::mem::size_of::<UndoEntry>() + self.before.iter().chain(self.after.iter()).map(snap_bytes).sum::<usize>();
+        self.bytes = std::mem::size_of::<UndoEntry>()
+            + self.sheets.capacity() * std::mem::size_of::<SheetStep>()
+            + self.sheets.iter().map(|s| s.heap_bytes() - std::mem::size_of::<SheetStep>()).sum::<usize>();
     }
 }
 
 impl Session {
-    /// `snapCells(sheet, at)`.
-    pub(crate) fn snap_cells(&mut self, vi: usize, at: &[(u32, u32)]) -> Vec<CellSnap> {
-        if vi >= self.views.len() {
-            return Vec::new();
-        }
-        at.iter()
-            .map(|&(col, row)| {
-                let exists = self.cell_exists(vi, col, row);
-                let edit = if exists { self.bar_text(vi, col, row).edit } else { Vec::new() };
-                CellSnap { col, row, edit, style: self.cell_style(vi, col, row), exists }
-            })
-            .collect()
+    /// `snapCells(sheet, at)` of one cell.
+    fn snap_cell(&mut self, vi: usize, col: u32, row: u32) -> CellSnap {
+        let exists = self.cell_exists(vi, col, row);
+        let edit = if exists { self.bar_text(vi, col, row).edit } else { Vec::new() };
+        CellSnap { col, row, edit, style: self.cell_style(vi, col, row), exists }
+    }
+
+    /// `snapCells(sheet, at)` before an operation: the positions and the before side (no cells for a missing view).
+    pub(crate) fn begin_cells(&mut self, vi: usize, at: &[(u32, u32)]) -> Pending {
+        let at = if vi < self.views.len() { at } else { &[] };
+        Pending::record(at, |col, row| self.snap_cell(vi, col, row))
+    }
+
+    /// `snapCells(sheet, at)` after it: the step's cells and whether every edit text and style stayed (`same`).
+    pub(crate) fn finish_cells(&mut self, vi: usize, p: Pending) -> (Cells, bool) {
+        p.finish(|col, row| self.snap_cell(vi, col, row))
     }
 
     /// The row attributes of a sheet (`ws.rows` with any of height, hidden, style, customFormat, customHeight).
@@ -260,43 +315,24 @@ impl Session {
         self.view_dirty.insert(vi);
     }
 
-    /// `restoreSnaps(snaps)`.
-    pub(crate) fn restore_snaps(&mut self, snaps: &[SheetSnap]) {
+    /// `restoreSnaps(snaps)`: one side of an entry (`after` = redo).
+    pub(crate) fn restore_step(&mut self, e: &UndoEntry, after: bool) {
         // Excel: undo/redo of an operation re-enters its cells with one calculation (the row heights fit after it)
-        let multi = snaps.iter().map(|s| s.cells.as_ref().map_or(0, Vec::len)).sum::<usize>() > 1;
+        let multi = e.cells() > 1;
         let batch = multi && self.begin_batch();
         let mut fit = Vec::new();
-        for s in snaps {
+        for s in &e.sheets {
             let vi = s.sheet;
             if vi >= self.views.len() {
                 continue;
             }
-            if let Some(st) = &s.structure {
+            if let Some(st) = if after { &s.after } else { &s.before } {
                 self.restore_struct(vi, st);
             }
             if let Some(cells) = &s.cells {
-                for c in cells {
-                    let cur = if self.cell_exists(vi, c.col, c.row) { self.bar_text(vi, c.col, c.row).edit } else { Vec::new() };
-                    if cur != c.edit {
-                        let _ = self.calc_edit(vi, c.col, c.row, &c.edit);
-                    }
-                    let after = self.cell_exists(vi, c.col, c.row);
-                    match c.style {
-                        None => {
-                            if after {
-                                self.put_style(vi, c.col, c.row, None);
-                            }
-                            if !c.exists {
-                                self.drop_if_empty(vi, c.col, c.row);
-                            }
-                        }
-                        Some(st) => {
-                            if !after {
-                                self.ensure_cell(vi, c.col, c.row);
-                            }
-                            self.put_style(vi, c.col, c.row, Some(st));
-                        }
-                    }
+                let mut cur = cells.cursor(after);
+                while let Some(c) = cur.next() {
+                    self.restore_cell(vi, c);
                 }
                 self.dirty_sheets.insert(vi);
             }
@@ -312,9 +348,34 @@ impl Session {
         }
     }
 
+    /// One cell of `restoreSnaps`: the text re-entered when the bar differs, then the style and the existence.
+    fn restore_cell(&mut self, vi: usize, c: &CellSnap) {
+        let cur = if self.cell_exists(vi, c.col, c.row) { self.bar_text(vi, c.col, c.row).edit } else { Vec::new() };
+        if cur != c.edit {
+            let _ = self.calc_edit(vi, c.col, c.row, &c.edit);
+        }
+        let after = self.cell_exists(vi, c.col, c.row);
+        match c.style {
+            None => {
+                if after {
+                    self.put_style(vi, c.col, c.row, None);
+                }
+                if !c.exists {
+                    self.drop_if_empty(vi, c.col, c.row);
+                }
+            }
+            Some(st) => {
+                if !after {
+                    self.ensure_cell(vi, c.col, c.row);
+                }
+                self.put_style(vi, c.col, c.row, Some(st));
+            }
+        }
+    }
+
     /// `pushUndo(label, before, after)`.
-    pub(crate) fn push_undo(&mut self, label: &'static str, before: Vec<SheetSnap>, after: Vec<SheetSnap>) {
-        let mut e = UndoEntry { label, before, after, sel: self.sel, bytes: 0 };
+    pub(crate) fn push_undo(&mut self, label: &'static str, sheets: Vec<SheetStep>) {
+        let mut e = UndoEntry { label, sel: self.sel, bytes: 0, sheets };
         e.measure();
         self.history_bytes += e.bytes;
         self.undo.push_back(e);
@@ -333,22 +394,23 @@ impl Session {
         }
     }
 
+    /// A structural-only step of one sheet (`cells: None`).
+    pub(crate) fn push_struct_undo(&mut self, label: &'static str, vi: usize, before: StructSnap, after: StructSnap) {
+        let step = SheetStep { sheet: vi, cells: None, before: Some(Box::new(before)), after: Some(Box::new(after)) };
+        self.push_undo(label, vec![step]);
+    }
+
     /// `record(label, at, op, struct)`: one undo entry with the before/after of the cells `at` (and the structure).
     pub(crate) fn record<T>(&mut self, label: &'static str, at: &[(u32, u32)], structural: bool, op: impl FnOnce(&mut Self) -> T) -> T {
         let vi = self.sel.sheet;
-        let before_cells = self.snap_cells(vi, at);
+        let pending = self.begin_cells(vi, at);
         let before_struct = (structural && vi < self.views.len()).then(|| Box::new(self.struct_snap(vi)));
         // a multi-cell operation calculates once under the Excel rules (a one-cell one keeps its own result)
         let res = if at.len() > 1 { self.batch_writes(op) } else { op(self) };
-        let after_cells = self.snap_cells(vi, at);
+        let (cells, same) = self.finish_cells(vi, pending);
         let after_struct = (structural && vi < self.views.len()).then(|| Box::new(self.struct_snap(vi)));
-        let same = !structural && before_cells.iter().zip(after_cells.iter()).all(|(b, a)| b.edit == a.edit && b.style == a.style);
-        if !same {
-            self.push_undo(
-                label,
-                vec![SheetSnap { sheet: vi, cells: Some(before_cells), structure: before_struct }],
-                vec![SheetSnap { sheet: vi, cells: Some(after_cells), structure: after_struct }],
-            );
+        if !(same && !structural) {
+            self.push_undo(label, vec![SheetStep { sheet: vi, cells: Some(cells), before: before_struct, after: after_struct }]);
         }
         res
     }
@@ -370,7 +432,7 @@ impl Session {
             return true;
         }
         let Some(e) = self.undo.pop_back() else { return false };
-        self.restore_snaps(&e.before);
+        self.restore_step(&e, false);
         let sel = e.sel;
         self.redo.push(e);
         self.restore_selection(sel);
@@ -384,7 +446,7 @@ impl Session {
         if self.editing.is_some() {
             self.commit_edit();
         }
-        self.restore_snaps(&e.after);
+        self.restore_step(&e, true);
         let sel = e.sel;
         self.undo.push_back(e);
         self.restore_selection(sel);

@@ -4,7 +4,8 @@
 //! `cargo run -p uo-xlsx --features edit --release --example edit_bench -- sheet/samples/giant-1m.xlsx
 //!  core/target/sheet-cap/bench/calc-heavy-20000.xlsx` (`UO_EDITS` edits per series, default 20; `UO_BIG_OPS=1` adds Fill
 //! Down over 100,000 cells; `UO_TS_RULES=1` runs the TS rules: a calculation per written cell). Live bytes and the peak come
-//! from the counting allocator.
+//! from the counting allocator. `UO_UNDO=1` runs the SH5 history bench instead (giant-1m: the bulk operations over 1M cells,
+//! their undo/redo times and the bytes per cell of their steps).
 #![allow(clippy::unwrap_used, clippy::print_stdout, clippy::cast_precision_loss)]
 
 use std::time::Instant;
@@ -33,8 +34,77 @@ fn ms<T>(f: impl FnOnce() -> T) -> (f64, T) {
     (t.elapsed().as_secs_f64() * 1000.0, r)
 }
 
+/// SH5 (`UO_UNDO=1`): the history of the bulk operations over the whole of giant-1m (`A1:CV10000`, 1M number cells): per
+/// operation the time, the undo and redo times, the bytes the step holds (`history_bytes`, and the live heap it keeps)
+/// and B per cell; the step is undone again before the next one, so every operation starts from the file's data.
+fn undo_bench(f: &str, bytes: &[u8]) {
+    let history = uo_xlsx::session::HistoryLimits { max_steps: 100, max_bytes: usize::MAX };
+    let opts = SessionOpts { clock: Clock { now_serial: 45672.5 }, history, ..SessionOpts::default() };
+    let mut s = Session::open(bytes, opts, RandomSource::seeded(1)).unwrap();
+    s.recalculate();
+    println!("{f}: SH5 undo bench (1M cells = A1:CV10000)");
+    let all = "A1:CV10000";
+    type Op = (&'static str, &'static str, u64, Box<dyn Fn(&mut Session)>);
+    let ops: Vec<Op> = vec![
+        ("fill down", all, 999_900, Box::new(|s| s.fill(true))),
+        ("clear all", all, 1_000_000, Box::new(|s| s.clear(uo_xlsx::session::ClearKind::All))),
+        ("clear contents", all, 1_000_000, Box::new(|s| s.clear(uo_xlsx::session::ClearKind::Contents))),
+        ("bold (format)", all, 1_000_000, Box::new(|s| s.set_font(uo_xlsx::save::FontChange { bold: Some(true), ..Default::default() }))),
+        (
+            "paste 100x100 (copy A1:CV100 to DA1)",
+            "A1:CV100",
+            10_000,
+            Box::new(|s| {
+                s.copy(false);
+                s.select_range("DA1").unwrap();
+                s.paste(None, false);
+            }),
+        ),
+        (
+            "replace all 5 -> 6 (hits)",
+            all,
+            0,
+            Box::new(|s| {
+                let n = s.replace_all(&u("5"), &u("6"), FindOptions::default());
+                println!("    replaced {n} cells");
+            }),
+        ),
+        ("fill down 10000 (B1:B10000)", "B1:B10000", 9_999, Box::new(|s| s.fill(true))),
+    ];
+    // the previous step sits in the redo stack and leaves with the next operation: its bytes are added back to the live delta
+    let mut prev = 0usize;
+    for (name, range, cells, op) in &ops {
+        s.select_range(range).unwrap();
+        let l0 = live();
+        uo_alloc::reset_peak();
+        let (t, ()) = ms(|| op(&mut s));
+        let peak = uo_alloc::thread_stats().peak - l0;
+        let kept = live() - l0 + prev as i64;
+        let step = s.undo_entries().last().map_or(0, |e| e.bytes);
+        prev = step;
+        let cells = if *cells == 0 { s.undo_entries().last().map_or(1, |e| e.cells().max(1)) as u64 } else { *cells };
+        let (tu, _) = ms(|| s.undo());
+        let (tr, _) = ms(|| s.redo());
+        let (tu2, _) = ms(|| s.undo());
+        println!(
+            "  {name}: {t:.0} ms; undo {tu:.0} ms, redo {tr:.0} ms, undo {tu2:.0} ms; step {:.2} MiB = {:.1} B/cell over {cells} cells (live kept {:.2} MiB, peak {:.1} MiB)",
+            step as f64 / 1048576.0,
+            step as f64 / cells as f64,
+            kept as f64 / 1048576.0,
+            peak as f64 / 1048576.0
+        );
+    }
+}
+
 fn main() {
     let n: usize = std::env::var("UO_EDITS").ok().and_then(|v| v.parse().ok()).unwrap_or(20);
+    if std::env::var("UO_UNDO").is_ok_and(|v| v == "1") {
+        for f in std::env::args().skip(1) {
+            let bytes = std::fs::read(&f).unwrap();
+            undo_bench(&f, &bytes);
+        }
+        return;
+    }
     for f in std::env::args().skip(1) {
         let bytes = std::fs::read(&f).unwrap();
         let live0 = live();

@@ -8,8 +8,8 @@ use uo_calc::{JsStr, JsString, Scalar, SheetIx, StrRef};
 use super::syntax::{LocaleSyntax, names_of};
 use super::{Editing, Session};
 use crate::grid::{
-    EditValue, Entry, EntryContext, EntryValue, FormulaLang, edit_text, error_text, format_category, infer_formula_format, parse_entry,
-    should_apply_format,
+    EditValue, Entry, EntryContext, EntryValue, FmtCategory, FormulaLang, edit_text, error_text, format_category, infer_formula_format,
+    parse_entry, should_apply_format,
 };
 use crate::save::NumFmtChange;
 
@@ -84,8 +84,65 @@ pub(crate) fn xf_index(xf: f64) -> Option<usize> {
     (xf >= 0.0 && xf.fract() == 0.0 && xf < 4_294_967_296.0).then(|| uo_jsnum::conv::to_uint32(xf) as usize)
 }
 
+/// SH5 fast path of `barText` (equal by `tests::integer_edit_text_is_number_edit_text`): the edit text of an integer
+/// under 1e15 in a General cell is its digits (`toExponential(14)` is exact there, nothing to trim or round).
+fn int_edit_text(v: f64) -> Option<Vec<u16>> {
+    if v.fract() != 0.0 || !(-1e15 < v && v < 1e15) {
+        return None;
+    }
+    let a = uo_jsnum::math::abs(v);
+    let lo = a % 1e8;
+    let hi = (a - lo) / 1e8;
+    let mut n = u64::from(uo_jsnum::conv::to_uint32(hi)) * 100_000_000 + u64::from(uo_jsnum::conv::to_uint32(lo));
+    let mut buf = [0u16; 21];
+    let mut i = buf.len();
+    loop {
+        i -= 1;
+        buf[i] = u16::from(b'0') + u16::try_from(n % 10).unwrap_or(0);
+        n /= 10;
+        if n == 0 {
+            break;
+        }
+    }
+    if v < 0.0 {
+        i -= 1;
+        buf[i] = u16::from(b'-');
+    }
+    Some(buf[i..].to_vec())
+}
+
+/// SH5 fast path of the entry (equal by `tests::plain_integer_entry_is_parse_entry`): plain digits (`-`? then 1-15
+/// ASCII digits, no leading zero) typed in a General cell are that integer, without a format or a text prefix.
+fn plain_int_entry(t: &[u16]) -> Option<f64> {
+    let (neg, d) = match t.split_first() {
+        Some((&45, rest)) => (true, rest),
+        _ => (false, t),
+    };
+    if d.is_empty() || d.len() > 15 || (d[0] == 48 && (d.len() > 1 || neg)) {
+        return None;
+    }
+    let mut n = 0.0f64;
+    for &u in d {
+        if !(48..=57).contains(&u) {
+            return None;
+        }
+        n = n * 10.0 + f64::from(u - 48);
+    }
+    Some(if neg { -n } else { n })
+}
+
 impl Session {
     // ---------------------------------------------------------------- the model cell
+
+    /// The format of an xf is General (`numFmtId` 0, no custom code 0, the built-in code `General`): what
+    /// `format_category(format_of(xf))` says, without building the code (SH5 fast path).
+    pub(crate) fn general_xf(&self, xf: f64) -> bool {
+        let styles = &self.book.styles;
+        let id = xf_index(xf).and_then(|i| styles.cell_xfs.get(i)).map_or(0.0, |x| x.num_fmt_id);
+        id == 0.0
+            && !styles.num_fmts.iter().any(|(k, _)| *k == 0.0)
+            && uo_numfmt::builtin_format_code(0, self.format.as_ref().unwrap_or_else(|| uo_numfmt::pt_br())).is_none_or(|c| c == "General")
+    }
 
     /// The cell exists in the model.
     pub(crate) fn cell_exists(&self, vi: usize, col: u32, row: u32) -> bool {
@@ -274,6 +331,12 @@ impl Session {
         }
         let xf = self.xf_at(vi, col, row);
         let value = self.cell_value(ix, r0, c0);
+        if let Scalar::Num(v) = value
+            && self.general_xf(xf)
+            && let Some(edit) = int_edit_text(v)
+        {
+            return BarText { formula: Vec::new(), edit, ghost: false };
+        }
         let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
         let quote = xf_index(xf).is_some_and(|i| self.pool.quote_prefix(i));
         let units = self.scalar_units(&value);
@@ -368,12 +431,22 @@ impl Session {
         }
         let existed = self.cell_exists(vi, col, row);
         let xf = self.xf_at(vi, col, row);
-        let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
-        let current = format_category(Some(&code));
-        let names = self.names();
-        let name_refs: Vec<&str> = names.iter().map(String::as_str).collect();
-        let table = self.book.engine.as_ref().and_then(|e| e.table_name_at(ix, r0, c0)).map(|t| t.as_js().to_string_lossy());
-        let entry = {
+        let current = if self.general_xf(xf) {
+            FmtCategory::General
+        } else {
+            let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
+            format_category(Some(&code))
+        };
+        let fast = if current == FmtCategory::General { plain_int_entry(text) } else { None };
+        let entry = if text.is_empty() {
+            // `parseEntry` clears an empty text before reading anything else
+            Entry::Clear
+        } else if let Some(n) = fast {
+            Entry::Value { value: EntryValue::Number(n), fmt: None, quote_prefix: false }
+        } else {
+            let names = self.names();
+            let name_refs: Vec<&str> = names.iter().map(String::as_str).collect();
+            let table = self.book.engine.as_ref().and_then(|e| e.table_name_at(ix, r0, c0)).map(|t| t.as_js().to_string_lossy());
             let ctx = EntryContext {
                 locale: &self.locale,
                 current,
@@ -665,5 +738,107 @@ fn edit_value<'a>(v: &Scalar, units: &'a [u16]) -> EditValue<'a> {
         Scalar::Str(_) => EditValue::Text(units),
         Scalar::Bool(b) => EditValue::Bool(*b),
         Scalar::Err(e) => EditValue::Error(*e),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::grid::{FormulaLocale, number_edit_text};
+    use crate::session::SessionOpts;
+
+    /// A deterministic sequence (the tests draw integers and digit strings from it).
+    struct Lcg(u64);
+
+    impl Lcg {
+        fn next(&mut self) -> u64 {
+            self.0 = self.0.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+            self.0 >> 11
+        }
+    }
+
+    #[test]
+    fn integer_edit_text_is_number_edit_text() {
+        let mut r = Lcg(7);
+        let mut vals: Vec<f64> = vec![0.0, -0.0, 1.0, -1.0, 9.0, 10.0, 99_999_999.0, 100_000_000.0, 1e14, 999_999_999_999_999.0];
+        vals.extend([-999_999_999_999_999.0, 1e15, -1e15, 0.5, 1e300, f64::NAN, f64::INFINITY, 123_456_789_012.0]);
+        for _ in 0..20_000 {
+            let digits = 1 + r.next() % 15;
+            let mut v = 0.0f64;
+            for _ in 0..digits {
+                v = v * 10.0 + f64::from(u32::try_from(r.next() % 10).unwrap());
+            }
+            vals.push(if r.next().is_multiple_of(3) { -v } else { v });
+        }
+        for v in vals {
+            if let Some(t) = int_edit_text(v) {
+                for dec in [",", "."] {
+                    assert_eq!(String::from_utf16_lossy(&t), number_edit_text(v, dec), "{v}");
+                }
+            } else {
+                assert!(v.fract() != 0.0 || !(-1e15 < v && v < 1e15) || v.is_nan(), "{v} refused");
+            }
+        }
+    }
+
+    #[test]
+    fn plain_integer_entry_is_parse_entry() {
+        let mut r = Lcg(11);
+        let mut texts: Vec<String> =
+            ["0", "-0", "00", "007", "-", "", "5", "-5", "123456789012345", "1234567890123456", "1 2", "+5", "1,5", "1.5"]
+                .iter()
+                .map(|s| (*s).to_owned())
+                .collect();
+        for _ in 0..20_000 {
+            let n = 1 + r.next() % 16;
+            let mut t: String = (0..n).map(|_| char::from(b'0' + u8::try_from(r.next() % 10).unwrap())).collect();
+            if r.next().is_multiple_of(3) {
+                t.insert(0, '-');
+            }
+            texts.push(t);
+        }
+        for tag in ["pt-BR", "en-US"] {
+            let locale = FormulaLocale::for_tag(tag, None, None);
+            let translator = std::cell::RefCell::new(uo_calc::i18n::Translator::new());
+            let syn = LocaleSyntax::new(&locale, &translator);
+            for host_date_sep in [false, true] {
+                let ctx = EntryContext {
+                    locale: &locale,
+                    current: FmtCategory::General,
+                    row: 4,
+                    col: 2,
+                    date1904: false,
+                    year: 2025.0,
+                    names: &[],
+                    in_table: None,
+                    host_date_sep,
+                };
+                for t in &texts {
+                    let u: Vec<u16> = t.encode_utf16().collect();
+                    let Some(n) = plain_int_entry(&u) else { continue };
+                    match parse_entry(&u, &ctx, &syn) {
+                        Entry::Value { value: EntryValue::Number(m), fmt: None, quote_prefix: false } => {
+                            assert_eq!(n.to_bits(), m.to_bits(), "{tag} {t}");
+                        }
+                        other => panic!("{tag} {t}: {other:?}"),
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn general_xf_is_the_general_category() {
+        for locale in ["pt-BR", "en-US"] {
+            let opts = SessionOpts { locale: locale.to_owned(), ..SessionOpts::default() };
+            let s = Session::new_blank(opts, uo_calc::RandomSource::seeded(1)).unwrap();
+            let n = s.book.styles.cell_xfs.len();
+            for xf in (0..n + 2).map(|i| i as f64).chain([-1.0, 0.5, -0.0]) {
+                let (_, code) = format_of(&s.book.styles, xf, s.format.as_ref());
+                let general = format_category(Some(&code)) == FmtCategory::General;
+                assert!(!s.general_xf(xf) || general, "{locale} xf {xf}: {code}");
+            }
+            assert!(s.general_xf(0.0));
+        }
     }
 }
