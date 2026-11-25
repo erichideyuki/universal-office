@@ -154,3 +154,30 @@ fn m3_budgets() {
         }
     }
 }
+
+/// The drawings on paper (record "Drawings on paper"): the Excel-paginated PDF of every drawings oracle case and of the
+/// C4b drawing workbooks leaves nothing (the emission, chart and parse caches live with the export).
+#[test]
+fn m1_drawings_leave_nothing() {
+    let fonts = fonts();
+    let base = ExportOptions::default();
+    let mut files: Vec<PathBuf> = Vec::new();
+    for d in [Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/oracle/excel-print/dr/in"), dir().join("dr1")] {
+        let mut v: Vec<PathBuf> = std::fs::read_dir(d).unwrap().flatten().map(|e| e.path()).collect();
+        v.sort();
+        files.extend(v);
+    }
+    // warm-up: the one-time statics (the preset geometry tables, the chart engine's tables)
+    for path in &files {
+        export(&std::fs::read(path).unwrap(), "pdf", &base, &fonts);
+    }
+    clean();
+    for path in &files {
+        let bytes = std::fs::read(path).unwrap();
+        assert_no_leak(|| {
+            export(&bytes, "pdf", &base, &fonts);
+            clean();
+        });
+    }
+    assert!(files.len() >= 50, "{}", files.len());
+}

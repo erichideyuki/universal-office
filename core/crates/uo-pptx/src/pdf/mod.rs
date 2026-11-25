@@ -43,7 +43,10 @@ use crate::emit::{EmitFail, View, emit_slide};
 use crate::error::PptxError;
 use crate::links::{LinkSource, LinkTarget, ShowJump};
 use measure::PdfFonts;
-pub use measure::{FaceSet, FontSource, fallback_chain, fallback_families, fill_measures, powerpoint_chain, text_width, text_width_in};
+pub use measure::{
+    FaceSet, FontSource, MeasureRules, fallback_chain, fallback_families, fill_measures, fill_measures_with, powerpoint_chain, text_width,
+    text_width_in,
+};
 
 /// 1 px of the display list is 1 pt of the page: the slide is emitted at `1 / 12700` px per EMU.
 pub const PX_PER_EMU: f64 = 1.0 / 12700.0;
@@ -641,6 +644,70 @@ pub fn pdf_from_lists(
         w.page(list, res, src, &PageLinks::none())?;
     }
     w.finish()
+}
+
+/// Display lists painted over pages a host writes itself (the Sheet print: the host paints the cells with `uo-pdf`, the
+/// drawings come as Slides lists): one document whose interpreter resources (fonts, pictures, forms, patterns) every page
+/// shares. Made by [`with_overlay`].
+pub struct Overlay<'a> {
+    w: Writer<'a>,
+}
+
+/// Runs `f` with an [`Overlay`] over a new document (`options`' compression and limits, PowerPoint's fallback faces).
+pub fn with_overlay<R>(options: &PdfOptions<'_>, f: impl FnOnce(&mut Overlay<'_>) -> R) -> R {
+    let policy = PdfFonts { inner: options.fonts, ts: false };
+    let opts = options.clone_settings(&policy);
+    let mut o = Overlay { w: Writer::new(&opts) };
+    f(&mut o)
+}
+
+impl Overlay<'_> {
+    /// The document the host adds its pages to (`None` once built).
+    pub fn document(&mut self) -> Option<&mut PdfDocument<Vec<u8>>> {
+        self.w.doc.as_mut()
+    }
+
+    /// The content stream of a list (canvas space y down, the flip by `list.view.sh` included, self-contained `q … Q`) and
+    /// its operation count, for [`uo_pdf::PageWriter::raw`] on the page being written; its resources are in the document.
+    ///
+    /// # Errors
+    /// [`PdfFail::Pdf`] when the list is inconsistent, a limit was reached or the host cancelled.
+    pub fn paint(&mut self, list: &SlidesList, res: &SlidesResources, src: &dyn PartSource) -> Result<(u64, Vec<u8>), PdfFail> {
+        if self.w.cancelled() {
+            return Err(PdfFail::Pdf(PdfError::Cancelled));
+        }
+        validate(list, &res.lens()).map_err(|_| PdfFail::Pdf(PdfError::Invalid("the Slides list is inconsistent")))?;
+        let marks = links::LinkMarks::new(&[]);
+        let page = interp::run(&mut self.w, list, res, src, &marks);
+        if let Some(e) = page.fatal {
+            return Err(PdfFail::Pdf(e));
+        }
+        // the host's page has set its own state before (line width, colours, dashes): the interpreter starts from the
+        // canvas defaults, which are the PDF's
+        let mut content = Vec::with_capacity(page.content.len() + 48);
+        content.extend_from_slice(b"q 1 w 0 J 0 j 10 M [] 0 d 0 g 0 G\n");
+        content.extend_from_slice(&page.content);
+        content.extend_from_slice(b"Q\n");
+        Ok((page.ops, content))
+    }
+
+    /// What the lists drew and could not draw so far.
+    #[must_use]
+    pub fn report(&self) -> &PdfReport {
+        &self.w.report
+    }
+
+    /// The PDF bytes (the document is closed afterwards).
+    ///
+    /// # Errors
+    /// [`PdfFail::Pdf`] when a limit or the sink stopped the document.
+    pub fn build(&mut self) -> Result<Vec<u8>, PdfFail> {
+        if let Some(e) = self.w.fatal {
+            return Err(PdfFail::Pdf(e));
+        }
+        let doc = self.w.doc.take().ok_or(PdfFail::Pdf(PdfError::Invalid("the document is closed")))?;
+        Ok(doc.build()?)
+    }
 }
 
 /// [`pdf_from_lists`] with each list's hyperlinked runs (`Emission::links`): one annotation per drawn piece (the TS

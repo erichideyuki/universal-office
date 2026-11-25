@@ -137,9 +137,16 @@ fn read_frame(root: uo_opc::xml::Element<'_>, s: &mut Setup) {
         }
     }
     let mut fit = (1u32, 1u32);
+    if root.name() == "chartsheet" {
+        s.landscape = true;
+    }
     if let Some(ps) = root.first_child("pageSetup") {
         s.paper = uint(ps.attr("paperSize")).filter(|p| *p > 0).unwrap_or(1);
-        s.landscape = ps.attr("orientation") == Some("landscape");
+        s.landscape = match ps.attr("orientation") {
+            Some(o) => o == "landscape",
+            // a chart sheet prints in landscape unless it says otherwise (measured: no <pageSetup>, no orientation)
+            None => root.name() == "chartsheet",
+        };
         if let Some(sc) = num(ps.attr("scale")) {
             s.scale = math::max(10.0, math::min(400.0, math::floor(sc)));
         }

@@ -3426,7 +3426,7 @@ Declared (`DECLARED` in the test; each still differs, the test fails when one be
 | hf-styles | Excel writes "a&B" for `a&&b`; the bold-italic Aptos Narrow of `&"-,Bold Italic"` substituted |
 | hf-codes | the Arial Bold 14 header: GDI's VDMX ascent (+6 dots = 0.72 pt) |
 | numbers-hash, s-smoke | General numbers in narrow columns: Excel shortens the decimals before `####` (1.5 → "2"); the position of the hashes |
-| s-showcase | charts are not painted (one page less); wrapped text in a merged cell |
+| s-showcase | charts are not painted (one page less); wrapped text in a merged cell. **Since "Drawings on paper"**: its charts print and the page count is Excel's; left: booleans and errors centred by Excel, date/time texts 2–6 pt off, the wrapped merged text |
 | s-gaps-smoke | rich-text runs are painted as one run (their sizes and the row fit) |
 | cal-calibri16 | a 55.7-character column of a 16 pt Normal font: 6 dots of Excel's column fraction |
 | s-demo | an accounting format: GDI advances of the padded number (0.56 pt) |
@@ -3519,8 +3519,10 @@ tools/build-print-oracle.py <excel jsonl>… -- <geom jsonl>…`; the Rust side 
 
 ### Left
 
-1. **Charts, pictures and shapes** are not printed (the converter's PDF had none either); `&G` (header pictures) is skipped.
-2. **Rich-text runs** of a cell print as one run (the cell's font); the auto-fit of a row with rich runs.
+1. ~~Charts, pictures and shapes; `&G`~~: built and measured, section "Drawings on paper — Excel measured (as built)" (its
+   "Left" has what remains: form controls, cropped pictures, inline `&G` beside text, chart-engine rules).
+2. **Rich-text runs** of a cell print as one run (the cell's font); the auto-fit of a row with rich runs (measured in the
+   drawings set, case `dr-rich`, declared).
 3. **General numbers in narrow columns** (Excel shortens decimals before `####`; the grid's `layout_cell_text` has the rule)
    and the `####` position; `fill`/`justify`/`distributed`/indent alignments print as left/general; rotated text.
 4. **Wrapped text auto height**: a non-custom row with a wrapped cell prints its saved `ht` (Excel re-fits it on open).
@@ -3537,3 +3539,186 @@ tools/build-print-oracle.py <excel jsonl>… -- <geom jsonl>…`; the Rust side 
 One agent (Opus 5.5), with one restart of the process in the middle (the first Excel run was redone in full). Measuring and
 fitting the model ≈ 2 h (three Excel runs for the 97 cases), the module ≈ 1.5 h (the first comparison: 50 of 87 equal; then
 65, 70, 77, 84 of 97), bindings, tests and the record ≈ 1 h.
+
+## Drawings on paper — Excel measured (as built) (2026-11-25, Opus 5.5)
+
+The Excel-paginated PDF (`Pagination::Excel`) now prints the drawings of the sheets: charts (embedded `xdr:graphicFrame`
+and chart sheets), pictures (PNG with and without alpha, JPEG, GIF, BMP, EMF/WMF through the metafile recipes), shapes,
+text boxes, groups (a chart inside a group too), connectors, and the header/footer pictures (`&G`). Nothing new is
+re-ported: an object is emitted by the viewer's own path (C4b: `uo-dml-render` for shapes and pictures, the Sheet chart
+host and `chart-data.ts` port for charts) into a Slides display list of the page (1 unit = 1 pt), and that list is
+painted by the Slides PDF interpreter (`uo_pptx::pdf`, R-S5 and wave 5) into the print's own page, over the cells. No
+option changed (`PdfOptions`, the C ABI and the C# facade are as they were: the drawings print by default, as Excel).
+
+### Code
+
+| Piece | Where |
+|---|---|
+| Anchors at the print geometry, the printed range, the panes of a page, `fPrintsWithSheet`, `&G` pictures (VML of `legacyDrawingHF`), the oracle's picture walk | `src/export/print_draw.rs` (a child module of `print.rs`) |
+| One page's drawings as one Slides list (pane clips, charts at `px_per_pt` = the zoom, shapes at `zoom / 12700` px per EMU, `&G` pictures) | `src/view/drawing.rs` `emit_print_page`, `print_shapes`, `print_theme` (`#[cfg(feature = "export")]`: the viewer's functions are untouched, `uo-sheet.wasm` byte-identical) |
+| The page: the cells as before, then the drawings' content stream (`PageWriter::raw`); the measure rounds answered from the caller fonts | `src/export/print.rs` (`DrawCtx`, `face_set`, `run`, `to_pdf`, `paint_page`); the plan learns the printed range from the drawings, the chart sheets, the trailing pages with only a drawing |
+| A list interpreted over pages a host writes itself; the measure filler without a deck | `uo-pptx` `pdf::{Overlay, with_overlay, fill_measures_with, MeasureRules}` (additive: `pdf`/`pdf_from_lists` and the Slides PDF bytes unchanged) |
+| Feature | `uo-xlsx` `export` now also turns on `view` and depends on `uo-pptx` (`pdf`) and `uo-image` (the oracle's pixel sizes) |
+
+`Overlay::paint` wraps the interpreter's content in `q 1 w 0 J 0 j 10 M [] 0 d 0 g 0 G … Q`: the cells set their own
+line width (1 dot) before, and the interpreter starts from the canvas defaults (found by the first comparison: every shape
+outline came out 0.12 pt).
+
+### Oracle
+
+- **Excel 365** 16.0 build 20625 pt-BR, its own invisible instance through `tools/parallel/word-lock.mjs`, the same
+  `tools/excel-print.ps1` (now also recording `Worksheet.Shapes`: name, type, screen Left/Top/Width/Height, placement,
+  `PrintObject`, top-left and bottom-right cells). Printer "Microsoft Print to PDF" (registry `Device` unchanged before and
+  after both runs). Two Excel runs (39 cases, then 44 with the questions the first left).
+- **Cases** (`js/gen-print-drawings.mjs` → `tests/oracle/excel-print/dr/in/*.xlsx`, 44 workbooks, 384 KB; pictures generated
+  by `tools/gen-print-images.py` with Pillow: patterns, an alpha ramp, a hand-written EMF; no third-party image): the three
+  anchor kinds with offsets (past the cell, negative, inside one cell), every picture format, crop/rotation/flip/outline,
+  custom widths and heights, hidden rows and columns (`editAs` twoCell/oneCell, one-cell, absolute), objects across
+  automatic and manual row/column breaks, scale 50/150/60 and fit 1×1, centring with headings, landscape, an object
+  beyond the data, a chart beyond the data, a sheet with only a shape, `fPrintsWithSheet="0"` on a picture/shape/chart,
+  a print area cutting a picture, two print areas, title rows and title columns holding objects, `draft="1"`, eight
+  chart families (column, bar with labels, stacked, line, area, pie, doughnut, scatter) and a one-cell chart, chart sheets
+  (landscape, portrait with margins and header, no page setup), shapes (presets, gradient, dashed outline, text, rotation,
+  text box, callout, shadow), groups with a picture and a chart, connectors, `&G` alone and beside text, rich-text cells.
+- **Committed** (`tests/oracle/excel-print/dr/`): `cases.json`, the inputs, and `excel.tsv.gz` (34 KB: per page the size,
+  the visible text runs as before, and `img` lines: the bounds of every image/form pdfium places and its pixel size).
+  Excel's PDFs stay in `core/target/excel-print/dr/pdf` (they embed Calibri/Aptos).
+- **Replay** (`tests/excel_print.rs` `excel_print_drawings`, CI): equal = the same pages (count, size to 0.01 pt); every
+  Excel run is a Rust cell/header run at ≤ 0.5 pt with the same size, or lies in an object's box on that page (± 3 pt: a
+  chart label, a shape's text; their positions are the local comparison's), and the counts add up (Excel's runs = the Rust
+  cell runs + those drawing texts on a page stored whole); every Excel picture is a Rust picture with the same pixel size and
+  bounds within **0.5 pt** (the list's transforms applied: rotation, flips, the pane offset), a metafile form inside the
+  Rust picture's box (± 2 pt: pdfium bounds a form by its content), and no Rust picture is left over.
+- **Local comparison** (`tools/print-draw-compare.py`, pdfium + pdfminer over Excel's and the Rust PDFs, not in CI: it needs
+  Excel's PDFs): per page the pictures (bounds ≤ 0.5 pt, the decoded pixels' sha256 by the same decoder on both sides), a
+  raster of the drawings (both PDFs at 144 dpi; inside the union of the Rust drawing boxes a pixel differs when no pixel of
+  the other image within 1 px is within 40 on every channel — the Slides oracle's rule), and the drawing texts matched by
+  text (|dx|, |dy|).
+
+Tolerances: pictures 0.5 pt because Excel places them on whole printer dots (0.12 pt) and so do we (anchors in dots, the
+offsets rounded as Excel), so a wrong rule (a column ratio, a rounding) moves them by a dot or more and anything above a
+few hundredths is a real difference; drawing texts 2 pt in the local comparison because the chart engine's text layout is
+`uo-charts`' (measured against PowerPoint, wave 5), not this frontier's; raster: no budget is asserted, the agreement is
+reported per kind (the differences are antialiasing, JPEG re-encoding, shadows and the chart rules below).
+
+### Excel facts (measured; one line each)
+
+- Drawings print **over the cells and gridlines, under the page frame**; every page draws every object that reaches it.
+- An anchor **cell edge is the printed edge, in whole dots at every zoom** (a 64 px Calibri column is 430 dots under a
+  drawing, where the cell text keeps 429.71 at 100 %).
+- An **offset** prints as screen px × the printer's dots per screen px of its axis (MDW print / MDW screen across, default
+  row print / screen down) × the zoom, **rounded half away from zero**; it never passes its cell (a hidden column/row is 0);
+  a negative offset counts as is.
+- **One-cell size, absolute position and size** are points (EMU / 12700) × the zoom, not scaled by the column/row ratios.
+- `editAs` does not matter on paper: a two-cell anchor is placed by its from/to cells (hidden rows/columns shrink it).
+- Rotation 45–135° swaps the anchor box around its centre (the viewer's rule); the picture is drawn turned.
+- **Each pane** (title rows/columns and the body) draws the objects that reach it, at the pane's offset, **clipped to the
+  pane**: an object across a break is cut on both pages; an object in title rows repeats with them; the part past a print
+  area is cut.
+- An object whose left edge is the pane's right edge is drawn (clipped out), one whose right edge is the pane's left edge
+  is not; the clip is the pane in whole dots (a sliver past the cells' fractional edge shows).
+- **Without a print area the printed range reaches every printed object's bottom-right cell** (`BottomRightCell`): a
+  picture or chart beyond the data adds pages; a sheet with only a shape prints; a page with only a drawing is not a
+  trailing empty page.
+- `fPrintsWithSheet="0"` objects are left out; **`draft="1"` prints no drawing (and no gridline)**.
+- A **chart sheet** prints one page: the chart at its absolute anchor's size from the top-left margins (not fitted, not
+  zoomed; clipped by the page); without `orientation` (or without `<pageSetup>`) it is **landscape**; page numbers continue.
+- Pictures keep their pixels (PNG/GIF/BMP as Flate, GIF indexed), except **JPEG, which Excel re-encodes** (smaller, other
+  pixels) with `/Interpolate true`; a PNG with alpha is written **premultiplied with `/Matte [0 0 0]`** on its SMask; a
+  **cropped picture is embedded cropped** (34 × 30 px of 48 × 32); a 10 px high picture was resampled to 48 × 20 px.
+- EMF/WMF pictures are vector forms; shape **shadows are rasters** (the shape's and, for a filled shape, its text's).
+- Charts are vector paths and real text (the cell fonts' em rounded to dots: 10 pt labels print at 9.96 pt).
+- A `&G` picture is its VML box rounded to whole screen px (`20pt` → 27 px), × the column/row ratios × the header zoom;
+  head: top at the header margin; foot: bottom at the footer margin; left/right at the section edge, centre floored.
+- A **section with text and `&G`** lays the picture inline: 16 dots down from the edge, the text after it (12 dots) on a
+  baseline 16 dots above the picture's bottom (not built: declared).
+- An offset past its cell leaves a 0.02 pt sliver of the picture's first pixel column (Excel), nothing (us).
+
+### Decisions (declared)
+
+| # | Decision | Why |
+|---|---|---|
+| DR-1 | **One emission, one interpreter**: the print emits each page's drawings with the viewer's code into a Slides list and paints it with the Slides PDF interpreter (`Overlay`), into the same document as the cells (fonts, pictures, forms embedded once). | No second renderer of shapes or charts; the viewer and the PDF agree by construction. |
+| DR-2 | **Rules**: the drawings use `SlidesRules::default()` (the Office-measured rules) and the Sheet chart profile, as the viewer; the fonts are the caller's (`PdfOptions.fonts` as a `FaceSet`, Liberation Sans the fallback), measured and embedded by the interpreter. | The viewer's defaults; no proprietary font. |
+| DR-3 | **Per page, fresh resources** (`SlidesResources`, `EmitCaches`), the parse/chart/measure caches kept for the export (`Drawings`), pictures embedded once by part. | Memory bounded by a page; M1 0 B. |
+| DR-4 | **No-print flags are read from the drawing part in the export** (`no_print_orders`), not stored in the reader's model. | The reader is in `uo-sheet.wasm`, which stays byte-identical. |
+| DR-5 | **Form controls are not printed** (`xdr` objects with a `control`). | Excel draws the control itself; not measured on paper. |
+| DR-6 | **A cropped picture** is the whole picture placed and clipped (Excel embeds the cropped pixels); **JPEG** passes through (Excel re-encodes); **alpha** is straight (Excel premultiplies with `/Matte`). | Same picture on paper; no re-encoding. |
+| DR-7 | **`&G` beside text** is drawn at the section edge, the text as without it. | The inline rule measured on one case only. |
+
+### Results
+
+| Set | Cases | Equal | Declared | Unexplained | Compared |
+|---|---|---|---|---|---|
+| drawings (`excel_print_drawings`, CI) | 44 (102 pages) | 38 | 6 | 0 | 9,420 cell runs, 347 drawing texts, 42 pictures |
+| the 97 cases before (`excel_print_oracle`) | 97 | 84 | 13 | 0 | 35,190 runs (unchanged); `s-showcase` now has Excel's page count (its charts print); its remaining differences are cells |
+
+Local comparison (`tools/print-draw-compare.py`, 44 cases): **page count and size equal on all 44**; pictures 57 placed by
+Excel, **48 within 0.5 pt with identical decoded pixels** (the other 9: 3 shadows, the cropped picture, the JPEG and the
+alpha PNG — placed exactly, other pixels by DR-6 —, the 0.02 pt sliver and the resampled 10 px picture of
+`dr-pic-offsets`, the two `&G` beside text); raster agreement inside the drawings **0.972** (11.3 M px compared):
+
+| Kind | Cases | Pages | Raster agreement | Texts within 1 pt / 2 pt | Pictures ≤ 0.5 pt |
+|---|---|---|---|---|---|
+| pictures and anchors | 22 | 52 | 0.9745 | 447 / 451 of 455 | 44 of 50 |
+| charts (incl. chart sheets) | 15 | 32 | 0.9712 | 408 / 412 of 483 | 1 of 1 |
+| shapes, groups, connectors, titles, areas | 7 | 18 | 0.9746 | 15 / 15 of 16 | 3 of 6 (the 3 shadows) |
+
+The raster differences are antialiasing of edges and text (no geometry difference in the side-by-side renders), Excel's
+JPEG re-encoding and interpolation, and the chart rules below.
+
+Declared (`DECLARED_DR`): `dr-pic-offsets` (the sliver and the resampled picture), `dr-crop-rot` (DR-6 crop), `dr-shapes`
+(raster shadows: Excel's shadow images, ours a colour + soft mask), `dr-hf-text-image` (DR-7), `dr-widths` and `dr-rich`
+(cells: `####` in a 0.5-character column and rich-text runs — the print oracle's existing classes, not drawings).
+
+**Chart text differences** (local comparison, 71 of 483 runs over 2 pt; rules of `uo-charts`, not of the print):
+a rich title run without a typeface prints in **Arial** in Excel (our theme minor font, Calibri) — 13 titles; **bar data
+labels** 3.6 pt further out in Excel; **pie data labels** at Excel's best-fit position (8–64 pt off); the spacing of a
+**top legend**'s entries (2.5–5 pt). To measure in the chart oracle (`uo-charts.md`) before changing the engine.
+
+### Memory, security, speed
+
+- `tests/export_memory.rs` `m1_drawings_leave_nothing`: the Excel PDF of the 44 cases and the 16 `dr1` workbooks leaves 0 B.
+- `tests/export_hostile.rs`: a picture claiming 100,000 × 100,000 px (refused by the decoder: left out), 300 nested groups,
+  a broken and a garbage chart part, absolute anchors with `1e30`/`NaN`/negative sizes, 2,000 pictures — no panic, each
+  under both reading rules; an anchor at `XFD1048576` extends the printed range to the whole sheet and is the grid `Limit`
+  (not 17 billion cells); 60 damaged drawing workbooks (truncated, bit-flipped): no panic.
+- A page with drawings re-emits until the measure table answers (≤ `MAX_ROUNDS`, the table kept for the export).
+
+### Files
+
+`crates/uo-xlsx/{Cargo.toml, src/export/{print.rs, print_draw.rs, print_setup.rs (chart sheets in landscape), mod.rs},
+src/view/drawing.rs (export-only functions), examples/print_oracle.rs (drawings and pictures in `<id>.runs.json`),
+tests/{excel_print, export_memory, export_hostile}.rs, js/{gen-print-drawings.mjs, lib/gen-drawings.mjs (THEME exported)},
+tools/{excel-print.ps1 (shapes), gen-print-images.py, print-draw-compare.py, build-print-oracle.py (`--dir`, `--pdfs`,
+`img`)}, tests/oracle/excel-print/dr/{cases.json, in/*.xlsx, excel.tsv.gz}}`; `crates/uo-pptx/src/pdf/{mod.rs (Overlay),
+measure.rs (fill_measures_with)}`; `docs/modules/uo-xlsx.md`.
+
+To measure again: `node core/crates/uo-xlsx/js/gen-print-drawings.mjs`; the Excel command of `tools/excel-print.ps1` with
+`-Dir core/crates/uo-xlsx/tests/oracle/excel-print/dr -Out core/target/excel-print/dr`; `python -I tools/pdf-geom.py
+<pdfs> > geom.jsonl`; `python -I tools/build-print-oracle.py --dir tests/oracle/excel-print/dr --pdfs
+core/target/excel-print/dr/pdf <excel jsonl> -- <geom jsonl>`; the Rust side `cargo run --release -p uo-xlsx --features
+export --example print_oracle -- core/crates/uo-xlsx/tests/oracle/excel-print/dr core/target/excel-print/dr/rust`, then
+`python -I tools/print-draw-compare.py core/target/excel-print/dr/pdf core/target/excel-print/dr/rust out.json`.
+
+### Left
+
+1. **Chart rules** found by the comparison (above): Arial for rich titles without a typeface, bar and pie data label
+   positions, top legend spacing — `uo-charts` (Excel and PowerPoint may share them: measure there).
+2. **`&G` beside text** (inline layout, DR-7); `&G` in the even/first variants is read (`LHEVEN`, `LHFIRST`…) but not measured.
+3. **Cropped pictures** as cropped pixels, JPEG re-encoding and alpha premultiplication (DR-6) — only if a byte-level match
+   is wanted; the page looks the same.
+4. **Form controls** on paper (DR-5); **conditional formats, table styles and sparklines** on paper (cells: `s-showcase`
+   shows a colour scale, data bars and a table style Excel prints and we do not).
+5. **Shadows**: Excel's raster shadows (and a filled shape's text shadow) against our colour + soft mask.
+6. **Rich-text runs** of cells (unchanged from "Print pagination", now also case `dr-rich`).
+7. Draft mode also drops gridlines in Excel (`dr-draft`: no path at all); the cells part still draws them.
+8. **Speed** of pages with drawings not benchmarked (`export_bench` has no drawing workbook): each page re-emits its objects
+   (the parse, chart and measure caches are kept for the export; pictures are embedded once).
+
+### Process metrics
+
+One agent (Opus 5.5). Generator and first Excel run ≈ 40 min; the emission/overlay ≈ 1 h; comparison rounds (whole-dot
+anchor edges, the pane touch rule, the overlay's graphics state, chart-sheet orientation, `&G` px rounding) ≈ 1 h; tests,
+hostile/memory, record ≈ 1 h. Rework: the first wasm-safety review moved the no-print flag out of the reader and the
+viewer's shape reader back to its original form (DR-4).

@@ -660,3 +660,214 @@ pub(super) fn paint_chartsheet(g: &mut Rg<'_>, w: f64, h: f64) {
     let end = g.o.list.items.len();
     g.spans.push((u32::try_from(start).unwrap_or(u32::MAX), u32::try_from(end).unwrap_or(u32::MAX)));
 }
+
+// ------------------------------------------------------------------------------------------------ the print (feature export)
+
+/// [`theme_of`] over the drawings' state alone (the print; the viewer's function is kept as it is).
+#[cfg(feature = "export")]
+fn print_theme(dr: &mut Drawings, book: &Book) -> Arc<DmlTheme> {
+    if let Some(t) = &dr.theme {
+        return Arc::clone(t);
+    }
+    let src = BookSource { pkg: &book.pkg, cache: &dr.src, rules: dr.rules };
+    let t = Arc::new(drawing_theme(&src, book));
+    dr.theme = Some(Arc::clone(&t));
+    t
+}
+
+/// [`shapes_at`] over the drawings' state alone (the print): the same parse cache and reading.
+#[cfg(feature = "export")]
+fn print_shapes(dr: &mut Drawings, book: &Book, si: usize, oi: usize, obj: &DrawingObject, t: Rect) -> Arc<Vec<Shape>> {
+    let key = Some([math::round(t.x).to_bits(), math::round(t.y).to_bits(), math::round(t.w).to_bits(), math::round(t.h).to_bits()]);
+    if let Some(i) = dr.parsed.iter().position(|p| p.sheet == si && p.obj == oi) {
+        if dr.parsed[i].key == key {
+            let p = dr.parsed.remove(i);
+            let s = Arc::clone(&p.shapes);
+            dr.parsed.push(p);
+            return s;
+        }
+        dr.parsed.remove(i);
+    }
+    let theme = print_theme(dr, book);
+    let placed = place_element(&obj.el, t);
+    let el = placed.as_ref().unwrap_or(&obj.el);
+    let mut text = String::new();
+    xel_xml(&mut text, el);
+    let mut shapes = match uo_dml_render::source::parse_xml(text) {
+        Ok(doc) => {
+            let doc = Arc::new(doc);
+            let er = ElementRef { element: doc.root().id(), doc: Arc::clone(&doc) };
+            let src = BookSource { pkg: &book.pkg, cache: &dr.src, rules: dr.rules };
+            uo_dml_render::read::read_drawing_elements(&src, Limits::default(), &obj.part, &[er], &theme, ShapePrefix::Xdr)
+                .ok()
+                .and_then(|mut v| v.pop())
+                .unwrap_or_default()
+        }
+        Err(_) => Vec::new(),
+    };
+    let ctx = excel_text();
+    for s in &mut shapes {
+        finish_shape(s, &ctx, &theme);
+    }
+    let shapes = Arc::new(shapes);
+    if dr.parsed.len() >= MAX_PARSED {
+        dr.parsed.remove(0);
+    }
+    dr.parsed.push(Parsed { sheet: si, obj: oi, key, shapes: Arc::clone(&shapes) });
+    shapes
+}
+
+/// What a printed pane draws (record `uo-xlsx.md` "Drawings on paper — Excel measured (as built)").
+#[cfg(feature = "export")]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum PrintKind {
+    /// `ws.charts[i]`
+    Chart(usize),
+    /// `ws.drawings[i]`
+    Object(usize),
+}
+
+/// One drawing placed on a printed page: its anchor box and the pane clip (points from the page's top left).
+#[cfg(feature = "export")]
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct PrintPlaced {
+    pub kind: PrintKind,
+    pub r: Rect,
+    pub clip: Rect,
+}
+
+/// A header/footer picture (`&G`): its box (points) and the media part.
+#[cfg(feature = "export")]
+pub(crate) struct PrintPicture<'p> {
+    pub r: Rect,
+    pub part: &'p str,
+}
+
+/// The drawings of one printed page as one Slides list (1 unit = 1 pt, y down from the top of a page of `w` × `h` pt):
+/// each object in its pane clip, charts through the Sheet's chart engine, shapes and pictures through the DrawingML
+/// emission at the print zoom `zf` (1 = 100 %), the header/footer pictures last. Returns the list and the measurements the
+/// emission could not answer (the caller fills the table and emits again; the list of a pass with questions is discarded).
+#[cfg(feature = "export")]
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn emit_print_page(
+    dr: &mut Drawings,
+    book: &Book,
+    si: usize,
+    ws: &crate::read::model::Worksheet,
+    placed: &[PrintPlaced],
+    pictures: &[PrintPicture<'_>],
+    zf: f64,
+    (w, h): (f64, f64),
+    res: &mut uo_render::slides::SlidesResources,
+    caches: &mut EmitCaches,
+) -> (uo_render::slides::SlidesList, Vec<MeasureReq>) {
+    use uo_render::slides::{FillRule, Rect4, SItem};
+    // a placed object read once at its size (the box at the origin, moved by the emission's offset: the parse cache serves
+    // every page and pane)
+    enum Ready {
+        Chart(Arc<super::chart::ChartModel>, Rect),
+        Shapes(Arc<Vec<Shape>>, Vec<Option<Arc<super::chart::ChartModel>>>, Rect),
+    }
+    let scale = zf / 12700.0;
+    let mut ready: Vec<(Ready, Rect)> = Vec::with_capacity(placed.len());
+    for p in placed {
+        if !(p.r.w >= 0.0 && p.r.h >= 0.0) {
+            continue;
+        }
+        match p.kind {
+            PrintKind::Chart(i) => {
+                let Some(ch) = ws.charts.get(i) else { continue };
+                let Some(part) = ch.part.as_deref() else { continue };
+                if p.r.w <= 0.0 || p.r.h <= 0.0 {
+                    continue;
+                }
+                let xml = ch.chart_xml.clone();
+                let Some(model) = dr.charts.get(book, part, || Some(xml)) else { continue };
+                ready.push((Ready::Chart(model, p.r), p.clip));
+            }
+            PrintKind::Object(oi) => {
+                let Some(obj) = ws.drawings.get(oi) else { continue };
+                if obj.control.is_some() {
+                    // form controls: Excel's own drawing of the control, not measured on paper (record "Left")
+                    continue;
+                }
+                let mut t = Rect { x: 0.0, y: 0.0, w: p.r.w / scale, h: p.r.h / scale };
+                let rot = top_rot(&obj.el);
+                if rot != 0.0 && swaps_box(rot) {
+                    t = Rect { x: (t.w - t.h) / 2.0, y: (t.h - t.w) / 2.0, w: t.h, h: t.w };
+                }
+                let shapes = print_shapes(dr, book, si, oi, obj, t);
+                if shapes.is_empty() {
+                    continue;
+                }
+                let charts = shapes
+                    .iter()
+                    .map(|s| {
+                        let ch = s.extras.as_deref().and_then(|e| e.chart.as_deref())?;
+                        let part = ch.part.clone();
+                        dr.charts.get(book, &part, || match book.pkg.find_text(&part).ok().flatten() {
+                            Some(t) if !t.is_empty() => Some(t.into_owned()),
+                            _ => None,
+                        })
+                    })
+                    .collect();
+                ready.push((Ready::Shapes(shapes, charts, p.r), p.clip));
+            }
+        }
+    }
+    let src = BookSource { pkg: &book.pkg, cache: &dr.src, rules: dr.rules };
+    let env = Env { src: &src, table: &dr.table, rules: dr.rules };
+    let view = uo_render::slides::ViewBox { ox: 0.0, oy: 0.0, scale: 1.0, sw: w, sh: h };
+    let mut cx = Cx::new(&env, res, caches, view);
+    for (item, clip) in &ready {
+        cx.save();
+        cx.push(SItem::BeginPath);
+        let sp = cx.path_span(&[PathOp::Rect(Rect4 { x: clip.x, y: clip.y, w: clip.w, h: clip.h })]);
+        cx.push(SItem::AppendPath(sp));
+        cx.push(SItem::Clip(FillRule::NonZero));
+        match item {
+            Ready::Chart(model, r) => {
+                let rect = uo_charts::emit::Rect { x: r.x, y: r.y, w: r.w, h: r.h };
+                let _ = emit_host_chart(&mut cx, &model.space, &model.host, rect, zf, sheet_profile(), "");
+            }
+            Ready::Shapes(shapes, charts, r) => {
+                let p = EmitParams { scale, ox: r.x, oy: r.y, slide_w: 0.0, slide_h: 0.0, clip_overflow: true, suppress_text: None };
+                // a chart inside a group: the Sheet's chart engine, in the order of its neighbours
+                let mut from = 0usize;
+                for (i, s) in shapes.iter().enumerate() {
+                    let Some(model) = charts.get(i).and_then(Option::as_ref) else { continue };
+                    let Some(xf) = s.xfrm.as_ref() else { continue };
+                    if from < i {
+                        emit_shapes_into(&mut cx, &shapes[from..i], &p);
+                    }
+                    from = i + 1;
+                    let rect = uo_charts::emit::Rect { x: xf.x * scale + r.x, y: xf.y * scale + r.y, w: xf.cx * scale, h: xf.cy * scale };
+                    if rect.w > 0.0 && rect.h > 0.0 {
+                        let _ = emit_host_chart(&mut cx, &model.space, &model.host, rect, zf, sheet_profile(), "");
+                    }
+                }
+                if from < shapes.len() {
+                    emit_shapes_into(&mut cx, &shapes[from..], &p);
+                }
+            }
+        }
+        cx.restore();
+    }
+    for pic in pictures {
+        let Some(mid) = uo_dml_render::PartSource::media(&src, pic.part) else { continue };
+        let img = match cx.special_img(mid) {
+            Some(Some(img)) => Some(img.src),
+            Some(None) => None,
+            None => cx.media_img(mid).map(|(id, _, _)| uo_render::slides::ImageSrc::Media(id)),
+        };
+        if let Some(src) = img {
+            cx.push(SItem::DrawImage(uo_render::slides::DrawImageItem {
+                src,
+                s: None,
+                d: Rect4 { x: pic.r.x, y: pic.r.y, w: pic.r.w, h: pic.r.h },
+            }));
+        }
+    }
+    let needs = cx.take_needs();
+    (cx.list, needs)
+}

@@ -32,7 +32,7 @@ use crate::rules::SheetRules;
 
 pub use cellvalue::{TypedKind, is_date_time_code, iso_date, iso_date_time, iso_duration};
 pub use model::{col_width_px, col_widths_px, row_heights_pt};
-pub use print::{PrintedPage, PrintedRun};
+pub use print::{PrintedImage, PrintedPage, PrintedRun};
 
 /// Which sheet an export takes (`SheetExportOptions.sheet` of the TS: an index or a name).
 #[derive(Clone, Debug, Default, PartialEq)]

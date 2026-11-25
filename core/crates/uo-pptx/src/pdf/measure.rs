@@ -444,11 +444,40 @@ pub(crate) fn text_width_ctx(
 /// The answers to `reqs`, written into `table`. Unknown faces answer 0-width text (nothing to measure with);
 /// metafile probes (A8, A13, A14) are answered from the same faces (A14: never decodable here).
 pub fn fill_measures(deck: &Deck, fonts: &dyn FontSource, table: &mut MeasureTable, reqs: &[MeasureReq]) {
-    // the deck's fallback rule and the context-carrying family names (a no-op over a source already wrapped)
-    let policy = PdfFonts { inner: fonts, ts: deck.rules().ts_fallback_fonts };
+    let rules = deck.rules();
+    let src = deck.source();
+    fill_measures_with(
+        fonts,
+        table,
+        reqs,
+        &MeasureRules { ts_fallback_fonts: rules.ts_fallback_fonts, ts_first_baseline: rules.ts_first_baseline },
+        &src,
+    );
+}
+
+/// The rules [`fill_measures_with`] answers under (a deck's are its `SlidesRules`).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct MeasureRules {
+    /// The frozen TS fallback chain instead of PowerPoint's.
+    pub ts_fallback_fonts: bool,
+    /// The hhea font box of the first-line baseline (the TS) instead of PowerPoint's OS/2 line box.
+    pub ts_first_baseline: bool,
+}
+
+/// [`fill_measures`] without a deck: the media sizes come from `media` (the Sheet print's drawings, whose package is not a
+/// deck).
+pub fn fill_measures_with(
+    fonts: &dyn FontSource,
+    table: &mut MeasureTable,
+    reqs: &[MeasureReq],
+    rules: &MeasureRules,
+    media_src: &dyn PartSource,
+) {
+    // the fallback rule and the context-carrying family names (a no-op over a source already wrapped)
+    let policy = PdfFonts { inner: fonts, ts: rules.ts_fallback_fonts };
     let fonts: &dyn FontSource = &policy;
     // the font box of the first-line baseline: PowerPoint's OS/2 line box, or the hhea metrics the TS measured
-    let ppt_box = !deck.rules().ts_first_baseline;
+    let ppt_box = !rules.ts_first_baseline;
     for r in reqs {
         match r {
             MeasureReq::CharAt1000 { face, ch } => {
@@ -478,7 +507,7 @@ pub fn fill_measures(deck: &Deck, fonts: &dyn FontSource, table: &mut MeasureTab
             }
             MeasureReq::FontAvailable { family } => table.set_font_available(family, fonts.face(family, false, false).is_some()),
             MeasureReq::ImageSize { media } => {
-                let size = deck.source().media_entry(*media).and_then(|(_, b)| picture_size(&b)).unwrap_or((96.0, 96.0));
+                let size = media_src.media_entry(*media).and_then(|(_, b)| picture_size(&b)).unwrap_or((96.0, 96.0));
                 table.set_image_size(*media, size.0, size.1);
             }
             MeasureReq::MetaText { font, text } => {

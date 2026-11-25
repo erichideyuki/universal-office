@@ -1,6 +1,6 @@
 //! Prints the Excel print-oracle workbooks with the Rust PDF export (record `core/docs/modules/uo-xlsx.md` "Print
-//! pagination — Excel measured (as built)"): `<out>/<id>.pdf` and `<out>/<id>.runs.json` (the text runs the replay
-//! compares) for every id of `<dir>/cases.json`.
+//! pagination — Excel measured (as built)" and "Drawings on paper"): `<out>/<id>.pdf` and `<out>/<id>.runs.json` (the text
+//! runs, the visible drawing boxes and the pictures the replay compares) for every id of `<dir>/cases.json`.
 //!
 //!   cargo run --release -p uo-xlsx --features export --example print_oracle -- <dir> <out> [<now serial>] [<file path>]
 
@@ -69,6 +69,20 @@ fn main() {
                         s.push(',');
                     }
                     s.push_str(&format!("[{:?},{},{},{}]", r.text, r.x, r.base, r.size));
+                }
+                s.push_str("],\"drawings\":[");
+                for (j, d) in p.drawings.iter().enumerate() {
+                    if j > 0 {
+                        s.push(',');
+                    }
+                    s.push_str(&format!("[{},{},{},{}]", d[0], d[1], d[2], d[3]));
+                }
+                s.push_str("],\"images\":[");
+                for (j, d) in p.images.iter().enumerate() {
+                    if j > 0 {
+                        s.push(',');
+                    }
+                    s.push_str(&format!("[{},{},{},{},{},{}]", d.rect[0], d.rect[1], d.rect[2], d.rect[3], d.px.0, d.px.1));
                 }
                 s.push_str("]}");
             }
