@@ -124,8 +124,11 @@ that is a member of the `@universal-office` organization on npmjs.com, with 2FA 
    (`sheet`, `UO_SHEET_WASM`), `uo-sheet-editor.wasm` (`sheet,sheet-edit`, `UO_SHEET_EDITOR_WASM`), `uo-xls.wasm`
    (`sheet-xls`, `UO_XLS_WASM`) and `uo-sheet-export.wasm` (`sheet-export`, `UO_SHEET_EXPORT_WASM`: the exporters,
    loaded on the first File > Download / Print). `build-pkg` checks each one's exports and its licence notices
-   (`core/licenses`, artifacts `wasm-sheet`, `wasm-sheet-editor`, `wasm-xls`, `wasm-sheet-export`). The
-   `publish-packages.yml` workflow does not build the Sheet (or Slides) modules yet.
+   (`core/licenses`, artifacts `wasm-sheet`, `wasm-sheet-editor`, `wasm-xls`, `wasm-sheet-export`).
+   `@universal-office/slides-viewer` ships `uo-slides.wasm` (`slides`, `UO_SLIDES_WASM`) and `@universal-office/slides`
+   `uo-slides-editor.wasm` (`slides,slides-edit`, `UO_SLIDES_EDITOR_WASM`); both add `uo-slides-ppt.wasm`
+   (`slides-ppt`, `UO_SLIDES_PPT_WASM`: the `.ppt` converter, loaded on demand). The `publish-packages.yml` workflow
+   builds all nine modules (step "Engine modules") into `core/target/pkg-wasm/` with these names.
 3. Generate the publishable folder of each package (or of all of them, with no arguments):
 
    ```bash
