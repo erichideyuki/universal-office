@@ -13,6 +13,8 @@
 //! walk of the TS over that area throws the walk's own NeedCell when it reaches the end of what was seen — so the
 //! first throw is the TS's too.
 
+use std::sync::Arc;
+
 use crate::criteria::{Criterion, parse_criterion};
 use crate::fnreg::{CallArgs, FnBody, FnContext, Throw};
 use crate::key::Area;
@@ -59,8 +61,8 @@ fn check_criterion(ctx: &dyn FnContext, raw: Scalar) -> Result<(), ErrorCode> {
 struct Gathered {
     area: Area,
     cols: u64,
-    keys: Vec<u64>,
-    vals: Vec<Scalar>,
+    keys: Arc<[u64]>,
+    vals: Arc<[Scalar]>,
     /// The walk stopped at a dirty cell after the cells gathered (its NeedCell); `None` = complete.
     stop: Option<Throw>,
     /// The cursor of the last lookup.
@@ -70,7 +72,14 @@ struct Gathered {
 impl Gathered {
     fn walk(area: Area, ctx: &mut dyn FnContext) -> R<Self> {
         let cols = u64::from(area.c2 - area.c1 + 1);
-        let (mut keys, mut vals) = (Vec::new(), Vec::new());
+        // a complete walk of this area earlier in the pass, still valid (the engine drops it on any write that could
+        // change a cell of it: stage 5, `PassCache::gathered`)
+        if let Some((keys, vals)) = ctx.pass_cache().and_then(|pc| pc.gathered(area)) {
+            return Ok(Self { area, cols, keys, vals, stop: None, cur: 0 });
+        }
+        // sized for the area (bounded: a whole-column reference of a sparse sheet does not reserve a million)
+        let n = usize::try_from(u64::from(area.r2 - area.r1 + 1) * cols).unwrap_or(usize::MAX).min(1 << 16);
+        let (mut keys, mut vals) = (Vec::with_capacity(n), Vec::with_capacity(n));
         let r = ctx.for_each_cell(area, &mut |v, r, c| {
             keys.push(u64::from(r - area.r1) * cols + u64::from(c - area.c1));
             vals.push(v);
@@ -80,6 +89,12 @@ impl Gathered {
             Err(t @ Throw::NeedCell(_)) => Some(t),
             Err(t) => return Err(Stop::Throw(t)),
         };
+        let (keys, vals): (Arc<[u64]>, Arc<[Scalar]>) = (keys.into(), vals.into());
+        if stop.is_none()
+            && let Some(pc) = ctx.pass_cache()
+        {
+            pc.keep_gathered(area, &keys, &vals);
+        }
         Ok(Self { area, cols, keys, vals, stop, cur: 0 })
     }
 
@@ -171,6 +186,29 @@ impl Src<'_> {
 struct Cond<'l> {
     k: usize,
     crit: Criterion<'l>,
+    /// The answers for pooled texts already tested (`id << 1 | hit`, direct-mapped; 0 = empty): the predicate is a
+    /// pure function of the text, so a range of a few distinct names is compared once per name (stage 5).
+    memo: [core::cell::Cell<u64>; 16],
+}
+
+impl<'l> Cond<'l> {
+    fn new(k: usize, crit: Criterion<'l>) -> Self {
+        Self { k, crit, memo: Default::default() }
+    }
+
+    /// `crit.matches(view(v))`.
+    #[inline]
+    fn test(&self, ctx: &dyn FnContext, v: Scalar) -> bool {
+        let Scalar::Str(crate::value::StrRef::Pooled(id)) = v else { return self.crit.matches(view(ctx, v)) };
+        let slot = &self.memo[id.slot() % 16];
+        let x = slot.get();
+        if x >> 1 == u64::from(id.raw()) {
+            return x & 1 == 1;
+        }
+        let hit = self.crit.matches(view(ctx, v));
+        slot.set((u64::from(id.raw()) << 1) | u64::from(hit));
+        hit
+    }
 }
 
 /// `allMatch(conds, ctx, dr, dc, skip)`.
@@ -180,7 +218,7 @@ fn all_match(conds: &[Cond<'_>], src: &mut Src<'_>, key: u64, skip: Option<usize
             continue;
         }
         let v = src.read(c.k, key)?;
-        if !c.crit.matches(view(src.c(), v)) {
+        if !c.test(src.c(), v) {
             return Ok(false);
         }
     }
@@ -196,7 +234,7 @@ fn count_matches(conds: &[Cond<'_>], src: &mut Src<'_>, rows: u32, cols: u32) ->
         let len = src.areas.g[k].keys.len();
         for j in 0..len {
             let (key, v) = (src.areas.g[k].keys[j], src.areas.g[k].vals[j]);
-            if conds[p].crit.matches(view(src.c(), v)) && all_match(conds, src, key, Some(p))? {
+            if conds[p].test(src.c(), v) && all_match(conds, src, key, Some(p))? {
                 n += 1.0;
             }
         }
@@ -331,13 +369,12 @@ fn with_conds<T>(
     let year = ctx.year();
     if areas.complete() {
         let c: &dyn FnContext = ctx;
-        let conds: Vec<Cond<'_>> =
-            raw.iter().map(|&(k, v)| Cond { k, crit: parse_criterion(view(c, v), c.locale(), year, false) }).collect();
+        let conds: Vec<Cond<'_>> = raw.iter().map(|&(k, v)| Cond::new(k, parse_criterion(view(c, v), c.locale(), year, false))).collect();
         let mut src = Src { areas, ctx: Ctx::Ro(c) };
         return f(&conds, &mut src);
     }
     let loc = ctx.locale().clone();
-    let conds: Vec<Cond<'_>> = raw.iter().map(|&(k, v)| Cond { k, crit: parse_criterion(view(ctx, v), &loc, year, false) }).collect();
+    let conds: Vec<Cond<'_>> = raw.iter().map(|&(k, v)| Cond::new(k, parse_criterion(view(ctx, v), &loc, year, false))).collect();
     let mut src = Src { areas, ctx: Ctx::Rw(ctx) };
     f(&conds, &mut src)
 }

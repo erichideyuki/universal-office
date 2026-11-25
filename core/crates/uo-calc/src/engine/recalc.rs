@@ -23,6 +23,8 @@ use super::host::Host;
 pub(crate) struct Run<'a> {
     pub ast: &'a mut Ast,
     pub st: &'a mut EvalState,
+    /// The compiled formulas (stage 5).
+    pub progs: &'a mut crate::prog::Progs,
     pub g: &'a mut Graph,
     pub store: &'a mut Store,
     pub rnd: &'a mut RandomSource,
@@ -93,6 +95,9 @@ impl Run<'_> {
         let cur = if raw & CellKind::HAS_FORMULA != 0 { self.g.current(s, r, c) } else { None };
         let k = ts_key(r, c);
         let owned = if raw & CellKind::OWNED != 0 { self.g.sheets[s as usize].owners.get(&k).copied() } else { None };
+        if cur.is_none() || cur != self.g.writer {
+            self.g.pass_cache.drop_gathered();
+        }
         let kind = if cur.is_some() {
             WriteKind::Formula
         } else if owned.is_some() {
@@ -160,6 +165,7 @@ impl Run<'_> {
 
     /// `st.set(r, c, { v, owner: f })` (always a write).
     fn set_owned(&mut self, f: u32, s: u32, r: u32, c: u32, v: Scalar) {
+        self.g.pass_cache.drop_gathered();
         if self.g.current(s, r, c).is_some() {
             // a formula cell replaced by the area (a CSE typed over formulas): the formula is orphaned
             self.g.unset_current(s, r, c);
@@ -181,6 +187,7 @@ impl Run<'_> {
 
     /// `st.delete(r, c)` of an owned cell (the bridge then strips it).
     fn delete_owned(&mut self, s: u32, r: u32, c: u32) {
+        self.g.pass_cache.drop_gathered();
         self.g.sheets[s as usize].owners.remove(&ts_key(r, c));
         if let Err(e) = self.store.clear_content(SheetIx(s), r, c) {
             self.fail(e);
@@ -252,12 +259,24 @@ impl Run<'_> {
     /// sheet) and kept on the record.
     fn template(&mut self, f: u32) -> (u32, u32) {
         let rec = self.g.recs[f as usize];
+        let ix = if rec.tpl == super::NONE { self.template_ix(f) } else { rec.tpl };
+        let (start, len) = self.g.tpls[ix as usize];
+        (start, len & !super::TPL_SHARED)
+    }
+
+    /// The index of a formula's template in [`Graph::tpls`], built on first use.
+    fn template_ix(&mut self, f: u32) -> u32 {
+        let rec = self.g.recs[f as usize];
         if rec.tpl != super::NONE {
-            return self.g.tpls[rec.tpl as usize];
+            return rec.tpl;
         }
         let key = (rec.node, rec.sheet);
         let ix = match self.g.tpl.get(&key) {
-            Some(&i) => i,
+            Some(&i) => {
+                // a second formula with this tree: its compiled list is kept (stage 5, `crate::prog`)
+                self.g.tpls[i as usize].1 |= super::TPL_SHARED;
+                i
+            }
             None => {
                 let i = self.build_template(rec.node, rec.sheet);
                 self.g.tpl.insert(key, i);
@@ -265,7 +284,7 @@ impl Run<'_> {
             }
         };
         self.g.recs[f as usize].tpl = ix;
-        self.g.tpls[ix as usize]
+        ix
     }
 
     fn build_template(&mut self, node: u32, sheet: u32) -> u32 {
@@ -290,11 +309,11 @@ impl Run<'_> {
             match n {
                 N::Cell { sheet: 0, row, col } => {
                     let (r, c) = (part(self.ast, row), part(self.ast, col));
-                    self.g.tpl_refs.push(super::TplRef::Simple([r, c, r, c]));
+                    self.g.tpl_refs.push(super::TplRef::of([r, c, r, c]));
                 }
                 N::Area { sheet: 0, r1, c1, r2, c2 } => {
                     let p = [part(self.ast, r1), part(self.ast, c1), part(self.ast, r2), part(self.ast, c2)];
-                    self.g.tpl_refs.push(super::TplRef::Simple(p));
+                    self.g.tpl_refs.push(super::TplRef::of(p));
                 }
                 N::Cell { .. } | N::Area { .. } | N::Table { .. } => self.g.tpl_refs.push(super::TplRef::Node(id)),
                 N::Name { name, .. } if depth < 20 => {
@@ -367,6 +386,22 @@ impl Run<'_> {
                         r2: crate::cast::to_u32(hi(r1, r2)),
                         c2: crate::cast::to_u32(hi(c1, c2)),
                     });
+                }
+                super::TplRef::Fast(p) => {
+                    let side = |p: super::TplPart, base: u32, max: u32, dflt: u32| match p {
+                        super::TplPart::Absent => dflt,
+                        super::TplPart::Abs(i) => i,
+                        super::TplPart::Rel(d) => match u32::try_from(i64::from(base) + i64::from(d)) {
+                            Ok(x) if x <= max => x,
+                            _ => {
+                                let x = f64::from(base) + f64::from(d);
+                                crate::cast::to_u32(if max == MAX_ROW { crate::a1::wrap_row(x) } else { crate::a1::wrap_col(x) })
+                            }
+                        },
+                    };
+                    let (r1, r2) = (side(p[0], row, MAX_ROW, 0), side(p[2], row, MAX_ROW, MAX_ROW));
+                    let (c1, c2) = (side(p[1], col, MAX_COL, 0), side(p[3], col, MAX_COL, MAX_COL));
+                    out.push(Area { sheet: SheetIx(rec.sheet), r1: r1.min(r2), c1: c1.min(c2), r2: r1.max(r2), c2: c1.max(c2) });
                 }
                 super::TplRef::Node(x) => {
                     let s = Scope { sheet: SheetIx(rec.sheet), row, col, arr: true, env: None };
@@ -533,6 +568,13 @@ impl Run<'_> {
         if rec.has(fl::DATATABLE) {
             return Ok(());
         }
+        self.g.writer = (rec.has(fl::DIRTY) && !rec.has(fl::STALE)).then_some(f);
+        let r = self.evaluate_inner(f, rec);
+        self.g.writer = None;
+        r
+    }
+
+    fn evaluate_inner(&mut self, f: u32, rec: super::Rec) -> Result<(), u32> {
         if let Some(t) = self.g.trace.as_mut() {
             t.push((rec.sheet, rec.row, u32::from(rec.col)));
         }
@@ -541,7 +583,25 @@ impl Run<'_> {
             Value::Scalar(Scalar::Err(ErrorCode::Name))
         } else {
             let exec = self.g.exec_node(f);
-            match eval!(self, |ev| ev.eval_formula(exec, sheet, row, col, true)) {
+            // the formula compiled to a flat list once per (template, legacy rewrite) (stage 5, `crate::prog`)
+            let tpl = if rec.tpl == super::NONE { self.template_ix(f) } else { rec.tpl };
+            let res = if self.g.no_stage5 {
+                eval!(self, |ev| ev.eval_formula(exec, sheet, row, col, true))
+            } else if self.g.tpls[tpl as usize].1 & super::TPL_SHARED != 0 {
+                match self.progs.shared(self.ast, tpl, rec.has(fl::EXEC), exec) {
+                    crate::prog::TREE => eval!(self, |ev| ev.eval_formula(exec, sheet, row, col, true)),
+                    slot => {
+                        let code = self.progs.code(slot);
+                        eval!(self, |ev| ev.eval_program(code, sheet, row, col))
+                    }
+                }
+            } else if self.progs.scratch(self.ast, exec) {
+                let code = &self.progs.scratch[..];
+                eval!(self, |ev| ev.eval_program(code, sheet, row, col))
+            } else {
+                eval!(self, |ev| ev.eval_formula(exec, sheet, row, col, true))
+            };
+            match res {
                 Ok(v) => v,
                 Err(Throw::NeedCell(p)) => return Err(p as u32),
                 Err(Throw::Range) => Value::Scalar(Scalar::Err(ErrorCode::Num)),
@@ -817,7 +877,7 @@ impl Run<'_> {
             match res {
                 Ok(()) => {
                     if !kept {
-                        if self.g.excel_circular {
+                        if self.g.excel_circular && !self.g.frozen.is_empty() {
                             self.g.frozen.remove(&f);
                         }
                         self.g.recs[f as usize].set(fl::COMPUTED, true);
@@ -1139,8 +1199,9 @@ impl Run<'_> {
         self.g.free_formula(f);
     }
 
-    /// `setCell(sheet, row, col, inp)` (`engine.ts:628-677`); `node`/`flags` were prepared by the caller.
-    pub(crate) fn set_cell(
+    /// `setCell(sheet, row, col, inp)` (`engine.ts:628-677`; `node`/`flags` were prepared by the caller) without marking the dependents: returns the areas whose dependents must be marked (the
+    /// engine marks them after one edit, or once for all the cells of `Engine::set_cells`).
+    pub(crate) fn set_cell_unmarked(
         &mut self,
         s: u32,
         row: u32,
@@ -1148,7 +1209,7 @@ impl Run<'_> {
         input: Option<CellInput>,
         node: Option<NodeId>,
         flags: u16,
-    ) -> crate::error::Result<()> {
+    ) -> crate::error::Result<Vec<Area>> {
         let sheet = SheetIx(s);
         let mut changed = vec![Area { sheet, r1: row, c1: col, r2: row, c2: col }];
         if let Some(f) = self.g.current(s, row, col) {
@@ -1216,8 +1277,9 @@ impl Run<'_> {
         {
             self.g.set_dirty(o, true);
         }
-        let masters = self.g.masters.clone();
-        for m in masters {
+        // the anchors (`set_dirty` does not change the list)
+        for i in 0..self.g.masters.len() {
+            let m = self.g.masters[i];
             let r = self.g.recs[m as usize];
             if !r.has(fl::DYNAMIC) || r.sheet != s {
                 continue;
@@ -1232,7 +1294,6 @@ impl Run<'_> {
                 self.g.set_dirty(m, true);
             }
         }
-        self.mark_dependents(changed);
-        Ok(())
+        Ok(changed)
     }
 }

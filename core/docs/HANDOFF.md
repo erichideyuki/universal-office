@@ -1,4 +1,4 @@
-# Rust port — handoff (state of 2026-11-24; newest update: "Sheet port: code complete for M3/M5/M6, gates pending")
+# Rust port — handoff (state of 2026-11-25; newest update: "Sheet port: code complete for M3/M5/M6", SH3–SH6 built)
 
 Entry point for the next session that continues the Rust migration (0.10). Read this, then
 `.claude/skills/rust-port/SKILL.md` (the workflow: hybrid mode, models per role, memory gate) and the module records
@@ -35,7 +35,7 @@ in `core/docs/modules/`.
 | wasm2js fallback + wasm-opt, measured | `ba3e15b9` | `uo-bindings.md` "No-WebAssembly fallback" | works under strict CSP; 4–8× slower, 1.57 MB gzip |
 | wasm size items 1–3a (planner → Sonnet → reviewer) | `da31758d` | `size-optimization.md` §8 | raw −33.5%, gzip −4.1%, same output, same speed |
 
-## Update 2026-11-24 (end of day) — Sheet port: code complete for M3/M5/M6, gates pending
+## Update 2026-11-24/25 — Sheet port: code complete for M3/M5/M6, SH1–SH8 answered with Excel
 
 The maintainer said "faz todas em sequência" after task 1; every frontier of plan §16 ran (≤ 3 agents, never two
 writers in the same files, commit per verified wave). Records: `uo-calc.md` (S0, A1–A5 "as built"), `uo-xlsx.md`
@@ -81,17 +81,33 @@ repairs (drops) a `<c r>` naming another row, non-increasing columns and back-nu
 Excel has its own case table (1,031 classes, generated in `session/excel_case.rs`); multi-cell operations recalc once
 (Fill Down calc-heavy 7.3 s → 278 ms); host date separator accepted in entry (de-DE `15.01.2025`). The .NET facade
 formats/parses with the host `CultureInfo` (`uo-bindings.md` "Host culture"); its 147 C# ↔ native digests re-blessed
-under the Excel rules (62 changed, all explained). **Still the maintainer's**: SH3 (lazy calc module = Excel's manual
-mode; Excel recalcs before showing in automatic mode), SH4 (performance criteria; misses: text-result write path
-0.54–0.65×, regex 1.0×, Replace All 0.7×, giant-200k frame budgets), SH5 (byte cap; Excel = 100 levels, COM edits
-never enter its undo), SH6 (`uo-xls.wasm` separate), push of `rust-core` (the data-grid uses `784b3031`/`842f5b2d`).
-Second Excel pass (`188f80a0`): Find/Replace wildcards and Excel's circular-reference rule ported and measured;
-the uo-wasm element harness runs `ts-strict` (491/491) plus an Excel-rules run (12/12).
+under the Excel rules (62 changed, all explained). Second Excel pass (`188f80a0`): Find/Replace wildcards and Excel's
+circular-reference rule ported and measured; the uo-wasm element harness runs `ts-strict` (491/491) plus an
+Excel-rules run (12/12).
 
-**Next (not started)**: stage-5 performance items recorded per frontier (flat instruction lists for hash-consed
-trees, text-result write path, `format_value_parts` into caller buffers, per-font advance tables); ship
-`chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; real Safari (maintainer); fuzz runs that disk prevented
-(`xlsx_roundtrip`, A4e/A5 seeds).
+**SH3–SH6, decided by the maintainer (2026-11-24/25) and built** — the reference is Excel, measured with
+`tools/excel-perf.ps1` (`tests/oracle/excel-perf/`, Excel on 1 thread):
+- **SH3** (`781e2009`): the first frame shows recalculated values, as Excel in automatic mode. A probe reads
+  `workbook.xml` + the first 256 KiB of each sheet: no recalc needed → `uo-sheet.wasm`; recalc needed →
+  `uo-sheet-editor.wasm` (now carries the calc); `calcMode="manual"` → the file's values. Open: workbooks with only
+  `ca="1"` volatiles (partial plans) still pay the slow path.
+- **SH6** (`781e2009`): `uo-xls.wasm` (314 KB gzip, `uo_xls_convert`) loaded only for `.xls`.
+- **SH5** (`bf750e55`): compact undo, ≈ 5 B/cell (was 134; Excel ≈ 12), 100 steps, cap 1 GiB native / 64 MiB wasm,
+  the newest step kept even alone above the cap (as Excel). Open: wire undo/redo to `Engine::set_cells`; restore
+  stored state instead of re-entering texts (Excel) outside `ts_strict`; caps in `UoXlsxOptions` and the C# facade.
+- **SH4** (this update): `uo-calc.md` "Stage 5 — evaluator to Excel's speed" — flat instruction lists (`prog.rs`),
+  text write path, cached conditional-range walks, `Engine::set_cells`; results bit-identical (differential test
+  `tests/stage5.rs`, 1,500 seeded workbooks). Rust/Excel: calc-heavy 0.51, text-50k-ops 0.67, sum-ranges 0.89,
+  text-fn 1.01, text-ts 1.06, volatile 1.08, chain-100k 2.07, shared-1m 2.20 (was 3–6× on all). Reaching Excel on
+  the two chain workloads needs a different full-recalc design (precomputed calc chain keeping the TS order, value kept
+  with the record, per-run chunk resolution) — proposal in the record.
+
+**Still the maintainer's**: push of `rust-core` (the data-grid uses `784b3031`/`842f5b2d`); real Safari; the SH4
+full-recalc redesign for chain/shared.
+
+**Next (not started)**: the SH5 follow-ups above; numfmt/number→text without per-call allocation (text-ts 1.06×);
+ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance tables (giant-200k frame budgets); fuzz runs
+that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.
 
 ## Update 2026-11-24 — Sheet task 0 (preconditions of `slides-sheet-port-plan.md` §0 for tracks A and C)
 

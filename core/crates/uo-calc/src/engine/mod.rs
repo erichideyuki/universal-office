@@ -28,7 +28,7 @@ use crate::error::{CalcError, Result};
 use crate::eval::{EvalState, TableDef};
 use crate::fnreg::FnIx;
 use crate::formula::{FormulaAttrs, FormulaType};
-use crate::key::{Area, EXT_STRIDE, EXTERNAL_BASE, SheetIx};
+use crate::key::{Area, EXT_STRIDE, EXTERNAL_BASE, MAX_COL, MAX_ROW, SheetIx};
 use crate::locale::{Clock, HostHooks, RandomSource, ValueLocale};
 use crate::parse::{FormulaParser, ParseOptions};
 use crate::print::{PrintOptions, print_formula};
@@ -40,6 +40,8 @@ pub(crate) use graph::RevSheet;
 
 /// No node / no formula.
 pub(crate) const NONE: u32 = u32::MAX;
+/// [`Graph::tpls`]: the template is used by two formulas or more (its compiled list is kept, stage 5).
+pub(crate) const TPL_SHARED: u32 = 1 << 31;
 
 /// Flags of a [`Rec`].
 pub(crate) mod fl {
@@ -321,8 +323,45 @@ pub(crate) struct SheetG {
 pub(crate) enum TplRef {
     /// `[r1, c1, r2, c2]`: (kind 0 absent / 1 absolute / 2 relative, n).
     Simple([(u8, f64); 4]),
+    /// The same with every part an integer on the sheet (stage 5: instantiated on integers, no `wrap` of a double
+    /// unless the offset leaves the sheet; equal to `Simple`).
+    Fast([TplPart; 4]),
     /// Evaluated at the cell.
     Node(NodeId),
+}
+
+/// A part of a [`TplRef::Fast`].
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum TplPart {
+    /// Absent: the sheet edge.
+    Absent,
+    /// Absolute index on the sheet.
+    Abs(u32),
+    /// Relative integer offset (|offset| ≤ 2^28).
+    Rel(i32),
+}
+
+impl TplRef {
+    /// `Fast` when every part converts exactly, else `Simple`.
+    pub(crate) fn of(p: [(u8, f64); 4]) -> Self {
+        let conv = |(k, n): (u8, f64), max: u32| -> Option<TplPart> {
+            match k {
+                0 => Some(TplPart::Absent),
+                1 => {
+                    let i = (n >= 0.0 && n <= f64::from(max)).then(|| crate::cast::to_u32(n))?;
+                    (f64::from(i) == n).then_some(TplPart::Abs(i))
+                }
+                _ => {
+                    let i = (n.abs() <= f64::from(1u32 << 28)).then(|| crate::cast::to_i32_small(n))?;
+                    (f64::from(i) == n && !(n == 0.0 && n.is_sign_negative())).then_some(TplPart::Rel(i))
+                }
+            }
+        };
+        match (conv(p[0], MAX_ROW), conv(p[1], MAX_COL), conv(p[2], MAX_ROW), conv(p[3], MAX_COL)) {
+            (Some(a), Some(b), Some(c), Some(d)) => Self::Fast([a, b, c, d]),
+            _ => Self::Simple(p),
+        }
+    }
 }
 
 /// Bit of an owner entry: the cell reads as `null` until written (`ignoreCache` claims).
@@ -371,7 +410,7 @@ pub(crate) struct Graph {
     pub rev: Option<Vec<RevSheet>>,
     /// (tree, sheet) → index in `tpls`.
     pub tpl: HashMap<(u32, u32), u32>,
-    /// Templates: `(start, len)` in `tpl_refs`.
+    /// Templates: `(start, len)` in `tpl_refs`; [`TPL_SHARED`] in `len` = used by two formulas or more.
     pub tpls: Vec<(u32, u32)>,
     pub tpl_refs: Vec<TplRef>,
     pub analysis: HashMap<(u32, u32), u16>,
@@ -401,6 +440,11 @@ pub(crate) struct Graph {
     pub trace: Option<Vec<(u32, u32, u32)>>,
     /// The per-pass memory (`cache`, `engine.ts:220`: the lookup vectors of A4e), cleared at each pass.
     pub pass_cache: crate::functions::lookup::PassCache,
+    /// The formula being evaluated when it was dirty (and not stale) at the start: a write of its own cell cannot
+    /// change a kept walk of the pass cache (stage 5); every other write drops them.
+    pub writer: Option<u32>,
+    /// The stage-5 shortcuts are off (`Engine::set_stage5`: the differential test's reference engine).
+    pub no_stage5: bool,
 }
 
 /// The dynamic tree of a legacy formula (A5): its root and the text positions of the inserted `@` (`implicitAt`,
@@ -417,6 +461,8 @@ pub struct Engine {
     pub(crate) ast: Ast,
     pub(crate) st: EvalState,
     pub(crate) g: Graph,
+    /// The formulas compiled to flat lists (stage 5).
+    pub(crate) progs: crate::prog::Progs,
     parser: FormulaParser,
     keybuf: Vec<u64>,
     keybuf2: Vec<u64>,
@@ -1135,6 +1181,54 @@ impl Engine {
     /// Replaces a cell's content and marks its dependents dirty (`setCell`, `engine.ts:628-677`); `None` clears.
     /// The store is written (one write path, S5). Call [`Engine::calculate`] afterwards.
     pub fn set_cell(&mut self, store: &mut Store, sheet: SheetIx, row: u32, col: u32, input: Option<CellInput>) -> Result<()> {
+        let mut changed = Vec::new();
+        let r = self.set_cell_unmarked(store, sheet, row, col, input, &mut changed);
+        self.mark_changed(store, changed);
+        r
+    }
+
+    /// Many [`Engine::set_cell`]s on one sheet, in order, with the dependents marked once at the end for all of them
+    /// (stage 5: a paste, a fill or a clear of a large range walks the reverse index once). The same cells, formulas,
+    /// dirty set and changes as the calls one by one (`tests/stage5.rs` `set_cells_equals_set_cell`); an error stops at
+    /// that cell, the cells before it applied and marked.
+    pub fn set_cells(
+        &mut self,
+        store: &mut Store,
+        sheet: SheetIx,
+        cells: impl IntoIterator<Item = (u32, u32, Option<CellInput>)>,
+    ) -> Result<()> {
+        let mut changed = Vec::new();
+        let mut res = Ok(());
+        for (row, col, input) in cells {
+            res = self.set_cell_unmarked(store, sheet, row, col, input, &mut changed);
+            if res.is_err() {
+                break;
+            }
+        }
+        self.mark_changed(store, changed);
+        res
+    }
+
+    /// Marks the dependents of the areas a set of edits changed.
+    fn mark_changed(&mut self, store: &mut Store, changed: Vec<Area>) {
+        if changed.is_empty() {
+            return;
+        }
+        let clock = Clock { now_serial: 0.0 };
+        let mut rnd = RandomSource::sequence(Vec::new());
+        let _ = self.run_with(store, clock, &mut rnd, |run| run.mark_dependents(changed));
+    }
+
+    /// One edit of [`Engine::set_cell`] without the dependents marking: its changed areas go to `changed`.
+    fn set_cell_unmarked(
+        &mut self,
+        store: &mut Store,
+        sheet: SheetIx,
+        row: u32,
+        col: u32,
+        input: Option<CellInput>,
+        changed: &mut Vec<Area>,
+    ) -> Result<()> {
         if sheet.0 as usize >= self.g.sheets.len() || store.sheet(sheet).is_none() {
             return Ok(());
         }
@@ -1170,7 +1264,11 @@ impl Engine {
             _ => 0,
         };
         let mut res = Ok(());
-        let _ = self.run_with(store, clock, &mut rnd, |run| res = run.set_cell(sheet.0, row, col, input, parsed.flatten(), flags))?;
+        let _ =
+            self.run_with(store, clock, &mut rnd, |run| match run.set_cell_unmarked(sheet.0, row, col, input, parsed.flatten(), flags) {
+                Ok(c) => changed.extend(c),
+                Err(e) => res = Err(e),
+            })?;
         res
     }
 
@@ -1208,7 +1306,17 @@ impl Engine {
             return Err(CalcError::NoSheet(self.g.sheets.len() as u32 - 1));
         }
         let year = clock.current_year();
-        let mut run = recalc::Run { ast: &mut self.ast, st: &mut self.st, g: &mut self.g, store, rnd: random, clock, year, err: None };
+        let mut run = recalc::Run {
+            ast: &mut self.ast,
+            st: &mut self.st,
+            progs: &mut self.progs,
+            g: &mut self.g,
+            store,
+            rnd: random,
+            clock,
+            year,
+            err: None,
+        };
         f(&mut run);
         if let Some(e) = run.err.take() {
             return Err(e);
@@ -1320,6 +1428,14 @@ impl Engine {
     /// Clears the not-ported list.
     pub fn clear_not_ported(&mut self) {
         self.g.not_ported.clear();
+    }
+
+    /// Turns the stage-5 shortcuts off or on (on by default): the compiled formula lists and the pass cache's kept
+    /// walks. Off, the engine evaluates every formula through the tree as before stage 5 — the reference of the
+    /// differential test (`tests/stage5.rs`); results, order and changes are the same either way.
+    #[doc(hidden)]
+    pub fn set_stage5(&mut self, on: bool) {
+        self.g.no_stage5 = !on;
     }
 
     /// The evaluation order recorded since the last call (`EngineOptions::trace`).
@@ -1438,7 +1554,7 @@ impl Engine {
     /// Heap bytes held by the engine (graph, trees, templates, reverse index), for the memory budget (M3).
     #[must_use]
     pub fn heap_bytes(&self) -> usize {
-        self.g.heap_bytes() + self.ast.heap_bytes()
+        self.g.heap_bytes() + self.ast.heap_bytes() + self.progs.heap_bytes()
     }
 
     /// Drops what is rebuilt on demand (`clear_caches`): the reverse index, the sorted formula list, the evaluator's
@@ -1449,6 +1565,7 @@ impl Engine {
         self.g.ordered_ok = false;
         self.g.dirty_list.shrink_to_fit();
         self.st.release();
+        self.progs.release();
         self.g.spill_changed = Vec::new();
         self.g.stale = Vec::new();
         self.g.pass_cache = crate::functions::lookup::PassCache::default();

@@ -17,17 +17,29 @@ use super::super::shared::R;
 /// not kept (it is rebuilt by the next search: the same cells).
 const CACHE_CAP: usize = if cfg!(target_pointer_width = "32") { 64 << 20 } else { 256 << 20 };
 
+/// A complete walk of an area: the keys (`dr · cols + dc`) and the values of its existing cells.
+pub(crate) type Walk = (Arc<[u64]>, Arc<[Scalar]>);
+
 /// The engine's per-pass memory (`cache`, `engine.ts:220`): cleared when a pass starts and ends (`run`,
 /// `computeDirty`, each sweep of the iteration), and by `clear_caches`.
 pub struct PassCache {
     vecs: HashMap<Area, Arc<LineVec>>,
     bytes: usize,
     cap: usize,
+    /// Complete walks of areas by the conditional functions (stage 5): `(keys, values)` of the existing cells. Valid
+    /// while no cell of the area is written: the engine calls [`PassCache::drop_gathered`] on every write other than
+    /// a dirty formula's own cell (such a cell cannot be in a complete walk: reading it threw `NeedCell`).
+    gathers: HashMap<Area, Walk>,
+    /// Gathers are not kept nor answered (Excel's frozen circular references: a read must see the frozen set).
+    pub(crate) gathers_off: bool,
+    /// TEXT's last format code and its canonical translation (stage 5: a column of TEXT with one code translates it
+    /// once per pass; the translation is a pure function of the code and the engine's locale).
+    text_format: Option<(Vec<u16>, Option<Vec<u16>>)>,
 }
 
 impl Default for PassCache {
     fn default() -> Self {
-        Self { vecs: HashMap::new(), bytes: 0, cap: CACHE_CAP }
+        Self { vecs: HashMap::new(), bytes: 0, cap: CACHE_CAP, gathers: HashMap::new(), gathers_off: false, text_format: None }
     }
 }
 
@@ -51,6 +63,63 @@ impl PassCache {
             self.vecs.clear();
         }
         self.bytes = 0;
+        self.text_format = None;
+        if !self.gathers.is_empty() {
+            self.gathers.clear();
+        }
+    }
+
+    /// A kept walk of `area`.
+    pub(crate) fn gathered(&self, area: Area) -> Option<Walk> {
+        if self.gathers_off {
+            return None;
+        }
+        self.gathers.get(&area).map(|(k, v)| (Arc::clone(k), Arc::clone(v)))
+    }
+
+    /// Keeps a complete walk of `area` (within the cache's byte cap).
+    pub(crate) fn keep_gathered(&mut self, area: Area, keys: &Arc<[u64]>, vals: &Arc<[Scalar]>) {
+        if self.gathers_off || self.gathers.contains_key(&area) {
+            return;
+        }
+        let b = keys.len() * 8 + vals.len() * core::mem::size_of::<Scalar>() + 64;
+        if self.bytes.saturating_add(b) <= self.cap {
+            self.bytes += b;
+            self.gathers.insert(area, (Arc::clone(keys), Arc::clone(vals)));
+        }
+    }
+
+    /// Drops every kept walk (a cell that one could contain was written).
+    #[inline]
+    pub(crate) fn drop_gathered(&mut self) {
+        if !self.gathers.is_empty() {
+            for (k, v) in self.gathers.values() {
+                self.bytes = self.bytes.saturating_sub(k.len() * 8 + v.len() * core::mem::size_of::<Scalar>() + 64);
+            }
+            self.gathers.clear();
+        }
+    }
+
+    /// The translation kept for a TEXT format code, taken out (`None` = not this code).
+    pub(crate) fn take_text_format(&mut self, code: &[u16]) -> Option<Option<Vec<u16>>> {
+        match self.text_format.take() {
+            Some((c, t)) if c == code => {
+                self.text_format = Some((c, None));
+                Some(t)
+            }
+            other => {
+                self.text_format = other;
+                None
+            }
+        }
+    }
+
+    /// Keeps the translation of a TEXT format code (after [`PassCache::take_text_format`]).
+    pub(crate) fn put_text_format(&mut self, code: &[u16], canon: Option<Vec<u16>>) {
+        match &mut self.text_format {
+            Some((c, t)) if c == code => *t = canon,
+            slot => *slot = Some((code.to_vec(), canon)),
+        }
     }
 
     /// Vectors kept.

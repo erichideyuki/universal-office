@@ -204,15 +204,28 @@ pub fn bounding_area(a: Area, b: Area) -> Area {
 /// `wrapRow(r)` = `((r % n) + n) % n` with `n = MAX_ROW + 1` on doubles (R[-1] on row 1 = the last row).
 #[must_use]
 pub fn wrap_row(r: f64) -> f64 {
-    let n = f64::from(MAX_ROW) + 1.0;
-    ((r % n) + n) % n
+    wrap(r, MAX_ROW)
 }
 
 /// `wrapCol(c)`.
 #[must_use]
 pub fn wrap_col(c: f64) -> f64 {
-    let n = f64::from(MAX_COL) + 1.0;
-    ((c % n) + n) % n
+    wrap(c, MAX_COL)
+}
+
+/// `((x % n) + n) % n` with `n = max + 1` on doubles. An integer already in `0..=max` (a relative reference that
+/// stays on the sheet) is its own result (`-0` gives `+0`), answered without the two `fmod` calls (stage 5: equal
+/// bit for bit, test `wrap_fast_path_is_exact`).
+#[inline]
+fn wrap(x: f64, max: u32) -> f64 {
+    if x >= 0.0 && x <= f64::from(max) {
+        let i = crate::cast::to_u32(x);
+        if f64::from(i) == x {
+            return f64::from(i);
+        }
+    }
+    let n = f64::from(max) + 1.0;
+    ((x % n) + n) % n
 }
 
 /// JS `\s` (`WhiteSpace` + `LineTerminator`), the set of `RegExp` classes.

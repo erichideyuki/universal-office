@@ -46,6 +46,9 @@ pub use xlsx::{xlsx_seeds, xlsx_write};
 mod xlsx_read;
 pub use xlsx_read::{xlsx_read, xlsx_read_seeds};
 
+mod xlsx_roundtrip;
+pub use xlsx_roundtrip::xlsx_roundtrip;
+
 mod xls_read;
 pub use xls_read::{xls_read, xls_read_seeds};
 

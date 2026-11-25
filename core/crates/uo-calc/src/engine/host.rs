@@ -22,7 +22,20 @@ impl Graph {
     #[inline]
     pub(crate) fn view(&self, store: &Store, sheet: SheetIx, row: u32, col: u32) -> Option<(Scalar, Option<u32>)> {
         let raw = store.get(sheet, row, col)?;
-        let value = || match store.cell_value(sheet, row, col) {
+        self.view_raw(store, sheet, row, col, raw)
+    }
+
+    /// [`Graph::view`] of a cell whose lanes the caller already read (a walk over the store: no second lookup).
+    #[inline]
+    pub(crate) fn view_raw(
+        &self,
+        store: &Store,
+        sheet: SheetIx,
+        row: u32,
+        col: u32,
+        raw: crate::store::RawCell,
+    ) -> Option<(Scalar, Option<u32>)> {
+        let value = || match store.cell_value_raw(sheet, row, col, raw) {
             Ok(v) => v,
             Err(_) => Scalar::Str(StrRef::Pooled(StrPool::EMPTY)),
         };
@@ -195,11 +208,11 @@ impl EvalHost for Host<'_> {
         let mut err = None;
         let g = &*self.g;
         let store = &*self.store;
-        store.each(area, |r, c, _| {
+        store.each(area, |r, c, raw| {
             if err.is_some() {
                 return;
             }
-            if let Some((v, p)) = g.view(store, area.sheet, r, c) {
+            if let Some((v, p)) = g.view_raw(store, area.sheet, r, c, raw) {
                 match g.check(p) {
                     Ok(()) => f(v, r, c),
                     Err(t) => err = Some(t),
@@ -320,6 +333,9 @@ impl EvalHost for Host<'_> {
         self.store.strings.get(id)
     }
     fn pass_cache(&mut self) -> Option<&mut crate::functions::lookup::PassCache> {
+        // kept walks only inside a pass, and not while Excel's frozen circular references exist (a read of a frozen
+        // formula must mark the reader: `Graph::check`)
+        self.g.pass_cache.gathers_off = !self.g.computing || !self.g.frozen.is_empty() || self.g.no_stage5;
         Some(&mut self.g.pass_cache)
     }
     fn formula_node(&mut self, sheet: SheetIx, row: u32, col: u32) -> Option<NodeId> {

@@ -26,7 +26,7 @@ use self::format::{FmtValue, MAX_TEXT, fixed_digits, format_for_text, translate_
 use self::js::{Buf, chars, cp_count, has_surr, index_of, last_index_of, slice, slice_from};
 use super::shared::tdl::{SPARSE_CELLS, as_array, existing_scalars, num, scalars_of, txt};
 use super::shared::{R, Stop, arg, bodies, boolean, len, scalar, text};
-use crate::coerce::{number_to_text, parse_number_text, to_bool};
+use crate::coerce::{parse_number_text, to_bool};
 use crate::fnreg::{CallArgs, FnBody, FnContext, Throw};
 use crate::jstext::with_u16;
 use crate::locale::ValueLocale;
@@ -117,7 +117,16 @@ fn err<T>(e: ErrorCode) -> R<T> {
 
 /// The units of `txt(v)` (an owned copy: for bodies that read several texts).
 fn units(ctx: &dyn FnContext, v: Scalar) -> Result<Vec<u16>, ErrorCode> {
-    Ok(txt(ctx, v)?.as_js().to_utf16())
+    match v {
+        // `toText` of a number straight into the units (no intermediate string)
+        Scalar::Num(n) => {
+            let mut out = Vec::with_capacity(24);
+            crate::coerce::number_to_text_into(n, ctx.locale(), &mut out);
+            Ok(out)
+        }
+        Scalar::Str(r) => Ok(ctx.text(r).to_utf16()),
+        _ => Ok(txt(ctx, v)?.as_js().to_utf16()),
+    }
 }
 
 /// A text value from units.
@@ -297,6 +306,54 @@ fn upper_into(s: &[u16], out: &mut Buf) {
         }
         return;
     }
+    if let Some(t) = latin1_upper()
+        && s.iter().all(|&x| x < 0x100)
+    {
+        // Latin-1 (accented Portuguese text): the general loop below answered once per unit and kept in a table
+        // (stage 5)
+        for &x in s {
+            out.push(t[usize::from(x)]);
+        }
+        return;
+    }
+    upper_general(s, out);
+}
+
+/// [`upper_into`] of each Latin-1 unit, through the general loop.
+/// `toLowerCase` of each Latin-1 unit; `None` if one does not give exactly one unit.
+fn latin1_lower() -> Option<&'static [u16; 256]> {
+    static T: std::sync::OnceLock<Option<[u16; 256]>> = std::sync::OnceLock::new();
+    T.get_or_init(|| {
+        let mut t = [0u16; 256];
+        for (i, slot) in t.iter_mut().enumerate() {
+            let unit = [i as u16];
+            let l = crate::jstext::lower(&unit);
+            let [x] = l[..] else { return None };
+            *slot = x;
+        }
+        Some(t)
+    })
+    .as_ref()
+}
+
+/// `None` if some Latin-1 unit did not map to exactly one unit (then the general loop runs).
+fn latin1_upper() -> Option<&'static [u16; 256]> {
+    static T: std::sync::OnceLock<Option<[u16; 256]>> = std::sync::OnceLock::new();
+    T.get_or_init(|| {
+        let mut t = [0u16; 256];
+        for (i, slot) in t.iter_mut().enumerate() {
+            let mut b = Buf::new();
+            upper_general(&[i as u16], &mut b);
+            let [x] = b.as_slice() else { return None };
+            *slot = *x;
+        }
+        Some(t)
+    })
+    .as_ref()
+}
+
+/// The general case of [`upper_into`]: code point by code point.
+fn upper_general(s: &[u16], out: &mut Buf) {
     for (cp, at, w) in chars(s) {
         match uo_text::case::upper_mapping(cp) {
             uo_text::case::CaseMapping::One(m) => out.cp(m),
@@ -308,6 +365,16 @@ fn upper_into(s: &[u16], out: &mut Buf) {
 
 /// `lower(s)`: `s.replace(/İ/g, 'I').toLowerCase()`.
 fn lower_of(s: &[u16]) -> std::borrow::Cow<'_, [u16]> {
+    if let Some(t) = latin1_lower()
+        && s.iter().all(|&x| x < 0x100)
+    {
+        // Latin-1 has no contextual lower-case rule (Final_Sigma is Greek): unit by unit from a table of
+        // `toLowerCase` itself (stage 5)
+        if s.iter().all(|&x| t[usize::from(x)] == x) {
+            return std::borrow::Cow::Borrowed(s);
+        }
+        return std::borrow::Cow::Owned(s.iter().map(|&x| t[usize::from(x)]).collect());
+    }
     if s.contains(&0x0130) {
         let t: Vec<u16> = s.iter().map(|&x| if x == 0x0130 { c(b'I') } else { x }).collect();
         return std::borrow::Cow::Owned(crate::jstext::lower(&t).into_owned());
@@ -469,7 +536,7 @@ fn value_text(ctx: &dyn FnContext, v: Scalar, strict: bool, out: &mut Vec<u16>) 
             }
         }
         Scalar::Bool(b) => out.extend((if b { &l.true_text } else { &l.false_text }).as_js().units()),
-        Scalar::Num(x) => out.extend(number_to_text(x, l).as_js().units()),
+        Scalar::Num(x) => crate::coerce::number_to_text_into(x, l, out),
     }
 }
 
@@ -858,16 +925,30 @@ fn text_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
             V::S(s) => put(ctx, &s),
         };
     }
-    let Some(canon) = translate_format_code(&code, ctx.locale()) else { return err(ErrorCode::Value) };
-    let mut out = Buf::new();
-    let fv = match &value {
-        V::N(n) => FmtValue::Num(*n),
-        V::S(s) => FmtValue::Str(s),
+    // the translation of the code, kept per pass by the engine (a pure function of the code and the locale)
+    let canon = match ctx.pass_cache().and_then(|pc| pc.take_text_format(&code)) {
+        Some(c) => c,
+        None => translate_format_code(&code, ctx.locale()),
     };
-    if !format_for_text(fv, &canon, ctx.locale(), ctx.date1904(), &mut out) {
-        return err(ErrorCode::Value);
+    let r = match &canon {
+        None => err(ErrorCode::Value),
+        Some(canon) => {
+            let mut out = Buf::new();
+            let fv = match &value {
+                V::N(n) => FmtValue::Num(*n),
+                V::S(s) => FmtValue::Str(s),
+            };
+            if format_for_text(fv, canon, ctx.locale(), ctx.date1904(), &mut out) {
+                put_checked(ctx, out.as_slice())
+            } else {
+                err(ErrorCode::Value)
+            }
+        }
+    };
+    if let Some(pc) = ctx.pass_cache() {
+        pc.put_text_format(&code, canon);
     }
-    put_checked(ctx, out.as_slice())
+    r
 }
 
 fn value_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -1616,6 +1697,31 @@ mod tests {
         assert_eq!(w("x*y", "xaxbz"), None);
         assert_eq!(w("~", "abc"), Some(0));
         assert_eq!(w("a*c*e", "xxabcde"), Some(2));
+    }
+
+    #[test]
+    fn latin1_case_tables_match_the_general_mappings() {
+        let all: Vec<u16> = (0u16..256).collect();
+        let mut seed: u32 = 12345;
+        let mut texts = vec![all.clone(), all.iter().rev().copied().collect()];
+        for _ in 0..2000 {
+            let n = (seed % 40) as usize;
+            let mut t = Vec::new();
+            for _ in 0..n {
+                seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12345);
+                t.push(((seed >> 16) & 0xff) as u16);
+            }
+            texts.push(t);
+        }
+        for t in &texts {
+            let mut a = Buf::new();
+            upper_into(t, &mut a);
+            let mut b = Buf::new();
+            upper_general(t, &mut b);
+            assert_eq!(a.as_slice(), b.as_slice());
+            assert_eq!(&lower_of(t)[..], &crate::jstext::lower(t)[..]);
+        }
+        assert!(latin1_upper().is_some() && latin1_lower().is_some());
     }
 
     #[test]
