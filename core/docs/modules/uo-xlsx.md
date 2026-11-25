@@ -3348,9 +3348,8 @@ src/calc.rs, fuzz_targets/xlsx_export.rs}`; `docs/modules/{uo-xlsx,uo-bindings}.
 
 ### Left
 
-1. **Excel's print layout for the PDF** (print areas, manual and automatic page breaks, fit to page, scaling, headers and
-   footers, repeated titles, gridlines/headings options, paper size and orientation from `<pageSetup>`): the TS never had
-   it (`slides-sheet-port-plan.md` §9); measure with `ExportAsFixedFormat` and build it as its own frontier.
+1. ~~Excel's print layout for the PDF~~: built and measured, section "Print pagination — Excel measured (as built)" (the
+   default of `to_pdf`; this section's PDF is `Pagination::Converter`).
 2. **Wasm exposure** of the exporters (`uo-wasm` feature `sheet-export`, a lazily loaded module like `uo-xls.wasm`, bytes in
    → bytes out): not built.
 3. **Locale of the booleans and of the HTML `lang`**: `VERDADEIRO`/`FALSO` and `lang="pt-BR"` whatever `locale` (as the
@@ -3368,3 +3367,173 @@ Orchestrator (Opus): reading the TS and the Rust it reuses (≈ 40 min), the mod
 fixes), captures + replay (≈ 30 min; the first replay had 0 mismatches), memory/hostile/fuzz/bench/wasm/record (≈ 70 min).
 Bindings (C ABI + C# + `uo-bindings.md`) by one Sonnet agent in parallel (≈ 13 min); one correction after review: it
 documented ODS as uncapped, but ODS is dense and refuses the whole-sheet merge (its test and the doc fixed).
+
+## Print pagination — Excel measured (as built) (2026-11-25, Opus 5.5)
+
+The Sheet PDF now prints as Excel does (`slides-sheet-port-plan.md` §9: "print pagination exists nowhere in the TS; its own
+item with an Excel PDF oracle"). `export::to_pdf` takes `PdfOptions.pagination`: **`Pagination::Excel` (the default)** = the
+page setup of each sheet in Excel's printer geometry; `Pagination::Converter` = the converter's A4 grid of "Export (as
+built)", which `export_parity` (the TS replay) now asks for explicitly. Inputs that are not in the workbook are
+`PdfOptions.print: PrintOptions { now, file_name, file_path, default_margins, default_paper, max_pages }`. Code:
+`src/export/print.rs` (plans, layout, paint), `print_setup.rs` (the page setup, print areas/titles, paper sizes),
+`print_metrics.rs` (the printer metrics); feature `export` now also turns on `grid` (the screen MDW and row tables).
+
+### Oracle
+
+- **Excel 365** 16.0 build 20625, pt-BR UI (lang 1046), its own invisible instance through `tools/parallel/word-lock.mjs`
+  (`tools/excel-print.ps1`: strict open, `PageSetup` and `HPageBreaks`/`VPageBreaks` as Excel read them,
+  `Workbook.ExportAsFixedFormat(0, …)` and, with `-PerSheet`, `Worksheet.ExportAsFixedFormat` per visible sheet).
+  **Printer: "Microsoft Print to PDF"** (`ActivePrinter` "Microsoft Print to PDF em Ne00:", already the Windows default;
+  the registry `Device` value was read before and after every run: unchanged). It was not changed, so no other printer was
+  measured: the geometry below is that printer's (600 dpi); another printer's resolution and printable area would move it
+  (left).
+- **Cases** (`js/gen-print.mjs` → `tests/oracle/excel-print/in/*.xlsx`: 90 synthetic workbooks, and 7 real ones by repository
+  path in `samples.json`: `sheet/samples` demo, showcase, smoke, gaps-smoke, merge-smoke and the exporter traps ex-layout,
+  ex-sheets; the generated x1/paint1/dr1 corpus and the other traps need Excel's repair and were left out): paper sizes and
+  orientations, margins, no page setup, scale 10–400, fit 1×1 / 1×auto / auto×1 / 2×3 / small / without the attributes /
+  with a manual break, page order, first page number, print areas (one, three, beyond the data), titles (rows,
+  rows+columns, with an area), manual breaks (inside, mixed with automatic, outside the range), headers/footers (every
+  code, styles, multi-line, odd/even/first, first only, scaled/unscaled, aligned/unaligned, tall), hidden rows/columns,
+  merges across a break, overflow across a break, the printed range (formatted empty cell, border only, row/column style,
+  custom height, sparse), fonts/alignment/wrap/numbers, `####`, several sheets with a hidden one, an empty sheet,
+  black-and-white/draft, and 25 calibration workbooks (`cal-*`: 20 column widths and 20 row heights per Normal font;
+  `nf-*`: 20 Normal fonts/sizes of 11 families).
+- **Geometry** (`tools/pdf-geom.py`, pdfminer.six over the PDFs in `core/target/excel-print/`): per page the media box and
+  every text run (the glyphs of one text object on one baseline: text, origin x, baseline from the top, size). Excel's
+  PDFs embed Calibri/Aptos and are never stored: `tools/build-print-oracle.py` keeps the visible runs (origin on the page,
+  non-blank; a page of more than 250 runs keeps its count and a sample: the first and last 100, every 25th) in
+  `tests/oracle/excel-print/excel.tsv.gz` (139 KB; 97 cases, 85,795 lines).
+- **Replay** (`tests/excel_print.rs`): `export::printed_pages` (the runs the PDF paints, `#[doc(hidden)]`) with the fonts
+  Carlito, Liberation Sans, Liberation Serif and Caladea (4 faces each), `now` = the time Excel printed `&D`/`&T` with,
+  `file_name`/`file_path` = Excel's. **Equal** = the same page count, page sizes to 0.01 pt, the same number of visible runs
+  per page, and every stored run found with the same text at |dx|, |dy| ≤ **0.5 pt** and the same size (±0.05). The
+  tolerance: Excel's column edges carry a ±0.5-dot (0.06 pt) fraction we do not reproduce (below) and GDI's hinted advances
+  differ from the linear ones by up to a dot per glyph; 0.5 pt (4 dots) covers both on a page of dozens of columns, while a
+  wrong rule (a padding, a row height, a break) moves runs by 8 dots (0.96 pt) or more. The Rust PDF paints exactly the
+  plan: `pdf-geom.py` over all 97 Rust PDFs gives the plan's runs (478 pages; 2 runs differ by the 0.1 pt rounding of the
+  extraction).
+
+| Set | Cases | Equal | Declared | Unexplained | Runs compared (equal cases) | Worst deviation |
+|---|---|---|---|---|---|---|
+| synthetic + calibration + real | 97 | 84 | 13 | 0 | 35,190 | 0.48 pt |
+
+Declared (`DECLARED` in the test; each still differs, the test fails when one becomes equal):
+
+| Case | Cause |
+|---|---|
+| papers, letter-land, land-nopaper | printer: "Microsoft Print to PDF" prints Letter (paperSize 1, also the default of a `<pageSetup>` without paperSize) on an **A4 page with the Letter layout scaled** (×0.9457); the pagination (rows/columns per page) is Letter's and equal; we write a real Letter page |
+| fonts, overflow | Aptos Narrow (the theme-less minor font) has no metric-compatible open font: right/centred and overflowing texts move (their `*-cal` twins in Calibri are equal) |
+| hf-styles | Excel writes "a&B" for `a&&b`; the bold-italic Aptos Narrow of `&"-,Bold Italic"` substituted |
+| hf-codes | the Arial Bold 14 header: GDI's VDMX ascent (+6 dots = 0.72 pt) |
+| numbers-hash, s-smoke | General numbers in narrow columns: Excel shortens the decimals before `####` (1.5 → "2"); the position of the hashes |
+| s-showcase | charts are not painted (one page less); wrapped text in a merged cell |
+| s-gaps-smoke | rich-text runs are painted as one run (their sizes and the row fit) |
+| cal-calibri16 | a 55.7-character column of a 16 pt Normal font: 6 dots of Excel's column fraction |
+| s-demo | an accounting format: GDI advances of the padded number (0.56 pt) |
+
+### Excel facts (measured; one line each)
+
+- Excel's PDF export lays out in **printer dots** (600 dpi on "Microsoft Print to PDF"), written as multiples of 0.12 pt;
+  ISO pages are rounded to the dot (A4 = 4961 × 7016 dots = 595.32 × 841.92 pt; A3, A5, A6, B5 JIS likewise).
+- A sheet **without `<pageSetup>`** prints on the printer's paper (A4 here); a `<pageSetup>` **without `paperSize`** is Letter.
+- **Without `<pageMargins>`** Excel pt-BR uses 1.3 cm sides, 2 cm top/bottom, 0.8 cm header/footer (36.85/56.69/22.68 pt).
+- A font prints at **em = round(size · 600 · zoom / 72) dots** (11 pt → 92 dots = 11.04 pt; 8 pt → 67 = 8.04 pt).
+- **Column width** = screen px × MDWp / MDWs, MDWp = round(em × largest digit advance / unitsPerEm) (Calibri 11 → 47 dots;
+  15 families/sizes); Excel's edges carry a further ±0.5-dot fraction.
+- **Default row** = round(winAscent·em/upem) + round(winDescent·em/upem) + round(extLeading·em/upem) + **8 dots** (Calibri
+  8–20, Cambria, Verdana, Tahoma, Liberation Sans exact; VDMX-hinted fonts: Arial ±1 at 10/11 pt, Times New Roman +2/+3,
+  Segoe UI +6 (all in the descent), Courier New −6, Aptos/Aptos Narrow +1).
+- A **custom row** of `ht` pt prints floor(ht · 4/3 · rowP / rowS) dots (rowS = the screen default row px); an
+  **automatic row** prints its screen auto-fit px the same way (Calibri 20 in an Aptos Narrow 11 sheet: 35 px → 222 dots).
+- **Scale and fit**: the grid is laid out at 100 % and scaled linearly (rows rounded, columns a whole number of dots, up),
+  the fonts are created at the zoomed em; the fit zoom = min over the dimensions asked of floor(100 · printable · N /
+  total at 100 %), 10–100; fit with an automatic height honours a manual break.
+- A page band ends when its rows + **8 dots** pass the printable height (columns likewise).
+- **Cell text**: left x = column + ceil(MDWp(cell font)/4) + 8; right = column end − ceil(MDWp/4) − width; centre = middle
+  + 8; widths are whole-dot GDI advances (Excel's PDF fits each glyph with `Tc`).
+- **Bottom-aligned baseline** = row bottom − the row's largest descent − 1 at 100 %; at another zoom the font's row from the
+  top (top + rowP(em) − descent − 1); top-aligned = top + 8 + ascent − 1.
+- **Centring** places a block 16 dots wider than the columns/rows.
+- **Headings**: the row-number column is 3 digits × MDWp + 32 dots wide (with 2 or 3-digit rows alike), the letter row a
+  default row; the labels centred + 8 dots.
+- Gridlines sit 4.5 dots inside each edge, 1 dot wide (plus an 8-dot frame); a **thin border prints 8 dots wide**.
+- **Printed range without a print area** = A1 to the last cell with a value or a visible fill/border, merged areas whole;
+  row/column styles and custom heights do not extend it; **trailing empty pages are dropped**, empty pages between printed
+  ones are kept; a print area prints all its pages (empty or not).
+- Several print areas → each on its own pages, in order; `&N` counts them all.
+- **Print titles** repeat on a page whose band starts after them (they count in the band's height).
+- `<brk id>` = the last row/column of its page; only `man="1"` breaks count.
+- **Page numbers** continue across the sheets of a workbook export; `firstPageNumber` restarts them; `&N` = the pages of
+  the whole export (of the sheet when one sheet is exported): "Page 7 of 2" is Excel's.
+- `differentFirst` = the first page of each sheet; odd/even by page number.
+- **Header/footer**: the first baseline = header margin + ascent; a section of **one line and one run** is drawn 8 dots in
+  (x and y; a size code alone keeps it so, a font/style code that splits the text does not); a footer's last baseline =
+  page − footer margin − (lineH − ascent) − 7 (plain) / + 1; lines spaced by the row height; `alignWithMargins="0"` =
+  0.75 in from the edges; `scaleWithDoc="0"` keeps them at 100 %.
+- `&"-,…"` is the theme's minor font (Aptos Narrow without a theme part); a `<scheme val="minor"/>` font of a package without
+  a theme part prints in **Aptos Narrow** (cells too).
+- Header super/subscript: em × 2/3, raised em/2, lowered em/5; after an italic run ≈ 0.2 em of overhang.
+- `&D` = dd/mm/yyyy, `&T` = hh:mm (pt-BR).
+- Hidden sheets are skipped, **except the active tab** (printed with `state="hidden"`).
+- A cell text that overflows into another page's columns is drawn there, clipped.
+
+### Decisions (declared)
+
+| # | Decision | Why |
+|---|---|---|
+| PR-1 | **Excel is the default** pagination; the converter's grid stays behind `Pagination::Converter`, which the TS replay (`export_parity`), the benchmark against the TS and the native digest rows use. | The target is Excel; the replay stays at 0 unexplained. |
+| PR-2 | **The printer is "Microsoft Print to PDF" at 600 dpi**, fixed: no printable-area input. Its Letter → A4 scaling is NOT reproduced (we write Letter). | One printer measured; the scaling is a driver quirk, not Excel's layout. |
+| PR-3 | **Font metrics**: a table of the families Excel prints with (`print_metrics.rs` `KNOWN`: upem, digit advance, win ascent/descent, external leading, measured corrections; numbers only) and `ROW_FIXES` for the measured VDMX sizes; another family takes the caller font's metrics. Text widths come from the caller fonts (whole dots per glyph). | No proprietary font file; the open substitutes have the same advances (Carlito, Liberation, Caladea). |
+| PR-4 | **The pages of every sheet are planned first** (bands of rows and columns: `&N` known), then each page is laid out and painted at once. | Memory bounded by one page. |
+| PR-5 | **The printed range** reads the raw cells (a value, or a fill/border style; no formatting pass). | Speed; a value that formats to nothing still counts (rare). |
+| PR-6 | `max_pages` (untrusted C ABI: 100,000) and the grid cap of the export bound a hostile page setup (a print area `A1:XFD1048576` is `Limit`). | Untrusted input. |
+
+### Results
+
+- `cargo test -p uo-xlsx --all-features --lib --tests`: green; `edit_parity` unchanged (16,064 facets, 16,009 equal, 55
+  declared, 0 unexplained); `export_parity` CI with the converter option unchanged (3,205 equal, 132 declared, 0
+  unexplained); big set (release, `UO_XLSX_BIG=1`): 12,576 equal, 0 mismatches; `excel_print` 84 equal / 13 declared /
+  0 unexplained. `export_memory` (M1–M3) and `export_hostile` run the Excel PDF besides the converter's (`pdfc`).
+- **Speed** (`examples/export_bench.rs`, `UO_PAGINATION=excel`, release, i5-14600KF, min of 3): demo 2.18 ms (converter
+  2.09), showcase 4.72 (4.64), giant-200k 1,921 ms / heap peak 7.7 MB (converter 966 ms / 13.1 MB; the TS converter
+  2,240 ms): each row is formatted once per column band and the text boxes follow the Excel rules.
+- **Bindings**: C ABI `UoXlsxExportOptions` grows to 144 bytes (`pagination`, `default_paper`, `now`, `file_name`,
+  `file_path`, `max_pages`); C# `XlsxPdfOptions { Pagination, Now, FileName, FilePath, DefaultPaper, MaxPages }` and
+  `XlsxPdfPagination` (`uo-bindings.md` "Exporters"). `sheet-export-native.tsv`: **no digest changed** (its rows ask for the
+  converter). `uo-sheet.wasm` byte-identical (export is not in it).
+
+### Files
+
+`crates/uo-xlsx/{Cargo.toml (export → grid; example print_oracle), src/export/{mod,model,print,print_setup,print_metrics}.rs,
+examples/{print_oracle,export_bench}.rs, tests/{excel_print,export_parity,export_memory,export_hostile}.rs, js/gen-print.mjs,
+js/lib/gen-export.mjs (definedNames), tools/{excel-print.ps1,pdf-geom.py,build-print-oracle.py},
+tests/oracle/excel-print/{cases.json,samples.json,in/*.xlsx,excel.tsv.gz}}`; `crates/uo-ffi/{src/sheet_export.rs,
+tests/sheet_export_abi.rs}`; `dotnet/UniversalOffice.Xlsx/{XlsxExport.cs,Native/SheetNative.cs}`,
+`dotnet/UniversalOffice.Xlsx.Tests/ExportTests.cs`; `fuzz/src/xlsx_export.rs` (bit 7 of the format byte = converter);
+`docs/modules/{uo-xlsx,uo-bindings}.md`.
+
+To measure again: `node core/crates/uo-xlsx/js/gen-print.mjs`, the Excel command in the head of `tools/excel-print.ps1`
+(`-PerSheet` for the per-sheet PDFs), `python -I tools/pdf-geom.py <pdfs> > geom.jsonl`, `python -I
+tools/build-print-oracle.py <excel jsonl>… -- <geom jsonl>…`; the Rust side `cargo run --release -p uo-xlsx --features export
+--example print_oracle -- <oracle dir> <out> [now] [path]`.
+
+### Left
+
+1. **Charts, pictures and shapes** are not printed (the converter's PDF had none either); `&G` (header pictures) is skipped.
+2. **Rich-text runs** of a cell print as one run (the cell's font); the auto-fit of a row with rich runs.
+3. **General numbers in narrow columns** (Excel shortens decimals before `####`; the grid's `layout_cell_text` has the rule)
+   and the `####` position; `fill`/`justify`/`distributed`/indent alignments print as left/general; rotated text.
+4. **Wrapped text auto height**: a non-custom row with a wrapped cell prints its saved `ht` (Excel re-fits it on open).
+5. **Other printers** (resolution, printable area, Letter on a driver that keeps it), `blackAndWhite`/`draft` (read, not
+   applied), `printOptions`/`pageSetup` `errors`, `cellComments`, copies/dpi, right-to-left sheets.
+6. **Hinted fonts outside the table** (VDMX: Arial at other sizes, Segoe UI, Courier New…) and the VDMX ascent of header
+   fonts; Excel's ±0.5-dot column fraction.
+7. **Speed**: giant-200k is 2× the converter (one formatting pass per column band of a row; keeping the formatted row
+   across the bands would remove it).
+8. **Wasm exposure** of the exporters (unchanged from "Export (as built)").
+
+### Process metrics
+
+One agent (Opus 5.5), with one restart of the process in the middle (the first Excel run was redone in full). Measuring and
+fitting the model ≈ 2 h (three Excel runs for the 97 cases), the module ≈ 1.5 h (the first comparison: 50 of 87 equal; then
+65, 70, 77, 84 of 97), bindings, tests and the record ≈ 1 h.

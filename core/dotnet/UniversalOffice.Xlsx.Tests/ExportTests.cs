@@ -60,7 +60,8 @@ public class ExportTests
         Assert.Equal(want["xml2003"], Fixtures.Digest(Utf8(XlsxExport.ToXml2003(xlsx, opt))));
         Assert.Equal(want["html"], Fixtures.Digest(Utf8(XlsxExport.ToHtml(xlsx, new XlsxHtmlOptions { Trusted = true }))));
         Assert.Equal(want["markdown"], Fixtures.Digest(Utf8(XlsxExport.ToMarkdown(xlsx, opt))));
-        Assert.Equal(want["pdf"], Fixtures.Digest(XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Trusted = true, Fonts = Carlito() })));
+        // the native digest is the converter's grid (the Excel print layout has its own oracle in uo-xlsx)
+        Assert.Equal(want["pdf"], Fixtures.Digest(XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Trusted = true, Fonts = Carlito(), Pagination = XlsxPdfPagination.Converter })));
         // untrusted (the default) is the same output
         Assert.Equal(want["csv"], Fixtures.Digest(Utf8(XlsxExport.ToCsv(xlsx))));
     }
@@ -100,8 +101,31 @@ public class ExportTests
         Assert.Throws<ArgumentException>(() => XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), MarginPt = -1 }));
         Assert.Throws<ArgumentException>(() => XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), MarginPt = double.PositiveInfinity }));
         Assert.Throws<ArgumentNullException>(() => XlsxExport.ToPdf(xlsx, null!));
-        var wide = XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), MarginPt = 72 });
+        var wide = XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), MarginPt = 72, Pagination = XlsxPdfPagination.Converter });
         Assert.NotEqual(Fixtures.Digest(wide), NativeDigests()["pdf"]);
+    }
+
+    private static int Pages(byte[] pdf) =>
+        System.Text.RegularExpressions.Regex.Matches(Encoding.Latin1.GetString(pdf), @"/Type\s*/Page[^s]").Count;
+
+    [Fact]
+    public void The_pdf_is_excels_print_layout_by_default_with_the_header_fields()
+    {
+        // hf-codes: 70 rows of a 3-column sheet on A4 with a header and a footer of fields (2 pages in Excel)
+        var xlsx = Fixtures.Read("core/crates/uo-xlsx/tests/oracle/excel-print/in/hf-codes.xlsx");
+        var now = new DateTime(2026, 11, 25, 10, 49, 0);
+        var excel = XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), Now = now, FileName = "hf-codes.xlsx" });
+        Assert.Equal(2, Pages(excel));
+        Assert.Equal(Fixtures.Digest(excel), Fixtures.Digest(XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), Now = now, FileName = "hf-codes.xlsx", Pagination = XlsxPdfPagination.Excel })));
+        Assert.NotEqual(Fixtures.Digest(excel), Fixtures.Digest(XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), Now = now.AddDays(1), FileName = "hf-codes.xlsx" })));
+        Assert.NotEqual(Fixtures.Digest(excel), Fixtures.Digest(XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), Now = now, FileName = "other.xlsx" })));
+        Assert.NotEqual(Fixtures.Digest(excel), Fixtures.Digest(XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), Pagination = XlsxPdfPagination.Converter })));
+        // the page cap and the arguments
+        Assert.Throws<UniversalOffice.Core.OfficeLimitExceededException>(() => XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), MaxPages = 1 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => XlsxExport.ToPdf(xlsx, new XlsxPdfOptions { Fonts = Carlito(), MaxPages = -1 }));
+        // a sheet without a page setup on the paper asked (Letter: 612 x 792 pt)
+        var demo = XlsxExport.ToPdf(Demo(), new XlsxPdfOptions { Fonts = Carlito(), DefaultPaper = 1 });
+        Assert.Contains("612 792", Encoding.Latin1.GetString(demo));
     }
 
     [Fact]

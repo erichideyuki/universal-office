@@ -6924,25 +6924,32 @@ behaviour. `UniversalOffice.Xlsx` will follow this pattern.
 ### Exporters (`uo_xlsx_export`, `XlsxExport`)
 
 Rust: `core/crates/uo-ffi/src/sheet_export.rs` (feature `sheet`; it turns on `uo-xlsx/export`), over `uo_xlsx::export` (record `uo-xlsx.md`, "Export (as built)");
-tests `core/crates/uo-ffi/tests/sheet_export_abi.rs` (11), digests `core/crates/uo-ffi/tests/parity/sheet-export-native.tsv`; C#: `XlsxExport.cs`, `Native/SheetNative.cs`,
+tests `core/crates/uo-ffi/tests/sheet_export_abi.rs` (12), digests `core/crates/uo-ffi/tests/parity/sheet-export-native.tsv`; C#: `XlsxExport.cs`, `Native/SheetNative.cs`,
 tests `core/dotnet/UniversalOffice.Xlsx.Tests/ExportTests.cs`.
 
 **One entry point, no handle**: `uo_xlsx_export(data, len, format, o, cancel, out)` opens the workbook, exports and drops it on its own big-stack thread (a workbook being edited is
 exported from its saved bytes, `Save()`). `format`: `EXPORT_CSV` 0, `EXPORT_TSV` 1, `EXPORT_ODS` 2, `EXPORT_XML2003` 3, `EXPORT_HTML` 4, `EXPORT_MARKDOWN` 5, `EXPORT_PDF` 6 (another
 value = code 9). The output is a `UoBuf`: UTF-8 bytes without a BOM for the text formats, the file for ODS and PDF. A `.xls` (CFB signature) is accepted.
 
-`UoXlsxExportOptions` (`#[repr(C)]`, 88 bytes on 64-bit; offsets 0, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80):
+`UoXlsxExportOptions` (`#[repr(C)]`, 144 bytes on 64-bit; offsets 0, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, then the print fields 88, 92, 96, 104, 112, 120, 128,
+136, 140):
 
 | Field | Meaning |
 |---|---|
-| `u32 size` | `sizeof`; under 48 (the base, through `delimiter_len`) is code 1. A field is read only when `size` covers it: `host_locale` at 64, `margin_pt` at 72, `fonts` at 88; an older, smaller struct takes the defaults (a PDF then has no fonts and is refused) |
+| `u32 size` | `sizeof`; under 48 (the base, through `delimiter_len`) is code 1. A field is read only when `size` covers it: `host_locale` at 64, `margin_pt` at 72, `fonts` at 88, the print fields at 144 (all or none); an older, smaller struct takes the defaults (a PDF then has no fonts and is refused; an 88-byte struct prints with Excel's layout and the clock) |
 | `u32 flags` | `XLSX_TRUSTED` = 1 (as `UoXlsxOptions`), `EXPORT_FULL_DOCUMENT` = 2 (HTML) |
 | `i32 sheet_index` | >= 0: that sheet (0-based into the workbook's sheet list); -1: by `sheet_name` when non-null, else the format's default (CSV/TSV the active sheet, the others every visible sheet); below -1: code 9 |
 | `sheet_name`, `sheet_name_len` | UTF-8, compared exactly; an empty non-null name is a name (not found: code 9) |
 | `delimiter`, `delimiter_len` | CSV only: UTF-8, at most 16 bytes; null / empty = `;` |
 | `host_locale`, `host_locale_len` | the blob of `uo_xlsx_set_host_locale` (section "Host culture"); empty = the pt-BR display, the data-fidelity target (a bad blob is code 1) |
-| `f64 margin_pt` | PDF: NaN = 36; otherwise finite and >= 0 or code 1 |
-| `fonts`, `font_count` | PDF: `UoPdfFont { data, len, u32 flags (1 bold, 2 italic), name, name_len }` (40 bytes), at most 64, copied into `Arc<[u8]>`; none = code 1 |
+| `f64 margin_pt` | PDF with `EXPORT_PAGINATION_CONVERTER`: NaN = 36; otherwise finite and >= 0 or code 1 (checked whatever the pagination) |
+| `fonts`, `font_count` | PDF: `UoPdfFont { data, len, u32 flags (1 bold, 2 italic), name, name_len }` (40 bytes), at most 64, copied into `Arc<[u8]>`; none = code 1. A workbook font takes the face of the same family or of its metric-compatible substitute (Calibri -> Carlito, Arial -> Liberation Sans, Times New Roman -> Liberation Serif, Cambria -> Caladea), else the same style |
+| `u32 pagination` | PDF: `EXPORT_PAGINATION_EXCEL` 0 (Excel's print layout, `uo-xlsx.md` "Print pagination — Excel measured (as built)") or `EXPORT_PAGINATION_CONVERTER` 1 (the converter's A4 grid); another value is code 9 |
+| `u32 default_paper` | the `paperSize` code of a sheet without `<pageSetup>` (the printer's paper); 0 = 9 (A4) |
+| `f64 now` | `&D`/`&T` of headers and footers as a serial date (local wall clock); NaN = the clock (UTC); infinite = code 1 |
+| `file_name`, `file_name_len` / `file_path`, `file_path_len` | `&F` / `&Z` (UTF-8; null or empty = empty; bad UTF-8 = code 1) |
+| `u32 max_pages` | most printed pages (code 5 past it); 0 = none when trusted, 100,000 when untrusted |
+| `u32 reserved` | 0 |
 
 **Trust** (`XLSX_TRUSTED` clear, the default): `check_declared_sizes` before a `.xlsx` is read, the browser caps for a `.xls` conversion, the untrusted `ReadLimits`, and
 `ExportLimits { max_grid_cells: 2^24 }` (trusted: the default 2^28). The dense formats (CSV/TSV, ODS, HTML, Markdown, PDF) refuse a sheet whose used rows x columns, merges
@@ -6962,12 +6969,14 @@ public static class XlsxExport {                                                
     public static string ToXml2003(byte[] xlsx, XlsxExportOptions? options = null, CancellationToken ct = default);
     public static string ToHtml(byte[] xlsx, XlsxHtmlOptions? options = null, CancellationToken ct = default);
     public static string ToMarkdown(byte[] xlsx, XlsxExportOptions? options = null, CancellationToken ct = default);
-    public static byte[] ToPdf(byte[] xlsx, XlsxPdfOptions options, CancellationToken ct = default);               // fonts required: ArgumentException
+    public static byte[] ToPdf(byte[] xlsx, XlsxPdfOptions options, CancellationToken ct = default);               // fonts required: ArgumentException; Excel's print layout by default
 }
 public class XlsxExportOptions { int? SheetIndex; string? SheetName; CultureInfo? Culture /* null = pt-BR display, NOT CurrentCulture */; bool Trusted; }
 public class XlsxCsvOptions : XlsxExportOptions { string? Delimiter; }
 public class XlsxHtmlOptions : XlsxExportOptions { bool FullDocument; }
-public class XlsxPdfOptions : XlsxExportOptions { IList<XlsxPdfFont> Fonts; double? MarginPt; }
+public class XlsxPdfOptions : XlsxExportOptions { IList<XlsxPdfFont> Fonts; double? MarginPt /* Converter only */; XlsxPdfPagination Pagination /* = Excel */;
+    DateTime? Now /* &D, &T; null = clock */; string? FileName /* &F */; string? FilePath /* &Z */; int? DefaultPaper /* null = 9 (A4) */; int? MaxPages; }
+public enum XlsxPdfPagination { Excel = 0, Converter = 1 }
 public class XlsxPdfFont { byte[] Data; bool Bold, Italic; string? Name; }
 ```
 
@@ -6976,6 +6985,14 @@ is passed on explicitly (`HostLocale.Build(culture)`). Tests: the ABI equals `uo
 untrusted, sheet by index and name, delimiter, full document, margin, en-US culture); contract (null pointers, short struct, unknown format, margins, 65 fonts, bad font, bad UTF-8,
 index below -1); cancellation; 7 formats x truncations/bit flips/noise of an `.xlsx` and a `.xls` with 0 crashes; the grid cap; M1 (every format, ok, refused and cancelled, 0 B left). C#:
 the 7 formats equal the native digests of `demo.xlsx` (`UO_BLESS=1 cargo test -p uo-ffi --test sheet_export_abi` writes the file; this file only), errors by class, a `.xls`, cancellation.
+
+**Pagination (2026-11-25).** The PDF default is Excel's print layout. The native digest file and its C# check use `EXPORT_PAGINATION_CONVERTER` /
+`XlsxPdfPagination.Converter` explicitly (the rows are the ABI plumbing, unchanged: no digest moved). The ABI test
+`the_excel_pagination_is_the_default_and_its_fields_reach_the_exporter` checks the Excel layout of `hf-codes.xlsx` (the print oracle's case) equal to
+`uo_xlsx::export::to_pdf` called directly with the same `now`/`file_name`, different from the converter's, an 88-byte struct printing with Excel's layout,
+`pagination` 2 (code 9), an infinite `now` (code 1) and `max_pages` 1 on a 2-page workbook (code 5); M1 runs the Excel PDF too. C#
+(`The_pdf_is_excels_print_layout_by_default_with_the_header_fields`): 2 pages, `Now`/`FileName` reach the output, the converter differs, `MaxPages = 1` ->
+`OfficeLimitExceededException`, `MaxPages = -1` -> `ArgumentOutOfRangeException`, `DefaultPaper = 1` -> a 612 x 792 page.
 
 ### Relation to the old C#-only port (`dotnet/src/UniversalOffice.Pptx`, namespace `UniversalOffice.Pptx` / `UniversalOffice.Export`)
 

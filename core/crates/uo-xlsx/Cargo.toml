@@ -58,7 +58,7 @@ view = ["grid", "dep:uo-render", "dep:rustc-hash", "dep:uo-dml-render", "dep:uo-
 edit = ["grid", "save"]
 # the exporters CSV/TSV, ODS, SpreadsheetML 2003, HTML, Markdown and PDF (`src/export/`, record "Export (as built)"); an
 # opt-in of the server/.NET build, never in the viewer or editor wasm. A `.xls` input is accepted when `xls` is also on.
-export = ["read", "dep:uo-pdf", "dep:uo-fonts"]
+export = ["read", "grid", "dep:uo-pdf", "dep:uo-fonts"]
 
 [dev-dependencies]
 uo-alloc = { path = "../uo-alloc", features = ["global"] }
@@ -126,3 +126,8 @@ required-features = ["edit"]
 [[example]]
 name = "export_bench"
 required-features = ["export", "xls"]
+
+# the Rust side of the Excel print oracle (record "Print pagination — Excel measured (as built)")
+[[example]]
+name = "print_oracle"
+required-features = ["export"]

@@ -321,6 +321,11 @@ fn fonts() -> Fonts {
     }
 }
 
+/// The converter's grid: the pagination the TS replays (the Excel print layout has its own oracle, `excel_print.rs`).
+fn conv() -> PdfOptions {
+    PdfOptions { pagination: export::Pagination::Converter, ..PdfOptions::default() }
+}
+
 fn err_class(e: &ExportError) -> String {
     match e {
         ExportError::Read(_) | ExportError::Xls(_) => "err:read",
@@ -369,9 +374,9 @@ fn run(book: &mut Book, facet: &str, f: &Fonts) -> Option<Result<Out, ExportErro
         ("md", _) => export::to_markdown(book, &base).map(Out::Text),
         ("pdf", Some("one")) => {
             base.sheet = SheetChoice::Index(0.0);
-            export::to_pdf(book, &PdfOptions { base, fonts: f.one.clone(), margin_pt: Some(18.0) }).map(Out::Pdf)
+            export::to_pdf(book, &PdfOptions { base, fonts: f.one.clone(), margin_pt: Some(18.0), ..conv() }).map(Out::Pdf)
         }
-        ("pdf", _) => export::to_pdf(book, &PdfOptions { base, fonts: f.four.clone(), margin_pt: None }).map(Out::Pdf),
+        ("pdf", _) => export::to_pdf(book, &PdfOptions { base, fonts: f.four.clone(), margin_pt: None, ..conv() }).map(Out::Pdf),
         ("err", Some("name")) => {
             base.sheet = SheetChoice::Name("no such sheet".into());
             export::to_csv(book, &CsvOptions { base, delimiter: None }).map(Out::Text)
@@ -380,7 +385,7 @@ fn run(book: &mut Book, facet: &str, f: &Fonts) -> Option<Result<Out, ExportErro
             base.sheet = SheetChoice::Index(99.0);
             export::to_ods(book, &base).map(Out::Ods)
         }
-        ("err", Some("nofont")) => export::to_pdf(book, &PdfOptions { base, fonts: Vec::new(), margin_pt: None }).map(Out::Pdf),
+        ("err", Some("nofont")) => export::to_pdf(book, &PdfOptions { base, fonts: Vec::new(), margin_pt: None, ..conv() }).map(Out::Pdf),
         _ => panic!("unknown facet {facet}"),
     })
 }
@@ -558,7 +563,7 @@ fn run_call(book: &mut Book, func: &str, opts: &str) -> Result<Out, ExportError>
                 Some(Json::Num(m)) => Some(*m),
                 _ => None,
             };
-            export::to_pdf(book, &PdfOptions { base, fonts, margin_pt }).map(Out::Pdf)
+            export::to_pdf(book, &PdfOptions { base, fonts, margin_pt, ..conv() }).map(Out::Pdf)
         }
         _ => panic!("unknown call {func}"),
     }

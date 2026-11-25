@@ -88,7 +88,9 @@ internal static unsafe partial class SheetNative
     internal const uint ExportFullDocument = 2;
     internal const uint ExportCsv = 0, ExportTsv = 1, ExportOds = 2, ExportXml2003 = 3, ExportHtml = 4, ExportMarkdown = 5, ExportPdf = 6;
 
-    /// <summary><c>UoXlsxExportOptions</c> (core/crates/uo-ffi/src/sheet_export.rs; 88 bytes on 64-bit).</summary>
+    internal const uint PaginationExcel = 0, PaginationConverter = 1;
+
+    /// <summary><c>UoXlsxExportOptions</c> (core/crates/uo-ffi/src/sheet_export.rs; 144 bytes on 64-bit).</summary>
     [StructLayout(LayoutKind.Sequential)]
     internal struct ExportOptions
     {
@@ -104,6 +106,15 @@ internal static unsafe partial class SheetNative
         public double MarginPt;
         public PdfFont* Fonts;
         public nuint FontCount;
+        public uint Pagination;
+        public uint DefaultPaper;
+        public double Now;
+        public byte* FileName;
+        public nuint FileNameLen;
+        public byte* FilePath;
+        public nuint FilePathLen;
+        public uint MaxPages;
+        public uint Reserved;
     }
 
     /// <summary><c>UoPdfFont</c> (40 bytes on 64-bit).</summary>

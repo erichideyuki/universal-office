@@ -14,14 +14,14 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** text node: lone surrogates as numeric references (the reader decodes them back) */
 const escT = (s) => esc(s).replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, (c) => `&#x${c.charCodeAt(0).toString(16).toUpperCase()};`);
 
-const DEFAULT_STYLES = `<fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>`;
+export const DEFAULT_STYLES = `<fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>`;
 
 /**
  * A package from a spec: `{ sheets: [{ name, state?, xml }], sst?: string[], styles?: string (inside <styleSheet>),
- * workbookPr?: string (attributes), activeTab?: number }`; `xml` is the whole worksheet body (inside <worksheet>).
+ * workbookPr?: string (attributes), activeTab?: number, definedNames?: string (the whole <definedNames> element) }`; `xml` is the whole worksheet body (inside <worksheet>).
  */
 export function buildPackage(spec) {
-  const { sheets, sst = [], styles = DEFAULT_STYLES, workbookPr = '', activeTab } = spec;
+  const { sheets, sst = [], styles = DEFAULT_STYLES, workbookPr = '', activeTab, definedNames = '' } = spec;
   const ct = ['<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
     '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>',
     '<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>',
@@ -34,7 +34,7 @@ export function buildPackage(spec) {
   return zipBytes([
     ['[Content_Types].xml', `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${ct.join('')}</Types>`],
     ['_rels/.rels', `${XML}<Relationships xmlns="${PKG_REL}"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-    ['xl/workbook.xml', `${XML}<workbook xmlns="${NS}" xmlns:r="${NSR}"><workbookPr${workbookPr}/>${view}<sheets>${sheetEls}</sheets><calcPr calcId="191029"/></workbook>`],
+    ['xl/workbook.xml', `${XML}<workbook xmlns="${NS}" xmlns:r="${NSR}"><workbookPr${workbookPr}/>${view}<sheets>${sheetEls}</sheets>${definedNames}<calcPr calcId="191029"/></workbook>`],
     ['xl/_rels/workbook.xml.rels', `${XML}<Relationships xmlns="${PKG_REL}">${rels.join('')}</Relationships>`],
     ['xl/styles.xml', `${XML}<styleSheet xmlns="${NS}">${styles}</styleSheet>`],
     ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, `${XML}<worksheet xmlns="${NS}" xmlns:r="${NSR}">${s.xml}</worksheet>`]),
