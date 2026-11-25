@@ -44,7 +44,7 @@ fn fonts() -> Vec<PdfFont> {
     vec![f("carlito-regular.ttf", false, false), f("carlito-bold.ttf", true, false), f("carlito-italic.ttf", false, true)]
 }
 
-const FORMATS: [&str; 7] = ["csv", "tsv", "ods", "xml", "html", "md", "pdf"];
+const FORMATS: [&str; 8] = ["csv", "tsv", "ods", "xml", "html", "md", "pdf", "pdfc"];
 
 /// One export from the bytes; the output length (0 for a refusal).
 fn export(bytes: &[u8], format: &str, base: &ExportOptions, fonts: &[PdfFont]) -> usize {
@@ -57,7 +57,12 @@ fn export(bytes: &[u8], format: &str, base: &ExportOptions, fonts: &[PdfFont]) -
         "xml" => export::to_xml2003(b, base).map(|s| s.len()),
         "html" => export::to_html(b, &HtmlOptions { base: base.clone(), full_document: true }).map(|s| s.len()),
         "md" => export::to_markdown(b, base).map(|s| s.len()),
-        "pdf" => export::to_pdf(b, &PdfOptions { base: base.clone(), fonts: fonts.to_vec(), margin_pt: None }).map(|v| v.len()),
+        "pdf" => export::to_pdf(b, &PdfOptions { base: base.clone(), fonts: fonts.to_vec(), ..PdfOptions::default() }).map(|v| v.len()),
+        "pdfc" => export::to_pdf(
+            b,
+            &PdfOptions { base: base.clone(), fonts: fonts.to_vec(), pagination: export::Pagination::Converter, ..PdfOptions::default() },
+        )
+        .map(|v| v.len()),
         _ => unreachable!(),
     };
     n.unwrap_or(0)

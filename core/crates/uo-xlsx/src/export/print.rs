@@ -1,0 +1,1646 @@
+//! The PDF of a workbook as Excel prints it ([`super::Pagination::Excel`], the default of [`super::to_pdf`]): every
+//! visible sheet (or the chosen one) paginated by its page setup — paper and orientation, margins, scale or fit to
+//! N × M pages, print areas (each on its own pages), repeated title rows/columns, manual and automatic breaks, page order,
+//! centring, gridlines, row/column headings, headers and footers with their codes and odd/even/first variants — in
+//! Excel's printer geometry ([`super::print_metrics`]). Record `core/docs/modules/uo-xlsx.md` "Print pagination — Excel
+//! measured (as built)".
+//!
+//! Two phases: the page plans of every sheet (bands of rows and columns: cheap, gives `&N`), then each page is laid out
+//! and painted at once (memory bounded by one page).
+
+use std::collections::HashMap;
+
+use uo_fonts::FontLimits;
+use uo_jsnum::math;
+use uo_pdf::{FontId, GlyphOptions, PdfColor, PdfDocument, PlacedGlyph, hex_color};
+
+use super::model::{Ctx, Grid, GridRow, Scope, at, build_grid, check_cells, fill_color, select_sheets, sheet_ix, worksheet};
+use super::print_metrics::{DEV, DPI, FamilyMetrics, PFont, PT, emp, known};
+use super::print_setup::{PT_BR_DEFAULT_MARGINS, Rect, Setup, paper_dots, read_setup};
+use super::{ExportError, PdfOptions};
+use crate::book::Book;
+use crate::read::model::{BorderEdge, Font, Styles};
+
+// ───────────────────────────── fonts ─────────────────────────────
+
+/// A caller font: the program (advances), the PDF font, its family and vertical metrics.
+pub(crate) struct Var {
+    pub bold: bool,
+    pub italic: bool,
+    pub program: uo_fonts::FontProgram,
+    pub font: FontId,
+    family: String,
+    metrics: FamilyMetrics,
+}
+
+fn lower(s: &str) -> String {
+    s.to_lowercase()
+}
+
+/// The caller fonts and the family resolution of the workbook's font names.
+pub(crate) struct Fonts {
+    pub vars: Vec<Var>,
+}
+
+impl Fonts {
+    pub fn load(doc: &mut PdfDocument<Vec<u8>>, opts: &PdfOptions) -> Result<Self, ExportError> {
+        let mut vars = Vec::with_capacity(opts.fonts.len());
+        for (i, f) in opts.fonts.iter().enumerate() {
+            let program =
+                uo_fonts::FontProgram::parse(f.bytes.clone(), &FontLimits::default()).map_err(|e| ExportError::Font(format!("{e:?}")))?;
+            let face =
+                uo_fonts::face::Face::parse(f.bytes.clone(), &FontLimits::default()).map_err(|e| ExportError::Font(format!("{e:?}")))?;
+            let family = uo_fonts::info::face_info(&f.bytes)
+                .ok()
+                .map(|fi| String::from_utf16_lossy(&fi.names.family))
+                .filter(|s| !s.is_empty())
+                .unwrap_or_default();
+            let fm = face.metrics();
+            let upem = f64::from(fm.units_per_em.max(1));
+            let digit =
+                (u32::from('0')..=u32::from('9')).map(|cp| f64::from(program.advance_width(program.glyph_id(cp)))).fold(0.0, math::max);
+            let span_hhea = f64::from(fm.ascender) - f64::from(fm.descender);
+            let span_win = f64::from(fm.us_win_ascent) + f64::from(fm.us_win_descent);
+            let metrics = FamilyMetrics {
+                upem,
+                digit,
+                win_ascent: f64::from(fm.us_win_ascent),
+                win_descent: f64::from(fm.us_win_descent),
+                ext_leading: math::max(0.0, f64::from(fm.line_gap) - (span_win - span_hhea)),
+                row_delta: 0.0,
+                desc_delta: 0.0,
+            };
+            let name = f.name.clone().unwrap_or_else(|| format!("Font{i}"));
+            let font = doc.embed_font(&name, f.bytes.clone(), program.clone());
+            vars.push(Var { bold: f.bold, italic: f.italic, program, font, family: lower(&family), metrics });
+        }
+        Ok(Fonts { vars })
+    }
+
+    /// The caller font for a workbook family and style: the same family (or its metric-compatible substitute), else
+    /// the style among all, else the regular, else the first.
+    pub fn pick(&self, family: &str, bold: bool, italic: bool) -> usize {
+        let fam = lower(family);
+        let sub = uo_fonts::metric_substitute(&fam).map(lower);
+        let same = |v: &Var| v.family == fam || sub.as_deref() == Some(v.family.as_str());
+        let find = |p: &dyn Fn(&Var) -> bool| self.vars.iter().position(p);
+        find(&|v| same(v) && v.bold == bold && v.italic == italic)
+            .or_else(|| find(&|v| same(v) && !v.bold && !v.italic))
+            .or_else(|| find(&same))
+            .or_else(|| find(&|v| v.bold == bold && v.italic == italic))
+            .or_else(|| find(&|v| !v.bold && !v.italic))
+            .unwrap_or(0)
+    }
+
+    /// Metrics of a workbook family: the measured table, else the caller font's.
+    pub fn metrics(&self, family: &str, var: usize) -> FamilyMetrics {
+        known(&lower(family)).or_else(|| self.vars.get(var).map(|v| v.metrics)).unwrap_or(FamilyMetrics {
+            upem: 2048.0,
+            digit: 1038.0,
+            win_ascent: 1950.0,
+            win_descent: 550.0,
+            ext_leading: 0.0,
+            row_delta: 0.0,
+            desc_delta: 0.0,
+        })
+    }
+
+    /// Width (dots) of a text in caller font `var` at `emp` dots.
+    pub fn width(&self, var: usize, text: &[u16], emp: f64) -> f64 {
+        let Some(v) = self.vars.get(var) else { return 0.0 };
+        // GDI advances at the printer resolution: whole dots per glyph (Excel's PDF adjusts each glyph to them with Tc)
+        let upem = f64::from(v.program.units_per_em().max(1));
+        let mut w = 0.0;
+        for cp in code_points(text) {
+            w += math::round(f64::from(v.program.advance_width(v.program.glyph_id(cp))) * emp / upem);
+        }
+        w
+    }
+}
+
+/// `for (const ch of text)`: code points over UTF-16 (a lone surrogate is its own code point).
+pub(crate) fn code_points(text: &[u16]) -> impl Iterator<Item = u32> + '_ {
+    char::decode_utf16(text.iter().copied()).map(|r| match r {
+        Ok(c) => c as u32,
+        Err(e) => u32::from(e.unpaired_surrogate()),
+    })
+}
+
+/// A resolved cell/header font: the caller font and the printer font.
+#[derive(Clone)]
+struct RFont {
+    var: usize,
+    family: String,
+    m: FamilyMetrics,
+    emp: f64,
+    size_pt: f64,
+}
+
+impl RFont {
+    fn p(&self) -> PFont<'_> {
+        PFont { family: &self.family, m: self.m, emp: self.emp }
+    }
+}
+
+fn resolve(fonts: &Fonts, family: &str, bold: bool, italic: bool, size: f64, zoom: f64) -> RFont {
+    let var = fonts.pick(family, bold, italic);
+    let e = emp(size, zoom);
+    RFont { var, family: lower(family), m: fonts.metrics(family, var), emp: e, size_pt: e * PT }
+}
+
+// ───────────────────────────── the plan of a sheet ─────────────────────────────
+
+/// One band of a page: indices into the visible row/column lists of its area.
+#[derive(Clone, Copy, Debug)]
+struct Band {
+    from: usize,
+    to: usize,
+}
+
+/// A printed page: its area and the row/column bands.
+#[derive(Clone, Copy, Debug)]
+struct PagePlan {
+    area: usize,
+    rows: Band,
+    cols: Band,
+}
+
+/// An area's visible rows and columns (1-based) and their sizes in dots.
+struct AreaPlan {
+    rows: Vec<(u32, f64)>,
+    cols: Vec<(u32, f64)>,
+}
+
+/// Everything about one sheet the pages need.
+struct SheetPlan {
+    name: String,
+    setup: Setup,
+    /// Zoom percent of the cells, and of the headers/footers.
+    zoom: f64,
+    hf_zoom: f64,
+    page_w: f64,
+    page_h: f64,
+    normal: RFont,
+    areas: Vec<AreaPlan>,
+    pages: Vec<PagePlan>,
+    title_rows: Vec<(u32, f64)>,
+    title_cols: Vec<(u32, f64)>,
+    heading_w: f64,
+    heading_h: f64,
+    /// The page number of the first page.
+    first_number: f64,
+    geom: SheetGeom,
+    facts: RowFacts,
+    /// The theme's minor font (`&"-,…"` in a header): Aptos Narrow without a theme.
+    minor_font: String,
+}
+
+/// The row facts of a sheet: `(row0 → meta)` and the fonts of each row's cells (for the auto height).
+struct RowFacts {
+    metas: Vec<(u32, uo_calc::store::RowMeta)>,
+    /// Rows (1-based) whose cells use other fonts than the Normal one: the `fonts[]` ids.
+    fonts: HashMap<u32, Vec<usize>>,
+    /// Rows with a wrapped text (their auto height is the saved `ht`).
+    wrapped: std::collections::HashSet<u32>,
+}
+
+struct SheetGeom {
+    /// The family of each `fonts[]` entry ([`font_families`]).
+    families: Vec<Option<String>>,
+    ws_default_custom: Option<f64>,
+    zero_height: bool,
+    normal_name: String,
+    normal_size: f64,
+    normal_bold: bool,
+    mdw_s: f64,
+    row_s: f64,
+    col_px: Vec<f64>,
+    hidden_cols: Vec<bool>,
+}
+
+impl SheetGeom {
+    fn normal(&self, fonts: &Fonts, zoom: f64) -> RFont {
+        resolve(fonts, &self.normal_name, self.normal_bold, false, self.normal_size, zoom)
+    }
+
+    fn col_dots(&self, c: u32, normal: &RFont) -> f64 {
+        let i = c as usize - 1;
+        if self.hidden_cols.get(i).copied().unwrap_or(false) {
+            return 0.0;
+        }
+        let px = self.col_px.get(i).copied().unwrap_or_else(|| self.col_px.last().copied().unwrap_or(64.0));
+        px * normal.p().mdw() / self.mdw_s
+    }
+
+    fn ht_dots(&self, ht: f64, normal: &RFont) -> f64 {
+        math::floor(ht * 4.0 / 3.0 * normal.p().row() / self.row_s + 1e-9)
+    }
+
+    fn row_dots(&self, styles: &Styles, r: u32, facts: &RowFacts, normal: &RFont) -> f64 {
+        let meta = facts.metas.binary_search_by_key(&(r - 1), |(k, _)| *k).ok().and_then(|i| facts.metas.get(i)).map(|(_, m)| *m);
+        if meta.is_some_and(|m| m.flags & uo_calc::store::RowMeta::HIDDEN != 0) {
+            return 0.0;
+        }
+        if let Some(m) = meta
+            && (m.flags & uo_calc::store::RowMeta::CUSTOM_HEIGHT != 0 || facts.wrapped.contains(&r))
+            && let Some(ht) = m.height.filter(|h| h.is_finite() && *h >= 0.0)
+        {
+            return self.ht_dots(ht, normal);
+        }
+        if self.zero_height {
+            return 0.0;
+        }
+        if let Some(ht) = self.ws_default_custom
+            && !facts.fonts.contains_key(&r)
+        {
+            return self.ht_dots(ht, normal);
+        }
+        // an automatic row: Excel fits it on the SCREEN (the largest font's row in px, the grid table) and prints that
+        // height scaled like a custom one (measured: a Calibri 20 cell in an Aptos Narrow 11 sheet prints 35 px ->
+        // floor(35 * 127 / 20) = 222 dots)
+        let mut px = self.row_s;
+        if let Some(ids) = facts.fonts.get(&r) {
+            for &id in ids {
+                let f: Option<&Font> = styles.fonts.get(id);
+                let fam = self.families.get(id).and_then(Option::as_deref).unwrap_or(&self.normal_name);
+                let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
+                px = math::max(px, f64::from(crate::grid::excel_row_px(Some(fam), size, f.is_some_and(|f| f.bold))));
+            }
+        }
+        if px == self.row_s {
+            return normal.p().row();
+        }
+        math::floor(px * normal.p().row() / self.row_s + 1e-9)
+    }
+
+    /// Whether row `r` has a fixed height (custom, or the sheet's custom default), and the printed height and descent
+    /// of its fonts at the zoom: a bottom-aligned text sits on `top + auto − descent − 1` in an automatic row (the
+    /// grid is scaled linearly, the fonts are not), on `bottom − descent − 1` in a fixed one.
+    fn row_text(&self, styles: &Styles, r: u32, facts: &RowFacts, fonts: &Fonts, n: &RFont, zoom: f64) -> (bool, f64, f64) {
+        let meta = facts.metas.binary_search_by_key(&(r - 1), |(k, _)| *k).ok().and_then(|i| facts.metas.get(i)).map(|(_, m)| *m);
+        let custom = meta.is_some_and(|m| m.flags & uo_calc::store::RowMeta::CUSTOM_HEIGHT != 0 && m.height.is_some())
+            || facts.wrapped.contains(&r)
+            || (self.ws_default_custom.is_some() && !facts.fonts.contains_key(&r));
+        let mut h = n.p().row();
+        let mut d = n.p().descent();
+        if let Some(ids) = facts.fonts.get(&r) {
+            for &id in ids {
+                let f: Option<&Font> = styles.fonts.get(id);
+                let fam = self.families.get(id).and_then(Option::as_deref).unwrap_or(&self.normal_name);
+                let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
+                let rf = resolve(fonts, fam, f.is_some_and(|f| f.bold), f.is_some_and(|f| f.italic), size, zoom);
+                h = math::max(h, rf.p().row());
+                d = math::max(d, rf.p().descent());
+            }
+        }
+        (custom, h, d)
+    }
+}
+
+/// The family of each `<font>` as Excel prints it: a theme font (`<scheme>`) of a package WITHOUT a theme part is the
+/// Office 2023 default theme's (measured: `minor` prints in Aptos Narrow), else the reader's name.
+fn font_families(book: &Book) -> Vec<Option<String>> {
+    let mut out: Vec<Option<String>> = book.styles.fonts.iter().map(|f| f.name.clone()).collect();
+    if book.cx.theme.minor.is_some() || book.cx.theme.major.is_some() {
+        return out;
+    }
+    let Ok(Some(doc)) = crate::read::workbook::doc(&book.pkg, "xl/styles.xml") else { return out };
+    let Some(fonts) = doc.root().first_child("fonts") else { return out };
+    for (slot, f) in out.iter_mut().zip(fonts.children_named("font")) {
+        match f.first_child("scheme").and_then(|s| s.attr("val")) {
+            Some("minor") => *slot = Some("Aptos Narrow".to_owned()),
+            Some("major") => *slot = Some("Aptos Display".to_owned()),
+            _ => {}
+        }
+    }
+    out
+}
+
+/// Whether a page shows a cell with a value or a visible fill/border.
+fn page_has_content(ctx: &mut Ctx<'_>, grid: &Grid, area: &AreaPlan, page: &PagePlan) -> bool {
+    let styles = ctx.styles();
+    let (c0, c1) = match (area.cols.get(page.cols.from), area.cols.get(page.cols.to.saturating_sub(1))) {
+        (Some(a), Some(b)) => (a.0, b.0),
+        _ => return false,
+    };
+    let mut row = GridRow::new();
+    for &(r, _) in area.rows.get(page.rows.from..page.rows.to).unwrap_or(&[]) {
+        row.load(ctx, grid, r);
+        for (c, g) in &row.cells {
+            if *c < c0 || *c > c1 {
+                continue;
+            }
+            let xf = g.xf.and_then(|s| at(&styles.cell_xfs, s));
+            let filled = fill_color(xf.and_then(|x| at(&styles.fills, x.fill_id))).is_some_and(|c| !c.is_empty());
+            let border = xf
+                .and_then(|x| at(&styles.borders, x.border_id))
+                .is_some_and(|b| b.left.is_some() || b.right.is_some() || b.top.is_some() || b.bottom.is_some() || b.diagonal.is_some());
+            if !g.text.is_empty() || filled || border {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// One pass over the cells: the printed range of a sheet without a print area (A1 to the last cell with a value or a
+/// visible fill/border, the merged areas whole: Excel's used range) and the row facts (metas, the fonts of the cells).
+fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Rect>, RowFacts) {
+    let styles = ctx.styles();
+    let metas = book.store.sheet(sheet_ix(sheet)).map(|s| s.rows.clone()).unwrap_or_default();
+    let mut fonts: HashMap<u32, Vec<usize>> = HashMap::new();
+    let mut wrapped = std::collections::HashSet::new();
+    let mut max_r = 0;
+    let mut max_c = 0;
+    // the raw cells (no formatting): a value is content
+    let mut cells: Vec<(u32, super::model::TsCell)> = Vec::new();
+    for r in 1..=grid.row_count {
+        grid.row(book, r, &mut cells);
+        for (c, cell) in &cells {
+            let has_value = match cell {
+                super::model::TsCell::File(f) => f.v.is_some() || f.is.is_some(),
+                _ => true,
+            };
+            let xf = cell.style().and_then(|s| at(&styles.cell_xfs, s));
+            let filled = fill_color(xf.and_then(|x| at(&styles.fills, x.fill_id))).is_some_and(|c| !c.is_empty());
+            let border = xf
+                .and_then(|x| at(&styles.borders, x.border_id))
+                .is_some_and(|b| b.left.is_some() || b.right.is_some() || b.top.is_some() || b.bottom.is_some() || b.diagonal.is_some());
+            if has_value || filled || border {
+                max_r = max_r.max(r);
+                max_c = max_c.max(*c);
+            }
+            if !has_value {
+                continue;
+            }
+            let Some(xf) = xf else { continue };
+            if xf.wrap_text {
+                wrapped.insert(r);
+            }
+            let fid = uo_jsnum::conv::js_index(xf.font_id, styles.fonts.len()).unwrap_or(0);
+            if fid != 0 {
+                let ids = fonts.entry(r).or_default();
+                if !ids.contains(&fid) {
+                    ids.push(fid);
+                }
+            }
+        }
+    }
+    for m in grid.merges.all() {
+        if m.r1.is_finite() && m.c1.is_finite() && m.r1 >= 1.0 && m.c1 >= 1.0 && m.r1 <= 1_048_576.0 && m.c1 <= 16_384.0 {
+            max_r = max_r.max(uo_jsnum::conv::to_uint32(m.r1));
+            max_c = max_c.max(uo_jsnum::conv::to_uint32(m.c1));
+        }
+    }
+    let range = (max_r > 0).then_some(Rect { r0: 1, c0: 1, r1: max_r, c1: max_c });
+    (range, RowFacts { metas, fonts, wrapped })
+}
+
+/// Bands of sizes: a band ends before the size that would pass `avail` (with the device pad), at a manual break, and
+/// holds at least one item. `extra(i)` = the space the titles take on a band starting at item `i`.
+fn bands(items: &[(u32, f64)], avail: f64, breaks: &[u32], extra: &dyn Fn(usize) -> f64) -> Vec<Band> {
+    let mut out = Vec::new();
+    let mut from = 0usize;
+    let mut used = extra(0);
+    for (i, &(id, size)) in items.iter().enumerate() {
+        if i > from && used + size + DEV > avail {
+            out.push(Band { from, to: i });
+            from = i;
+            used = extra(i);
+        }
+        used += size;
+        if breaks.binary_search(&id).is_ok() && i + 1 < items.len() {
+            out.push(Band { from, to: i + 1 });
+            from = i + 1;
+            used = extra(from);
+        }
+    }
+    if from < items.len() {
+        out.push(Band { from, to: items.len() });
+    }
+    out
+}
+
+struct Options<'a> {
+    fonts: &'a Fonts,
+    default_margins: [f64; 6],
+    default_paper: u32,
+}
+
+/// The plan of one sheet at a zoom.
+struct Planned {
+    normal: RFont,
+    areas: Vec<AreaPlan>,
+    pages: Vec<PagePlan>,
+    title_rows: Vec<(u32, f64)>,
+    title_cols: Vec<(u32, f64)>,
+    heading_w: f64,
+    heading_h: f64,
+    page_w: f64,
+    page_h: f64,
+}
+
+/// Plans one sheet at a zoom (pages, sizes).
+fn plan_at(styles: &Styles, geom: &SheetGeom, facts: &RowFacts, setup: &Setup, ranges: &[Rect], o: &Options<'_>, zoom: f64) -> Planned {
+    let normal = geom.normal(o.fonts, zoom);
+    // the grid is laid out at 100 % and scaled linearly (rows rounded to the dot); the fonts are created at the zoom
+    let n100 = geom.normal(o.fonts, 100.0);
+    let k = zoom / 100.0;
+    let row_at = |r: u32| math::round(geom.row_dots(styles, r, facts, &n100) * k);
+    // a zoomed column is a whole number of dots, rounded up (measured at 10-150 %; 400 % is one dot wider); at 100 % the
+    // width keeps its fraction
+    let col_at = |c: u32| if k == 1.0 { geom.col_dots(c, &n100) } else { math::ceil(geom.col_dots(c, &n100) * k - 1e-9) };
+    let (pw, ph) = paper_dots(setup.paper).unwrap_or((4961.0, 7016.0));
+    let (page_w, page_h) = if setup.landscape { (ph, pw) } else { (pw, ph) };
+    let m = setup.margins.map(|x| math::round(x * DPI));
+    let avail_w = page_w - m[0] - m[1];
+    let avail_h = page_h - m[2] - m[3];
+    let title_rows: Vec<(u32, f64)> =
+        setup.title_rows.map(|(a, b)| (a..=b).map(|r| (r, row_at(r))).filter(|x| x.1 > 0.0).collect()).unwrap_or_default();
+    let title_cols: Vec<(u32, f64)> =
+        setup.title_cols.map(|(a, b)| (a..=b).map(|c| (c, col_at(c))).filter(|x| x.1 > 0.0).collect()).unwrap_or_default();
+    let (heading_w, heading_h) = if setup.headings {
+        let (w, h) = headings_size(&n100, ranges);
+        (math::round(w * k), math::round(h * k))
+    } else {
+        (0.0, 0.0)
+    };
+    let mut areas = Vec::new();
+    let mut pages = Vec::new();
+    for (k, rect) in ranges.iter().enumerate() {
+        let rows: Vec<(u32, f64)> = (rect.r0..=rect.r1).map(|r| (r, row_at(r))).filter(|x| x.1 > 0.0).collect();
+        let cols: Vec<(u32, f64)> = (rect.c0..=rect.c1).map(|c| (c, col_at(c))).filter(|x| x.1 > 0.0).collect();
+        let tr_end = setup.title_rows.map_or(0, |t| t.1);
+        let tc_end = setup.title_cols.map_or(0, |t| t.1);
+        let th: f64 = title_rows.iter().map(|x| x.1).sum();
+        let tw: f64 = title_cols.iter().map(|x| x.1).sum();
+        let rb = bands(&rows, avail_h - heading_h, &setup.row_breaks, &|i| {
+            if rows.get(i).is_some_and(|x| x.0 > tr_end) && !title_rows.is_empty() { th } else { 0.0 }
+        });
+        let cb = bands(&cols, avail_w - heading_w, &setup.col_breaks, &|i| {
+            if cols.get(i).is_some_and(|x| x.0 > tc_end) && !title_cols.is_empty() { tw } else { 0.0 }
+        });
+        if setup.over_then_down {
+            for r in &rb {
+                for c in &cb {
+                    pages.push(PagePlan { area: k, rows: *r, cols: *c });
+                }
+            }
+        } else {
+            for c in &cb {
+                for r in &rb {
+                    pages.push(PagePlan { area: k, rows: *r, cols: *c });
+                }
+            }
+        }
+        areas.push(AreaPlan { rows, cols });
+    }
+    Planned { normal, areas, pages, title_rows, title_cols, heading_w, heading_h, page_w, page_h }
+}
+
+/// The row-number column width and the column-letter row height (dots).
+/// The row-number column width and the column-letter row height (dots at 100 %): at least three digits of the
+/// Normal font plus four device units (measured: 173 dots for Calibri 11 with 70 or 130 rows), and a default row.
+fn headings_size(normal: &RFont, ranges: &[Rect]) -> (f64, f64) {
+    let max_row = ranges.iter().map(|r| r.r1).max().unwrap_or(1);
+    let digits = max_row.to_string().len().max(3) as f64;
+    (digits * normal.p().mdw() + 4.0 * DEV, normal.p().row())
+}
+
+fn plan_sheet(
+    book: &Book,
+    ctx: &mut Ctx<'_>,
+    grid: &Grid,
+    o: &Options<'_>,
+    limits: &super::ExportLimits,
+) -> Result<Option<SheetPlan>, ExportError> {
+    let index = grid.index;
+    let setup = read_setup(book, index, o.default_margins, o.default_paper);
+    let (used, facts) = scan(book, ctx, grid, index);
+    let ranges: Vec<Rect> = if setup.areas.is_empty() { used.into_iter().collect() } else { setup.areas.clone() };
+    if ranges.is_empty() {
+        return Ok(None);
+    }
+    for r in &ranges {
+        check_cells(f64::from(r.r1 - r.r0 + 1), f64::from(r.c1 - r.c0 + 1), limits)?;
+    }
+    let styles = &book.styles;
+    let ws = worksheet(book, index);
+    let f0 = styles.fonts.first();
+    let families = font_families(book);
+    let normal_name = families.first().cloned().flatten().unwrap_or_else(|| "Calibri".to_owned());
+    let normal_size = f0.and_then(|f| f.size).unwrap_or(11.0);
+    let normal_bold = f0.is_some_and(|f| f.bold);
+    let mdw_i = crate::grid::excel_mdw(Some(&normal_name), normal_size).unwrap_or(7);
+    let mdw_s = f64::from(mdw_i);
+    let row_s = f64::from(crate::grid::excel_row_px(Some(&normal_name), normal_size, normal_bold).max(1));
+    let max_c = ranges.iter().map(|r| r.c1).chain(setup.title_cols.map(|t| t.1)).max().unwrap_or(1);
+    let sfp = ws.sheet_format_pr.as_ref();
+    let def_px = crate::grid::default_col_px(mdw_i, sfp.and_then(|s| s.default_col_width), sfp.and_then(|s| s.base_col_width));
+    let mut col_px = vec![def_px; max_c as usize];
+    let mut hidden_cols = vec![false; max_c as usize];
+    for cd in &ws.cols {
+        if !(cd.min.is_finite() && cd.max.is_finite()) || cd.min < 1.0 {
+            continue;
+        }
+        let lo = uo_jsnum::conv::to_uint32(cd.min);
+        let hi = uo_jsnum::conv::to_uint32(math::min(cd.max, f64::from(max_c)));
+        for c in lo..=hi {
+            let i = c as usize - 1;
+            if let Some(w) = cd.width
+                && let Some(slot) = col_px.get_mut(i)
+            {
+                *slot = crate::grid::col_width_to_px(w, mdw_i);
+            }
+            if cd.hidden
+                && let Some(slot) = hidden_cols.get_mut(i)
+            {
+                *slot = true;
+            }
+        }
+    }
+    let geom = SheetGeom {
+        families,
+        ws_default_custom: sfp.filter(|s| s.custom_height).and_then(|s| s.default_row_height),
+        zero_height: sfp.is_some_and(|s| s.zero_height),
+        normal_name,
+        normal_size,
+        normal_bold,
+        mdw_s,
+        row_s,
+        col_px,
+        hidden_cols,
+    };
+    // the zoom: the scale, or the largest whole percent that fits the pages asked (Excel's estimate, then checked)
+    let mut zoom = setup.scale;
+    if let Some((fw, fh)) = setup.fit {
+        let Planned { areas, heading_w: hw, heading_h: hh, page_w: pw, page_h: ph, .. } =
+            plan_at(styles, &geom, &facts, &setup, &ranges, o, 100.0);
+        let m = setup.margins.map(|x| math::round(x * DPI));
+        let (aw, ah) = (pw - m[0] - m[1] - hw, ph - m[2] - m[3] - hh);
+        let tot_w = areas.iter().map(|a| a.cols.iter().map(|x| x.1).sum::<f64>()).fold(0.0, math::max);
+        let tot_h = areas.iter().map(|a| a.rows.iter().map(|x| x.1).sum::<f64>()).fold(0.0, math::max);
+        let mut z: f64 = 100.0;
+        if fw > 0 && tot_w > 0.0 {
+            z = math::min(z, math::floor(100.0 * aw * f64::from(fw) / tot_w));
+        }
+        if fh > 0 && tot_h > 0.0 {
+            z = math::min(z, math::floor(100.0 * ah * f64::from(fh) / tot_h));
+        }
+        zoom = math::max(10.0, z);
+        // shrink until the bands fit the pages asked
+        while zoom > 10.0 {
+            let Planned { pages, .. } = plan_at(styles, &geom, &facts, &setup, &ranges, o, zoom);
+            let wide = pages.iter().map(|p| p.cols.from).collect::<std::collections::BTreeSet<_>>().len();
+            let tall = pages.iter().map(|p| p.rows.from).collect::<std::collections::BTreeSet<_>>().len();
+            if (fw == 0 || wide <= fw as usize) && (fh == 0 || tall <= fh as usize) {
+                break;
+            }
+            zoom -= 1.0;
+        }
+    }
+    let Planned { normal, areas, mut pages, title_rows, title_cols, heading_w, heading_h, page_w, page_h } =
+        plan_at(styles, &geom, &facts, &setup, &ranges, o, zoom);
+    // without a print area Excel leaves out the empty pages at the end (measured: cal-*; an empty page between two
+    // printed ones stays)
+    if setup.areas.is_empty() {
+        while pages.len() > 1 {
+            let Some(last) = pages.last() else { break };
+            let Some(area) = areas.get(last.area) else { break };
+            if page_has_content(ctx, grid, area, last) {
+                break;
+            }
+            pages.pop();
+        }
+    }
+    let hf_zoom = if setup.hf.scale_with_doc { zoom } else { 100.0 };
+    Ok(Some(SheetPlan {
+        name: grid.name.clone(),
+        first_number: setup.first_page.unwrap_or(f64::NAN),
+        setup,
+        zoom,
+        hf_zoom,
+        page_w,
+        page_h,
+        normal,
+        areas,
+        pages,
+        title_rows,
+        title_cols,
+        heading_w,
+        heading_h,
+        geom,
+        facts,
+        minor_font: book.cx.theme.minor.clone().unwrap_or_else(|| "Aptos Narrow".to_owned()),
+    }))
+}
+
+// ───────────────────────────── page items ─────────────────────────────
+
+/// One text run on a page (dots from the page's top-left; `clip` = the visible box).
+#[derive(Clone, Debug)]
+pub(crate) struct TextItem {
+    pub var: usize,
+    pub size_pt: f64,
+    pub x: f64,
+    pub base: f64,
+    pub text: Vec<u16>,
+    pub color: String,
+    pub clip: Option<[f64; 4]>,
+    pub underline: u8,
+    pub strike: bool,
+}
+
+/// What a page paints, in dots.
+#[derive(Default)]
+pub(crate) struct PageItems {
+    pub w: f64,
+    pub h: f64,
+    pub fills: Vec<([f64; 4], String)>,
+    pub lines: Vec<([f64; 4], f64, String, &'static [f64])>,
+    pub texts: Vec<TextItem>,
+}
+
+/// A run as the oracle compares it (points, from the top).
+#[derive(Clone, Debug, PartialEq)]
+pub struct PrintedRun {
+    pub text: String,
+    pub x: f64,
+    pub base: f64,
+    pub size: f64,
+}
+
+/// A page as the oracle compares it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PrintedPage {
+    pub width: f64,
+    pub height: f64,
+    pub runs: Vec<PrintedRun>,
+}
+
+/// Border width (dots) and dash per edge style (Excel prints a thin edge 8 dots wide).
+fn border_stroke(edge: &BorderEdge) -> (f64, &'static [f64]) {
+    match edge.style.as_str() {
+        "hair" => (4.0, &[]),
+        "dotted" => (8.0, &[8.0, 8.0]),
+        "dashed" | "dashDot" | "dashDotDot" => (8.0, &[24.0, 16.0]),
+        "medium" => (16.0, &[]),
+        "mediumDashed" | "mediumDashDot" | "mediumDashDotDot" | "slantDashDot" => (16.0, &[24.0, 16.0]),
+        "thick" | "double" => (24.0, &[]),
+        _ => (8.0, &[]),
+    }
+}
+
+/// A placed column or row of a page: id, start (dots), size.
+type Placed = Vec<(u32, f64, f64)>;
+
+struct PageCtx<'p> {
+    plan: &'p SheetPlan,
+    page: &'p PagePlan,
+    /// Page numbers.
+    number: f64,
+    total: f64,
+    first_of_sheet: bool,
+}
+
+/// Places the page's columns (titles first) from `x0`.
+fn place(titles: &[(u32, f64)], body: &[(u32, f64)], with_titles: bool, x0: f64) -> Placed {
+    let mut out = Vec::with_capacity(titles.len() + body.len());
+    let mut x = x0;
+    if with_titles {
+        for &(id, s) in titles {
+            out.push((id, x, s));
+            x += s;
+        }
+    }
+    for &(id, s) in body {
+        out.push((id, x, s));
+        x += s;
+    }
+    out
+}
+
+#[allow(clippy::too_many_lines)]
+fn layout_page(
+    pc: &PageCtx<'_>,
+    ctx: &mut Ctx<'_>,
+    grid: &mut Grid,
+    fonts: &Fonts,
+    o: &super::print::Fields<'_>,
+    fcache: &mut HashMap<usize, RFont>,
+) -> PageItems {
+    let plan = pc.plan;
+    let setup = &plan.setup;
+    let area = &plan.areas[pc.page.area];
+    let rows = &area.rows[pc.page.rows.from..pc.page.rows.to];
+    let cols = &area.cols[pc.page.cols.from..pc.page.cols.to];
+    let tr_end = setup.title_rows.map_or(0, |t| t.1);
+    let tc_end = setup.title_cols.map_or(0, |t| t.1);
+    let with_tr = !plan.title_rows.is_empty() && rows.first().is_some_and(|x| x.0 > tr_end);
+    let with_tc = !plan.title_cols.is_empty() && cols.first().is_some_and(|x| x.0 > tc_end);
+    let m = setup.margins.map(|x| math::round(x * DPI));
+    let content_w: f64 = plan.heading_w
+        + if with_tc { plan.title_cols.iter().map(|x| x.1).sum::<f64>() } else { 0.0 }
+        + cols.iter().map(|x| x.1).sum::<f64>();
+    let content_h: f64 = plan.heading_h
+        + if with_tr { plan.title_rows.iter().map(|x| x.1).sum::<f64>() } else { 0.0 }
+        + rows.iter().map(|x| x.1).sum::<f64>();
+    let avail_w = plan.page_w - m[0] - m[1];
+    let avail_h = plan.page_h - m[2] - m[3];
+    let x0 = m[0] + if setup.center_h { math::max(0.0, (avail_w - (content_w + 2.0 * DEV)) / 2.0) } else { 0.0 };
+    let y0 = m[2] + if setup.center_v { math::max(0.0, (avail_h - (content_h + 2.0 * DEV)) / 2.0) } else { 0.0 };
+    let pcols = place(&plan.title_cols, cols, with_tc, x0 + plan.heading_w);
+    let prows = place(&plan.title_rows, rows, with_tr, y0 + plan.heading_h);
+    let mut items = PageItems { w: plan.page_w, h: plan.page_h, ..PageItems::default() };
+    let right = pcols.last().map_or(x0, |c| c.1 + c.2);
+    let bottom = prows.last().map_or(y0, |r| r.1 + r.2);
+
+    // headings
+    if setup.headings {
+        let nf = &plan.normal;
+        let p = nf.p();
+        for &(c, x, w) in &pcols {
+            let label: Vec<u16> = col_letters(c).encode_utf16().collect();
+            let tw = fonts.width(nf.var, &label, nf.emp);
+            items.texts.push(TextItem {
+                var: nf.var,
+                size_pt: nf.size_pt,
+                x: x + (w - tw) / 2.0 + DEV,
+                base: y0 + plan.heading_h - p.descent(),
+                text: label,
+                color: "#000000".into(),
+                clip: Some([x, y0, x + w, y0 + plan.heading_h]),
+                underline: 0,
+                strike: false,
+            });
+        }
+        for &(r, y, h) in &prows {
+            let label: Vec<u16> = r.to_string().encode_utf16().collect();
+            let tw = fonts.width(nf.var, &label, nf.emp);
+            items.texts.push(TextItem {
+                var: nf.var,
+                size_pt: nf.size_pt,
+                x: x0 + (plan.heading_w - tw) / 2.0 + DEV,
+                base: y + h - p.descent() - 1.0,
+                text: label,
+                color: "#000000".into(),
+                clip: Some([x0, y, x0 + plan.heading_w, y + h]),
+                underline: 0,
+                strike: false,
+            });
+        }
+    }
+
+    // gridlines (at each edge + half a frame, 1 dot)
+    if setup.gridlines || setup.headings {
+        let gx0 = if setup.headings { x0 } else { pcols.first().map_or(x0, |c| c.1) };
+        let gy0 = if setup.headings { y0 } else { prows.first().map_or(y0, |r| r.1) };
+        let mut xs: Vec<f64> = vec![gx0];
+        xs.extend(pcols.iter().map(|c| c.1 + c.2));
+        let mut ys: Vec<f64> = vec![gy0];
+        ys.extend(prows.iter().map(|r| r.1 + r.2));
+        if setup.headings && !setup.gridlines {
+            xs = vec![gx0, x0 + plan.heading_w];
+            ys = vec![gy0, y0 + plan.heading_h];
+        }
+        for &x in &xs {
+            items.lines.push(([x + 4.5, gy0 + 4.5, x + 4.5, bottom + 4.5], 1.0, "#000000".into(), &[]));
+        }
+        for &y in &ys {
+            items.lines.push(([gx0 + 4.5, y + 4.5, right + 4.5, y + 4.5], 1.0, "#000000".into(), &[]));
+        }
+    }
+
+    // cells
+    let styles = ctx.styles();
+    let first_x = pcols.iter().find(|c| !with_tc || c.0 > tc_end).map_or(x0, |c| c.1);
+    // absolute x of every area column (for the overflow across the page edge)
+    let area_x: Vec<f64> = {
+        let mut v = Vec::with_capacity(area.cols.len() + 1);
+        let mut x = 0.0;
+        for &(_, w) in &area.cols {
+            v.push(x);
+            x += w;
+        }
+        v.push(x);
+        v
+    };
+    let band_x0 = area_x.get(pc.page.cols.from).copied().unwrap_or(0.0);
+    let band_x1 = area_x.get(pc.page.cols.to).copied().unwrap_or(0.0);
+    let page_of = |ax: f64| first_x + ax - band_x0;
+    let col_ix: HashMap<u32, usize> = area.cols.iter().enumerate().map(|(i, c)| (c.0, i)).collect();
+    let mut row = GridRow::new();
+    for &(r, y, h) in &prows {
+        row.load(ctx, grid, r);
+        let row_info = plan.geom.row_text(styles, r, &plan.facts, fonts, &plan.normal, plan.zoom);
+        // titles columns: no overflow, clipped to the cell
+        let mut texts: Vec<(u32, f64, f64, &super::model::GridCell, bool)> = Vec::new();
+        for &(c, x, w) in &pcols {
+            if with_tc
+                && plan.title_cols.iter().any(|t| t.0 == c)
+                && let Some(g) = row.get(c)
+            {
+                texts.push((c, x, w, g, false));
+            }
+        }
+        // fills and borders of the placed cells
+        for &(c, x, w) in &pcols {
+            let Some(g) = row.get(c) else { continue };
+            let xf = g.xf.and_then(|s| at(&styles.cell_xfs, s));
+            let mut cw = w;
+            let mut ch = h;
+            if let Some(mg) = grid.merge_at(r, c) {
+                if mg.r0 != f64::from(r) || mg.c0 != f64::from(c) {
+                    continue;
+                }
+                cw = pcols.iter().filter(|p| f64::from(p.0) >= mg.c0 && f64::from(p.0) <= mg.c1).map(|p| p.2).sum();
+                ch = prows.iter().filter(|p| f64::from(p.0) >= mg.r0 && f64::from(p.0) <= mg.r1).map(|p| p.2).sum();
+            }
+            if let Some(bg) = fill_color(xf.and_then(|x| at(&styles.fills, x.fill_id)))
+                && !bg.is_empty()
+            {
+                items.fills.push(([x + 4.0, y + 4.0, cw, ch], bg.to_owned()));
+            }
+            if let Some(b) = xf.and_then(|x| at(&styles.borders, x.border_id)) {
+                let mut edge = |e: &Option<BorderEdge>, l: [f64; 4]| {
+                    if let Some(e) = e {
+                        let (wd, dash) = border_stroke(e);
+                        items.lines.push((l.map(|v| v + 4.0), wd, e.color.clone(), dash));
+                    }
+                };
+                edge(&b.top, [x, y, x + cw, y]);
+                edge(&b.bottom, [x, y + ch, x + cw, y + ch]);
+                edge(&b.left, [x, y, x, y + ch]);
+                edge(&b.right, [x + cw, y, x + cw, y + ch]);
+            }
+        }
+        // body texts: every cell of the area row whose text reaches the band
+        for (c, g) in &row.cells {
+            if g.text.is_empty() {
+                continue;
+            }
+            let Some(&ci) = col_ix.get(c) else { continue };
+            if with_tc && *c <= tc_end && plan.title_cols.iter().any(|t| t.0 == *c) && texts.iter().any(|t| t.0 == *c) {
+                continue;
+            }
+            let ax = area_x.get(ci).copied().unwrap_or(0.0);
+            let aw = area.cols.get(ci).map_or(0.0, |x| x.1);
+            let inside = ci >= pc.page.cols.from && ci < pc.page.cols.to;
+            texts.push((*c, page_of(ax), aw, g, !inside));
+        }
+        for (c, x, w, g, outside) in texts {
+            cell_text(
+                &mut items,
+                CellArgs {
+                    ctx_styles: styles,
+                    fonts,
+                    fcache: &mut *fcache,
+                    row_info,
+                    plan,
+                    grid,
+                    row: &row,
+                    r,
+                    c,
+                    x,
+                    y,
+                    w,
+                    h,
+                    g,
+                    outside,
+                    prows: &prows,
+                    pcols: &pcols,
+                    area,
+                    col_ix: &col_ix,
+                    area_x: &area_x,
+                    page_of: &page_of,
+                    clip_x: [page_of(band_x0), page_of(band_x1)],
+                },
+            );
+        }
+    }
+    header_footer(&mut items, pc, fonts, o);
+    items
+}
+
+struct CellArgs<'a, 'b> {
+    ctx_styles: &'a Styles,
+    fonts: &'a Fonts,
+    /// The resolved fonts of this sheet by `fonts[]` id.
+    fcache: &'a mut HashMap<usize, RFont>,
+    /// [`SheetGeom::row_text`] of the row.
+    row_info: (bool, f64, f64),
+    plan: &'a SheetPlan,
+    grid: &'a mut Grid,
+    row: &'a GridRow,
+    r: u32,
+    c: u32,
+    x: f64,
+    y: f64,
+    w: f64,
+    h: f64,
+    g: &'a super::model::GridCell,
+    outside: bool,
+    prows: &'a Placed,
+    pcols: &'a Placed,
+    area: &'a AreaPlan,
+    col_ix: &'a HashMap<u32, usize>,
+    area_x: &'a [f64],
+    page_of: &'b dyn Fn(f64) -> f64,
+    clip_x: [f64; 2],
+}
+
+fn cell_text(items: &mut PageItems, a: CellArgs<'_, '_>) {
+    let styles = a.ctx_styles;
+    let xf = a.g.xf.and_then(|s| at(&styles.cell_xfs, s));
+    let font: Option<&Font> = xf.and_then(|x| at(&styles.fonts, x.font_id));
+    let fid = xf.and_then(|x| uo_jsnum::conv::js_index(x.font_id, styles.fonts.len())).unwrap_or(0);
+    let fam = a.plan.geom.families.get(fid).and_then(Option::as_deref).unwrap_or(&a.plan.normal.family);
+    let size = font.and_then(|f| f.size).unwrap_or_else(|| a.plan.normal.size_pt / PT / DPI * 72.0 * 100.0 / a.plan.zoom);
+    let rf = a
+        .fcache
+        .entry(fid)
+        .or_insert_with(|| resolve(a.fonts, fam, font.is_some_and(|f| f.bold), font.is_some_and(|f| f.italic), size, a.plan.zoom))
+        .clone();
+    let p = rf.p();
+    let pad = p.pad();
+    let color = a.g.color.clone().or_else(|| font.and_then(|f| f.color.clone())).unwrap_or_else(|| "#000000".into());
+    let (mut x, mut w, mut y, mut h) = (a.x, a.w, a.y, a.h);
+    let mut merged = false;
+    if let Some(mg) = a.grid.merge_at(a.r, a.c) {
+        if mg.r0 != f64::from(a.r) || mg.c0 != f64::from(a.c) {
+            return;
+        }
+        merged = true;
+        let in_cols: Vec<&(u32, f64, f64)> = a.pcols.iter().filter(|p| f64::from(p.0) >= mg.c0 && f64::from(p.0) <= mg.c1).collect();
+        if let Some(f) = in_cols.first() {
+            x = f.1;
+        }
+        w = in_cols.iter().map(|p| p.2).sum();
+        let in_rows: Vec<&(u32, f64, f64)> = a.prows.iter().filter(|p| f64::from(p.0) >= mg.r0 && f64::from(p.0) <= mg.r1).collect();
+        if let Some(f) = in_rows.first() {
+            y = f.1;
+        }
+        h = in_rows.iter().map(|p| p.2).sum();
+        if a.outside {
+            return;
+        }
+    }
+    let mut ha = xf.and_then(|x| x.horizontal.as_deref()).filter(|h| !h.is_empty());
+    match ha {
+        Some("general" | "fill" | "justify" | "distributed") => ha = None,
+        Some("centerContinuous") => ha = Some("center"),
+        _ => {}
+    }
+    let ha = ha.unwrap_or(if a.g.numeric { "right" } else { "left" });
+    let wrap = xf.is_some_and(|x| x.wrap_text) && !a.g.numeric;
+    let mut lines: Vec<Vec<u16>> = Vec::new();
+    if wrap {
+        lines = wrap_lines(a.fonts, rf.var, &a.g.text, rf.emp, math::max(1.0, w - 2.0 * pad));
+    } else {
+        let first = a.g.text.iter().position(|&u| u == 0x0A || u == 0x0D).unwrap_or(a.g.text.len());
+        lines.push(a.g.text.get(..first).unwrap_or(&[]).to_vec());
+    }
+    // a number that does not fit is ####
+    if a.g.numeric
+        && let Some(l) = lines.first_mut()
+    {
+        let tw = a.fonts.width(rf.var, l, rf.emp);
+        if tw > w - 2.0 * pad {
+            let hw = a.fonts.width(rf.var, &[u16::from(b'#')], rf.emp);
+            let n = if hw > 0.0 { math::floor((w - 2.0 * pad) / hw) } else { 0.0 };
+            if n <= 0.0 {
+                return;
+            }
+            *l = vec![u16::from(b'#'); uo_jsnum::conv::to_uint32(math::min(n, 4096.0)) as usize];
+        }
+    }
+    let line_h = p.row();
+    let n = lines.len() as f64;
+    let va = xf.and_then(|x| x.vertical.as_deref());
+    let (custom, auto_h, row_desc) = a.row_info;
+    let bottom = if custom || merged || a.plan.zoom == 100.0 { y + h } else { y + auto_h };
+    let desc = if merged { p.descent() } else { math::max(row_desc, p.descent()) };
+    let base0 = match va {
+        Some("top") => y + DEV + p.ascent() - 1.0,
+        Some("center" | "justify" | "distributed") => y + (h - (n - 1.0) * line_h - p.ascent() - p.descent()) / 2.0 + p.ascent() + 1.0,
+        _ => bottom - desc - 1.0 - (n - 1.0) * line_h,
+    };
+    // the horizontal clip: the cell, or the empty cells it overflows (not for numbers, wrapped or merged texts)
+    let mut clip_l = x;
+    let mut clip_r = x + w;
+    let tw0 = lines.first().map_or(0.0, |l| a.fonts.width(rf.var, l, rf.emp));
+    if !a.g.numeric && !wrap && !merged && tw0 > w - 2.0 * pad {
+        let ci = a.col_ix.get(&a.c).copied().unwrap_or(0);
+        let (row, cols, r) = (a.row, &a.area.cols, a.r);
+        let grid = &mut *a.grid;
+        let mut empty = |k: usize| -> bool {
+            cols.get(k).is_some_and(|&(cc, _)| row.get(cc).is_none_or(|g| g.text.is_empty()) && grid.merge_at(r, cc).is_none())
+        };
+        if ha == "left" || ha == "center" {
+            let mut k = ci + 1;
+            while k < a.area.cols.len() && empty(k) {
+                k += 1;
+            }
+            clip_r = (a.page_of)(a.area_x.get(k).copied().unwrap_or(0.0));
+        }
+        if ha == "right" || ha == "center" {
+            let mut k = ci;
+            while k > 0 && empty(k - 1) {
+                k -= 1;
+            }
+            clip_l = (a.page_of)(a.area_x.get(k).copied().unwrap_or(0.0));
+        }
+    }
+    // keep inside the page band
+    clip_l = math::max(clip_l, math::min(a.clip_x[0], x));
+    clip_r = math::min(clip_r, math::max(a.clip_x[1], x + w));
+    if a.outside {
+        clip_l = math::max(clip_l, a.clip_x[0]);
+        clip_r = math::min(clip_r, a.clip_x[1]);
+    }
+    if clip_r <= clip_l {
+        return;
+    }
+    for (k, line) in lines.into_iter().enumerate() {
+        if line.is_empty() {
+            continue;
+        }
+        let tw = a.fonts.width(rf.var, &line, rf.emp);
+        // the text box of a cell is 8 dots right of the column: left = column + 8 + ceil(MDW/4), right = column end −
+        // ceil(MDW/4) (measured, right/centre alignment and the headings)
+        let tx = match ha {
+            "right" => x + w - (pad - DEV) - tw,
+            "center" => x + (w - tw) / 2.0 + DEV,
+            _ => x + pad,
+        };
+        // nothing of it shows (a cell of another band that does not reach this one): not written
+        if tx + tw <= clip_l || tx >= clip_r {
+            continue;
+        }
+        items.texts.push(TextItem {
+            var: rf.var,
+            size_pt: rf.size_pt,
+            x: tx,
+            base: base0 + k as f64 * line_h,
+            text: line,
+            color: color.clone(),
+            clip: Some([clip_l, y, clip_r, y + h]),
+            underline: font.map_or(0, |f| u8::from(f.underline)),
+            strike: font.is_some_and(|f| f.strike),
+        });
+    }
+}
+
+/// Greedy word wrap of a text to `max_w` dots (explicit line breaks kept).
+fn wrap_lines(fonts: &Fonts, var: usize, text: &[u16], emp: f64, max_w: f64) -> Vec<Vec<u16>> {
+    let mut out = Vec::new();
+    for para in text.split(|&u| u == 0x0A) {
+        let para: Vec<u16> = para.iter().copied().filter(|&u| u != 0x0D).collect();
+        let mut line: Vec<u16> = Vec::new();
+        let mut k = 0;
+        while k < para.len() {
+            // the next word with its trailing spaces
+            let mut e = k;
+            while e < para.len() && para[e] != 0x20 {
+                e += 1;
+            }
+            while e < para.len() && para[e] == 0x20 {
+                e += 1;
+            }
+            let word = &para[k..e];
+            let mut cand = line.clone();
+            cand.extend_from_slice(word);
+            let trimmed: &[u16] = {
+                let mut t = cand.len();
+                while t > 0 && cand[t - 1] == 0x20 {
+                    t -= 1;
+                }
+                &cand[..t]
+            };
+            if !line.is_empty() && fonts.width(var, trimmed, emp) > max_w {
+                out.push(std::mem::take(&mut line));
+                line.extend_from_slice(word);
+            } else {
+                line = cand;
+            }
+            k = e;
+        }
+        out.push(line);
+    }
+    out
+}
+
+fn col_letters(mut c: u32) -> String {
+    let mut s = Vec::new();
+    while c > 0 {
+        let d = (c - 1) % 26;
+        s.push(b'A' + u8::try_from(d).unwrap_or(0));
+        c = (c - 1) / 26;
+    }
+    s.reverse();
+    String::from_utf8(s).unwrap_or_default()
+}
+
+// ───────────────────────────── headers and footers ─────────────────────────────
+
+/// The values of the header/footer fields.
+pub(crate) struct Fields<'a> {
+    pub date: String,
+    pub time: String,
+    pub file_name: &'a str,
+    pub file_path: &'a str,
+}
+
+#[derive(Clone, Debug, Default)]
+struct HfRun {
+    text: Vec<u16>,
+    font: Option<String>,
+    bold: bool,
+    italic: bool,
+    underline: u8,
+    strike: bool,
+    size: Option<f64>,
+    color: Option<String>,
+    vert: i8,
+}
+
+#[derive(Default)]
+struct HfSection {
+    lines: Vec<Vec<HfRun>>,
+    /// No formatting code and one line: Excel draws it 8 dots inside.
+    plain: bool,
+}
+
+fn parse_hf(s: &str, page: f64, total: f64, sheet: &str, f: &Fields<'_>, minor: &str) -> [HfSection; 3] {
+    let mut secs: [HfSection; 3] = Default::default();
+    for sec in &mut secs {
+        sec.plain = true;
+        sec.lines.push(Vec::new());
+    }
+    let mut cur = 1usize; // a text before any section code is centred
+    let mut st = HfRun::default();
+    let chars: Vec<char> = s.chars().collect();
+    let mut i = 0;
+    let push = |secs: &mut [HfSection; 3], cur: usize, st: &HfRun, text: &str| {
+        if text.is_empty() {
+            return;
+        }
+        let Some(sec) = secs.get_mut(cur) else { return };
+        let Some(line) = sec.lines.last_mut() else { return };
+        match line.last_mut() {
+            Some(last)
+                if last.font == st.font
+                    && last.bold == st.bold
+                    && last.italic == st.italic
+                    && last.underline == st.underline
+                    && last.strike == st.strike
+                    && last.size == st.size
+                    && last.color == st.color
+                    && last.vert == st.vert =>
+            {
+                last.text.extend(text.encode_utf16());
+            }
+            _ => {
+                let mut r = st.clone();
+                r.text = text.encode_utf16().collect();
+                line.push(r);
+            }
+        }
+    };
+    let styled = |secs: &mut [HfSection; 3], cur: usize| {
+        if let Some(sec) = secs.get_mut(cur) {
+            sec.plain = false;
+        }
+    };
+    while let Some(&ch) = chars.get(i) {
+        if ch == '\n' {
+            if let Some(sec) = secs.get_mut(cur) {
+                sec.lines.push(Vec::new());
+                sec.plain = false;
+            }
+            i += 1;
+            continue;
+        }
+        if ch == '\r' {
+            i += 1;
+            continue;
+        }
+        if ch != '&' {
+            push(&mut secs, cur, &st, &ch.to_string());
+            i += 1;
+            continue;
+        }
+        let Some(&code) = chars.get(i + 1) else { break };
+        i += 2;
+        match code {
+            '&' => push(&mut secs, cur, &st, "&"),
+            'L' | 'l' => {
+                cur = 0;
+                st = HfRun::default();
+            }
+            'C' | 'c' => {
+                cur = 1;
+                st = HfRun::default();
+            }
+            'R' | 'r' => {
+                cur = 2;
+                st = HfRun::default();
+            }
+            'P' | 'p' => {
+                // &P, &P+n, &P-n
+                let mut v = page;
+                if let Some(&sign) = chars.get(i)
+                    && (sign == '+' || sign == '-')
+                {
+                    let mut j = i + 1;
+                    let mut n = 0.0;
+                    while let Some(d) = chars.get(j).and_then(|c| c.to_digit(10)) {
+                        n = n * 10.0 + f64::from(d);
+                        j += 1;
+                    }
+                    if j > i + 1 {
+                        v = if sign == '+' { v + n } else { v - n };
+                        i = j;
+                    }
+                }
+                push(&mut secs, cur, &st, &uo_jsnum::format::to_js_string(v));
+            }
+            'N' | 'n' => push(&mut secs, cur, &st, &uo_jsnum::format::to_js_string(total)),
+            'D' | 'd' => push(&mut secs, cur, &st, &f.date),
+            'T' | 't' => push(&mut secs, cur, &st, &f.time),
+            'A' | 'a' => push(&mut secs, cur, &st, sheet),
+            'F' | 'f' => push(&mut secs, cur, &st, f.file_name),
+            'Z' | 'z' => push(&mut secs, cur, &st, f.file_path),
+            'G' | 'g' => {}
+            'B' | 'b' => {
+                st.bold = !st.bold;
+                styled(&mut secs, cur);
+            }
+            'I' | 'i' => {
+                st.italic = !st.italic;
+                styled(&mut secs, cur);
+            }
+            'U' | 'u' => {
+                st.underline = if st.underline == 1 { 0 } else { 1 };
+                styled(&mut secs, cur);
+            }
+            'E' | 'e' => {
+                st.underline = if st.underline == 2 { 0 } else { 2 };
+                styled(&mut secs, cur);
+            }
+            'S' | 's' => {
+                st.strike = !st.strike;
+                styled(&mut secs, cur);
+            }
+            'X' | 'x' => {
+                st.vert = if st.vert == 1 { 0 } else { 1 };
+                styled(&mut secs, cur);
+            }
+            'Y' | 'y' => {
+                st.vert = if st.vert == -1 { 0 } else { -1 };
+                styled(&mut secs, cur);
+            }
+            'K' | 'k' => {
+                let hex: String = chars.iter().skip(i).take(6).collect();
+                if hex.len() == 6 && hex.chars().all(|c| c.is_ascii_hexdigit()) {
+                    st.color = Some(format!("#{}", hex.to_ascii_lowercase()));
+                    i += 6;
+                } else if hex.len() == 6 {
+                    // a theme colour (`&K01+000`): black here
+                    st.color = Some("#000000".into());
+                    i += 6;
+                }
+                styled(&mut secs, cur);
+            }
+            '"' => {
+                let mut j = i;
+                while chars.get(j).is_some_and(|&c| c != '"') {
+                    j += 1;
+                }
+                let spec: String = chars.get(i..j).map(|s| s.iter().collect()).unwrap_or_default();
+                i = j + 1;
+                let (name, style) = spec.split_once(',').unwrap_or((spec.as_str(), ""));
+                if name == "-" {
+                    // the default font of a header: the theme's minor font (Aptos Narrow without a theme, measured)
+                    st.font = Some(minor.to_owned());
+                } else if !name.is_empty() {
+                    st.font = Some(name.to_owned());
+                }
+                let sl = style.to_ascii_lowercase();
+                if !sl.is_empty() {
+                    st.bold = sl.contains("bold");
+                    st.italic = sl.contains("italic");
+                }
+                styled(&mut secs, cur);
+            }
+            d if d.is_ascii_digit() => {
+                let mut j = i - 1;
+                let mut n = 0.0;
+                while let Some(dd) = chars.get(j).and_then(|c| c.to_digit(10)) {
+                    n = n * 10.0 + f64::from(dd);
+                    j += 1;
+                }
+                i = j;
+                if n > 0.0 {
+                    st.size = Some(n);
+                }
+                styled(&mut secs, cur);
+            }
+            _ => {}
+        }
+    }
+    // Excel draws a section of ONE line and ONE run 8 dots inside (measured: a size code alone keeps it, a second
+    // run or a font/style code that splits the text does not)
+    for sec in &mut secs {
+        sec.plain = sec.lines.len() == 1 && sec.lines.first().is_some_and(|l| l.len() <= 1);
+    }
+    secs
+}
+
+fn header_footer(items: &mut PageItems, pc: &PageCtx<'_>, fonts: &Fonts, f: &Fields<'_>) {
+    let plan = pc.plan;
+    let hf = &plan.setup.hf;
+    let even = pc.number.is_finite() && math::rem(pc.number, 2.0) == 0.0;
+    let (head, foot) = if hf.different_first && pc.first_of_sheet {
+        (hf.first_header.as_deref(), hf.first_footer.as_deref())
+    } else if hf.different_odd_even && even {
+        (hf.even_header.as_deref(), hf.even_footer.as_deref())
+    } else {
+        (hf.odd_header.as_deref(), hf.odd_footer.as_deref())
+    };
+    let m = plan.setup.margins.map(|x| math::round(x * DPI));
+    let (left, right) =
+        if hf.align_with_margins { (m[0], plan.page_w - m[1]) } else { (math::round(0.75 * DPI), plan.page_w - math::round(0.75 * DPI)) };
+    for (text, is_head) in [(head, true), (foot, false)] {
+        let Some(text) = text.filter(|t| !t.is_empty()) else { continue };
+        let secs = parse_hf(text, pc.number, pc.total, &plan.name, f, &plan.minor_font);
+        for (k, sec) in secs.iter().enumerate() {
+            if sec.lines.iter().all(Vec::is_empty) {
+                continue;
+            }
+            hf_section(items, plan, fonts, sec, k, is_head, left, right, if is_head { m[4] } else { plan.page_h - m[5] });
+        }
+    }
+}
+
+/// A laid-out header/footer line: the runs (font, run, x offset, baseline shift), the ascent, the line height, the width.
+type HfLine<'r> = (Vec<(RFont, &'r HfRun, f64, f64)>, f64, f64, f64);
+
+#[allow(clippy::too_many_arguments)]
+fn hf_section(
+    items: &mut PageItems,
+    plan: &SheetPlan,
+    fonts: &Fonts,
+    sec: &HfSection,
+    k: usize,
+    head: bool,
+    left: f64,
+    right: f64,
+    edge: f64,
+) {
+    let off = if sec.plain { DEV } else { 0.0 };
+    // per line: the resolved runs, the ascent above the baseline, the line height
+    let mut lines: Vec<HfLine<'_>> = Vec::new();
+    for line in &sec.lines {
+        let mut runs = Vec::new();
+        let mut asc: f64 = 0.0;
+        let mut lh: f64 = 0.0;
+        let mut width = 0.0;
+        let mut prev_italic: Option<f64> = None;
+        for run in line {
+            let fam = run.font.as_deref().unwrap_or(&plan.normal.family);
+            let size = run.size.unwrap_or_else(|| plan.normal.size_pt / PT * 72.0 / DPI * 100.0 / plan.zoom);
+            let mut rf = resolve(fonts, fam, run.bold, run.italic, size, plan.hf_zoom);
+            let base_emp = rf.emp;
+            let mut shift = 0.0;
+            if run.vert != 0 {
+                rf.emp = math::round(base_emp * 2.0 / 3.0);
+                rf.size_pt = rf.emp * PT;
+                shift = if run.vert > 0 { -math::round(base_emp / 2.0) } else { math::round(base_emp * 0.2) };
+            }
+            let p = rf.p();
+            asc = math::max(asc, p.ascent() - shift);
+            lh = math::max(lh, PFont { family: &rf.family, m: rf.m, emp: base_emp }.row());
+            // after an italic run Excel leaves its overhang (measured: 17 dots at an 11 pt em of 92)
+            if let Some(e) = prev_italic
+                && !run.italic
+            {
+                width += math::round(e * 0.2);
+            }
+            prev_italic = run.italic.then_some(rf.emp);
+            let w = fonts.width(rf.var, &run.text, rf.emp);
+            runs.push((rf, run, width, shift));
+            width += w;
+        }
+        if let Some(e) = prev_italic {
+            width += math::round(e * 0.2);
+        }
+        if runs.is_empty() {
+            let nf =
+                resolve(fonts, &plan.normal.family, false, false, plan.normal.size_pt / PT * 72.0 / DPI * 100.0 / plan.zoom, plan.hf_zoom);
+            asc = nf.p().ascent();
+            lh = nf.p().row();
+        }
+        lines.push((runs, asc, lh, width));
+    }
+    let n = lines.len();
+    let total_h: f64 = lines.iter().take(n.saturating_sub(1)).map(|l| l.2).sum();
+    let base0 = if head {
+        edge + lines.first().map_or(0.0, |l| l.1) + off
+    } else {
+        let last = lines.last().map_or((0.0, 0.0), |l| (l.1, l.2));
+        edge - (last.1 - last.0) - if sec.plain { DEV - 1.0 } else { -1.0 } - total_h
+    };
+    let mut base = base0;
+    for (runs, _, lh, width) in &lines {
+        let x0 = match k {
+            0 => left + off,
+            2 => right - width - off,
+            _ => (left + right) / 2.0 - width / 2.0,
+        };
+        for (rf, run, dx, shift) in runs {
+            if run.text.is_empty() {
+                continue;
+            }
+            items.texts.push(TextItem {
+                var: rf.var,
+                size_pt: rf.size_pt,
+                x: x0 + dx,
+                base: base + shift,
+                text: run.text.clone(),
+                color: run.color.clone().unwrap_or_else(|| "#000000".into()),
+                clip: None,
+                underline: run.underline,
+                strike: run.strike,
+            });
+        }
+        base += lh;
+    }
+}
+
+// ───────────────────────────── the export ─────────────────────────────
+
+/// The plans of every printed sheet and the total page count.
+struct Job {
+    plans: Vec<(SheetPlan, Grid)>,
+    total: f64,
+}
+
+fn plan_job(book: &mut Book, opts: &PdfOptions, fonts: &Fonts) -> Result<Job, ExportError> {
+    let base = &opts.base;
+    let sheets = select_sheets(book, &base.sheet, Scope::Printed)?;
+    let loc = base.locale.clone().unwrap_or_else(|| uo_numfmt::pt_br().clone());
+    let book: &Book = book;
+    let mut ctx = Ctx::new(book, &loc);
+    let o = Options {
+        fonts,
+        default_margins: opts.print.default_margins.unwrap_or(PT_BR_DEFAULT_MARGINS),
+        default_paper: opts.print.default_paper.unwrap_or(9),
+    };
+    let mut plans = Vec::new();
+    let mut total = 0.0;
+    for sel in &sheets {
+        let grid = build_grid(book, sel, &base.limits)?;
+        if let Some(plan) = plan_sheet(book, &mut ctx, &grid, &o, &base.limits)? {
+            total += plan.pages.len() as f64;
+            if let Some(max) = opts.print.max_pages
+                && total > f64::from(max)
+            {
+                return Err(ExportError::Limit("printed pages"));
+            }
+            plans.push((plan, grid));
+        }
+    }
+    Ok(Job { plans, total })
+}
+
+fn fields(opts: &PdfOptions, loc: &uo_numfmt::FormatLocale) -> (String, String) {
+    let now = opts.print.now.unwrap_or_else(|| {
+        let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64());
+        secs / 86_400.0 + 25_569.0
+    });
+    let fo = uo_numfmt::FormatOptions { locale: Some(loc), col_width_chars: None, date1904: false, show_zeros: true };
+    let fmt = |code: &str| {
+        uo_numfmt::format_value(uo_numfmt::Value::Num(now), Some(&code.encode_utf16().collect::<Vec<u16>>()), &fo).text_lossy()
+    };
+    (fmt("dd/mm/yyyy"), fmt("hh:mm"))
+}
+
+/// Lays out every page, calling `paint` with each.
+fn run(
+    book: &mut Book,
+    opts: &PdfOptions,
+    fonts: &Fonts,
+    mut paint: impl FnMut(PageItems) -> Result<(), ExportError>,
+) -> Result<(), ExportError> {
+    let job = plan_job(book, opts, fonts)?;
+    let loc = opts.base.locale.clone().unwrap_or_else(|| uo_numfmt::pt_br().clone());
+    let (date, time) = fields(opts, &loc);
+    let f = Fields {
+        date,
+        time,
+        file_name: opts.print.file_name.as_deref().unwrap_or(""),
+        file_path: opts.print.file_path.as_deref().unwrap_or(""),
+    };
+    let book: &Book = book;
+    let mut ctx = Ctx::new(book, &loc);
+    let mut number = 1.0;
+    for (plan, mut grid) in job.plans {
+        if plan.first_number.is_finite() {
+            number = plan.first_number;
+        }
+        let mut fcache: HashMap<usize, RFont> = HashMap::new();
+        for (k, page) in plan.pages.iter().enumerate() {
+            let pc = PageCtx { plan: &plan, page, number, total: job.total, first_of_sheet: k == 0 };
+            let items = layout_page(&pc, &mut ctx, &mut grid, fonts, &f, &mut fcache);
+            paint(items)?;
+            number += 1.0;
+        }
+    }
+    Ok(())
+}
+
+/// The PDF.
+pub(crate) fn to_pdf(book: &mut Book, opts: &PdfOptions) -> Result<Vec<u8>, ExportError> {
+    if opts.fonts.is_empty() {
+        return Err(ExportError::NoFonts);
+    }
+    let mut doc = PdfDocument::new(Vec::new(), true);
+    let fonts = Fonts::load(&mut doc, opts)?;
+    run(book, opts, &fonts, |items| paint_page(&mut doc, &fonts, &items))?;
+    Ok(doc.build()?)
+}
+
+/// The text runs of every page (the oracle replay).
+pub(crate) fn printed_pages(book: &mut Book, opts: &PdfOptions) -> Result<Vec<PrintedPage>, ExportError> {
+    if opts.fonts.is_empty() {
+        return Err(ExportError::NoFonts);
+    }
+    let mut doc = PdfDocument::new(Vec::new(), true);
+    let fonts = Fonts::load(&mut doc, opts)?;
+    let mut out = Vec::new();
+    run(book, opts, &fonts, |items| {
+        let mut runs = Vec::new();
+        for t in &items.texts {
+            // what is visible: Excel writes clipped runs too, the comparison keeps those whose origin is on the page
+            if let Some(c) = t.clip
+                && (t.x >= c[2] || t.x + fonts.width(t.var, &t.text, t.size_pt / PT) <= c[0])
+            {
+                continue;
+            }
+            runs.push(PrintedRun { text: String::from_utf16_lossy(&t.text), x: r2(t.x * PT), base: r2(t.base * PT), size: r2(t.size_pt) });
+        }
+        out.push(PrintedPage { width: r2(items.w * PT), height: r2(items.h * PT), runs });
+        Ok(())
+    })?;
+    Ok(out)
+}
+
+fn r2(x: f64) -> f64 {
+    math::round(x * 100.0) / 100.0
+}
+
+fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems) -> Result<(), ExportError> {
+    let mut page = doc.add_page(items.w * PT, items.h * PT);
+    for (r, color) in &items.fills {
+        page.fill_rect(r[0] * PT, r[1] * PT, r[2] * PT, r[3] * PT, &hex_color(color));
+    }
+    for (l, w, color, dash) in &items.lines {
+        let d: Vec<f64> = dash.iter().map(|x| x * PT).collect();
+        page.line(l[0] * PT, l[1] * PT, l[2] * PT, l[3] * PT, &hex_color(color), w * PT, &d);
+    }
+    for t in &items.texts {
+        let Some(v) = fonts.vars.get(t.var) else { continue };
+        let upem = f64::from(v.program.units_per_em().max(1));
+        let mut glyphs = Vec::with_capacity(t.text.len());
+        let mut pen = t.x * PT;
+        for cp in code_points(&t.text) {
+            let Some(enc) = page.encode(v.font, cp) else { continue };
+            glyphs.push(PlacedGlyph { gid: enc.gid, code_point: cp, x_pt: pen, baseline_from_top_pt: t.base * PT });
+            pen += enc.advance_width * t.size_pt / upem;
+        }
+        let color: PdfColor = hex_color(&t.color);
+        if let Some(c) = t.clip {
+            page.push_clip_rect(c[0] * PT, c[1] * PT, (c[2] - c[0]) * PT, (c[3] - c[1]) * PT);
+        }
+        page.glyphs(v.font, t.size_pt, &color, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+        if t.underline > 0 || t.strike {
+            let w = pen - t.x * PT;
+            let th = t.size_pt / 18.0;
+            if t.underline > 0 {
+                page.line(t.x * PT, t.base * PT + th * 2.0, t.x * PT + w, t.base * PT + th * 2.0, &color, th, &[]);
+            }
+            if t.underline == 2 {
+                page.line(t.x * PT, t.base * PT + th * 4.0, t.x * PT + w, t.base * PT + th * 4.0, &color, th, &[]);
+            }
+            if t.strike {
+                page.line(t.x * PT, t.base * PT - t.size_pt * 0.3, t.x * PT + w, t.base * PT - t.size_pt * 0.3, &color, th, &[]);
+            }
+        }
+        if t.clip.is_some() {
+            page.pop_clip();
+        }
+    }
+    page.finish()?;
+    Ok(())
+}

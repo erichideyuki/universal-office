@@ -35,6 +35,9 @@ pub(crate) enum Scope {
     Active,
     /// Every visible sheet; all of them when none is visible.
     All,
+    /// Excel's print of a workbook: [`Scope::All`] plus the active sheet when it is hidden (measured: Excel prints the
+    /// active tab even with `state="hidden"`).
+    Printed,
 }
 
 /// A selected sheet: its index in the workbook and its name.
@@ -65,9 +68,15 @@ pub(crate) fn select_sheets(book: &mut Book, choice: &SheetChoice, scope: Scope)
                     // `workbook.sheets[workbook.activeTab ?? 0] ?? workbook.sheets[0]`
                     vec![js_index(book.workbook.active_tab.unwrap_or(0.0), n).unwrap_or(0)]
                 }
-                Scope::All => {
+                Scope::All | Scope::Printed => {
+                    let active = js_index(book.workbook.active_tab.unwrap_or(0.0), n);
                     let visible: Vec<usize> = (0..n)
-                        .filter(|&i| book.workbook.sheets.get(i).is_some_and(|s| matches!(s.state.as_deref(), None | Some("visible"))))
+                        .filter(|&i| {
+                            book.workbook.sheets.get(i).is_some_and(|s| {
+                                matches!(s.state.as_deref(), None | Some("visible"))
+                                    || (scope == Scope::Printed && Some(i) == active && s.state.as_deref() == Some("hidden"))
+                            })
+                        })
                         .collect();
                     if visible.is_empty() { (0..n).collect() } else { visible }
                 }
@@ -556,6 +565,11 @@ impl MergeIndex {
         }
         let merges = &self.merges;
         self.active.retain(|&i| merges.get(i).is_some_and(|m| m.r1 >= r));
+    }
+
+    /// Every merge (list order).
+    pub fn all(&self) -> &[Merge] {
+        &self.merges
     }
 
     /// The last merge (in list order) covering `(r, c)`.

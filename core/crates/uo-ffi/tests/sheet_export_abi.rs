@@ -16,13 +16,15 @@ use uo_alloc::assert_no_leak_global;
 use uo_ffi::pipeline::{UoErrorInfo, code, uo_last_error, uo_last_error_clear};
 use uo_ffi::sheet::XLSX_TRUSTED;
 use uo_ffi::sheet_export::{
-    EXPORT_CSV, EXPORT_FULL_DOCUMENT, EXPORT_HTML, EXPORT_MARKDOWN, EXPORT_ODS, EXPORT_PDF, EXPORT_TSV, EXPORT_XML2003, FONT_BOLD,
-    FONT_ITALIC, UoPdfFont, UoXlsxExportOptions, uo_xlsx_export,
+    EXPORT_CSV, EXPORT_FULL_DOCUMENT, EXPORT_HTML, EXPORT_MARKDOWN, EXPORT_ODS, EXPORT_PAGINATION_CONVERTER, EXPORT_PAGINATION_EXCEL,
+    EXPORT_PDF, EXPORT_TSV, EXPORT_XML2003, FONT_BOLD, FONT_ITALIC, UoPdfFont, UoXlsxExportOptions, uo_xlsx_export,
 };
 use uo_ffi::{UoBuf, uo_buf_free, uo_buf_len, uo_buf_ptr, uo_cancel_free, uo_cancel_new, uo_cancel_raise};
 use uo_numfmt::FormatLocale;
 use uo_xlsx::book::ReadLimits;
-use uo_xlsx::export::{self, CsvOptions, ExportLimits, ExportOptions, HtmlOptions, PdfFont, PdfOptions, SheetChoice};
+use uo_xlsx::export::{
+    self, CsvOptions, ExportLimits, ExportOptions, HtmlOptions, Pagination, PdfFont, PdfOptions, PrintOptions, SheetChoice,
+};
 use uo_xlsx::rules::SheetRules;
 
 /// The tests read the global live bytes: one at a time.
@@ -101,6 +103,11 @@ struct Req {
     host_locale: Vec<u8>,
     margin_pt: Option<f64>,
     fonts: bool,
+    /// `EXPORT_PAGINATION_*` (the digests and the margin rows use the converter's grid).
+    pagination: u32,
+    now: Option<f64>,
+    file_name: Option<String>,
+    max_pages: u32,
 }
 
 /// A host-locale blob, version 1: en-US.
@@ -174,6 +181,7 @@ fn abi(data: &[u8], format: u32, r: &Req, cancel: *const uo_ffi::UoCancel) -> Re
         .collect();
     let name = r.sheet_name.clone().unwrap_or_default();
     let delim = r.delimiter.clone().unwrap_or_default();
+    let file = r.file_name.clone().unwrap_or_default();
     let o = UoXlsxExportOptions {
         size: u32::try_from(size_of::<UoXlsxExportOptions>()).unwrap(),
         flags: (u32::from(r.trusted) * XLSX_TRUSTED) | (u32::from(r.full_document) * EXPORT_FULL_DOCUMENT),
@@ -187,6 +195,15 @@ fn abi(data: &[u8], format: u32, r: &Req, cancel: *const uo_ffi::UoCancel) -> Re
         margin_pt: r.margin_pt.unwrap_or(f64::NAN),
         fonts: if list.is_empty() { std::ptr::null() } else { list.as_ptr() },
         font_count: list.len(),
+        pagination: r.pagination,
+        default_paper: 0,
+        now: r.now.unwrap_or(f64::NAN),
+        file_name: if r.file_name.is_some() { file.as_ptr() } else { std::ptr::null() },
+        file_name_len: file.len(),
+        file_path: std::ptr::null(),
+        file_path_len: 0,
+        max_pages: r.max_pages,
+        reserved: 0,
     };
     call(data, format, &o, cancel)
 }
@@ -212,6 +229,15 @@ fn base_options() -> UoXlsxExportOptions {
         margin_pt: f64::NAN,
         fonts: std::ptr::null(),
         font_count: 0,
+        pagination: EXPORT_PAGINATION_EXCEL,
+        default_paper: 0,
+        now: f64::NAN,
+        file_name: std::ptr::null(),
+        file_name_len: 0,
+        file_path: std::ptr::null(),
+        file_path_len: 0,
+        max_pages: 0,
+        reserved: 0,
     }
 }
 
@@ -258,7 +284,9 @@ fn direct(data: &[u8], format: u32, r: &Req) -> Vec<u8> {
         EXPORT_MARKDOWN => text(export::to_markdown(&mut book, &base)),
         EXPORT_PDF => {
             let fonts = carlito().into_iter().map(|(bytes, bold, italic)| PdfFont { bytes, bold, italic, name: None }).collect();
-            export::to_pdf(&mut book, &PdfOptions { base, fonts, margin_pt: r.margin_pt }).unwrap()
+            let pagination = if r.pagination == EXPORT_PAGINATION_CONVERTER { Pagination::Converter } else { Pagination::Excel };
+            let print = PrintOptions { now: r.now, file_name: r.file_name.clone(), ..PrintOptions::default() };
+            export::to_pdf(&mut book, &PdfOptions { base, fonts, margin_pt: r.margin_pt, pagination, print }).unwrap()
         }
         _ => unreachable!(),
     }
@@ -270,7 +298,7 @@ fn en_us_format() -> FormatLocale {
 }
 
 fn req(trusted: bool) -> Req {
-    Req { trusted, fonts: true, ..Req::default() }
+    Req { trusted, fonts: true, pagination: EXPORT_PAGINATION_CONVERTER, ..Req::default() }
 }
 
 // ───────────────────────────── contract ─────────────────────────────
@@ -278,7 +306,13 @@ fn req(trusted: bool) -> Req {
 #[test]
 fn the_struct_layouts_are_the_documented_ones() {
     if size_of::<usize>() == 8 {
-        assert_eq!(size_of::<UoXlsxExportOptions>(), 88);
+        assert_eq!(size_of::<UoXlsxExportOptions>(), 144);
+        assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, font_count), 80);
+        assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, pagination), 88);
+        assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, now), 96);
+        assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, file_name), 104);
+        assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, file_path), 120);
+        assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, max_pages), 136);
         assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, sheet_name), 16);
         assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, delimiter), 32);
         assert_eq!(std::mem::offset_of!(UoXlsxExportOptions, host_locale), 48);
@@ -570,6 +604,49 @@ fn a_merge_over_the_grid_cap_is_refused_with_limit_exceeded_and_the_untrusted_ca
 
 // ───────────────────────────── digests the C# facade checks ─────────────────────────────
 
+/// Excel's print layout (record uo-xlsx.md "Print pagination — Excel measured (as built)") through the ABI: the default of a
+/// struct that does not carry the print fields and of `pagination` 0, the date and file name of the header fields, the
+/// page cap, and the refusals of the new fields.
+#[test]
+fn the_excel_pagination_is_the_default_and_its_fields_reach_the_exporter() {
+    let _s = serial();
+    let case = std::fs::read(repo().join("core/crates/uo-xlsx/tests/oracle/excel-print/in/hf-codes.xlsx")).unwrap();
+    let excel = Req { pagination: EXPORT_PAGINATION_EXCEL, now: Some(46_351.45), file_name: Some("hf-codes.xlsx".into()), ..req(true) };
+    let pdf = abi(&case, EXPORT_PDF, &excel, std::ptr::null()).unwrap();
+    assert_eq!(digest(&pdf), digest(&direct(&case, EXPORT_PDF, &excel)));
+    assert_ne!(digest(&pdf), digest(&abi(&case, EXPORT_PDF, &req(true), std::ptr::null()).unwrap()));
+    // an 88-byte struct (fonts, no print fields): the Excel layout with the clock
+    let faces = carlito();
+    let list: Vec<UoPdfFont> = faces
+        .iter()
+        .map(|(b, bold, italic)| UoPdfFont {
+            data: b.as_ptr(),
+            len: b.len(),
+            flags: (u32::from(*bold) * FONT_BOLD) | (u32::from(*italic) * FONT_ITALIC),
+            name: std::ptr::null(),
+            name_len: 0,
+        })
+        .collect();
+    let mut o = base_options();
+    o.fonts = list.as_ptr();
+    o.font_count = list.len();
+    o.size = 88;
+    let data = demo();
+    let old = call(&data, EXPORT_PDF, &o, std::ptr::null()).unwrap();
+    assert_eq!(digest(&old), digest(&direct(&data, EXPORT_PDF, &Req { pagination: EXPORT_PAGINATION_EXCEL, ..req(true) })));
+    // the refusals and the page cap
+    o.size = u32::try_from(size_of::<UoXlsxExportOptions>()).unwrap();
+    o.pagination = 2;
+    assert_eq!(call(&data, EXPORT_PDF, &o, std::ptr::null()), Err(code::ARGUMENT_OUT_OF_RANGE));
+    o.pagination = EXPORT_PAGINATION_EXCEL;
+    o.now = f64::INFINITY;
+    assert_eq!(call(&data, EXPORT_PDF, &o, std::ptr::null()), Err(code::ARGUMENT));
+    o.now = f64::NAN;
+    o.max_pages = 1;
+    assert!(call(&data, EXPORT_PDF, &o, std::ptr::null()).is_ok());
+    assert_eq!(abi(&case, EXPORT_PDF, &Req { max_pages: 1, ..excel }, std::ptr::null()), Err(code::LIMIT_EXCEEDED));
+}
+
 fn digest_path() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/parity/sheet-export-native.tsv")
 }
@@ -620,6 +697,7 @@ fn m1_every_export_leaves_nothing_ok_refused_or_cancelled() {
             drop(abi(&data, f, &Req { sheet_index: Some(99), ..req(true) }, std::ptr::null()));
             drop(abi(&merge, f, &req(false), std::ptr::null()));
             drop(abi(&data, f, &Req { fonts: false, ..req(true) }, std::ptr::null()));
+            drop(abi(&data, f, &Req { pagination: EXPORT_PAGINATION_EXCEL, ..req(false) }, std::ptr::null()));
             let k = uo_cancel_new();
             raise(k);
             drop(abi(&data, f, &req(true), k));

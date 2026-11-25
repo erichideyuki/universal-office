@@ -125,6 +125,11 @@ full-recalc redesign for chain/shared.
   12,576 equal, 0 unexplained. giant-1m 2.3–4× faster than the TS, peak 15–212 MiB vs 1.4–2.9 GB. `uo_xlsx_export` +
   C# `XlsxExport.To*`; `uo-sheet.wasm` unchanged. Left: Excel print pagination for the PDF (never in the TS), a wasm
   `sheet-export` module, streaming ODS/XML 2003, export of an unsaved session, booleans/`lang` fixed to pt-BR (TS).
+- **Print pagination** (`uo-xlsx.md` "Print pagination — Excel measured"): the PDF export now paginates as Excel
+  (default `Pagination::Excel`; `Converter` for `export_parity`), measured with ExportAsFixedFormat on "Microsoft Print
+  to PDF" (600 dpi): 97 cases, 84 within 0.5 pt (35,190 text runs), 13 declared, 0 unexplained. Left: charts/pictures/
+  `&G` on paper, rich-text runs, `####`/General shortening, re-fit of wrapped rows, other printers, giant-200k 2× the
+  converter's time.
 
 **Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs

@@ -1,0 +1,9 @@
+{
+ "s-demo": "sheet/samples/demo.xlsx",
+ "s-showcase": "sheet/samples/showcase.xlsx",
+ "s-smoke": "sheet/samples/smoke.xlsx",
+ "s-gaps-smoke": "sheet/samples/gaps-smoke.xlsx",
+ "s-merge-smoke": "sheet/samples/merge-smoke.xlsx",
+ "s-ex-layout": "core/crates/uo-xlsx/tests/captures/workbooks/export/ex-layout.xlsx",
+ "s-ex-sheets": "core/crates/uo-xlsx/tests/captures/workbooks/export/ex-sheets.xlsx"
+}

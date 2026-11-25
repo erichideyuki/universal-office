@@ -48,7 +48,15 @@ fn main() {
                 "xml" => export::to_xml2003(b, &base).map(|s| s.len()),
                 "html" => export::to_html(b, &HtmlOptions { base, full_document: false }).map(|s| s.len()),
                 "md" => export::to_markdown(b, &base).map(|s| s.len()),
-                _ => export::to_pdf(b, &PdfOptions { base, fonts: fonts.clone(), margin_pt: None }).map(|v| v.len()),
+                // the converter's grid (the TS side's); `UO_PAGINATION=excel` measures Excel's print layout
+                _ => {
+                    let pagination = if std::env::var("UO_PAGINATION").as_deref() == Ok("excel") {
+                        export::Pagination::Excel
+                    } else {
+                        export::Pagination::Converter
+                    };
+                    export::to_pdf(b, &PdfOptions { base, fonts: fonts.clone(), pagination, ..PdfOptions::default() }).map(|v| v.len())
+                }
             };
             r.unwrap_or(0)
         });

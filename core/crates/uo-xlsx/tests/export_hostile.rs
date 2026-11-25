@@ -39,12 +39,16 @@ fn run(bytes: &[u8], format: &str, rules: SheetRules) -> Result<usize, ExportErr
         "xml" => export::to_xml2003(b, &base).map(|s| s.len()),
         "html" => export::to_html(b, &HtmlOptions { base, full_document: false }).map(|s| s.len()),
         "md" => export::to_markdown(b, &base).map(|s| s.len()),
-        "pdf" => export::to_pdf(b, &PdfOptions { base, fonts: vec![font()], margin_pt: None }).map(|v| v.len()),
+        "pdf" => export::to_pdf(b, &PdfOptions { base, fonts: vec![font()], ..PdfOptions::default() }).map(|v| v.len()),
+        "pdfc" => {
+            export::to_pdf(b, &PdfOptions { base, fonts: vec![font()], pagination: export::Pagination::Converter, ..PdfOptions::default() })
+                .map(|v| v.len())
+        }
         _ => unreachable!(),
     }
 }
 
-const FORMATS: [&str; 7] = ["csv", "tsv", "ods", "xml", "html", "md", "pdf"];
+const FORMATS: [&str; 8] = ["csv", "tsv", "ods", "xml", "html", "md", "pdf", "pdfc"];
 
 /// `ex-merge.xlsx` with the first sheet's merges replaced by `merge`.
 fn with_merge(merge: &str) -> Vec<u8> {
@@ -77,7 +81,7 @@ fn a_merge_over_the_whole_sheet_is_a_limit_for_the_dense_formats() {
     }
     // a huge row number in a merge (a number the TS would loop over)
     let far = with_merge("A1:B999999999999");
-    for f in ["csv", "ods", "html", "md", "pdf"] {
+    for f in ["csv", "ods", "html", "md", "pdf", "pdfc"] {
         assert!(matches!(run(&far, f, SheetRules::default()), Err(ExportError::Limit(_))), "{f}");
     }
 }
@@ -132,7 +136,7 @@ fn a_font_that_is_not_truetype_is_refused() {
     let mut book = export::open(&bytes, ReadLimits::default(), SheetRules::default()).unwrap();
     for junk in [Vec::new(), vec![0u8; 12], b"not a font at all, really".to_vec()] {
         let f = PdfFont { bytes: Arc::from(junk), bold: false, italic: false, name: None };
-        let r = export::to_pdf(&mut book, &PdfOptions { base: ExportOptions::default(), fonts: vec![f], margin_pt: None });
+        let r = export::to_pdf(&mut book, &PdfOptions { base: ExportOptions::default(), fonts: vec![f], ..PdfOptions::default() });
         assert!(matches!(r, Err(ExportError::Font(_))), "{r:?}");
     }
 }

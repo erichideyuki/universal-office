@@ -35,14 +35,19 @@
 //!
 //! Options struct ([`UoXlsxExportOptions`], little-endian, 64-bit offsets): `size` 0, `flags` 4, `sheet_index` 8,
 //! `sheet_name` 16, `sheet_name_len` 24, `delimiter` 32, `delimiter_len` 40, `host_locale` 48, `host_locale_len` 56,
-//! `margin_pt` 64, `fonts` 72, `font_count` 80 (88 bytes). Versioned by `size`: under 48 is refused; the host locale is read
-//! when `size` covers it (64), the margin (72) and the fonts (88) likewise, the fields a smaller struct does not cover take
-//! their defaults (a PDF then has no fonts and is refused). [`UoPdfFont`] (40 bytes): `data` 0, `len` 8, `flags` 16 (1 bold,
+//! `margin_pt` 64, `fonts` 72, `font_count` 80, `pagination` 88, `default_paper` 92, `now` 96, `file_name` 104,
+//! `file_name_len` 112, `file_path` 120, `file_path_len` 128, `max_pages` 136, `reserved` 140 (144 bytes). Versioned by
+//! `size`: under 48 is refused; the host locale is read when `size` covers it (64), the margin (72), the fonts (88) and the
+//! print fields (144, all or none) likewise, the fields a smaller struct does not cover take their defaults (a PDF then has
+//! no fonts and is refused; the pagination is Excel's print layout). Record `uo-xlsx.md` "Print pagination — Excel
+//! measured (as built)". [`UoPdfFont`] (40 bytes): `data` 0, `len` 8, `flags` 16 (1 bold,
 //! 2 italic), `name` 24, `name_len` 32.
 
 use std::sync::Arc;
 
-use uo_xlsx::export::{self, CsvOptions, ExportError, ExportLimits, ExportOptions, HtmlOptions, PdfFont, PdfOptions, SheetChoice};
+use uo_xlsx::export::{
+    self, CsvOptions, ExportError, ExportLimits, ExportOptions, HtmlOptions, Pagination, PdfFont, PdfOptions, PrintOptions, SheetChoice,
+};
 use uo_xlsx::rules::SheetRules;
 
 use crate::pipeline::{JobError, code, fail, stage};
@@ -69,6 +74,14 @@ pub const EXPORT_PDF: u32 = 6;
 
 /// `UoXlsxExportOptions.flags`: HTML as a whole HTML5 document.
 pub const EXPORT_FULL_DOCUMENT: u32 = 2;
+
+/// `UoXlsxExportOptions.pagination`: Excel's print layout (the default).
+pub const EXPORT_PAGINATION_EXCEL: u32 = 0;
+/// The vendor converter's grid pagination (A4, no page setup).
+pub const EXPORT_PAGINATION_CONVERTER: u32 = 1;
+
+/// Printed pages an untrusted workbook may produce (`max_pages` 0).
+const UNTRUSTED_MAX_PAGES: u32 = 100_000;
 
 /// Fonts one call takes at most.
 pub const EXPORT_MAX_FONTS: usize = 64;
@@ -120,12 +133,29 @@ pub struct UoXlsxExportOptions {
     /// Size 88 and over, PDF only: the fonts (at most 64).
     pub fonts: *const UoPdfFont,
     pub font_count: usize,
+    /// Size 144 and over, PDF only: `EXPORT_PAGINATION_EXCEL` (0) or `EXPORT_PAGINATION_CONVERTER` (1).
+    pub pagination: u32,
+    /// The paper (Excel `paperSize` code) of a sheet without `<pageSetup>` (the printer's); 0 = 9 (A4).
+    pub default_paper: u32,
+    /// `&D`/`&T` of headers and footers as a serial date (local time); NaN = the clock (UTC).
+    pub now: f64,
+    /// `&F`: the file name (UTF-8); null / empty = empty.
+    pub file_name: *const u8,
+    pub file_name_len: usize,
+    /// `&Z`: the folder with its trailing separator (UTF-8); null / empty = empty.
+    pub file_path: *const u8,
+    pub file_path_len: usize,
+    /// Most printed pages (`LIMIT_EXCEEDED` past it); 0 = none when trusted, 100,000 otherwise.
+    pub max_pages: u32,
+    /// Zero.
+    pub reserved: u32,
 }
 
 const BASE_SIZE: usize = std::mem::offset_of!(UoXlsxExportOptions, host_locale);
 const LOCALE_SIZE: usize = std::mem::offset_of!(UoXlsxExportOptions, host_locale_len) + size_of::<usize>();
 const MARGIN_SIZE: usize = std::mem::offset_of!(UoXlsxExportOptions, margin_pt) + size_of::<f64>();
-const FONTS_SIZE: usize = size_of::<UoXlsxExportOptions>();
+const FONTS_SIZE: usize = std::mem::offset_of!(UoXlsxExportOptions, font_count) + size_of::<usize>();
+const PRINT_SIZE: usize = size_of::<UoXlsxExportOptions>();
 
 /// What the options carry, read once and owned.
 struct Parsed {
@@ -135,6 +165,8 @@ struct Parsed {
     full_document: bool,
     margin_pt: Option<f64>,
     fonts: Vec<PdfFont>,
+    pagination: Pagination,
+    print: PrintOptions,
 }
 
 fn utf8<'a>(ptr: *const u8, len: usize, what: &'static str) -> Result<&'a str, JobError> {
@@ -199,6 +231,29 @@ fn parse_options(o: *const UoXlsxExportOptions) -> Result<Parsed, JobError> {
             fonts.push(PdfFont { bytes: Arc::from(data), bold: f.flags & FONT_BOLD != 0, italic: f.flags & FONT_ITALIC != 0, name });
         }
     }
+    let mut pagination = Pagination::Excel;
+    let mut print = PrintOptions { max_pages: (!trusted).then_some(UNTRUSTED_MAX_PAGES), ..PrintOptions::default() };
+    if size >= PRINT_SIZE {
+        pagination = match o.pagination {
+            EXPORT_PAGINATION_EXCEL => Pagination::Excel,
+            EXPORT_PAGINATION_CONVERTER => Pagination::Converter,
+            _ => return Err(out_of_range("pagination")),
+        };
+        if o.default_paper != 0 {
+            print.default_paper = Some(o.default_paper);
+        }
+        if !o.now.is_nan() {
+            if !o.now.is_finite() {
+                return Err(JobError::Argument("now"));
+            }
+            print.now = Some(o.now);
+        }
+        print.file_name = Some(utf8(o.file_name, o.file_name_len, "file_name")?.to_owned()).filter(|s| !s.is_empty());
+        print.file_path = Some(utf8(o.file_path, o.file_path_len, "file_path")?.to_owned()).filter(|s| !s.is_empty());
+        if o.max_pages != 0 {
+            print.max_pages = Some(o.max_pages);
+        }
+    }
     let limits = ExportLimits { max_grid_cells: if trusted { ExportLimits::default().max_grid_cells } else { UNTRUSTED_GRID_CELLS } };
     Ok(Parsed {
         trusted,
@@ -207,6 +262,8 @@ fn parse_options(o: *const UoXlsxExportOptions) -> Result<Parsed, JobError> {
         full_document: o.flags & EXPORT_FULL_DOCUMENT != 0,
         margin_pt,
         fonts,
+        pagination,
+        print,
     })
 }
 
@@ -246,7 +303,10 @@ fn run(format: u32, bytes: &[u8], p: Parsed) -> Result<Vec<u8>, JobError> {
         EXPORT_XML2003 => text(export::to_xml2003(&mut book, &p.base)),
         EXPORT_HTML => text(export::to_html(&mut book, &HtmlOptions { base: p.base, full_document: p.full_document })),
         EXPORT_MARKDOWN => text(export::to_markdown(&mut book, &p.base)),
-        EXPORT_PDF => done(export::to_pdf(&mut book, &PdfOptions { base: p.base, fonts: p.fonts, margin_pt: p.margin_pt })),
+        EXPORT_PDF => done(export::to_pdf(
+            &mut book,
+            &PdfOptions { base: p.base, fonts: p.fonts, margin_pt: p.margin_pt, pagination: p.pagination, print: p.print },
+        )),
         _ => Err(out_of_range("format")),
     }
 }

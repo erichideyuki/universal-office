@@ -18,6 +18,9 @@ mod markdown;
 mod model;
 mod ods;
 mod pdf;
+mod print;
+mod print_metrics;
+mod print_setup;
 mod xml2003;
 
 use std::sync::Arc;
@@ -29,6 +32,7 @@ use crate::rules::SheetRules;
 
 pub use cellvalue::{TypedKind, is_date_time_code, iso_date, iso_date_time, iso_duration};
 pub use model::{col_width_px, col_widths_px, row_heights_pt};
+pub use print::{PrintedPage, PrintedRun};
 
 /// Which sheet an export takes (`SheetExportOptions.sheet` of the TS: an index or a name).
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -96,14 +100,51 @@ pub struct PdfFont {
     pub name: Option<String>,
 }
 
+/// How the PDF is paginated.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Pagination {
+    /// As Excel prints the workbook (`ExportAsFixedFormat`): the page setup of each sheet, print areas and titles,
+    /// manual and automatic breaks, scale/fit, headers and footers, in Excel's printer geometry (record "Print
+    /// pagination — Excel measured (as built)").
+    #[default]
+    Excel,
+    /// The vendor converter's grid pagination (`xlsx/pdf.ts`: A4, landscape when the columns do not fit, rows broken
+    /// greedily, no page setup); the parity replays of the TS use it.
+    Converter,
+}
+
+/// Inputs of the Excel pagination that are not in the workbook.
+#[derive(Clone, Debug, Default)]
+pub struct PrintOptions {
+    /// The date and time of `&D`/`&T` as a serial date (local time, 1900 system); `None` = the clock (UTC).
+    pub now: Option<f64>,
+    /// `&F`: the file name (`book.xlsx`); `None` = empty.
+    pub file_name: Option<String>,
+    /// `&Z`: the folder of the file with its trailing separator; `None` = empty.
+    pub file_path: Option<String>,
+    /// Margins (inches: left, right, top, bottom, header, footer) of a sheet without `<pageMargins>`; `None` = Excel
+    /// pt-BR's (1.3 cm, 1.3 cm, 2 cm, 2 cm, 0.8 cm, 0.8 cm).
+    pub default_margins: Option<[f64; 6]>,
+    /// The paper (`paperSize` code) of a sheet without `<pageSetup>`: the printer's; `None` = 9 (A4).
+    pub default_paper: Option<u32>,
+    /// Most pages of one export (`Limit` past it); `None` = no bound besides [`ExportLimits`].
+    pub max_pages: Option<u32>,
+}
+
 /// Options of [`to_pdf`] (`SheetPdfOptions`).
 #[derive(Clone, Debug, Default)]
 pub struct PdfOptions {
     pub base: ExportOptions,
-    /// REQUIRED (the writer has no base-14 fonts): regular, and ideally bold, italic and bold italic.
+    /// REQUIRED (the writer has no base-14 fonts): regular, and ideally bold, italic and bold italic. Each workbook font
+    /// takes the caller font of the same family or its metric-compatible substitute (Calibri → Carlito, Arial →
+    /// Liberation Sans…), else the one of the same style.
     pub fonts: Vec<PdfFont>,
-    /// The page margin in points; `None` = 36 (half an inch).
+    /// The page margin in points of [`Pagination::Converter`]; `None` = 36 (half an inch).
     pub margin_pt: Option<f64>,
+    /// Excel's print layout (default) or the converter's grid.
+    pub pagination: Pagination,
+    /// Inputs of [`Pagination::Excel`].
+    pub print: PrintOptions,
 }
 
 /// Why an export failed (typed; the TS throws an `Error` with these meanings).
@@ -225,9 +266,19 @@ pub fn to_markdown(book: &mut Book, opts: &ExportOptions) -> Result<String, Expo
     markdown::to_markdown(book, opts)
 }
 
-/// `xlsxToPdf`: the grid of every visible sheet on A4 pages (landscape when the columns do not fit), rows broken
-/// greedily, hidden rows and columns left out, fills, straight borders, the first line of each text. Not Excel's print
-/// layout (print areas, page breaks, fit to page, headers and footers): record "Export (as built)", "Left".
+/// `xlsxToPdf`: every visible sheet (or the chosen one) as a PDF. [`Pagination::Excel`] (the default) prints as Excel's
+/// `ExportAsFixedFormat` (record "Print pagination — Excel measured (as built)"); [`Pagination::Converter`] is the vendor
+/// converter's grid on A4 pages (landscape when the columns do not fit, rows broken greedily).
 pub fn to_pdf(book: &mut Book, opts: &PdfOptions) -> Result<Vec<u8>, ExportError> {
-    pdf::to_pdf(book, opts)
+    match opts.pagination {
+        Pagination::Excel => print::to_pdf(book, opts),
+        Pagination::Converter => pdf::to_pdf(book, opts),
+    }
+}
+
+/// The text runs of every page of [`Pagination::Excel`] (points from the page's top-left, rounded to 0.01): what the
+/// Excel print oracle compares (`tests/excel_print.rs`).
+#[doc(hidden)]
+pub fn printed_pages(book: &mut Book, opts: &PdfOptions) -> Result<Vec<PrintedPage>, ExportError> {
+    print::printed_pages(book, opts)
 }

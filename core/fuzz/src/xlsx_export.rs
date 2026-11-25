@@ -37,7 +37,9 @@ pub fn xlsx_export(data: &[u8]) {
         5 => export::to_markdown(b, &base).map(|s| s.len()),
         _ => {
             let fonts = vec![PdfFont { bytes: font(), bold: false, italic: false, name: None }];
-            export::to_pdf(b, &PdfOptions { base, fonts, margin_pt: None }).map(|v| v.len())
+            // bit 7 of the format byte: the converter's grid instead of Excel's print layout
+            let pagination = if format & 0x80 != 0 { export::Pagination::Converter } else { export::Pagination::Excel };
+            export::to_pdf(b, &PdfOptions { base, fonts, pagination, ..PdfOptions::default() }).map(|v| v.len())
         }
     };
 }
