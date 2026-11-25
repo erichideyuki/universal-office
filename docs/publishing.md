@@ -118,6 +118,14 @@ that is a member of the `@universal-office` organization on npmjs.com, with 2FA 
    and copy the same output to `core/target/pkg-wasm/uo-write-editor.wasm` (the editor's). The
    `publish-packages.yml` workflow does exactly this (steps "Rust toolchain" and "Engine modules") before
    "Build the publishable folders", which runs with `UO_REQUIRE_ENGINE_WASM=1`.
+
+   `@universal-office/sheet` ships four modules in `chunks/` (each its own build, same command with
+   `--no-default-features --features <f>`; file in `core/target/pkg-wasm/` or the variable): `uo-sheet.wasm`
+   (`sheet`, `UO_SHEET_WASM`), `uo-sheet-editor.wasm` (`sheet,sheet-edit`, `UO_SHEET_EDITOR_WASM`), `uo-xls.wasm`
+   (`sheet-xls`, `UO_XLS_WASM`) and `uo-sheet-export.wasm` (`sheet-export`, `UO_SHEET_EXPORT_WASM`: the exporters,
+   loaded on the first File > Download / Print). `build-pkg` checks each one's exports and its licence notices
+   (`core/licenses`, artifacts `wasm-sheet`, `wasm-sheet-editor`, `wasm-xls`, `wasm-sheet-export`). The
+   `publish-packages.yml` workflow does not build the Sheet (or Slides) modules yet.
 3. Generate the publishable folder of each package (or of all of them, with no arguments):
 
    ```bash

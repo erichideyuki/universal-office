@@ -16,8 +16,9 @@ import { decodeSlidesList, newTables } from './gen/slides.ts';
 import type { Tables } from './gen/slides.ts';
 import { SlidesPainter } from './paint-slides.ts';
 import type { PaintImage } from './paint-slides.ts';
+import { bindSheetExport, exportReserveBytes, localSerial, SheetExportError } from './sheet-export.mjs';
 
-export { SheetError, isCompoundFile };
+export { SheetError, isCompoundFile, SheetExportError, localSerial };
 
 type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 
@@ -30,8 +31,9 @@ type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8A
 export type SheetRoute = 'probe' | 'viewer-first' | 'prefetch' | 'calc-only';
 
 /** `wasm`: `uo-sheet.wasm`; `calcWasm`: a module with the calc (`uo-sheet-editor.wasm`, or a `sheet-calc` build); `xlsWasm`:
- * `uo-xls.wasm` (the `.xls` converter, loaded on the first `.xls`); `route`: see `SheetRoute`. */
-export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes; xlsWasm?: Bytes; route?: SheetRoute }
+ * `uo-xls.wasm` (the `.xls` converter, loaded on the first `.xls`); `exportWasm`: `uo-sheet-export.wasm` (the exporters, loaded on the
+ * first export); `route`: see `SheetRoute`. */
+export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes; xlsWasm?: Bytes; exportWasm?: Bytes; route?: SheetRoute }
 
 /** What the host (the component) gives the painter and the measurement loop. */
 export interface SheetHost {
@@ -118,6 +120,7 @@ type Uo = ReturnType<typeof bindSheet>;
 let viewerSource: Bytes | undefined;
 let calcSource: Bytes | undefined;
 let xlsSource: Bytes | undefined;
+let exportSource: Bytes | undefined;
 let defaultRoute: SheetRoute = 'probe';
 let viewer: Uo | null = null;
 let viewerLoading: Promise<Uo> | null = null;
@@ -128,6 +131,7 @@ function remember(opts: LoadSheetOptions): void {
   if (opts.wasm !== undefined) viewerSource ??= opts.wasm;
   if (opts.calcWasm !== undefined) calcSource ??= opts.calcWasm;
   if (opts.xlsWasm !== undefined) xlsSource ??= opts.xlsWasm;
+  if (opts.exportWasm !== undefined) exportSource ??= opts.exportWasm;
 }
 
 /** The viewer module (`uo-sheet.wasm`), instantiated once. */
@@ -306,6 +310,68 @@ export async function convertXls(bytes: Uint8Array, opts: LoadSheetOptions = {})
     } catch (e) {
       if (!(e instanceof WebAssembly.RuntimeError) || attempt >= 2) throw e;
       scale = Math.max(scale * 4, (2 * conv.memoryBytes()) / xlsReserveBytes(bytes.length));
+    }
+  }
+}
+
+// ───────────────────────────── the exporters ─────────────────────────────
+
+/** A TrueType font of the PDF (`PdfFontSource` of the TS exporters). */
+export interface SheetPdfFont { bytes: Uint8Array; bold?: boolean; italic?: boolean; name?: string }
+
+/** The options of an export: those of the TS exporters and of the C ABI's print (record uo-bindings.md "Sheet export in the browser"). */
+export interface SheetExportOptions {
+  /** an index into the workbook's sheets or a name; absent = the format's default (CSV/TSV the active sheet, the others the visible ones) */
+  sheet?: number | string;
+  /** the display locale (`FormatLocale` of the TS); absent = pt-BR */
+  locale?: unknown;
+  delimiter?: string;
+  fullDocument?: boolean;
+  /** PDF: the TrueType faces (required) */
+  fonts?: SheetPdfFont[];
+  /** PDF: `excel` (Excel's print layout, the default) or `converter` (the TS converter's A4 grid) */
+  pagination?: 'excel' | 'converter';
+  marginPt?: number;
+  /** `&D`/`&T` as a serial date; absent = the host's local clock */
+  now?: number;
+  /** `&F`, `&Z` */
+  fileName?: string;
+  filePath?: string;
+  defaultPaper?: number;
+  maxPages?: number;
+  trusted?: boolean;
+  /** how a malformed sheet is read: `excel` (Excel's repair, the default) or `ts-strict` (the frozen TS, for the TS × Rust harnesses) */
+  rules?: 'excel' | 'ts-strict';
+  signal?: AbortSignal;
+}
+
+let exportCompiled: Promise<WebAssembly.Module> | null = null;
+
+/**
+ * One export of the `.xlsx` bytes with the exporters module (`uo-sheet-export.wasm`, compiled once): each export runs in a FRESH
+ * instance that is dropped afterwards (the heap of a large export — 390 MiB for giant-1m's ODS — is not kept by the page, as
+ * `convertXls`). A trap retries on a fresh instance with a larger reserve, twice (iOS 15.4). Returns the bytes (UTF-8 for the text
+ * formats). Throws `SheetExportError` (3 unreadable, 5 argument or font, 6 no such sheet, 7 a limit, 8 no sheets, 10 cancelled, 14 no
+ * module configured).
+ */
+export async function exportWorkbook(xlsx: Uint8Array, format: string, o: SheetExportOptions = {}, opts: LoadSheetOptions = {}): Promise<Uint8Array> {
+  remember(opts);
+  if (exportSource === undefined) throw new SheetExportError(14, 'export', 'no export module configured');
+  const src = exportSource;
+  exportCompiled ??= compileSheetWasm(src).catch((e) => { exportCompiled = null; throw e; });
+  const module = await exportCompiled;
+  let scale = 1;
+  for (let attempt = 0; ; attempt++) {
+    const ux = bindSheetExport((await WebAssembly.instantiate(module, {})).exports);
+    try {
+      const book = ux.open(xlsx, { trusted: o.trusted, rules: o.rules, reserveScale: scale, signal: o.signal });
+      try {
+        if (format === 'pdf') for (const f of o.fonts ?? []) book.addFont(f.bytes, f);
+        return book.export(format, { ...o, now: o.now ?? localSerial() });
+      } finally { book.free(); }
+    } catch (e) {
+      if (!(e instanceof WebAssembly.RuntimeError) || attempt >= 2) throw e;
+      scale = Math.max(scale * 4, (2 * ux.memoryBytes()) / exportReserveBytes(xlsx.length));
     }
   }
 }

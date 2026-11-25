@@ -30,6 +30,9 @@ pub mod sheet_edit;
 // the `.xls` converter of the Sheet (decision SH6): src/sheet_xls.rs, its own module `uo-xls.wasm`
 #[cfg(feature = "sheet-xls")]
 pub mod sheet_xls;
+// the Sheet exporters (CSV/TSV, ODS, SpreadsheetML 2003, HTML, Markdown, PDF): src/sheet_export.rs, its own module `uo-sheet-export.wasm`
+#[cfg(feature = "sheet-export")]
+pub mod sheet_export;
 
 #[cfg(feature = "render-fixture")]
 pub mod render_fixture;

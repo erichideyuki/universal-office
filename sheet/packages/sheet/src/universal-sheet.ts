@@ -694,6 +694,61 @@ export class UniversalSheetElement extends HTMLElement {
     }).catch(() => { this.rustEditor = null; });
   }
 
+  // ───────────────────────── exportações Rust (engine="rust") ─────────────────────────
+  // Arquivo › Baixar e Imprimir: com `engine="rust"` os bytes de `saveXlsx()` (a sessão editada, como o TS) vão para
+  // `uo-sheet-export.wasm`, carregado na 1ª exportação; qualquer erro volta aos exportadores TS. O PDF sai com a paginação do
+  // Excel (a do TS é a grade do conversor: mudança declarada, record uo-bindings.md "Sheet export in the browser").
+  private static exportPagination: 'excel' | 'converter' = 'excel';
+  private static exportRules: 'excel' | 'ts-strict' = 'excel';
+
+  /**
+   * Exportação pelo Rust: `pagination` do PDF — `excel` (padrão) ou `converter` (a grade do conversor TS); `rules` da leitura de uma
+   * planilha malformada — `excel` (o reparo do Excel, padrão) ou `ts-strict` (o TS congelado). Os não padrão servem para comparar com o TS.
+   */
+  static configureExport(o: { pagination?: 'excel' | 'converter'; rules?: 'excel' | 'ts-strict' }): void {
+    if (o.pagination) UniversalSheetElement.exportPagination = o.pagination;
+    if (o.rules) UniversalSheetElement.exportRules = o.rules;
+  }
+
+  /**
+   * engine="rust": `xlsx` exportado por `uo-sheet-export.wasm` (`kind`: pdf, ods, csv, tsv, html, md, xml; os de texto voltam como
+   * texto, como os do TS). `undefined` = não roteado (motor TS) ou o Rust falhou: quem chamou exporta pelo TS. PDF: `fonts(fallback)`
+   * dá as faces TrueType (as mesmas do caminho TS); se o módulo recusa uma, tenta as de recuo.
+   */
+  async exportWithRust(kind: string, xlsx: Uint8Array, o: {
+    fonts?: (fallback: boolean) => Promise<{ bytes: Uint8Array; bold?: boolean; italic?: boolean }[]>;
+    fullDocument?: boolean; fileName?: string; filePath?: string;
+  } = {}): Promise<Uint8Array | string | undefined> {
+    if (this.engineAttr() !== 'rust') return undefined;
+    try {
+      this.rustMod ??= import('./rust-engine.js');
+      const m = await this.rustMod;
+      const src = UniversalSheetElement.engineSource;
+      const base = {
+        pagination: UniversalSheetElement.exportPagination,
+        rules: UniversalSheetElement.exportRules,
+        ...(o.fullDocument ? { fullDocument: true } : {}),
+        ...(o.fileName ?? this.fileName ? { fileName: o.fileName ?? this.fileName } : {}),
+        ...(o.filePath ? { filePath: o.filePath } : {}),
+      };
+      let bytes: Uint8Array;
+      if (kind === 'pdf') {
+        try {
+          bytes = await m.exportXlsx(xlsx, kind, { ...base, fonts: (await o.fonts?.(false)) ?? [] }, src);
+        } catch (e) {
+          if ((e as { status?: number } | null)?.status !== 5 || !o.fonts) throw e;
+          bytes = await m.exportXlsx(xlsx, kind, { ...base, fonts: await o.fonts(true) }, src);
+        }
+      } else {
+        bytes = await m.exportXlsx(xlsx, kind, base, src);
+      }
+      return kind === 'pdf' || kind === 'ods' ? bytes : new TextDecoder().decode(bytes);
+    } catch (x) {
+      console.warn('universal-sheet: motor Rust ao exportar, volta ao TS', x);
+      return undefined;
+    }
+  }
+
   /** A sessão Rust que edita agora (null = o caminho TS). */
   private rustEd(): SheetEditBook | null {
     const e = this.rustEditor;

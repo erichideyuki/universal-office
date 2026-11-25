@@ -105,6 +105,11 @@ sheet-edit = ["sheet-calc", "uo-xlsx/edit", "dep:uo-jsnum"]
 # parts of `uo_xlsx::xls::convert`, stored), which the viewer and the editor modules then open like any workbook
 sheet-xls = ["buf", "dep:uo-xlsx", "uo-xlsx/xls", "dep:uo-opc"]
 
+# the Sheet EXPORTERS as their own lazily loaded module `uo-sheet-export.wasm` (src/sheet_export.rs; record uo-bindings.md "Sheet
+# export in the browser (as built)"): the bytes of a `.xlsx` in, CSV/TSV/ODS/SpreadsheetML 2003/HTML/Markdown/PDF out (`uo_xlsx::export`,
+# the options of the C ABI). Loaded on the first export of `<universal-sheet engine="rust">`; the viewer and editor modules stay without it
+sheet-export = ["buf", "dep:uo-xlsx", "uo-xlsx/export", "dep:uo-numfmt", "dep:uo-opc", "dep:uo-pdf"]
+
 # test-only exports of the Slides module (tests/slides_*.test.mjs): the memory counters and a trap; never shipped
 # (the `count` feature does both: this name is for the CI line)
 
@@ -126,6 +131,7 @@ uo-pptx = { path = "../uo-pptx", optional = true }
 # the features per module: `view` for the viewer/editor (`sheet`), `xls` alone for `uo-xls.wasm` (`sheet-xls`)
 uo-xlsx = { path = "../uo-xlsx", optional = true }
 uo-calc = { path = "../uo-calc", optional = true }
+uo-numfmt = { path = "../uo-numfmt", optional = true }
 uo-dml-render = { path = "../uo-dml-render", optional = true }
 # the maps of the session's wire conversions (uo-docx's JsMap is an IndexMap; same version)
 indexmap = { version = "2", optional = true }

@@ -325,6 +325,7 @@ dependencies = [
  "uo-fonts",
  "uo-image",
  "uo-jsnum",
+ "uo-numfmt",
  "uo-opc",
  "uo-pdf",
  "uo-pptx",

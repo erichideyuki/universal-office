@@ -16,8 +16,41 @@ declare module '@universal-office/sheet-engine' {
   export type SheetRoute = 'probe' | 'viewer-first' | 'prefetch' | 'calc-only';
 
   /** `wasm`: `uo-sheet.wasm`; `calcWasm`: a module with the calc (`uo-sheet-editor.wasm`), which opens the workbooks whose
-   * open-recalc changes what they show (SH3); `xlsWasm`: `uo-xls.wasm`, the `.xls` converter (SH6); `route`: default `probe`. */
-  export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes; xlsWasm?: Bytes; route?: SheetRoute }
+   * open-recalc changes what they show (SH3); `xlsWasm`: `uo-xls.wasm`, the `.xls` converter (SH6); `exportWasm`: `uo-sheet-export.wasm`,
+   * the exporters (loaded on the first export); `route`: default `probe`. */
+  export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes; xlsWasm?: Bytes; exportWasm?: Bytes; route?: SheetRoute }
+
+  /** The error of the exporters module (`status`: 3 unreadable, 5 argument or font, 6 no such sheet, 7 a limit, 8 no sheets,
+   * 10 cancelled, 14 no module). */
+  export class SheetExportError extends Error {
+    readonly status: number;
+    readonly detail: string;
+  }
+
+  export interface SheetPdfFont { bytes: Uint8Array; bold?: boolean; italic?: boolean; name?: string }
+
+  export interface SheetExportOptions {
+    sheet?: number | string;
+    locale?: unknown;
+    delimiter?: string;
+    fullDocument?: boolean;
+    fonts?: SheetPdfFont[];
+    /** PDF: `excel` (Excel's print layout, the default) or `converter` (the TS converter's grid) */
+    pagination?: 'excel' | 'converter';
+    marginPt?: number;
+    /** `&D`/`&T` as a serial date; absent = the host's local clock */
+    now?: number;
+    fileName?: string;
+    filePath?: string;
+    defaultPaper?: number;
+    maxPages?: number;
+    trusted?: boolean;
+    rules?: 'excel' | 'ts-strict';
+    signal?: AbortSignal;
+  }
+
+  /** One export (`csv`, `tsv`, `ods`, `xml2003`, `html`, `markdown`, `pdf`) of `.xlsx` bytes in a fresh instance of the exporters module. */
+  export function exportWorkbook(xlsx: Uint8Array, format: string, o?: SheetExportOptions, opts?: LoadSheetOptions): Promise<Uint8Array>;
 
   export interface SheetHost {
     /** the CSS font stack of a cell family (`name` or `name|altName`) */

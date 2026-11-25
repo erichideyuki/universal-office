@@ -298,6 +298,9 @@ export class SheetApp {
   /** Bytes/texto de um formato de exportação (da pasta como está agora). */
   async exportData(kind: UniversalSheetExportKind): Promise<Uint8Array | string> {
     const xlsx = this.el.saveXlsx();
+    // engine="rust": the module first (the PDF inside `pdf()`, which Print shares)
+    const rust = kind === 'pdf' ? undefined : await this.viaRust(kind, xlsx);
+    if (rust !== undefined) return rust;
     switch (kind) {
       case 'pdf': return this.pdf(xlsx);
       case 'ods': return xlsxToOds(xlsx);
@@ -309,8 +312,25 @@ export class SheetApp {
     }
   }
 
+  /**
+   * engine="rust": a exportação pelo módulo wasm (`exportWithRust`), com as MESMAS fontes do PDF do TS (a Normal da pasta com o
+   * arquivo; a Liberation Sans de recuo) e o nome/pasta do arquivo para `&F`/`&Z`. `undefined` = o TS exporta.
+   */
+  private viaRust(kind: UniversalSheetExportKind, xlsx: Uint8Array): Promise<Uint8Array | string | undefined> {
+    const family = this.el.defaultFontName;
+    const folder = this.hostPath?.replace(/[^\\/]*$/, '');
+    return this.el.exportWithRust(kind, xlsx, {
+      fonts: (fallback) => pdfFonts(family, fallback),
+      ...(kind === 'html' ? { fullDocument: true } : {}),
+      fileName: `${this.docName}.xlsx`,
+      ...(folder ? { filePath: folder } : {}),
+    });
+  }
+
   /** PDF da pasta (todas as abas visíveis) com a fonte Normal; sem TrueType dela, a Liberation Sans. */
   private async pdf(xlsx: Uint8Array): Promise<Uint8Array> {
+    const rust = await this.viaRust('pdf', xlsx);
+    if (rust instanceof Uint8Array) return rust;
     const family = this.el.defaultFontName;
     try { return xlsxToPdf(xlsx, { fonts: await pdfFonts(family) }); } catch {
       return xlsxToPdf(xlsx, { fonts: await pdfFonts(family, true) });

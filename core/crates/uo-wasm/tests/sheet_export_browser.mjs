@@ -1,0 +1,103 @@
+// The PUBLISHED `@universal-office/sheet` (tools/build-pkg.mjs → sheet/packages/sheet/publish, gitignored) in headless Chromium
+// (record uo-bindings.md "Sheet export in the browser (as built)"): `<universal-sheet engine="rust">` resolves its wasm chunks by URL
+// relative to its own module (`chunks/uo-sheet*.wasm`, `uo-xls.wasm`, `uo-sheet-export.wasm`), opens a workbook in the Rust viewer and
+// editor, and `exportWithRust` exports through `chunks/uo-sheet-export.wasm` (fetched once, on the first export, as application/wasm):
+// the CSV/TSV/HTML/Markdown/ODS/SpreadsheetML of an untouched workbook equal the native digests of tests/parity/sheet-export-cases.tsv
+// (the element exports its editor's save; a surgical save of an untouched workbook exports the same), the PDF (Excel's pagination) is a
+// PDF; an edit reaches the export (the live session); `engine="ts"` is not routed (undefined).
+//
+//   node tools/build-pkg.mjs sheet   (with UO_SHEET_WASM, UO_SHEET_EDITOR_WASM, UO_XLS_WASM, UO_SHEET_EXPORT_WASM)
+//   [UO_CHROMIUM=<chrome.exe>] [UO_PLAYWRIGHT=<playwright dir>] node core/crates/uo-wasm/tests/sheet_export_browser.mjs
+import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join, dirname, resolve, extname, normalize, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, '../../../..');
+const pwDir = process.env.UO_PLAYWRIGHT ?? 'D:/Projects/OfficeNext/sheet/node_modules/playwright';
+const playwright = await import(pathToFileURL(join(pwDir, 'index.mjs')).href);
+const exe = process.env.UO_CHROMIUM ?? join(process.env.LOCALAPPDATA ?? '', 'ms-playwright/chromium-1248/chrome-win64/chrome.exe');
+const pkg = join(root, 'sheet/packages/sheet/publish');
+if (!existsSync(join(pkg, 'chunks/uo-sheet-export.wasm'))) throw new Error('no published package with chunks/uo-sheet-export.wasm (node tools/build-pkg.mjs sheet)');
+
+const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.html': 'text/html', '.xlsx': 'application/octet-stream', '.ttf': 'font/ttf' };
+const requests = [];
+const server = createServer((req, res) => {
+  const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  requests.push(url);
+  if (url === '/') { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><meta charset="utf-8"><body></body>'); return; }
+  const file = normalize(join(root, url));
+  if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+  res.end(readFileSync(file));
+});
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const base = `http://127.0.0.1:${server.address().port}`;
+
+const rows = readFileSync(join(here, 'parity/sheet-export-cases.tsv'), 'utf8').split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t'));
+const expect = (wb, format) => rows.find((r) => r[1] === wb && r[2] === format && r[3] === (format === 'html' ? 'full' : ''))?.[4];
+
+const browser = await playwright.chromium.launch({ headless: true, ...(existsSync(exe) ? { executablePath: exe } : {}) });
+const page = await browser.newPage();
+const logs = [];
+page.on('console', (m) => logs.push(m.text()));
+await page.goto(base + '/');
+const result = await page.evaluate(async ({ wb }) => {
+  const mod = await import('/sheet/packages/sheet/publish/index.js');
+  const El = customElements.get('universal-sheet') ?? mod.UniversalSheetElement;
+  const hex = async (b) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const dig = async (d) => { const b = typeof d === 'string' ? new TextEncoder().encode(d) : d; return `${b.length}:${(await hex(b)).slice(0, 32)}`; };
+  const bytes = new Uint8Array(await (await fetch(wb)).arrayBuffer());
+  const make = async (engine) => {
+    const el = document.createElement('universal-sheet');
+    el.setAttribute('engine', engine);
+    el.style.cssText = 'display:block;width:800px;height:400px';
+    document.body.appendChild(el);
+    el.loadXlsx(bytes);
+    return el;
+  };
+  const rs = await make('rust');
+  for (let i = 0; i < 400 && !(rs.getEngine() === 'rust' && rs.rustEditor); i++) await new Promise((r) => setTimeout(r, 25));
+  const out = { engine: rs.getEngine(), editor: !!rs.rustEditor, digests: {} };
+  const faces = [];
+  for (const [v, bold, italic] of [['regular', false, false], ['bold', true, false], ['italic', false, true], ['bolditalic', true, true]]) {
+    faces.push({ bytes: new Uint8Array(await (await fetch(`/site/assets/fonts/liberationsans-${v}.ttf`)).arrayBuffer()), bold, italic });
+  }
+  for (const kind of ['csv', 'tsv', 'ods', 'xml', 'html', 'md']) {
+    const d = await rs.exportWithRust(kind, rs.saveXlsx(), kind === 'html' ? { fullDocument: true } : {});
+    out.digests[kind] = d === undefined ? 'undefined' : await dig(d);
+  }
+  const pdf = await rs.exportWithRust('pdf', rs.saveXlsx(), { fonts: async () => faces });
+  out.pdf = pdf instanceof Uint8Array ? new TextDecoder('latin1').decode(pdf.subarray(0, 8)) : String(pdf);
+  rs.selectRange('A1');
+  rs.setActiveCellText('edited-not-saved');
+  const csv = await rs.exportWithRust('csv', rs.saveXlsx());
+  out.liveEdit = typeof csv === 'string' && csv.includes('edited-not-saved');
+  const ts = await make('ts');
+  out.tsRouted = String(await ts.exportWithRust('csv', ts.saveXlsx()));
+  return out;
+}, { wb: '/sheet/samples/demo.xlsx' });
+await browser.close();
+server.close();
+
+const fails = [];
+if (result.engine !== 'rust' || !result.editor) fails.push(`the element did not open in Rust (engine ${result.engine}, editor ${result.editor})`);
+const FORMAT = { csv: 'csv', tsv: 'tsv', ods: 'ods', xml: 'xml2003', html: 'html', md: 'markdown' };
+let equal = 0;
+for (const [kind, d] of Object.entries(result.digests)) {
+  const want = expect('sheet/samples/demo.xlsx', FORMAT[kind]);
+  if (d === want) equal++; else fails.push(`${kind}: ${d} != native ${want}`);
+}
+if (result.pdf !== '%PDF-1.7' && !result.pdf.startsWith('%PDF-')) fails.push(`pdf: ${result.pdf}`);
+if (!result.liveEdit) fails.push('the export did not carry the unsaved edit');
+if (result.tsRouted !== 'undefined') fails.push(`engine="ts" was routed: ${result.tsRouted}`);
+const wasm = requests.filter((u) => u.endsWith('.wasm'));
+const exportFetches = wasm.filter((u) => u === '/sheet/packages/sheet/publish/chunks/uo-sheet-export.wasm').length;
+if (exportFetches !== 1) fails.push(`uo-sheet-export.wasm fetched ${exportFetches} times`);
+for (const u of wasm) if (!u.startsWith('/sheet/packages/sheet/publish/chunks/')) fails.push(`a wasm outside the package chunks: ${u}`);
+if (logs.some((l) => l.includes('volta ao TS'))) fails.push(`fell back: ${logs.filter((l) => l.includes('volta ao TS')).join(' | ')}`);
+console.log(`sheet export browser (Chromium, published package): ${equal}/6 formats equal to the native digests, PDF ${result.pdf.trim()}, live edit ${result.liveEdit}, engine="ts" not routed ${result.tsRouted === 'undefined'}; wasm fetched: ${[...new Set(wasm.map((u) => u.replace(/^.*\//, '')))].join(', ')}`);
+for (const f of fails) console.log(`  ${f}`);
+process.exitCode = fails.length ? 1 : 0;

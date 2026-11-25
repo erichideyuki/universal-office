@@ -137,6 +137,14 @@ full-recalc redesign for chain/shared.
   data-label placement, top-legend spacing), inline `&G` beside text, form controls/CF/table styles/sparklines on paper,
   raster shadows, rich-text cell runs.
 
+- **Export in the browser** (`uo-bindings.md` "Sheet export in the browser (as built)"): `uo-sheet-export.wasm`
+  (feature `sheet-export`, 1.61 MB gzip, loaded on the first export); the element routes File > Download and the
+  Print PDF to it under `engine="rust"` (TS fallback), exporting the live session through `saveXlsx()` as the TS
+  does; module = native 540/540, element Rust = TS 97/97 (Excel-paginated PDF declared), Chromium 6/6;
+  `build-pkg` ships the four `uo-sheet*.wasm` chunks. Left: `publish-packages.yml` builds only the Write modules (the
+  Sheet/Slides wasm must be built there before publishing), CI does not run the uo-xlsx/new tests, WebKit/Safari,
+  cancellation inside a running export, giant-1m ODS 390 MiB heap in wasm.
+
 **Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.
