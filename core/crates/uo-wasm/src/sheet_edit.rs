@@ -19,7 +19,9 @@ use uo_xlsx::grid::{FontId, IdentityEnv, MeasureTable, NumberFormatKind, Viewpor
 use uo_xlsx::read::model::{Border, BorderEdge};
 use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
-use uo_xlsx::session::{AutoSum, BorderKind, ClearKind, EditResult, FindOptions, MergeKind, NumFmtArg, Session, SessionOpts};
+use uo_xlsx::session::{
+    AutoSum, BorderKind, ClearKind, EditResult, FindOptions, HistoryLimits, MergeKind, NumFmtArg, Session, SessionOpts,
+};
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
 use crate::buf::{NULL_HANDLE, OK, Out, UoBuf, buf, take_bytes};
@@ -53,7 +55,9 @@ fn set_last(code: i32, msg: String) {
 
 /// Opens a workbook for editing. `locale` is the `formula-locale` (`pt-BR`, `en-US`…); the clock is the host's (the date of
 /// the conditional formats and `now_serial` for `NOW()`/`TODAY()`); `seed` seeds `RAND()`. `rules`: 0 = Excel's rules (the product),
-/// 1 = the frozen TS's (`SheetRules::ts_strict`, for the TS × Rust harnesses only). Null on failure (`uo_sheet_edit_error`).
+/// 1 = the frozen TS's (`SheetRules::ts_strict`, for the TS × Rust harnesses only). `history_max_steps` / `history_max_bytes`: the
+/// undo history's caps (SH5; 0 = the defaults: 100 steps, 64 MiB on wasm32; a caller passing fewer arguments gets 0). Null on
+/// failure (`uo_sheet_edit_error`).
 ///
 /// # Safety
 /// `ptr`/`len` and `lptr`/`llen` must each come from one call to `uo_alloc_bytes(len)`, filled and not consumed yet.
@@ -71,14 +75,24 @@ pub unsafe extern "C" fn uo_sheet_edit_open(
     now_serial: f64,
     seed: u32,
     rules: u32,
+    history_max_steps: u32,
+    history_max_bytes: u32,
 ) -> *mut UoSheetEditor {
     // SAFETY: the caller guarantees both buffers came from uo_alloc_bytes and are filled.
     let (bytes, locale) = unsafe { (take_bytes(ptr, len), take_bytes(lptr, llen)) };
     let locale = String::from_utf8(locale).unwrap_or_default();
+    let mut history = HistoryLimits::default();
+    if history_max_steps != 0 {
+        history.max_steps = usize::try_from(history_max_steps).unwrap_or(usize::MAX);
+    }
+    if history_max_bytes != 0 {
+        history.max_bytes = usize::try_from(history_max_bytes).unwrap_or(usize::MAX);
+    }
     let opts = SessionOpts {
         locale: if locale.is_empty() { "pt-BR".to_owned() } else { locale },
         clock: Clock { now_serial },
         year,
+        history,
         rules: if rules == 1 { SheetRules::ts_strict() } else { SheetRules::excel() },
         ..SessionOpts::default()
     };

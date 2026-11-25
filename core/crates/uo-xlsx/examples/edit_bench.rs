@@ -5,7 +5,8 @@
 //!  core/target/sheet-cap/bench/calc-heavy-20000.xlsx` (`UO_EDITS` edits per series, default 20; `UO_BIG_OPS=1` adds Fill
 //! Down over 100,000 cells; `UO_TS_RULES=1` runs the TS rules: a calculation per written cell). Live bytes and the peak come
 //! from the counting allocator. `UO_UNDO=1` runs the SH5 history bench instead (giant-1m: the bulk operations over 1M cells,
-//! their undo/redo times and the bytes per cell of their steps).
+//! their undo/redo times and the bytes per cell of their steps; `UO_UNDO_OP=<n>` runs only the n-th operation, one workload per
+//! process: the SH5 follow-ups' numbers).
 #![allow(clippy::unwrap_used, clippy::print_stdout, clippy::cast_precision_loss)]
 
 use std::time::Instant;
@@ -72,8 +73,13 @@ fn undo_bench(f: &str, bytes: &[u8]) {
         ("fill down 10000 (B1:B10000)", "B1:B10000", 9_999, Box::new(|s| s.fill(true))),
     ];
     // the previous step sits in the redo stack and leaves with the next operation: its bytes are added back to the live delta
+    // `UO_UNDO_OP=<n>` runs only the n-th operation (one workload per process: the shared machine's heap and load)
+    let only: Option<usize> = std::env::var("UO_UNDO_OP").ok().and_then(|v| v.parse().ok());
     let mut prev = 0usize;
-    for (name, range, cells, op) in &ops {
+    for (i, (name, range, cells, op)) in ops.iter().enumerate() {
+        if only.is_some_and(|o| o != i) {
+            continue;
+        }
         s.select_range(range).unwrap();
         let l0 = live();
         uo_alloc::reset_peak();

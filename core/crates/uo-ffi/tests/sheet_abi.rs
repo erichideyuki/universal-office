@@ -87,6 +87,8 @@ fn opts(flags: u32, lang: &str) -> UoXlsxOptions {
         seed: SEED,
         host_locale: std::ptr::null(),
         host_locale_len: 0,
+        history_max_steps: 0,
+        history_max_bytes: 0,
     }
 }
 
@@ -1274,4 +1276,47 @@ fn the_pt_br_host_culture_is_the_data_fidelity_display() {
         }
     }
     assert!(differ.is_empty(), "{} differ: {:?}", differ.len(), &differ[..differ.len().min(8)]);
+}
+
+/// The steps `n` undos take back on a blank workbook after `edits` entries.
+fn undos(o: &UoXlsxOptions, edits: u32) -> u32 {
+    let mut w: *mut UoWorkbook = std::ptr::null_mut();
+    // SAFETY: valid options, writable output.
+    assert_eq!(unsafe { uo_xlsx_new(std::ptr::from_ref(o), &raw mut w) }, code::OK);
+    for i in 0..edits {
+        assert_eq!(set_text(w, 0, 1, i + 1, &format!("{i}")).unwrap()[0], 1);
+    }
+    let mut n = 0;
+    let mut did = 1u8;
+    while did == 1 {
+        // SAFETY: a live workbook, writable output.
+        assert_eq!(unsafe { uo_xlsx_undo(w, &raw mut did) }, code::OK);
+        n += u32::from(did);
+    }
+    // SAFETY: released once.
+    unsafe { uo_xlsx_free(w) };
+    n
+}
+
+/// SH5 follow-up: the undo history's caps (`UoXlsxOptions` size 80): the steps and the bytes the host asks for; 0, or an
+/// older struct (64 bytes, 48 bytes), keeps the defaults (Excel's 100 steps, 1 GiB).
+#[test]
+fn history_caps_follow_the_options() {
+    let _g = serial();
+    let mut o = opts(0, "pt-BR");
+    assert_eq!(undos(&o, 5), 5);
+    assert_eq!(undos(&o, 120), 100);
+    o.history_max_steps = 3;
+    assert_eq!(undos(&o, 5), 3);
+    // a byte cap under one step keeps only the newest
+    o.history_max_steps = 0;
+    o.history_max_bytes = 1;
+    assert_eq!(undos(&o, 5), 1);
+    // the struct of the previous ABI: the fields after it are not read
+    o.history_max_steps = 3;
+    o.size = u32::try_from(std::mem::offset_of!(UoXlsxOptions, history_max_steps)).unwrap();
+    assert_eq!(undos(&o, 5), 5);
+    o.size = u32::try_from(std::mem::offset_of!(UoXlsxOptions, host_locale)).unwrap();
+    assert_eq!(undos(&o, 5), 5);
+    assert_eq!(size_of::<UoXlsxOptions>(), if cfg!(target_pointer_width = "64") { 80 } else { 64 });
 }

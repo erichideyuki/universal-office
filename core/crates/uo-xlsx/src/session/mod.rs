@@ -20,6 +20,7 @@ mod history;
 mod lanes;
 mod ops;
 mod pkg;
+mod stored;
 mod syntax;
 
 pub use cell::{BarText, EditResult};

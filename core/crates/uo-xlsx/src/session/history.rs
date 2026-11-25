@@ -44,7 +44,9 @@ pub struct CellSnap {
     pub col: u32,
     /// 1-based row.
     pub row: u32,
-    /// The bar's edit text (UTF-16).
+    /// What the step restores as the cell's content (UTF-16): under the TS rules the bar's edit text, re-entered;
+    /// under Excel's ([`crate::rules::SheetRules::ts_undo_reenters_text`] off) the code of the stored content
+    /// (`session/stored.rs`: a number's shortest round-trip text, `'` + a text, `=` + a canonical formula…).
     pub edit: Vec<u16>,
     /// `cell.style` (`None` = absent).
     pub style: Option<f64>,
@@ -184,7 +186,12 @@ impl Session {
     /// `snapCells(sheet, at)` of one cell.
     fn snap_cell(&mut self, vi: usize, col: u32, row: u32) -> CellSnap {
         let exists = self.cell_exists(vi, col, row);
-        let edit = if exists { self.bar_text(vi, col, row).edit } else { Vec::new() };
+        let edit = if self.opts.rules.ts_undo_reenters_text {
+            if exists { self.bar_text(vi, col, row).edit } else { Vec::new() }
+        } else {
+            // Excel's undo: the stored content (`super::stored`)
+            self.content_code(vi, col, row)
+        };
         CellSnap { col, row, edit, style: self.cell_style(vi, col, row), exists }
     }
 
@@ -334,6 +341,10 @@ impl Session {
                 while let Some(c) = cur.next() {
                     self.restore_cell(vi, c);
                 }
+                if !self.opts.rules.ts_undo_reenters_text {
+                    // the entry prunes a file-order sheet per cell; the stored restore once per sheet
+                    self.prune_file_order(self.ix(vi).0 as usize);
+                }
                 self.dirty_sheets.insert(vi);
             }
             if batch {
@@ -348,11 +359,16 @@ impl Session {
         }
     }
 
-    /// One cell of `restoreSnaps`: the text re-entered when the bar differs, then the style and the existence.
+    /// One cell of `restoreSnaps`: the text re-entered when the bar differs (TS) or the stored content written back
+    /// when it differs (Excel), then the style and the existence.
     fn restore_cell(&mut self, vi: usize, c: &CellSnap) {
-        let cur = if self.cell_exists(vi, c.col, c.row) { self.bar_text(vi, c.col, c.row).edit } else { Vec::new() };
-        if cur != c.edit {
-            let _ = self.calc_edit(vi, c.col, c.row, &c.edit);
+        if self.opts.rules.ts_undo_reenters_text {
+            let cur = if self.cell_exists(vi, c.col, c.row) { self.bar_text(vi, c.col, c.row).edit } else { Vec::new() };
+            if cur != c.edit {
+                let _ = self.calc_edit(vi, c.col, c.row, &c.edit);
+            }
+        } else {
+            self.restore_stored(vi, c.col, c.row, &c.edit);
         }
         let after = self.cell_exists(vi, c.col, c.row);
         match c.style {

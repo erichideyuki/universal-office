@@ -11,6 +11,7 @@
 #[path = "excel_case.rs"]
 mod excel_case;
 
+use uo_calc::engine::DeferredMarks;
 use uo_calc::key::SheetIx;
 
 use super::Session;
@@ -20,6 +21,8 @@ use super::Session;
 pub(crate) struct CalcBatch {
     /// Formula cells the entry wrote: their `writeBack` after the calculation (`setCell` touched them).
     write_backs: Vec<(SheetIx, u32, u32)>,
+    /// The dependents marking of the operation's writes (`Engine::set_cell_deferred`), done once before its calculation.
+    pub(crate) marks: DeferredMarks,
 }
 
 impl CalcBatch {
@@ -79,6 +82,7 @@ impl Session {
         let changes = {
             let crate::book::Book { engine, store, .. } = &mut self.book;
             let Some(e) = engine.as_mut() else { return };
+            e.mark_deferred(store, batch.marks);
             let Ok(changes) = e.calculate(store, self.opts.clock, &mut self.random) else { return };
             for &(ix, r0, c0) in &batch.write_backs {
                 let _ = e.write_back(store, ix, r0, c0);

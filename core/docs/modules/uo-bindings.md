@@ -7181,7 +7181,7 @@ conditional formats, drawings...) and it has no PDF/HTML/Markdown/CSV/ODS export
 
 | Export | What |
 |---|---|
-| `uo_xlsx_open(data, len, const UoXlsxOptions*, const UoCancel*, UoWorkbook**)` | `.xlsx`, or an Excel 97-2003 `.xls` (Compound File signature) converted to the parts of a `.xlsx` first; the open-recalc of the file is applied. `UoXlsxOptions { size, flags, lang ptr/len, now_serial, year, seed, host_locale ptr/len }` (the last two are read when `size` covers them: an older, smaller struct opens with the pt-BR display), `XLSX_TRUSTED = 1` |
+| `uo_xlsx_open(data, len, const UoXlsxOptions*, const UoCancel*, UoWorkbook**)` | `.xlsx`, or an Excel 97-2003 `.xls` (Compound File signature) converted to the parts of a `.xlsx` first; the open-recalc of the file is applied. `UoXlsxOptions { size, flags, lang ptr/len, now_serial, year, seed, host_locale ptr/len, history_max_steps, history_max_bytes }` (the later fields are read when `size` covers them: an older, smaller struct opens with the pt-BR display and the default undo caps), `XLSX_TRUSTED = 1` |
 | `uo_xlsx_new(options, UoWorkbook**)` | a blank workbook (`Planilha1` for `pt*`, `Sheet1` otherwise) |
 | `uo_xlsx_free(UoWorkbook*)`, `uo_xlsx_is_legacy(const UoWorkbook*)` | release (null is a no-op); 1/0, -1 for a null handle |
 | `uo_xlsx_set_host_locale(wb, lang, lang_len, blob, blob_len)` | changes the formula language and the host culture of an open workbook (section "Host culture"): entry parsing, display, formula texts follow, the engine is rebuilt and recalculated; an empty blob = no host culture (the pt-BR display); a bad blob is code 1 and the workbook keeps what it had; not dirtying |
@@ -7248,7 +7248,8 @@ public readonly record struct XlsxRange(int FirstColumn, int FirstRow, int LastC
 public sealed class XlsxCell { Row, Column, Reference, Kind (Empty|Number|Text|Boolean|Error), Number, Text, Display, Value, HasFormula, IsArrayFormula, IsSpilled, Formula, CanonicalFormula, Style }
 public sealed class XlsxCellStyle { FormatIndex, NumberFormat, Bold, Italic, Underline, Strikethrough, WrapText, HorizontalAlignment, FontSize, FontName, FontColor, FillColor }
 public sealed class XlsxSheetInfo { Index, Name, State, UsedRows, UsedColumns, UsedRange, FrozenColumns, FrozenRows, ShowGridlines, MergedRanges }
-public sealed class XlsxOpenOptions { string? Language /* null = CurrentUICulture.Name */; CultureInfo? Culture /* null = CurrentCulture */; bool Trusted; DateTime? Now; ulong RandomSeed = 1; }
+public sealed class XlsxOpenOptions { string? Language /* null = CurrentUICulture.Name */; CultureInfo? Culture /* null = CurrentCulture */; bool Trusted; DateTime? Now; ulong RandomSeed = 1;
+                                       int? HistoryMaxSteps /* null = 100 */; long? HistoryMaxBytes /* null = 1 GiB */; }
 ```
 
 Decision N1 (static helpers + a disposable workbook object) as `PptxDeck`: the workbook is the object; the static `XlsConverter.ToXlsx` is the one-call helper (the
@@ -7257,6 +7258,22 @@ code 2 -> `InvalidOperationException` (1 -> `ArgumentException`, 3/4 -> `Invalid
 rest `UniversalOfficeException`). The project has a `ProjectReference` to `UniversalOffice.Docx` and an `InternalsVisibleTo` from it (the Pptx pattern: the one native library
 per RID travels in the Docx package; the `UniversalOffice.Native` shared package is still the cleaner shape, now that the third facade exists, and still a move of files only).
 NuGet metadata is explicit in the csproj (`0.10.0-dev`, MIT, as the Pptx one): `core/dotnet` has no `Directory.Build.props` (the 0.9 one covers `dotnet/`).
+
+### Undo history caps (SH5 follow-up, 2026-11-25, Opus 5.5)
+
+The session's `HistoryLimits` (`uo-xlsx` "SH5 — compact undo": 100 steps, Excel's; a byte cap over all undo and redo steps, 1 GiB native,
+64 MiB on wasm32; the oldest undo steps go first, the newest stays even alone over the cap, no prompt) are now inputs of the hosts:
+
+- **C ABI.** `UoXlsxOptions` grew by `u64 history_max_steps` and `u64 history_max_bytes` (size 64 -> 80 on 64-bit targets): 0 = the default; a
+  value over `usize` saturates. A struct whose `size` stops before them (the 64-byte one with the host locale, the 48-byte one before it) is read
+  without them and keeps the defaults (`OPTIONS_LOCALE_SIZE` = the end of `host_locale_len`; the host locale itself is read from that size on, as
+  before). Test `sheet_abi.rs::history_caps_follow_the_options` (defaults 5 of 5 and 100 of 120; 3 steps; a 1-byte cap keeps the newest step;
+  the 64- and 48-byte structs ignore the fields).
+- **C#.** `XlsxOpenOptions.HistoryMaxSteps` (`int?`) and `HistoryMaxBytes` (`long?`): null = the default, under 1 throws
+  `ArgumentOutOfRangeException`; `SheetNative.Options` carries the two `ulong`s. Test `FacadeTests.History_caps_come_from_the_open_options`.
+- **Wasm editor.** `uo_sheet_edit_open(…, seed, rules, history_max_steps: u32, history_max_bytes: u32)` (0 = the defaults; a JavaScript
+  caller passing fewer arguments sends 0) and the binding's `open(bytes, { historyMaxSteps, historyMaxBytes })` (`js/sheet-editor.mjs`; clamped
+  to `0..2^32 − 1`, the whole wasm32 address space). Test `sheet_edit.test.mjs` "the undo history caps of the open options".
 
 ### Host culture (2026-11-24, Sonnet 5.5): numbers and dates with the culture of the calling context
 

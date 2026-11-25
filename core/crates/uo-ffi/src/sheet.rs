@@ -40,7 +40,7 @@ use uo_opc::{Error as OpcError, Limits as OpcLimits, Package};
 use uo_xlsx::book::{ReadError, ReadLimits};
 use uo_xlsx::grid::{CellRead, display_text, error_text, text_input};
 use uo_xlsx::save::SaveError;
-use uo_xlsx::session::{ClearKind, EditResult, MergeKind, NumFmtArg, Rect, Session, SessionError, SessionOpts};
+use uo_xlsx::session::{ClearKind, EditResult, HistoryLimits, MergeKind, NumFmtArg, Rect, Session, SessionError, SessionOpts};
 use uo_xlsx::xls::{XlsError, XlsLimits};
 
 use crate::pipeline::{JobError, code, fail, stage};
@@ -96,10 +96,17 @@ pub struct UoXlsxOptions {
     /// Size 64 and over: the host locale blob ([`crate::sheet_locale`], version 1); null / empty = none (the pt-BR display).
     pub host_locale: *const u8,
     pub host_locale_len: usize,
+    /// Size 80 and over (SH5): the undo history's caps — the steps kept (0 = the default, 100, Excel's) …
+    pub history_max_steps: u64,
+    /// … and the bytes of all undo and redo steps (0 = the default, 1 GiB; the oldest steps go first, the newest stays
+    /// even alone over it).
+    pub history_max_bytes: u64,
 }
 
 /// `sizeof(UoXlsxOptions)` before the host locale: a smaller struct is read without it, one under this is refused.
 const OPTIONS_BASE_SIZE: usize = std::mem::offset_of!(UoXlsxOptions, host_locale);
+/// `sizeof(UoXlsxOptions)` with the host locale (64 on 64-bit targets): a struct of this size is read without the caps.
+const OPTIONS_LOCALE_SIZE: usize = std::mem::offset_of!(UoXlsxOptions, host_locale_len) + size_of::<usize>();
 
 /// A session crossing from the worker thread that built it to the handle.
 struct Built(Session);
@@ -291,18 +298,29 @@ fn options(o: *const UoXlsxOptions) -> Result<Opts, JobError> {
         return Err(JobError::Argument("clock"));
     }
     let trusted = o.flags & XLSX_TRUSTED != 0;
-    let host_format = if (o.size as usize) >= size_of::<UoXlsxOptions>() {
+    let host_format = if (o.size as usize) >= OPTIONS_LOCALE_SIZE {
         // SAFETY: the caller guarantees the blob (the struct is big enough to carry it).
         let blob = unsafe { bytes_in(o.host_locale, o.host_locale_len) }.ok_or(JobError::Argument("host_locale"))?;
         host_locale(blob)?
     } else {
         None
     };
+    let mut history = HistoryLimits::default();
+    if (o.size as usize) >= size_of::<UoXlsxOptions>() {
+        let cap = |v: u64| usize::try_from(v).unwrap_or(usize::MAX);
+        if o.history_max_steps != 0 {
+            history.max_steps = cap(o.history_max_steps);
+        }
+        if o.history_max_bytes != 0 {
+            history.max_bytes = cap(o.history_max_bytes);
+        }
+    }
     let session = SessionOpts {
         host_format,
         locale: if lang.is_empty() { "pt-BR".to_owned() } else { lang.to_owned() },
         clock: Clock { now_serial: o.now_serial },
         year: o.year,
+        history,
         limits: read_limits(trusted),
         ..SessionOpts::default()
     };

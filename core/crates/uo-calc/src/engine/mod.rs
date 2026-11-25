@@ -250,6 +250,20 @@ pub enum CellInput {
     Formula(FormulaInput),
 }
 
+/// The dependents marking [`Engine::set_cell_deferred`] collected for one [`Engine::mark_deferred`].
+#[derive(Clone, Debug, Default)]
+pub struct DeferredMarks {
+    areas: Vec<Area>,
+}
+
+impl DeferredMarks {
+    /// Nothing collected.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.areas.is_empty()
+    }
+}
+
 /// `FormulaInput` of an edit.
 #[derive(Clone, Debug, Default)]
 pub struct FormulaInput {
@@ -1207,6 +1221,49 @@ impl Engine {
         }
         self.mark_changed(store, changed);
         res
+    }
+
+    /// [`Engine::set_cell`] with the dependents marking deferred into `marks` ([`Engine::mark_deferred`] marks them all
+    /// at once): [`Engine::set_cells`] split so a caller can do its own per-cell work between the writes (the editor
+    /// session's batched operations and undo/redo, SH5). The writes and [`Engine::mark_deferred`] give the same cells,
+    /// formulas, dirty set and changes as the same calls of [`Engine::set_cell`] (`tests/stage5.rs`).
+    pub fn set_cell_deferred(
+        &mut self,
+        store: &mut Store,
+        sheet: SheetIx,
+        row: u32,
+        col: u32,
+        input: Option<CellInput>,
+        marks: &mut DeferredMarks,
+    ) -> Result<()> {
+        let start = marks.areas.len();
+        let r = self.set_cell_unmarked(store, sheet, row, col, input, &mut marks.areas);
+        // a cell next to the previous one (a fill, a clear, a restore walk ranges row by row) grows its area instead
+        // of adding one: the marking queries the union, the same formulas (1M cells: a few kB instead of 20 MB)
+        if start > 0 && marks.areas.len() == start + 1 {
+            let (p, a) = (marks.areas[start - 1], marks.areas[start]);
+            let grown = if p.sheet != a.sheet {
+                None
+            } else if a.r1 >= p.r1 && a.r2 <= p.r2 && a.c1 >= p.c1 && a.c2 <= p.c2 {
+                Some(p)
+            } else if p.r1 == a.r1 && p.r2 == a.r2 && p.c2.checked_add(1) == Some(a.c1) {
+                Some(Area { c2: a.c2, ..p })
+            } else if p.c1 == a.c1 && p.c2 == a.c2 && p.r2.checked_add(1) == Some(a.r1) {
+                Some(Area { r2: a.r2, ..p })
+            } else {
+                None
+            };
+            if let Some(g) = grown {
+                marks.areas[start - 1] = g;
+                marks.areas.pop();
+            }
+        }
+        r
+    }
+
+    /// Marks the dependents of every write [`Engine::set_cell_deferred`] collected (once for all of them).
+    pub fn mark_deferred(&mut self, store: &mut Store, marks: DeferredMarks) {
+        self.mark_changed(store, marks.areas);
     }
 
     /// Marks the dependents of the areas a set of edits changed.

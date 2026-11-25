@@ -61,6 +61,23 @@ test('entry, formulas, the bar, undo/redo (pt-BR)', () => {
   ed.free();
 });
 
+test('the undo history caps of the open options (SH5)', () => {
+  const undos = (opts, edits) => {
+    const ed = ue.open(new Uint8Array(), { locale: 'en-US', ...opts });
+    for (let i = 1; i <= edits; i++) { ed.cmd('select', `A${i}`); ed.cmd('enter', String(i)); }
+    let n = 0;
+    while (ed.cmd('undo').result === true) n++;
+    ed.free();
+    return n;
+  };
+  assert.equal(undos({}, 5), 5);
+  assert.equal(undos({}, 120), 100);
+  assert.equal(undos({ historyMaxSteps: 3 }, 5), 3);
+  // a byte cap under one step keeps only the newest; 0 is the default
+  assert.equal(undos({ historyMaxBytes: 1 }, 5), 1);
+  assert.equal(undos({ historyMaxSteps: 0, historyMaxBytes: 0 }, 5), 5);
+});
+
 test('every operation family through the command line', () => {
   const ed = ue.open(sample('showcase.xlsx'), { locale: 'en-US' });
   const run = (op, ...a) => ed.cmd(op, ...a);

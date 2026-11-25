@@ -42,6 +42,14 @@ pub struct SheetRules {
     /// whose largest change is below `iterateDelta`, and with iteration off leaves the cycle and everything that reads
     /// it uncalculated (a formula entered there shows 0).
     pub ts_circular: bool,
+    /// Undo/redo (SH5 follow-up): the TS keeps per cell the formula bar's edit text and re-enters it through the entry
+    /// rules (`parseEntry`), so a 16–17-digit number comes back rounded to 15 digits, a date-time to the second, a text
+    /// of digits (`123`, `1/2`, `=1+1`, `VERDADEIRO`) as a number/date/formula/boolean, a number in a Text-format cell as
+    /// text and a legacy formula as a dynamic array. Excel (measured, `restore` mode: ribbon Clear All, Clear Contents,
+    /// Fill Down and one-cell Clear All, each undone through ExecuteMso) restores the stored content exactly: every value
+    /// bit for bit, texts as texts, the formula with its kind (legacy, CSE array). The session keeps the cell's stored
+    /// content instead of its bar text and writes it back without the entry rules.
+    pub ts_undo_reenters_text: bool,
 }
 
 impl SheetRules {
@@ -56,6 +64,7 @@ impl SheetRules {
             ts_clear_drops_cell: true,
             ts_date_entry: true,
             ts_circular: true,
+            ts_undo_reenters_text: true,
         }
     }
 

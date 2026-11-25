@@ -169,16 +169,21 @@ export function bindSheetEditor(w) {
     bitmap(handle) { const b = take(w.uo_sheet_edit_bitmap(this.#live(), handle)); return b.status === 0 ? b.data : null; }
   }
 
+  /** A cap of the options as the module's u32: absent → 0 (the default), over 2^32 − 1 → 2^32 − 1. */
+  const cap = (v) => (v == null ? 0 : Math.min(Math.max(Math.floor(Number(v)) || 0, 0), 0xffffffff)) >>> 0;
+
   return {
     /**
      * Opens `bytes` (empty = the blank workbook); `opts`: `locale` (the `formula-locale`), `clock`, `nowSerial`, `seed`, `rules`
-     * (`'excel'`, the default, or `'ts-strict'`: the frozen TS's behaviour, for the TS × Rust harnesses only).
+     * (`'excel'`, the default, or `'ts-strict'`: the frozen TS's behaviour, for the TS × Rust harnesses only), `historyMaxSteps` and
+     * `historyMaxBytes` (the undo history's caps; absent or 0: 100 steps, 64 MiB; at most 2^32 − 1 bytes).
      */
     open(bytes, opts = {}) {
       const c = opts.clock ?? { year: 2025, month: 1, day: 15, seconds: 43200 };
       const [p, n] = arg(bytes ?? new Uint8Array());
       const [lp, ln] = arg(enc.encode(opts.locale ?? 'pt-BR'));
-      const ptr = w.uo_sheet_edit_open(p, n, lp, ln, c.year, c.month, c.day, c.seconds, opts.nowSerial ?? 45672.5, (opts.seed ?? 1) >>> 0, opts.rules === 'ts-strict' ? 1 : 0);
+      const ptr = w.uo_sheet_edit_open(p, n, lp, ln, c.year, c.month, c.day, c.seconds, opts.nowSerial ?? 45672.5, (opts.seed ?? 1) >>> 0, opts.rules === 'ts-strict' ? 1 : 0,
+        cap(opts.historyMaxSteps), cap(opts.historyMaxBytes));
       if (ptr === 0) { const e = take(w.uo_sheet_edit_error()); throw new SheetEditError(e.status, 'open', dec.decode(e.data)); }
       return new SheetEditor(ptr);
     },
