@@ -560,6 +560,10 @@ export class UniversalSheetElement extends HTMLElement {
   private rustBook: SheetBook | null = null;
   private rustActive = -1;
   private rustBytes: Uint8Array | null = null;
+  /** The `.xlsx` bytes the Rust modules open (the `.xls` converted once by `uo-xls.wasm`); null until then or when it failed. */
+  private rustXlsx: Uint8Array | null = null;
+  /** Bumped by every load: a late answer of an earlier one is dropped. */
+  private rustGen = 0;
   private rustMod: Promise<typeof import('./rust-engine.js')> | null = null;
   private static engineSource: LoadSheetOptions | undefined;
   private rustMeasure: CanvasRenderingContext2D | null = null;
@@ -573,16 +577,33 @@ export class UniversalSheetElement extends HTMLElement {
   /** O motor que pinta agora: `rust` quando a pasta está aberta no módulo wasm, senão `ts` (carregando, falha, atributo). */
   getEngine(): 'ts' | 'rust' { return this.rustBook && !this.rustBook.freed ? 'rust' : 'ts'; }
 
-  /** engine="rust": carrega o código do motor, instancia o .wasm e abre a pasta já carregada; repinta com a lista do Rust. */
+  /**
+   * engine="rust": carrega o código do motor, converte o .xls (`uo-xls.wasm`, SH6) e abre a pasta no módulo que pinta o 1º quadro
+   * certo (SH3: o visualizador, ou o módulo com o cálculo quando a abertura recalcula — nunca os valores guardados no arquivo com
+   * cálculo automático); repinta com a lista do Rust. Depois disso o editor (o mesmo módulo do cálculo: um download só). Qualquer
+   * erro: o TS continua pintando e editando.
+   */
   private startRust(): void {
-    if (this.engineAttr() !== 'rust') return;
+    if (this.engineAttr() !== 'rust' || !this.rustBytes) return;
+    const bytes = this.rustBytes;
+    const gen = ++this.rustGen;
     this.rustMod ??= import('./rust-engine.js');
-    void this.rustMod.then((m) => m.preloadSheetEngine(UniversalSheetElement.engineSource)).then(() => { this.openRust(); this.paint(); }).catch(() => {});
-  }
-
-  private openRust(): void {
-    if (this.engineAttr() !== 'rust' || !this.rustBytes || (this.rustBook && !this.rustBook.freed)) return;
-    void this.rustMod?.then((m) => { try { this.rustBook = m.openSheetBook(this.rustBytes!); this.rustActive = -1; this.paint(); } catch { this.rustBook = null; } });
+    void this.rustMod.then(async (m) => {
+      try {
+        const xlsx = m.isLegacyWorkbook(bytes) ? await m.xlsToXlsx(bytes, UniversalSheetElement.engineSource) : bytes;
+        if (gen !== this.rustGen) return;
+        this.rustXlsx = xlsx;
+        const book = await m.openSheetBook(xlsx, UniversalSheetElement.engineSource);
+        if (gen !== this.rustGen || this.engineAttr() !== 'rust') { book.free(); return; }
+        this.rustBook = book;
+        this.rustActive = -1;
+        this.paint();
+      } catch {
+        if (gen === this.rustGen) this.rustBook = null;
+      }
+      // the editor after the viewer's first frame: its download does not compete with the viewer's
+      if (gen === this.rustGen) this.startRustEditor();
+    }).catch(() => {});
   }
 
   private rustHost(): SheetHost {
@@ -616,7 +637,31 @@ export class UniversalSheetElement extends HTMLElement {
         capture: this.capture, ...(this.editing ? { editing: [this.editing.col, this.editing.row] as [number, number] } : {}),
       }, host);
       return true;
-    } catch { this.rustActive = -1; return false; }
+    } catch (e) {
+      this.rustActive = -1;
+      // SH3: a sheet the viewer cannot show recalculated (read for the first time now): the workbook moves to the calc module
+      if (b === this.rustBook && (e as { status?: number } | null)?.status === 15) this.moveRustToCalc();
+      return false;
+    }
+  }
+
+  /** The viewer's workbook needs the calc for a sheet shown now: it reopens in the calc module (the TS paints meanwhile). */
+  private moveRustToCalc(): void {
+    const old = this.rustBook;
+    const xlsx = this.rustXlsx;
+    const gen = this.rustGen;
+    this.rustBook = null;
+    old?.free();
+    if (!xlsx || !this.rustMod) return;
+    void this.rustMod.then(async (m) => {
+      try {
+        const book = await m.openSheetBook(xlsx, { ...UniversalSheetElement.engineSource, route: 'calc-only' });
+        if (gen !== this.rustGen || this.engineAttr() !== 'rust') { book.free(); return; }
+        this.rustBook = book;
+        this.rustActive = -1;
+        this.paint();
+      } catch { /* the TS keeps painting */ }
+    }).catch(() => {});
   }
 
   // ───────────────────────── editor Rust (engine="rust", frente C5b) ─────────────────────────
@@ -641,7 +686,8 @@ export class UniversalSheetElement extends HTMLElement {
     void this.rustMod.then(async (m) => {
       await m.preloadSheetEditor(UniversalSheetElement.editorSource);
       if (this.rustEditor && !this.rustEditor.freed) return;
-      const bytes = this.rustBytes;
+      // the .xlsx the viewer opened (a .xls converted once); none when the conversion failed: the TS edits
+      const bytes = this.rustXlsx;
       if (!bytes) return;
       this.rustEditor = m.openSheetEditor(bytes, this.calc.locale.region || this.calc.locale.lang);
       if (this.rustEditor) { this.pushRustSelection(this.rustEditor); this.paint(); }
@@ -788,14 +834,15 @@ export class UniversalSheetElement extends HTMLElement {
   loadXlsx(bytes: Uint8Array): void {
     if (!this.rustSyncing) {
       this.rustBytes = bytes;
+      this.rustXlsx = null;
       this.rustBook?.free();
       this.rustBook = null;
       this.rustActive = -1;
-      this.startRust();
       this.rustEditor?.free();
       this.rustEditor = null;
       this.tsStale = false;
-      this.startRustEditor();
+      // the viewer first, then the editor (startRust starts it)
+      this.startRust();
     }
     const pkg = openSpreadsheet(bytes);
     this.pkg = pkg;

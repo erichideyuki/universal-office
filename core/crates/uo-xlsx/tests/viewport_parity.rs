@@ -59,6 +59,8 @@ fn bytes_of(key: &str) -> Option<Vec<u8>> {
         Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../../target/sheet-cap/workbooks/paint-big/paint-big-{n}.xlsx"))
     } else if let Some(n) = key.strip_prefix("gen/cf-big/") {
         Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../../target/sheet-cap/workbooks/cf-big/cf-big-{n}.xlsx"))
+    } else if let Some(n) = key.strip_prefix("xls/") {
+        dir().join(format!("workbooks/xls/{n}"))
     } else {
         samples_dir().join(key.strip_prefix("samples/")?)
     };
@@ -185,13 +187,29 @@ fn camera(v: &mut Viewer, book: &Book, si: usize) -> (Vec<u8>, String) {
     panic!("camera does not settle");
 }
 
+/// The workbook under the TS rules; a `.xls` through the C2 converter (SH6: what `uo-xls.wasm` hands the viewer module).
+fn open_book(raw: &[u8]) -> Book {
+    #[cfg(feature = "xls")]
+    if uo_xlsx::xls::is_xls_bytes(raw) {
+        let parts = uo_xlsx::xls::convert(raw).unwrap();
+        let opts = uo_opc::package::OpenOptions { case_fold: uo_opc::package::CaseFold::Ascii, ..uo_opc::package::OpenOptions::default() };
+        let pkg = uo_opc::Package::from_parts(parts.items, &uo_opc::Limits::DEFAULT, &opts);
+        return Book::from_package_with_rules(pkg, ReadLimits::default(), SheetRules::ts_strict()).unwrap();
+    }
+    Book::open_with_rules(raw, ReadLimits::default(), SheetRules::ts_strict()).unwrap()
+}
+
 fn run(cap_path: &Path, lines_dir: Option<PathBuf>) -> (Totals, String) {
     let cap: &'static Capture = Box::leak(Box::new(Capture::read(cap_path).unwrap()));
     let mut rep = Replay::new(cap);
     let mut t = Totals::default();
     let mut dump: Vec<(String, String)> = Vec::new();
-    let keys: Vec<String> =
-        cap.records().iter().map(|r| r.key.clone()).filter(|k| k.starts_with("gen/") || k.starts_with("samples/")).collect();
+    let keys: Vec<String> = cap
+        .records()
+        .iter()
+        .map(|r| r.key.clone())
+        .filter(|k| k.starts_with("gen/") || k.starts_with("samples/") || k.starts_with("xls/"))
+        .collect();
     for key in keys {
         if cap.get(&key, "open") != Some("ok") {
             continue;
@@ -200,7 +218,7 @@ fn run(cap_path: &Path, lines_dir: Option<PathBuf>) -> (Totals, String) {
         t.workbooks += 1;
         rep.skip(&key, "open");
         rep.skip(&key, "stacks");
-        let mut book = Book::open_with_rules(&raw, ReadLimits::default(), SheetRules::ts_strict()).unwrap();
+        let mut book = open_book(&raw);
         book.load_all().unwrap();
         let mut viewer = Viewer::new(&book, 1, CLOCK);
         viewer.set_rules(uo_dml_render::SlidesRules::ts_strict());
@@ -297,6 +315,26 @@ fn ci_viewport() {
     );
     assert_eq!(t.ops, t.equal, "op streams differ");
     assert!(t.workbooks >= 40);
+}
+
+/// SH6: the committed `.xls` workbooks (`js/capture-viewport.mjs --xls`), converted by `uo_xlsx::xls::convert` as `uo-xls.wasm`
+/// does, against the frozen element's view of its own conversion.
+/// Run: `cargo test -p uo-xlsx --features view,xls,facet --test viewport_parity ci_viewport_xls`.
+#[cfg(feature = "xls")]
+#[test]
+fn ci_viewport_xls() {
+    let cap = dir().join("sheet-viewport-xls.capture");
+    if !cap.exists() {
+        eprintln!("no sheet-viewport-xls.capture: run js/capture-viewport.mjs --xls");
+        return;
+    }
+    let (t, msg) = run(&cap, std::env::var_os("UO_VP_LINES").map(PathBuf::from));
+    eprintln!(
+        "viewport (.xls): {} workbooks, {} streams ({} accepted as odd-ref), {} ops compared, {} equal; {msg}",
+        t.workbooks, t.streams, t.odd, t.ops, t.equal
+    );
+    assert_eq!(t.ops, t.equal, "op streams differ");
+    assert!(t.workbooks >= 14);
 }
 
 /// A local capture (`UO_VP_CAPTURE=<file>`, e.g. `core/target/sheet-cap/viewport-big.capture`).

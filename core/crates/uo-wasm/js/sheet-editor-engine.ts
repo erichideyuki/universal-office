@@ -7,6 +7,7 @@ import { bindSheetEditor, SheetEditError } from './sheet-editor.mjs';
 import { decodeSlidesList, newTables } from './gen/slides.ts';
 import type { Tables } from './gen/slides.ts';
 import { SlidesPainter } from './paint-slides.ts';
+import { instantiateSheetWasm } from './sheet-engine.ts';
 
 export { SheetEditError };
 
@@ -38,13 +39,6 @@ export interface SheetEditState {
 
 interface FontDesc { sizePt: number; zoom: number; ppem: number; bold: boolean; italic: boolean; name: string; alt: string | null; metric: string }
 
-async function fetchBytes(src: Bytes): Promise<Uint8Array | ArrayBuffer> {
-  const s = await src;
-  if (typeof s === 'string' || s instanceof URL) return new Uint8Array(await (await fetch(s)).arrayBuffer());
-  if (typeof Response !== 'undefined' && s instanceof Response) return new Uint8Array(await s.arrayBuffer());
-  return s as Uint8Array | ArrayBuffer;
-}
-
 type Ue = ReturnType<typeof bindSheetEditor>;
 let current: Ue | null = null;
 let loading: Promise<Ue> | null = null;
@@ -56,7 +50,8 @@ export function loadSheetEditorModule(opts: LoadSheetEditorOptions): Promise<She
   if (current) return Promise.resolve(new SheetEditorModule(current));
   loading ??= (async () => {
     if (opts.wasm === undefined) throw new Error('loadSheetEditorModule: no wasm source');
-    const { instance } = await WebAssembly.instantiate((await fetchBytes(opts.wasm)) as BufferSource, {});
+    // the same instance as the calc viewer's when both come from one URL (SH3: the editor module is the component's calc module)
+    const instance = await instantiateSheetWasm(opts.wasm);
     current = bindSheetEditor(instance.exports);
     return current;
   })().catch((e) => { loading = null; throw e; });

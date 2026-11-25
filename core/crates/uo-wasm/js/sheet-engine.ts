@@ -1,21 +1,37 @@
-// The JS side of `<universal-sheet engine="rust">` (read path, frontiers C4 and C4b; record core/docs/modules/uo-xlsx.md "C4 — as built"
-// and "C4b — as built"): the module loader (`uo-sheet.wasm`, once per page; `uo-sheet-calc.wasm`, the same viewer with the calc
-// engine, loaded only for a workbook whose open-recalc plan is not `none`), the workbook handle (`SheetBook`) and the painter that
-// replays a viewport message (Slides list stream with `SheetFont`/`GlyphRun` and the drawings' items) on the element's canvas.
+// The JS side of `<universal-sheet engine="rust">` (read path, frontiers C4 and C4b; records core/docs/modules/uo-xlsx.md "C4 — as
+// built", "C4b — as built" and "SH3/SH6 — as built"): the module loaders, the routing of a workbook to the module that can show its
+// first frame (SH3), the `.xls` converter (SH6), the workbook handle (`SheetBook`) and the painter that replays a viewport message
+// (Slides list stream with `SheetFont`/`GlyphRun` and the drawings' items) on the element's canvas.
+//
+// SH3 (decision of the maintainer, measured in the record): with automatic calculation Excel never shows a file's cached values, so
+// no frame of a workbook whose open-recalc changes them is painted before the recalculation. `uo-sheet.wasm` (the viewer, no calc)
+// opens the workbooks that need none; the others open in a module with the calc (`calcWasm`: the editor module
+// `uo-sheet-editor.wasm` in the component, which is downloaded for editing anyway), whose open applies the recalculation. A cheap
+// probe of `xl/workbook.xml` (`probeRecalc`) picks the module before either is downloaded; the viewer's exact plan
+// (`needsCalc`) catches what the probe cannot see. `calcMode="manual"` is the plan `none`: the file's values, as Excel.
 // Typed for the component by the ambient `sheet/packages/sheet/src/sheet-engine.d.ts` (alias `@universal-office/sheet-engine`).
 // Erasable TypeScript only.
-import { bindSheet, SheetError } from './sheet.mjs';
+import { bindSheet, bindSheetXls, isCompoundFile, xlsReserveBytes, SheetError } from './sheet.mjs';
 import { decodeSlidesList, newTables } from './gen/slides.ts';
 import type { Tables } from './gen/slides.ts';
 import { SlidesPainter } from './paint-slides.ts';
 import type { PaintImage } from './paint-slides.ts';
 
-export { SheetError };
+export { SheetError, isCompoundFile };
 
 type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 
-/** `wasm`: `uo-sheet.wasm`; `calcWasm`: `uo-sheet-calc.wasm` (the same viewer with the calc; absent = the values of the file). */
-export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes }
+/**
+ * How a workbook that needs the recalculation reaches a module with the calc (record "SH3/SH6 — as built", the options measured):
+ * `probe` (default, option c) reads `xl/workbook.xml` (and the head of the sheets) before any module and opens such a workbook only
+ * in the calc module; `viewer-first` (option a) opens in the viewer and moves on its exact plan; `prefetch` (option a, speculative)
+ * is `viewer-first` with the calc module fetched from the start; `calc-only` (option b) opens every workbook in the calc module.
+ */
+export type SheetRoute = 'probe' | 'viewer-first' | 'prefetch' | 'calc-only';
+
+/** `wasm`: `uo-sheet.wasm`; `calcWasm`: a module with the calc (`uo-sheet-editor.wasm`, or a `sheet-calc` build); `xlsWasm`:
+ * `uo-xls.wasm` (the `.xls` converter, loaded on the first `.xls`); `route`: see `SheetRoute`. */
+export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes; xlsWasm?: Bytes; route?: SheetRoute }
 
 /** What the host (the component) gives the painter and the measurement loop. */
 export interface SheetHost {
@@ -28,7 +44,7 @@ export interface SheetHost {
   /** the family whose GDI widths a font name takes: the name, or `arial` when the browser fell back to the default substitute (the
    * TS `cellFont`); default: the name */
   metricFamily?(name: string): string;
-  /** something the frame needed arrived (a decoded picture, the calc module): paint again */
+  /** something the frame needed arrived (a decoded picture): paint again */
   invalidate?(): void;
 }
 
@@ -47,52 +63,317 @@ type Req =
 /** The face tag of the charts (uo-xlsx `CHART_FACE_TAG`): their stack is `paintChart`'s, not the shapes'. */
 const CHART_TAG = '\u0001';
 
-async function fetchBytes(src: Bytes): Promise<Uint8Array | ArrayBuffer> {
+// ───────────────────────────── modules ─────────────────────────────
+
+/** The compiled modules by URL (shared with `sheet-editor-engine.ts`: the editor module is the calc module of the component, one
+ * download and one compilation serve both); the streaming compile when the server says `application/wasm`. */
+const compiled = new Map<string, Promise<WebAssembly.Module>>();
+/** The instances by URL (the editor session and the calc viewer of the same module share one instance and its memory). */
+const instances = new Map<string, Promise<WebAssembly.Instance>>();
+
+async function compileOf(src: Bytes, signal?: AbortSignal): Promise<WebAssembly.Module> {
   const s = await src;
-  if (typeof s === 'string' || s instanceof URL) return new Uint8Array(await (await fetch(s)).arrayBuffer());
-  if (typeof Response !== 'undefined' && s instanceof Response) return new Uint8Array(await s.arrayBuffer());
-  return s;
+  if (typeof s === 'string' || s instanceof URL || (typeof Response !== 'undefined' && s instanceof Response)) {
+    const res = typeof s === 'string' || s instanceof URL ? await fetch(s, signal ? { signal } : {}) : s;
+    if (!res.ok) throw new Error(`${res.url || 'wasm'}: HTTP ${res.status}`);
+    const type = (res.headers.get('content-type') ?? '').split(';')[0]!.trim();
+    if (typeof WebAssembly.compileStreaming === 'function' && type === 'application/wasm') return WebAssembly.compileStreaming(res);
+    return WebAssembly.compile(await res.arrayBuffer());
+  }
+  return WebAssembly.compile(s as BufferSource);
+}
+
+const keyOf = (src: Bytes): string | null => (typeof src === 'string' ? src : src instanceof URL ? src.href : null);
+
+/** The compiled module of `src` (cached by URL; a failure is forgotten so a later call retries). */
+export function compileSheetWasm(src: Bytes, signal?: AbortSignal): Promise<WebAssembly.Module> {
+  const key = keyOf(src);
+  if (key === null) return compileOf(src);
+  let p = compiled.get(key);
+  if (!p) {
+    const q = compileOf(src, signal);
+    p = q;
+    compiled.set(key, q);
+    q.catch(() => { if (compiled.get(key) === q) compiled.delete(key); });
+  }
+  return p;
+}
+
+/** One instance of `src` per page (cached by URL): the viewer, the calc viewer and the editor bind to it. */
+export function instantiateSheetWasm(src: Bytes, signal?: AbortSignal): Promise<WebAssembly.Instance> {
+  const make = async (): Promise<WebAssembly.Instance> => WebAssembly.instantiate(await compileSheetWasm(src, signal), {});
+  const key = keyOf(src);
+  if (key === null) return make();
+  let p = instances.get(key);
+  if (!p) {
+    const q = make();
+    p = q;
+    instances.set(key, q);
+    q.catch(() => { if (instances.get(key) === q) instances.delete(key); });
+  }
+  return p;
 }
 
 type Uo = ReturnType<typeof bindSheet>;
-let current: Uo | null = null;
-let loading: Promise<Uo> | null = null;
+let viewerSource: Bytes | undefined;
 let calcSource: Bytes | undefined;
+let xlsSource: Bytes | undefined;
+let defaultRoute: SheetRoute = 'probe';
+let viewer: Uo | null = null;
+let viewerLoading: Promise<Uo> | null = null;
 let calc: Uo | null = null;
-let calcLoading: Promise<Uo | null> | null = null;
+let calcLoading: Promise<Uo> | null = null;
 
-async function instantiate(src: Bytes): Promise<Uo> {
-  const { instance } = await WebAssembly.instantiate((await fetchBytes(src)) as BufferSource, {});
-  return bindSheet(instance.exports);
-}
-
-/** Loads (once per page) the Sheet module; the calc module is only remembered (loaded on first need). */
-export function loadSheetModule(opts: LoadSheetOptions): Promise<SheetModule> {
+function remember(opts: LoadSheetOptions): void {
+  if (opts.wasm !== undefined) viewerSource ??= opts.wasm;
   if (opts.calcWasm !== undefined) calcSource ??= opts.calcWasm;
-  if (current) return Promise.resolve(new SheetModule(current));
-  loading ??= (async () => {
-    if (opts.wasm === undefined) throw new Error('loadSheetModule: no wasm source');
-    current = await instantiate(opts.wasm);
-    return current;
-  })().catch((e) => { loading = null; throw e; });
-  return loading.then((u) => new SheetModule(u));
+  if (opts.xlsWasm !== undefined) xlsSource ??= opts.xlsWasm;
 }
 
-/** The calc module (`uo-sheet-calc.wasm`), loaded once on first need; null without a source or when it fails to load. */
-function calcModule(): Promise<Uo | null> {
+/** The viewer module (`uo-sheet.wasm`), instantiated once. */
+function viewerModule(signal?: AbortSignal): Promise<Uo> {
+  if (viewer) return Promise.resolve(viewer);
+  if (viewerSource === undefined) return Promise.reject(new SheetError(14, 'viewer module', 'no wasm source'));
+  viewerLoading ??= instantiateSheetWasm(viewerSource, signal).then((i) => (viewer = bindSheet(i.exports))).catch((e) => { viewerLoading = null; throw e; });
+  return viewerLoading;
+}
+
+/** The module with the calc (`calcWasm`), instantiated once; rejects without a source or when it is not a calc build. */
+function calcModule(): Promise<Uo> {
   if (calc) return Promise.resolve(calc);
-  if (calcSource === undefined) return Promise.resolve(null);
-  calcLoading ??= instantiate(calcSource).then((u) => (calc = u)).catch(() => null);
+  if (calcSource === undefined) return Promise.reject(new SheetError(14, 'calc module', 'no calc module configured'));
+  calcLoading ??= instantiateSheetWasm(calcSource).then((i) => {
+    const u = bindSheet(i.exports);
+    if (!u.hasCalc()) throw new SheetError(14, 'calc module', 'the module has no calc (build it with sheet-calc or sheet-edit)');
+    return (calc = u);
+  }).catch((e) => { calcLoading = null; throw e; });
   return calcLoading;
 }
 
-/** The module when it is already instantiated (the workbook then opens synchronously), else null. */
-export function currentSheetModule(): SheetModule | null { return current ? new SheetModule(current) : null; }
+/** Loads (once per page) the viewer module and remembers the other sources (the calc and `.xls` modules load on first need). */
+export function loadSheetModule(opts: LoadSheetOptions): Promise<SheetModule> {
+  remember(opts);
+  // the page's default route (a call of `openSheetWorkbook` with its own `route` uses it once)
+  if (opts.route !== undefined) defaultRoute = opts.route;
+  if (viewer) return Promise.resolve(new SheetModule(viewer));
+  return viewerModule().then((u) => new SheetModule(u));
+}
+
+/** The viewer module when it is already instantiated, else null. */
+export function currentSheetModule(): SheetModule | null { return viewer ? new SheetModule(viewer) : null; }
 
 export class SheetModule {
   #uo: Uo;
   constructor(uo: Uo) { this.#uo = uo; }
+  /** Opens an `.xlsx` in THIS module as it is: in the viewer module a workbook that needs the recalculation shows the file's values
+   * (the parity harnesses; the component opens through `openSheetWorkbook`). */
   open(bytes: Uint8Array): SheetBook { return new SheetBook(this.#uo, bytes); }
+}
+
+// ───────────────────────────── SH3: the probe ─────────────────────────────
+
+/** What `probeRecalc` read: `calc` = open in the calc module; `viewer` = the viewer's exact plan decides; `unknown` = no answer. */
+export type ProbeResult = 'calc' | 'viewer' | 'unknown';
+
+/** The head of each sheet read for a formula (`<f>`): Excel and the other writers write the cells row by row. */
+const SNIFF_BYTES = 256 << 10;
+
+interface ZipEntry { name: string; method: number; csize: number; offset: number }
+
+function zipEntries(b: Uint8Array): ZipEntry[] | null {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  let eocd = -1;
+  for (let i = b.length - 22; i >= Math.max(0, b.length - 22 - 65535); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) return null;
+  const n = dv.getUint16(eocd + 10, true);
+  let at = dv.getUint32(eocd + 16, true);
+  if (n === 0xffff || at === 0xffffffff) return null; // zip64: the viewer's plan decides
+  const out: ZipEntry[] = [];
+  const dec = new TextDecoder();
+  for (let k = 0; k < n; k++) {
+    if (at + 46 > b.length || dv.getUint32(at, true) !== 0x02014b50) return null;
+    const method = dv.getUint16(at + 10, true), csize = dv.getUint32(at + 20, true);
+    const nl = dv.getUint16(at + 28, true), xl = dv.getUint16(at + 30, true), cl = dv.getUint16(at + 32, true);
+    const offset = dv.getUint32(at + 42, true);
+    out.push({ name: dec.decode(b.subarray(at + 46, at + 46 + nl)), method, csize, offset });
+    at += 46 + nl + xl + cl;
+  }
+  return out;
+}
+
+function concat(parts: Uint8Array[], max: number): Uint8Array {
+  const n = Math.min(max, parts.reduce((s, p) => s + p.length, 0));
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) {
+    if (o >= n) break;
+    out.set(p.subarray(0, n - o), o);
+    o += p.length;
+  }
+  return out;
+}
+
+/** The first `max` bytes of an entry (stored or deflated); null when they cannot be read here. */
+async function entryHead(b: Uint8Array, e: ZipEntry, max: number): Promise<Uint8Array | null> {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  if (e.offset + 30 > b.length || dv.getUint32(e.offset, true) !== 0x04034b50) return null;
+  const start = e.offset + 30 + dv.getUint16(e.offset + 26, true) + dv.getUint16(e.offset + 28, true);
+  const data = b.subarray(start, Math.min(b.length, start + e.csize));
+  if (e.method === 0) return data.subarray(0, max);
+  if (e.method !== 8 || typeof DecompressionStream !== 'function') return null;
+  const reader = new Blob([data as unknown as BlobPart]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const parts: Uint8Array[] = [];
+  let got = 0;
+  try {
+    while (got < max) {
+      const { value, done } = await reader.read();
+      if (done || !value) break;
+      parts.push(value);
+      got += value.length;
+    }
+  } catch {
+    if (!got) return null;
+  } finally {
+    reader.cancel().catch(() => {});
+  }
+  return concat(parts, max);
+}
+
+const decoder = new TextDecoder();
+const tagRe = (name: string): RegExp => new RegExp(`<(?:[A-Za-z_][\\w.-]*:)?${name}\\b[^>]*>`);
+const attrOf = (tag: string | null, a: string): string | null => {
+  const m = tag?.match(new RegExp(`\\s${a}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`));
+  return m ? (m[1] ?? m[2] ?? null) : null;
+};
+const FORMULA = /<(?:[A-Za-z_][\w.-]*:)?f[\s>/]/;
+
+/**
+ * Decides, before any module is downloaded, whether a workbook surely needs the calc: the flags of `<calcPr>`/`<fileVersion>` in
+ * `xl/workbook.xml` give the full recalculation of `shouldRecalcOnOpen` (manual → none; `fullCalcOnLoad`, `forceFullCalc`, not
+ * saved by Excel, no or an old `calcId` → full), and a formula in the head of a sheet says it changes something. Everything else is
+ * `viewer` (Excel's current files: the partial plan needs the cells, which the viewer reads) or `unknown` (no
+ * `DecompressionStream`, Safari before 16.4; a zip64 or unusual package): the viewer's exact plan decides then.
+ */
+export async function probeRecalc(bytes: Uint8Array): Promise<ProbeResult> {
+  try {
+    const entries = zipEntries(bytes);
+    const wb = entries?.find((e) => e.name.toLowerCase() === 'xl/workbook.xml');
+    if (!entries || !wb) return 'unknown';
+    const head = await entryHead(bytes, wb, 1 << 20);
+    if (!head) return 'unknown';
+    const xml = decoder.decode(head);
+    const cp = xml.match(tagRe('calcPr'))?.[0] ?? null;
+    if (attrOf(cp, 'calcMode') === 'manual') return 'viewer';
+    const on = (v: string | null): boolean => v === '1' || v === 'true';
+    const id = Number(attrOf(cp, 'calcId') ?? NaN);
+    const appName = attrOf(xml.match(tagRe('fileVersion'))?.[0] ?? null, 'appName');
+    const full = cp === null || on(attrOf(cp, 'fullCalcOnLoad')) || on(attrOf(cp, 'forceFullCalc')) || appName !== 'xl' || !(id >= 191028);
+    if (!full) return 'viewer';
+    for (const e of entries) {
+      if (!/^xl\/worksheets\/[^/]+\.xml$/i.test(e.name)) continue;
+      const h = await entryHead(bytes, e, SNIFF_BYTES);
+      if (!h) return 'unknown';
+      if (FORMULA.test(decoder.decode(h))) return 'calc';
+    }
+    return 'viewer';
+  } catch {
+    return 'unknown';
+  }
+}
+
+// ───────────────────────────── SH6: `.xls` ─────────────────────────────
+
+type XlsConverter = ReturnType<typeof bindSheetXls>;
+let xlsCompiled: Promise<WebAssembly.Module> | null = null;
+
+/**
+ * `.xls` → `.xlsx` bytes with the converter module (`uo-xls.wasm`, compiled once): each conversion runs in a FRESH instance that is
+ * dropped afterwards, so the heap of a large conversion (several times the input) is not kept by the page. A trap retries on a fresh
+ * instance with a larger reserve, twice (iOS 15.4, as the `.ppt` converter). Throws `SheetError` (3 not a workbook, 4
+ * password-protected, 7 a bound, 14 no converter configured).
+ */
+export async function convertXls(bytes: Uint8Array, opts: LoadSheetOptions = {}): Promise<Uint8Array> {
+  remember(opts);
+  if (xlsSource === undefined) throw new SheetError(14, 'xls', 'no .xls converter module configured');
+  const src = xlsSource;
+  xlsCompiled ??= compileSheetWasm(src).catch((e) => { xlsCompiled = null; throw e; });
+  const module = await xlsCompiled;
+  let scale = 1;
+  for (let attempt = 0; ; attempt++) {
+    const conv: XlsConverter = bindSheetXls((await WebAssembly.instantiate(module, {})).exports);
+    try {
+      return conv.convert(bytes, { reserveScale: scale });
+    } catch (e) {
+      if (!(e instanceof WebAssembly.RuntimeError) || attempt >= 2) throw e;
+      scale = Math.max(scale * 4, (2 * conv.memoryBytes()) / xlsReserveBytes(bytes.length));
+    }
+  }
+}
+
+// ───────────────────────────── opening ─────────────────────────────
+
+/** How the last `openSheetWorkbook` went (the SH3 measurements): the route, the probe, the module used, timings (ms). */
+export interface OpenTrace { route: SheetRoute; probe: ProbeResult | null; module: 'viewer' | 'calc'; viewerOpened: boolean; probeMs: number; xlsMs: number }
+let lastTrace: OpenTrace | null = null;
+/** The trace of the last `openSheetWorkbook` (null before the first). */
+export function lastOpenTrace(): OpenTrace | null { return lastTrace; }
+
+/**
+ * Opens a workbook (`.xlsx`, or `.xls` through the converter module) in the module that can paint its first frame: the returned
+ * book never shows the file's values when the open-recalc would change them (SH3). Rejects (`SheetError`) when the workbook cannot be
+ * read, the `.xls` cannot be converted, or it needs the calc and the calc module cannot be loaded: the caller falls back (the
+ * component's TS engine). `opts` as `loadSheetModule` (sources remembered for the page).
+ */
+export async function openSheetWorkbook(input: Uint8Array, opts: LoadSheetOptions = {}): Promise<SheetBook> {
+  remember(opts);
+  const route = opts.route ?? defaultRoute;
+  const trace: OpenTrace = { route, probe: null, module: 'viewer', viewerOpened: false, probeMs: 0, xlsMs: 0 };
+  lastTrace = trace;
+  let bytes = input;
+  if (isCompoundFile(bytes)) {
+    const t = performance.now();
+    bytes = await convertXls(bytes);
+    trace.xlsMs = performance.now() - t;
+  }
+  if (route === 'prefetch') calcModule().catch(() => {});
+  const inCalc = async (): Promise<SheetBook> => {
+    const c = await calcModule();
+    trace.module = 'calc';
+    return new SheetBook(c, bytes);
+  };
+  // the calc module is already here (an earlier workbook, the editor): one open there, recalculated when needed
+  if (calc || route === 'calc-only') return inCalc();
+  if (route === 'probe') {
+    // the viewer's download starts with the probe (most workbooks need it) and is cancelled when the probe says `calc`: the probe
+    // costs the no-recalc path nothing, and a recalc workbook only the bytes of the viewer received while it ran
+    const ctl = !viewer && viewerSource !== undefined && typeof AbortController === 'function' ? new AbortController() : null;
+    if (ctl) viewerModule(ctl.signal).catch(() => {});
+    const t = performance.now();
+    trace.probe = await probeRecalc(bytes);
+    trace.probeMs = performance.now() - t;
+    if (trace.probe === 'calc') {
+      if (!viewer) ctl?.abort();
+      return inCalc();
+    }
+  }
+  const v = await viewerModule();
+  if (calc) return inCalc();
+  const book = new SheetBook(v, bytes);
+  trace.viewerOpened = true;
+  let needs: boolean;
+  try {
+    // the first sheet alone when it cannot change (the other sheets are read when they are shown); else the exact plan
+    const sheets = book.sheets();
+    const first = Math.max(0, sheets.findIndex((s) => s.active && s.kind === 'sheet'));
+    needs = !book.sheetFinal(first) && book.needsCalc();
+  } catch (e) {
+    book.free();
+    throw e;
+  }
+  if (!needs) return book;
+  // the viewer's exact plan: the recalculation changes what the file shows; the viewer's book is never painted
+  book.free();
+  return inCalc();
 }
 
 type Book = ReturnType<Uo['open']>;
@@ -109,33 +390,27 @@ export class SheetBook {
   #decoding = new Set<number>();
   #blobs = new Map<string, ImageBitmap | null>();
 
+  /** Opened in a module with the calc (its open applied the open-recalc of the file). */
+  readonly calc: boolean;
+
   constructor(uo: Uo, bytes: Uint8Array) {
     this.#b = uo.open(bytes);
-    // the open-recalc needs the calc: the workbook moves to the calc module once it is here (the file's values are shown meanwhile)
-    if (!uo.hasCalc() && this.#b.recalcPlan() !== 'none') {
-      const copy = bytes.slice();
-      void calcModule().then((c) => {
-        if (!c || this.#b.freed) return;
-        let nb: Book;
-        try { nb = c.open(copy); } catch { return; }
-        this.#b.free();
-        this.#b = nb;
-        this.#tables = newTables();
-        this.#painter = null;
-        this.#images.clear();
-        this.#sizes.clear();
-        this.#metricsSet = false;
-        const a = this.#active;
-        this.#active = -1;
-        if (a >= 0 && this.#host) { try { this.activate(a, this.#host); } catch { /* the next paint activates */ } }
-        this.#host?.invalidate?.();
-      });
-    }
+    this.calc = uo.hasCalc();
   }
   get freed(): boolean { return this.#b.freed; }
   free(): void { this.#b.free(); }
   sheets(): { name: string; kind: 'sheet' | 'chart' | 'none'; state: number; active: boolean }[] { return this.#b.sheets(); }
   recalcPlan(): 'none' | 'partial' | 'full' { return this.#b.recalcPlan(); }
+  /** The recalculation can change what the file shows (a module with the calc must open it: `openSheetWorkbook` does). */
+  needsCalc(): boolean {
+    const n = this.#b.needsCalc();
+    if (!n) this.#allFinal = true;
+    return n;
+  }
+  /** Sheet `index` shows its final values without the calc, reading only that sheet. */
+  sheetFinal(index: number): boolean { return this.#b.sheetFinal(index); }
+  /** The exact plan said none (every sheet read): every sheet of this book is final. */
+  #allFinal = false;
   extent(): { width: number; height: number } | null { return this.#b.extent(); }
   linkAt(sheet: number, col: number, row: number): string | null { return this.#b.linkAt(sheet, col, row); }
   setAccent(css: string): void { this.#b.setAccent(css); }
@@ -256,7 +531,16 @@ export class SheetBook {
 
   #metricsSet = false;
 
+  /**
+   * Makes sheet `index` the active one. In the viewer module a sheet that could change with the recalculation is refused (SH3:
+   * `SheetError` 15, nothing painted): the workbook must be reopened in the calc module (`openSheetWorkbook(bytes, { route:
+   * 'calc-only' })`), as the component does.
+   */
   activate(index: number, host: SheetHost): void {
+    if (!this.calc && !this.#allFinal && !this.#b.sheetFinal(index)) {
+      if (this.#b.needsCalc()) throw new SheetError(15, 'activate', 'the sheet needs the calc module');
+      this.#allFinal = true;
+    }
     this.#host = host;
     if (!this.#metricsSet && host.metricFamily) {
       this.#metricsSet = true;

@@ -1,0 +1,19 @@
+sheet/samples/giant-1m.xlsx: open 195.1 ms; live after open 7.0 MiB; edit p50/p95 ms: chain head 0.003/0.004, isolated 0.003/0.003, formula 0.006/0.136
+  paste 100x100: 37.7 ms (undo 14.2, redo 17.2); peak above start 3.7 MiB; history 1.2 MiB
+  fill down 10000: 29.8 ms (undo 20.1, redo 20.2); peak above start 1.5 MiB; history 2.5 MiB
+  replaceAll (no hit, every cell scanned): 704.6 ms (undo 19.3, redo 20.0); peak above start 8.0 MiB; history 2.5 MiB
+  save after the edits: 146.6 ms, 2916197 bytes
+  live after drop and the format cache cleared: 4737 B
+sheet/samples/giant-200k.xlsx: open 56.7 ms; live after open 3.0 MiB; edit p50/p95 ms: chain head 0.003/0.016, isolated 0.003/0.009, formula 0.006/0.038
+  paste 100x100: 36.8 ms (undo 12.6, redo 15.2); peak above start 3.7 MiB; history 1.2 MiB
+  fill down 10000: 25.1 ms (undo 13.8, redo 15.0); peak above start 1.4 MiB; history 2.4 MiB
+  replaceAll (no hit, every cell scanned): 139.2 ms (undo 13.8, redo 14.7); peak above start 2.0 MiB; history 2.4 MiB
+  save after the edits: 45.2 ms, 844444 bytes
+  live after drop and the format cache cleared: 480 B
+core/target/sheet-cap/bench/calc-heavy-20000.xlsx: open 451.8 ms; live after open 10.0 MiB; edit p50/p95 ms: chain head 9.492/13.651, isolated 0.019/0.037, formula 0.024/0.347
+  paste 30x30: 4.2 ms (undo 1.6, redo 3.1); peak above start 1.4 MiB; history 0.1 MiB
+  fill down B1:B21 (dependents): 267.6 ms (undo 257.2, redo 252.0); peak above start 2.4 MiB; history 0.1 MiB
+  fill down AA1:AA1000 (isolated): 3.2 ms (undo 2.8, redo 2.9); peak above start 0.1 MiB; history 0.2 MiB
+  replaceAll (no hit, every cell scanned): 116.9 ms (undo 2.9, redo 2.9); peak above start 2.0 MiB; history 0.2 MiB
+  save after the edits: 77.7 ms, 1182939 bytes
+  live after drop and the format cache cleared: 4760 B

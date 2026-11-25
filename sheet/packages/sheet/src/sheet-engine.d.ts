@@ -4,14 +4,20 @@
 declare module '@universal-office/sheet-engine' {
   type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 
-  /** The error of an export (`status`: 3 unreadable workbook, 5 argument, 6 no such sheet, 12 measurements that do not settle). */
+  /** The error of an export (`status`: 3 unreadable workbook, 4 password-protected `.xls`, 5 argument, 6 no such sheet, 7 a bound of
+   * the `.xls` conversion, 12 measurements that do not settle, 14 a module is not available, 15 a sheet the viewer module cannot show recalculated: reopen
+   * with `route: 'calc-only'`). */
   export class SheetError extends Error {
     readonly status: number;
     readonly detail: string;
   }
 
-  /** `wasm`: `uo-sheet.wasm`; `calcWasm`: `uo-sheet-calc.wasm`, loaded for a workbook whose open-recalc plan is not `none` (C4b). */
-  export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes }
+  /** How a workbook that needs the recalculation reaches the calc module (record uo-xlsx.md "SH3/SH6 — as built"). */
+  export type SheetRoute = 'probe' | 'viewer-first' | 'prefetch' | 'calc-only';
+
+  /** `wasm`: `uo-sheet.wasm`; `calcWasm`: a module with the calc (`uo-sheet-editor.wasm`), which opens the workbooks whose
+   * open-recalc changes what they show (SH3); `xlsWasm`: `uo-xls.wasm`, the `.xls` converter (SH6); `route`: default `probe`. */
+  export interface LoadSheetOptions { wasm?: Bytes; calcWasm?: Bytes; xlsWasm?: Bytes; route?: SheetRoute }
 
   export interface SheetHost {
     /** the CSS font stack of a cell family (`name` or `name|altName`) */
@@ -36,6 +42,11 @@ declare module '@universal-office/sheet-engine' {
 
   export class SheetBook {
     readonly freed: boolean;
+    /** opened in a module with the calc (its open applied the open-recalc) */
+    readonly calc: boolean;
+    needsCalc(): boolean;
+    /** sheet `index` shows its final values without the calc (reads only that sheet) */
+    sheetFinal(index: number): boolean;
     free(): void;
     sheets(): { name: string; kind: 'sheet' | 'chart' | 'none'; state: number; active: boolean }[];
     recalcPlan(): 'none' | 'partial' | 'full';
@@ -50,6 +61,13 @@ declare module '@universal-office/sheet-engine' {
   export class SheetModule { open(bytes: Uint8Array): SheetBook }
   export function loadSheetModule(opts: LoadSheetOptions): Promise<SheetModule>;
   export function currentSheetModule(): SheetModule | null;
+  /** Opens a workbook (`.xlsx` or `.xls`) in the module whose first frame is correct (never the file's values when the open
+   * recalculates, SH3); rejects when it cannot (the component's TS engine takes over). */
+  export function openSheetWorkbook(bytes: Uint8Array, opts?: LoadSheetOptions): Promise<SheetBook>;
+  /** `.xls` → `.xlsx` bytes through `uo-xls.wasm` (SH6). */
+  export function convertXls(bytes: Uint8Array, opts?: LoadSheetOptions): Promise<Uint8Array>;
+  /** A Compound File (`.xls`). */
+  export function isCompoundFile(bytes: Uint8Array): boolean;
 }
 
 // The EDITOR side (frontier C5b: core/crates/uo-wasm/js/sheet-editor-engine.ts, alias `@universal-office/sheet-editor-engine`):

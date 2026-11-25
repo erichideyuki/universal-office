@@ -98,8 +98,10 @@ pub unsafe extern "C" fn uo_sheet_open(ptr: *mut u8, len: usize, year: f64, mont
 /// `none`). The clock is the host's local now; `RAND` draws from a generator seeded by it (declared: values differ from V8's).
 #[cfg(feature = "sheet-calc")]
 fn open_recalc(book: &mut Book, year: f64, month: f64, day: f64, seconds: f64) -> Result<(), ()> {
+    book.load_all().map_err(|_| ())?;
     let plan = uo_xlsx::engine::open_recalc_plan(book);
-    if plan.mode == uo_calc::open_recalc::OpenRecalcMode::None {
+    // SH3: a plan over a workbook without a formula calculates nothing (giant data exports without `calcPr`): no engine
+    if plan.mode == uo_calc::open_recalc::OpenRecalcMode::None || !has_formula_cells(&book.store) {
         return Ok(());
     }
     let now = uo_calc::dates::ymd_to_serial(year, month, day, false) + seconds / 86_400.0;
@@ -470,8 +472,11 @@ fn ref_covers(r: &str, col: u32, row: u32) -> bool {
     col >= a.0.min(b.0) && col <= a.0.max(b.0) && row >= a.1.min(b.1) && row <= a.1.max(b.1)
 }
 
-/// The open-recalc plan of the workbook: `mode u8` (0 none, 1 partial, 2 full). The engine that applies it is the editor
-/// module's (open item C4-6: `uo-sheet.wasm` shows the file's values until then).
+/// The open-recalc plan of the workbook: `mode u8` (0 none, 1 partial, 2 full), then `calc u8`: 1 when the recalculation
+/// can change what the file shows (the plan is not `none` and a formula exists), i.e. a module with the calc must open the
+/// workbook before its first frame (SH3: with automatic calculation Excel never shows the file's values; `calcMode="manual"`
+/// is the plan `none`). Every sheet is loaded first (the partial plan reads every formula, as `loadXlsx` reads every sheet).
+/// Status 3 when a sheet cannot be read.
 ///
 /// # Safety
 /// `h` must be null or a live handle.
@@ -479,7 +484,22 @@ fn ref_covers(r: &str, col: u32, row: u32) -> bool {
 pub unsafe extern "C" fn uo_sheet_recalc_plan(h: *mut UoSheet) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
-    let cp = &s.book.workbook.calc_pr;
+    if s.book.load_all().is_err() {
+        return buf(OPEN, Vec::new());
+    }
+    let plan = plan_of(&s.book);
+    let mode = match plan.mode {
+        uo_calc::open_recalc::OpenRecalcMode::None => 0,
+        uo_calc::open_recalc::OpenRecalcMode::Partial => 1,
+        uo_calc::open_recalc::OpenRecalcMode::Full => 2,
+    };
+    buf(OK, vec![mode, u8::from(mode != 0 && has_formula_cells(&s.book.store))])
+}
+
+/// `shouldRecalcOnOpen` over the sheets loaded so far (the viewer has no `uo_xlsx::engine`: the same flags as
+/// `engine::open_recalc_plan`).
+fn plan_of(book: &Book) -> uo_calc::open_recalc::OpenRecalcPlan {
+    let cp = &book.workbook.calc_pr;
     let flags = uo_calc::open_recalc::CalcPrFlags {
         calc_id: cp.as_ref().and_then(|c| c.calc_id),
         manual: cp.as_ref().is_some_and(|c| c.calc_mode.as_deref() == Some("manual")),
@@ -487,16 +507,87 @@ pub unsafe extern "C" fn uo_sheet_recalc_plan(h: *mut UoSheet) -> *mut UoBuf {
         force_full_calc: cp.as_ref().is_some_and(|c| c.force_full_calc),
     };
     let wb = uo_calc::open_recalc::OpenRecalcWorkbook {
-        app_name_xl: s.book.workbook.app_name.as_deref() == Some("xl"),
+        app_name_xl: book.workbook.app_name.as_deref() == Some("xl"),
         calc_pr: cp.as_ref().map(|_| flags),
     };
-    let plan = uo_calc::open_recalc::should_recalc_on_open(&wb, &s.book.store);
-    let mode = match plan.mode {
-        uo_calc::open_recalc::OpenRecalcMode::None => 0,
-        uo_calc::open_recalc::OpenRecalcMode::Partial => 1,
-        uo_calc::open_recalc::OpenRecalcMode::Full => 2,
-    };
-    buf(OK, vec![mode])
+    uo_calc::open_recalc::should_recalc_on_open(&wb, &book.store)
+}
+
+/// Whether sheet `index` shows its final values without the calc, reading only that sheet (SH3: the first frame of a workbook
+/// whose other sheets were not read yet): `final u8` (1 yes, 0 the exact plan `uo_sheet_recalc_plan` must decide). Yes when
+/// the calculation is manual, when the sheet holds no formula, or when the plan over the sheets read so far has nothing on
+/// this sheet and none of its formulas can read another sheet (no `!`, `[`, `INDIRECT` or defined name in their text: then the
+/// recalculation of another sheet cannot reach it). Loads the sheet; status 3 when it cannot be read.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_sheet_final(h: *mut UoSheet, index: usize) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    if s.book.load_sheet(index).is_err() {
+        return buf(OPEN, Vec::new());
+    }
+    buf(OK, vec![u8::from(sheet_final(&s.book, index))])
+}
+
+fn sheet_final(book: &Book, index: usize) -> bool {
+    use uo_calc::open_recalc::{OpenRecalcMode, OpenRecalcReason};
+    let Some(sh) = book.store.sheets.get(index) else { return true };
+    let shadowed = sh.file_order.as_ref().map_or(&[][..], |fo| &fo.shadowed[..]);
+    let texts = sh
+        .formulas
+        .columns
+        .iter()
+        .flat_map(|c| c.ids.iter())
+        .filter_map(|&id| sh.formulas.by_id(id).and_then(|f| f.text.as_ref()))
+        .chain(shadowed.iter().filter_map(|(_, c)| c.f.as_ref()));
+    let has_formula = !sh.formulas.is_empty() || shadowed.iter().any(|(_, c)| c.f.is_some());
+    if !has_formula {
+        return true;
+    }
+    let plan = plan_of(book);
+    match plan.mode {
+        OpenRecalcMode::None if plan.reason == OpenRecalcReason::Manual => true,
+        OpenRecalcMode::Full => false,
+        OpenRecalcMode::Partial if plan.cells.iter().any(|&(s, _, _)| s.0 as usize == index) => false,
+        OpenRecalcMode::None | OpenRecalcMode::Partial => {
+            let names: Vec<Vec<u16>> =
+                book.workbook.defined_names.iter().map(|d| d.name.to_ascii_uppercase().encode_utf16().collect()).collect();
+            let mut texts = texts;
+            texts.all(|t| self_contained(t.as_js().units(), &names))
+        }
+    }
+}
+
+/// A formula text that cannot read another sheet: no `!` (a sheet or external reference), no `[` (a table or an external
+/// workbook), no `INDIRECT` and no defined name among its words (conservative: a string literal holding them counts too).
+fn self_contained(units: impl Iterator<Item = u16>, names: &[Vec<u16>]) -> bool {
+    let mut word: Vec<u16> = Vec::new();
+    let ends_word = |w: &[u16]| w == "INDIRECT".encode_utf16().collect::<Vec<u16>>().as_slice() || names.iter().any(|n| n.as_slice() == w);
+    for u in units.chain(std::iter::once(u16::from(b' '))) {
+        if u == u16::from(b'!') || u == u16::from(b'[') {
+            return false;
+        }
+        let ident = u8::try_from(u).is_ok_and(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'.' || b == b'\\') || u > 0x7f;
+        if ident {
+            word.push(u8::try_from(u).map_or(u, |b| u16::from(b.to_ascii_uppercase())));
+        } else if !word.is_empty() {
+            if ends_word(&word) {
+                return false;
+            }
+            word.clear();
+        }
+    }
+    true
+}
+
+/// Whether any sheet of the store holds a formula cell (a shadowed duplicate included, as the plan reads them).
+fn has_formula_cells(store: &uo_calc::store::Store) -> bool {
+    store
+        .sheets
+        .iter()
+        .any(|sh| !sh.formulas.is_empty() || sh.file_order.as_ref().is_some_and(|fo| fo.shadowed.iter().any(|(_, c)| c.f.is_some())))
 }
 
 /// Live bytes of the module's allocator (memory gates; the `count` feature; `global_stats().1`, the LIVE counter: C4 read the

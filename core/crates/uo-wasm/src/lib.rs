@@ -27,6 +27,9 @@ pub mod slides_ppt;
 // the Sheet editor (frontier C5b): src/sheet_edit.rs, the editing session with its own viewer
 #[cfg(feature = "sheet-edit")]
 pub mod sheet_edit;
+// the `.xls` converter of the Sheet (decision SH6): src/sheet_xls.rs, its own module `uo-xls.wasm`
+#[cfg(feature = "sheet-xls")]
+pub mod sheet_xls;
 
 #[cfg(feature = "render-fixture")]
 pub mod render_fixture;

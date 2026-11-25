@@ -20,10 +20,12 @@ pub(crate) fn buf(status: i32, data: Vec<u8>) -> *mut UoBuf {
     Box::into_raw(Box::new(UoBuf { status, data }))
 }
 
-/// Little-endian writer of the result layouts.
+/// Little-endian writer of the result layouts (not used by the converter modules `slides-ppt`/`sheet-xls` alone).
 #[derive(Default)]
+#[cfg_attr(not(any(feature = "render", feature = "slides", feature = "sheet")), allow(dead_code))]
 pub(crate) struct Out(pub(crate) Vec<u8>);
 
+#[cfg_attr(not(any(feature = "render", feature = "slides", feature = "sheet")), allow(dead_code))]
 impl Out {
     pub(crate) fn f64(&mut self, v: f64) -> &mut Self {
         self.0.extend_from_slice(&v.to_le_bytes());
