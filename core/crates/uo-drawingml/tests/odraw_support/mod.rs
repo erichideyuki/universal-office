@@ -29,7 +29,7 @@ pub fn unhex(h: &str) -> Vec<u8> {
 /// The fixtures and the generated documents of the capture.
 pub fn docs() -> Vec<Doc> {
     let cap = Capture::parse(CAPTURE).unwrap();
-    let dir = uo_testkit::repo_root(env!("CARGO_MANIFEST_DIR")).join("write/packages/docx-core/test/fixtures/doc");
+    let dir = uo_testkit::repo_root(env!("CARGO_MANIFEST_DIR")).join(uo_testkit::fixtures::DOCX).join("doc");
     let mut out = Vec::new();
     for r in cap.records() {
         if let Some(name) = r.key.strip_prefix("doc/") {

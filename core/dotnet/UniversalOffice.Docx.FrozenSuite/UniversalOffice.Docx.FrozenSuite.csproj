@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The FROZEN C# Editing test suite (dotnet/tests/UniversalOffice.Tests/Editing, linked: not copied, not edited)
+  <!-- The FROZEN C# Editing test suite (dotnet/tests/UniversalOffice.Tests/Editing of the frozen C#, identical to main; copied
+       verbatim to core/dotnet/FrozenTests/Editing by rust-only plan step 0, never edited, and linked from there)
        run over the Rust facade: the strongest behaviour and exception-by-class check of uo-docx-d3.md section 4.
        Two files carry a test that needs what the facade does not have (the C# layout reader, the Regex overload
        removed by D3 1.6): they are compiled from a generated copy in obj/ with
@@ -13,7 +14,7 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <IsPackable>false</IsPackable>
     <NoWarn>$(NoWarn);CS1591;xUnit1013;xUnit2000;xUnit2013</NoWarn>
-    <FrozenDir>$(MSBuildThisFileDirectory)..\..\..\dotnet\tests\UniversalOffice.Tests\Editing\</FrozenDir>
+    <FrozenDir>$(MSBuildThisFileDirectory)..\FrozenTests\Editing\</FrozenDir>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />

@@ -390,7 +390,7 @@ if (want('body')) {
 if (want('table')) {
   // ───────────── tabela ─────────────
   let s, c, cg, p;
-  let r = await ev('open', '/write/packages/docx-layout/test/oracle/tables/tb-cellmar.docx');
+  let r = await ev('open', '/core/tests/fixtures/word-layout-oracle/tables/tb-cellmar.docx');
   check('tabela abre com o motor', r.engine, r);
   let cellPt = await ev('clientOfRef', /^b\d+\/r0\/c0\/b0$/);
   await page.mouse.click(cellPt.x, cellPt.y);
@@ -423,7 +423,7 @@ if (want('table')) {
 }
 if (want('fields')) {
   // ───────────── campos: sombreamento de tela ─────────────
-  await ev('open', '/write/packages/docx-layout/test/oracle/fields/fld-pageref.docx');
+  await ev('open', '/core/tests/fixtures/word-layout-oracle/fields/fld-pageref.docx');
   const f = await page.evaluate(() => {
     const e = document.querySelector('universal-write');
     for (const el of e.eng.lines) {
@@ -458,7 +458,7 @@ if (want('fields')) {
 if (want('hf')) {
   // ───────────── cabeçalho/rodapé (linhas hdr:/ftr: do motor) ─────────────
   let s;
-  const r = await ev('open', '/write/packages/docx-layout/test/oracle/hf/hdr-text-short-1417.docx');
+  const r = await ev('open', '/core/tests/fixtures/word-layout-oracle/hf/hdr-text-short-1417.docx');
   check('cabeçalho: documento abre com o motor', r.engine, r);
   const hfDim = await page.evaluate(() => document.querySelector('universal-write').eng.hfItems[0]);
   check('itens do cabeçalho (page.hfItems) esmaecidos na tela', hfDim > 0, hfDim);
@@ -504,7 +504,7 @@ if (want('hf')) {
   check('Esc sai; o motor desenha o cabeçalho editado no corpo', !s.hf && s.engine && (await ev('hfText', 'hdr'))[0].includes('HDRX'));
 
   // herança: a 2ª seção usa o cabeçalho da 1ª — editar a parte que DEFINE
-  await ev('open', '/write/packages/docx-layout/test/oracle/hf/hf-inherit.docx');
+  await ev('open', '/core/tests/fixtures/word-layout-oracle/hf/hf-inherit.docx');
   const g1 = await page.evaluate(() => {
     const e = document.querySelector('universal-write');
     const h = e.eng.lines.find((l) => l.loc.kind === 'hf' && l.loc.which === 'hdr' && l.page === 1).line;
@@ -535,7 +535,7 @@ if (want('hf')) {
   check('o motor desenha o rodapé editado', (await ev('hfText', 'ftr')).some((t) => t.includes('FTZ')), await ev('hfText', 'ftr'));
 
   // rodapé mais alto que a margem: a faixa vem das linhas do motor
-  await ev('open', '/write/packages/docx-layout/test/oracle/hf/ftr-tall.docx');
+  await ev('open', '/core/tests/fixtures/word-layout-oracle/hf/ftr-tall.docx');
   const tall = await page.evaluate(() => {
     const e = document.querySelector('universal-write');
     const ls = e.eng.lines.filter((l) => l.loc.kind === 'hf' && l.page === 0).map((l) => l.line);
@@ -617,7 +617,7 @@ if (want('hfopts')) {
   const E = 'document.querySelector("universal-write")';
   const js = (body) => page.evaluate(`(() => { const e = ${E}; ${body} })()`);
   // 2 seções; a 2ª com titlePg e parte própria só no padrão (a "first" herdada)
-  await ev('open', '/write/packages/docx-layout/test/oracle/hfopts/ln-own-default.docx');
+  await ev('open', '/core/tests/fixtures/word-layout-oracle/hfopts/ln-own-default.docx');
   let hdr = await ev('hfText', 'hdr');
   check('hfopts: o documento abre com o cabeçalho de cada página (capa herdada na seção 2)', hdr.length >= 4 && hdr[2].includes('S1primeira') && hdr[3].includes('S2proprio'), hdr);
   // seção 2, página 3 (capa da seção): cabeçalho "first" herdado → vinculado
@@ -706,7 +706,7 @@ if (opt('eval')) {
 
 // ───────────── incremental × completo (edições aleatórias) ─────────────
 if (want('fuzz')) {
-  for (const doc of ['/write/samples/demo.docx', '/write/packages/docx-layout/test/oracle/tables/tb-styles-c15.docx', '/write/packages/docx-layout/test/oracle/hf/hdr-img-60-600.docx']) {
+  for (const doc of ['/write/samples/demo.docx', '/core/tests/fixtures/word-layout-oracle/tables/tb-styles-c15.docx', '/core/tests/fixtures/word-layout-oracle/hf/hdr-img-60-600.docx']) {
     await ev('open', doc);
     let fast = 0, full = 0, bad = 0;
     const errs = [];
@@ -738,7 +738,7 @@ if (want('fuzz')) {
 
 if (want('fuzz')) {
   // células: digitar/apagar em células aleatórias de tabelas de uma página
-  for (const doc of ['/write/packages/docx-layout/test/oracle/tables/tb-styles-c15.docx', '/write/samples/demo.docx']) {
+  for (const doc of ['/core/tests/fixtures/word-layout-oracle/tables/tb-styles-c15.docx', '/write/samples/demo.docx']) {
     await ev('open', doc);
     let fast = 0, full = 0, bad = 0;
     const errs = [];
@@ -1316,7 +1316,7 @@ if (want('refs')) {
 
 if (want('textbox')) {
   // ───────────── caixa de texto: editar o texto no lugar (motor), vinculadas, desfazer ─────────────
-  const LK = '/write/packages/docx-layout/test/oracle/txbxlink/lk-basic.docx';
+  const LK = '/core/tests/fixtures/word-layout-oracle/txbxlink/lk-basic.docx';
   let r = await ev('open', LK);
   let objs = await ev('objects');
   const ia = objs.findIndex((o) => o.kind === 'textbox' && o.story !== undefined);
@@ -1368,7 +1368,7 @@ if (want('textbox')) {
   check('salvar: a seguinte continua vinculada (linkedTxbx sem conteúdo)', /<wps:linkedTxbx id="1" seq="1"\/>/.test(xml));
 
   // caixa com texto vertical: digitar entra no texto (o desenho é girado)
-  r = await ev('open', '/write/packages/docx-layout/test/oracle/txbxvert/tv-vert.docx');
+  r = await ev('open', '/core/tests/fixtures/word-layout-oracle/txbxvert/tv-vert.docx');
   objs = await ev('objects');
   const iv = objs.findIndex((o) => o.kind === 'textbox');
   p = await ev('objectClient', iv, 0.5, 0.5);

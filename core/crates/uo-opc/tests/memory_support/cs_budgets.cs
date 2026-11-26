@@ -63,7 +63,7 @@ static byte[] Noise(int len, ulong seed)
 }
 
 var giant = File_("sheet/samples/giant-1m.xlsx");
-var docx = File_("write/packages/docx-layout/test/oracle/justify4/sw-16-8.docx");
+var docx = File_("core/tests/fixtures/word-layout-oracle/justify4/sw-16-8.docx");
 var deck = Deck();
 // warm-up: JIT and the static tables of the code paths measured
 ParseAll(OpcPackage.Load(docx));

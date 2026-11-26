@@ -177,6 +177,45 @@ export function walk(dir, pred = () => true) {
 export const relPath = (base, p) => relative(base, p).split(sep).join('/');
 
 /**
+ * The fixture trees moved out of the TS packages into core/tests/fixtures (rust-only plan step 0; the same table as
+ * src/fixtures.rs): [key prefix = the old repository path, the directory under the repository root]. The captures keep
+ * the old paths as keys (the frozen checkouts still have the files there).
+ */
+export const MOVED_FIXTURES = [
+  ['write/packages/docx-layout/test/oracle', 'core/tests/fixtures/word-layout-oracle'],
+  ['write/packages/docx-core/test/fixtures', 'core/tests/fixtures/docx'],
+  ['sheet/packages/calc/test/oracle', 'core/tests/fixtures/calc-oracle'],
+  ['slides/packages/slides-core/test/fixtures', 'core/tests/fixtures/slides'],
+];
+const under = (p, prefix) => (p === prefix || p.startsWith(`${prefix}/`) ? p.slice(prefix.length) : null);
+
+/** The directory of this checkout that holds a moved tree, by its old repository path (`repo` = the repository root). */
+export function fixtureDir(repo, oldPath) {
+  const hit = MOVED_FIXTURES.find(([old]) => old === oldPath);
+  if (!hit) throw new Error(`not a moved fixture tree: ${oldPath}`);
+  return join(repo, hit[1]);
+}
+
+/** The capture key of a file of this checkout under `repo` (a repository path, moved trees under their old path). */
+export function corpusKey(repo, file) {
+  const rel = relPath(repo, file);
+  for (const [old, now] of MOVED_FIXTURES) {
+    const rest = under(rel, now);
+    if (rest !== null) return old + rest;
+  }
+  return rel;
+}
+
+/** The file of this checkout that a capture key names (the inverse of corpusKey). */
+export function corpusPath(repo, key) {
+  for (const [old, now] of MOVED_FIXTURES) {
+    const rest = under(key, old);
+    if (rest !== null) return join(repo, now + rest);
+  }
+  return join(repo, key);
+}
+
+/**
  * Maps UTF-16 indices of `s` to UTF-8 byte offsets (positions captured from the TS are UTF-16
  * indices; Rust offsets are bytes of the same text). Lone surrogates count 3 bytes (U+FFFD).
  */

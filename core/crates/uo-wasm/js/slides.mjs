@@ -176,7 +176,7 @@ export function bindSlides(w) {
       const rd = reader(ok(take(w.uo_slides_timeline_info(this.#ptr)), 'timeline info'));
       const durationMs = rd.f64(), tickMs = rd.f64(), mediaClock = rd.f64(), n = rd.u32();
       const slides = [];
-      for (let i = 0; i < n; i++) slides.push({ index: rd.u32(), startMs: rd.f64(), endMs: rd.f64(), animStartMs: rd.f64(), transitionMs: rd.f64() });
+      for (let i = 0; i < n; i++) slides.push({ index: rd.u32(), startMs: rd.f64(), endMs: rd.f64(), animStartMs: rd.f64(), transitionMs: rd.f64(), animEndMs: rd.f64() });
       return { durationMs, tickMs, mediaClock, slides };
     }
     stateAt(t) {
@@ -482,6 +482,19 @@ export function bindSlides(w) {
       return deck;
     },
     newView(generation) { return new SlidesView(w.uo_slides_view_new(generation)); },
+    /** the bevel light table of a rig and material (uo-drawingml `light_table`; `''`/undefined = absent), or undefined */
+    lightTable(rig, mat) {
+      const [rp, rn] = arg(enc.encode(rig ?? ''));
+      const [mp, mn] = arg(enc.encode(mat ?? ''));
+      const { status, data } = take(w.uo_slides_light_table(rp, rn, mp, mn));
+      return status === 0 && data.length ? data : undefined;
+    },
+    /** the 8 rows of a preset pattern (uo-drawingml `pattern_rows`), or undefined */
+    patternRows(prst) {
+      const [p, n] = arg(enc.encode(prst));
+      const { status, data } = take(w.uo_slides_pattern_rows(p, n));
+      return status === 0 ? Array.from(data) : undefined;
+    },
     maxRounds: w.uo_slides_max_rounds(),
     /** the live bytes of the module (the count build), or -1 */
     liveBytes: () => w.uo_memory_live_bytes(),

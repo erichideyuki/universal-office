@@ -15,7 +15,7 @@ import { layoutDocument, withEmbeddedFonts } from '../src/index.js';
 import { loadHyphenation, HYPHENATION_PATTERN_IDS, SfntFont } from '../src/typography/index.js';
 import { engineLines, compareLines, engineVLines, compareVLines, type OracleDoc, type OracleVLine } from './oracle-compare.js';
 
-const oracleDir = join(__dirname, 'oracle');
+const oracleDir = join(__dirname, '..', '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle');
 // @ts-expect-error módulo JS das ferramentas do lab (sem tipos)
 const { createNodeFontProvider } = await import('../../../tools/corpus-lab/node-fonts.mjs');
 const provider = await createNodeFontProvider();

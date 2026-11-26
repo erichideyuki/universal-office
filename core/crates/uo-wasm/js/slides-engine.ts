@@ -24,11 +24,15 @@ import type { Tables as SlotTables } from './gen/slots.ts';
 import { SlidesPainter } from './paint-slides.ts';
 import type { PaintImage, SlidesEnv, SlotReplacement } from './paint-slides.ts';
 import { imgH, imgW } from './slides-effects.ts';
+import { patternRowsOf, wasmLight } from './slides-light.ts';
 
 export { SlidesError };
 export type { MeasureRequest, ShowAction, ShowFrame };
 export type { OutlineShape, LinkBoxWire, SlideAssets, MediaStates, EmbeddedFontWire, ShowSettingsWire };
 export type { PaintImage };
+// P5: the slide-show transitions of the Rust path (moved shell code, no slides-core module in the viewer's Rust path)
+export { paintTransition } from './slides-transition.ts';
+export type { TransitionInfo, TransitionRect } from './slides-transition.ts';
 
 type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 
@@ -623,6 +627,10 @@ export class SlidesDocument {
         },
         decodeBlob: (data) => this.#decoded.get(bitmapKey(data)) ?? null,
         mediaFrame: (shape) => this.#mediaFrame?.(shape),
+        // the bevel light tables and the pattern rows of uo-drawingml, from the module (P5: no drawingml engine module in the
+        // viewer's Rust path); a host may still inject its own
+        light: wasmLight(this.#inst.uo),
+        patternRows: patternRowsOf(this.#inst.uo),
         ...host.extra,
       };
       this.#host = host;

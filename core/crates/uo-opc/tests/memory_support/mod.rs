@@ -27,8 +27,8 @@ pub fn read_repo_file(rel: &str) -> Vec<u8> {
 }
 
 /// The real files of the soak (representative of each product).
-pub const SOAK_DOCX: &str = "write/packages/docx-layout/test/oracle/justify4/sw-16-8.docx";
-pub const SOAK_DOCX_FONT: &str = "write/packages/docx-layout/test/oracle/emwidth/ew-emb.docx";
+pub const SOAK_DOCX: &str = "core/tests/fixtures/word-layout-oracle/justify4/sw-16-8.docx";
+pub const SOAK_DOCX_FONT: &str = "core/tests/fixtures/word-layout-oracle/emwidth/ew-emb.docx";
 pub const SOAK_XLSX: &str = "sheet/samples/showcase.xlsx";
 pub const SOAK_PPTX: &str = "slides/samples/stress-media.pptx";
 pub const SOAK_PPT: &str = "slides/samples/legacy/lo-reference.ppt";

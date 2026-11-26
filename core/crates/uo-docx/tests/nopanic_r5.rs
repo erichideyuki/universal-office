@@ -242,7 +242,7 @@ fn mutated_inputs_do_not_panic() {
 #[test]
 fn mutated_oracle_documents_do_not_panic() {
     let root = repo_root(env!("CARGO_MANIFEST_DIR"));
-    let dir = root.join("write/packages/docx-layout/test/oracle");
+    let dir = root.join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE);
     let mut files: Vec<_> = std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok()).map(|e| e.path()).collect();
     files.sort();
     let mut sub: Vec<std::path::PathBuf> = Vec::new();

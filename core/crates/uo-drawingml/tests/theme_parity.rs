@@ -105,7 +105,7 @@ fn theme_json(xml: &str) -> String {
 }
 
 fn corpus() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../write/packages/docx-layout/test/oracle")
+    uo_testkit::fixtures::dir(env!("CARGO_MANIFEST_DIR"), uo_testkit::fixtures::WORD_LAYOUT_ORACLE)
 }
 
 fn docx_files(dir: &Path, out: &mut Vec<PathBuf>) {

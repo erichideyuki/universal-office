@@ -237,7 +237,7 @@ where
 
 fn fixture_and_generated(cap: &Capture, rp: &mut Replay<'_>) -> BTreeMap<String, Doc> {
     let root = uo_testkit::repo_root(env!("CARGO_MANIFEST_DIR"));
-    let dir = root.join("write/packages/docx-core/test/fixtures/doc");
+    let dir = root.join(uo_testkit::fixtures::DOCX).join("doc");
     let mut bases = BTreeMap::new();
     for r in cap.records() {
         let key = r.key.as_str();

@@ -409,7 +409,7 @@ fn d2b_f10_pure_files_match_the_ts() {
             continue;
         }
         seen.push(rec.key.clone());
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
         let doc = read_document(&pkg, &ReadOptions { sources: true, ..ReadOptions::default() }).unwrap();
         let op = cap.get(&rec.key, "op").unwrap();

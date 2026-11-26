@@ -76,7 +76,7 @@ buf = []
 # the Slides viewer module `uo-slides.wasm` (frontier B7, src/slides.rs): the deck, the two-phase measurement loop, the
 # emission of the Slides display list, the click show and the playback timeline. No paint exports of the Write
 # painter, no layout of the Write engine
-slides = ["buf", "dep:uo-pptx", "dep:uo-dml-render", "dep:uo-render"]
+slides = ["buf", "dep:uo-pptx", "dep:uo-dml-render", "dep:uo-render", "dep:uo-drawingml"]
 
 # the Sheet viewer module `uo-sheet.wasm` (frontier C4, src/sheet.rs): the workbook, the viewport display list (the Slides list
 # stream with the Sheet items), the two-phase measurement loop, hyperlink hit info and the open-recalc plan
@@ -109,6 +109,12 @@ sheet-xls = ["buf", "dep:uo-xlsx", "uo-xlsx/xls", "dep:uo-opc"]
 # export in the browser (as built)"): the bytes of a `.xlsx` in, CSV/TSV/ODS/SpreadsheetML 2003/HTML/Markdown/PDF out (`uo_xlsx::export`,
 # the options of the C ABI). Loaded on the first export of `<universal-sheet engine="rust">`; the viewer and editor modules stay without it
 sheet-export = ["buf", "dep:uo-xlsx", "uo-xlsx/export", "dep:uo-numfmt", "dep:uo-opc", "dep:uo-pdf"]
+
+# the Slides EXPORTERS as their own lazily loaded module `uo-slides-export.wasm` (src/slides_export.rs; record uo-bindings.md "Slides
+# export in the browser (as built)"): the bytes of a `.pptx` in, the Slides PDF (`uo_pptx::pdf`, fonts given as bytes) and the
+# converter's Markdown/HTML (`uo_pptx::export`) out. Loaded on the first export of `<universal-slides engine="rust">`; the viewer
+# and editor modules stay without it (the plan's `slides-pdf` build)
+slides-export = ["buf", "dep:uo-pptx", "uo-pptx/pdf", "uo-pptx/export", "dep:uo-dml-render", "dep:uo-fonts", "dep:uo-opc", "dep:uo-pdf"]
 
 # test-only exports of the Slides module (tests/slides_*.test.mjs): the memory counters and a trap; never shipped
 # (the `count` feature does both: this name is for the CI line)

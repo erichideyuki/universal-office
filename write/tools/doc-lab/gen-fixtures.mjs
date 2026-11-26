@@ -1,5 +1,5 @@
 // Gera as fixtures SINTÉTICAS dos testes do conversor .doc → .docx
-// (write/packages/docx-core/test/fixtures/doc/):
+// (core/tests/fixtures/docx/doc/):
 //   1. monta .docx com texto inventado cobrindo cada recurso (só fontes Arial,
 //      Calibri, Times New Roman, Symbol, Wingdings — sem fontes embutidas);
 //   2. o Word real (COM invisível, gen-fixtures.ps1) salva cada um como .doc
@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { runWordBatch } from './word-batch.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outDir = resolve(here, '..', '..', 'packages', 'docx-core', 'test', 'fixtures', 'doc');
+const outDir = resolve(here, '..', '..', '..', 'core', 'tests', 'fixtures', 'docx', 'doc');
 const srcDir = join(tmpdir(), 'doc-fixtures-src');
 mkdirSync(outDir, { recursive: true });
 mkdirSync(srcDir, { recursive: true });

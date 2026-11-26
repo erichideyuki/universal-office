@@ -1,4 +1,3 @@
-import type { Slide, Shape } from '@universal-office/slides-core';
 import { LiveRegion, SR_ONLY } from '@universal-office/ui';
 import { pickLabels, type UiLang } from '@universal-office/ui';
 
@@ -55,9 +54,17 @@ export interface A11yShape {
   table: { hMerge: boolean; vMerge: boolean; paragraphs: string[] }[][] | null;
 }
 
-/** As formas de um slide do modelo TS como o texto acessível as lê. */
-export function a11yShapesOf(slide: Slide): A11yShape[] {
-  return slide.shapes.map((s: Shape) => ({
+/** O corpo de texto do modelo TS (os campos que o texto acessível lê). */
+interface TsBody { paragraphs: { runs: { text: string }[] }[] }
+/** Uma forma do modelo TS (os campos que o texto acessível lê; o `Shape` do slides-core os tem: sem importar o motor TS). */
+interface TsShape {
+  inherited?: boolean; phType?: string; descr?: string; image?: unknown; media?: unknown; txBody?: TsBody;
+  table?: { rows: { cells: { txBody?: TsBody }[] }[] };
+}
+
+/** As formas de um slide do modelo TS como o texto acessível as lê (só o motor TS). */
+export function a11yShapesOf(slide: { shapes: readonly TsShape[] }): A11yShape[] {
+  return slide.shapes.map((s) => ({
     inherited: !!s.inherited,
     phType: s.phType,
     descr: s.descr,

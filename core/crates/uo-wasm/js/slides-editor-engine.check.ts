@@ -5,7 +5,7 @@ import type * as Declared from '@universal-office/slides-editor-engine';
 import * as Real from './slides-editor-engine.ts';
 import type * as Codec from './gen/slides-edit.ts';
 
-export const functions: Pick<typeof Declared, 'openEditSession' | 'blankPresentation' | 'editSessions'> = Real;
+export const functions: Pick<typeof Declared, 'openEditSession' | 'blankPresentation' | 'editSessions' | 'preloadEditor' | 'editorReady' | 'blankPresentationSync' | 'openEditSessionSync'> = Real;
 export const types = {
   session: null as unknown as Real.SlidesEditSession satisfies Declared.SlidesEditSession,
   result: null as unknown as Codec.EditResult satisfies Declared.EditResult,

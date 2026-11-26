@@ -15,7 +15,7 @@
 #![allow(clippy::unwrap_used, clippy::panic, clippy::too_many_lines)]
 
 use std::collections::{BTreeMap, HashMap};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use uo_image::{
     ImageError, ImageLimits, Rgba, decode_bmp, decode_gif, decode_png, decode_raster, decode_tiff, image_pixel_size, jpeg_info,
@@ -49,10 +49,10 @@ fn oracle_bytes(key: &str, packages: &mut HashMap<String, Package>) -> Vec<u8> {
     let rest = key.strip_prefix("oracle/").unwrap();
     let root = repo();
     match rest.split_once('!') {
-        None => std::fs::read(root.join(rest)).unwrap(),
+        None => std::fs::read(uo_testkit::fixtures::path(&root, rest)).unwrap(),
         Some((file, part)) => {
             let pkg = packages.entry(file.to_owned()).or_insert_with(|| {
-                let bytes = std::fs::read(Path::new(&root).join(file)).unwrap();
+                let bytes = std::fs::read(uo_testkit::fixtures::path(&root, file)).unwrap();
                 Package::open_owned(bytes, &Limits::NATIVE, &OpenOptions::default()).unwrap()
             });
             pkg.part(part).unwrap().unwrap().to_vec()

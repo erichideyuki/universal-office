@@ -6,8 +6,8 @@
  * uma função, uma dica mostra o nome dela — só o nome: o catálogo não tem os
  * nomes dos argumentos e eles não são inventados aqui.
  */
-import { functionNames, type FunctionName } from '@universal-office/sheet-calc';
-import type { FormulaLocale } from './formula-locale.js';
+import { functionNames, type FunctionName } from './function-names.js';
+import type { FormulaTag } from './formula-tag.js';
 
 const ID_CHAR = /[\p{L}\p{N}_.\\]/u;
 const ID_START = /[\p{L}_\\]/u;
@@ -78,7 +78,7 @@ export class FormulaAutocomplete {
   private ownKeys = false;
 
   /** `host`: onde a lista e a dica são anexadas (posição fixa, pela tela). */
-  constructor(private readonly host: HTMLElement, private readonly locale: () => FormulaLocale) {}
+  constructor(private readonly host: HTMLElement, private readonly locale: () => FormulaTag) {}
 
   /** Liga ao input. `ownKeys`: trata ↑/↓/Tab/Esc sozinho (input fora do componente). */
   attach(input: HTMLInputElement, ownKeys = false): void {

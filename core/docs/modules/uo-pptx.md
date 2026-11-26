@@ -1162,3 +1162,53 @@ The rules, their measurements and numbers are in `uo-dml-render.md` "PowerPoint 
   of `date-1`), the colour effects over a metafile in the PDF (24 PowerPoint colours), the run marks of table-cell links and run jumps,
   the fallback contexts of `b3a/0002` (ja/ko/ar/he/hi runs; none under `ts_strict`).
 - `src/pdf/recipe.rs`: the derived recipes (version 2) — the base played with the colours mapped (`FxMap` over `images::apply_fx`).
+
+## Exporters (Markdown, HTML; as built) (2026-11-25, Opus 5.5 — wave A P4 helper)
+
+Feature `export` (`src/export/{mod,model,markdown,html}.rs`): `uo_pptx::export::markdown(&mut Deck, &MarkdownOptions)` and
+`html(&mut Deck, &HtmlOptions)`, the port of the converter's `pptx/{markdown,html,model}.ts`. **Source**: the version the frozen 0.9.2
+TS resolves, `@tools-universal/office-converter` 0.1.0 (`f4d00f42`, `<main checkout>/vendor/office-converter`); this repo's
+`converter/packages/converter/src/pptx` differs from it only in the import specifiers (checked file by file).
+
+- **Model**: this crate's read model (`Deck::slide`, the `readSlide` port, parity-proven) and the notes read as `readNotes` does (the
+  `body` placeholder of the notesSlide by XML, one entry per non-blank `<a:p>`, `a:r`/`a:fld` text and `a:br`). The frozen converter
+  itself read its decks with its OWN older copy of the model (`vendor/slides-processing`, ≈ 8,000 lines that differ from slides-core),
+  so the parity reference is the converter's exporter TS bundled over the frozen slides-core `dist` (`js/capture-export.mjs` aliases
+  `@tools-universal/slides-processing` to it).
+- **JS semantics kept**: `String(n)`, `toFixed`, `Math.round`/`min`/`max`, `parseInt(…, 16)` and `trim`/`\s` through `uo-jsnum`;
+  truthiness of strings (an empty colour or font is "absent"); `chartXml` = the chart part's text, non-empty; the per-level
+  `buAutoNum` counters indexed as a JS array (a level outside 0..=8, NaN or negative, is a property of its own; `-0` is index 0);
+  `'  '.repeat(level)` with a negative level throws → `ExportError::InvalidCount`; `<td  style` (double space) when a cell has no
+  span attributes; the `pct` strip `/\.?0+$/`.
+- **Rules**: the deck's `SlidesRules` apply (PowerPoint's by default, as every product path; `ts_strict()` for the replays: `sysClr`
+  is the visible difference).
+- **Options**: `MarkdownOptions { images }` (default `Omit` → `[imagem]`), `HtmlOptions { images, full_document }` (default `Data`).
+
+**Parity** (`tests/export_replay.rs`, capture `tests/captures/export.tsv`, 402 KB): 698 decks (28 tracked `.pptx` samples, b1a 200,
+b3a 120, b5a 150, b5b 40, b6a 100, c1d 60) × 6 option sets (Markdown omit/data, HTML data/omit × fragment/document) = **4,188/4,188
+byte-exact** (length + SHA-256 of the UTF-8), 0 errors on either side, first run. The same capture is the gate of the wasm module
+(4,188/4,188) and of the C ABI/C# for the samples (168/168 on both routes). `.ppt` samples are not in the capture (the TS `loadDeck`
+reads only a ZIP; the element always exports a `.pptx`).
+
+**Against the converter as shipped** (`capture-export.mjs --shipped`, `UO_EXPORT_SHIPPED=…`; no gate): 552/4,188 equal; the 3,636
+differences are the two TS model readers (`slides-processing` vs slides-core: slide-number fields printed `‹#›`, backgrounds and theme
+colours without the clrMap/inheritance and colour transforms of slides-core, …), since the Rust output equals the converter's TS over
+slides-core byte for byte. Declared: 0 unexplained.
+
+**PDF digests for the browser module** (`pdf_digests_of_the_export_module_cases`, `tests/captures/export-pdf.tsv`): 52 decks (the 28
+samples, b1a 8, b5b 4, b6a 4, c1d 8) × PowerPoint/TS rules = 104 native `uo_pptx::pdf` digests with the open fonts in the module's
+order (`UO_BLESS=1` writes them); the module gives the same 104.
+
+**Fuzz**: `core/fuzz` target `pptx_export` (`src/pptx_export.rs`: byte 0 = format, images, full document, TS rules; deterministic
+output, Markdown ends with `\n`, no more `<section>`s than slides); `cargo check --lib --bins` passes; not run (the disk had < 1 GB).
+Run later by the P1/P2/P5 work (debug fallback driver, 25 seeds): 61,060 executions in 60 s, 0 crashes.
+
+## Editor read queries (wave A P1, 2026-11-25, Opus 5.5)
+
+`edit::Editor` gained the reads `<universal-slides engine="rust">` answers from its session instead of a TS model (record
+`uo-bindings.md` "Slides without the TS model (as built)"): `find_shapes(query, match_case)` (the element's `findText`: slide and shape
+INDEX in the slide model, inherited decorations counted and never matched; `find_text` keeps the shape ids for `replaceText`),
+`layouts()` (`listLayouts`; empty when the presentation does not read), `slide_layout(i)` (`layoutOf`), `properties()`
+(`readProperties`). The slide's editing fields are read from `slide_model(i)` by `uo-wasm/src/slides_edit/read.rs`. Parity against the
+frozen TS (`deck-edit.ts` bundled from `ts-ref-092`, `readSlide` of its dist): `uo-wasm/tests/slides_edit_reads.test.mjs`, 273 decks
+opened + the same 273 after six edits, 2,359 slides, 14,367 shapes, 2,730 finds, 2,090 layouts, 0 differences.

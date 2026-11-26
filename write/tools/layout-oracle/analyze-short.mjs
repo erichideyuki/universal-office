@@ -15,7 +15,7 @@ sweep.forEach((cfg, ci) => {
   const indL = Math.max(0, Math.round(TEXT_W - nat - 400));
   const avail0 = TEXT_W - indL;
   const steps = Math.ceil((1.05 * nw) / 2) + 4;
-  const word = JSON.parse(readFileSync(join(here, '..', '..', 'packages', 'docx-layout', 'test', 'oracle', 'justify5', `sh-${ci}.word.json`), 'utf8'));
+  const word = JSON.parse(readFileSync(join(here, '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', 'justify5', `sh-${ci}.word.json`), 'utf8'));
   const lines = word.pages.flatMap((p) => p.lines);
   const target = first.replace(/\s/g, '');
   let li = 0, lastFit = null, firstRej = null;

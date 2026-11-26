@@ -31,7 +31,7 @@ pub fn unhex(h: &str) -> Vec<u8> {
 }
 
 pub fn fixture_dir() -> PathBuf {
-    repo_root(env!("CARGO_MANIFEST_DIR")).join("write/packages/docx-core/test/fixtures/doc")
+    repo_root(env!("CARGO_MANIFEST_DIR")).join(uo_testkit::fixtures::DOCX).join("doc")
 }
 
 /// The 11 fixtures: (name, bytes), sorted by name.

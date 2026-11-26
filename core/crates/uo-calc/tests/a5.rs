@@ -815,7 +815,7 @@ fn implicit_classes_match_excel() {
     use uo_calc::parse::{FormulaParser, ParseOptions};
     use uo_calc::print::{PrintOptions, print_formula};
     let path = std::env::var_os("UO_A5_ORACLE").map_or_else(
-        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../sheet/packages/calc/test/oracle/implicit.f2.json"),
+        || uo_testkit::fixtures::dir(env!("CARGO_MANIFEST_DIR"), uo_testkit::fixtures::CALC_ORACLE).join("implicit.f2.json"),
         std::path::PathBuf::from,
     );
     let j = parse(uo_jsnum::text::trim(&std::fs::read_to_string(&path).unwrap()));

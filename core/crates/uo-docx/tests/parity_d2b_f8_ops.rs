@@ -124,7 +124,7 @@ fn d2b_f8_ops_match_the_frozen_ts() {
         if docs.iter().any(|(r, _)| *r == rel) {
             continue;
         }
-        let bytes = std::fs::read(root.join(&rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
         let xml = pkg.part_text("word/numbering.xml").unwrap().map(|t| t.to_string());
         docs.push((rel, xml));
@@ -139,7 +139,7 @@ fn d2b_f8_ops_match_the_frozen_ts() {
             replay.skip(&key, "doc");
             replay.check(&key, "raw", raw);
             let (src_rel, ai) = raw.rsplit_once('|').unwrap();
-            let src_bytes = std::fs::read(root.join(src_rel)).unwrap();
+            let src_bytes = std::fs::read(uo_testkit::fixtures::path(&root, src_rel)).unwrap();
             let src_pkg = Package::open(&src_bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
             let src_xml = src_pkg.part_text("word/numbering.xml").unwrap().unwrap().to_string();
             let abs = abstracts(&src_xml);

@@ -77,9 +77,9 @@ fn corpus_files(dir: &Path, out: &mut Vec<PathBuf>) {
 pub fn corpus() -> Vec<(String, PathBuf)> {
     let root = repo_root(env!("CARGO_MANIFEST_DIR"));
     let mut files = Vec::new();
-    corpus_files(&root.join("write/packages/docx-layout/test/oracle"), &mut files);
-    corpus_files(&root.join("write/packages/docx-core/test/fixtures"), &mut files);
-    files.into_iter().map(|f| (f.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/"), f)).collect()
+    corpus_files(&root.join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE), &mut files);
+    corpus_files(&root.join(uo_testkit::fixtures::DOCX), &mut files);
+    files.into_iter().map(|f| (uo_testkit::fixtures::key(&root, &f), f)).collect()
 }
 
 /// The corpus documents of shard `shard` of `shards`.

@@ -234,6 +234,8 @@ export class SlidesApp {
   private async exportData(kind: ExportKind): Promise<Uint8Array | string> {
     if (kind === 'png') return this.slidePng(this.el.getSlideIndex());
     const pptx = await this.el.savePptx();
+    // engine="rust": the Rust exporters (uo-slides-export.wasm, loaded on the first export); the TS converter stays for engine="ts"
+    if (this.el.getEngine() === 'rust') return (await import('./rust-export.js')).exportWithRust(pptx, kind);
     if (kind === 'html') return pptxToHtml(pptx, { images: 'data', fullDocument: true } as Parameters<typeof pptxToHtml>[1]);
     if (kind === 'md') return pptxToMarkdown(pptx, { images: 'data' } as Parameters<typeof pptxToMarkdown>[1]);
     const fonts = await pdfFonts();

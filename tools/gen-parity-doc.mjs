@@ -1,6 +1,6 @@
 // Fixtures de paridade do conversor .doc → .docx (dotnet/src/UniversalOffice.Docx/DocBinary):
 // roda o conversor JS (write/packages/docx-core, dist já compilado) sobre as
-// fixtures sintéticas write/packages/docx-core/test/fixtures/doc/*.doc e grava,
+// fixtures sintéticas core/tests/fixtures/docx/doc/*.doc e grava,
 // parte a parte, o conteúdo EXATO de cada parte do .docx gerado em
 //   dotnet/tests/fixtures/expected/doc/<fixture>/<caminho da parte>
 // + _parts.txt (ordem das partes no ZIP). O teste .NET (DocBinaryParityTests)
@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const fixturesIn = join(root, 'write', 'packages', 'docx-core', 'test', 'fixtures', 'doc');
+const fixturesIn = join(root, 'core', 'tests', 'fixtures', 'docx', 'doc');
 const outDir = join(root, 'dotnet', 'tests', 'fixtures', 'expected', 'doc');
 
 const { convertDocToDocx } = await import(new URL('../write/packages/docx-core/dist/index.js', import.meta.url).href);

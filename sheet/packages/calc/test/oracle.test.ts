@@ -12,7 +12,7 @@ import '../src/index.js';
 import { PT_BR } from '../src/fn.js';
 import { matchesOracle, plain, runCase, type OracleCase, type OracleResult } from '../src/testing.js';
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), 'oracle');
+const dir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', 'core', 'tests', 'fixtures', 'calc-oracle');
 const read = (f: string): any => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.cases.json'))) {

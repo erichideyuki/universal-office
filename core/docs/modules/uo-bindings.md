@@ -7210,6 +7210,9 @@ session (`uo_pptx::edit`, B8) inside the SAME wasm instance as the viewer's deck
 4. The `.ppt` open: the TS converter feeds the TS copy, the Rust module converts the same bytes for the session (B2: part-equal).
 5. Image decoding, font resolution and text measurement stay in the browser by design (T1/T2).
 
+2026-11-25: items 1, 2 and 4 are closed (no TS model and no package copy under `engine="rust"`; the blank deck and the `.ppt` open are
+Rust's only) — see "Slides without the TS model (as built)" at the end of this file.
+
 ### Process metrics
 
 | Stage | Notes |
@@ -7649,3 +7652,167 @@ One agent (Opus 5.5): reading the records and the TS/JS flow ≈ 25 min; the mod
 wasm run: 540/540 equal); the engine glue and the element ≈ 25 min (one rework: the element harness found the x1 workbooks different — the
 module read them with Excel's rules while the harness's editors use the TS's: `rules` added to `configureExport`); packaging ≈ 15 min (the
 worktree's tools path stops on `pdfjs-dist`: `UO_TOOLS_ROOT` = the frozen worktree); the Chromium test, the suites and the record ≈ 1 h.
+
+## Slides export in the browser (as built) (2026-11-25, Opus 5.5 — wave A P4 helper)
+
+`<universal-slides engine="rust">` exports File > Download as PDF, HTML and Markdown through a lazily loaded module,
+`uo-slides-export.wasm` (the plan's `slides-pdf` build; named after `uo-sheet-export.wasm`); `engine="ts"` keeps the converter's TS
+(`pptxToPdf/Html/Markdown`). No TS engine runs on the Rust path and there is no fallback to it (an error is the bar's usual message).
+
+### Code
+
+| Piece | Where |
+|---|---|
+| The module: feature `slides-export` of `uo-wasm` = `buf` + `uo-pptx/pdf` + `uo-pptx/export` (+ `uo-dml-render`, `uo-fonts`, `uo-opc`, `uo-pdf` for their types); exports `uo_slides_export_open(ptr, len, flags)` (bit 0 trusted, bit 1 the frozen TS's rules; null on failure, then `uo_slides_export_error()`), `_free`, `_add_font(h, ptr, len, flags 1 bold / 2 italic, family ptr, len)` (parsed at once: a bad program is status 5), `_clear_fonts`, `_run(h, format 0 md / 1 html / 2 pdf, flags 1 data URIs / 2 whole HTML document / 4 PDF uncompressed) -> UoBuf`, `_live_bytes` (`count` only) | `crates/uo-wasm/src/slides_export.rs` (status table in its header: 3 unreadable, 5 argument/font, 7 limit, 8 every slide hidden (PDF, PowerPoint's rule), 9 Markdown of a negative bullet level (the TS `RangeError`), 11 null handle, 12 PDF writer) |
+| JS binding: `bindSlidesExport(w)` → `open(bytes, { trusted, rules, reserveScale, signal })` → a handle with `addFont(bytes, { family, bold, italic })`, `clearFonts`, `export('md'\|'html'\|'pdf', { images, fullDocument, compress, signal })`, explicit `free()` + `FinalizationRegistry`; `exportReserveBytes` | `crates/uo-wasm/js/slides-export.mjs` + `.d.mts` |
+| Engine glue: `exportPresentation(pptx, format, o, wasm)` — the module compiled once (cached by URL, streaming for `application/wasm`), a FRESH instance per export dropped afterwards, the heap reserved first, a trap retried twice with a larger reserve (the Sheet export's pattern) | `crates/uo-wasm/js/slides-export-engine.ts`; ambient `slides/packages/slides/src/slides-export-engine.d.ts` (alias `@universal-office/slides-export-engine`), drift check `js/slides-export-engine.check.ts` |
+| Component: `rust-export.ts` (`exportWithRust(pptx, kind)`, default source `new URL('uo-slides-export.wasm', import.meta.url)`, `configureSlidesExport(wasm)`), loaded by `import()` from `chrome-app.ts` `exportData` only when `el.getEngine() === 'rust'` | `slides/packages/slides/src/{rust-export.ts, chrome-app.ts}` |
+| Packaging: `ENGINE` alias, `ENGINE_SOURCES.slidesExport`, `shipSlidesWasm(id, dist, 'export')` → `chunks/uo-slides-export.wasm` (`UO_SLIDES_EXPORT_WASM`; check `uo_slides_export_open`, never `uo_slides_open`), notices artifact `wasm-slides-export` (`core/licenses` regenerated: the table gained the column; the rust-std text was left as committed — the local toolchain's differs), the publish workflow builds it in "Engine modules" | `tools/build-pkg.mjs`, `core/tools/licenses/gen-notices.mjs`, `.github/workflows/publish-packages.yml` |
+| C ABI and .NET: `uo_deck_to_text(deck, format, UoSlidesTextJob, out)`, `uo_pptx_to_text(data, len, UoDeckOptions, format, job, out)` (`SLIDES_TEXT_IMAGES` 1, `_FULL_DOCUMENT` 2, `_TS_STRICT` 4); C# `UniversalOffice.Export.PptxExport.ToMarkdown/ToHtml/ToPdf`, `PptxDeck.ToMarkdown/ToHtml`, `PptxMarkdownOptions`, `PptxHtmlOptions` | `crates/uo-ffi/src/slides.rs`, `core/dotnet/UniversalOffice.Pptx/{Export/PptxExport.cs, PptxDeck.cs, Native/SlidesNative.cs}` |
+
+**Fonts** (the TS flow, mirrored): the TS bar gives `pptxToPdf` the four bundled Liberation Sans faces; the Rust path gives the module the
+bundled open faces as bytes (`FontResolver.bundledFaces`: Liberation Sans first — the fallback of any family without a face or a metric
+substitute in the set — then Liberation Serif, Liberation Mono, Carlito, Caladea, four variants each); `uo_pptx::pdf`'s `FaceSet` takes
+each run's family, else its metric substitute (Calibri → Carlito …), else Liberation Sans, with the per-character fallback over the set.
+The PDF is the Slides PDF of the viewer's emission (PowerPoint's rules: hidden slides left out, the measured link rectangles), not the
+converter's simpler painter: a declared output change of the Rust path (as `docxToPdf` in the plan's Step 4).
+
+**The live session**: the `.pptx` bytes are the interface (`savePptx()` of the Rust session, unsaved edits included); the export code is
+not in the editor module.
+
+### Sizes (`cargo build -p uo-wasm --no-default-features --features slides-export --target wasm32-unknown-unknown --profile wasm`; gzip = Node zlib level 9)
+
+| Module | Raw B | gzip B | brotli B |
+|---|---|---|---|
+| `uo-slides-export.wasm` (new) | 3,720,269 | 1,342,891 | 996,578 |
+
+It imports nothing. `uo-slides.wasm` and `uo-slides-editor.wasm` are untouched by this (a new feature and a `cfg`'d module only); not
+rebuilt here for a byte comparison (the disk was below 1 GB).
+
+### Tests
+
+| Test | Result |
+|---|---|
+| `crates/uo-wasm/tests/slides_export.test.mjs` (`slides-export,count` build, `UO_SLIDES_EXPORT_WASM`; `node --expose-gc --test`) | Markdown/HTML **4,188/4,188** byte-exact to `uo-pptx/tests/captures/export.tsv` (698 decks, one handle per deck, TS rules); PDF **104/104** equal to the native `export-pdf.tsv`; refusals (junk, empty, a `.ppt`, an unknown format, no fonts, a non-TrueType font, an empty family, a 65th font, an aborted signal, freed handle); M4: 10 rounds of every format + a refusal over two decks leave the live bytes exactly, 10,000 open/free + 200 refused opens, 2,000 handles through the finalizer; the reserve: 82/84 exports of the samples without `memory.grow` (two grow: a 3-D-transition deck's HTML and `showcase_animado`'s PDF, whose output is far larger than the input) — 6/6 |
+| `crates/uo-ffi/tests/slides_text_abi.rs` | the 28 samples × 6 option sets on both routes = the capture (168/168), the default rules = `uo_pptx::export` directly, refusals, M1 |
+| `core/dotnet/UniversalOffice.Pptx.Tests/ExportTests.cs` | the same 168 cases on `PptxExport` and `PptxDeck`, defaults, refusals; the Pptx facade suite 19/19 |
+
+### Left
+
+1. ~~The CI tsc line does not list `js/slides-export-engine.ts`, its `.check.ts` and the ambient `.d.ts`~~ — added to the tsc line
+   of `.github/workflows/rust-core.yml` by the P1/P2/P5 work (next section); the Node test is not in a CI job yet.
+2. No browser (Chromium) run of the element's export path and no `build:pkg slides` run here (the worktree has no `node_modules`).
+3. Cancellation inside an export (no polling hook; the binding checks its signal before and after, as the Sheet export).
+4. The fuzz target `pptx_export` was compiled, not run (disk).
+
+## Slides without the TS model (as built) (2026-11-25, Opus 5.5 — wave A, P1 + P2 + P5)
+
+`engine="rust"` on `<universal-slides>` and `<universal-slides-viewer>` builds NO TS model and calls no function of the TS engine
+packages (slides-core, shared/charts, shared/drawingml), proven by a counting guard over the harness scripts. The TS path stays behind
+the `engine` switch (`ts`, the default) until Step 2.
+
+### P1 — the editor reads from its Rust session
+
+The element kept a TS `PptxPackage` mirrored from the parts every answer carried, and re-read the TS model from it for everything it
+reads. Now:
+
+| Read | Before (TS) | Now (Rust) |
+|---|---|---|
+| hit tests, selection, handles, drag preview, the empty-placeholder prompts, the inline text overlay, `getShapeInfo`, `getTextFormat`, `getLink`, `isSlideHidden`, `getSlideBackgroundColor`, `getSlideTransition`, `getSlideAnimations` | `this.slides[i]` (TS `readSlide`) | query `slide(i)` → `EdSlide` (`src/slides_edit/read.rs` over the session's `SlideModel`), turned into the TS field names by `ed-model.ts` `slideFromWire`; cached per slide, dropped at every answer that changed the package |
+| `getLayouts`, `getSlideLayout` | `deck.listLayouts`/`layoutOf` | queries `layouts`, `slideLayout(i)` (`Editor::layouts`, `slide_layout`) |
+| `getProperties` | `deck.readProperties` | query `properties` (`Editor::properties`) |
+| `findText` (and the hits of `replaceText`) | the TS model | query `findShapes` (`Editor::find_shapes`: slide and shape INDEX, the element's `FindHit`) |
+| `getShowSettings`, `getSlideSize`, slide count, notes, a11y text, thumbnails | `this.pres`, `this.slides`, `readSlideNotes`, `a11yShapesOf` | the viewer's Rust document (`showSettings`, `slideW/H`, `count`, `notes`, `outline`): the viewer is "Rust only" (`pkg` null) for the editor too |
+| `previewSlide('animations')` | the TS placed effects of `play()` | `animEndMs` per slide in the Rust timeline info (`uo_slides_timeline_info` gained one `f64`) |
+| `savePptx` with fonts, undo/redo state, dirty, font option | already Rust (B8) | unchanged |
+| the package copy | the parts of every answer applied to a TS `PptxPackage` | none: `uo_slides_editor_set_mirror(ed, 0)` — the answers NAME the changed parts (an empty `bytes`; absent = removed); the element drops its slide cache, the decoded pictures of changed media parts and the notes on any change |
+
+- Schema `core/schema/slides_edit.uos`: `QueryOp` gained `Slide`, `FindShapes`, `Layouts`, `SlideLayout`, `Properties`; `QueryAnswer`
+  gained `Slide(EdSlide)`, `Found`, `Layouts`, `Properties(DocProperties)`; the `Ed*` structs carry exactly the fields the editing
+  surface reads (`ed-model.ts` declares the same subset; the TS `Slide` satisfies it, so one element code serves both engines).
+  Codec regenerated (`cargo run -p uo-schema -- generate`).
+- `edit-surface.ts` is typed on `ed-model.ts` (no slides-core type). The gallery icons of Insert › Shapes come from a generated table
+  (`chrome-shape-icons.ts`, `slides/packages/slides/tools/gen-shape-icons.mjs`: the frozen `evalPreset` at 18 × 18, the doubles kept
+  exactly) instead of `evalPreset` at run time; both engines draw them from the table.
+- Clipboard: a Rust clip's `source` is the session (identity only; a TS editor compares it with its own package and never matches).
+
+### P2 — module readiness, the blank deck, faults
+
+- `<universal-slides engine="rust">` preloads `uo-slides-editor.wasm` when it connects (and `src` waits for it). `loadPptx` opens the
+  presentation SYNCHRONOUSLY in the Rust session when the module is ready (a file the engine refuses throws and the open presentation
+  stays, as the TS); before that, or for a `.ppt` (its converter module loads asynchronously), the open completes later — `rustReady()`
+  resolves, `us-loaded` is dispatched, a failure is `us-engine-error`, and the current presentation stays until then. No TS model is
+  built meanwhile.
+- `newPresentation()` is `uo_slides_editor_blank` (byte-equal part by part to the TS `blankDeck`, B8), synchronous with the module
+  ready, else when it arrives (`rustReady()`).
+- The viewer's three remaining TS cases: a `loadPptx` before the module is ready and a `.ppt` open in Rust when the module arrives
+  (`openRustLater`); a trap of the module is `us-engine-error` and the viewer reopens the file in a fresh instance by itself (once per
+  deck: a deck that kills the module every time does not loop). `ensureTsModel` refuses under `engine="rust"`.
+- The editor after a trap: `us-engine-error`, the session is dropped and NO TS model is built — the presentation is gone (the module's
+  memory is); the next `loadPptx`/`newPresentation` opens on a fresh module. Declared (Step 2 semantics; before: the element went on
+  editing on the TS engine from its mirror).
+- The engine attribute switched with a presentation open still moves the CURRENT package to the other engine (`rx.save()` → TS
+  `loadPptx`; TS `pkg.save()` → Rust session), keeping the slide index; the undo history starts again.
+
+### P5 — the viewer's Rust path imports no TS engine module
+
+| Was | Now | Why there |
+|---|---|---|
+| `paintTransition` (slides-core `transition.ts`) on the stage of `present()`/`play()` | `core/crates/uo-wasm/js/slides-transition.ts`: MOVED CODE, verbatim (adaptations: `./slides-reveal.ts`, a local `TransitionInfo`), exported by the engine and called by the viewer when the deck is Rust-only; the TS path keeps slides-core's | canvas compositing of two painted bitmaps (no model, no layout): shell code beside the other moved painter modules (`slides-reveal.ts`, `slides-effects.ts`) |
+| `mediaFadeAlpha`, `gifFrameAt` (slides-core `media.ts`) in the media player | `slides/packages/viewer/src/media-math.ts`: MOVED CODE, verbatim, used by both engines (`mediaStateAt` stays TS-only: the Rust path takes the media states from `SlidesDocument.mediaStates`) | arithmetic over the player's own clock |
+| `lightTable/lightAt/lightFace/bevelPhi`, `patternRows` (`@universal-office/drawingml`) in the painter env of `rust-engine.ts` | the DATA from wasm: `uo_slides_light_table(rig, mat)` and `uo_slides_pattern_rows(prst)` (uo-drawingml `light_table`/`pattern_rows`; feature `slides` now names `dep:uo-drawingml`, already linked through uo-dml-render: no size change); the three interpolations as MOVED CODE in `core/crates/uo-wasm/js/slides-light.ts` (`wasmLight`, `patternRowsOf`, cached per binding), installed by `slides-engine.ts` as the painter's default `light`/`patternRows` | the bevel calls the interpolations per ring pixel: a wasm call per pixel with the rig/material strings would cost more than it saves; the 39 KB of measured tables are no longer in the JS |
+| `a11y.ts` typed on slides-core `Slide`/`Shape` | local structural types (`a11yShapesOf` is the TS path's adapter) | no import of slides-core at all |
+
+### The guard
+
+`tests/browser/support/slides-guard.mjs`: with `--mode guard`, both harnesses alias `@universal-office/slides-core`, `/charts` and
+`/drawingml` to COUNTING SHIMS (every runtime export, from esbuild's metafile, re-exported through a Proxy counting calls,
+constructions and member reads — static members of classes included), and run their own routines with BOTH elements on
+`engine="rust"` and the counters on: the viewer's `compare` (stills, main canvas, thumbnails, notes, a11y text, link hit-test grid) and
+`animate` (play + present frames, media); the editor's seeded scripts with the bars mounted (`topbar bottombar`), plus
+`newPresentation`, `findText`/`replaceText`, both previews and the save with fonts. Self-check: a TS element on the same page is seen by
+the shims. The packages' module BODIES are still evaluated when the page loads (the elements import them statically for the TS path):
+the guard counts uses, not loads. Step 2 removes the imports.
+
+### The TS side of the harnesses: the frozen root
+
+`tests/browser/support/slides-frozen.mjs` builds the FROZEN elements (`UO_TS_ROOT`, default `ts-ref-092`) with their own packages
+into the same page, defined as `universal-slides-ts` / `universal-slides-viewer-ts`; `mk('ts')` creates them (`UO_SS_TS=repo` /
+`UO_SE_TS=repo`: this repository's element on `engine="ts"`, as before; the viewer's serve mode keeps this repository's). Adapters: the
+frozen viewer's `hitTestHyperlink` URL is read as `{ url }`; `rustReady`/`slideAt` are optional. Phase 0 and the guard's self-check use
+this repository's element without the attribute (`mk('repo')`).
+
+### Numbers
+
+| Check | Result |
+|---|---|
+| Editor harness, TS side = the FROZEN editor (`slides_edit_switch.mjs --mode all`, 60 decks × 40 steps, Chromium 1248, tolerance 0) | after every step package **2,460/2,460**, UI state 2,460/2,460 (now also layouts, a slide's layout, animations, link, two finds, notes guard, size), slide pixels 2,460/2,460, main canvas 2,460/2,460; `savePptx()` **360/360**; read model (`edView`: every field of `ed-model.ts`, every slide after the load, the current one after each step) **2,780/2,780** slides; Rust element with a TS model **0**; 1,579 s. Phase 0 green; memory 300 cycles live bytes 570,028–570,526 (spread 498), wasm buffer flat, 0 sessions/handles after the switch to `ts`; faults: DOM move keeps the session and history, `rust→ts→rust` keeps the package, a trap → `us-engine-error`, no TS model, the next load opens on a fresh module |
+| Editor read queries against the frozen TS in Node (`tests/slides_edit_reads.test.mjs`, editor count build) | 273 decks (samples incl. `.ppt` through the ppt module, b1a/b5b/b6a/c1d 60 each) + the same 273 after six edits: 2,359 slides, 14,367 shapes, 2,730 finds, 2,090 layouts, properties: **0 differences** |
+| Viewer harness, TS side = this repository (`slides_switch.mjs --mode all`, `UO_SS_DECKS=100`) | 253 decks, **1,040/1,040** slides, main canvas 698/698, thumbnails/notes 0 different, a11y 1,040/1,040, link hit-tests 0 different, **253/253 TS-free, 0 TS model loads**; anim **7,221/7,221** frames, media 89 frames 0 different; memory flat; faults (new semantics) green; opencost: JS heap TS 31.50 MB vs Rust 13.74 MB + module 12.40 MB, `loadPptx` 827 → 535 ms |
+| Viewer harness, TS side = the FROZEN viewer (same command) | parity 1,038/1,040 in the first full run, **958/958** (213 decks) and link hit-tests 919,680 points 0 different in the second: the 2 slides of `b1a/0031` differed once and are equal in the rerun and alone (a flake of the two-bundle page); anim **7,206/7,221**: 15 frames of `b1a/0039` (7) and `b1a/0049` (8) differ in BOTH full frozen runs, equal when those decks run in their groups or alone and equal against this repository's TS in the full run — open item 1 below; media 89/0 different; memory, faults, phase 0, opencost green |
+| Guard (`--mode guard`) | viewer: 59 decks, 320 slides compared, 449 animated frames — **0 engine exports used**; editor: 20 decks × 24 steps with the bars + newPresentation/find/replace/previews/save with fonts — **0 engine exports used**; self-checks: a TS element uses 9 (viewer) / 7 (editor) exports through the same shims |
+| Native | ABI replay `slides_edit_native.rs` with `UO_EDIT_ALL=1`: 5/5 (unchanged protocol with the mirror on); uo-wasm unit tests incl. `read_queries_never_panic_and_the_mirror_can_be_off`; `cargo test -p uo-pptx --all-features`: 27 binaries, 153 passed; `cargo test -p uo-ffi`: 15 binaries, 93 passed (no digest re-blessed); the .NET Pptx facade suite was run by P4 (19/19; nothing of it changed here) |
+| Node API | `slides_edit_api.test.mjs` 6/6 (M4 10,000 editors 0 B, M2 flat, M5 100 steps), `slides_api.test.mjs` 9/9 |
+| Fuzz | `slides_edit_wire` (new `Query` variants: slide existence, find by index = find by id, every answer encodes; 5 new seeds): 612,570 executions in 90 s (debug fallback), 0 crashes; `pptx_export` (P4's): 61,060 in 60 s, 0 crashes |
+| TS | `slides_switch_tsc.mjs` (new: the viewer's and the editor's own tsconfig with path mappings to the frozen toolchain) exit 0 for both; the core's strict tsc line with the new `slides-light.ts`, `slides-transition.ts` (and P4's export glue) exit 0; the editor's vitest through `slides_switch_vitest.mjs` (new) **54/54** |
+| Lint | clippy `-D warnings --no-deps`: uo-wasm wasm32 `slides`, `slides-edit`, `slides-ppt` and native lib + `slides_edit_native` (`slides-edit,slides-ppt`), uo-pptx native all-targets all-features and wasm32 all-features: clean (one `f64::max` replaced by the JS `Math.max` rule); `tests/grep-bans.sh` clean; rustfmt clean on the changed files |
+
+### Sizes (`--profile wasm`, no `count`; gzip = Node zlib level 9; before = HEAD's sources of the changed files, same tree otherwise)
+
+| Module | Before raw / gzip | After raw / gzip |
+|---|---|---|
+| `uo-slides.wasm` | 2,994,618 / 1,079,607 | 2,995,885 / **1,080,219** (+612 B: the light/pattern exports, `animEndMs`) |
+| `uo-slides-editor.wasm` | 3,496,831 / 1,255,188 | 3,515,575 / **1,261,071** (+5,883 B: the read queries and their codec) |
+| `uo-slides-ppt.wasm` | 889,587 / 334,028 | unchanged |
+
+### Left (for Step 2 in Slides)
+
+1. The 15 frames of `b1a/0039`/`b1a/0049` against the FROZEN viewer in the full anim sequence (equal alone, equal in their groups, equal
+   against this repository's TS): suspected page state of the two-bundle harness (two font resolvers on one `document.fonts`), not
+   classified pixel by pixel yet.
+2. The TS path itself: `engine`, the TS model branches of both elements, the static imports of slides-core/charts/drawingml (their module
+   bodies still evaluate at page load), `deck-edit`/`xml-edit`/`history`/`blank-deck`, the in-repo TS of `paintTransition`/media/a11y
+   adapters. Step 2 deletes them; the Rust path has nothing left on them (guard).
+3. A trap still loses an editor's unsaved edits (no mirror to reopen from); a host that wants recovery saves periodically.
+4. The viewer harness's serve mode (real Safari) keeps this repository's TS element as its TS side.
+5. `insertImage` still measures the picture's natural size in the browser (B8 decision 9; not a TS engine use).

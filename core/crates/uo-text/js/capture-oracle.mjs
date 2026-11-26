@@ -8,6 +8,8 @@
 //                    contexts, the `/i` Canonicalize, JS whitespace helpers over random UTF-16 strings
 // collation_v8.txt   the collation keys of every code point (exceptions to a stated default plus a digest for
 //                    Hangul), pairwise comparisons, random pairs and sorts, run on the TS collation.ts itself
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const check = process.argv.includes('--check');
@@ -297,7 +299,9 @@ for (let i = 0; i < 1800; i++) {
 const C = [];
 C.push(`@node ${process.version}`);
 C.push(`@unicode ${process.versions.unicode}`);
-const col = await import(new URL('../../../../sheet/packages/calc/src/collation.ts', import.meta.url).href);
+// the frozen TS collation (rust-only plan step 0: never the in-repo calc package, which goes away)
+const tsRoot = process.env.UO_TS_ROOT ?? 'D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx';
+const col = await import(pathToFileURL(join(tsRoot, 'sheet/packages/calc/src/collation.ts')).href);
 const { compareText, collationKey } = col;
 const OTHER = 100000;
 const CJK = 400000;

@@ -45,7 +45,7 @@ fn d2b_f3_model_files_match_the_ts() {
             let t = make_synthetic(rec.get("build").unwrap(), &mut ids);
             (ids, uo_docx::model::MediaStore::default(), t)
         } else {
-            let bytes = std::fs::read(root.join(rel)).unwrap();
+            let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
             let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
             let doc = read_document(&pkg, &ReadOptions { sources: true, ..ReadOptions::default() }).unwrap();
             (doc.ids.clone(), doc.media.clone(), (*doc.body.tables.get(ti).unwrap().table).clone())

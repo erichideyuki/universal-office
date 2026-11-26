@@ -17,7 +17,7 @@ for (const compat of COMPATS) for (const [font, size, words, w] of configs) {
   const nat = W(first), spaces = words - 1, sp = W(' ');
   const lo = TEXT_W - nat - 0.02 * spaces * sp;
   const steps = Math.ceil((0.42 * spaces * sp) / 4);
-  const word = JSON.parse(readFileSync(join(here, '..', '..', 'packages', 'docx-layout', 'test', 'oracle', 'justify7', `${name}.word.json`), 'utf8'));
+  const word = JSON.parse(readFileSync(join(here, '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', 'justify7', `${name}.word.json`), 'utf8'));
   const lines = word.pages.flatMap((p) => p.lines);
   // cada parágrafo: 1ª linha termina com FIM? (texto sem espaços)
   let li = 0, lastFit = null, firstRej = null;

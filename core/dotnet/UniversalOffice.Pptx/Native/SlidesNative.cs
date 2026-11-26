@@ -14,6 +14,10 @@ internal static unsafe partial class SlidesNative
     internal const uint JobCompress = 1;
     /// <summary>`SLIDES_JOB_TS_STRICT`: the frozen TS Slides for this PDF (parity tests only).</summary>
     internal const uint JobTsStrict = 2;
+    /// <summary>`SLIDES_TEXT_*` of the Markdown/HTML exports: pictures as data URIs, a whole HTML document, the TS rules.</summary>
+    internal const uint TextImages = 1;
+    internal const uint TextFullDocument = 2;
+    internal const uint TextTsStrict = 4;
 
     [StructLayout(LayoutKind.Sequential)]
     internal struct DeckOptions
@@ -28,6 +32,13 @@ internal static unsafe partial class SlidesNative
         public uint Size;
         public uint Flags;
         public ulong Reserved;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct TextJob
+    {
+        public uint Size;
+        public uint Flags;
     }
 
     [LibraryImport(Library, EntryPoint = "uo_deck_open")]
@@ -53,6 +64,12 @@ internal static unsafe partial class SlidesNative
 
     [LibraryImport(Library, EntryPoint = "uo_pptx_to_pdf")]
     internal static partial int PptxToPdf(ConverterHandle converter, byte* data, nuint len, SlidesJob* job, CancelHandle cancel, out BufferHandle pdf);
+
+    [LibraryImport(Library, EntryPoint = "uo_deck_to_text")]
+    internal static partial int DeckToText(DeckHandle deck, uint format, TextJob* job, out BufferHandle text);
+
+    [LibraryImport(Library, EntryPoint = "uo_pptx_to_text")]
+    internal static partial int PptxToText(byte* data, nuint len, DeckOptions* options, uint format, TextJob* job, out BufferHandle text);
 
     [LibraryImport(Library, EntryPoint = "uo_ppt_to_pptx")]
     internal static partial int PptToPptx(byte* data, nuint len, DeckOptions* options, out BufferHandle pptx);

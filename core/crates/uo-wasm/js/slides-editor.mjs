@@ -94,6 +94,8 @@ export function bindSlidesEditor(w, uo) {
     }
     setRandomSeed(seed) { w.uo_slides_editor_set_random_seed(this.#live(), seed >>> 0); }
     setTextLang(lang) { w.uo_slides_editor_set_text_lang(this.#live(), ...text(lang)); }
+    /** false: the answers name the changed parts without their bytes (an empty `bytes`; absent = removed) */
+    setMirror(on) { w.uo_slides_editor_set_mirror(this.#live(), on ? 1 : 0); }
     /** the clip bytes of a shape of the current slide (a `Clip` message), or null when it cannot be copied */
     copyShape(id) {
       const { status, data } = take(w.uo_slides_editor_copy_shape(this.#live(), this.#deck, ...text(id)));

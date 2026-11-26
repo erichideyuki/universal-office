@@ -895,7 +895,7 @@ fn d2b_f4_session_matches_the_element() {
         if only.as_deref().is_some_and(|o| o != rel) {
             continue;
         }
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         let mut s = Session::open(
             bytes,
             OpenOptions { sig_mode: SigMode::Ts, ts_formula_errors: true, ts_numbering: true, ..OpenOptions::default() },

@@ -153,7 +153,7 @@ fn replay(name: &str, keep: impl Fn(&str) -> bool, expected: &Expected<'_>) {
         } else if let Some(b) = embedded.remove(key) {
             b
         } else {
-            match std::fs::read(root.join(key)) {
+            match std::fs::read(uo_testkit::fixtures::path(&root, key)) {
                 Ok(b) => b,
                 Err(e) => panic!("{key}: {e}"),
             }
@@ -425,7 +425,7 @@ fn save_cross_readers() {
                 (b.clone(), p)
             }
             None if key.contains('!') => continue,
-            None => (std::fs::read(root.join(key)).unwrap(), root.join(key)),
+            None => (std::fs::read(uo_testkit::fixtures::path(&root, key)).unwrap(), uo_testkit::fixtures::path(&root, key)),
         };
         for (facet, value) in &record.facets {
             let Some(app) = facet.strip_prefix("load.").and_then(App::from_id) else { continue };

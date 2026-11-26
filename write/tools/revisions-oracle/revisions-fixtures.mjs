@@ -1,7 +1,7 @@
 // Fixtures do controle de alterações: o corpo (w:body sem o sectPr) que o Word
 // gravou em cada experimento de revisions-xml.ps1, normalizado — rsids, ids de
 // parágrafo, proofErr, w:lang, _GoBack e os VALORES de w:id/w:date/w16du:dateUtc
-// saem (o resto fica) — em packages/docx-core/test/fixtures/revisions/word.json.
+// saem (o resto fica) — em core/tests/fixtures/docx/revisions/word.json.
 // Os testes do docx-core refazem cada operação no nosso modelo e comparam.
 //
 //   node write/tools/revisions-oracle/revisions-fixtures.mjs <pasta com os .docx do Word>
@@ -40,7 +40,7 @@ for (const f of readdirSync(src).filter((n) => n.endsWith('.docx')).sort()) {
   // imagens: só a presença do desenho (os bytes e os ids do Word não interessam)
   out[f.replace(/\.docx$/, '')] = body.replace(/<w:drawing>[\s\S]*?<\/w:drawing>/g, '<w:drawing/>');
 }
-const dir = join(writeRoot, 'packages', 'docx-core', 'test', 'fixtures', 'revisions');
+const dir = join(writeRoot, '..', 'core', 'tests', 'fixtures', 'docx', 'revisions');
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'word.json'), `${JSON.stringify(out, null, 1)}\n`);
 console.log(`${Object.keys(out).length} casos → ${join(dir, 'word.json')}`);

@@ -8,7 +8,7 @@ namespace UniversalOffice.DocBinary.Tests;
 
 /// <summary>
 /// Paridade do conversor .doc → .docx com o JS: o .NET converte as fixtures
-/// sintéticas de write/packages/docx-core/test/fixtures/doc e cada parte do
+/// sintéticas de core/tests/fixtures/docx/doc e cada parte do
 /// pacote tem de ser IDÊNTICA à gerada pelo conversor JS
 /// (dotnet/tests/fixtures/expected/doc, regenerável com tools/gen-parity-doc.mjs).
 /// </summary>
@@ -22,7 +22,7 @@ public class DocBinaryParityTests
         while (dir is not null)
         {
             if (Directory.Exists(Path.Combine(dir.FullName, "dotnet", "tests", "fixtures", "expected", "doc")) &&
-                Directory.Exists(Path.Combine(dir.FullName, "write", "packages", "docx-core", "test", "fixtures", "doc")))
+                Directory.Exists(Path.Combine(dir.FullName, "core", "tests", "fixtures", "docx", "doc")))
                 return dir.FullName;
             dir = dir.Parent;
         }
@@ -30,7 +30,7 @@ public class DocBinaryParityTests
     }
 
     private static string ExpectedDir => Path.Combine(RepoRoot, "dotnet", "tests", "fixtures", "expected", "doc");
-    private static string InputDir => Path.Combine(RepoRoot, "write", "packages", "docx-core", "test", "fixtures", "doc");
+    private static string InputDir => Path.Combine(RepoRoot, "core", "tests", "fixtures", "docx", "doc");
 
     public static IEnumerable<object[]> FixtureNames() =>
         Directory.GetDirectories(Path.Combine(LocateRoot(), "dotnet", "tests", "fixtures", "expected", "doc"))

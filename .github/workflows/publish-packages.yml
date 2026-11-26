@@ -172,6 +172,7 @@ jobs:
           build uo-sheet-editor.wasm   sheet,sheet-edit
           build uo-xls.wasm            sheet-xls
           build uo-sheet-export.wasm   sheet-export
+          build uo-slides-export.wasm  slides-export
           ls -l target/pkg-wasm
 
       # writes <package>/publish/ for every package (tools/build-pkg.mjs)

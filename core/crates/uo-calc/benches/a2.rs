@@ -58,7 +58,7 @@ fn a1(k: &str) -> (u32, u32) {
 /// The formula list of `bench-a2.mjs` `formulaList()` (texts as UTF-16, with their cell).
 fn formula_list() -> Vec<(Vec<u16>, u32, u32)> {
     let crate_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let oracle = crate_dir.join("../../../sheet/packages/calc/test/oracle");
+    let oracle = crate_dir.join("../../tests/fixtures/calc-oracle");
     let mut files: Vec<_> =
         std::fs::read_dir(&oracle).unwrap().map(|e| e.unwrap().path()).filter(|p| p.to_string_lossy().ends_with(".cases.json")).collect();
     files.sort();

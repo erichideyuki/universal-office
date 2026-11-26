@@ -1,4 +1,4 @@
-// Relatório motor × Word sobre os casos do oráculo (packages/docx-layout/test/oracle).
+// Relatório motor × Word sobre os casos do oráculo (core/tests/fixtures/word-layout-oracle).
 //   node tools/layout-oracle/report.mjs [grupo] [--verbose]
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -8,7 +8,7 @@ import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const writeRoot = join(here, '..', '..');
-const oracleDir = join(writeRoot, 'packages', 'docx-layout', 'test', 'oracle');
+const oracleDir = join(writeRoot, '..', 'core', 'tests', 'fixtures', 'word-layout-oracle');
 // compila o comparador TS (do teste) para um módulo temporário
 const out = join(here, '.out', 'oracle-compare.mjs');
 await build({ entryPoints: [join(writeRoot, 'packages', 'docx-layout', 'test', 'oracle-compare.ts')], bundle: false, format: 'esm', outfile: out, logLevel: 'error' });

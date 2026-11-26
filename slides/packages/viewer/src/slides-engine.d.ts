@@ -3,6 +3,10 @@
 // the alias `@universal-office/slides-engine` (`build:demo`, tools/build-pkg.mjs `ENGINE`).
 // `core/crates/uo-wasm/js/slides-engine.check.ts` assigns the real module to this declaration: drift fails the core's tsc line.
 declare module '@universal-office/slides-engine' {
+  /** The slide-show transition painter of the Rust path (core/crates/uo-wasm/js/slides-transition.ts, moved shell code). */
+  export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImageSource, to: CanvasImageSource,
+    tr: { type: string; attrs: Record<string, string>; durMs: number }, p: number, r: { x: number; y: number; w: number; h: number },
+    canvasW: number, canvasH: number): void;
   type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 
   /** The error of an export (`status`: 3 unreadable deck, 4 limit, 5 argument, 6 no such item, 14 a `.ppt` without its module). */
@@ -97,7 +101,7 @@ declare module '@universal-office/slides-engine' {
   }
 
   export class SlidesTimelineHandle {
-    info(): { durationMs: number; tickMs: number; mediaClock: number; slides: { index: number; startMs: number; endMs: number; animStartMs: number; transitionMs: number }[] };
+    info(): { durationMs: number; tickMs: number; mediaClock: number; slides: { index: number; startMs: number; endMs: number; animStartMs: number; transitionMs: number; animEndMs: number }[] };
     stateAt(t: number): { pos: number; index: number; from: number; transitionProgress: number; animMs: number; ended: boolean; effects: number; transition: TransitionWire | null };
     free(): void;
   }

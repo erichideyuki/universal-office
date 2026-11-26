@@ -3727,3 +3727,134 @@ One agent (Opus 5.5). Generator and first Excel run ≈ 40 min; the emission/ove
 anchor edges, the pane touch rule, the overlay's graphics state, chart-sheet orientation, `&G` px rounding) ≈ 1 h; tests,
 hostile/memory, record ≈ 1 h. Rework: the first wasm-safety review moved the no-print flag out of the reader and the
 viewer's shape reader back to its original form (DR-4).
+
+---
+
+## Sheet without the TS mirror (as built) (2026-11-25, Opus 5.5; S1 + S2 of `rust-only-plan.md`)
+
+`<universal-sheet engine="rust">` no longer builds the TS model. Before: every workbook was parsed by sheet-core
+(`openSpreadsheet` in `loadXlsx`), kept as a mirror reloaded from the Rust save after each structural operation
+(`syncTsFromRust`, ≈ 1.5 s on giant-1m), and served most reads and all hit tests. Now `loadXlsx` under `engine="rust"`
+(`loadRust`) only resets the element and starts the modules; the views of the element are *light* (`rustView`: the
+facts the hit tests, the hover and the keyboard read, an empty `worksheet`), the edges `xs`/`ys` are the painting
+viewer's `recalcGrid`, and every cell read is a command of the session. The TS path (`engine` absent or `ts`, and the
+fall-backs) is unchanged; it goes in 0.10 step 2.
+
+### What moved to Rust (element member → source)
+
+| Member / internal | Rust | Wasm |
+|---|---|---|
+| views: merges, comments, hyperlinks, list validations, frozen panes, grid lines, chart sheet, RTL; sheet names (`getSheetNames`, `selectRange` with a sheet, hyperlinks to a sheet); Normal font (`defaultFontName`) | `read::facts::SheetFacts::of`, `normal_font`; `Session::sheet_facts`, `workbook_sheet_names` | `uo_sheet_info` (viewer), cmds `info` / `names` (editor) |
+| `recalcGrid` and so every hit test (`cellAt`, `resizeHitAt`, `ensureVisible`, scrollbars, editor overlay, `colWidth`/`rowHeight`), `debugGridEdges` | `Viewer::edges` (the active sheet's `Geometry`; extents grown as the TS does) | `uo_sheet_edges`, `uo_sheet_edit_edges` (`which`: columns/rows) |
+| header-edge drag preview (`applyResizePreview`) | `Viewer::preview_size` (the viewer only, until its next rebuild) | cmd `preview_size` |
+| `getCellFormat` | `Session::cell_format` | cmd `cell_format` |
+| display text of `us-selection` (`displayText`) | `Session::display_text_at` | cmd `display` |
+| `selectionStats`, `formatStat` | `Session::selection_stats`, `format_stat` | cmds `stats`, `format_stat` |
+| Ctrl+arrows (`dataEdge`), Ctrl+End (`lastUsedCell`), `getUsedRangeRect` | `Session::data_edge`, `last_cell`, `used_extent` | cmds `data_edge`, `last_cell`, `used` |
+| `getProperties` (the docProps parts; the tag parsing stays in the shell) | `Session::part_text` | cmd `part` |
+| `debugCellDisplays` | `Session::debug_cell_displays` (moved from the test support's `display_lines`: model order, shadowed duplicates, CF and table layers) | cmd `displays` (two-phase: `{"$need":1}`) |
+| `mergeLosesData`, `columnWidth`, `rowHeightPt` | existing session methods, now routed | cmds `merge_loses_data`, `column_width`, `row_height_pt` |
+| `renderRegionToCanvas` | `Viewer::emit_region` (C4b) | `uo_sheet_region`, `uo_sheet_edit_region` |
+| chart sheets and drawings painted by the EDITOR module | the editor's viewer gets the viewer module's protocol: DrawingML measures, media, recipes, image sizes, metric families, rules | `uo_sheet_edit_{dml_needs,dml_answer,media,is_recipe,set_image_size,font_names,set_metrics,set_rules}` |
+| `formula-locale` changed after the open | `Session::set_host_format` | cmd `set_locale` |
+| `drawingsReady` | the editor open, the fonts of the styles, a frame, the pictures decoded (`SheetFrames.settled`) | — |
+| S2: the row fit of wrapped text, measured | the session's table answered by the shell (`fit_pending`, `refit`; state `fit`) | `uo_sheet_edit_fit_{needs,font,provide}`, cmd `refit` |
+| S2: autofit (double-click on a header edge, `autofitColumns`) | `Session::autofit_needs` / `provide_text_widths` (`TextWidths`: whole-text widths measured as the TS `autofitCol` measures them) | cmds `autofit_needs`, `text_widths` |
+| S2: function names (autocomplete, Insert Function, `getFunctionNames`) | `uo_calc::catalogue` → the generated `sheet/packages/sheet/src/function-names-data.ts` (`js/sheet-gen-function-names.mjs`; `sheet_edit.test.mjs` fails when it is stale) | cmd `function_catalog` |
+| S2: formula language/region of the shell | `formula-tag.ts` (no calc: the decimal of pt-BR/en-US and `Intl`) | — |
+| S2: `formatNumeric` | `uo_numfmt` through `grid::display_text` | `uo_sheet_format_numeric` |
+
+Shell code without the engine packages: `refs.ts` (A1 references, the Compound File signature; the element and the bars use
+it instead of sheet-core's), `formula-tag.ts`, `function-names.ts`, `format-numeric.ts`. The TS `SheetCalc` is built on
+first use only (the `calc` getter; the Rust path never builds it). `formula-locale.ts` keeps the full calc locale for the
+TS path, over `formulaTag`.
+
+JS glue: `SheetFrames` (`js/sheet-engine.ts`) is the painter of a list stream shared by the viewer's `SheetBook` and the
+editor's `SheetEditBook`; pictures are decoded once per PART (the editor rebuilds its viewer after a change with a new
+stream generation, which renumbers the media). `sheet.mjs` exports the layouts (`decodeNeeds`, `encodeAnswers`,
+`decodeDmlNeeds`, `decodeEdges`, `decodeRegion`, `readFontDesc`) the editor binding reuses; `SheetEditor.query`,
+`settleFit`, `provideAutofit`. The wasm side shares the same helpers (`needs_out`, `font_out`, `provide_in`,
+`dml_needs_out`, `dml_answer_in`, `media_out`, `font_names_out`, `ShellEnv`, `facts_json`, `edges_out`).
+
+### Decisions
+
+| Id | Decision |
+|---|---|
+| S1-1 | **Geometry from the painting viewer**, not from the session's views: the hit tests must match the frame. The editor's viewer is rebuilt after every model change (C5b) with a NEW stream generation; before, every rebuild restarted at generation 1, the shell's decoder rejected the delta and the TS mirror painted instead (hidden by the mirror). |
+| S1-2 | **Light views** carry an empty `worksheet`; every read of the TS model in the element has a `rustMode` branch. The facts of a sheet are read when it becomes active and after structural operations; the edges after any change whose extent (the zoom-1 totals) moved. |
+| S1-3 | Before the editor session is open the reads come from the viewer (facts, edges, camera); cell reads answer defaults until then (step 2: module readiness of the sync APIs). |
+| S1-4 | Module failures keep the TS fall-backs (open → `rustToTs`, an editing command → `rustFallback`, exports → the TS exporters). They are the only way the Rust path reaches the engine packages; the guard proves the scripts never take them. |
+| S2-1 | **`formatNumeric`** keeps its name and signature: it answers from the sheet module on the page (any Rust element, or after `await loadFormatNumeric()`, new); without one, the TS formatter until step 3, after which it throws until `loadFormatNumeric()` resolves. |
+| S2-2 | The session's row fit has no native measurer in wasm: a fit that lacks measurements is recorded (`fit_pending`), the shell answers the session's table and `refit` runs. An undo entry taken in between keeps the unmeasured heights (only the first time a font/character is met). |
+| S1-D1 | Declared: a row whose fit depends on a value the open-recalc computes (x1-0015 Plan3 row 8: a wrapped `CONCATENATE` without `<v>`) — Rust fits after the recalculation (as Excel shows the row), the TS fits before its recalculation and never again. 24 read facets (`edges`, `used` of that sheet). |
+
+### Verification
+
+| Run | Result |
+|---|---|
+| `uo-wasm/tests/sheet_edit_element.mjs` (TS side = the FROZEN element of `UO_TS_ROOT`, default `clickcompliance-docx`; Rust side = this repository's element; `ts-strict`) | **851/851** facets (C5b's 491 — 98 steps × save, displays, selection, undo flags, sheets, plus the fall-back — and 360 of the read-only pass), 0 fall-backs; **read facets 10,968/10,992 equal + 24 declared (S1-D1), 0 unexplained** (17 facets — format, properties, stats, formatStat, bar, sizes, panes, mergeLosesData, used range, clipboard flag, Normal font, function names, locale/zoom/sheet, undo labels, grid edges, camera size, view facts — after every step and over 18 read-only workbooks × 6 selections × ≤ 3 sheets × 2 languages); **keyboard 1,350/1,350** (Ctrl+arrows, Ctrl+End/Home, Shift, Tab, PageDown, End); Excel rules 12/12 |
+| the guard (both element harnesses): the Rust bundle reaches `sheet-core`, `sheet-calc`, `slides-core`, `charts`, `drawingml` only through counting shims (`tests/sheet_element_support.mjs`: every export wrapped — calls, constructions, table reads; export lists from esbuild's metafile) | **0 uses** by `engine="rust"`; self-check: the injected TS fall-back IS seen by the shims |
+| `uo-wasm/tests/sheet_export_element.mjs` (TS side frozen; EX-1 alias on both sides) | **97/97**, 0 fall-backs, guard 0 |
+| `uo-wasm/tests/sheet_edit.test.mjs` | 12/12 (new: S1 reads, S2 autofit and fit, the function catalogue against the module, `formatNumeric`) |
+| `uo-wasm/tests/sheet_api.test.mjs` | viewer 5 + 1 skipped (new: facts, edges, camera, `formatNumeric`); editor module 5/5 |
+| `cargo test -p uo-xlsx --all-features --lib --tests` | 34 test binaries green; `edit_parity` 16,064 facets, 16,009 equal, 55 declared (C5b-5), 0 unexplained; 800/800 results |
+| `sheet_route`, `sheet_xls` | 5/5, 4/4 |
+| sheet package vitest (path-mapped config over the main checkout's tools) | 117/117 |
+| `tsc` of the package (path-mapped) | only the 6 known unresolved `@universal-office/converter` imports; the engine glue's strict `tsc`: 3 of C4b's 6 `SheetBook` literal-type errors left |
+| viewer budgets (`js/bench-wasm.mjs`, `uo-sheet.wasm` before → after; the emission code is untouched) | giant-1m 1080p frame 0.836 → 0.815 ms, message 42,963 B (unchanged); giant-200k 0.962 → 0.966 ms, 48,529 B |
+| open (`tests/sheet_open_bench.mjs`, fake DOM, Node 24, giant-1m, medians of 3, HEAD element and modules vs now) | `loadXlsx` blocks **1,723.6 → 0.0 ms**; editor session ready (views built from it) **2,248.3 → 487.3 ms** |
+
+### Wasm sizes (`--profile wasm`, no `wasm-opt`, gzip -9; before = `fde84f7b`)
+
+| Module | Raw before → after | Gzip before → after |
+|---|---|---|
+| `uo-sheet.wasm` (`sheet`) | 3,877,631 → 3,892,293 B | 1,384,824 → **1,389,358 B** (+4.5 KB: facts, edges, camera, formatNumeric) |
+| `uo-sheet-editor.wasm` (`sheet,sheet-edit`) | 6,825,347 → 6,897,037 B | 2,338,539 → **2,365,385 B** (+26.8 KB: the viewer protocol of the editor, the reads, displays) |
+| `uo-xls.wasm` (`sheet-xls`) | 811,954 → 811,954 B | 314,383 → **314,383 B** (unchanged) |
+| `uo-sheet-export.wasm` (`sheet-export`) | 4,387,551 → 4,387,551 B | 1,592,032 → **1,592,032 B** (unchanged) |
+
+Also verified: `sheet_export_browser.mjs` (Chromium, the published package built with these modules; the TS side = the frozen root's published package on its own page): 6/6 formats = native digests, PDF, live edit, `engine="ts"` not routed, displays and names = the frozen TS element's, a chart sheet painted by the EDITOR module (dr1-0001). `sheet_export.test.mjs` 8/8 (+1 heavy skipped), `sheet_xls` 4/4 (count build), `cargo test -p uo-ffi` green (digests untouched), clippy `-D warnings --no-deps` clean (uo-xlsx native all-targets all-features; uo-wasm native lib and wasm32 for `sheet`, `sheet,sheet-edit`, `sheet-xls`, `sheet-export`; uo-xlsx wasm32 per feature), `grep-bans.sh` and `float-casts.sh` clean (the same lints with the view/edit features: no cast in the new code; 7 older ones in `save/`), rustfmt on the touched files. `core/fuzz` `cargo check --lib --bins` stops on the Slides frontier's in-progress `slides_edit` codec (`QueryOp` not covered), not on the Sheet.
+
+### Files
+
+Rust: `uo-xlsx/src/session/read.rs` (new), `uo-xlsx/src/read/facts.rs` (new), `session/mod.rs` (fields `fit_pending`,
+`text_widths`; `fit_rows` records a fit that lacked measurements), `session/ops.rs` (`autofit_col` over `autofit_texts` /
+`autofit_width`; two helpers crate-visible), `view/mod.rs` (`Viewer::grid`, `edges`, `preview_size`), `read/mod.rs` (one
+module line); `uo-wasm/src/sheet.rs` (shared helpers, `uo_sheet_info`, `uo_sheet_edges`, `uo_sheet_region`,
+`uo_sheet_format_numeric`), `uo-wasm/src/sheet_edit.rs` (the viewer protocol of the editor, the fit exports, edges, region, the
+read commands, a new stream generation per rebuild). JS: `uo-wasm/js/{sheet.mjs, sheet-editor.mjs, sheet-engine.ts,
+sheet-editor-engine.ts, sheet-gen-function-names.mjs}`. Element: `sheet/packages/sheet/src/{universal-sheet.ts,
+rust-engine.ts, sheet-engine.d.ts, formula-locale.ts, formula-autocomplete.ts, chrome-app.ts, index.ts}` and the new
+`{refs, formula-tag, function-names, function-names-data, format-numeric}.ts`. Harnesses: `uo-wasm/tests/
+{sheet_element_support.mjs (new), sheet_edit_element.mjs, sheet_export_element.mjs, sheet_export_browser.mjs,
+sheet_open_bench.mjs (new), sheet_edit.test.mjs, sheet_api.test.mjs}`.
+
+### Left for step 2 (removing the switch) in the Sheet
+
+1. Module readiness of the sync APIs: `loadXlsx` returns before the session is open; until then the cell reads answer
+   defaults, `getSheetNames()` is empty, `addSheet` throws (S1-3). Step 2: an explicit ready promise (as the Slides viewer) or
+   sync reads that wait.
+2. The fall-backs to the TS engine (S1-4: `rustToTs`, `rustFallback`/`syncTsFromRust`, the TS exporters in `chrome-app.ts`,
+   `formatNumeric`'s TS answer) and then the `rustMode` branches, `SheetView`'s TS fields, the painters (`paintRegion`,
+   `cell-paint`, `fills`, `borders`, `cond-format`, `table-styles`, `drawings.ts`), `sheet-calc.ts`, `calc-io.ts`,
+   `edit-text.ts`, `entry*.ts`, `text-metrics.ts`, `cell-text.ts`.
+3. The viewer-first open opens giant workbooks twice (viewer + editor session: 487 ms on giant-1m in Node); one module could
+   serve both once the editor module is always loaded.
+4. `renderRegionToCanvas`/`debugGridEdges` grow the extents of the painting viewer; the TS keeps them for the view's life, the
+   editor's viewer loses them at its next rebuild (no harness difference: the scripts read inside the minimum extents).
+5. The live drag preview lives in the editor's viewer only (no TS-like `colWidths` map in the shell); the session's
+   `rowHeightPt` follows after `resize_drag`.
+6. The session's fit is refitted after the shell measures (S2-2): an undo entry taken between keeps the unmeasured heights.
+7. Fonts arriving later (`onFontsChanged`) do not drop the Rust measurement tables (as before S1: the C4 path).
+8. Hyperlink targets are opened as the TS does (no scheme filter in the shell; the viewer's `linkAt` has Write's filter).
+
+### Process metrics
+
+One agent (Opus 5.5), one session: reading the records and the element ≈ 45 min; Rust (session reads, facts, viewer
+edges/preview, the wasm protocol of the editor's viewer, the read commands) ≈ 1 h; JS glue (`SheetFrames`, the bindings)
+≈ 40 min; the element ≈ 1 h 10 min; harnesses (frozen TS side, guard shims, read and keyboard passes) and the rounds ≈ 1 h;
+verification and record ≈ 1 h. Rework: the displays needed one measurement round for all cells (first run: "does not settle",
+the element fell back); the read-only list first held workbooks with RAND/NOW (open-recalc draws differ by design) and an
+SH1 workbook (C5b-5); the export harness needed EX-1's alias on both sides. Environment: D: filled up during the lint run
+(the shared target `sheet-perf` at 31 GB with three frontiers): 7 GB of incremental caches older than 30 minutes removed
+(no links inside, checked); the later cargo runs with `CARGO_INCREMENTAL=0`.

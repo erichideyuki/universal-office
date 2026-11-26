@@ -354,7 +354,7 @@ fn d2b_f5_session_matches_the_element() {
     let mut docs = 0;
     for rec in cap.records().iter().filter(|r| r.key.ends_with("#0")) {
         let rel = rec.key.trim_end_matches("#0");
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         // wave 7c (S): the TS captures save after note options set back to the loaded ones; the frozen TS writes them only when
         // they differ from the load, into the package it reuses, so the earlier save's `w:footnotePr` stays (Word saves
         // the current options: measured, an undone number format is gone and a number format set back is the current one;

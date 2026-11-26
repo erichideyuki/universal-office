@@ -1,5 +1,6 @@
 // The C# differential harness of uo-docx D3 (record core/docs/modules/uo-docx-d3.md,
-// "Parity harness"). It runs the FROZEN C# Editing API (dotnet/src, identical to main) and
+// "Parity harness"). It runs the FROZEN C# Editing API (dotnet/src of a frozen checkout, identical to main:
+// -p:UoFrozenCsRoot, default in UoD3Harness.csproj) and
 // writes what the Rust tests replay:
 //
 //   tables    <out.rs>                     .NET 10 character tables (IsLetterOrDigit,
@@ -12,7 +13,8 @@
 //                                          number parsing/formatting, ImageInfo, …), internals
 //                                          reached by reflection
 //   corpus    <out.capture> <root> <list>  the scripts (Scripts.cs) over every document named
-//                                          in <list> (paths relative to <root>, one per line);
+//                                          in <list> (keys relative to <root>, one per line: moved
+//                                          fixture trees resolve through Scripts.CorpusPath);
 //                                          `--dump <dir>` writes every saved part for diffing
 //
 // Build and run (output outside the repository):

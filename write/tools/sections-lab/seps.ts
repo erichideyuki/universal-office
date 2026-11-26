@@ -7,7 +7,7 @@ import { layoutDocument } from '../../packages/docx-layout/src/index.js';
 // @ts-expect-error módulo JS do lab
 import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
 
-const dir = join(__dirname, '..', '..', 'packages', 'docx-layout', 'test', 'oracle', 'sections');
+const dir = join(__dirname, '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', 'sections');
 const provider = await createNodeFontProvider();
 for (const name of process.argv.slice(2).filter((a) => a !== '--')) {
   const word = JSON.parse(readFileSync(join(dir, `${name}.word.json`), 'utf8'));

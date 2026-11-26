@@ -20,7 +20,7 @@ use std::cell::RefCell;
 use uo_dml_render::text::{Kerning, MeasureReq, StringKey, TextMetrics};
 use uo_xlsx::book::{Book, ReadLimits};
 use uo_xlsx::grid::cf::CfClock;
-use uo_xlsx::grid::{FontEnv, FontId, ViewportRequest};
+use uo_xlsx::grid::{FontEnv, FontId, MeasureTable, ViewportRequest};
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
 use crate::buf::{NULL_HANDLE, OK, Out, UoBuf, buf, take_bytes};
@@ -49,7 +49,15 @@ pub struct UoSheet {
 
 /// The [`FontEnv`] of the shell's answers (`uo_sheet_set_metrics`).
 #[derive(Default)]
-struct ShellEnv(Vec<(String, String)>);
+pub(crate) struct ShellEnv(Vec<(String, String)>);
+
+impl ShellEnv {
+    /// `name` TAB `metric` lines (UTF-8); `None` when not UTF-8.
+    pub(crate) fn parse(bytes: Vec<u8>) -> Option<ShellEnv> {
+        let t = String::from_utf8(bytes).ok()?;
+        Some(ShellEnv(t.lines().filter_map(|l| l.split_once('\t')).map(|(a, b)| (a.to_owned(), b.to_owned())).collect()))
+    }
+}
 
 impl FontEnv for ShellEnv {
     fn metric_family(&self, name: &str) -> String {
@@ -287,7 +295,12 @@ fn put_units(o: &mut Out, u: &[u16]) {
 pub unsafe extern "C" fn uo_sheet_needs(h: *mut UoSheet) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
-    let n = s.viewer.measure.take_needs();
+    buf(OK, needs_out(&mut s.viewer.measure))
+}
+
+/// The needs of a measurement table in the layout of `uo_sheet_needs` (shared with the editor module).
+pub(crate) fn needs_out(m: &mut MeasureTable) -> Vec<u8> {
+    let n = m.take_needs();
     let mut o = Out::default();
     o.u32(n.texts.len());
     for (f, t) in &n.texts {
@@ -298,7 +311,7 @@ pub unsafe extern "C" fn uo_sheet_needs(h: *mut UoSheet) -> *mut UoBuf {
     for f in &n.font_boxes {
         o.u32(*f as usize);
     }
-    buf(OK, o.0)
+    o.0
 }
 
 /// The description of a font of the measurement table (see the module documentation).
@@ -309,7 +322,12 @@ pub unsafe extern "C" fn uo_sheet_needs(h: *mut UoSheet) -> *mut UoBuf {
 pub unsafe extern "C" fn uo_sheet_font(h: *mut UoSheet, id: u32) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
-    let Some(d) = s.viewer.measure.desc(FontId(id)) else { return buf(BAD_ARG, Vec::new()) };
+    font_out(&s.viewer.measure, id).map_or_else(|| buf(BAD_ARG, Vec::new()), |b| buf(OK, b))
+}
+
+/// A font of a measurement table in the layout of `uo_sheet_font` (shared with the editor module).
+pub(crate) fn font_out(m: &MeasureTable, id: u32) -> Option<Vec<u8>> {
+    let d = m.desc(FontId(id))?;
     let mut o = Out::default();
     o.f64(d.size_pt).f64(d.zoom).u32(d.ppem as u32 as usize).u8(u8::from(d.bold)).u8(u8::from(d.italic));
     o.u32(d.name.len()).bytes(d.name.as_bytes());
@@ -322,7 +340,7 @@ pub unsafe extern "C" fn uo_sheet_font(h: *mut UoSheet, id: u32) -> *mut UoBuf {
         }
     }
     o.u32(d.metric.len()).bytes(d.metric.as_bytes());
-    buf(OK, o.0)
+    Some(o.0)
 }
 
 /// The shell's answers (see the module documentation). 0 ok, 5 malformed.
@@ -335,13 +353,18 @@ pub unsafe extern "C" fn uo_sheet_provide(h: *mut UoSheet, ptr: *mut u8, len: us
     let bytes = unsafe { take_bytes(ptr, len) };
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return NULL_HANDLE };
-    let mut r = Reader { b: &bytes, i: 0 };
+    if provide_in(&mut s.viewer.measure, &bytes) { OK } else { BAD_ARG }
+}
+
+/// The shell's answers into a measurement table (the layout of `uo_sheet_provide`); false when malformed.
+pub(crate) fn provide_in(m: &mut MeasureTable, bytes: &[u8]) -> bool {
+    let mut r = Reader { b: bytes, i: 0 };
     while r.i < bytes.len() {
-        let Some(kind) = r.u8() else { return BAD_ARG };
+        let Some(kind) = r.u8() else { return false };
         let ok = match kind {
             0 => (|| {
                 let (f, cp, px) = (r.u32()?, r.u32()?, r.i32()?);
-                s.viewer.measure.provide_advance(FontId(f), cp, px);
+                m.provide_advance(FontId(f), cp, px);
                 Some(())
             })(),
             1 => (|| {
@@ -352,22 +375,22 @@ pub unsafe extern "C" fn uo_sheet_provide(h: *mut UoSheet, ptr: *mut u8, len: us
                     u.push(r.u16()?);
                 }
                 let px = r.i32()?;
-                s.viewer.measure.provide_text(FontId(f), &u, px);
+                m.provide_text(FontId(f), &u, px);
                 Some(())
             })(),
             2 => (|| {
                 let f = r.u32()?;
                 let (a, d) = (r.f64()?, r.f64()?);
-                s.viewer.measure.provide_box(FontId(f), (!a.is_nan()).then_some(a), (!d.is_nan()).then_some(d));
+                m.provide_box(FontId(f), (!a.is_nan()).then_some(a), (!d.is_nan()).then_some(d));
                 Some(())
             })(),
             _ => None,
         };
         if ok.is_none() {
-            return BAD_ARG;
+            return false;
         }
     }
-    OK
+    true
 }
 
 struct Reader<'a> {
@@ -629,9 +652,14 @@ fn key_out(o: &mut Out, k: &StringKey) {
 pub unsafe extern "C" fn uo_sheet_dml_needs(h: *mut UoSheet) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, dml_needs_out(&s.viewer, &s.pending))
+}
+
+/// The drawings' requests in the layout of `uo_sheet_dml_needs` (shared with the editor module).
+pub(crate) fn dml_needs_out(viewer: &Viewer, pending: &[MeasureReq]) -> Vec<u8> {
     let mut o = Out::default();
-    o.u32(s.pending.len());
-    for r in &s.pending {
+    o.u32(pending.len());
+    for r in pending {
         match r {
             MeasureReq::CharAt1000 { face, ch } => {
                 o.u8(1);
@@ -658,7 +686,7 @@ pub unsafe extern "C" fn uo_sheet_dml_needs(h: *mut UoSheet) -> *mut UoBuf {
             MeasureReq::ImageSize { media } => {
                 o.u8(6);
                 o.u32(usize::try_from(media.0).unwrap_or(0));
-                let part = s.viewer.media(media.0).map(|(p, _)| p).unwrap_or_default();
+                let part = viewer.media(media.0).map(|(p, _)| p).unwrap_or_default();
                 str_out(&mut o, &part);
             }
             MeasureReq::MetaText { font, text } => {
@@ -673,7 +701,7 @@ pub unsafe extern "C" fn uo_sheet_dml_needs(h: *mut UoSheet) -> *mut UoBuf {
             }
         }
     }
-    buf(OK, o.0)
+    o.0
 }
 
 /// The shell's answers to [`uo_sheet_dml_needs`]: per request in order `f64`s (CharAt1000 1, KernAt1000 2, Width 1, Metrics 7,
@@ -687,16 +715,21 @@ pub unsafe extern "C" fn uo_sheet_dml_answer(h: *mut UoSheet, ptr: *mut u8, len:
     let bytes = unsafe { take_bytes(ptr, len) };
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return NULL_HANDLE };
-    let nums: Vec<f64> = bytes.as_chunks::<8>().0.iter().map(|c| f64::from_le_bytes(*c)).collect();
     let pending = std::mem::take(&mut s.pending);
+    if dml_answer_in(&mut s.viewer, &pending, &bytes) { OK } else { BAD_ARG }
+}
+
+/// The shell's answers to the drawings' requests (the layout of `uo_sheet_dml_answer`); false when malformed.
+pub(crate) fn dml_answer_in(viewer: &mut Viewer, pending: &[MeasureReq], bytes: &[u8]) -> bool {
+    let nums: Vec<f64> = bytes.as_chunks::<8>().0.iter().map(|c| f64::from_le_bytes(*c)).collect();
     let mut at = 0usize;
     let mut next = |n: usize| -> Option<Vec<f64>> {
         let v = nums.get(at..at.checked_add(n)?)?.to_vec();
         at += n;
         Some(v)
     };
-    let t = s.viewer.dml_table();
-    for r in &pending {
+    let t = viewer.dml_table();
+    for r in pending {
         let ok = match r {
             MeasureReq::CharAt1000 { face, ch } => next(1).map(|a| t.set_char_at_1000(face, *ch, a[0])).is_some(),
             MeasureReq::KernAt1000 { face, text } => next(2).map(|a| t.set_kern_at_1000(face, text, a[0], a[1])).is_some(),
@@ -726,10 +759,10 @@ pub unsafe extern "C" fn uo_sheet_dml_answer(h: *mut UoSheet, ptr: *mut u8, len:
             }
         };
         if !ok {
-            return BAD_ARG;
+            return false;
         }
     }
-    OK
+    true
 }
 
 /// A picture of the list (`tables.media[index]`): `part_len u32`, the part name, then the bytes (the shell decodes it).
@@ -740,14 +773,15 @@ pub unsafe extern "C" fn uo_sheet_dml_answer(h: *mut UoSheet, ptr: *mut u8, len:
 pub unsafe extern "C" fn uo_sheet_media(h: *mut UoSheet, index: u32) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
-    match s.viewer.media(index) {
-        Some((part, bytes)) => {
-            let mut o = Out::default();
-            o.u32(part.len()).bytes(part.as_bytes()).bytes(&bytes);
-            buf(OK, o.0)
-        }
-        None => buf(NO_SHEET, Vec::new()),
-    }
+    media_out(&s.viewer, index).map_or_else(|| buf(NO_SHEET, Vec::new()), |b| buf(OK, b))
+}
+
+/// A picture of the list in the layout of `uo_sheet_media` (shared with the editor module).
+pub(crate) fn media_out(viewer: &Viewer, index: u32) -> Option<Vec<u8>> {
+    let (part, bytes) = viewer.media(index)?;
+    let mut o = Out::default();
+    o.u32(part.len()).bytes(part.as_bytes()).bytes(&bytes);
+    Some(o.0)
 }
 
 /// Whether bitmap `handle` of the stream is a metafile/PICT/TIFF recipe (1, replayed by the painter) or RGBA (0).
@@ -781,15 +815,20 @@ pub unsafe extern "C" fn uo_sheet_set_image_size(h: *mut UoSheet, media: u32, w:
 pub unsafe extern "C" fn uo_sheet_font_names(h: *mut UoSheet) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, font_names_out(&s.book))
+}
+
+/// The font names of a workbook's styles (UTF-8 lines; shared with the editor module).
+pub(crate) fn font_names_out(book: &Book) -> Vec<u8> {
     let mut names: Vec<&str> = Vec::new();
-    for f in &s.book.styles.fonts {
+    for f in &book.styles.fonts {
         if let Some(n) = f.name.as_deref()
             && !names.contains(&n)
         {
             names.push(n);
         }
     }
-    buf(OK, names.join("\n").into_bytes())
+    names.join("\n").into_bytes()
 }
 
 /// The shell's metric family of font names (`name` TAB `metric` lines, UTF-8): a family the browser does not have is measured as
@@ -803,9 +842,13 @@ pub unsafe extern "C" fn uo_sheet_set_metrics(h: *mut UoSheet, ptr: *mut u8, len
     let bytes = unsafe { take_bytes(ptr, len) };
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return NULL_HANDLE };
-    let Ok(t) = String::from_utf8(bytes) else { return BAD_ARG };
-    s.metrics = ShellEnv(t.lines().filter_map(|l| l.split_once('\t')).map(|(a, b)| (a.to_owned(), b.to_owned())).collect());
-    OK
+    match ShellEnv::parse(bytes) {
+        Some(m) => {
+            s.metrics = m;
+            OK
+        }
+        None => BAD_ARG,
+    }
 }
 
 /// The PowerPoint-over-TS switches of the drawings and charts (default after `uo_sheet_open`: the Office-measured rules, as the
@@ -818,8 +861,189 @@ pub unsafe extern "C" fn uo_sheet_set_metrics(h: *mut UoSheet, ptr: *mut u8, len
 pub unsafe extern "C" fn uo_sheet_set_rules(h: *mut UoSheet, flags: u32) -> i32 {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(s) = (unsafe { sh(h) }) else { return NULL_HANDLE };
-    let rules = if flags & 1 != 0 { uo_dml_render::SlidesRules::ts_strict() } else { uo_dml_render::SlidesRules::default() };
-    s.viewer.set_rules(rules);
+    s.viewer.set_rules(rules_of(flags));
     s.pending.clear();
     OK
+}
+
+// ───────────────────────────── the shell's reads without the TS model (S1) ─────────────────────────────
+
+/// The drawings' rules of `flags` (bit 0 = every TS switch).
+pub(crate) fn rules_of(flags: u32) -> uo_dml_render::SlidesRules {
+    if flags & 1 != 0 { uo_dml_render::SlidesRules::ts_strict() } else { uo_dml_render::SlidesRules::default() }
+}
+
+/// A JSON string literal.
+pub(crate) fn json_str(s: &str) -> String {
+    let mut o = String::with_capacity(s.len() + 2);
+    o.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => o.push_str("\\\""),
+            '\\' => o.push_str("\\\\"),
+            '\n' => o.push_str("\\n"),
+            '\r' => o.push_str("\\r"),
+            '\t' => o.push_str("\\t"),
+            c if (c as u32) < 0x20 => o.push_str(&format!("\\u{:04x}", c as u32)),
+            c => o.push(c),
+        }
+    }
+    o.push('"');
+    o
+}
+
+fn json_opt(s: Option<&str>) -> String {
+    s.map_or_else(|| "null".to_owned(), json_str)
+}
+
+/// A finite number as JSON (`null` otherwise).
+pub(crate) fn json_num(v: f64) -> String {
+    if v.is_finite() { format!("{v}") } else { "null".to_owned() }
+}
+
+/// The JSON of a sheet's facts and the workbook's names (`uo_sheet_info`, the editor's `info` command):
+/// `{"names":[…],"chartsheet":b,"rtl":b,"gridlines":b,"frozen":[c,r],"merges":[[tl,range]…],"comments":[[ref,author|null,text]…],
+/// "links":[[ref,target|null,location|null]…],"lists":[sqref…],"normal":[name,size]}`.
+pub(crate) fn facts_json(book: &Book, f: &uo_xlsx::read::facts::SheetFacts) -> String {
+    let names: Vec<String> = book.workbook.sheets.iter().map(|s| json_str(&s.name)).collect();
+    let merges: Vec<String> = f.merges.iter().map(|(a, b)| format!("[{},{}]", json_str(a), json_str(b))).collect();
+    let comments: Vec<String> =
+        f.comments.iter().map(|(r, a, t)| format!("[{},{},{}]", json_str(r), json_opt(a.as_deref()), json_str(t))).collect();
+    let links: Vec<String> = f
+        .links
+        .iter()
+        .map(|l| format!("[{},{},{}]", json_str(&l.r#ref), json_opt(l.target.as_deref()), json_opt(l.location.as_deref())))
+        .collect();
+    let lists: Vec<String> = f.list_validations.iter().map(|s| json_str(s)).collect();
+    let (nn, ns) = uo_xlsx::read::facts::normal_font(book);
+    format!(
+        "{{\"names\":[{}],\"chartsheet\":{},\"rtl\":{},\"gridlines\":{},\"frozen\":[{},{}],\"merges\":[{}],\"comments\":[{}],\"links\":[{}],\"lists\":[{}],\"normal\":[{},{}]}}",
+        names.join(","),
+        f.chartsheet,
+        f.right_to_left,
+        f.gridlines,
+        f.frozen.0,
+        f.frozen.1,
+        merges.join(","),
+        comments.join(","),
+        links.join(","),
+        lists.join(","),
+        json_str(&nn),
+        json_num(ns)
+    )
+}
+
+/// The edges of the viewer's active sheet: `n_x u32`, `f64 × n_x`, `n_y u32`, `f64 × n_y` (`recalcGrid` at `zoom`, the extents
+/// grown to `min_cols` × `min_rows`); `which` bit 0 = the columns, bit 1 = the rows (0 = both; an axis not asked is empty).
+pub(crate) fn edges_out(viewer: &mut Viewer, zoom: f64, min_cols: u32, min_rows: u32, which: u32) -> Option<Vec<u8>> {
+    let (xs, ys) = viewer.edges(zoom, min_cols, min_rows)?;
+    let (want_x, want_y) = (which == 0 || which & 1 != 0, which == 0 || which & 2 != 0);
+    let xs: &[f64] = if want_x { &xs } else { &[] };
+    let ys: &[f64] = if want_y { &ys } else { &[] };
+    let mut o = Out(Vec::with_capacity(8 + 8 * (xs.len() + ys.len())));
+    o.u32(xs.len());
+    for x in xs {
+        o.f64(*x);
+    }
+    o.u32(ys.len());
+    for y in ys {
+        o.f64(*y);
+    }
+    Some(o.0)
+}
+
+/// The facts of workbook sheet `sheet` (see [`facts_json`]); frozen panes from the active grid when it is that sheet. Loads it.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_info(h: *mut UoSheet, sheet: usize) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    if s.book.load_sheet(sheet).is_err() || s.book.sheets.get(sheet).and_then(Option::as_ref).is_none() {
+        return buf(NO_SHEET, Vec::new());
+    }
+    let frozen = s.viewer.grid().filter(|(si, _)| *si == sheet).map_or((0, 0), |(_, g)| (g.frozen_cols, g.frozen_rows));
+    let f = uo_xlsx::read::facts::SheetFacts::of(&s.book, sheet, frozen);
+    buf(OK, facts_json(&s.book, &f).into_bytes())
+}
+
+/// The column and row edges of the active sheet (see [`edges_out`]); status 6 without an active sheet.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edges(h: *mut UoSheet, zoom: f64, min_cols: u32, min_rows: u32, which: u32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    edges_out(&mut s.viewer, zoom, min_cols, min_rows, which).map_or_else(|| buf(NO_SHEET, Vec::new()), |b| buf(OK, b))
+}
+
+/// `renderRegionToCanvas(sheet, canvas, n_cols, n_rows)` of the active sheet: `w f64, h f64` then one message of the list stream
+/// (status 0), or [`NEED`] as a viewport.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_region(h: *mut UoSheet, sheet: u32, n_cols: u32, n_rows: u32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(s) = (unsafe { sh(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    let p = region_params(sheet, &s.accent);
+    let mut out = vec![0u8; 16];
+    match s.viewer.emit_region(&s.book, &p, n_cols, n_rows, &s.metrics, &mut out) {
+        Ok((w, hh)) => {
+            out[..8].copy_from_slice(&w.to_le_bytes());
+            out[8..16].copy_from_slice(&hh.to_le_bytes());
+            buf(OK, out)
+        }
+        Err(ViewError::NeedMeasures) => {
+            s.pending = s.viewer.dml_needs();
+            buf(NEED, Vec::new())
+        }
+        Err(ViewError::NoSheet) => buf(NO_SHEET, Vec::new()),
+        Err(ViewError::Encode(_)) => buf(ENCODE, Vec::new()),
+    }
+}
+
+/// The parameters of a camera render of sheet `sheet` (the region entry point sets size, zoom and scroll itself).
+pub(crate) fn region_params(sheet: u32, accent: &str) -> ViewParams {
+    ViewParams {
+        req: ViewportRequest {
+            sheet,
+            width: 1.0,
+            height: 1.0,
+            dpr: 1.0,
+            scroll_x: 0.0,
+            scroll_y: 0.0,
+            zoom: 1.0,
+            selection: [1, 1, 1, 1, 1, 1],
+        },
+        accent: accent.to_owned(),
+        capture: true,
+        editing: None,
+        spill: None,
+        mirrored: false,
+    }
+}
+
+/// `formatNumeric(value, code)` of the package (the sheet formatter, pt-BR display, the 1900 date system): the text, UTF-8.
+///
+/// # Safety
+/// `ptr`/`len` must come from one call to `uo_alloc_bytes(len)` holding the UTF-8 code (or be 0/0 for `General`).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_format_numeric(value: f64, ptr: *mut u8, len: usize) -> *mut UoBuf {
+    // SAFETY: as documented.
+    let code = unsafe { take_bytes(ptr, len) };
+    let Ok(code) = String::from_utf8(code) else { return buf(BAD_ARG, Vec::new()) };
+    let code16: Vec<u16> = code.encode_utf16().collect();
+    let inp = uo_xlsx::grid::CellTextInput {
+        kind: uo_xlsx::grid::CellKind::Number,
+        num: value,
+        code: Some(&code16),
+        date1904: false,
+        show_zeros: true,
+        locale: None,
+        ..uo_xlsx::grid::CellTextInput::default()
+    };
+    buf(OK, String::from_utf16_lossy(&uo_xlsx::grid::display_text(&inp)).into_bytes())
 }

@@ -1,5 +1,5 @@
 import {
-  blankPresentation, openEditSession,
+  blankPresentation, blankPresentationSync, editorReady, openEditSession, openEditSessionSync, preloadEditor,
   type BlankDeckOptions, type EditResult, type LoadSlidesOptions, type Op, type ShapeClip as WireClip, type SlidesEditSession,
 } from '@universal-office/slides-editor-engine';
 import type { PptxPackage } from '@universal-office/slides-core';
@@ -11,10 +11,10 @@ import type { ShapeClip } from './deck-edit.js';
  * "Slides editor (B8 routing)"). Carregado SÓ por `import()` dinâmico quando o atributo pede o motor Rust — um editor sem
  * `engine="rust"` nunca baixa este módulo nem o .wasm.
  *
- * O pacote, as operações, o desfazer/refazer e o salvar (com as fontes) são do Rust (`SlidesEditSession`: o editor sobre o
- * MESMO deck do viewer, que emite as listas de desenho); o elemento guarda uma CÓPIA do pacote no `PptxPackage` do TS,
- * mantida em dia pelas partes que cada resposta diz que mudaram — dela o elemento relê o modelo TS que a seleção, as alças,
- * os testes de clique, a barra e o texto acessível ainda usam (registro, "Left on the TS path").
+ * O pacote, as operações, o desfazer/refazer, o salvar (com as fontes) e TUDO o que o elemento lê (os slides para a seleção,
+ * as alças, os testes de clique e a barra, layouts, propriedades, localizar) são do Rust (`SlidesEditSession`: o editor
+ * sobre o MESMO deck do viewer, que emite as listas de desenho e dá o texto acessível). Não há modelo TS nem cópia do pacote:
+ * as respostas só dizem QUAIS partes mudaram (registro, "Slides without the TS model (as built)").
  */
 
 export type { SlidesEditSession, EditResult, LoadSlidesOptions, Op };
@@ -32,24 +32,37 @@ export async function openSession(bytes: Uint8Array, source: LoadSlidesOptions |
   return openEditSession(bytes, engineSource(source));
 }
 
-export async function blankBytes(opts: BlankDeckOptions, source: LoadSlidesOptions | undefined): Promise<Uint8Array> {
-  return blankPresentation(opts, engineSource(source));
+/** Instancia o módulo do editor antes de haver apresentação (as aberturas ficam síncronas). */
+export async function preload(source: LoadSlidesOptions | undefined): Promise<void> {
+  await preloadEditor(engineSource(source));
 }
 
-/** Aplica à cópia do pacote do elemento as partes que uma resposta do Rust diz que mudaram. */
-export function applyChanges(pkg: PptxPackage, r: EditResult): void {
-  for (const c of r.changes) {
-    if (c.bytes) pkg.setPart(c.name, c.bytes);
-    else pkg.removePart(c.name);
-  }
+/** O módulo do editor já está instanciado. */
+export function ready(source: LoadSlidesOptions | undefined): boolean { return editorReady(engineSource(source)); }
+
+/** Abre agora (módulo pronto); null para um .ppt (conversor assíncrono). Lança para um arquivo inválido. */
+export function openSessionSync(bytes: Uint8Array, source: LoadSlidesOptions | undefined): SlidesEditSession | null {
+  return openEditSessionSync(bytes, engineSource(source));
+}
+
+/** Os bytes de uma apresentação em branco, agora (módulo pronto). */
+export function blankBytesSync(opts: BlankDeckOptions, source: LoadSlidesOptions | undefined): Uint8Array {
+  return blankPresentationSync(opts, engineSource(source));
+}
+
+export async function blankBytes(opts: BlankDeckOptions, source: LoadSlidesOptions | undefined): Promise<Uint8Array> {
+  return blankPresentation(opts, engineSource(source));
 }
 
 /** Marca dos recortes que vieram do motor Rust: os bytes do `Clip` (colam em qualquer editor Rust da página). */
 const RUST_CLIP = Symbol('uo-rust-clip');
 type TaggedClip = ShapeClip & { [RUST_CLIP]?: Uint8Array };
 
-/** O recorte de `copyShape` no formato público (`ShapeClip`), com os bytes do Rust anexados. */
-export function clipFromRust(bytes: Uint8Array, s: SlidesEditSession, source: PptxPackage): ShapeClip {
+/**
+ * O recorte de `copyShape` no formato público (`ShapeClip`), com os bytes do Rust anexados. `source` identifica a origem (a
+ * sessão: colar num editor TS compara com o pacote dele e nunca é igual).
+ */
+export function clipFromRust(bytes: Uint8Array, s: SlidesEditSession, source: object): ShapeClip {
   const c = s.decodeClip(bytes);
   const clip: TaggedClip = {
     xml: c.xml,
@@ -58,7 +71,7 @@ export function clipFromRust(bytes: Uint8Array, s: SlidesEditSession, source: Pp
       ...(r.bytes ? { bytes: r.bytes } : {}), ...(r.contentType !== undefined ? { contentType: r.contentType } : {}),
     })),
     text: c.text,
-    source,
+    source: source as PptxPackage,
     slidePath: c.slidePath,
   };
   clip[RUST_CLIP] = bytes;

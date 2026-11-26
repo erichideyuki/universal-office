@@ -144,3 +144,19 @@ test('the calc module applies the open-recalc (sheet-calc)', { skip: !uo.hasCalc
   }
   assert.ok(recalculated > 5);
 });
+
+test('S1: the viewer reads (facts, edges, camera) and formatNumeric (S2)', () => {
+  const book = uo.open(sample('showcase.xlsx'));
+  const info = book.info(0);
+  assert.ok(info && Array.isArray(info.names) && info.names.length >= 1 && info.normal.length === 2);
+  assert.equal(book.info(999), null);
+  book.activate(0, measurer);
+  const g = book.edges(1, 30, 40, 0);
+  assert.ok(g.xs.length >= 32 && g.ys.length >= 42 && g.xs[0] === 0);
+  assert.equal(book.edges(1, 0, 0, 2).xs, null);
+  const r = book.region(0, 3, 4, measurer, () => []);
+  assert.ok(r.w > 0 && r.h > 0 && r.bytes.length > 0);
+  decodeSlidesList(r.bytes, newTables());
+  book.free();
+  assert.equal(uo.formatNumeric(1234.5, '#,##0.00'), '1.234,50');
+});

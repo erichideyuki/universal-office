@@ -774,6 +774,49 @@ impl Editor {
         Ok(Outcome::Bool(r))
     }
 
+    /// The shapes whose text has `query` as the element's `findText` answers them: (slide, shape INDEX in the slide
+    /// model), slides in order, shapes in model order (inherited decorations count in the index and never match).
+    pub fn find_shapes(&mut self, query: &str, match_case: bool) -> Vec<(i64, usize)> {
+        if query.is_empty() {
+            return Vec::new();
+        }
+        let q = if match_case { query.to_owned() } else { uo_jsnum::text::to_lowercase(query) };
+        let mut out = Vec::new();
+        let n = i64::try_from(self.slide_count()).unwrap_or(0);
+        for si in 0..n {
+            let Some(m) = self.slide_model(si) else { continue };
+            for (k, sh) in m.shapes.iter().enumerate() {
+                if sh.inherited == Some(true) {
+                    continue;
+                }
+                let Some(body) = &sh.tx_body else { continue };
+                let text =
+                    body.paragraphs.iter().map(|p| p.runs.iter().map(|r| &*r.text).collect::<String>()).collect::<Vec<_>>().join("\n");
+                let hay = if match_case { text } else { uo_jsnum::text::to_lowercase(&text) };
+                if hay.contains(&q) {
+                    out.push((si, k));
+                }
+            }
+        }
+        out
+    }
+
+    /// The layouts of all the masters (`getLayouts`; none when the presentation does not read).
+    pub fn layouts(&self) -> Vec<super::pkg::LayoutInfo> {
+        list_layouts(self.deck.parts()).unwrap_or_default()
+    }
+
+    /// The layout part of slide `i` (`getSlideLayout`).
+    pub fn slide_layout(&mut self, i: i64) -> Option<String> {
+        let p = self.slide_path(i).ok()?;
+        layout_of(self.deck.parts(), &p)
+    }
+
+    /// The document properties (`getProperties`).
+    pub fn properties(&self) -> super::doc::DocProperties {
+        super::doc::read_properties(self.deck.parts())
+    }
+
     /// The shapes whose text has `query`: (slide, shape id), slides in order (`findText`).
     pub fn find_text(&mut self, query: &str, match_case: bool) -> Vec<(i64, String)> {
         if query.is_empty() {

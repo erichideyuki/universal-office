@@ -8,7 +8,7 @@ import {
 } from '../src/index.js';
 
 // documento do oráculo de layout com notas de rodapé e de fim (sintético, sem fontes)
-const FIXTURE = join(__dirname, '../../docx-layout/test/oracle/endnotes/en-with-fn.docx');
+const FIXTURE = join(__dirname, '../../../../core/tests/fixtures/word-layout-oracle/endnotes/en-with-fn.docx');
 
 function open(): { pkg: DocxPackage; full: FullDocument } {
   const pkg = DocxPackage.load(new Uint8Array(readFileSync(FIXTURE)));
@@ -178,7 +178,7 @@ describe('notas: partes e settings', () => {
   });
 
   it('referência com marca personalizada: lida e gravada com w:customMarkFollows', () => {
-    const pkg = DocxPackage.load(new Uint8Array(readFileSync(join(__dirname, '../../docx-layout/test/oracle/notefmt/custom-mark.docx'))));
+    const pkg = DocxPackage.load(new Uint8Array(readFileSync(join(__dirname, '../../../../core/tests/fixtures/word-layout-oracle/notefmt/custom-mark.docx'))));
     const full = readFullDocument(pkg);
     const runs = paragraphsOf(full.blocks)[0]!.runs;
     const custom = runs.find((r) => r.noteRef?.custom);

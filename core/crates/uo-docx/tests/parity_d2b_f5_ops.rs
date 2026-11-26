@@ -75,7 +75,7 @@ fn d2b_f5_model_rules_match_the_ts() {
     }
     for rec in cap.records().iter().filter(|r| r.key.ends_with("#init")) {
         let rel = rec.key.trim_end_matches("#init");
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
         let doc = read_document(&pkg, &ReadOptions { sources: true, ..ReadOptions::default() }).unwrap();
         replay.check(&rec.key, "nid", &format!("{},{}", n(testing::next_id(&doc, true)), n(testing::next_id(&doc, false))));

@@ -10,7 +10,7 @@
 // does not matter (it is recorded anyway).
 //
 // Corpus:
-//  - doc/<name>: the 11 .doc fixtures of write/packages/docx-core/test/fixtures/doc. The
+//  - doc/<name>: the 11 .doc fixtures of core/tests/fixtures/docx/doc. The
 //    OfficeArtContent at fcDggInfo of the table stream through the real `DocReader`
 //    (`drawings`: BStore, main and header shape maps after the masters, masters), every BStore
 //    entry decoded as `shapeBlip` does (`blips`, embedded or at foDelay in WordDocument, one
@@ -41,7 +41,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync, deflateSync } from 'node:zlib';
-import { CaptureWriter, Rng, Stream, importFrom, tsRoot } from '../../uo-testkit/js/testkit.mjs';
+import { CaptureWriter, Rng, Stream, fixtureDir, importFrom, tsRoot } from '../../uo-testkit/js/testkit.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -414,7 +414,7 @@ cap.meta('ts-dist', 'write/packages/docx-core/dist/doc, slides/packages/slides-c
 const bases = [];
 
 // fixtures
-const fixDir = join(repo, 'write', 'packages', 'docx-core', 'test', 'fixtures', 'doc');
+const fixDir = join(fixtureDir(repo, 'write/packages/docx-core/test/fixtures'), 'doc');
 for (const f of readdirSync(fixDir).sort().filter((n) => n.endsWith('.doc'))) {
   const r = new DocReader(new Uint8Array(readFileSync(join(fixDir, f))));
   const { fc, lcb } = r.fib.fcLcb(FC.DggInfo);

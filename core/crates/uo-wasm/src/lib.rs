@@ -34,6 +34,10 @@ pub mod sheet_xls;
 #[cfg(feature = "sheet-export")]
 pub mod sheet_export;
 
+// the Slides exporters (PDF, Markdown, HTML): src/slides_export.rs, its own module `uo-slides-export.wasm`
+#[cfg(feature = "slides-export")]
+pub mod slides_export;
+
 #[cfg(feature = "render-fixture")]
 pub mod render_fixture;
 

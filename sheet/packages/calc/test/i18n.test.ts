@@ -16,7 +16,7 @@ import {
   resolveSyntax, toLocal, valueLocaleFor, withFilePrefix,
 } from '../src/i18n/index.js';
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), 'oracle');
+const dir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', 'core', 'tests', 'fixtures', 'calc-oracle');
 const read = (f: string): any => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 const known: Record<string, string> = existsSync(join(dir, 'locale-pt-BR.known.json')) ? read('locale-pt-BR.known.json') : {};
 const PT = { lang: 'pt-BR' } as const;

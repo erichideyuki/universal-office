@@ -26,6 +26,7 @@ export declare class SlidesEditor {
   setFontEmbedding(s: { embed?: boolean; subset?: boolean }): EditResult;
   setRandomSeed(seed: number): void;
   setTextLang(lang: string): void;
+  setMirror(on: boolean): void;
   copyShape(id: string): Uint8Array | null;
   query(q: QueryOp): QueryAnswer;
   fontRequests(): FontRequests;

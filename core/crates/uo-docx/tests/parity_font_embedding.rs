@@ -135,7 +135,7 @@ fn replay(which: &str, keep: impl Fn(&str) -> bool) {
         let open = || match quirks.get(&r.key) {
             Some(parts) => open_parts(parts),
             None => {
-                let file = root.join(r.key.strip_suffix("#fonts").unwrap());
+                let file = uo_testkit::fixtures::path(&root, r.key.strip_suffix("#fonts").unwrap());
                 Package::open(&std::fs::read(file).unwrap(), &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default()).unwrap()
             }
         };

@@ -19,7 +19,7 @@ import { extractDocx, compareDocx } from '../../../tools/doc-lab/compare.mjs';
 // Fixtures SINTÉTICAS: .docx com texto inventado salvos como .doc pelo Word real
 // (write/tools/doc-lab/gen-fixtures.mjs) + o .docx que o Word salvou de cada .doc
 // (<nome>.word.docx), usado como referência estrutural.
-const FIX = join(__dirname, 'fixtures', 'doc');
+const FIX = join(__dirname, '..', '..', '..', '..', 'core', 'tests', 'fixtures', 'docx', 'doc');
 const load = (name: string): Uint8Array => new Uint8Array(readFileSync(join(FIX, name)));
 const FIXTURES = readdirSync(FIX).filter((f) => f.endsWith('.doc')).map((f) => f.replace(/\.doc$/, ''));
 

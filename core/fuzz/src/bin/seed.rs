@@ -72,7 +72,7 @@ fn main() {
 
     // ── packages: the smallest oracle .docx (one in four, for variety) and the small samples ──
     let mut docx = Vec::new();
-    files(&repo.join("write/packages/docx-layout/test/oracle"), &["docx"], &mut docx);
+    files(&repo.join("core/tests/fixtures/word-layout-oracle"), &["docx"], &mut docx);
     docx.sort_by_key(|p| (fs::metadata(p).map(|m| m.len()).unwrap_or(u64::MAX), p.clone()));
     let mut packages: Vec<PathBuf> = docx.into_iter().take(240).step_by(4).collect();
     for dir in ["sheet/samples", "slides/samples"] {
@@ -168,7 +168,7 @@ fn main() {
 
     // ── legacy binaries (CFB): whole when small, and their first 64 KB ──
     let mut legacy = Vec::new();
-    for dir in ["write/packages/docx-core/test/fixtures", "sheet", "slides/samples"] {
+    for dir in ["core/tests/fixtures/docx", "sheet", "slides/samples"] {
         files(&repo.join(dir), &["doc", "xls", "ppt"], &mut legacy);
     }
     legacy.retain(|p| !p.components().any(|x| x.as_os_str() == "node_modules"));
@@ -356,6 +356,10 @@ fn main() {
     // uo-pptx / uo-dml-render: the smallest generated decks and shape snippets of every kind
     for (target, data) in uo_opc_fuzz::pptx_seeds(&repo) {
         c.add(target, &data);
+    }
+    // uo-pptx text exporters: the smallest generated decks under each selector (src/pptx_export.rs)
+    for s in uo_opc_fuzz::pptx_export_seeds(&repo) {
+        c.add("pptx_export", &s);
     }
     // the Slides display list and its frame message: generated random messages (raw and framed) and round-trip seeds
     for (target, data) in uo_opc_fuzz::slides_seeds() {

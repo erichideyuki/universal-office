@@ -14,8 +14,9 @@
 use std::cell::RefCell;
 
 use uo_calc::{Clock, RandomSource};
+use uo_dml_render::text::MeasureReq;
 use uo_xlsx::grid::cf::CfClock;
-use uo_xlsx::grid::{FontId, IdentityEnv, MeasureTable, NumberFormatKind, ViewportRequest};
+use uo_xlsx::grid::{MeasureTable, NumberFormatKind, ViewportRequest};
 use uo_xlsx::read::model::{Border, BorderEdge};
 use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
@@ -25,6 +26,10 @@ use uo_xlsx::session::{
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
 use crate::buf::{NULL_HANDLE, OK, Out, UoBuf, buf, take_bytes};
+use crate::sheet::{
+    ShellEnv, dml_answer_in, dml_needs_out, edges_out, facts_json, font_names_out, font_out, media_out, needs_out, provide_in,
+    region_params, rules_of,
+};
 
 /// A frame that needs the shell's measurements.
 pub const NEED: i32 = 12;
@@ -43,6 +48,14 @@ pub struct UoSheetEditor {
     model_gen: u64,
     viewer_gen: u64,
     accent: String,
+    /// The generation of the viewer's list stream: bumped at every rebuild, so the shell's decoder starts its tables over.
+    stream_gen: u32,
+    /// The drawings' requests of the last [`NEED`] frame (`uo_sheet_edit_dml_needs`).
+    pending: Vec<MeasureReq>,
+    /// The shell's metric family of each font name (`uo_sheet_edit_set_metrics`, as the viewer module).
+    metrics: ShellEnv,
+    /// The drawings' rules (`uo_sheet_edit_set_rules`; bit 0 = the frozen TS's), applied to every rebuilt viewer.
+    rules: u32,
 }
 
 thread_local! {
@@ -102,7 +115,18 @@ pub unsafe extern "C" fn uo_sheet_edit_open(
         Ok(session) => {
             let clock = CfClock { year, month, day, seconds };
             let viewer = Viewer::new(&session.book, 1, clock);
-            Box::into_raw(Box::new(UoSheetEditor { session, viewer, clock, model_gen: 0, viewer_gen: 0, accent: "#006d35".to_owned() }))
+            Box::into_raw(Box::new(UoSheetEditor {
+                session,
+                viewer,
+                clock,
+                model_gen: 0,
+                viewer_gen: 0,
+                accent: "#006d35".to_owned(),
+                stream_gen: 1,
+                pending: Vec::new(),
+                metrics: ShellEnv::default(),
+                rules: 0,
+            }))
         }
         Err(e) => {
             set_last(OPEN, e.to_string());
@@ -191,7 +215,7 @@ fn state(s: &mut Session) -> String {
         .map_or_else(|| "null".to_owned(), |e| format!("{{\"col\":{},\"row\":{},\"text\":{}}}", e.col, e.row, js16(&e.text)));
     let label = |l: Option<&str>| l.map_or_else(|| "null".to_owned(), js);
     format!(
-        "{{\"sheet\":{},\"col\":{},\"row\":{},\"range\":[{},{},{},{}],\"sheets\":[{}],\"canUndo\":{},\"canRedo\":{},\"undoLabel\":{},\"redoLabel\":{},\"dirty\":{},\"frozen\":[{fc},{fr}],\"gridlines\":{},\"clip\":{},\"bar\":{{\"formula\":{},\"edit\":{},\"ghost\":{}}},\"editing\":{editing}}}",
+        "{{\"sheet\":{},\"col\":{},\"row\":{},\"range\":[{},{},{},{}],\"sheets\":[{}],\"canUndo\":{},\"canRedo\":{},\"undoLabel\":{},\"redoLabel\":{},\"dirty\":{},\"frozen\":[{fc},{fr}],\"gridlines\":{},\"clip\":{},\"bar\":{{\"formula\":{},\"edit\":{},\"ghost\":{}}},\"editing\":{editing},\"fit\":{}}}",
         sel.sheet,
         sel.col,
         sel.row,
@@ -209,7 +233,8 @@ fn state(s: &mut Session) -> String {
         s.has_clipboard(),
         js16(&bar.formula),
         js16(&bar.edit),
-        bar.ghost
+        bar.ghost,
+        s.fit_pending()
     )
 }
 
@@ -586,6 +611,14 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             (dash, false)
         }
         "function_names" => (format!("[{}]", s.function_names().iter().map(|x| js(x)).collect::<Vec<_>>().join(",")), false),
+        "function_catalog" => {
+            // function_catalog lang: `[[canonical, name, minArgs, maxArgs]…]` in catalogue order (the data of the shell's autocomplete)
+            let items: Vec<String> = uo_calc::catalogue::function_names_for(if a0.is_empty() { "en-US" } else { a0 })
+                .iter()
+                .map(|f| format!("[{},{},{},{}]", js(f.canonical), js(f.name), f.min_args, f.max_args))
+                .collect();
+            (format!("[{}]", items.join(",")), false)
+        }
         "add_sheet" => {
             let name = s.add_sheet(args.first().copied().filter(|x| !x.is_empty())).map_err(|x| x.to_string())?;
             (js(&name), true)
@@ -600,8 +633,132 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
         }
         "undo" => (s.undo().to_string(), true),
         "redo" => (s.redo().to_string(), true),
+        "set_locale" => {
+            // set_locale tag: the `formula-locale` changed (entry, display of the language, formula texts; the file is untouched)
+            s.set_host_format(if a0.is_empty() { "pt-BR" } else { a0 }, None);
+            (dash, true)
+        }
         "set_dirty" => {
             s.set_dirty(flag(a0));
+            (dash, false)
+        }
+        // ---- the reads of the element without its TS model (record "Sheet without the TS mirror (as built)")
+        "info" => {
+            let vi = u(args.first()).map_or(s.selection().sheet, |v| v as usize);
+            if vi >= s.views.len() {
+                return Err("no such sheet".to_owned());
+            }
+            (facts_json(&s.book, &s.sheet_facts(vi)), false)
+        }
+        "names" => (format!("[{}]", s.workbook_sheet_names().iter().map(|x| js(x)).collect::<Vec<_>>().join(",")), false),
+        "cell_format" => {
+            let f = s.cell_format();
+            let opt = |v: &Option<String>| v.as_deref().map_or_else(|| "null".to_owned(), js);
+            (
+                format!(
+                    "{{\"bold\":{},\"italic\":{},\"underline\":{},\"strike\":{},\"fontName\":{},\"fontSize\":{},\"color\":{},\"fill\":{},\"horizontal\":{},\"vertical\":{},\"wrap\":{},\"indent\":{},\"numFmtCode\":{},\"merged\":{}}}",
+                    f.bold,
+                    f.italic,
+                    f.underline,
+                    f.strike,
+                    js(&f.font_name),
+                    num(f.font_size),
+                    opt(&f.color),
+                    opt(&f.fill),
+                    opt(&f.horizontal),
+                    opt(&f.vertical),
+                    f.wrap,
+                    num(f.indent),
+                    js(&f.num_fmt_code),
+                    f.merged
+                ),
+                false,
+            )
+        }
+        "display" => {
+            let sel = s.selection();
+            let (c, r) = (u(args.first()).unwrap_or(sel.col), u(args.get(1)).unwrap_or(sel.row));
+            (js16(&s.display_text_at(c, r)), false)
+        }
+        "stats" => {
+            let st = s.selection_stats();
+            let extra = if st.numeric > 0 {
+                format!(
+                    ",\"sum\":{},\"average\":{},\"min\":{},\"max\":{}",
+                    num(st.sum),
+                    num(st.sum / st.numeric as f64),
+                    num(st.min),
+                    num(st.max)
+                )
+            } else {
+                String::new()
+            };
+            (format!("{{\"cells\":{},\"count\":{},\"numericCount\":{}{extra}}}", num(st.cells), st.count, st.numeric), false)
+        }
+        "format_stat" => (js16(&s.format_stat(n(args.first()).unwrap_or(f64::NAN))), false),
+        "last_cell" => {
+            let (c, r) = s.last_cell();
+            (format!("[{c},{r}]"), false)
+        }
+        "used" => (s.used_extent().map_or_else(|| "null".to_owned(), |(c, r)| format!("[{c},{r}]")), false),
+        "data_edge" => {
+            // data_edge col row dc dr maxCol maxRow
+            let v: Vec<f64> = (0..6).filter_map(|i| n(args.get(i))).collect();
+            let [c, r, dc, dr, mc, mr] = v[..] else { return Err("bad data_edge".to_owned()) };
+            let to_u = |x: f64| uo_jsnum::conv::to_uint32(x);
+            let to_i = |x: f64| uo_jsnum::conv::to_int32(x).clamp(-1, 1);
+            let (ec, er) = s.data_edge(to_u(c), to_u(r), to_i(dc), to_i(dr), to_u(mc), to_u(mr));
+            (format!("[{ec},{er}]"), false)
+        }
+        "part" => (s.part_text(a0).map_or_else(|| "null".to_owned(), |t| js(&t)), false),
+        "displays" => {
+            // displays [maxCol] [maxRow]: `[[ref, text]…]`, or `{"$need":1}` (answer the table through uo_sheet_edit_fit_* and ask again)
+            let mc = u(args.first()).unwrap_or(u32::MAX);
+            let mr = u(args.get(1)).unwrap_or(u32::MAX);
+            match s.debug_cell_displays(mc, mr, e.clock, &e.metrics, None) {
+                Some(lines) => {
+                    (format!("[{}]", lines.iter().map(|(r, t)| format!("[{},{}]", js(r), js16(t))).collect::<Vec<_>>().join(",")), false)
+                }
+                None => ("{\"$need\":1}".to_owned(), false),
+            }
+        }
+        "refit" => {
+            s.refit();
+            (dash, true)
+        }
+        "text_widths" => {
+            // text_widths key TAB text TAB px … (triples)
+            let mut it = args.iter();
+            let mut got = Vec::new();
+            while let (Some(k), Some(t), Some(px)) = (it.next(), it.next(), it.next()) {
+                got.push(((*k).to_owned(), u16s(t), uo_jsnum::conv::to_int32(num_arg(px).unwrap_or(0.0))));
+            }
+            s.provide_text_widths(got);
+            (dash, false)
+        }
+        "autofit_needs" => {
+            let cols = lines_arg(args.first());
+            let needs = s.autofit_needs(cols.as_deref());
+            let items: Vec<String> = needs
+                .iter()
+                .map(|(d, t)| {
+                    format!(
+                        "[{},{},{},{},{},{}]",
+                        js(&uo_xlsx::session::text_width_key(d)),
+                        js(&d.name),
+                        num(d.size_pt),
+                        d.bold,
+                        d.italic,
+                        js16(t)
+                    )
+                })
+                .collect();
+            (format!("[{}]", items.join(",")), false)
+        }
+        "preview_size" => {
+            // preview_size col|row index px: the live preview of a header-edge drag in the viewer (no model change)
+            let (i, px) = (u(args.get(1)).ok_or("bad index")?, n(args.get(2)).ok_or("bad px")?);
+            e.viewer.preview_size(a0 == "col", i, px);
             (dash, false)
         }
         "bar_text" => {
@@ -670,16 +827,23 @@ pub unsafe extern "C" fn uo_sheet_edit_set_accent(h: *mut UoSheetEditor, ptr: *m
     }
 }
 
-/// The viewer shows the current model: rebuilt after a change (the measurement table is kept), the sheet activated.
+/// The viewer shows the current model: rebuilt after a change (the cell measurement table is kept; a new stream generation, so
+/// the shell's decoder starts its tables over; the drawings' rules re-applied), the sheet activated with the shell's metric
+/// families.
 fn sync_viewer(e: &mut UoSheetEditor, vi: usize) -> Result<usize, i32> {
     if e.viewer_gen != e.model_gen {
         let measure = std::mem::replace(&mut e.viewer.measure, MeasureTable::new());
-        e.viewer = Viewer::new(&e.session.book, 1, e.clock);
+        e.stream_gen = e.stream_gen.wrapping_add(1).max(1);
+        e.viewer = Viewer::new(&e.session.book, e.stream_gen, e.clock);
         e.viewer.measure = measure;
+        if e.rules != 0 {
+            e.viewer.set_rules(rules_of(e.rules));
+        }
+        e.pending.clear();
         e.viewer_gen = e.model_gen;
     }
     let si = e.session.views.get(vi).map(|v| v.sheet).ok_or(NO_SHEET)?;
-    match e.viewer.activate(&mut e.session.book, si, &IdentityEnv) {
+    match e.viewer.activate(&mut e.session.book, si, &e.metrics) {
         Ok(()) => Ok(si),
         Err(ViewError::NeedMeasures) => Err(NEED),
         Err(_) => Err(NO_SHEET),
@@ -687,9 +851,10 @@ fn sync_viewer(e: &mut UoSheetEditor, vi: usize) -> Result<usize, i32> {
 }
 
 /// One frame of view `sheet` (the session's sheet index): the message bytes (status 0) or [`NEED`] (answer through
-/// `uo_sheet_edit_needs`/`uo_sheet_edit_font`/`uo_sheet_edit_provide` and call again). The selection is six scalars `col, row,
-/// c1, r1, c2, r2` (1-based; `uo_sheet_viewport` takes a pointer to them, which the module never releases: no allocation
-/// here); `flags` bit 0 = capture; `edit_col`/`edit_row` the cell under the editor (0 = none).
+/// `uo_sheet_edit_needs`/`uo_sheet_edit_font`/`uo_sheet_edit_provide` — and the drawings' `uo_sheet_edit_dml_needs` /
+/// `uo_sheet_edit_dml_answer` — and call again). The selection is six scalars `col, row, c1, r1, c2, r2` (1-based; `uo_sheet_viewport`
+/// takes a pointer to them, which the module never releases: no allocation here); `flags` bit 0 = capture; `edit_col`/`edit_row`
+/// the cell under the editor (0 = none).
 ///
 /// # Safety
 /// `h` must be null or a live handle.
@@ -738,9 +903,12 @@ pub unsafe extern "C" fn uo_sheet_edit_viewport(
         mirrored: false,
     };
     let mut out = Vec::new();
-    match e.viewer.emit(&e.session.book, &p, &IdentityEnv, &mut out) {
+    match e.viewer.emit(&e.session.book, &p, &e.metrics, &mut out) {
         Ok(()) => buf(OK, out),
-        Err(ViewError::NeedMeasures) => buf(NEED, Vec::new()),
+        Err(ViewError::NeedMeasures) => {
+            e.pending = e.viewer.dml_needs();
+            buf(NEED, Vec::new())
+        }
         Err(ViewError::NoSheet) => buf(NO_SHEET, Vec::new()),
         Err(ViewError::Encode(_)) => buf(ENCODE, Vec::new()),
     }
@@ -763,14 +931,59 @@ pub unsafe extern "C" fn uo_sheet_edit_extent(h: *mut UoSheetEditor, sheet: u32)
     buf(OK, o.0)
 }
 
-fn put_units(o: &mut Out, u: &[u16]) {
-    o.u32(u.len());
-    for x in u {
-        o.0.extend_from_slice(&x.to_le_bytes());
+/// The column and row edges of view `sheet` at `zoom` (the shell's `recalcGrid`: the layout of `uo_sheet_edges`), the extents grown to
+/// `min_cols` × `min_rows`; status [`NEED`] while the activation measures.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_edges(
+    h: *mut UoSheetEditor,
+    sheet: u32,
+    zoom: f64,
+    min_cols: u32,
+    min_rows: u32,
+    which: u32,
+) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    if let Err(code) = sync_viewer(e, sheet as usize) {
+        return buf(code, Vec::new());
+    }
+    edges_out(&mut e.viewer, zoom, min_cols, min_rows, which).map_or_else(|| buf(NO_SHEET, Vec::new()), |b| buf(OK, b))
+}
+
+/// `renderRegionToCanvas(sheet, canvas, n_cols, n_rows)`: `w f64, h f64` then one message of the list stream (status 0), or [`NEED`]
+/// as a viewport.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_region(h: *mut UoSheetEditor, sheet: u32, n_cols: u32, n_rows: u32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    let si = match sync_viewer(e, sheet as usize) {
+        Ok(si) => si,
+        Err(code) => return buf(code, Vec::new()),
+    };
+    let p = region_params(si as u32, &e.accent);
+    let mut out = vec![0u8; 16];
+    match e.viewer.emit_region(&e.session.book, &p, n_cols, n_rows, &e.metrics, &mut out) {
+        Ok((w, hh)) => {
+            out[..8].copy_from_slice(&w.to_le_bytes());
+            out[8..16].copy_from_slice(&hh.to_le_bytes());
+            buf(OK, out)
+        }
+        Err(ViewError::NeedMeasures) => {
+            e.pending = e.viewer.dml_needs();
+            buf(NEED, Vec::new())
+        }
+        Err(ViewError::NoSheet) => buf(NO_SHEET, Vec::new()),
+        Err(ViewError::Encode(_)) => buf(ENCODE, Vec::new()),
     }
 }
 
-/// What the shell must measure (after a [`NEED`]); the layout of `uo_sheet_needs`.
+/// What the shell must measure for the viewer (after a [`NEED`]); the layout of `uo_sheet_needs`.
 ///
 /// # Safety
 /// `h` must be null or a live handle.
@@ -778,21 +991,10 @@ fn put_units(o: &mut Out, u: &[u16]) {
 pub unsafe extern "C" fn uo_sheet_edit_needs(h: *mut UoSheetEditor) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
-    let n = e.viewer.measure.take_needs();
-    let mut o = Out::default();
-    o.u32(n.texts.len());
-    for (f, t) in &n.texts {
-        o.u32(*f as usize);
-        put_units(&mut o, t);
-    }
-    o.u32(n.font_boxes.len());
-    for f in &n.font_boxes {
-        o.u32(*f as usize);
-    }
-    buf(OK, o.0)
+    buf(OK, needs_out(&mut e.viewer.measure))
 }
 
-/// A font of the measurement table; the layout of `uo_sheet_font`.
+/// A font of the viewer's measurement table; the layout of `uo_sheet_font`.
 ///
 /// # Safety
 /// `h` must be null or a live handle.
@@ -800,51 +1002,10 @@ pub unsafe extern "C" fn uo_sheet_edit_needs(h: *mut UoSheetEditor) -> *mut UoBu
 pub unsafe extern "C" fn uo_sheet_edit_font(h: *mut UoSheetEditor, id: u32) -> *mut UoBuf {
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
-    let Some(d) = e.viewer.measure.desc(FontId(id)) else { return buf(BAD_ARG, Vec::new()) };
-    let mut o = Out::default();
-    o.f64(d.size_pt).f64(d.zoom).u32(d.ppem as u32 as usize).u8(u8::from(d.bold)).u8(u8::from(d.italic));
-    o.u32(d.name.len()).bytes(d.name.as_bytes());
-    match &d.alt_name {
-        Some(a) => {
-            o.u32(a.len()).bytes(a.as_bytes());
-        }
-        None => {
-            o.0.extend_from_slice(&u32::MAX.to_le_bytes());
-        }
-    }
-    o.u32(d.metric.len()).bytes(d.metric.as_bytes());
-    buf(OK, o.0)
+    font_out(&e.viewer.measure, id).map_or_else(|| buf(BAD_ARG, Vec::new()), |b| buf(OK, b))
 }
 
-struct Reader<'a> {
-    b: &'a [u8],
-    i: usize,
-}
-
-impl Reader<'_> {
-    fn take<const N: usize>(&mut self) -> Option<[u8; N]> {
-        let s = self.b.get(self.i..self.i + N)?;
-        self.i += N;
-        s.try_into().ok()
-    }
-    fn u8(&mut self) -> Option<u8> {
-        self.take::<1>().map(|b| b[0])
-    }
-    fn u16(&mut self) -> Option<u16> {
-        self.take::<2>().map(u16::from_le_bytes)
-    }
-    fn u32(&mut self) -> Option<u32> {
-        self.take::<4>().map(u32::from_le_bytes)
-    }
-    fn i32(&mut self) -> Option<i32> {
-        self.take::<4>().map(i32::from_le_bytes)
-    }
-    fn f64(&mut self) -> Option<f64> {
-        self.take::<8>().map(f64::from_le_bytes)
-    }
-}
-
-/// The shell's answers (the layout of `uo_sheet_provide`). 0 ok, 5 malformed.
+/// The shell's answers for the viewer (the layout of `uo_sheet_provide`). 0 ok, 5 malformed.
 ///
 /// # Safety
 /// `h` must be null or a live handle; `ptr`/`len` from `uo_alloc_bytes`.
@@ -854,39 +1015,148 @@ pub unsafe extern "C" fn uo_sheet_edit_provide(h: *mut UoSheetEditor, ptr: *mut 
     let bytes = unsafe { take_bytes(ptr, len) };
     // SAFETY: the caller guarantees `h` is null or a live handle.
     let Some(e) = (unsafe { ed(h) }) else { return NULL_HANDLE };
-    let m = &mut e.viewer.measure;
-    let mut r = Reader { b: &bytes, i: 0 };
-    while r.i < bytes.len() {
-        let Some(kind) = r.u8() else { return BAD_ARG };
-        let ok = match kind {
-            0 => (|| {
-                let (f, cp, px) = (r.u32()?, r.u32()?, r.i32()?);
-                m.provide_advance(FontId(f), cp, px);
-                Some(())
-            })(),
-            1 => (|| {
-                let f = r.u32()?;
-                let n = r.u32()? as usize;
-                let mut u = Vec::with_capacity(n.min(4096));
-                for _ in 0..n {
-                    u.push(r.u16()?);
-                }
-                let px = r.i32()?;
-                m.provide_text(FontId(f), &u, px);
-                Some(())
-            })(),
-            2 => (|| {
-                let f = r.u32()?;
-                let (a, d) = (r.f64()?, r.f64()?);
-                m.provide_box(FontId(f), (!a.is_nan()).then_some(a), (!d.is_nan()).then_some(d));
-                Some(())
-            })(),
-            _ => None,
-        };
-        if ok.is_none() {
-            return BAD_ARG;
+    if provide_in(&mut e.viewer.measure, &bytes) { OK } else { BAD_ARG }
+}
+
+/// What the SESSION's measurement table needs (the row fit of wrapped text and `debugCellDisplays`, after a state with `fit: true`
+/// or a `{"$need":1}` answer); the layout of `uo_sheet_needs`. The shell answers with `uo_sheet_edit_fit_provide` and sends
+/// `refit` (or asks again).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_fit_needs(h: *mut UoSheetEditor) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, needs_out(&mut e.session.measure))
+}
+
+/// A font of the session's measurement table; the layout of `uo_sheet_font`.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_fit_font(h: *mut UoSheetEditor, id: u32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    font_out(&e.session.measure, id).map_or_else(|| buf(BAD_ARG, Vec::new()), |b| buf(OK, b))
+}
+
+/// The shell's answers into the session's measurement table (the layout of `uo_sheet_provide`). 0 ok, 5 malformed.
+///
+/// # Safety
+/// `h` must be null or a live handle; `ptr`/`len` from `uo_alloc_bytes`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_fit_provide(h: *mut UoSheetEditor, ptr: *mut u8, len: usize) -> i32 {
+    // SAFETY: as documented.
+    let bytes = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return NULL_HANDLE };
+    if provide_in(&mut e.session.measure, &bytes) { OK } else { BAD_ARG }
+}
+
+/// The drawings' measurement requests of the last [`NEED`] frame (the layout of `uo_sheet_dml_needs`).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_dml_needs(h: *mut UoSheetEditor) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, dml_needs_out(&e.viewer, &e.pending))
+}
+
+/// The shell's answers to [`uo_sheet_edit_dml_needs`] (the layout of `uo_sheet_dml_answer`). 0 ok, 5 malformed.
+///
+/// # Safety
+/// `h` must be null or a live handle; `ptr`/`len` a consumed `uo_alloc_bytes` buffer of `f64`s.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_dml_answer(h: *mut UoSheetEditor, ptr: *mut u8, len: usize) -> i32 {
+    // SAFETY: as documented.
+    let bytes = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return NULL_HANDLE };
+    let pending = std::mem::take(&mut e.pending);
+    if dml_answer_in(&mut e.viewer, &pending, &bytes) { OK } else { BAD_ARG }
+}
+
+/// A picture of the list (the layout of `uo_sheet_media`).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_media(h: *mut UoSheetEditor, index: u32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    media_out(&e.viewer, index).map_or_else(|| buf(NO_SHEET, Vec::new()), |b| buf(OK, b))
+}
+
+/// Whether bitmap `handle` of the stream is a metafile/PICT/TIFF recipe (1) or RGBA (0).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_is_recipe(h: *mut UoSheetEditor, handle: u32) -> i32 {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return NULL_HANDLE };
+    i32::from(e.viewer.resources().is_recipe(handle))
+}
+
+/// A picture finished decoding (0 x 0: it failed): its natural size for the drawings' table.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_set_image_size(h: *mut UoSheetEditor, media: u32, w: f64, hh: f64) -> i32 {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return NULL_HANDLE };
+    e.viewer.dml_table().set_image_size(uo_dml_render::MediaId(media), w, hh);
+    OK
+}
+
+/// The font names of the workbook's styles (UTF-8 lines; `uo_sheet_font_names`).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_font_names(h: *mut UoSheetEditor) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, font_names_out(&e.session.book))
+}
+
+/// The shell's metric family of font names (`name` TAB `metric` lines; `uo_sheet_set_metrics`): the viewer is rebuilt with them.
+/// 0 ok, 5 not UTF-8.
+///
+/// # Safety
+/// `h` must be null or a live handle; `ptr`/`len` from `uo_alloc_bytes`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_set_metrics(h: *mut UoSheetEditor, ptr: *mut u8, len: usize) -> i32 {
+    // SAFETY: as documented.
+    let bytes = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return NULL_HANDLE };
+    match ShellEnv::parse(bytes) {
+        Some(m) => {
+            e.metrics = m;
+            e.model_gen += 1;
+            OK
         }
+        None => BAD_ARG,
     }
+}
+
+/// The drawings' rules (`uo_sheet_set_rules`: bit 0 = the frozen TS's), kept for every rebuilt viewer. 0 ok, 11 null handle.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_set_rules(h: *mut UoSheetEditor, flags: u32) -> i32 {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return NULL_HANDLE };
+    e.rules = flags;
+    e.viewer.set_rules(rules_of(flags));
+    e.pending.clear();
     OK
 }
 

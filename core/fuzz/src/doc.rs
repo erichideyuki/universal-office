@@ -151,7 +151,7 @@ fn reader_facets(streams: &DocStreams, limits: &DocLimits) {
 /// Seeds: the 11 fixtures (both limit selectors) and one in twenty of the mutations of the parity capture.
 pub fn doc_seeds(repo: &Path) -> Vec<(&'static str, Vec<u8>)> {
     let mut out = Vec::new();
-    let dir = repo.join("write/packages/docx-core/test/fixtures/doc");
+    let dir = repo.join("core/tests/fixtures/docx/doc");
     let Ok(rd) = std::fs::read_dir(&dir) else { return out };
     let mut names: Vec<_> = rd.filter_map(Result::ok).map(|e| e.path()).filter(|p| p.extension().is_some_and(|e| e == "doc")).collect();
     names.sort();

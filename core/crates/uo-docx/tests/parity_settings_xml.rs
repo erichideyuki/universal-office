@@ -294,7 +294,7 @@ fn page_numbers(replay: &mut Replay<'_>, key: &str, pkg: &Package) {
 }
 
 fn corpus_file(root: &Path, rel: &str) -> PathBuf {
-    root.join(rel)
+    uo_testkit::fixtures::path(root, rel)
 }
 
 #[test]

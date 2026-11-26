@@ -7,7 +7,7 @@ import { eotToSfnt, looksLikeEot } from '../src/eot.js';
 // Fixture VERSIONADA (o teste de corpus usa um deck local, pulado num checkout
 // limpo): Chivo Regular (SIL Open Font License) como o Google Slides grava em
 // ppt/fonts/*.fntdata — EOT + MicroType Express.
-const chivo = new Uint8Array(readFileSync(join(__dirname, 'fixtures', 'Chivo-regular.fntdata')));
+const chivo = new Uint8Array(readFileSync(join(__dirname, '..', '..', '..', '..', 'core', 'tests', 'fixtures', 'slides', 'Chivo-regular.fntdata')));
 
 /** Cabeçalho EOT mínimo (v2.1) em volta de `font`, com `flags`. */
 function eot(font: Uint8Array, flags: number): Uint8Array {

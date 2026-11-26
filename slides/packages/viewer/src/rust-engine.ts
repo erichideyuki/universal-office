@@ -1,9 +1,11 @@
 import {
-  loadSlidesModule, currentSlidesModule, slidesHandles,
+  loadSlidesModule, currentSlidesModule, slidesHandles, paintTransition,
   type LoadSlidesOptions, type PaintImage, type SlidePaintResult, type SlidesDocument, type SlidesPaintHost,
   type SlidesShowHandle, type SlidesTimelineHandle, type StagePaintOptions,
 } from '@universal-office/slides-engine';
-import { lightTable, lightAt, lightFace, bevelPhi, patternRows } from '@universal-office/drawingml';
+
+/** The slide-show transitions of the Rust path (the viewer's TS path keeps the slides-core painter until the TS goes). */
+export { paintTransition };
 
 /**
  * `engine="rust"` do <universal-slides-viewer>: o lado do viewer da troca TS/Rust (registro em core/docs/modules/uo-bindings.md
@@ -89,7 +91,6 @@ export class RustSlides {
         if (!m) throw new Error('uo-slides: no 2d context to measure text');
         return m;
       },
-      extra: { light: { lightTable, lightAt, lightFace, bevelPhi }, patternRows },
       prepared: () => host.prepared?.(),
       // the engine saw a font of the layout measure differently on the painted context (Safari applied a face late): a fresh
       // measuring context, as `fontsChanged` below

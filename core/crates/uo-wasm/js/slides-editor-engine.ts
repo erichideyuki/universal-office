@@ -12,7 +12,7 @@
 //
 // Erasable TypeScript only.
 
-import { loadSlidesModule, type LoadSlidesOptions, type SlidesDocument } from './slides-engine.ts';
+import { currentSlidesModule, loadSlidesModule, type LoadSlidesOptions, type SlidesDocument, type SlidesModule } from './slides-engine.ts';
 import { bindSlidesEditor, hasEditorExports, SlidesEditError } from './slides-editor.mjs';
 import type { EditResult, FontRequests, Op, QueryAnswer, QueryOp, SaveResult, ShapeClip, SlidesEditor, SlidesEditorBinding } from './slides-editor.mjs';
 import type { BlankDeckOptions } from './gen/slides-edit.ts';
@@ -26,8 +26,7 @@ const NO_EDITOR = 'uo-wasm: the Slides module of this page has no editor exports
 const bindings = new WeakMap<WebAssembly.Exports, SlidesEditorBinding>();
 let liveSessions = 0;
 
-async function binding(opts: LoadSlidesOptions): Promise<{ b: SlidesEditorBinding; open(bytes: Uint8Array): Promise<SlidesDocument> }> {
-  const mod = await loadSlidesModule(opts);
+function bind(mod: SlidesModule): SlidesEditorBinding {
   const ex = mod.exports;
   if (!hasEditorExports(ex)) throw new SlidesEditError(11, NO_EDITOR, 'load');
   let b = bindings.get(ex);
@@ -35,7 +34,53 @@ async function binding(opts: LoadSlidesOptions): Promise<{ b: SlidesEditorBindin
     b = bindSlidesEditor(ex, null);
     bindings.set(ex, b);
   }
-  return { b, open: (bytes) => mod.open(bytes) };
+  return b;
+}
+
+/** Instantiates the module (once per page) before a presentation arrives: the element's opens are then synchronous. */
+export async function preloadEditor(source: LoadSlidesOptions): Promise<void> {
+  bind(await loadSlidesModule(source));
+}
+
+/** The module is instantiated and has the editor exports (`openEditSessionSync`, `blankPresentationSync` work now). */
+export function editorReady(source: LoadSlidesOptions): boolean {
+  const mod = currentSlidesModule(source);
+  return mod !== null && hasEditorExports(mod.exports);
+}
+
+/** `blankPresentation` with the module already instantiated (`editorReady`); throws otherwise. */
+export function blankPresentationSync(opts: BlankDeckOptions, source: LoadSlidesOptions): Uint8Array {
+  const mod = currentSlidesModule(source);
+  if (!mod) throw new SlidesEditError(11, 'the Slides module is not instantiated yet', 'blank');
+  return bind(mod).blank(opts);
+}
+
+/**
+ * `openEditSession` with the module already instantiated: null when it is not (or the file is a `.ppt`, whose converter
+ * module loads asynchronously). Throws `SlidesError` for a file the engine refuses (nothing stays open).
+ */
+export function openEditSessionSync(bytes: Uint8Array, source: LoadSlidesOptions): SlidesEditSession | null {
+  const mod = currentSlidesModule(source);
+  if (!mod || (bytes.length > 3 && bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0)) return null;
+  const b = bind(mod);
+  const doc = mod.openSync(bytes);
+  return session(doc, b);
+}
+
+function session(doc: SlidesDocument, b: SlidesEditorBinding): SlidesEditSession {
+  let ed: SlidesEditor;
+  try {
+    ed = b.newEditor(doc.deckPtr);
+  } catch (e) {
+    doc.free();
+    throw e;
+  }
+  return new SlidesEditSession(doc, ed, b);
+}
+
+async function binding(opts: LoadSlidesOptions): Promise<{ b: SlidesEditorBinding; open(bytes: Uint8Array): Promise<SlidesDocument> }> {
+  const mod = await loadSlidesModule(opts);
+  return { b: bind(mod), open: (bytes) => mod.open(bytes) };
 }
 
 /** The bytes of a blank presentation (`newPresentation`): `{ wide, title?, lang, now }` (`now` = ISO date without ms). */
@@ -47,15 +92,7 @@ export async function blankPresentation(opts: BlankDeckOptions, source: LoadSlid
 /** Opens a presentation for editing: the viewer document and the editor over its deck. */
 export async function openEditSession(bytes: Uint8Array, source: LoadSlidesOptions): Promise<SlidesEditSession> {
   const { b, open } = await binding(source);
-  const doc = await open(bytes);
-  let ed: SlidesEditor;
-  try {
-    ed = b.newEditor(doc.deckPtr);
-  } catch (e) {
-    doc.free();
-    throw e;
-  }
-  return new SlidesEditSession(doc, ed, b);
+  return session(await open(bytes), b);
 }
 
 /** Live editor sessions of the page (the M4 tests: 0 after everything was released). */
@@ -105,6 +142,8 @@ export class SlidesEditSession {
   setFontEmbedding(s: { embed?: boolean; subset?: boolean }): EditResult { return this.#edit((ed) => ed.setFontEmbedding(s)); }
   setRandomSeed(seed: number): void { this.#call((ed) => ed.setRandomSeed(seed)); }
   setTextLang(lang: string): void { this.#call((ed) => ed.setTextLang(lang)); }
+  /** false: the answers name the changed parts without their bytes (the element without the TS model keeps no copy) */
+  setMirror(on: boolean): void { this.#call((ed) => ed.setMirror(on)); }
   /** the clip of a shape of the current slide (bytes that paste in any editor session of the page), or null */
   copyShape(id: string): Uint8Array | null { return this.#call((ed) => ed.copyShape(id)); }
   /** the shape clip inside clip bytes (its `text` is the plain text of the shape) */

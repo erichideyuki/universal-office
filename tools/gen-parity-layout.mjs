@@ -34,7 +34,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const oracleDir = join(root, 'write', 'packages', 'docx-layout', 'test', 'oracle');
+const oracleDir = join(root, 'core', 'tests', 'fixtures', 'word-layout-oracle');
 const outDir = join(root, 'dotnet', 'tests', 'fixtures', 'expected', 'layout');
 // entradas sintéticas de paridade fora do oráculo (sem medida do Word): fixtures/input/<nome>.docx
 // → expected/layout-input/<nome>.layout.json, casos "input/<nome>" (Formato da Imagem:

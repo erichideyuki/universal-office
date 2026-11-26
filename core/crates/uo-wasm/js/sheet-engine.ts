@@ -444,103 +444,141 @@ export async function openSheetWorkbook(input: Uint8Array, opts: LoadSheetOption
 
 type Book = ReturnType<Uo['open']>;
 
-/** One workbook in the module: the sheets, the active sheet's frames, the stream decoder, the painter and the pictures. */
-export class SheetBook {
-  #b: Book;
+/** A frame of a workbook handle's list stream, whatever module holds it: the viewer's `Book` or the editor's session. */
+export interface SheetFrameSource {
+  readonly freed: boolean;
+  viewport(q: SheetViewportQuery, m: Measurer, answer: (reqs: Req[]) => number[]): Uint8Array;
+  region(sheet: number, nCols: number, nRows: number, m: Measurer, answer: (reqs: Req[]) => number[]): { w: number; h: number; bytes: Uint8Array };
+  media(index: number): { part: string; bytes: Uint8Array } | null;
+  setImageSize(media: number, w: number, h: number): void;
+  isRecipe(handle: number): boolean;
+  bitmap(handle: number): Uint8Array | null;
+  fontNames(): string[];
+  setMetrics(pairs: [string, string][]): void;
+}
+
+/** The viewport of a frame (`SheetBook.paint`, `SheetEditBook.paint`). */
+export interface SheetViewportQuery {
+  sheet: number; width: number; height: number; dpr?: number; scrollX: number; scrollY: number; zoom: number;
+  /** `[col, row, c1, r1, c2, r2]`, 1-based */
+  selection: number[];
+  capture?: boolean;
+  editing?: [number, number];
+}
+
+/** The measurer of the cell fonts (the CellFont string of the module's table, `measureText` of the host's context). */
+export interface Measurer {
+  advance(f: FontDesc, cp: number): number;
+  width(f: FontDesc, t: string): number;
+  box(f: FontDesc): [number, number] | null;
+}
+
+/** The measurer of a host: the browser's `measureText` with the font of the module's table (the CellFont string). */
+export function sheetMeasurer(host: SheetHost): Measurer {
+  const ctx = host.measureContext();
+  const css = (f: FontDesc): string => {
+    const alt = f.alt ? `${f.name}|${f.alt}` : f.name;
+    return `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${f.ppem}px ${host.fontStack(alt, f.bold, f.italic)}`;
+  };
+  const use = (f: FontDesc): void => { const c = css(f); if (ctx.font !== c) ctx.font = c; };
+  return {
+    advance: (f, cp) => { use(f); return Math.round(ctx.measureText(String.fromCodePoint(cp)).width); },
+    width: (f, t) => { use(f); return Math.round(ctx.measureText(t).width); },
+    box: (f) => {
+      use(f);
+      const m = ctx.measureText('Hg');
+      return [m.fontBoundingBoxAscent ?? NaN, m.fontBoundingBoxDescent ?? NaN];
+    },
+  };
+}
+
+/**
+ * The painter of a list stream of one workbook handle (shared by the viewer's `SheetBook` and the editor's `SheetEditBook`): the stream
+ * decoder, the Slides painter, the drawings' measurements (the Slides module's rules) and the pictures. A picture is decoded once per
+ * PART (an editor rebuilds its viewer after a change: a new stream generation renumbers the media table, the decoded picture stays).
+ */
+export class SheetFrames {
+  #src: SheetFrameSource;
   #tables: Tables = newTables();
   #painter: SlidesPainter | null = null;
   #host: SheetHost | null = null;
-  #active = -1;
-  #images = new Map<number, PaintImage | null>();
-  #sizes = new Map<number, [number, number]>();
-  #decoding = new Set<number>();
+  /** the part of each media index of the current stream generation */
+  #partOf = new Map<number, string>();
+  #images = new Map<string, PaintImage | null>();
+  #sizes = new Map<string, [number, number]>();
+  #decoding = new Map<string, Promise<void>>();
   #blobs = new Map<string, ImageBitmap | null>();
+  #metricsSet = false;
 
-  /** Opened in a module with the calc (its open applied the open-recalc of the file). */
-  readonly calc: boolean;
+  constructor(src: SheetFrameSource) { this.#src = src; }
 
-  constructor(uo: Uo, bytes: Uint8Array) {
-    this.#b = uo.open(bytes);
-    this.calc = uo.hasCalc();
+  /** The metric families of the workbook's font names, once (C4b-8: a family the browser lacks is measured as Arial). */
+  ensureMetrics(host: SheetHost): void {
+    if (this.#metricsSet || !host.metricFamily) return;
+    this.#metricsSet = true;
+    this.#src.setMetrics(this.#src.fontNames().map((n: string) => [n, host.metricFamily!(n)] as [string, string]));
   }
-  get freed(): boolean { return this.#b.freed; }
-  free(): void { this.#b.free(); }
-  sheets(): { name: string; kind: 'sheet' | 'chart' | 'none'; state: number; active: boolean }[] { return this.#b.sheets(); }
-  recalcPlan(): 'none' | 'partial' | 'full' { return this.#b.recalcPlan(); }
-  /** The recalculation can change what the file shows (a module with the calc must open it: `openSheetWorkbook` does). */
-  needsCalc(): boolean {
-    const n = this.#b.needsCalc();
-    if (!n) this.#allFinal = true;
-    return n;
-  }
-  /** Sheet `index` shows its final values without the calc, reading only that sheet. */
-  sheetFinal(index: number): boolean { return this.#b.sheetFinal(index); }
-  /** The exact plan said none (every sheet read): every sheet of this book is final. */
-  #allFinal = false;
-  extent(): { width: number; height: number } | null { return this.#b.extent(); }
-  linkAt(sheet: number, col: number, row: number): string | null { return this.#b.linkAt(sheet, col, row); }
-  setAccent(css: string): void { this.#b.setAccent(css); }
-  setSpill(c1: number, r1: number, c2: number, r2: number): void { this.#b.setSpill(c1, r1, c2, r2); }
-  /** The drawings and charts with the frozen TS rules (`true`; the parity harnesses) or the Office-measured ones (default). */
-  setTsRules(on: boolean): void { this.#b.setTsRules(on); }
 
-  /** The measurer of a host: the browser's `measureText` with the font of the module's table (the CellFont string). */
-  #measurer(host: SheetHost) {
-    const ctx = host.measureContext();
-    const css = (f: FontDesc): string => {
-      const alt = f.alt ? `${f.name}|${f.alt}` : f.name;
-      return `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${f.ppem}px ${host.fontStack(alt, f.bold, f.italic)}`;
-    };
-    const use = (f: FontDesc): void => { const c = css(f); if (ctx.font !== c) ctx.font = c; };
-    return {
-      advance: (f: FontDesc, cp: number): number => { use(f); return Math.round(ctx.measureText(String.fromCodePoint(cp)).width); },
-      width: (f: FontDesc, t: string): number => { use(f); return Math.round(ctx.measureText(t).width); },
-      box: (f: FontDesc): [number, number] | null => {
-        use(f);
-        const m = ctx.measureText('Hg');
-        return [m.fontBoundingBoxAscent ?? NaN, m.fontBoundingBoxDescent ?? NaN];
-      },
-    };
+  /** Resolves when the pictures asked so far are decoded (or failed). */
+  async settled(): Promise<void> {
+    while (this.#decoding.size) await Promise.all([...this.#decoding.values()]);
   }
 
   /** The stack of a drawing face: a chart face (tagged) takes `paintChart`'s stack, a shape face the host's shape stack. */
-  static #stack(host: SheetHost, family: string, bold: boolean, italic: boolean): string {
+  static stack(host: SheetHost, family: string, bold: boolean, italic: boolean): string {
     if (family.startsWith(CHART_TAG)) return `'${family.slice(1)}', Calibri, 'Liberation Sans', Arial, sans-serif`;
     return (host.shapeFontStack ?? host.fontStack)(family, bold, italic);
   }
 
+  #part(index: number): { part: string; bytes: Uint8Array | null } | null {
+    const p = this.#partOf.get(index);
+    if (p !== undefined) return { part: p, bytes: null };
+    const m = this.#src.media(index);
+    if (!m) return null;
+    this.#partOf.set(index, m.part);
+    return m;
+  }
+
   /** The decoded picture of `tables.media[index]` (null while it decodes or when it cannot be decoded). */
   #image(index: number, host: SheetHost): PaintImage | null {
-    const hit = this.#images.get(index);
+    const p = this.#part(index);
+    if (!p) return null;
+    const hit = this.#images.get(p.part);
     if (hit !== undefined) return hit;
-    this.#decode(index, host);
+    this.#decode(index, host, p);
     return null;
   }
 
-  #decode(index: number, host: SheetHost): void {
-    if (this.#decoding.has(index) || this.#images.has(index)) return;
-    const m = this.#b.media(index);
-    if (!m || typeof createImageBitmap !== 'function') { this.#images.set(index, null); this.#sizes.set(index, [0, 0]); return; }
-    this.#decoding.add(index);
-    const ext = (m.part.split('.').pop() ?? '').toLowerCase();
+  #decode(index: number, host: SheetHost, known?: { part: string; bytes: Uint8Array | null } | null): void {
+    const p = known ?? this.#part(index);
+    if (!p) { this.#src.setImageSize(index, 0, 0); return; }
+    const part = p.part;
+    const done = this.#sizes.get(part);
+    if (done) { this.#src.setImageSize(index, done[0], done[1]); return; }
+    if (this.#decoding.has(part)) return;
+    const bytes = p.bytes ?? this.#src.media(index)?.bytes ?? null;
+    if (!bytes || typeof createImageBitmap !== 'function') { this.#images.set(part, null); this.#sizes.set(part, [0, 0]); this.#src.setImageSize(index, 0, 0); return; }
+    const ext = (part.split('.').pop() ?? '').toLowerCase();
     const type = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'svg' ? 'image/svg+xml' : `image/${ext}`;
-    void createImageBitmap(new Blob([m.bytes], { type })).then(
-      (img) => { this.#images.set(index, img as unknown as PaintImage); this.#sizes.set(index, [img.width, img.height]); },
-      () => { this.#images.set(index, null); this.#sizes.set(index, [0, 0]); },
+    const job = createImageBitmap(new Blob([bytes as unknown as BlobPart], { type })).then(
+      (img) => { this.#images.set(part, img as unknown as PaintImage); this.#sizes.set(part, [img.width, img.height]); },
+      () => { this.#images.set(part, null); this.#sizes.set(part, [0, 0]); },
     ).finally(() => {
-      this.#decoding.delete(index);
-      if (this.#b.freed) return;
-      const s = this.#sizes.get(index) ?? [0, 0];
-      this.#b.setImageSize(index, s[0], s[1]);
+      this.#decoding.delete(part);
+      if (this.#src.freed) return;
+      const s = this.#sizes.get(part) ?? [0, 0];
+      // the index of this generation (the stream may have moved on: the next frame asks the size again then)
+      if (this.#partOf.get(index) === part) this.#src.setImageSize(index, s[0], s[1]);
       host.invalidate?.();
     });
+    this.#decoding.set(part, job);
   }
 
   /** The answers of the drawings' requests (the Slides module's rules: `slides-engine.ts` `#answers`). */
-  #answers(reqs: Req[], host: SheetHost): number[] {
+  answers(reqs: Req[], host: SheetHost): number[] {
     const ctx = host.measureContext() as CanvasRenderingContext2D & { fontKerning?: string; letterSpacing?: string };
     const kern = ctx.fontKerning !== undefined;
-    const font = (f: Face, px: number): string => `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${px}px ${SheetBook.#stack(host, f.family, f.bold, f.italic)}`;
+    const font = (f: Face, px: number): string => `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${px}px ${SheetFrames.stack(host, f.family, f.bold, f.italic)}`;
     const out: number[] = [];
     for (const r of reqs) {
       if (r.kind === 'charAt1000' || r.kind === 'kernAt1000') {
@@ -577,7 +615,7 @@ export class SheetBook {
           out.push(NaN, NaN);
           if (hit === undefined && typeof createImageBitmap === 'function') {
             this.#blobs.set(r.key, null);
-            void createImageBitmap(new Blob([r.data])).then((b) => { this.#blobs.set(r.key, b); host.invalidate?.(); }, () => {});
+            void createImageBitmap(new Blob([r.data as unknown as BlobPart])).then((b) => { this.#blobs.set(r.key, b); host.invalidate?.(); }, () => {});
           }
         }
       } else if (r.kind === 'fontAvailable') {
@@ -585,9 +623,10 @@ export class SheetBook {
         const a = ctx.measureText('mmmmmmmmmmlli').width;
         ctx.font = '40px monospace';
         out.push(a !== ctx.measureText('mmmmmmmmmmlli').width ? 1 : 0);
-      } else {
-        // a picture's size: the decoded one, or 0 x 0 while it decodes (`setImageSize` tells the layout later)
-        const s = this.#sizes.get(r.media);
+      } else if (r.kind === 'imageSize') {
+        // a picture's size: the decoded one (by part), or 0 x 0 while it decodes (`setImageSize` tells the layout later)
+        this.#partOf.set(r.media, r.part);
+        const s = this.#sizes.get(r.part);
         if (s) out.push(s[0], s[1]);
         else { out.push(0, 0); this.#decode(r.media, host); }
       }
@@ -595,7 +634,110 @@ export class SheetBook {
     return out;
   }
 
-  #metricsSet = false;
+  #painterFor(host: SheetHost): SlidesPainter {
+    if (!this.#painter || this.#host !== host) {
+      this.#host = host;
+      const src = this.#src;
+      this.#painter = new SlidesPainter({
+        fontStack: (f, b, i) => SheetFrames.stack(host, f, b, i),
+        cellFontStack: (f, b, i) => host.fontStack(f, b, i),
+        media: (index) => this.#image(index, host),
+        bitmap: (index) => { const t = this.#tables.bitmaps[index]; return t && !src.isRecipe(t.data) ? src.bitmap(t.data) : null; },
+        recipe: (index) => { const t = this.#tables.bitmaps[index]; return t && src.isRecipe(t.data) ? src.bitmap(t.data) : null; },
+        decodeBlob: (data) => this.#blobs.get(bitmapKeyOf(data)) ?? null,
+      });
+    }
+    return this.#painter;
+  }
+
+  #decodeList(bytes: Uint8Array): ReturnType<typeof decodeSlidesList> {
+    const gen = this.#tables.generation;
+    const list = decodeSlidesList(bytes, this.#tables);
+    // a new stream generation (an editor's viewer rebuilt after a change): the media indexes start over
+    if (this.#tables.generation !== gen) this.#partOf.clear();
+    return list;
+  }
+
+  /** Paints one frame on `ctx` (whose transform is the caller's identity). */
+  paint(ctx: CanvasRenderingContext2D, q: SheetViewportQuery, host: SheetHost): void {
+    const bytes = this.#src.viewport(q, sheetMeasurer(host), (reqs) => this.answers(reqs, host));
+    const list = this.#decodeList(bytes);
+    this.#painterFor(host).paint(ctx, list, this.#tables, undefined);
+  }
+
+  /** `renderRegionToCanvas`: columns 1..nCols × rows 1..nRows of `sheet` at zoom 1 on `canvas` (resized to the region); `{ w, h }`. */
+  region(canvas: HTMLCanvasElement | OffscreenCanvas, sheet: number, nCols: number, nRows: number, host: SheetHost): { w: number; h: number } {
+    const r = this.#src.region(sheet, nCols, nRows, sheetMeasurer(host), (reqs) => this.answers(reqs, host));
+    const list = this.#decodeList(r.bytes);
+    canvas.width = r.w;
+    canvas.height = r.h;
+    const ctx = canvas.getContext('2d') as CanvasRenderingContext2D | null;
+    if (ctx) this.#painterFor(host).paint(ctx, list, this.#tables, undefined);
+    return { w: r.w, h: r.h };
+  }
+}
+
+/** One workbook in the viewer (or calc) module: the sheets, the active sheet's frames (`SheetFrames`) and its facts. */
+export class SheetBook {
+  #b: Book;
+  #frames: SheetFrames;
+  #active = -1;
+
+  /** Opened in a module with the calc (its open applied the open-recalc of the file). */
+  readonly calc: boolean;
+
+  constructor(uo: Uo, bytes: Uint8Array) {
+    this.#b = uo.open(bytes);
+    this.calc = uo.hasCalc();
+    const b = this.#b;
+    this.#frames = new SheetFrames({
+      get freed() { return b.freed; },
+      viewport: (q, m, answer) => b.viewport(q, m, answer),
+      region: (sheet, nCols, nRows, m, answer) => b.region(sheet, nCols, nRows, m, answer),
+      media: (i) => b.media(i),
+      setImageSize: (i, w, h) => b.setImageSize(i, w, h),
+      isRecipe: (h) => b.isRecipe(h),
+      bitmap: (h) => b.bitmap(h),
+      fontNames: () => b.fontNames(),
+      setMetrics: (pairs) => b.setMetrics(pairs),
+    });
+  }
+  get freed(): boolean { return this.#b.freed; }
+  free(): void { this.#b.free(); }
+  sheets(): { name: string; kind: 'sheet' | 'chart' | 'none'; state: number; active: boolean }[] { return this.#b.sheets(); }
+  recalcPlan(): 'none' | 'partial' | 'full' { return this.#b.recalcPlan(); }
+  /** The recalculation can change what the file shows (a module with the calc must open it: `openSheetWorkbook` does). */
+  needsCalc(): boolean {
+    const n = this.#b.needsCalc();
+    if (!n) this.#allFinal = true;
+    return n;
+  }
+  /** Sheet `index` shows its final values without the calc, reading only that sheet. */
+  sheetFinal(index: number): boolean { return this.#b.sheetFinal(index); }
+  /** The exact plan said none (every sheet read): every sheet of this book is final. */
+  #allFinal = false;
+  extent(): { width: number; height: number } | null { return this.#b.extent(); }
+  linkAt(sheet: number, col: number, row: number): string | null { return this.#b.linkAt(sheet, col, row); }
+  setAccent(css: string): void { this.#b.setAccent(css); }
+  setSpill(c1: number, r1: number, c2: number, r2: number): void { this.#b.setSpill(c1, r1, c2, r2); }
+  /** The drawings and charts with the frozen TS rules (`true`; the parity harnesses) or the Office-measured ones (default). */
+  setTsRules(on: boolean): void { this.#b.setTsRules(on); }
+  /** The facts of workbook sheet `index` (S1; the JSON of `uo_sheet_info`), or null. */
+  info(index: number): SheetFacts | null { return this.#b.info(index) as SheetFacts | null; }
+  /** The font names of the workbook's styles. */
+  fontNames(): string[] { return this.#b.fontNames(); }
+  /** The column and row edges of sheet `index` at `zoom` (`which` 1 = columns, 2 = rows, 0 = both), activating it first. */
+  edges(index: number, zoom: number, minCols: number, minRows: number, which: number, host: SheetHost): { xs: Float64Array | null; ys: Float64Array | null } | null {
+    if (this.#active !== index) this.activate(index, host);
+    return this.#b.edges(zoom, minCols, minRows, which);
+  }
+  /** `renderRegionToCanvas` of sheet `index` (activated first). */
+  region(canvas: HTMLCanvasElement | OffscreenCanvas, index: number, nCols: number, nRows: number, host: SheetHost): { w: number; h: number } {
+    if (this.#active !== index) this.activate(index, host);
+    return this.#frames.region(canvas, index, nCols, nRows, host);
+  }
+  /** Resolves when the pictures asked so far are decoded. */
+  settled(): Promise<void> { return this.#frames.settled(); }
 
   /**
    * Makes sheet `index` the active one. In the viewer module a sheet that could change with the recalculation is refused (SH3:
@@ -607,37 +749,56 @@ export class SheetBook {
       if (this.#b.needsCalc()) throw new SheetError(15, 'activate', 'the sheet needs the calc module');
       this.#allFinal = true;
     }
-    this.#host = host;
-    if (!this.#metricsSet && host.metricFamily) {
-      this.#metricsSet = true;
-      this.#b.setMetrics(this.#b.fontNames().map((n: string) => [n, host.metricFamily!(n)]));
-    }
-    this.#b.activate(index, this.#measurer(host));
+    this.#frames.ensureMetrics(host);
+    this.#b.activate(index, sheetMeasurer(host));
     this.#active = index;
   }
 
-  #painterFor(host: SheetHost): SlidesPainter {
-    if (!this.#painter || this.#host !== host) {
-      this.#host = host;
-      this.#painter = new SlidesPainter({
-        fontStack: (f, b, i) => SheetBook.#stack(host, f, b, i),
-        cellFontStack: (f, b, i) => host.fontStack(f, b, i),
-        media: (index) => this.#image(index, host),
-        bitmap: (index) => { const t = this.#tables.bitmaps[index]; return t && !this.#b.isRecipe(t.data) ? this.#b.bitmap(t.data) : null; },
-        recipe: (index) => { const t = this.#tables.bitmaps[index]; return t && this.#b.isRecipe(t.data) ? this.#b.bitmap(t.data) : null; },
-        decodeBlob: (data) => this.#blobs.get(bitmapKeyOf(data)) ?? null,
-      });
-    }
-    return this.#painter;
-  }
-
   /** Paints one frame of sheet `q.sheet` on `ctx` (whose transform is the caller's identity). */
-  paint(ctx: CanvasRenderingContext2D, q: { sheet: number; width: number; height: number; dpr?: number; scrollX: number; scrollY: number; zoom: number; selection: number[]; capture?: boolean; editing?: [number, number] }, host: SheetHost): void {
+  paint(ctx: CanvasRenderingContext2D, q: SheetViewportQuery, host: SheetHost): void {
     if (this.#active !== q.sheet) this.activate(q.sheet, host);
-    const bytes = this.#b.viewport(q, this.#measurer(host), (reqs: Req[]) => this.#answers(reqs, host));
-    const list = decodeSlidesList(bytes, this.#tables);
-    this.#painterFor(host).paint(ctx, list, this.#tables, undefined);
+    this.#frames.paint(ctx, q, host);
   }
+}
+
+/** The facts of a sheet (S1; record uo-xlsx.md "Sheet without the TS mirror (as built)"). */
+export interface SheetFacts {
+  names: string[];
+  chartsheet: boolean;
+  rtl: boolean;
+  gridlines: boolean;
+  frozen: [number, number];
+  merges: [string, string][];
+  comments: [string, string | null, string][];
+  links: [string, string | null, string | null][];
+  lists: string[];
+  normal: [string, number];
+}
+
+// ───────────────────────────── formatNumeric (S2) ─────────────────────────────
+
+type Fmt = { formatNumeric(value: number, code: string): string };
+let formatter: Fmt | null = null;
+
+/** The sheet formatter of a module instance already on the page (the viewer, the calc or the editor module), or null. */
+export function currentFormatter(): Fmt | null {
+  if (formatter) return formatter;
+  const u = viewer ?? calc;
+  if (u) formatter = u;
+  return formatter;
+}
+
+/** Remembers the formatter of an instance (the editor module binds its own instance). */
+export function rememberFormatter(exports: WebAssembly.Exports): void {
+  if (!formatter && typeof (exports as { uo_sheet_format_numeric?: unknown }).uo_sheet_format_numeric === 'function') formatter = bindSheet(exports);
+}
+
+/** Loads the viewer module (when no sheet module is on the page yet) for `formatNumeric`. */
+export async function loadFormatter(opts: LoadSheetOptions = {}): Promise<void> {
+  remember(opts);
+  if (currentFormatter()) return;
+  await viewerModule();
+  currentFormatter();
 }
 
 /** `bitmapKey` of the metafile players (`length:fnv in base 36`, `slides-engine.ts`): the key of a compressed EMF+ bitmap. */

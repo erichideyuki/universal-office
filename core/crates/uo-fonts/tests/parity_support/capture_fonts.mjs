@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { smallFacets } from './capture_fonts_small.mjs';
-import { CaptureWriter, Rng, Stream, importFrom, tsRoot, walk } from '../../../uo-testkit/js/testkit.mjs';
+import { CaptureWriter, Rng, Stream, corpusPath, importFrom, tsRoot, walk } from '../../../uo-testkit/js/testkit.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../../../../..');
@@ -471,14 +471,14 @@ function subsetCases(ts, bytes, depth) {
 }
 
 function bytesOf(ts, entry, cache) {
-  if (entry.kind === 'file') return new Uint8Array(readFileSync(join(entry.repo, entry.args[0])));
+  if (entry.kind === 'file') return new Uint8Array(readFileSync(corpusPath(entry.repo, entry.args[0])));
   if (entry.kind === 'gen') return new Uint8Array(readFileSync(join(entry.corpus, entry.args[0])));
   if (entry.kind === 'abs') return new Uint8Array(readFileSync(entry.args[0]));
   if (entry.kind === 'embedded') {
     const [docx, family, variant] = entry.args;
     let fonts = cache.get(docx);
     if (!fonts) {
-      fonts = ts.readEmbeddedFonts(ts.DocxPackage.load(new Uint8Array(readFileSync(join(entry.repo, docx)))));
+      fonts = ts.readEmbeddedFonts(ts.DocxPackage.load(new Uint8Array(readFileSync(corpusPath(entry.repo, docx)))));
       cache.set(docx, fonts);
     }
     const f = fonts.find((x) => x.family === family && x.variant === variant);

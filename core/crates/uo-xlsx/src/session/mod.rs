@@ -20,12 +20,14 @@ mod history;
 mod lanes;
 mod ops;
 mod pkg;
+mod read;
 mod stored;
 mod syntax;
 
 pub use cell::{BarText, EditResult};
 pub use history::{CellSnap, HistoryLimits, SheetSnap, StructSnap, UndoEntry};
 pub use ops::{AutoSum, BorderKind, ClearKind, FindOptions, MergeKind, NumFmtArg};
+pub use read::{CellFormat, LinkFact, SelectionStats, SheetFacts, TextWidths, normal_font, text_width_key};
 
 use std::collections::BTreeSet;
 
@@ -249,6 +251,10 @@ pub struct Session {
     pub measure: MeasureTable,
     /// The shell's measurements (the canvas); `None`: missing widths stay recorded in [`Session::measure`].
     pub measurer: Option<Box<dyn Measurer>>,
+    /// The views whose row fit lacked measurements (no native measurer): [`Session::refit`] after the shell answered.
+    pub(crate) fit_pending: BTreeSet<usize>,
+    /// The shell's whole-text widths of the autofit (no native measurer; [`Session::autofit_needs`]).
+    pub(crate) text_widths: TextWidths,
     pub(crate) undo: std::collections::VecDeque<UndoEntry>,
     pub(crate) redo: Vec<UndoEntry>,
     pub(crate) history_bytes: usize,
@@ -305,6 +311,8 @@ impl Session {
             editing: None,
             measure: MeasureTable::new(),
             measurer,
+            fit_pending: BTreeSet::new(),
+            text_widths: TextWidths::default(),
             undo: std::collections::VecDeque::new(),
             redo: Vec::new(),
             history_bytes: 0,
@@ -381,6 +389,7 @@ impl Session {
         self.styles = StyleTable::build_with(&self.book.styles, self.format.as_ref());
         self.pool = XfPool::new(&self.book.styles);
         self.views.clear();
+        self.fit_pending.clear();
         for si in 0..self.book.workbook.sheets.len() {
             if self.book.workbook.sheets[si].target.is_none() {
                 continue;
@@ -490,6 +499,11 @@ impl Session {
             let needs = fit.needs_measure;
             if !needs || self.measurer.is_none() {
                 self.views[vi].grid.set_row_fit(fit);
+                if needs {
+                    self.fit_pending.insert(vi);
+                } else {
+                    self.fit_pending.remove(&vi);
+                }
                 return;
             }
             if let Some(m) = self.measurer.as_deref() {

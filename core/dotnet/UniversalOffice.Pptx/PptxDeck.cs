@@ -1,3 +1,4 @@
+using UniversalOffice.Export;
 using UniversalOffice.Native;
 
 namespace UniversalOffice.Pptx;
@@ -91,6 +92,14 @@ public sealed class PptxDeck : IDisposable
         ArgumentNullException.ThrowIfNull(converter);
         return converter.DeckToPdf(_handle, opts, ct);
     }
+
+    /// <summary>The deck as Markdown (the converter's exporter: a `## Slide N — title` section per slide, lists, GFM tables,
+    /// pictures as data URIs or `[imagem]`, the speaker notes as a block quote).</summary>
+    public string ToMarkdown(PptxMarkdownOptions? opts = null) =>
+        PptxExport.DeckText(_handle, 0, PptxExport.MarkdownFlags(opts), "ToMarkdown");
+
+    /// <summary>The deck as static HTML (one absolutely positioned <c>section</c> per slide).</summary>
+    public string ToHtml(PptxHtmlOptions? opts = null) => PptxExport.DeckText(_handle, 1, PptxExport.HtmlFlags(opts), "ToHtml");
 
     public void Dispose() => _handle.Dispose();
 }

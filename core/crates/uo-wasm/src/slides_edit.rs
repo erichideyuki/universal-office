@@ -21,7 +21,11 @@
 //!   since the previous answer (the shell keeps its own copy of the package in step with them).
 //! - `uo_slides_editor_copy_shape(ed, deck, id)` answers a `Clip` (status 1: nothing to copy); `Op.PasteShape` takes it
 //!   back, in this editor or another one of the page.
-//! - `uo_slides_editor_query(ed, deck, Query)` answers a `QueryResult` (`findText`, `defaultNewLayout`, the font option).
+//! - `uo_slides_editor_query(ed, deck, Query)` answers a `QueryResult` (`findText`, `defaultNewLayout`, the font option, and
+//!   the element's read model: a slide's shapes and fields, find by shape index, the layouts, a slide's layout, the
+//!   document properties; [`read`]).
+//! - `uo_slides_editor_set_mirror(ed, 0)`: the answers name the changed parts without their bytes (the element without the
+//!   TS model keeps no copy of the package).
 //! - The save with fonts in two phases (the protocol of Write): `uo_slides_editor_font_requests` answers the faces the
 //!   plan wants (`FontRequests`); the host answers each with the font file (`FontFaces`, same order) in
 //!   `uo_slides_editor_save_with_fonts`, which answers a `SaveResult` (the bytes and the `us-font-embedding` report).
@@ -34,6 +38,7 @@
 //! deck that is not the editor's.
 
 pub mod codec;
+pub mod read;
 pub mod wire;
 
 use std::sync::Arc;
@@ -58,6 +63,10 @@ pub struct UoSlidesEditor {
     deck_addr: usize,
     /// the package as the shell last saw it (the parts every answer reports changed are relative to it)
     synced: PartsSnapshot,
+    /// the answers carry the bytes of the changed parts (the shell's copy of the package); off
+    /// (`uo_slides_editor_set_mirror`): the names only, an empty `bytes` for a part that changed (the element without the TS
+    /// model reads everything from the session and only needs to know what changed)
+    mirror: bool,
 }
 
 fn bad(detail: &str) -> *mut UoBuf {
@@ -115,7 +124,8 @@ impl UoSlidesEditor {
             let (changed, gone) = changes_since(store, &self.synced);
             let any = !changed.is_empty() || !gone.is_empty();
             for e in changed {
-                changes.push(w::PartChange { name: utf16(&e.name), bytes: Some(e.bytes.to_vec()) });
+                let bytes = if self.mirror { e.bytes.to_vec() } else { Vec::new() };
+                changes.push(w::PartChange { name: utf16(&e.name), bytes: Some(bytes) });
             }
             for n in gone {
                 changes.push(w::PartChange { name: utf16(&n), bytes: None });
@@ -155,7 +165,20 @@ pub unsafe extern "C" fn uo_slides_editor_new(deck: *mut UoSlidesDeck) -> *mut U
     let Some(d) = (unsafe { deck.as_mut() }) else { return std::ptr::null_mut() };
     let editor = Editor::detached(d.deck_mut());
     let synced = d.deck_mut().parts().snapshot();
-    Box::into_raw(Box::new(UoSlidesEditor { editor, deck_addr: deck as usize, synced }))
+    Box::into_raw(Box::new(UoSlidesEditor { editor, deck_addr: deck as usize, synced, mirror: true }))
+}
+
+/// Whether the editing answers carry the bytes of the changed parts (`on` ≠ 0, the default) or only their names (an empty
+/// `bytes` for a part that changed, absent for a removed one).
+///
+/// # Safety
+/// `ed` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_editor_set_mirror(ed: *mut UoSlidesEditor, on: u32) -> i32 {
+    // SAFETY: the caller guarantees `ed` is null or a live handle.
+    let Some(e) = (unsafe { ed.as_mut() }) else { return NULL_HANDLE };
+    e.mirror = on != 0;
+    OK
 }
 
 /// # Safety
@@ -389,6 +412,38 @@ pub unsafe extern "C" fn uo_slides_editor_query(ed: *mut UoSlidesEditor, deck: *
             let s = e.editor.font_embedding();
             w::QueryAnswer::Embedding(w::EmbeddingState { embed: s.embed, subset: s.subset })
         }
+        w::QueryOp::Slide(q) => w::QueryAnswer::Slide(e.editor.with_deck(d.deck_mut(), |s| read::slide_at(s, q.i))),
+        w::QueryOp::FindShapes(f) => {
+            let query = String::from_utf16_lossy(&f.query);
+            let hits = e.editor.with_deck(d.deck_mut(), |s| s.find_shapes(&query, f.match_case));
+            let mut found = Vec::with_capacity(hits.len());
+            for (slide, shape) in hits {
+                match (i32::try_from(slide), i32::try_from(shape)) {
+                    (Ok(slide), Ok(shape)) => found.push(w::FoundShape { slide, shape }),
+                    _ => return bad("find: index out of range"),
+                }
+            }
+            w::QueryAnswer::Found(found)
+        }
+        w::QueryOp::Layouts => {
+            let rows = e.editor.with_deck(d.deck_mut(), |s| s.layouts());
+            w::QueryAnswer::Layouts(
+                rows.iter()
+                    .map(|l| w::LayoutRow { path: utf16(&l.path), name: utf16(&l.name), r#type: utf16(&l.type_), master: utf16(&l.master) })
+                    .collect(),
+            )
+        }
+        w::QueryOp::SlideLayout(q) => {
+            let l = e.editor.with_deck(d.deck_mut(), |s| s.slide_layout(i64::from(q.i)));
+            w::QueryAnswer::Layout(w::OptUtf16 { value: l.as_deref().map(utf16) })
+        }
+        w::QueryOp::Properties => {
+            let p = e.editor.with_deck(d.deck_mut(), |s| s.properties());
+            match p.into_wire() {
+                Ok(p) => w::QueryAnswer::Properties(p),
+                Err(err) => return bad(&err.to_string()),
+            }
+        }
     };
     message(w::encode_query_result, &w::QueryResult { r })
 }
@@ -522,6 +577,76 @@ mod tests {
         unsafe {
             uo_slides_editor_free(ed);
             uo_slides_deck_free(d);
+        }
+    }
+
+    /// The bytes and status of a result, released here.
+    fn read(b: *mut UoBuf) -> (i32, Vec<u8>) {
+        // SAFETY: a live result of this module, read and released here.
+        unsafe {
+            let s = crate::buf::uo_buf_status(b);
+            let data = std::slice::from_raw_parts(crate::buf::uo_buf_ptr(b), crate::buf::uo_buf_len(b)).to_vec();
+            crate::buf::uo_buf_free(b);
+            (s, data)
+        }
+    }
+
+    /// The element's read queries ("Slides without the TS model"): random `Query` messages answer ok or a refusal, never a
+    /// panic; a slide past either end does not exist; with the mirror off an edit names the changed parts without their bytes.
+    #[test]
+    fn read_queries_never_panic_and_the_mirror_can_be_off() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../uo-pptx/tests/captures/decks/b1a/0001.pptx");
+        let bytes = std::fs::read(path).unwrap();
+        let (p, n) = put(&bytes);
+        // SAFETY: a fresh buffer; the handles are released at the end.
+        let d = unsafe { uo_slides_open(p, n) };
+        assert!(!d.is_null());
+        // SAFETY: the live deck.
+        let ed = unsafe { uo_slides_editor_new(d) };
+        let slide = |i: i32| -> w::EdSlide {
+            let mut out = Vec::new();
+            w::encode_query(&mut out, &w::Delta::default(), &w::Query { q: w::QueryOp::Slide(w::QuerySlide { i }) }).unwrap();
+            let (p, n) = put(&out);
+            // SAFETY: live handles; a fresh buffer.
+            let (status, data) = read(unsafe { uo_slides_editor_query(ed, d, p, n) });
+            assert_eq!(status, OK);
+            match w::decode_query_result(&data, &mut w::Tables::new(), &w::limits()).unwrap().r {
+                w::QueryAnswer::Slide(s) => s,
+                _ => panic!("not a slide answer"),
+            }
+        };
+        let s0 = slide(0);
+        assert!(s0.exists && !s0.shapes.is_empty());
+        assert!(!slide(9999).exists);
+        assert!(!slide(-1).exists);
+        let mut rng = uo_codec::testing::Rng(11);
+        for _ in 0..300 {
+            let (delta, b) = random_delta(&mut rng, &w::Tables::new(), 0, true);
+            let m = w::Query::random(&mut rng, &b, 0);
+            let mut out = Vec::new();
+            w::encode_query(&mut out, &delta, &m).unwrap();
+            let (p, n) = put(&out);
+            // SAFETY: live handles; a fresh buffer.
+            let status = take(unsafe { uo_slides_editor_query(ed, d, p, n) });
+            assert!(status == OK || status == BAD_ARG, "status {status}");
+        }
+        // SAFETY: the live editor.
+        assert_eq!(unsafe { uo_slides_editor_set_mirror(ed, 0) }, OK);
+        let mut out = Vec::new();
+        let op = w::Op::InsertTextBox(w::OpInsertTextBox { text: utf16("x"), frame: None });
+        w::encode_apply(&mut out, &w::Delta::default(), &w::Apply { op }).unwrap();
+        let (p, n) = put(&out);
+        // SAFETY: live handles; a fresh buffer.
+        let (status, data) = read(unsafe { uo_slides_editor_apply(ed, d, p, n) });
+        assert_eq!(status, OK);
+        let r = w::decode_edit_result(&data, &mut w::Tables::new(), &w::limits()).unwrap();
+        assert!(!r.changes.is_empty());
+        assert!(r.changes.iter().all(|c| c.bytes.as_ref().is_some_and(Vec::is_empty)));
+        // SAFETY: live handles, released once; a null editor is refused.
+        unsafe {
+            uo_slides_editor_free(ed);
+            uo_slides_deck_free(d);
+            assert_eq!(uo_slides_editor_set_mirror(std::ptr::null_mut(), 1), NULL_HANDLE);
         }
     }
 }

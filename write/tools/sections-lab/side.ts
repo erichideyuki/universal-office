@@ -9,7 +9,7 @@ import { engineLines } from '../../packages/docx-layout/test/oracle-compare.js';
 import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
 
 const [group, name] = process.argv.slice(2).filter((a) => a !== '--');
-const dir = join(__dirname, '..', '..', 'packages', 'docx-layout', 'test', 'oracle', group!);
+const dir = join(__dirname, '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', group!);
 const word = JSON.parse(readFileSync(join(dir, `${name}.word.json`), 'utf8'));
 const provider = await createNodeFontProvider();
 const full = readFullDocument(DocxPackage.load(new Uint8Array(readFileSync(join(dir, `${name}.docx`)))));

@@ -4,7 +4,7 @@
 //
 //   node tools/layout-oracle/run.mjs <grupo> [--force] [--only nome,nome] [--fresh]
 //
-// Saídas versionadas (sem fontes!): packages/docx-layout/test/oracle/<grupo>/
+// Saídas versionadas (sem fontes!): core/tests/fixtures/word-layout-oracle/<grupo>/
 //   <caso>.docx        — entrada sintética
 //   <caso>.word.json   — linhas medidas no PDF do Word
 // Os PDFs do Word (que EMBUTEM subconjuntos das fontes da Microsoft) ficam em
@@ -28,7 +28,7 @@ const { cases, vlines } = await import(pathToFileURL(join(here, 'cases', `${grou
 // --fixdir <dir>: the .docx/.word.json somewhere else (wave 7c do port Rust: core/crates/uo-docx-layout/tests/oracle_w7c/<grupo>,
 // fora do corpus de 2.742 documentos que os testes de paridade do uo-docx repetem)
 const fixIdx = argv.indexOf('--fixdir');
-const fixDir = fixIdx >= 0 ? argv[fixIdx + 1] : join(writeRoot, 'packages', 'docx-layout', 'test', 'oracle', group);
+const fixDir = fixIdx >= 0 ? argv[fixIdx + 1] : join(writeRoot, '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', group);
 const docxTmp = join(here, '.out', group, 'docx');
 const pdfDir = join(here, '.out', group, 'pdf');
 mkdirSync(fixDir, { recursive: true });

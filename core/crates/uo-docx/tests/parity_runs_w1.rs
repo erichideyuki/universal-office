@@ -221,8 +221,8 @@ fn run(shard: u32, shards: u32) {
     let mut replay = Replay::new(&cap);
     let root = repo_root(manifest);
     let mut files = Vec::new();
-    corpus_files(&root.join("write/packages/docx-layout/test/oracle"), &mut files);
-    corpus_files(&root.join("write/packages/docx-core/test/fixtures"), &mut files);
+    corpus_files(&root.join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE), &mut files);
+    corpus_files(&root.join(uo_testkit::fixtures::DOCX), &mut files);
     let mut stub = std::collections::BTreeMap::<&'static str, usize>::new();
     let mut by_doc = std::collections::HashMap::<String, Vec<String>>::new();
     for r in cap.records() {
@@ -231,7 +231,7 @@ fn run(shard: u32, shards: u32) {
     let limits = uo_opc::Limits::DEFAULT;
     let options = OpenOptions::default();
     for file in files {
-        let rel = file.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
+        let rel = uo_testkit::fixtures::key(&root, &file);
         if shard_of(&rel, shards) != shard {
             continue;
         }

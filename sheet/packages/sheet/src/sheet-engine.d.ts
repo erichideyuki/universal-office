@@ -73,6 +73,27 @@ declare module '@universal-office/sheet-engine' {
     editing?: [number, number];
   }
 
+  /** The facts of a sheet (S1, record uo-xlsx.md "Sheet without the TS mirror (as built)"): the workbook's names, the kind, panes,
+   * grid lines, merges `[topLeft, range]`, comments `[ref, author, text]`, hyperlinks `[ref, target, location]`, list validations, the
+   * Normal font `[name, size]`. */
+  export interface SheetFacts {
+    names: string[];
+    chartsheet: boolean;
+    rtl: boolean;
+    gridlines: boolean;
+    frozen: [number, number];
+    merges: [string, string][];
+    comments: [string, string | null, string][];
+    links: [string, string | null, string | null][];
+    lists: string[];
+    normal: [string, number];
+  }
+
+  /** The formatter of a sheet module on the page (`formatNumeric`, S2), or null. */
+  export function currentFormatter(): { formatNumeric(value: number, code: string): string } | null;
+  /** Loads the viewer module when no sheet module is on the page. */
+  export function loadFormatter(opts?: LoadSheetOptions): Promise<void>;
+
   export class SheetBook {
     readonly freed: boolean;
     /** opened in a module with the calc (its open applied the open-recalc) */
@@ -89,6 +110,17 @@ declare module '@universal-office/sheet-engine' {
     setSpill(c1: number, r1: number, c2: number, r2: number): void;
     activate(index: number, host: SheetHost): void;
     paint(ctx: CanvasRenderingContext2D, q: SheetViewportQuery, host: SheetHost): void;
+    /** The facts of workbook sheet `index` (S1). */
+    info(index: number): SheetFacts | null;
+    /** The font names of the styles. */
+    fontNames(): string[];
+    /** The column and row edges of sheet `index` at `zoom` (`which` 1 = columns, 2 = rows, 0 = both). */
+    edges(index: number, zoom: number, minCols: number, minRows: number, which: number, host: SheetHost): { xs: Float64Array | null; ys: Float64Array | null } | null;
+    /** `renderRegionToCanvas` of sheet `index` (the canvas is resized to the region). */
+    region(canvas: HTMLCanvasElement, index: number, nCols: number, nRows: number, host: SheetHost): { w: number; h: number };
+    /** Resolves when the pictures asked so far are decoded. */
+    settled(): Promise<void>;
+    setTsRules(on: boolean): void;
   }
 
   export class SheetModule { open(bytes: Uint8Array): SheetBook }
@@ -106,7 +138,7 @@ declare module '@universal-office/sheet-engine' {
 // The EDITOR side (frontier C5b: core/crates/uo-wasm/js/sheet-editor-engine.ts, alias `@universal-office/sheet-editor-engine`):
 // the editing session of `uo-sheet-editor.wasm` that `rust-engine.ts` opens when the component edits with `engine="rust"`.
 declare module '@universal-office/sheet-editor-engine' {
-  import type { SheetHost } from '@universal-office/sheet-engine';
+  import type { SheetHost, SheetFacts } from '@universal-office/sheet-engine';
   type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 
   /** A refused command (`status` 0: `detail` is the session's message, `state` the state after it) or an export error. */
@@ -124,12 +156,27 @@ declare module '@universal-office/sheet-editor-engine' {
     dirty: boolean; frozen: [number, number]; gridlines: boolean; clip: boolean;
     bar: { formula: string; edit: string; ghost: boolean };
     editing: { col: number; row: number; text: string } | null;
+    /** the row fit waits for the shell's measurements (`settleFit`) */
+    fit: boolean;
   }
 
   export class SheetEditBook {
     readonly freed: boolean;
     free(): void;
     cmd(op: string, ...args: (string | number | boolean | undefined)[]): { result: unknown; state: SheetEditState };
+    /** A command whose answer may need the session's measurements (`displays`), measured with the host's canvas. */
+    query(host: SheetHost, op: string, ...args: (string | number | undefined)[]): { result: unknown; state: SheetEditState };
+    /** The row fit that waited for measurements (`state.fit`), measured with the host's canvas; the last state. */
+    settleFit(host: SheetHost, state?: SheetEditState): SheetEditState;
+    /** The whole-text widths of the autofit of `cols` (`a,b,c`), measured by `width`; the count given. */
+    provideAutofit(cols: string, width: (font: { name: string; sizePt: number; bold: boolean; italic: boolean }, text: string) => number): number;
+    /** The facts of view `index` (S1). */
+    info(index: number): SheetFacts | null;
+    fontNames(): string[];
+    setTsRules(on: boolean): void;
+    edges(sheet: number, zoom: number, minCols: number, minRows: number, which: number, host: SheetHost): { xs: Float64Array | null; ys: Float64Array | null } | null;
+    region(canvas: HTMLCanvasElement, sheet: number, nCols: number, nRows: number, host: SheetHost): { w: number; h: number };
+    settled(): Promise<void>;
     state(): SheetEditState;
     save(): Uint8Array;
     setAccent(css: string): void;

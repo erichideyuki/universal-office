@@ -145,6 +145,24 @@ full-recalc redesign for chain/shared.
   Sheet/Slides wasm must be built there before publishing), CI does not run the uo-xlsx/new tests, WebKit/Safari,
   cancellation inside a running export, giant-1m ODS 390 MiB heap in wasm.
 
+## Update 2026-11-25 — Rust as the only engine: plan and wave A
+
+The maintainer decided that only the Rust engine stays (`engine` attribute, TS engines and the old C# `dotnet/` go;
+`@universal-office/converter` stays on Rust; no-WebAssembly = clear error; first 0.10 release reads PDF with
+pdfjs/PdfPig, a Rust PDF reader later; public APIs may break in 0.10). Plan and status: `core/docs/rust-only-plan.md`.
+Wave A (this commit):
+- **Step 0**: 5,602 fixture files moved (renames) to `core/tests/fixtures/{word-layout-oracle,docx,calc-oracle,slides}`
+  with capture keys unchanged (`uo-testkit::fixtures`, `testkit.mjs`, `Scripts.cs` map them); hyphenation patterns in
+  `uo-wasm/js/hyphen/`; `core/dotnet/FrozenTests` copies; D3 harness on `UoFrozenCsRoot`.
+- **Sheet S1+S2** (`uo-xlsx.md` "Sheet without the TS mirror"): no TS mirror under `engine="rust"`; 851/851 element
+  facets, read pass 10,968/10,992 + 24 declared (S1-D1, Excel's refit); giant-1m `loadXlsx` no longer blocks (was
+  1.7 s).
+- **Slides P1/P2/P4/P5** (`uo-bindings.md` "Slides without the TS model", `uo-pptx.md` "Exporters"): editor reads,
+  blank deck and `.ppt` from Rust; `uo-slides-export.wasm` (PDF/MD/HTML; MD/HTML 4,188/4,188 vs the frozen converter);
+  editor harness 2,460/2,460. Open: 15/7,221 animation frames differ vs the frozen viewer in the full run only.
+- Guard tests in the three harnesses: 0 TS-engine uses on the Rust path. Pre-existing failure kept:
+  `parity_d2b_f8_session` (84 `cbw` mismatches, present before Step 0).
+
 **Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.

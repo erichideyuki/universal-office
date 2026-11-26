@@ -140,6 +140,18 @@ enum QueryOp {
   DefaultNewLayout,
   /// `getFontEmbedding`
   FontEmbedding,
+  /// the element's read of slide `i` (record uo-bindings.md "Slides without the TS model"): the shapes in model order
+  /// (inherited decorations included) with what selection, handles, hit tests, the bars, the prompts and the text
+  /// overlay read, and the slide's own fields (hidden, background colour, transition, main-sequence steps)
+  Slide(QuerySlide),
+  /// `findText`: (slide, shape INDEX in the slide model) of the shapes whose text has the query
+  FindShapes(QueryFind),
+  /// `getLayouts`
+  Layouts,
+  /// `getSlideLayout(i)`
+  SlideLayout(QuerySlide),
+  /// `getProperties`
+  Properties,
 }
 
 struct QueryFind {
@@ -147,10 +159,126 @@ struct QueryFind {
   match_case: bool,
 }
 
+struct QuerySlide {
+  i: i32,
+}
+
 enum QueryAnswer {
   Hits(list<TupI32Utf16>),
   Layout(OptUtf16),
   Embedding(EmbeddingState),
+  Slide(EdSlide),
+  Found(list<FoundShape>),
+  Layouts(list<LayoutRow>),
+  Properties(DocProperties),
+}
+
+struct FoundShape {
+  slide: i32,
+  shape: i32,
+}
+
+/// `listLayouts`: one layout of a master
+struct LayoutRow {
+  path: utf16,
+  name: utf16,
+  type: utf16,
+  master: utf16,
+}
+
+/// a slide as the element reads it (`exists` false: no such slide; a slide whose part does not read has no shapes, as the TS)
+struct EdSlide {
+  exists: bool,
+  hidden: bool,
+  /// the slide's background when it is a solid colour (`bg.type === 'solid' && bg.color`)
+  bg_color: utf16?,
+  transition: EdTransition?,
+  steps: list<EdStep>,
+  shapes: list<EdShape>,
+}
+
+/// `timing.transition`: what `getSlideTransition` reads
+struct EdTransition {
+  kind: utf16,
+  /// `attrs.dir`
+  dir: utf16?,
+  dur_ms: f64,
+  adv_tm_ms: f64?,
+  adv_click: bool,
+}
+
+/// a step of the main sequence (`timing.steps[k]`): what `getSlideAnimations` reads
+struct EdStep {
+  auto: bool,
+  effects: list<EdEffect>,
+}
+
+struct EdEffect {
+  node_type: utf16?,
+  preset_class: utf16,
+  preset_id: f64,
+  /// ms (Infinity: repeats to the end of the slide)
+  dur_ms: f64,
+  start_ms: f64,
+  /// `target.spid`
+  spid: utf16?,
+}
+
+/// a shape of the slide model (`Shape`): the fields the editing surface reads
+struct EdShape {
+  id: utf16,
+  name: utf16,
+  inherited: bool,
+  text_box: bool,
+  media: bool,
+  image: bool,
+  table: bool,
+  /// `chartXml` is set (the chart part has text)
+  chart: bool,
+  ph_type: utf16?,
+  ph_idx: utf16?,
+  geom: utf16?,
+  dgm_id: utf16?,
+  dgm_text_of: utf16?,
+  group_ids: list<utf16>,
+  xfrm: EdXfrm?,
+  body: EdBody?,
+}
+
+/// EMU; `rot` in 1/60000 degree
+struct EdXfrm {
+  x: f64,
+  y: f64,
+  cx: f64,
+  cy: f64,
+  rot: f64?,
+}
+
+struct EdBody {
+  anchor: utf16?,
+  font_scale: f64?,
+  paragraphs: list<EdPara>,
+}
+
+struct EdPara {
+  align: utf16?,
+  end_sz: f64?,
+  bullet: bool,
+  bullet_auto_num: utf16?,
+  runs: list<EdRun>,
+}
+
+struct EdRun {
+  text: utf16,
+  bold: bool,
+  italic: bool,
+  underline: bool,
+  strike: bool,
+  /// points
+  sz: f64?,
+  font: utf16?,
+  color: utf16?,
+  hyperlink: utf16?,
 }
 
 struct TupI32Utf16 {

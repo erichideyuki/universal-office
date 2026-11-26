@@ -5,7 +5,7 @@ import {
 } from '@universal-office/ui';
 import {
   XlsxPackage, openSpreadsheet, readWorkbook, readSharedStrings, readWorksheet, readStyles, colorContext,
-  refToRowCol, rowColToRef, formatValue, builtinFormatCode, updateWorksheetXml, blankXlsx,
+  formatValue, builtinFormatCode, updateWorksheetXml, blankXlsx,
   chartModelFor, paintChart, excelMdw, excelRowPx, colWidthToPx, defaultColPx, rowPtToPx, ppemOf, measuredFamily,
   type ChartModel, type Theme,
   type Workbook, type Worksheet, type Cell, type SharedString, type Styles, type Font, type Fill,
@@ -35,11 +35,15 @@ import { CellFonts, rowDescentPx, type CellFont } from './text-metrics.js';
 import { paintCellText, paintRichText, paintErrorMark, wrapLines, type RichRunStyle } from './cell-paint.js';
 import { SheetCalc, type BarText, type EditResult, type StyleChange, type FontChange, type AlignChange } from './sheet-calc.js';
 import { formulaLocale } from './formula-locale.js';
+import { formulaTag, type FormulaTag } from './formula-tag.js';
 import { FormulaAutocomplete } from './formula-autocomplete.js';
+import { functionNames } from './function-names.js';
+import { refToRowCol, rowColToRef } from './refs.js';
 import { paintSpillBorder } from './spill-border.js';
-import type { SheetBook, SheetHost, LoadSheetOptions } from '@universal-office/sheet-engine';
+import type { SheetBook, SheetHost, LoadSheetOptions, SheetFacts } from '@universal-office/sheet-engine';
 import type { SheetEditBook, SheetEditState, LoadSheetEditorOptions } from '@universal-office/sheet-editor-engine';
-import { functionNames, localFunctionName } from '@universal-office/sheet-calc';
+import { localFunctionName } from '@universal-office/sheet-calc';
+export { formatNumeric, loadFormatNumeric } from './format-numeric.js';
 
 /**
  * <universal-sheet> — webcomponent que renderiza uma pasta de trabalho .xlsx
@@ -250,9 +254,23 @@ export class UniversalSheetElement extends HTMLElement {
    * Motor de cálculo (sheet-calc.ts): edição → recálculo → valores no modelo;
    * idioma das fórmulas pelo atributo `formula-locale` (padrão: navegador).
    */
-  private readonly calc = new SheetCalc(this.calcHost(), formulaLocale(this.getAttribute('formula-locale')));
+  private calcInst: SheetCalc | null = null;
+  /** The TS engine (built on first use: the Rust path never builds it — record uo-xlsx.md "Sheet without the TS mirror"). */
+  private get calc(): SheetCalc {
+    if (!this.calcInst) {
+      this.calcInst = new SheetCalc(this.calcHost(), formulaLocale(this.formulaTagRaw));
+      this.calcInst.fileName = this.fileNameValue;
+      this.calcInst.recalcOnOpen = this.recalcHook;
+    }
+    return this.calcInst;
+  }
+  /** The `formula-locale` as the shell needs it (language, region, separators; no engine). */
+  private fTag: FormulaTag = formulaTag(this.getAttribute('formula-locale'));
+  private formulaTagRaw: string | null = this.getAttribute('formula-locale');
+  private fileNameValue: string | undefined = undefined;
+  private recalcHook: ((wb: Workbook) => boolean) | null = null;
   /** Autocompletar de funções do editor da célula. */
-  private readonly autocomplete = new FormulaAutocomplete(this.wrap, () => this.calc.locale);
+  private readonly autocomplete = new FormulaAutocomplete(this.wrap, () => this.fTag);
 
   /**
    * `lang`: idioma da INTERFACE (textos do componente); sem ele, o do navegador
@@ -422,9 +440,13 @@ export class UniversalSheetElement extends HTMLElement {
   private unsubscribeLang: (() => void) | null = null;
 
   /** Idioma/região das fórmulas ("pt-BR", "en-US", …; null = do navegador). */
-  get formulaLocale(): string { return this.calc.locale.region; }
+  get formulaLocale(): string { return this.fTag.region; }
   set formulaLocale(tag: string | null) {
-    this.calc.locale = formulaLocale(tag);
+    this.formulaTagRaw = tag;
+    this.fTag = formulaTag(tag);
+    if (this.calcInst) this.calcInst.locale = formulaLocale(tag);
+    const re = this.rustEd();
+    if (re) { try { re.cmd('set_locale', this.fTag.region || this.fTag.lang); } catch (x) { console.warn('universal-sheet: motor Rust de edição', x); } }
     if (this.views.length) { this.emitSelection(); this.paint(); }
   }
 
@@ -432,12 +454,12 @@ export class UniversalSheetElement extends HTMLElement {
    * Gancho do carregamento (CALC-IO): recalcular a pasta inteira ao abrir?
    * Sem ele os valores exibidos são os gravados no arquivo.
    */
-  get shouldRecalcOnOpen(): ((wb: Workbook) => boolean) | null { return this.calc.recalcOnOpen; }
-  set shouldRecalcOnOpen(fn: ((wb: Workbook) => boolean) | null) { this.calc.recalcOnOpen = fn; }
+  get shouldRecalcOnOpen(): ((wb: Workbook) => boolean) | null { return this.recalcHook; }
+  set shouldRecalcOnOpen(fn: ((wb: Workbook) => boolean) | null) { this.recalcHook = fn; if (this.calcInst) this.calcInst.recalcOnOpen = fn; }
 
   /** Caminho/nome do arquivo (o hospedeiro informa antes de carregar): CELL("filename"), INFO("directory"). */
-  get fileName(): string | undefined { return this.calc.fileName; }
-  set fileName(name: string | undefined) { this.calc.fileName = name; }
+  get fileName(): string | undefined { return this.fileNameValue; }
+  set fileName(name: string | undefined) { this.fileNameValue = name; if (this.calcInst) this.calcInst.fileName = name; }
 
   private calcHost(): ConstructorParameters<typeof SheetCalc>[0] {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
@@ -593,17 +615,32 @@ export class UniversalSheetElement extends HTMLElement {
         const xlsx = m.isLegacyWorkbook(bytes) ? await m.xlsToXlsx(bytes, UniversalSheetElement.engineSource) : bytes;
         if (gen !== this.rustGen) return;
         this.rustXlsx = xlsx;
-        const book = await m.openSheetBook(xlsx, UniversalSheetElement.engineSource);
-        if (gen !== this.rustGen || this.engineAttr() !== 'rust') { book.free(); return; }
-        this.rustBook = book;
-        this.rustActive = -1;
-        this.paint();
-      } catch {
-        if (gen === this.rustGen) this.rustBook = null;
+        // an empty workbook (`newWorkbook`) opens in the editor only (the viewer has nothing to show)
+        if (xlsx.length > 0) {
+          const book = await m.openSheetBook(xlsx, UniversalSheetElement.engineSource);
+          if (gen !== this.rustGen || this.engineAttr() !== 'rust') { book.free(); return; }
+          this.rustBook = book;
+          this.rustActive = -1;
+          if (this.rustMode && !this.rustEd()) { this.rustBuildViews(); this.paint(); }
+        }
+      } catch (x) {
+        if (gen === this.rustGen) {
+          this.rustBook = null;
+          // the bytes the Rust modules cannot open (a broken file, no module): the TS engine opens them, as before
+          if (this.rustMode && (!this.rustXlsx || !this.rustXlsx.length)) { this.rustToTs(bytes, x); return; }
+        }
       }
       // the editor after the viewer's first frame: its download does not compete with the viewer's
       if (gen === this.rustGen) this.startRustEditor();
     }).catch(() => {});
+  }
+
+  /** The Rust modules cannot open the workbook: the TS engine loads it (the TS path stays until 0.10 step 2). */
+  private rustToTs(bytes: Uint8Array, why: unknown): void {
+    console.warn('universal-sheet: motor Rust ao abrir, volta ao TS', why);
+    this.rustMode = false;
+    this.rustSyncing = true;
+    try { this.loadXlsx(bytes); } catch (e) { console.warn('universal-sheet: a pasta não abre', e); } finally { this.rustSyncing = false; }
   }
 
   private rustHost(): SheetHost {
@@ -624,8 +661,8 @@ export class UniversalSheetElement extends HTMLElement {
   /** A viewport pelo Rust; false = o TS pinta (módulo não pronto, aba de gráfico, erro do módulo). */
   private paintRust(ctx: CanvasRenderingContext2D, v: SheetView, W: number, H: number): boolean {
     const b = this.rustEd() ?? this.rustBook;
-    // a chart sheet: the viewer's list draws it (C4b); the editor's frames do not yet
-    if (!b || b.freed || (v.worksheet.chartsheet && b !== this.rustBook) || this.engineAttr() !== 'rust') return false;
+    // a chart sheet: the viewer's and the editor's lists draw it (C4b, S1)
+    if (!b || b.freed || (!this.rustMode && v.worksheet.chartsheet && b !== this.rustBook) || this.engineAttr() !== 'rust') return false;
     try {
       const host = this.rustHost();
       if (this.rustActive !== this.sheetIndex) { b.activate(this.sheetIndex, host); this.rustActive = this.sheetIndex; }
@@ -689,9 +726,197 @@ export class UniversalSheetElement extends HTMLElement {
       // the .xlsx the viewer opened (a .xls converted once); none when the conversion failed: the TS edits
       const bytes = this.rustXlsx;
       if (!bytes) return;
-      this.rustEditor = m.openSheetEditor(bytes, this.calc.locale.region || this.calc.locale.lang);
-      if (this.rustEditor) { this.pushRustSelection(this.rustEditor); this.paint(); }
-    }).catch(() => { this.rustEditor = null; });
+      const gen = this.rustGen;
+      this.rustEditor = m.openSheetEditor(bytes, this.fTag.region || this.fTag.lang);
+      if (this.rustEditor) {
+        if (this.rustMode) {
+          // the session's row fit of wrapped text measures with the canvas (S2), then the views come from the session
+          const host = this.rustHost();
+          this.rustState = this.rustEditor.settleFit(host);
+          this.rustBuildViews();
+          void this.fontResolver.resolve(['Aptos Narrow', 'Arial', ...this.rustEditor.fontNames()]).catch(() => {});
+          this.emitSelection();
+        } else this.pushRustSelection(this.rustEditor);
+        this.paint();
+        this.rustReadyResolve?.();
+      } else if (this.rustMode && gen === this.rustGen && !this.rustBook) this.rustToTs(bytes, new Error('the editor module did not open the workbook'));
+    }).catch((x) => {
+      this.rustEditor = null;
+      if (this.rustMode && !this.rustBook && this.rustXlsx) this.rustToTs(this.rustXlsx, x);
+    });
+  }
+
+  // ───────────────────────── leituras sem o espelho TS (engine="rust", S1/S2) ─────────────────────────
+  // Com `engine="rust"` o elemento NÃO monta o modelo TS: as vistas são leves (só a geometria e os fatos que os testes de clique, o
+  // hover e o teclado leem: mesclas, comentários, links, validações de lista, painéis, linhas de grade) e vêm do módulo — o editor
+  // quando aberto, o visualizador antes dele; as bordas das colunas/linhas (`xs`/`ys`) são o `recalcGrid` do Rust; toda leitura de
+  // célula (formato, exibição, estatísticas, Ctrl+setas, área usada, `debugCellDisplays`) é um comando da sessão. Registro
+  // core/docs/modules/uo-xlsx.md "Sheet without the TS mirror (as built)".
+  /** The element opened its workbook in the Rust modules (no TS model is built). */
+  private rustMode = false;
+  /** The names of the workbook's sheets (`getSheetNames`, the TS `workbook.sheets`). */
+  private rustNames: string[] = [];
+  /** The Normal font of the workbook (name, size). */
+  private rustNormal: [string, number] = ['Calibri', 11];
+  /** The last state of the Rust session. */
+  private rustState: SheetEditState | null = null;
+  /** The views whose facts came from the module (sheet index → the reader that gave them). */
+  private rustHydrated = new Map<number, unknown>();
+  /** The live preview of a header-edge drag (px at zoom 1). */
+  private rustPreview: { kind: 'col' | 'row'; index: number; px: number } | null = null;
+  /** Resolves when the editor session is open (`drawingsReady`). */
+  private rustReady: Promise<void> = Promise.resolve();
+  private rustReadyResolve: (() => void) | null = null;
+
+  /** What answers the reads now: the editor session, else the viewer's workbook. */
+  private rustReader(): SheetEditBook | SheetBook | null {
+    const e = this.rustEd();
+    if (e) return e;
+    const b = this.rustBook;
+    return b && !b.freed ? b : null;
+  }
+
+  /** A view of the element without the TS model: the facts of the module (geometry comes from `recalcGrid`). */
+  private rustView(f: SheetFacts | null): SheetView {
+    const merges = new Map<string, string>(f?.merges ?? []);
+    const commentAt = new Map<string, Comment>();
+    for (const [ref, author, text] of f?.comments ?? []) {
+      try { const { col, row } = refToRowCol(ref); commentAt.set(`${col},${row}`, { ref, text, ...(author !== null ? { author } : {}) } as Comment); } catch { /* invalid ref */ }
+    }
+    const hyperlinkAt = new Map<string, Hyperlink>();
+    for (const [ref, target, location] of f?.links ?? []) {
+      const hl = { ref, ...(target !== null ? { target } : {}), ...(location !== null ? { location } : {}) } as Hyperlink;
+      try {
+        const [a, b] = ref.split(':');
+        const s0 = refToRowCol(a!);
+        const e0 = b ? refToRowCol(b) : s0;
+        for (let rr = s0.row; rr <= e0.row; rr++) for (let cc = s0.col; cc <= e0.col; cc++) hyperlinkAt.set(`${cc},${rr}`, hl);
+      } catch { /* invalid ref */ }
+    }
+    const listValRanges: { c1: number; r1: number; c2: number; r2: number }[] = [];
+    for (const sq of f?.lists ?? []) {
+      const [a, b] = sq.split(':');
+      if (!a) continue;
+      try {
+        const tl = refToRowCol(a);
+        const br = b ? refToRowCol(b) : tl;
+        listValRanges.push({ c1: tl.col, r1: tl.row, c2: br.col, r2: br.row });
+      } catch { /* invalid ref */ }
+    }
+    // the worksheet of a Rust view has no rows: every cell read goes to the session
+    const worksheet = { rows: [], ...(f?.chartsheet ? { chartsheet: {} } : {}), ...(f?.rtl ? { rightToLeft: true } : {}) } as unknown as Worksheet;
+    return {
+      worksheet, path: '', colWidths: new Map(), rowHeights: new Map(), rowDesc: new Map(), hiddenCols: new Set(), hiddenRows: new Set(),
+      merges, condFormats: [], showGridLines: f?.gridlines !== false, showZeros: true, maxRow: MAX_ROW_DEFAULT, maxCol: MAX_COL_DEFAULT,
+      commentAt, charts: [], drawings: [], hyperlinkAt, frozenCols: f?.frozen[0] ?? 0, frozenRows: f?.frozen[1] ?? 0,
+      defaultColW: DEFAULT_COL_W, defaultRowH: DEFAULT_ROW_H, tableFmt: new Map(), filterAt: new Map(), tableEnds: new Set(),
+      listValRanges, rowXf: new Map(), colXf: new Map(),
+    };
+  }
+
+  /** The views of the workbook from the reader (names; the active view's facts), the selection kept when the sheet stays. */
+  private rustBuildViews(): void {
+    const r = this.rustReader();
+    if (!r) return;
+    let names: string[];
+    let active = this.sheetIndex;
+    if (r === this.rustEd()) {
+      const st = (r as SheetEditBook).state();
+      this.rustState = st;
+      names = st.sheets;
+      active = st.sheet;
+    } else {
+      const sheets = (r as SheetBook).sheets();
+      names = sheets.filter((x) => x.kind !== 'none').map((x) => x.name);
+      const a = sheets.filter((x) => x.kind !== 'none').findIndex((x) => x.active);
+      if (this.views.length === 0) active = Math.max(0, a);
+    }
+    const first = this.views.length === 0;
+    this.views = names.map(() => this.rustView(null));
+    this.rustHydrated.clear();
+    this.sheetIndex = Math.max(0, Math.min(active, this.views.length - 1));
+    this.rustHydrate(this.sheetIndex);
+    if (first) { this.scrollX = 0; this.scrollY = 0; this.activate(1, 1); }
+    this.recalcGrid();
+    if (first || r === this.rustEd()) { this.syncChrome(); }
+  }
+
+  /** The facts of view `i` from the reader (again after a structural change). */
+  private rustHydrate(i: number): void {
+    const r = this.rustReader();
+    if (!r || i < 0 || i >= this.views.length) return;
+    let f: SheetFacts | null = null;
+    try { f = r.info(i); } catch (x) { console.warn('universal-sheet: motor Rust (leitura)', x); }
+    if (!f) return;
+    this.rustNames = f.names;
+    this.rustNormal = f.normal;
+    this.views[i] = this.rustView(f);
+    this.rustHydrated.set(i, r);
+  }
+
+  /** After a change of the Rust session: the facts of the active view (structure) and the edges when the extents moved. */
+  private rustRefresh(structural: boolean): void {
+    if (!this.rustMode) return;
+    const e = this.rustEd();
+    if (e && this.rustState?.fit) { try { this.rustState = e.settleFit(this.rustHost(), this.rustState); } catch { /* measured at the next change */ } }
+    if (structural) {
+      if (e && this.rustState && this.rustState.sheets.length !== this.views.length) { this.rustBuildViews(); return; }
+      this.rustHydrate(this.sheetIndex);
+      this.recalcGrid();
+      return;
+    }
+    // a cell change can move the extents (a fitted row, the used range): the totals tell
+    const before = [this.xs[this.xs.length - 1] ?? 0, this.ys[this.ys.length - 1] ?? 0, this.xs.length, this.ys.length];
+    const r = this.rustReader();
+    const ext = r === e && e ? e.extent(this.sheetIndex, this.rustHost()) : null;
+    if (!ext || this.zoom !== 1 || ext.width !== before[0] || ext.height !== before[1]) this.recalcGrid();
+  }
+
+  /** `recalcGrid` from the module: the edges of the active view (`which` 1 = columns, 2 = rows, 0 = both). */
+  private rustEdges(which = 0, minCols = 0, minRows = 0): void {
+    const v = this.view;
+    const r = this.rustReader();
+    if (!v || !r) { this.xs = new Float64Array(0); this.ys = new Float64Array(0); return; }
+    let g: { xs: Float64Array | null; ys: Float64Array | null } | null = null;
+    try {
+      g = r.edges(this.sheetIndex, this.zoom, minCols, minRows, which, this.rustHost());
+    } catch (x) {
+      // SH3: the viewer cannot show this sheet recalculated: the workbook moves to the calc module
+      if (r === this.rustBook && (x as { status?: number } | null)?.status === 15) this.moveRustToCalc();
+      else console.warn('universal-sheet: motor Rust (geometria)', x);
+    }
+    if (!g) return;
+    if (g.xs) { this.xs = g.xs; v.maxCol = Math.max(0, g.xs.length - 2); }
+    if (g.ys) { this.ys = g.ys; v.maxRow = Math.max(0, g.ys.length - 2); }
+  }
+
+  /** A command of the session that only reads (`undefined`: no session; a failure falls back to the TS engine). */
+  private rustRead(op: string, ...args: (string | number | undefined)[]): unknown {
+    const e = this.rustEd();
+    if (!e) return undefined;
+    try {
+      this.pushRustSelection(e);
+      return (op === 'displays' ? e.query(this.rustHost(), op, ...args) : e.cmd(op, ...args)).result;
+    } catch (x) {
+      console.warn('universal-sheet: motor Rust de edição, volta ao TS', x);
+      this.rustFallback();
+      return undefined;
+    }
+  }
+
+  /** The whole-text widths of the autofit of `cols`, measured as the TS `autofitCol` measures (S2). */
+  private rustProvideAutofit(cols: number[]): void {
+    const e = this.rustEd();
+    if (!e) return;
+    this.pushRustSelection(e);
+    const ctx = this.canvas.getContext('2d') ?? (this.rustMeasure ??= document.createElement('canvas').getContext('2d'));
+    if (!ctx) return;
+    e.provideAutofit(cols.join(','), (f, text) => {
+      const size = (f.sizePt || 11) * 96 / 72;
+      const fb = fallbacksOf(undefined);
+      ctx.font = `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${size}px ${this.fontResolver.cssStack(f.name || 'Aptos Narrow', fb, variantOf(f.bold, f.italic))}`;
+      return Math.round(ctx.measureText(text).width);
+    });
   }
 
   // ───────────────────────── exportações Rust (engine="rust") ─────────────────────────
@@ -762,7 +987,12 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** A seleção, a aba e o "alterado" da sessão Rust no elemento. */
   private applyRustState(st: SheetEditState): void {
-    if (st.sheet !== this.sheetIndex && st.sheet < this.views.length) { this.sheetIndex = st.sheet; this.scrollX = 0; this.scrollY = 0; this.recalcGrid(); }
+    this.rustState = st;
+    if (st.sheet !== this.sheetIndex && st.sheet < this.views.length) {
+      this.sheetIndex = st.sheet; this.scrollX = 0; this.scrollY = 0;
+      if (this.rustMode) this.rustHydrate(st.sheet);
+      this.recalcGrid();
+    }
     this.sel = { col: st.col, row: st.row };
     this.range = { c1: st.range[0], r1: st.range[1], c2: st.range[2], r2: st.range[3] };
     this.corner = { col: st.range[2], row: st.range[3] };
@@ -784,7 +1014,8 @@ export class UniversalSheetElement extends HTMLElement {
       if (o.select !== false) this.pushRustSelection(e);
       const r = e.cmd(op, ...(args as (string | number | boolean | undefined)[]));
       this.applyRustState(r.state);
-      if (o.sync) this.syncTsFromRust(r.state);
+      if (this.rustMode) { if (o.sync || o.kind) this.rustRefresh(!!o.sync); }
+      else if (o.sync) this.syncTsFromRust(r.state);
       else if (o.kind) this.tsStale = true;
       if (o.kind) { this.cfEngines.clear(); this.changed(o.kind); }
       this.emitSelection();
@@ -834,6 +1065,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Antes de ler o espelho TS (formato, exibições, estatísticas): recarrega-o se o Rust mudou células. */
   private ensureTsFresh(): void {
+    if (this.rustMode) return;
     const e = this.rustEd();
     if (!e || !this.tsStale) return;
     try { this.syncTsFromRust(e.state()); } catch { this.rustFallback(); }
@@ -895,9 +1127,10 @@ export class UniversalSheetElement extends HTMLElement {
       this.rustActive = -1;
       this.rustEditor?.free();
       this.rustEditor = null;
+      this.rustEditOff = false;
       this.tsStale = false;
-      // the viewer first, then the editor (startRust starts it)
-      this.startRust();
+      if (this.engineAttr() === 'rust') { this.loadRust(bytes); return; }
+      this.rustMode = false;
     }
     const pkg = openSpreadsheet(bytes);
     this.pkg = pkg;
@@ -1052,6 +1285,42 @@ export class UniversalSheetElement extends HTMLElement {
     this.emitSelection();
     this.paint();
     // pasta nova no elemento (as barras renomeiam o título quando não foram elas que abriram)
+    this.dispatchEvent(new CustomEvent('us-load', { detail: { reload: this.reloading } }));
+  }
+
+  /**
+   * engine="rust": no TS model. The state of the previous workbook goes, the modules open the bytes (the viewer paints first, the
+   * editor's session then answers every read); `us-load` now, as the TS (the bars rename the title on it).
+   */
+  private loadRust(bytes: Uint8Array): void {
+    this.rustMode = true;
+    this.workbook = null;
+    this.pkg = null;
+    this.shared = [];
+    this.styles = { numFmts: new Map(), cellXfs: [], fonts: [], fills: [], borders: [], dxfs: [] };
+    this.drawingLayer = null;
+    this.views = [];
+    this.rustNames = [];
+    this.rustState = null;
+    this.rustHydrated.clear();
+    this.rowMapCache.clear();
+    this.cfEngines.clear();
+    this.undoStack = [];
+    this.redoStack = [];
+    this.clip = null;
+    this.dirty = false;
+    this.sheetIndex = 0;
+    this.scrollX = 0;
+    this.scrollY = 0;
+    this.sel = { col: 1, row: 1 };
+    this.corner = { col: 1, row: 1 };
+    this.range = { c1: 1, r1: 1, c2: 1, r2: 1 };
+    this.xs = new Float64Array(0);
+    this.ys = new Float64Array(0);
+    this.rustReady = new Promise((ok) => { this.rustReadyResolve = ok; });
+    // the viewer first, then the editor (startRust starts it)
+    this.startRust();
+    this.paint();
     this.dispatchEvent(new CustomEvent('us-load', { detail: { reload: this.reloading } }));
   }
 
@@ -1283,6 +1552,10 @@ export class UniversalSheetElement extends HTMLElement {
   getUsedRangeRect(): { x: number; y: number; w: number; h: number } | null {
     const v = this.view;
     if (!v) return null;
+    if (this.rustMode) {
+      const u = this.rustRead('used') as [number, number] | null | undefined;
+      return u ? { x: HEADER_W, y: HEADER_H, w: this.xs[u[0]] ?? 0, h: this.ys[u[1]] ?? 0 } : null;
+    }
     let lr = 0, lc = 0;
     for (const r of v.worksheet.rows) {
       if (r.r > lr) lr = r.r;
@@ -1300,6 +1573,11 @@ export class UniversalSheetElement extends HTMLElement {
    * células) estouram o tempo do lab sem ela.
    */
   debugCellDisplays(maxCol = Infinity, maxRow = Infinity): { ref: string; display: string }[] {
+    if (this.rustMode) {
+      const lim = (n: number): string => (Number.isFinite(n) ? String(Math.max(0, Math.floor(n))) : '');
+      const d = this.rustRead('displays', lim(maxCol), lim(maxRow)) as [string, string][] | undefined;
+      return (d ?? []).map(([ref, display]) => ({ ref, display }));
+    }
     this.ensureTsFresh();
     const v = this.view;
     if (!v) return [];
@@ -1333,6 +1611,12 @@ export class UniversalSheetElement extends HTMLElement {
   debugGridEdges(index: number, nCols: number, nRows: number): { xs: number[]; ys: number[] } {
     const v = this.views[index];
     if (!v) return { xs: [], ys: [] };
+    if (this.rustMode) {
+      const r = this.rustReader();
+      const g = r ? r.edges(index, 1, nCols, nRows, 0, this.rustHost()) : null;
+      if (index === this.sheetIndex) this.recalcGrid();
+      return { xs: g?.xs ? Array.from(g.xs.subarray(0, nCols + 1)) : [], ys: g?.ys ? Array.from(g.ys.subarray(0, nRows + 1)) : [] };
+    }
     const keep = { sheet: this.sheetIndex, zoom: this.zoom };
     this.sheetIndex = index;
     this.zoom = 1;
@@ -1348,8 +1632,12 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Nomes das planilhas (abas). */
   getSheetNames(): string[] {
+    if (this.rustMode) return this.views.length ? [...this.rustNames] : [];
     return this.workbook?.sheets.map((s) => s.name) ?? [];
   }
+
+  /** The workbook's sheet names (the TS `workbook.sheets`: the index `selectSheet` takes in the TS path's lookups). */
+  private sheetNameList(): string[] { return this.rustMode ? this.rustNames : this.workbook?.sheets.map((s) => s.name) ?? []; }
 
   /** Seleciona a aba pelo índice. */
   selectSheet(i: number): void {
@@ -1358,6 +1646,7 @@ export class UniversalSheetElement extends HTMLElement {
     if (this.editing) this.commitEdit();
     this.hideCommentTip();
     this.sheetIndex = i;
+    if (this.rustMode) this.rustHydrate(i);
     this.scrollX = 0;
     this.scrollY = 0;
     this.activate(1, 1);
@@ -1396,11 +1685,11 @@ export class UniversalSheetElement extends HTMLElement {
    */
   private emitSelection(): void {
     const ref = rowColToRef(this.sel.col, this.sel.row);
-    const cell = this.findCell(this.sel.col, this.sel.row);
     const bar = this.barText(this.sel.col, this.sel.row);
-    this.onSelectionChange?.(ref, this.displayText(cell), bar.formula);
+    const display = this.rustMode ? String(this.rustRead('display', this.sel.col, this.sel.row) ?? '') : this.displayText(this.findCell(this.sel.col, this.sel.row));
+    this.onSelectionChange?.(ref, display, bar.formula);
     this.dispatchEvent(new CustomEvent('us-selection', {
-      detail: { ref, range: this.rangeRef(), display: this.displayText(cell), formula: bar.formula, edit: bar.edit, ghost: bar.ghost },
+      detail: { ref, range: this.rangeRef(), display, formula: bar.formula, edit: bar.edit, ghost: bar.ghost },
     }));
     this.syncChrome();
   }
@@ -1409,6 +1698,7 @@ export class UniversalSheetElement extends HTMLElement {
   private barText(col: number, row: number): BarText {
     if (!this.view || this.view.worksheet.chartsheet) return { formula: '', edit: '', ghost: false };
     const re = this.rustEd();
+    if (this.rustMode && !re) return { formula: '', edit: '', ghost: false };
     if (re) {
       try { this.pushRustSelection(re); return re.cmd('bar_text', col, row).result as BarText; } catch (x) { console.warn('universal-sheet: motor Rust de edição, volta ao TS', x); this.rustFallback(); }
     }
@@ -1433,7 +1723,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Liga o autocompletar de funções a uma barra de fórmulas externa; devolve o desligar. */
   attachFormulaBar(input: HTMLInputElement): () => void {
-    const ac = new FormulaAutocomplete(document.body, () => this.calc.locale);
+    const ac = new FormulaAutocomplete(document.body, () => this.fTag);
     ac.attach(input, true);
     return () => ac.detach();
   }
@@ -1497,10 +1787,12 @@ export class UniversalSheetElement extends HTMLElement {
   // ---- Layout helpers ----
 
   private colWidth(col: number): number {
+    if (this.rustMode) return col >= 1 && col < this.xs.length ? (this.xs[col] ?? 0) - (this.xs[col - 1] ?? 0) : (this.view?.defaultColW ?? DEFAULT_COL_W) * this.zoom;
     if (this.view?.hiddenCols.has(col)) return 0;
     return (this.view?.colWidths.get(col) ?? this.view?.defaultColW ?? DEFAULT_COL_W) * this.zoom;
   }
   private rowHeight(row: number): number {
+    if (this.rustMode) return row >= 1 && row < this.ys.length ? (this.ys[row] ?? 0) - (this.ys[row - 1] ?? 0) : (this.view?.defaultRowH ?? DEFAULT_ROW_H) * this.zoom;
     if (this.view?.hiddenRows.has(row)) return 0;
     return (this.view?.rowHeights.get(row) ?? this.view?.defaultRowH ?? DEFAULT_ROW_H) * this.zoom;
   }
@@ -1527,6 +1819,7 @@ export class UniversalSheetElement extends HTMLElement {
   }
 
   private recalcGrid(): void {
+    if (this.rustMode) { this.rustEdges(); return; }
     const v = this.view;
     const maxCol = v?.maxCol ?? MAX_COL_DEFAULT;
     const maxRow = v?.maxRow ?? MAX_ROW_DEFAULT;
@@ -1612,6 +1905,17 @@ export class UniversalSheetElement extends HTMLElement {
   private applyResizePreview(kind: 'col' | 'row', index: number, sizePx: number, repaint = true): void {
     const v = this.view!;
     const px = Math.max(0, Math.round(sizePx));
+    if (this.rustMode) {
+      const e = this.rustEd();
+      if (!e) return;
+      this.rustPreview = { kind, index, px };
+      try { e.cmd('preview_size', kind, index, px); } catch (x) { console.warn('universal-sheet: motor Rust (pré-visualização)', x); }
+      this.rustEdges(kind === 'col' ? 1 : 2);
+      if (!repaint) return;
+      this.repositionEditor();
+      this.paint();
+      return;
+    }
     if (kind === 'col') {
       v.colWidths.set(index, px);
       if (px > 0 && v.hiddenCols.has(index)) v.hiddenCols.delete(index);
@@ -1700,10 +2004,15 @@ export class UniversalSheetElement extends HTMLElement {
     window.removeEventListener('mouseup', this.onResizeDragEnd);
     if (this.rustEd()) {
       const v = this.view!;
-      const px = rs.kind === 'col' ? v.colWidths.get(rs.index) ?? v.defaultColW : v.rowHeights.get(rs.index) ?? v.defaultRowH;
+      const pv = this.rustPreview;
+      this.rustPreview = null;
+      const px = this.rustMode
+        ? (pv && pv.kind === rs.kind && pv.index === rs.index ? pv.px : Math.round((rs.kind === 'col' ? this.colWidth(rs.index) : this.rowHeight(rs.index)) / this.zoom))
+        : rs.kind === 'col' ? v.colWidths.get(rs.index) ?? v.defaultColW : v.rowHeights.get(rs.index) ?? v.defaultRowH;
       this.resizeBefore = null;
       if (this.rustRoute('resize_drag', [rs.kind, rs.index, px], { sync: true, kind: 'resize' })) return;
     }
+    if (this.rustMode) return;
     this.commitResize(rs.kind, rs.index);
     const before = this.resizeBefore;
     this.resizeBefore = null;
@@ -1729,7 +2038,7 @@ export class UniversalSheetElement extends HTMLElement {
         startClient: rh.kind === 'col' ? e.clientX : e.clientY,
         origPx,
       };
-      this.resizeBefore = this.structSnap();
+      this.resizeBefore = this.rustMode ? null : this.structSnap();
       window.addEventListener('mousemove', this.onResizeDragMove);
       window.addEventListener('mouseup', this.onResizeDragEnd);
       return;
@@ -1881,7 +2190,8 @@ export class UniversalSheetElement extends HTMLElement {
   /** Resolve já as fontes usadas pelos estilos do workbook (o aviso de
    *  onChange repinta quando chegarem). */
   private async ensureSheetFonts(): Promise<void> {
-    const names = (this.styles?.fonts ?? []).map((f) => f?.name).filter((n): n is string => !!n);
+    const r = this.rustMode ? this.rustReader() : null;
+    const names = r ? r.fontNames() : (this.styles?.fonts ?? []).map((f) => f?.name).filter((n): n is string => !!n);
     await this.fontResolver.resolve(['Aptos Narrow', 'Arial', ...names]);
   }
 
@@ -1932,7 +2242,7 @@ export class UniversalSheetElement extends HTMLElement {
     const refPart = m ? (m[3] ?? 'A1') : hl.location;
     const ref = (refPart.split(':')[0] ?? 'A1').replace(/\$/g, '');
     if (sheetName) {
-      const idx = this.workbook?.sheets.findIndex((s) => s.name === sheetName) ?? -1;
+      const idx = this.sheetNameList().findIndex((s) => s === sheetName);
       if (idx >= 0) this.selectSheet(idx);
     }
     try { this.goToRef(ref); } catch { /* ref inválida no location */ }
@@ -1943,7 +2253,9 @@ export class UniversalSheetElement extends HTMLElement {
     const rect = this.canvas.getBoundingClientRect();
     const rh = this.resizeHitAt(e.clientX - rect.left, e.clientY - rect.top);
     if (rh) {
-      if (rh.kind === 'col') this.autofitCol(rh.index);
+      if (rh.kind === 'col') {
+        if (this.rustMode) { this.rustProvideAutofit([rh.index]); this.rustRoute('autofit_cols', [String(rh.index)], { sync: true, kind: 'resize' }); } else this.autofitCol(rh.index);
+      }
       return;
     }
     // Excel-style: duplo clique sobre a célula ativa entra em modo edição com
@@ -2160,7 +2472,7 @@ export class UniversalSheetElement extends HTMLElement {
     const m = /^(?:'((?:[^']|'')+)'|([^!]+))!(.+)$/.exec(ref.trim());
     if (m) {
       const name = (m[1] ?? m[2] ?? '').replace(/''/g, "'");
-      const idx = this.workbook?.sheets.findIndex((s) => s.name.toLowerCase() === name.toLowerCase()) ?? -1;
+      const idx = this.sheetNameList().findIndex((s) => s.toLowerCase() === name.toLowerCase());
       if (idx < 0) throw new Error(`Planilha inexistente: ${name}`);
       this.selectSheet(idx);
       ref = m[3]!;
@@ -2179,6 +2491,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Célula com conteúdo (valor ou fórmula)? */
   private filled(col: number, row: number): boolean {
+    if (this.rustMode) return false;
     const c = this.view ? this.cellIndex(this.view, this.sheetIndex).get(row)?.get(col) : undefined;
     return !!c && (c.value !== undefined || c.formula !== undefined || c.inlineString !== undefined);
   }
@@ -2186,6 +2499,10 @@ export class UniversalSheetElement extends HTMLElement {
   /** Ctrl+seta: até a borda da região de dados na direção (ou o fim da grade). */
   private dataEdge(col: number, row: number, dc: number, dr: number): { col: number; row: number } {
     const v = this.view!;
+    if (this.rustMode) {
+      const e = this.rustRead('data_edge', col, row, dc, dr, v.maxCol, v.maxRow) as [number, number] | undefined;
+      return e ? { col: e[0], row: e[1] } : { col, row };
+    }
     const inside = (c: number, r: number): boolean => c >= 1 && r >= 1 && c <= v.maxCol && r <= v.maxRow;
     let c = col, r = row;
     const next = (): boolean => inside(c + dc, r + dr);
@@ -2201,6 +2518,10 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Última célula usada da aba (Ctrl+End). */
   private lastUsedCell(): { col: number; row: number } {
+    if (this.rustMode) {
+      const e = this.rustRead('last_cell') as [number, number] | undefined;
+      return e ? { col: e[0], row: e[1] } : { col: 1, row: 1 };
+    }
     const v = this.view;
     let lc = 1, lr = 1;
     for (const r of v?.worksheet.rows ?? []) {
@@ -2245,6 +2566,11 @@ export class UniversalSheetElement extends HTMLElement {
    * dos números (undefined sem números).
    */
   selectionStats(): { cells: number; count: number; numericCount: number; sum?: number; average?: number; min?: number; max?: number } {
+    if (this.rustMode) {
+      const r = this.range;
+      const cells = (Math.min(r.c2, MAX_COLS) - r.c1 + 1) * (Math.min(r.r2, MAX_ROWS) - r.r1 + 1);
+      return (this.rustRead('stats') as ReturnType<UniversalSheetElement['selectionStats']> | undefined) ?? { cells, count: 0, numericCount: 0 };
+    }
     this.ensureTsFresh();
     const r = this.range;
     const cells = (Math.min(r.c2, MAX_COLS) - r.c1 + 1) * (Math.min(r.r2, MAX_ROWS) - r.r1 + 1);
@@ -2262,6 +2588,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Texto de um número para a barra de status, no formato da célula ativa (como o Excel). */
   formatStat(n: number): string {
+    if (this.rustMode) return String(this.rustRead('format_stat', n) ?? '');
     const cell = this.findCell(this.sel.col, this.sel.row);
     const code = cell ? this.cellFormatCode(cell) : 'General';
     return formatValue(n, /^general$/i.test(code) || /@/.test(code) ? 'General' : code, { date1904: this.workbook?.date1904 }).text;
@@ -2478,8 +2805,9 @@ export class UniversalSheetElement extends HTMLElement {
   /** Pasta de trabalho em branco (Arquivo › Novo): uma aba, fonte Normal Aptos Narrow 11. */
   newWorkbook(): void {
     if (this.rustRoute('new_workbook', [], { select: false, sync: true, kind: 'new' })) return;
-    const pt = this.calc.locale.lang === 'pt-BR';
+    const pt = this.fTag.lang === 'pt-BR';
     this.fileName = undefined;
+    if (this.rustMode) { this.loadXlsx(new Uint8Array(0)); return; }
     this.loadXlsx(blankXlsx({ sheetName: pt ? 'Planilha1' : 'Sheet1' }));
   }
 
@@ -2487,7 +2815,7 @@ export class UniversalSheetElement extends HTMLElement {
   get activeSheet(): number { return this.sheetIndex; }
 
   /** Fonte Normal da pasta (estilo 0) — a das larguras de coluna e a do PDF exportado. */
-  get defaultFontName(): string { return this.normalFont.name; }
+  get defaultFontName(): string { return this.rustMode ? this.rustNormal[0] : this.normalFont.name; }
 
   /** Redesenha a grade (ex.: a cor de destaque da página mudou). */
   repaint(): void { this.paint(); }
@@ -2509,7 +2837,7 @@ export class UniversalSheetElement extends HTMLElement {
     const zoom = this.zoom;
     const pkg = XlsxPackage.load(this.saveXlsx());
     const names = this.workbook.sheets.map((s) => s.name.toLowerCase());
-    const base = this.calc.locale.lang === 'pt-BR' ? 'Planilha' : 'Sheet';
+    const base = this.fTag.lang === 'pt-BR' ? 'Planilha' : 'Sheet';
     let n = this.workbook.sheets.length + 1;
     let nm = name?.trim().slice(0, 31) || `${base}${n}`;
     while (names.includes(nm.toLowerCase())) nm = `${base}${++n}`;
@@ -2536,7 +2864,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Nomes das funções no idioma das fórmulas (Inserir Função). */
   getFunctionNames(): string[] {
-    return functionNames(this.calc.locale.lang).map((f) => f.name);
+    return functionNames(this.fTag.lang).map((f) => f.name);
   }
 
   /** Começa a editar a célula ativa com `=FUNÇÃO(` (Inserir Função). */
@@ -2571,7 +2899,7 @@ export class UniversalSheetElement extends HTMLElement {
         return `${rowColToRef(c, r)}:${rowColToRef(end.c, end.r)}`;
       };
       const ref = block(0, -1) || block(-1, 0);
-      this.beginEdit(col, row, ref ? local(ref) : `=${localFunctionName(fn, this.calc.locale.lang)}(`, false);
+      this.beginEdit(col, row, ref ? local(ref) : `=${localFunctionName(fn, this.fTag.lang)}(`, false);
       return;
     }
     const r = this.clampedRange();
@@ -2761,7 +3089,7 @@ export class UniversalSheetElement extends HTMLElement {
   }
 
   /** Há o que colar da cópia interna? */
-  get hasClipboard(): boolean { return !!this.clip; }
+  get hasClipboard(): boolean { return this.rustMode ? !!this.rustStateOrNull()?.clip : !!this.clip; }
 
   private onCopyEvent = (e: ClipboardEvent): void => {
     if (this.editing || !this.view) return;
@@ -2786,6 +3114,13 @@ export class UniversalSheetElement extends HTMLElement {
     bold: boolean; italic: boolean; underline: boolean; strike: boolean; fontName: string; fontSize: number; color?: string;
     fill?: string; horizontal?: string; vertical?: string; wrap: boolean; indent: number; numFmtCode: string; merged: boolean;
   } {
+    if (this.rustMode) {
+      const f = this.rustRead('cell_format') as Record<string, unknown> | undefined;
+      if (!f) return { bold: false, italic: false, underline: false, strike: false, fontName: this.rustNormal[0], fontSize: this.rustNormal[1], wrap: false, indent: 0, numFmtCode: 'General', merged: false };
+      const out = { ...f } as Record<string, unknown>;
+      for (const k of ['color', 'fill', 'horizontal', 'vertical']) if (out[k] === null) delete out[k];
+      return out as ReturnType<UniversalSheetElement['getCellFormat']>;
+    }
     this.ensureTsFresh();
     const cell = this.findCell(this.sel.col, this.sel.row);
     const st = this.resolveStyle(cell, this.sel.col, this.sel.row);
@@ -2820,15 +3155,16 @@ export class UniversalSheetElement extends HTMLElement {
   /** Item da lista / código → id (interno ou novo) e código do formato. */
   private resolveNumFmt(f: NumberFormatKind | { code: string } | { id: number; code?: string }): { id: number; code?: string } {
     if (typeof f === 'object' && 'id' in f) return f.code ? { id: f.id, code: f.code } : { id: f.id };
-    const spec = typeof f === 'string' ? numberFormatFor(f, this.calc.locale.lang === 'pt-BR' ? 'pt-BR' : 'en-US') : { code: f.code };
+    const spec = typeof f === 'string' ? numberFormatFor(f, this.fTag.lang === 'pt-BR' ? 'pt-BR' : 'en-US') : { code: f.code };
     if (spec.id !== undefined) return { id: spec.id };
     return { id: this.calc.formatId(spec.code), code: spec.code };
   }
 
   /** Propriedades da pasta (docProps/core.xml e app.xml) e os nomes das abas. */
   getProperties(): { title?: string; subject?: string; creator?: string; lastModifiedBy?: string; created?: string; modified?: string; application?: string; sheets: string[] } {
-    const core = this.pkg?.getPartText('docProps/core.xml') ?? '';
-    const app = this.pkg?.getPartText('docProps/app.xml') ?? '';
+    const part = (name: string): string => (this.rustMode ? String(this.rustRead('part', name) ?? '') : this.pkg?.getPartText(name) ?? '');
+    const core = part('docProps/core.xml');
+    const app = part('docProps/app.xml');
     const tag = (xml: string, name: string): string | undefined => {
       const m = new RegExp(`<(?:\\w+:)?${name}\\b[^>]*>([\\s\\S]*?)</(?:\\w+:)?${name}>`).exec(xml);
       const v = m?.[1]?.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').trim();
@@ -3012,6 +3348,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** As outras células da seleção têm conteúdo (mesclar só fica com o da superior esquerda)? */
   mergeLosesData(): boolean {
+    if (this.rustMode) return this.rustRead('merge_loses_data') === true;
     const r = this.clampedRange();
     return this.cellsIn(r).some(({ col, row, cell }) => (col !== r.c1 || row !== r.r1) && (cell.value !== undefined || cell.formula !== undefined || cell.inlineString !== undefined));
   }
@@ -3138,6 +3475,7 @@ export class UniversalSheetElement extends HTMLElement {
   columnWidth(col = this.sel.col): number {
     const v = this.view;
     if (!v) return 0;
+    if (this.rustMode) return Number(this.rustRead('column_width', col) ?? 0);
     if (v.hiddenCols.has(col)) return 0;
     const px = v.colWidths.get(col) ?? v.defaultColW;
     const m = this.mdw;
@@ -3148,6 +3486,7 @@ export class UniversalSheetElement extends HTMLElement {
   rowHeightPt(row = this.sel.row): number {
     const v = this.view;
     if (!v) return 0;
+    if (this.rustMode) return Number(this.rustRead('row_height_pt', row) ?? 0);
     if (v.hiddenRows.has(row)) return 0;
     return pxToRowHeightPt(v.rowHeights.get(row) ?? v.defaultRowH);
   }
@@ -3181,6 +3520,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** AutoAjuste da Largura da Coluna nas colunas da seleção. */
   autofitColumns(cols = this.selectedLines('cols')): void {
+    if (this.rustMode) this.rustProvideAutofit(cols);
     if (this.rustRoute('autofit_cols', [cols.join(',')], { sync: true, kind: 'resize' })) return;
     if (!this.view) return;
     this.record('columnWidth', [], () => { for (const c of cols) this.autofitCol(c); return true; }, true);
@@ -3519,7 +3859,7 @@ export class UniversalSheetElement extends HTMLElement {
       e.cmd('selection', this.sheetIndex, col, row, col, row, col, row);
       const r = e.cmd('enter', text);
       const res = UniversalSheetElement.rustEditResult(r.result);
-      if (res.ok) { this.applyRustState(r.state); this.tsStale = true; this.cfEngines.clear(); this.changed('edit'); }
+      if (res.ok) { this.applyRustState(r.state); if (this.rustMode) this.rustRefresh(false); else this.tsStale = true; this.cfEngines.clear(); this.changed('edit'); }
       return res;
     } catch (x) {
       console.warn('universal-sheet: motor Rust de edição, volta ao TS', x);
@@ -3660,6 +4000,8 @@ export class UniversalSheetElement extends HTMLElement {
 
     const v = this.view;
     if (!v) {
+      // the Rust modules are opening the workbook: nothing to show yet
+      if (this.rustMode) return;
       ctx.fillStyle = '#888';
       ctx.font = '14px Segoe UI, Arial';
       ctx.fillText(this.uiText.empty, 20, 30);
@@ -3667,6 +4009,8 @@ export class UniversalSheetElement extends HTMLElement {
     }
 
     if (this.paintRust(ctx, v, W, H)) { if (!v.worksheet.chartsheet) this.paintScrollbars(ctx, W, H); return; }
+    // engine="rust" paints only through the module (a frame it could not make stays blank until the next one)
+    if (this.rustMode) { if (!v.worksheet.chartsheet && this.xs.length) this.paintScrollbars(ctx, W, H); return; }
     if (v.worksheet.chartsheet) { this.paintChartsheet(ctx, v, W, H); return; }
     this.status.textContent = rowColToRef(this.sel.col, this.sel.row);
 
@@ -3771,6 +4115,17 @@ export class UniversalSheetElement extends HTMLElement {
   renderRegionToCanvas(index: number, canvas: HTMLCanvasElement, nCols: number, nRows: number): { w: number; h: number } {
     const v = this.views[index];
     if (!v) return { w: 0, h: 0 };
+    if (this.rustMode) {
+      const r = this.rustReader();
+      if (!r) return { w: 0, h: 0 };
+      try {
+        r.setAccent(this.accent());
+        const out = r.region(canvas, index, nCols, nRows, this.rustHost());
+        // the view keeps the larger extents (as the TS)
+        if (index === this.sheetIndex) this.recalcGrid();
+        return out;
+      } catch (x) { console.warn('universal-sheet: motor Rust (região)', x); return { w: 0, h: 0 }; }
+    }
     const keep = { sheet: this.sheetIndex, zoom: this.zoom, sx: this.scrollX, sy: this.scrollY, capture: this.capture };
     this.sheetIndex = index;
     this.zoom = 1;
@@ -4032,6 +4387,16 @@ export class UniversalSheetElement extends HTMLElement {
    * decodificadas e as fontes do texto resolvidas (captura/export/harness).
    */
   async drawingsReady(): Promise<void> {
+    if (this.rustMode) {
+      // the session is open, the fonts of the styles resolved, a frame asked its pictures and they are decoded
+      await this.rustReady;
+      const r = this.rustReader();
+      if (!r) return;
+      await this.fontResolver.resolve(['Aptos Narrow', 'Arial', ...r.fontNames()]).catch(() => {});
+      this.paint();
+      await r.settled();
+      return;
+    }
     // fontes das células resolvidas (larguras, quebra e altura automática finais)
     await this.sheetFonts;
     const layer = this.drawingLayer;
@@ -4805,13 +5170,6 @@ function colLetters(col: number): string {
   return s;
 }
 
-/**
- * Compat: API pública histórica. Delega ao motor fiel do sheet-core
- * (`formatValue`), que cobre seções, locale pt-BR, científico, frações, datas.
- */
-export function formatNumeric(value: number, code: string): string {
-  return formatValue(value, code).text;
-}
 
 function hexRGB(c: string): [number, number, number] {
   if (!c) return [128, 128, 128];

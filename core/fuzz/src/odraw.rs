@@ -130,7 +130,7 @@ pub fn odraw_seeds(repo: &Path) -> Vec<(&'static str, Vec<u8>)> {
             let mut it = src.split(':');
             let (Some(t), Some(fc), Some(lcb)) = (it.next(), it.next(), it.next()) else { continue };
             let (Ok(fc), Ok(lcb)) = (fc.parse::<usize>(), lcb.parse::<usize>()) else { continue };
-            let Ok(bytes) = std::fs::read(repo.join(format!("write/packages/docx-core/test/fixtures/doc/{name}.doc"))) else { continue };
+            let Ok(bytes) = std::fs::read(repo.join(format!("core/tests/fixtures/docx/doc/{name}.doc"))) else { continue };
             let Ok(cfb) = uo_opc::cfb::CfbFile::open(&bytes) else { continue };
             if let Ok(Some(table)) = cfb.stream(t)
                 && let Some(content) = table.get(fc..fc + lcb)

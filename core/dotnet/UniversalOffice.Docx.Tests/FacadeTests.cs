@@ -330,7 +330,7 @@ public class OracleFacadeTests(ITestOutputHelper log)
             return;
         }
         using var conv = new DocxPdfConverter(new DocxPdfConverterOptions());
-        var root = Path.Combine(Fixtures.Repo, "write", "packages", "docx-layout", "test", "oracle");
+        var root = Path.Combine(Fixtures.Repo, "core", "tests", "fixtures", "word-layout-oracle");
         int n = 0;
         foreach (var line in File.ReadLines(Path.Combine(dir, "native.tsv")).Where(l => l.Length > 0))
         {

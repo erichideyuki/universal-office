@@ -25,7 +25,7 @@ use uo_calc::{JsStr, Scalar, ValueLocale};
 use uo_testkit::Capture;
 
 fn oracle_dir() -> std::path::PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../sheet/packages/calc/test/oracle")
+    uo_testkit::fixtures::dir(env!("CARGO_MANIFEST_DIR"), uo_testkit::fixtures::CALC_ORACLE)
 }
 
 /// Every oracle case by id (and its file order).

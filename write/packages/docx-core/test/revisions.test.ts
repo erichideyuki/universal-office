@@ -12,7 +12,7 @@ import {
   type FullDocument, type Paragraph, type RevisionInfo, type DocumentModel,
 } from '../src/index.js';
 
-const WORD = JSON.parse(readFileSync(join(__dirname, 'fixtures/revisions/word.json'), 'utf8')) as Record<string, string>;
+const WORD = JSON.parse(readFileSync(join(__dirname, '..', '..', '..', '..', 'core', 'tests', 'fixtures', 'docx', 'revisions', 'word.json'), 'utf8')) as Record<string, string>;
 
 const W_ROOT = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
 const SECT = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
