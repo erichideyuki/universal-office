@@ -44,6 +44,14 @@ pub const SLIDES_JOB_COMPRESS: u32 = 1;
 /// the Write PDF).
 pub const SLIDES_JOB_TS_STRICT: u32 = 2;
 
+/// `UoSlidesTextJob.flags`: the pictures as `data:` URIs (Markdown: else the `[imagem]` placeholder; HTML: else left out).
+pub const SLIDES_TEXT_IMAGES: u32 = 1;
+/// `UoSlidesTextJob.flags`: HTML as a whole HTML5 document (else the `<section>`s alone).
+pub const SLIDES_TEXT_FULL_DOCUMENT: u32 = 2;
+/// `UoSlidesTextJob.flags`: the frozen TS's reading rules for this export (`SlidesRules::ts_strict()`, restored after it; on the
+/// one-call route a `.ppt` is also converted with `ConvertOptions::ts_strict()`). Parity tests only.
+pub const SLIDES_TEXT_TS_STRICT: u32 = 4;
+
 /// The family every request falls back to when neither the family nor its metric substitute exists.
 const FALLBACK_FAMILY: &str = "Liberation Sans";
 
@@ -72,6 +80,23 @@ pub struct UoSlidesJob {
 pub struct UoDeck {
     deck: Mutex<Deck>,
     legacy: bool,
+}
+
+/// Options of one Markdown or HTML export (`uo_pptx::export`).
+#[repr(C)]
+#[derive(Debug, Clone, Copy)]
+pub struct UoSlidesTextJob {
+    /// `sizeof(UoSlidesTextJob)`
+    pub size: u32,
+    /// `SLIDES_TEXT_*` bits
+    pub flags: u32,
+}
+
+/// Markdown or HTML.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TextFormat {
+    Markdown,
+    Html,
 }
 
 /// What the PDF of a deck takes besides the deck.
@@ -233,6 +258,43 @@ impl Converter {
         }
         Ok(out.bytes)
     }
+}
+
+/// The Markdown or HTML of an open deck (`uo_pptx::export`), as UTF-8.
+///
+/// # Errors
+/// [`JobError::Other`]: the presentation does not read, a notes part is malformed (`INVALID_DATA`), a bulleted paragraph with
+/// a negative level in Markdown (`INVALID_DATA`, the TS's `RangeError`).
+pub fn deck_to_text(deck: &mut Deck, format: TextFormat, flags: u32) -> Result<Vec<u8>, JobError> {
+    use uo_pptx::export::{ExportError, HtmlOptions, Images, MarkdownOptions};
+    let images = if flags & SLIDES_TEXT_IMAGES != 0 { Images::Data } else { Images::Omit };
+    let saved = deck.rules();
+    if flags & SLIDES_TEXT_TS_STRICT != 0 {
+        deck.set_rules(uo_dml_render::SlidesRules::ts_strict());
+    }
+    let r = match format {
+        TextFormat::Markdown => uo_pptx::export::markdown(deck, &MarkdownOptions { images }),
+        TextFormat::Html => uo_pptx::export::html(deck, &HtmlOptions { images, full_document: flags & SLIDES_TEXT_FULL_DOCUMENT != 0 }),
+    };
+    if flags & SLIDES_TEXT_TS_STRICT != 0 {
+        deck.set_rules(saved);
+    }
+    match r {
+        Ok(text) => Ok(text.into_bytes()),
+        Err(ExportError::Deck(e)) => Err(pptx_error(&e, stage::READ)),
+        Err(e @ ExportError::InvalidCount(_)) => {
+            Err(JobError::Other { code: code::INVALID_DATA, stage: stage::READ, max: 0, message: e.to_string() })
+        }
+    }
+}
+
+fn text_job(j: *const UoSlidesTextJob) -> Result<u32, JobError> {
+    // SAFETY: the caller guarantees `j` is null or a valid job.
+    let Some(j) = (unsafe { j.as_ref() }) else { return Err(JobError::Argument("job")) };
+    if (j.size as usize) < size_of::<UoSlidesTextJob>() {
+        return Err(JobError::Argument("job size"));
+    }
+    Ok(j.flags)
 }
 
 // ───────────────────────────── the thread of a job ─────────────────────────────
@@ -540,4 +602,85 @@ pub unsafe extern "C" fn uo_ppt_to_pptx(data: *const u8, len: usize, o: *const U
             Err(status) => status,
         }
     })
+}
+
+/// The deck as Markdown (`format` 0) or HTML (`format` 1), UTF-8 (the converter's exporters, `uo_pptx::export`).
+///
+/// # Safety
+/// `d` must be null or a live deck; `job` a valid `UoSlidesTextJob`; `out` writable.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_deck_to_text(d: *const UoDeck, format: u32, job: *const UoSlidesTextJob, out: *mut *mut UoBuf) -> i32 {
+    guard(|| {
+        // SAFETY: the caller guarantees `d` is null or live.
+        let Some(d) = (unsafe { d.as_ref() }) else { return fail(&JobError::Argument("deck")) };
+        if out.is_null() {
+            return fail(&JobError::Argument("output"));
+        }
+        let Some(format) = text_format(format) else { return fail(&JobError::Argument("format")) };
+        let flags = match text_job(job) {
+            Ok(f) => f,
+            Err(e) => return fail(&e),
+        };
+        let text = on_big_stack(move || {
+            let mut deck = locked(d)?;
+            deck_to_text(&mut deck, format, flags)
+        });
+        match text {
+            Ok(bytes) => {
+                buf_out(out, bytes);
+                code::OK
+            }
+            Err(status) => status,
+        }
+    })
+}
+
+/// `.pptx` or `.ppt` bytes → Markdown (`format` 0) or HTML (`format` 1), UTF-8 (one call; `o` the trust of the read).
+///
+/// # Safety
+/// `data` must point to `len` readable bytes; `o` to a valid `UoDeckOptions`; `job` to a valid `UoSlidesTextJob`; `out` writable.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_pptx_to_text(
+    data: *const u8,
+    len: usize,
+    o: *const UoDeckOptions,
+    format: u32,
+    job: *const UoSlidesTextJob,
+    out: *mut *mut UoBuf,
+) -> i32 {
+    guard(|| {
+        if out.is_null() {
+            return fail(&JobError::Argument("output"));
+        }
+        let (trust, _) = match deck_options(o) {
+            Ok(t) => t,
+            Err(e) => return fail(&e),
+        };
+        let Some(format) = text_format(format) else { return fail(&JobError::Argument("format")) };
+        let flags = match text_job(job) {
+            Ok(f) => f,
+            Err(e) => return fail(&e),
+        };
+        // SAFETY: the caller guarantees `data` has `len` readable bytes.
+        let Some(bytes) = (unsafe { bytes_in(data, len) }) else { return fail(&JobError::Argument("data")) };
+        let text = on_big_stack(move || {
+            let (mut deck, _) = open_deck_with(bytes, trust, flags & SLIDES_TEXT_TS_STRICT != 0)?;
+            deck_to_text(&mut deck, format, flags)
+        });
+        match text {
+            Ok(bytes) => {
+                buf_out(out, bytes);
+                code::OK
+            }
+            Err(status) => status,
+        }
+    })
+}
+
+fn text_format(f: u32) -> Option<TextFormat> {
+    match f {
+        0 => Some(TextFormat::Markdown),
+        1 => Some(TextFormat::Html),
+        _ => None,
+    }
 }

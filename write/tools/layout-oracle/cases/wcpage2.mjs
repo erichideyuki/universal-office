@@ -68,7 +68,7 @@ export const cases = [];
 // ── A15 / A16 in the older modes ──────────────────────────────────────────────────────────────────────────────────
 {
   for (const c of ['c11', 'c14']) {
-    cases.push({ name: `p2-tocref-${c}`, docx: new Uint8Array(readFileSync(new URL(`../../../packages/docx-layout/test/oracle/tocref/tocref-pbstart-${c}.docx`, import.meta.url))) });
+    cases.push({ name: `p2-tocref-${c}`, docx: new Uint8Array(readFileSync(new URL(`../../../../core/tests/fixtures/word-layout-oracle/tocref/tocref-pbstart-${c}.docx`, import.meta.url))) });
   }
   const BR = '<w:r><w:br w:type="page"/></w:r>';
   for (const c of [12, 11]) {

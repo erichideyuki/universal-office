@@ -10,7 +10,7 @@ import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const writeRoot = join(here, '..', '..');
 const [group, name, pageArg] = process.argv.slice(2);
-const dir = join(writeRoot, 'packages', 'docx-layout', 'test', 'oracle', group);
+const dir = join(writeRoot, '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', group);
 const out = join(here, '.out', 'oracle-compare.mjs');
 await build({ entryPoints: [join(writeRoot, 'packages', 'docx-layout', 'test', 'oracle-compare.ts')], bundle: false, format: 'esm', outfile: out, logLevel: 'error' });
 const { engineLines } = await import(new URL(`file:///${out.replace(/\\/g, '/')}`).href);

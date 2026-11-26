@@ -825,7 +825,7 @@ fn d2b_f7_session_matches_the_element() {
     let mut ran = 0usize;
     for rec in cap.records().iter().filter(|r| r.key.ends_with("#0") && !r.key.starts_with("img#")) {
         let rel = rec.key.trim_end_matches("#0");
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         let env = SharedEnv::new();
         let mut s = Session::open(
             bytes,

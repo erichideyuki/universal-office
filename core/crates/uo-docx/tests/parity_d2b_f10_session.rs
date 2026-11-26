@@ -609,7 +609,7 @@ fn d2b_f10_session_matches_the_element() {
     let mut ops = std::collections::BTreeMap::<String, usize>::new();
     for rec in cap.records().iter().filter(|r| r.key.ends_with("#0")) {
         let rel = rec.key.trim_end_matches("#0");
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         // the element draws one `Math.random()` at construction (`refSeed`): the session's source starts one
         // value on, and the seed is the one the capture recorded
         let mut env = FixedEnv::default();

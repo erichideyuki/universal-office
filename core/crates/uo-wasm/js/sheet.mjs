@@ -26,6 +26,117 @@ export class SheetError extends Error {
 const dec = new TextDecoder();
 const KERNING = ['current', 'none', 'normal'];
 const enc = new TextEncoder();
+const dvOf = (d) => new DataView(d.buffer, d.byteOffset, d.byteLength);
+
+/** A font of a measurement table (`uo_sheet_font` layout): `{ sizePt, zoom, ppem, bold, italic, name, alt, metric }`. */
+export function readFontDesc(data) {
+  const d = dvOf(data);
+  let at = 0;
+  const f64 = () => { const v = d.getFloat64(at, true); at += 8; return v; };
+  const u32 = () => { const v = d.getUint32(at, true); at += 4; return v; };
+  const str = () => { const n = u32(); if (n === 0xffffffff) return null; const s = dec.decode(data.subarray(at, at + n)); at += n; return s; };
+  const sizePt = f64(), zoom = f64(), ppem = d.getInt32(at, true); at += 4;
+  const bold = data[at++] !== 0, italic = data[at++] !== 0;
+  const name = str(), alt = str(), metric = str();
+  return { sizePt, zoom, ppem, bold, italic, name, alt, metric };
+}
+
+/** The needs of a measurement table (`uo_sheet_needs` layout): `{ texts: [{ font, text }], boxes: [font] }`. */
+export function decodeNeeds(data) {
+  const d = dvOf(data);
+  let at = 0;
+  const texts = [];
+  const nt = d.getUint32(at, true); at += 4;
+  for (let i = 0; i < nt; i++) {
+    const font = d.getUint32(at, true); at += 4;
+    const n = d.getUint32(at, true); at += 4;
+    const units = new Uint16Array(n);
+    for (let k = 0; k < n; k++) { units[k] = d.getUint16(at, true); at += 2; }
+    texts.push({ font, text: String.fromCharCode(...units) });
+  }
+  const boxes = [];
+  const nb = d.getUint32(at, true); at += 4;
+  for (let i = 0; i < nb; i++) { boxes.push(d.getUint32(at, true)); at += 4; }
+  return { texts, boxes };
+}
+
+/** The answers to `needs` (`uo_sheet_provide` layout) measured by `m` (`advance(font, cp)`, `width(font, text)`, `box(font)`);
+ * `fontOf(id)` reads a font of the table. */
+export function encodeAnswers({ texts, boxes }, fontOf, m) {
+  const parts = [];
+  for (const t of texts) {
+    const f = fontOf(t.font);
+    const cps = [...t.text];
+    if (cps.length === 1 && t.text.length === cps[0].length && (cps[0].codePointAt(0) ?? 0) < 0x110000) {
+      const b = new Uint8Array(13); const d = dvOf(b);
+      b[0] = 0; d.setUint32(1, t.font, true); d.setUint32(5, cps[0].codePointAt(0), true); d.setInt32(9, m.advance(f, cps[0].codePointAt(0)), true);
+      parts.push(b);
+    } else {
+      const n = t.text.length;
+      const b = new Uint8Array(1 + 4 + 4 + n * 2 + 4); const d = dvOf(b);
+      b[0] = 1; d.setUint32(1, t.font, true); d.setUint32(5, n, true);
+      for (let k = 0; k < n; k++) d.setUint16(9 + k * 2, t.text.charCodeAt(k), true);
+      d.setInt32(9 + n * 2, m.width(f, t.text), true);
+      parts.push(b);
+    }
+  }
+  for (const id of boxes) {
+    const b = new Uint8Array(21); const d = dvOf(b);
+    const [a, de] = m.box(fontOf(id)) ?? [NaN, NaN];
+    b[0] = 2; d.setUint32(1, id, true); d.setFloat64(5, a, true); d.setFloat64(13, de, true);
+    parts.push(b);
+  }
+  const all = new Uint8Array(parts.reduce((s, p) => s + p.length, 0));
+  let o = 0;
+  for (const p of parts) { all.set(p, o); o += p.length; }
+  return all;
+}
+
+/** The drawings' requests (`uo_sheet_dml_needs` layout; the request objects of `slides.mjs`). */
+export function decodeDmlNeeds(data) {
+  const d = dvOf(data);
+  let at = 0;
+  const u8 = () => data[at++];
+  const u32 = () => { const v = d.getUint32(at, true); at += 4; return v; };
+  const f64 = () => { const v = d.getFloat64(at, true); at += 8; return v; };
+  const str = () => { const n = u32(); const s = dec.decode(data.subarray(at, at + n)); at += n; return s; };
+  const face = () => ({ family: str(), bold: u8() !== 0, italic: u8() !== 0 });
+  const key = () => { const f = face(); return { face: f, sizePx: f64(), kerning: KERNING[u8()] ?? 'current', letterSpacingPx: f64(), text: str() }; };
+  const n = u32();
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const tag = u8();
+    if (tag === 1) out.push({ kind: 'charAt1000', face: face(), ch: String.fromCodePoint(u32()) });
+    else if (tag === 2) out.push({ kind: 'kernAt1000', face: face(), text: str() });
+    else if (tag === 3) out.push({ kind: 'width', ...key() });
+    else if (tag === 4) out.push({ kind: 'metrics', ...key() });
+    else if (tag === 5) out.push({ kind: 'fontAvailable', family: str() });
+    else if (tag === 6) out.push({ kind: 'imageSize', media: u32(), part: str() });
+    else if (tag === 7) out.push({ kind: 'metaText', font: str(), text: str() });
+    else if (tag === 8) { const k = str(); const len = u32(); out.push({ kind: 'metaDecode', key: k, data: data.slice(at, at + len) }); at += len; }
+    else throw new SheetError(5, 'dml needs', `tag ${tag}`);
+  }
+  return out;
+}
+
+/** The column and row edges (`uo_sheet_edges` layout): `{ xs, ys }` as `Float64Array`s (an axis not asked: null). */
+export function decodeEdges(data) {
+  const d = dvOf(data);
+  const nx = d.getUint32(0, true);
+  const xs = new Float64Array(nx);
+  for (let i = 0; i < nx; i++) xs[i] = d.getFloat64(4 + i * 8, true);
+  const at = 4 + nx * 8;
+  const ny = d.getUint32(at, true);
+  const ys = new Float64Array(ny);
+  for (let i = 0; i < ny; i++) ys[i] = d.getFloat64(at + 4 + i * 8, true);
+  return { xs: nx ? xs : null, ys: ny ? ys : null };
+}
+
+/** A camera render (`uo_sheet_region` layout): `{ w, h, bytes }` (the message of the list stream). */
+export function decodeRegion(data) {
+  const d = dvOf(data);
+  return { w: d.getFloat64(0, true), h: d.getFloat64(8, true), bytes: data.subarray(16) };
+}
 
 export function bindSheet(w) {
   const r = bindRender(w);
@@ -36,17 +147,7 @@ export function bindSheet(w) {
   const arg = (bytes) => (bytes.length === 0 ? [0, 0] : [put(bytes), bytes.length]);
   const MAX_ROUNDS = 16;
 
-  const readFont = (data) => {
-    const d = dv(data);
-    let at = 0;
-    const f64 = () => { const v = d.getFloat64(at, true); at += 8; return v; };
-    const u32 = () => { const v = d.getUint32(at, true); at += 4; return v; };
-    const str = () => { const n = u32(); if (n === 0xffffffff) return null; const s = dec.decode(data.subarray(at, at + n)); at += n; return s; };
-    const sizePt = f64(), zoom = f64(), ppem = d.getInt32(at, true); at += 4;
-    const bold = data[at++] !== 0, italic = data[at++] !== 0;
-    const name = str(), alt = str(), metric = str();
-    return { sizePt, zoom, ppem, bold, italic, name, alt, metric };
-  };
+  const readFont = readFontDesc;
 
   class Book {
     #ptr;
@@ -135,32 +236,7 @@ export function bindSheet(w) {
     }
 
     /** The drawings' measurement requests of the last status-12 frame (C4b; the request objects of `slides.mjs`). */
-    dmlNeeds() {
-      const b = take(w.uo_sheet_dml_needs(this.#live()));
-      const data = b.data, d = dv(data);
-      let at = 0;
-      const u8 = () => data[at++];
-      const u32 = () => { const v = d.getUint32(at, true); at += 4; return v; };
-      const f64 = () => { const v = d.getFloat64(at, true); at += 8; return v; };
-      const str = () => { const n = u32(); const s = dec.decode(data.subarray(at, at + n)); at += n; return s; };
-      const face = () => ({ family: str(), bold: u8() !== 0, italic: u8() !== 0 });
-      const key = () => { const f = face(); return { face: f, sizePx: f64(), kerning: KERNING[u8()] ?? 'current', letterSpacingPx: f64(), text: str() }; };
-      const n = u32();
-      const out = [];
-      for (let i = 0; i < n; i++) {
-        const tag = u8();
-        if (tag === 1) out.push({ kind: 'charAt1000', face: face(), ch: String.fromCodePoint(u32()) });
-        else if (tag === 2) out.push({ kind: 'kernAt1000', face: face(), text: str() });
-        else if (tag === 3) out.push({ kind: 'width', ...key() });
-        else if (tag === 4) out.push({ kind: 'metrics', ...key() });
-        else if (tag === 5) out.push({ kind: 'fontAvailable', family: str() });
-        else if (tag === 6) out.push({ kind: 'imageSize', media: u32(), part: str() });
-        else if (tag === 7) out.push({ kind: 'metaText', font: str(), text: str() });
-        else if (tag === 8) { const k = str(); const len = u32(); out.push({ kind: 'metaDecode', key: k, data: data.slice(at, at + len) }); at += len; }
-        else throw new SheetError(5, 'dml needs', `tag ${tag}`);
-      }
-      return out;
-    }
+    dmlNeeds() { return decodeDmlNeeds(take(w.uo_sheet_dml_needs(this.#live())).data); }
 
     /** The answers to `dmlNeeds()` (numbers, in order). */
     dmlAnswer(nums) {
@@ -229,6 +305,31 @@ export function bindSheet(w) {
 
     /** The RGBA bytes of a bitmap handle of the stream. */
     bitmap(handle) { const b = take(w.uo_sheet_bitmap(this.#live(), handle)); return b.status === 0 ? b.data : null; }
+    /** The facts of workbook sheet `sheet` (S1: merges, comments, links, list validations, panes, grid lines, the names and the Normal
+     * font) as the module's JSON; null when there is no such sheet. */
+    info(sheet) { const b = take(w.uo_sheet_info(this.#live(), sheet)); return b.status === 0 ? JSON.parse(dec.decode(b.data)) : null; }
+    /** The column and row edges of the active sheet at `zoom` (`{ xs, ys }`; `which` 1 = columns, 2 = rows, 0 = both), the extents
+     * grown to `minCols` × `minRows`; null without an active sheet. */
+    edges(zoom, minCols = 0, minRows = 0, which = 0) {
+      const b = take(w.uo_sheet_edges(this.#live(), zoom, minCols >>> 0, minRows >>> 0, which >>> 0));
+      return b.status === 0 ? decodeEdges(b.data) : null;
+    }
+    /** `renderRegionToCanvas`: `{ w, h, bytes }` of columns 1..nCols × rows 1..nRows of the active sheet `sheet` at zoom 1. */
+    region(sheet, nCols, nRows, m, answer) {
+      for (let i = 0; i < MAX_ROUNDS; i++) {
+        const b = take(w.uo_sheet_region(this.#live(), sheet, nCols >>> 0, nRows >>> 0));
+        if (b.status === 0) return decodeRegion(b.data);
+        if (b.status !== 12) throw new SheetError(b.status, 'region');
+        this.#answer(m);
+        const reqs = this.dmlNeeds();
+        if (reqs.length) {
+          const nums = answer ? answer(reqs) : null;
+          if (!nums) throw new SheetError(12, 'region', 'drawing measurements not answered');
+          this.dmlAnswer(nums);
+        }
+      }
+      throw new SheetError(12, 'region', 'does not settle');
+    }
     /** `{ width, height }` of the active sheet at zoom 1 (px). */
     extent() { const b = take(w.uo_sheet_extent(this.#live())); if (b.status !== 0) return null; const d = dv(b.data); return { width: d.getFloat64(0, true), height: d.getFloat64(8, true) }; }
     /** The hyperlink target of a cell (http, https, mailto, tel; `#ref` inside the workbook) or null. */
@@ -262,6 +363,14 @@ export function bindSheet(w) {
       return new Book(ptr);
     },
     liveBytes: () => (w.uo_sheet_live_bytes ? Number(w.uo_sheet_live_bytes()) : 0),
+    /** `formatNumeric(value, code)`: the sheet formatter (pt-BR display, the 1900 date system), as the package's `formatNumeric`. */
+    formatNumeric(value, code) {
+      const bytes = enc.encode(code ?? 'General');
+      const [p, n] = arg(bytes);
+      const b = take(w.uo_sheet_format_numeric(Number(value), p, n));
+      if (b.status !== 0) throw new SheetError(b.status, 'formatNumeric');
+      return dec.decode(b.data);
+    },
   };
 }
 

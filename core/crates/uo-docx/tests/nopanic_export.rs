@@ -132,7 +132,7 @@ fn mutated_corpus_documents_do_not_panic() {
     let mut files: Vec<Vec<u8>> = Vec::new();
     for (rel, len, _) in corpus_docs(60, 120_000) {
         let _ = len;
-        files.push(std::fs::read(root.join(&rel)).unwrap());
+        files.push(std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap());
     }
     assert!(files.len() > 40);
     for it in 0..600 {

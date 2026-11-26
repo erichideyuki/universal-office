@@ -140,7 +140,7 @@ fn the_compressed_server_pdfs_are_the_committed_ones() {
 
 /// Opt-in (local, installed fonts — the oracle documents name Office fonts, so nothing of it is
 /// committed): `UO_SERVER_ORACLE_DIR=<dir>` holds `<group>.cap` files that capture_painter.mjs wrote
-/// for `write/packages/docx-layout/test/oracle/<group>` **without** `--open-fonts` (node-fonts over the
+/// for `core/tests/fixtures/word-layout-oracle/<group>` **without** `--open-fonts` (node-fonts over the
 /// machine's fonts); the Rust oracle policy over the machine's index must give the same bytes. Writes
 /// `<dir>/native.tsv` (the compressed server-substitute PDFs) for the .NET facade's opt-in test.
 #[test]
@@ -149,7 +149,7 @@ fn the_oracle_documents_with_installed_fonts_equal_the_ts() {
         println!("SKIPPED: set UO_SERVER_ORACLE_DIR (see the doc comment)");
         return;
     };
-    let docs_root = core().join("../write/packages/docx-layout/test/oracle");
+    let docs_root = core().join("..").join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE);
     let conv = Converter::new(&ConverterOptions { system_fonts: true, font_dirs: Vec::new(), trust: Trust::Trusted });
     let raw_job = PdfJob { layout: ts_options(), compress: false };
     let shipped = PdfJob { layout: ts_options(), compress: true };

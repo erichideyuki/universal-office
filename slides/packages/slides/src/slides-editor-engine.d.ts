@@ -63,9 +63,33 @@ declare module '@universal-office/slides-editor-engine' {
   }
   export interface PartChange { name: string; bytes?: Uint8Array }
   export interface EditResult { outcome: ApplyOutcome; state: UiState; changes: PartChange[] }
-  export type QueryOp = { t: 'findText'; query: string; matchCase?: boolean } | { t: 'defaultNewLayout' } | { t: 'fontEmbedding' };
+  export type QueryOp =
+    | { t: 'findText'; query: string; matchCase?: boolean } | { t: 'defaultNewLayout' } | { t: 'fontEmbedding' }
+    | { t: 'slide'; i: number } | { t: 'findShapes'; query: string; matchCase?: boolean } | { t: 'layouts' }
+    | { t: 'slideLayout'; i: number } | { t: 'properties' };
+  /** The element's read of a slide (the TS model fields the editing surface and the bars read). */
+  export interface EdRun {
+    text: string; bold?: boolean; italic?: boolean; underline?: boolean; strike?: boolean; sz?: number; font?: string; color?: string; hyperlink?: string;
+  }
+  export interface EdPara { align?: string; endSz?: number; bullet?: boolean; bulletAutoNum?: string; runs: EdRun[] }
+  export interface EdBody { anchor?: string; fontScale?: number; paragraphs: EdPara[] }
+  export interface EdShape {
+    id: string; name: string; inherited?: boolean; textBox?: boolean; media?: boolean; image?: boolean; table?: boolean; chart?: boolean;
+    phType?: string; phIdx?: string; geom?: string; dgmId?: string; dgmTextOf?: string; groupIds: string[];
+    xfrm?: { x: number; y: number; cx: number; cy: number; rot?: number }; body?: EdBody;
+  }
+  export interface EdEffect { nodeType?: string; presetClass: string; presetId: number; durMs: number; startMs: number; spid?: string }
+  export interface EdSlide {
+    exists?: boolean; hidden?: boolean; bgColor?: string;
+    transition?: { kind: string; dir?: string; durMs: number; advTmMs?: number; advClick?: boolean };
+    steps: { auto?: boolean; effects: EdEffect[] }[];
+    shapes: EdShape[];
+  }
   export type QueryAnswer =
-    | { t: 'hits'; v: { f0: number; f1: string }[] } | { t: 'layout'; value?: string } | { t: 'embedding'; embed?: boolean; subset?: boolean };
+    | { t: 'hits'; v: { f0: number; f1: string }[] } | { t: 'layout'; value?: string } | { t: 'embedding'; embed?: boolean; subset?: boolean }
+    | ({ t: 'slide' } & EdSlide) | { t: 'found'; v: { slide: number; shape: number }[] }
+    | { t: 'layouts'; v: { path: string; name: string; type: string; master: string }[] }
+    | ({ t: 'properties' } & DocProperties);
   export interface FontRequests { embed?: boolean; subset?: boolean; requests: { family: string; variant: 'regular' | 'bold' | 'italic' | 'boldItalic' }[] }
   export interface SaveResult { bytes: Uint8Array; embedded: string[]; skipped: { family: string; reason: 'common' | 'license' | 'unavailable' | 'alreadyEmbedded' }[] }
 
@@ -82,6 +106,7 @@ declare module '@universal-office/slides-editor-engine' {
     setFontEmbedding(s: { embed?: boolean; subset?: boolean }): EditResult;
     setRandomSeed(seed: number): void;
     setTextLang(lang: string): void;
+    setMirror(on: boolean): void;
     copyShape(id: string): Uint8Array | null;
     decodeClip(bytes: Uint8Array): ShapeClip;
     query(q: QueryOp): QueryAnswer;
@@ -93,5 +118,9 @@ declare module '@universal-office/slides-editor-engine' {
 
   export function openEditSession(bytes: Uint8Array, source: LoadSlidesOptions): Promise<SlidesEditSession>;
   export function blankPresentation(opts: BlankDeckOptions, source: LoadSlidesOptions): Promise<Uint8Array>;
+  export function preloadEditor(source: LoadSlidesOptions): Promise<void>;
+  export function editorReady(source: LoadSlidesOptions): boolean;
+  export function blankPresentationSync(opts: BlankDeckOptions, source: LoadSlidesOptions): Uint8Array;
+  export function openEditSessionSync(bytes: Uint8Array, source: LoadSlidesOptions): SlidesEditSession | null;
   export function editSessions(): number;
 }

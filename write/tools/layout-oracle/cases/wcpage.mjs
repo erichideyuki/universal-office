@@ -39,7 +39,7 @@ export const cases = [];
   cases.push({ name: 'p15-b240a60-bm', docx: D(p(r('Texto da primeira pagina Hxg')) + P2('<w:spacing w:before="240" w:after="60"/>', BR + '<w:bookmarkStart w:id="1" w:name="_Toc1"/>' + r('Segundo Hxg') + '<w:bookmarkEnd w:id="1"/>') + P3) });
   cases.push({ name: 'p15-samerun', docx: D(p(r('Texto da primeira pagina Hxg')) + P2('<w:spacing w:before="240" w:after="60"/>', '<w:r><w:br w:type="page"/><w:t>Segundo Hxg</w:t></w:r>') + P3) });
   // the frozen corpus's document itself (measured 2026-10-11 with before kept), re-measured with today's Word
-  const tocref = readFileSync(new URL('../../../packages/docx-layout/test/oracle/tocref/tocref-pbstart-c15.docx', import.meta.url));
+  const tocref = readFileSync(new URL('../../../../core/tests/fixtures/word-layout-oracle/tocref/tocref-pbstart-c15.docx', import.meta.url));
   cases.push({ name: 'p15-tocref', docx: new Uint8Array(tocref) });
   // the same body without the TOC paragraphs (their PAGEREF/TOC fields aside)
   const z = unzipSync(new Uint8Array(tocref));

@@ -215,7 +215,7 @@ pub fn docx_seeds(repo: &Path) -> Vec<(&'static str, Vec<u8>)> {
     let mut out = Vec::new();
     let with_sel = |sel: u8, b: &[u8]| [&[sel][..], b].concat();
     let mut files: Vec<std::path::PathBuf> = Vec::new();
-    for dir in ["write/packages/docx-core/test/fixtures", "write/packages/docx-layout/test/oracle"] {
+    for dir in ["core/tests/fixtures/docx", "core/tests/fixtures/word-layout-oracle"] {
         let mut v = Vec::new();
         collect(&repo.join(dir), &mut v);
         v.sort_by_key(|p| (std::fs::metadata(p).map(|m| m.len()).unwrap_or(u64::MAX), p.clone()));

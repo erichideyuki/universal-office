@@ -18,10 +18,10 @@ const wasmPath = join(repo, 'core/target/wasm32-unknown-unknown/wasm/uo_wasm.was
 const runs = Number(process.argv[2] ?? 5);
 const scenarios = ['corpus', 'giant', 'inflate', 'saveDocx', 'saveGiant'];
 
-const ORACLE = 'write/packages/docx-layout/test/oracle';
+const ORACLE = 'core/tests/fixtures/word-layout-oracle';
 const GIANT = 'sheet/samples/giant-1m.xlsx';
 const GIANT_SHEET = 'xl/worksheets/sheet1.xml';
-const DOCX = 'write/packages/docx-layout/test/oracle/justify4/sw-16-8.docx';
+const DOCX = 'core/tests/fixtures/word-layout-oracle/justify4/sw-16-8.docx';
 const file = (rel) => new Uint8Array(readFileSync(join(repo, rel)));
 
 // each scenario in a fresh instance, so its byteLength growth is its own

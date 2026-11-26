@@ -28,6 +28,29 @@ internal static class Scripts
     /// <summary>The script's verdict of a plugin inline (deterministic; the Rust test has the same).</summary>
     public static bool Verdict(string type, string json) => json.Length % 3 != 0 && !type.Contains("bogus", StringComparison.Ordinal);
 
+    /// <summary>
+    /// The fixture trees moved out of the TS packages into core/tests/fixtures (rust-only plan step 0; the same table as
+    /// uo-testkit src/fixtures.rs): the list and the captures keep the old repository paths as keys.
+    /// </summary>
+    private static readonly (string Old, string Now)[] MovedFixtures =
+    [
+        ("write/packages/docx-layout/test/oracle/", "core/tests/fixtures/word-layout-oracle/"),
+        ("write/packages/docx-core/test/fixtures/", "core/tests/fixtures/docx/"),
+    ];
+
+    /// <summary>The file a corpus key names under <paramref name="root"/>: a moved tree's new place when it is there (this
+    /// checkout), else the key itself (a frozen checkout, which still has the old layout).</summary>
+    public static string CorpusPath(string root, string key)
+    {
+        foreach (var (old, now) in MovedFixtures)
+        {
+            if (!key.StartsWith(old, StringComparison.Ordinal)) continue;
+            string moved = Path.Combine(root, now + key[old.Length..]);
+            if (File.Exists(moved)) return moved;
+        }
+        return Path.Combine(root, key);
+    }
+
     public static void RunCorpus(string outPath, string root, string listFile, string? dump)
     {
         var files = File.ReadAllLines(listFile).Where(l => l.Length > 0 && !l.StartsWith('#')).ToList();
@@ -36,8 +59,8 @@ internal static class Scripts
         w.Meta("files", files.Count.ToString(CultureInfo.InvariantCulture));
         for (int i = 0; i < files.Count; i++)
         {
-            byte[] bytes = File.ReadAllBytes(Path.Combine(root, files[i]));
-            byte[] next = File.ReadAllBytes(Path.Combine(root, files[(i + 1) % files.Count]));
+            byte[] bytes = File.ReadAllBytes(CorpusPath(root, files[i]));
+            byte[] next = File.ReadAllBytes(CorpusPath(root, files[(i + 1) % files.Count]));
             foreach (var script in Names)
             {
                 string key = files[i] + "|" + script;

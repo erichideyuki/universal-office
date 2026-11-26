@@ -104,6 +104,22 @@ pub fn slides_edit_wire(data: &[u8]) {
                 }
                 w::QueryOp::DefaultNewLayout => drop(ed.default_new_layout()),
                 w::QueryOp::FontEmbedding => drop(ed.font_embedding()),
+                // the element's read model: every slide query answers (absent past either end), and encodes
+                w::QueryOp::Slide(q) => {
+                    let s = crate::slides_edit::read::slide_at(&mut ed, q.i);
+                    let n = ed.slide_count();
+                    assert_eq!(s.exists, usize::try_from(q.i).is_ok_and(|k| k < n), "a slide exists exactly inside the deck");
+                    let mut out = Vec::new();
+                    w::encode_query_result(&mut out, &w::Delta::default(), &w::QueryResult { r: w::QueryAnswer::Slide(s) }).expect("encodes");
+                }
+                w::QueryOp::FindShapes(f) => {
+                    let hits = ed.find_shapes(&String::from_utf16_lossy(&f.query), f.match_case);
+                    let ids = ed.find_text(&String::from_utf16_lossy(&f.query), f.match_case);
+                    assert_eq!(hits.len(), ids.len(), "find by index and by id agree");
+                }
+                w::QueryOp::Layouts => drop(ed.layouts()),
+                w::QueryOp::SlideLayout(q) => drop(ed.slide_layout(i64::from(q.i))),
+                w::QueryOp::Properties => drop(ed.properties()),
             }
         }
         2 => {
@@ -190,6 +206,11 @@ pub fn slides_edit_wire_seeds() -> Vec<Vec<u8>> {
     out.push(q(w::QueryOp::FindText(w::QueryFind { query: "a".encode_utf16().collect(), match_case: true })));
     out.push(q(w::QueryOp::DefaultNewLayout));
     out.push(q(w::QueryOp::FontEmbedding));
+    out.push(q(w::QueryOp::Slide(w::QuerySlide { i: 0 })));
+    out.push(q(w::QueryOp::FindShapes(w::QueryFind { query: "e".encode_utf16().collect(), match_case: false })));
+    out.push(q(w::QueryOp::Layouts));
+    out.push(q(w::QueryOp::SlideLayout(w::QuerySlide { i: 0 })));
+    out.push(q(w::QueryOp::Properties));
     let mut faces = Vec::new();
     let msg = w::FontFaces { faces: vec![w::OptBytes { value: Some(vec![0, 1, 0, 0]) }, w::OptBytes { value: None }] };
     w::encode_font_faces(&mut faces, &w::Delta::default(), &msg).expect("encodes");

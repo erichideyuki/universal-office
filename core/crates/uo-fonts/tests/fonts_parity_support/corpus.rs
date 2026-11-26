@@ -251,7 +251,7 @@ pub fn mutants_per_base() -> usize {
 }
 
 fn read(root: &Path, rel: &str) -> Vec<u8> {
-    std::fs::read(root.join(rel)).unwrap_or_else(|e| panic!("{rel}: {e}"))
+    std::fs::read(uo_testkit::fixtures::path(root, rel)).unwrap_or_else(|e| panic!("{rel}: {e}"))
 }
 
 /// Every entry of the committed corpus, in capture order.

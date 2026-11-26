@@ -22,7 +22,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CaptureWriter, Stream, importFrom, tsRoot, walk, relPath } from '../../uo-testkit/js/testkit.mjs';
+import { CaptureWriter, Stream, corpusKey, fixtureDir, importFrom, tsRoot, walk } from '../../uo-testkit/js/testkit.mjs';
 import { Canon } from './canon.mjs';
 import { readCorpus } from './quirk-corpus.mjs';
 
@@ -107,11 +107,11 @@ function record(key, text) {
 }
 
 const corpus = [
-  ...walk(join(repo, 'write', 'packages', 'docx-layout', 'test', 'oracle'), (p) => p.endsWith('.docx')),
-  ...walk(join(repo, 'write', 'packages', 'docx-core', 'test', 'fixtures'), (p) => p.endsWith('.docx')),
+  ...walk(fixtureDir(repo, 'write/packages/docx-layout/test/oracle'), (p) => p.endsWith('.docx')),
+  ...walk(fixtureDir(repo, 'write/packages/docx-core/test/fixtures'), (p) => p.endsWith('.docx')),
 ];
 for (const file of corpus) {
-  const rel = relPath(repo, file);
+  const rel = corpusKey(repo, file);
   let pkg;
   try { pkg = DocxPackage.load(new Uint8Array(readFileSync(file))); } catch { skipped++; continue; }
   docs++;

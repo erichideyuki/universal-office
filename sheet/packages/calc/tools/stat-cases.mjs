@@ -10,7 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const out = (area, cases) => {
   const ids = new Set();
   for (const c of cases) { if (ids.has(c.id)) throw new Error('id repetido: ' + c.id); ids.add(c.id); }
-  writeFileSync(join(here, '..', 'test', 'oracle', `${area}.cases.json`), '[\n' + cases.map((c) => ' ' + JSON.stringify(c)).join(',\n') + '\n]\n');
+  writeFileSync(join(here, '..', '..', '..', '..', 'core', 'tests', 'fixtures', 'calc-oracle', `${area}.cases.json`), '[\n' + cases.map((c) => ' ' + JSON.stringify(c)).join(',\n') + '\n]\n');
   console.log(`${area}: ${cases.length} casos`);
 };
 

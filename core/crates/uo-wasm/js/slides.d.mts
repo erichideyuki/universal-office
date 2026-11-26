@@ -77,7 +77,7 @@ export declare class SlidesShow {
 }
 export declare class SlidesTimeline {
   readonly ptr: number;
-  info(): { durationMs: number; tickMs: number; mediaClock: number; slides: { index: number; startMs: number; endMs: number; animStartMs: number; transitionMs: number }[] };
+  info(): { durationMs: number; tickMs: number; mediaClock: number; slides: { index: number; startMs: number; endMs: number; animStartMs: number; transitionMs: number; animEndMs: number }[] };
   stateAt(t: number): { pos: number; index: number; from: number; transitionProgress: number; animMs: number; ended: boolean; effects: number; transition: TransitionWire | null };
   free(): void;
 }
@@ -123,6 +123,8 @@ export interface SlidesOpenOptions {
 export interface SlidesBinding {
   open(bytes: Uint8Array, opts?: SlidesOpenOptions): SlidesDeck;
   newView(generation: number): SlidesView;
+  lightTable(rig: string | undefined, mat: string | undefined): Uint8Array | undefined;
+  patternRows(prst: string): number[] | undefined;
   readonly maxRounds: number;
   liveBytes(): number;
   SlidesDeck: typeof SlidesDeck;

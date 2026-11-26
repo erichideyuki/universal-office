@@ -242,6 +242,72 @@ impl Viewer {
         Some((a.xs.total(), a.ys.total()))
     }
 
+    /// The grid of the active sheet (sizes, hidden lines, frozen panes, extents, merges) and its workbook index.
+    #[must_use]
+    pub fn grid(&self) -> Option<(usize, &SheetGrid)> {
+        self.act.as_ref().map(|a| (a.si, &a.grid))
+    }
+
+    /// `recalcGrid()` of the shell at `zoom`: the column and row edges (`xs`, `ys`: `maxCol + 2` and `maxRow + 2` values) of the
+    /// active sheet. The extents first grow to `min_cols` × `min_rows` and keep it (`debugGridEdges`, `renderRegionToCanvas`: the
+    /// TS view keeps the larger extents).
+    pub fn edges(&mut self, zoom: f64, min_cols: u32, min_rows: u32) -> Option<(Vec<f64>, Vec<f64>)> {
+        let a = self.act.as_mut()?;
+        if min_cols > a.grid.max_col || min_rows > a.grid.max_row {
+            a.grid.max_col = a.grid.max_col.max(min_cols.min(crate::grid::geometry::MAX_COLS));
+            a.grid.max_row = a.grid.max_row.max(min_rows.min(1_048_576));
+            a.xs = a.grid.col_geometry(a.zoom);
+            a.ys = a.grid.row_geometry(a.zoom);
+        }
+        let (xs, ys) = if zoom.to_bits() == a.zoom.to_bits() {
+            (None, None)
+        } else {
+            (Some(a.grid.col_geometry(zoom)), Some(a.grid.row_geometry(zoom)))
+        };
+        let (gx, gy) = (xs.as_ref().unwrap_or(&a.xs), ys.as_ref().unwrap_or(&a.ys));
+        let mut x = vec![0.0; gx.len() as usize];
+        gx.fill_edges(0, &mut x);
+        let mut y = vec![0.0; gy.len() as usize];
+        gy.fill_edges(0, &mut y);
+        Some((x, y))
+    }
+
+    /// The live preview of a header-edge drag (`applyResizePreview`): column (or row) `index` of the active sheet drawn `px` wide
+    /// (px at zoom 1, rounded, 0 hides) until the viewer is rebuilt; nothing of the model changes.
+    pub fn preview_size(&mut self, cols: bool, index: u32, px: f64) {
+        let Some(a) = self.act.as_mut() else { return };
+        if index == 0 {
+            return;
+        }
+        let px = uo_jsnum::math::max(0.0, uo_jsnum::math::round(px));
+        let g = &mut a.grid;
+        let (sizes, hidden) = if cols { (&mut g.col_widths, &mut g.hidden_cols) } else { (&mut g.row_heights, &mut g.hidden_rows) };
+        sizes.set(index, index, px);
+        if px > 0.0 {
+            if hidden.get(index).is_some() {
+                let runs: Vec<(u32, u32, bool)> = hidden.runs().to_vec();
+                let mut next = crate::grid::Runs::default();
+                for (s, e, v) in runs {
+                    if s <= index && index <= e {
+                        if s < index {
+                            next.set(s, index - 1, v);
+                        }
+                        if index < e {
+                            next.set(index + 1, e, v);
+                        }
+                    } else {
+                        next.set(s, e, v);
+                    }
+                }
+                *hidden = next;
+            }
+        } else {
+            hidden.set(index, index, true);
+        }
+        a.xs = a.grid.col_geometry(a.zoom);
+        a.ys = a.grid.row_geometry(a.zoom);
+    }
+
     /// Emits one frame: the message bytes are appended to `out`.
     ///
     /// # Errors

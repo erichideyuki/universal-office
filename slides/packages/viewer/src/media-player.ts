@@ -1,5 +1,6 @@
+import { mediaFadeAlpha, gifFrameAt } from './media-math.js';
 import {
-  mediaStateAt, mediaFadeAlpha, gifFrameAt,
+  mediaStateAt,
   type Slide, type Shape, type PaintImage, type PlaybackSlide, type MediaClock, type SlideMediaInfo, type MediaRef, type MediaPlayState,
 } from '@universal-office/slides-core';
 

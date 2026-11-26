@@ -242,12 +242,12 @@ fn replay_functions(replay: &mut Replay<'_>) {
 fn replay_docs(replay: &mut Replay<'_>, shard: u32, shards: u32) {
     let root = repo_root(env!("CARGO_MANIFEST_DIR"));
     let mut files = Vec::new();
-    corpus_files(&root.join("write/packages/docx-layout/test/oracle"), &mut files);
-    corpus_files(&root.join("write/packages/docx-core/test/fixtures"), &mut files);
+    corpus_files(&root.join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE), &mut files);
+    corpus_files(&root.join(uo_testkit::fixtures::DOCX), &mut files);
     let limits = uo_opc::Limits::DEFAULT;
     let options = uo_opc::package::OpenOptions::default();
     for file in files {
-        let rel = file.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
+        let rel = uo_testkit::fixtures::key(&root, &file);
         if shard_of(&rel, shards) != shard {
             continue;
         }

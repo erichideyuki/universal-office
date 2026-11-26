@@ -1,4 +1,4 @@
-export { UniversalSheetElement, formatNumeric, type SheetFormatChange, type FindOptions } from './universal-sheet.js';
+export { UniversalSheetElement, formatNumeric, loadFormatNumeric, type SheetFormatChange, type FindOptions } from './universal-sheet.js';
 export type { FontChange, AlignChange } from './sheet-calc.js';
 export type { NumberFormatKind } from './number-formats.js';
 // plugins (o mesmo modelo do <universal-write>: use/unuse, register, toolbar)

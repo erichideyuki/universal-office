@@ -56,8 +56,8 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 pub fn corpus() -> Vec<PathBuf> {
     let root = uo_testkit::repo_root(env!("CARGO_MANIFEST_DIR"));
     let mut out = Vec::new();
-    walk(&root.join("write/packages/docx-layout/test/oracle"), &mut out);
-    walk(&root.join("write/packages/docx-core/test/fixtures"), &mut out);
+    walk(&root.join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE), &mut out);
+    walk(&root.join(uo_testkit::fixtures::DOCX), &mut out);
     out
 }
 

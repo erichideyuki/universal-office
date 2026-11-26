@@ -49,8 +49,8 @@ uo-docx = { path = "../crates/uo-docx", features = ["doc", "odf", "export", "com
 uo-ffi = { path = "../crates/uo-ffi" }
 # the image_decode target (src/image.rs)
 uo-image = { path = "../crates/uo-image" }
-# the pptx_open and dml_shapes targets (src/pptx.rs): the Slides read path
-uo-pptx = { path = "../crates/uo-pptx", features = ["canon", "ppt", "edit"] }
+# the pptx_open and dml_shapes targets (src/pptx.rs): the Slides read path; pptx_export (src/pptx_export.rs): the text exporters
+uo-pptx = { path = "../crates/uo-pptx", features = ["canon", "ppt", "edit", "export"] }
 uo-dml-render = { path = "../crates/uo-dml-render", features = ["canon"] }
 # the chart_parse target (src/charts.rs): the chart model parser (the canon feature compares models with NaN fields)
 uo-charts = { path = "../crates/uo-charts", features = ["canon"] }
@@ -668,6 +668,14 @@ bench = false
 [[bin]]
 name = "pptx_open"
 path = "fuzz_targets/pptx_open.rs"
+required-features = ["libfuzzer"]
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pptx_export"
+path = "fuzz_targets/pptx_export.rs"
 required-features = ["libfuzzer"]
 test = false
 doc = false

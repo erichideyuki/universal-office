@@ -6,7 +6,7 @@ import {
   type BarContext, type BarItem, type GalleryConfig, type MenuEntry, type MenuItem,
 } from '@universal-office/ui';
 import { FontResolver } from '@universal-office/fonts';
-import { evalPreset } from '@universal-office/slides-core';
+import { ICON_SIZE, SHAPE_ICONS } from './chrome-shape-icons.js';
 import type { UniversalSlidesElement } from './universal-slides.js';
 import type { SlidesApp } from './chrome-app.js';
 import { INSERTABLE_SHAPES, TRANSITION_TYPES } from './deck-edit.js';
@@ -263,16 +263,19 @@ function drawPreset(c: HTMLCanvasElement, prst: string, size: number): void {
   g.lineWidth = 1.4;
   const pad = 3, w = size - pad * 2, h = size - pad * 2;
   if (prst === 'line') { g.beginPath(); g.moveTo(pad, size - pad); g.lineTo(size - pad, pad); g.stroke(); return; }
-  const geo = evalPreset(prst, w, h);
+  // the outlines come from a generated table (tools/gen-shape-icons.mjs: the frozen `evalPreset` at 18 x 18), scaled to the tile
+  const k = w / ICON_SIZE, q = h / ICON_SIZE;
+  const n = (s: (string | number)[], i: number): number => s[i] as number;
   g.beginPath();
-  for (const sub of geo?.subs ?? []) {
+  for (const sub of SHAPE_ICONS[prst] ?? []) {
     for (const s of sub) {
-      if (s.c === 'M') g.moveTo(pad + s.x, pad + s.y);
-      else if (s.c === 'L') g.lineTo(pad + s.x, pad + s.y);
-      else if (s.c === 'C') g.bezierCurveTo(pad + s.x1, pad + s.y1, pad + s.x2, pad + s.y2, pad + s.x, pad + s.y);
-      else if (s.c === 'Q') g.quadraticCurveTo(pad + s.x1, pad + s.y1, pad + s.x, pad + s.y);
-      else if (s.c === 'E') g.ellipse(pad + s.cx, pad + s.cy, s.rx, s.ry, 0, s.a0, s.a1, !!s.ccw);
-      else if (s.c === 'Z') g.closePath();
+      const c = s[0];
+      if (c === 'M') g.moveTo(pad + n(s, 1) * k, pad + n(s, 2) * q);
+      else if (c === 'L') g.lineTo(pad + n(s, 1) * k, pad + n(s, 2) * q);
+      else if (c === 'C') g.bezierCurveTo(pad + n(s, 1) * k, pad + n(s, 2) * q, pad + n(s, 3) * k, pad + n(s, 4) * q, pad + n(s, 5) * k, pad + n(s, 6) * q);
+      else if (c === 'Q') g.quadraticCurveTo(pad + n(s, 1) * k, pad + n(s, 2) * q, pad + n(s, 3) * k, pad + n(s, 4) * q);
+      else if (c === 'E') g.ellipse(pad + n(s, 1) * k, pad + n(s, 2) * q, n(s, 3) * k, n(s, 4) * q, 0, n(s, 5), n(s, 6), !!n(s, 7));
+      else if (c === 'Z') g.closePath();
     }
   }
   g.stroke();

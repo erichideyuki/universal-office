@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Stream, fffd, importFrom, tsRoot, walk, relPath } from '../../uo-testkit/js/testkit.mjs';
+import { Stream, corpusKey, fffd, fixtureDir, importFrom, tsRoot, walk } from '../../uo-testkit/js/testkit.mjs';
 import { Canon } from './canon.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,9 +33,9 @@ export function digestOf(value, key, traced = false) {
 /** The corpus: the oracle documents of docx-layout and the docx-core fixtures, as `{ rel, file }`. */
 export function corpus() {
   return [
-    ...walk(join(repo, 'write', 'packages', 'docx-layout', 'test', 'oracle'), (p) => p.endsWith('.docx')),
-    ...walk(join(repo, 'write', 'packages', 'docx-core', 'test', 'fixtures'), (p) => p.endsWith('.docx')),
-  ].map((file) => ({ rel: relPath(repo, file), file }));
+    ...walk(fixtureDir(repo, 'write/packages/docx-layout/test/oracle'), (p) => p.endsWith('.docx')),
+    ...walk(fixtureDir(repo, 'write/packages/docx-core/test/fixtures'), (p) => p.endsWith('.docx')),
+  ].map((file) => ({ rel: corpusKey(repo, file), file }));
 }
 
 export const readBytes = (file) => new Uint8Array(readFileSync(file));

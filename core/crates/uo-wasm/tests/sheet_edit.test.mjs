@@ -240,3 +240,79 @@ test('M2: 600 edits with undo/redo keep live bytes flat once the history is full
   assert.ok(spread <= 64 * 1024, `live bytes spread ${spread} after warm-up`);
   ed.free();
 });
+
+// ---------------------------------------------------------------- S1/S2: the reads of the element without its TS model
+test('S1: the reads of the session (facts, format, display, stats, edges, Ctrl+arrows, parts, displays, camera)', () => {
+  const ed = ue.open(sample('showcase.xlsx'), { locale: 'pt-BR' });
+  const st = ed.settleFit(measurer);
+  assert.equal(st.fit, false);
+  const info = ed.cmd('info', 0).result;
+  assert.ok(Array.isArray(info.names) && info.names.length >= 1);
+  assert.equal(typeof info.gridlines, 'boolean');
+  assert.equal(info.normal.length, 2);
+  for (const k of ['merges', 'comments', 'links', 'lists']) assert.ok(Array.isArray(info[k]), k);
+  assert.ok(Array.isArray(ed.cmd('names').result));
+  ed.cmd('select', 'B2');
+  const f = ed.cmd('cell_format').result;
+  for (const k of ['bold', 'italic', 'underline', 'strike', 'fontName', 'fontSize', 'wrap', 'indent', 'numFmtCode', 'merged']) assert.ok(k in f, k);
+  ed.cmd('select', 'A1');
+  ed.cmd('enter', '1234,5');
+  assert.equal(ed.cmd('display', 1, 1).result, '1234,5');
+  ed.cmd('select', 'A1:B3');
+  const s = ed.cmd('stats').result;
+  assert.equal(s.cells, 6);
+  assert.ok(s.count >= 1 && s.numericCount >= 1 && s.sum >= 1234.5);
+  assert.equal(typeof ed.cmd('format_stat', 0.5).result, 'string');
+  assert.deepEqual(ed.cmd('data_edge', 1, 1, 0, 1, 50, 100).result.length, 2);
+  assert.equal(ed.cmd('last_cell').result.length, 2);
+  assert.ok(ed.cmd('used').result === null || ed.cmd('used').result.length === 2);
+  assert.ok(typeof ed.cmd('part', 'xl/workbook.xml').result === 'string');
+  assert.equal(ed.cmd('part', 'no/such.xml').result, null);
+  // the displays need the session's measurements: answered through the fit protocol
+  const d = ed.query(measurer, 'displays').result;
+  assert.ok(Array.isArray(d) && d.some(([ref, t]) => ref === 'A1' && t === '1234,5'));
+  // the edges of the painting viewer (zoom 1 and 2: doubled), grown to 30 × 40
+  const g1 = ed.edges(0, 1, 30, 40, 0, measurer, () => []);
+  const g2 = ed.edges(0, 2, 0, 0, 0, measurer, () => []);
+  assert.ok(g1.xs.length >= 32 && g1.ys.length >= 42);
+  assert.equal(g2.xs[5], g1.xs[5] * 2);
+  assert.equal(ed.edges(0, 1, 0, 0, 1, measurer, () => []).ys, null);
+  // the live preview of a header drag moves the viewer's edges, nothing of the model
+  ed.cmd('preview_size', 'col', 2, 200);
+  const g3 = ed.edges(0, 1, 0, 0, 1, measurer, () => []);
+  assert.equal(g3.xs[2] - g3.xs[1], 200);
+  assert.equal(ed.state().canUndo, true);
+  // the camera render
+  const r = ed.region(0, 3, 4, measurer, () => []);
+  assert.ok(r.w > 0 && r.h > 0 && r.bytes.length > 0);
+  ed.free();
+});
+
+test('S2: the autofit measures through the shell (whole texts) and the row fit settles', () => {
+  const ed = ue.open(x1(17), { locale: 'en-US' });
+  ed.settleFit(measurer);
+  ed.cmd('select', 'C2');
+  ed.cmd('enter', 'a rather long text to autofit');
+  const before = ed.cmd('column_width', 3).result;
+  const needs = ed.cmd('autofit_needs', '3').result;
+  assert.ok(needs.length >= 1 && needs.every((n) => n.length === 6));
+  const given = ed.provideAutofit('3', (_f, t) => 7 * t.length);
+  assert.equal(given, needs.length);
+  assert.deepEqual(ed.cmd('autofit_needs', '3').result, []);
+  ed.cmd('autofit_cols', '3');
+  assert.ok(ed.cmd('column_width', 3).result > before);
+  ed.free();
+});
+
+test('S2: the function catalogue of the shell equals the module (sheet/packages/sheet/src/function-names-data.ts)', async () => {
+  const { functionNamesData } = await import('../js/sheet-gen-function-names.mjs');
+  const committed = readFileSync(join(here, '../../../../sheet/packages/sheet/src/function-names-data.ts'), 'utf8');
+  assert.equal(committed, functionNamesData(w), 'regenerate with node core/crates/uo-wasm/js/sheet-gen-function-names.mjs <editor wasm>');
+});
+
+test('S2: formatNumeric from the module (the sheet formatter, pt-BR)', () => {
+  assert.equal(uo.formatNumeric(1234.5, '#,##0.00'), '1.234,50');
+  assert.equal(uo.formatNumeric(0.25, '0%'), '25%');
+  assert.equal(uo.formatNumeric(45000, 'dd/mm/yyyy'), '15/03/2023');
+  assert.equal(uo.formatNumeric(1.5, 'General'), '1,5');
+});

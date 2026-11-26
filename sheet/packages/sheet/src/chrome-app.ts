@@ -6,8 +6,9 @@
 import { FontResolver, type FontVariant } from '@universal-office/fonts';
 import { showToast } from '@universal-office/ui';
 import {
-  isXlsBytes, xlsxToCsv, xlsxToHtml, xlsxToMarkdown, xlsxToOds, xlsxToPdf, xlsxToTsv, xlsxToXml2003,
+  xlsxToCsv, xlsxToHtml, xlsxToMarkdown, xlsxToOds, xlsxToPdf, xlsxToTsv, xlsxToXml2003,
 } from '@universal-office/sheet-core';
+import { isCompoundBytes } from './refs.js';
 import type { UniversalSheetElement } from './universal-sheet.js';
 import { hostOf, type UniversalSheetExportKind, type UniversalSheetHostFile, type UniversalSheetHostSaved } from './chrome-host.js';
 import type { ChromeLabels } from './chrome-labels.js';
@@ -34,7 +35,7 @@ export function download(data: BlobPart, name: string, type: string): void {
 
 /** O arquivo parece uma planilha? (.xlsx/.xlsm pelo ZIP "PK"; .xls pelo Compound File) */
 export function looksLikeWorkbook(name: string, bytes: Uint8Array): boolean {
-  return /\.(xlsx|xlsm|xls)$/i.test(name) || (bytes[0] === 0x50 && bytes[1] === 0x4b) || isXlsBytes(bytes);
+  return /\.(xlsx|xlsm|xls)$/i.test(name) || (bytes[0] === 0x50 && bytes[1] === 0x4b) || isCompoundBytes(bytes);
 }
 
 /** Interface que a barra montada no momento entrega ao app. */

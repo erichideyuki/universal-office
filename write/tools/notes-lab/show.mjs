@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const [group, filter] = process.argv.slice(2);
-const dir = join(here, '..', '..', 'packages', 'docx-layout', 'test', 'oracle', group);
+const dir = join(here, '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', group);
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.word.json') && (!filter || x.includes(filter))).sort()) {
   const j = JSON.parse(readFileSync(join(dir, f), 'utf8'));
   console.log(`## ${f.replace('.word.json', '')}`);

@@ -53,7 +53,8 @@
 //!   (`uo_render::slides`, schema `slots.uos`: one value per slot of the stage's list; each replacement list is a `SlidesList`
 //!   message of the same stream, to be decoded after the stage's list). Status 12: the measurement requests, as `uo_slides_emit`.
 //! - `uo_slides_timeline_info`: `duration f64, tick f64, media_clock f64, n u32`, per slide `index u32, start f64, end f64,
-//!   anim_start f64, transition_ms f64`; `uo_slides_timeline_state`: `pos i32, index i32, from_index i32, progress f64,
+//!   anim_start f64, transition_ms f64, anim_end f64` (`anim_end`: the end of the slide's last clicked/timed effect, the
+//!   editor's `previewSlide('animations')`); `uo_slides_timeline_state`: `pos i32, index i32, from_index i32, progress f64,
 //!   anim_ms f64, ended u8, n_effects u32`, then the transition of the slide.
 //! - `uo_slides_emit_suppress`: as `uo_slides_emit`, with the text of one shape left out (the editor's inline overlay).
 //! - `uo_slides_view_is_recipe(view, handle)`: 1 when bitmap `handle` is a metafile/PICT/TIFF recipe (B5b), 0 for RGBA.
@@ -1090,7 +1091,19 @@ pub unsafe extern "C" fn uo_slides_timeline_info(tl: *const UoSlidesTimeline) ->
     let mut o = Out::default();
     o.f64(t.tl.duration_ms).f64(t.tl.tick_ms).f64(t.tl.media_clock).u32(t.tl.slides.len());
     for s in &t.tl.slides {
-        o.u32(usize::try_from(s.index).unwrap_or(0)).f64(s.start_ms).f64(s.end_ms).f64(s.anim_start_ms).f64(s.transition_ms);
+        // the end of the effects placed by a step (not media bookmarks, not pending triggers): `previewSlide` of the editor
+        let mut anim_end = s.anim_start_ms;
+        for e in s.effects.iter().filter(|e| e.step >= 0) {
+            let dur = if e.fx.dur_ms.is_finite() { e.fx.dur_ms } else { e.fx.block_ms };
+            // `Math.max` of the TS `previewSlide` (NaN wins)
+            let v = s.anim_start_ms + e.t0 + dur;
+            if v.is_nan() || anim_end.is_nan() {
+                anim_end = f64::NAN;
+            } else if v > anim_end {
+                anim_end = v;
+            }
+        }
+        o.u32(usize::try_from(s.index).unwrap_or(0)).f64(s.start_ms).f64(s.end_ms).f64(s.anim_start_ms).f64(s.transition_ms).f64(anim_end);
     }
     buf(OK, o.0)
 }
@@ -1507,6 +1520,39 @@ pub unsafe extern "C" fn uo_slides_typefaces(deck: *const UoSlidesDeck) -> *mut 
         str_out(&mut o, n);
     }
     buf(OK, o.0)
+}
+
+/// The bevel light table of a light rig and material (`uo_drawingml::light3d::light_table`, the TS `lightTable` of
+/// `@universal-office/drawingml`): `4 × (24 × 11 + 1)` bytes. `rig`/`mat` are UTF-8 (consumed); empty = absent. The canvas
+/// painter's bevel (`js/slides-effects.ts` `applyBevel`) reads it through `js/slides-light.ts`, so the Rust path of the viewer
+/// imports no drawingml engine module (record uo-bindings.md "Slides without the TS model (as built)", P5).
+///
+/// # Safety
+/// `rig`/`rig_len` and `mat`/`mat_len` must be consumed `uo_alloc_bytes` buffers (or null and 0).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_light_table(rig: *mut u8, rig_len: usize, mat: *mut u8, mat_len: usize) -> *mut UoBuf {
+    // SAFETY: the caller guarantees both buffers; they are consumed here.
+    let (r, m) = unsafe { (take_bytes(rig, rig_len), take_bytes(mat, mat_len)) };
+    let (r, m) = (String::from_utf8_lossy(&r), String::from_utf8_lossy(&m));
+    let opt = |v: &str| (!v.is_empty()).then_some(v.to_owned());
+    let (r, m) = (opt(&r), opt(&m));
+    let t = uo_drawingml::light_table(r.as_deref(), m.as_deref());
+    buf(OK, t.bytes().to_vec())
+}
+
+/// The 8 rows of a preset pattern (`uo_drawingml::patterns::pattern_rows`, the TS `patternRows`): 8 bytes, or status 1 (none)
+/// for an unknown preset. `prst` is UTF-8 (consumed).
+///
+/// # Safety
+/// `prst`/`len` must be a consumed `uo_alloc_bytes` buffer (or null and 0).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_pattern_rows(prst: *mut u8, len: usize) -> *mut UoBuf {
+    // SAFETY: the caller guarantees the buffer; it is consumed here.
+    let p = unsafe { take_bytes(prst, len) };
+    match uo_drawingml::pattern_rows(&String::from_utf8_lossy(&p)) {
+        Some(rows) => buf(OK, rows.to_vec()),
+        None => buf(crate::buf::NONE, Vec::new()),
+    }
 }
 
 /// The show settings of `ppt/presProps.xml` (`<p:showPr>`): `present u8`, then `loop`, `use_timings`, `show_animation`, `kiosk`

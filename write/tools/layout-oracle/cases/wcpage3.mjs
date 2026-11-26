@@ -15,7 +15,7 @@ export const cases = [];
 // (1) corpus documents (bytes as versioned)
 for (const f of ['brfirst/bf-page-start', 'brfirst/bf-page-start-hang', 'numpgbr/lead-14', 'numpgbr/lead-15', 'pbfit/pf-break-text', 'pbfit/pf14-break-text',
   'tocref/tocref-sectgap', 'tocref/tocref-sectgap-soma', 'sections/sb-odd', 'sections/sb-even', 'sections/sb-odd-2pg', 'sections/sb-even-2pg']) {
-  cases.push({ name: `c-${f.split('/')[1]}`, docx: new Uint8Array(readFileSync(new URL(`../../../packages/docx-layout/test/oracle/${f}.docx`, import.meta.url))) });
+  cases.push({ name: `c-${f.split('/')[1]}`, docx: new Uint8Array(readFileSync(new URL(`../../../../core/tests/fixtures/word-layout-oracle/${f}.docx`, import.meta.url))) });
 }
 
 // (2) parity across sections: each page has a mirrorIndents paragraph (left 2000, right 400: normal x 85.1+100 on a

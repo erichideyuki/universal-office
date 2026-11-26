@@ -146,7 +146,7 @@ fn props_map_matches_the_frozen_ts() {
             }
             _ => {
                 if current.as_ref().is_none_or(|(c, _)| c != container) {
-                    let bytes = std::fs::read(root.join(container)).unwrap();
+                    let bytes = std::fs::read(uo_testkit::fixtures::path(&root, container)).unwrap();
                     let pkg =
                         uo_opc::Package::open_owned(bytes, &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default()).unwrap();
                     current = Some((container.to_owned(), pkg));

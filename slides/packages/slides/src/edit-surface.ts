@@ -3,7 +3,7 @@
 // selecionada com as alças e o texto de aviso dos placeholders vazios
 // ("Clique para adicionar um título", só na tela: nunca na apresentação, nas
 // miniaturas ou no arquivo) — e os testes de clique (forma, alça).
-import type { Shape, Slide } from '@universal-office/slides-core';
+import type { EdShape as Shape, EdSlide as Slide } from './ed-model.js';
 
 export interface Fit { ox: number; oy: number; scale: number }
 

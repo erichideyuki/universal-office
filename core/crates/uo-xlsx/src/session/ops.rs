@@ -465,7 +465,7 @@ impl Session {
     // ---------------------------------------------------------------- helpers
 
     /// `lastUsedCell()`: the last row and column holding a cell.
-    fn last_used_cell(&self) -> (u32, u32) {
+    pub(crate) fn last_used_cell(&self) -> (u32, u32) {
         let Some(sh) = self.book.store.sheet(self.ix(self.sel.sheet)) else { return (1, 1) };
         let lc = u32::try_from(sh.columns.len()).unwrap_or(1).max(1);
         let lr = if sh.cells == 0 {
@@ -1432,7 +1432,7 @@ impl Session {
     // ---------------------------------------------------------------- sizes
 
     /// `selectedLines(kind)`.
-    fn selected_lines(&self, cols: bool) -> Vec<u32> {
+    pub(crate) fn selected_lines(&self, cols: bool) -> Vec<u32> {
         let Some(v) = self.active_view() else { return Vec::new() };
         let r = self.sel.range;
         if cols { (r.c1..=r.c2.min(v.grid.max_col.max(r.c1))).collect() } else { (r.r1..=r.r2.min(v.grid.max_row.max(r.r1))).collect() }
@@ -1584,52 +1584,9 @@ impl Session {
 
     /// `autofitCol(index)`: the widest displayed text (2,000 rows scanned) + 6 px.
     fn autofit_col(&mut self, vi: usize, index: u32) {
-        let ix = self.ix(vi);
-        // the TS walks every row element (cells in any column count for the 2,000 limit)
-        let all_rows: Vec<u32> = {
-            let mut s: std::collections::BTreeSet<u32> = std::collections::BTreeSet::new();
-            if let Some(sh) = self.book.store.sheet(ix) {
-                for &(r, _) in &sh.rows {
-                    s.insert(r);
-                }
-                for c in &sh.columns {
-                    for ch in &c.chunks {
-                        for i in 0..ch.len() {
-                            s.insert(ch.row_at(i));
-                        }
-                    }
-                }
-            }
-            s.into_iter().take(2001).collect()
-        };
         let mut best = 0.0f64;
-        for r0 in all_rows {
-            if self.book.store.get(ix, r0, index - 1).is_none() {
-                continue;
-            }
-            let txt = self.format_cell_text(vi, index, r0 + 1);
-            if txt.is_empty() {
-                continue;
-            }
-            let own = self.cell_style(vi, index, r0 + 1).unwrap_or(0.0);
-            let font = xf_index(own)
-                .and_then(|i| self.book.styles.cell_xfs.get(i))
-                .and_then(|x| xf_index(x.font_id))
-                .and_then(|i| self.book.styles.fonts.get(i))
-                .cloned();
-            let size = font.as_ref().and_then(|f| f.size).unwrap_or(11.0);
-            let desc = crate::grid::FontDesc {
-                name: font.as_ref().and_then(|f| f.name.clone()).unwrap_or_else(|| "Aptos Narrow".to_owned()).into_boxed_str(),
-                alt_name: None,
-                size_pt: size,
-                bold: font.as_ref().is_some_and(|f| f.bold),
-                italic: font.as_ref().is_some_and(|f| f.italic),
-                zoom: 1.0,
-                ppem: crate::grid::ppem_of(size),
-                metric: Box::from(""),
-            };
-            let w = self.measurer.as_ref().map_or(0.0, |m| f64::from(m.text_width(&desc, &txt)));
-            best = uo_jsnum::math::max(best, w);
+        for (desc, txt) in self.autofit_texts(vi, index) {
+            best = uo_jsnum::math::max(best, self.autofit_width(&desc, &txt));
         }
         if best <= 0.0 {
             return;

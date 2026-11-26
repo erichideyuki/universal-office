@@ -12,7 +12,7 @@ namespace UniversalOffice.Tests;
 /// </summary>
 public class DocxPdfEngineTests
 {
-    private static string DocFixtures => Path.Combine(LayoutParityTests.RepoRoot.Value, "write", "packages", "docx-core", "test", "fixtures", "doc");
+    private static string DocFixtures => Path.Combine(LayoutParityTests.RepoRoot.Value, "core", "tests", "fixtures", "docx", "doc");
 
     public static IEnumerable<object[]> DocCases() =>
         Directory.Exists(DocFixtures)

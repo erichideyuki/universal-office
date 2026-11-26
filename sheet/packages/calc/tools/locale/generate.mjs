@@ -170,7 +170,7 @@ export const PT_BR_LANG: FormulaLanguage = ${JSON.stringify(ptbr, null, 2).repla
 writeLangIndex(join(pkg, 'src', 'i18n', 'langs'));
 
 // ---------------------------------------------------------------- testes
-writeFileSync(join(pkg, 'test', 'oracle', 'locale-pt-BR.functions.json'), JSON.stringify({ build, fns: fnCases }, null, 1) + '\n');
+writeFileSync(join(pkg, '..', '..', '..', 'core', 'tests', 'fixtures', 'calc-oracle', 'locale-pt-BR.functions.json'), JSON.stringify({ build, fns: fnCases }, null, 1) + '\n');
 const { cases, setup, tableAt } = await import('./syntax-cases.mjs');
 const kindOf = new Map(cases.map((c) => [c.id, c.kind ?? 'syntax']));
 const synCases = [], valCases = [];
@@ -194,6 +194,6 @@ for (const r of syn) {
     canonical: udf(r.f2), local: r.f2Local, r1c1: udf(r.r1c1), r1c1Local: r.r1c1Local, ...(file !== undefined && reopen.has(r.id) ? { file: '=' + file, fileShown: reopen.get(r.id).loc, fileShownCanonical: udf(reopen.get(r.id).f2) } : {}),
   }) });
 }
-writeFileSync(join(pkg, 'test', 'oracle', 'locale-pt-BR.syntax.json'), JSON.stringify({ build: `${synHead.version}.${synHead.build}`, names: setup.names.map((x) => x.name), cases: synCases }, null, 1) + '\n');
-writeFileSync(join(pkg, 'test', 'oracle', 'locale-pt-BR.env.json'), JSON.stringify({ build, international: intl, errors: env.errors, values: valCases }, null, 1) + '\n');
+writeFileSync(join(pkg, '..', '..', '..', 'core', 'tests', 'fixtures', 'calc-oracle', 'locale-pt-BR.syntax.json'), JSON.stringify({ build: `${synHead.version}.${synHead.build}`, names: setup.names.map((x) => x.name), cases: synCases }, null, 1) + '\n');
+writeFileSync(join(pkg, '..', '..', '..', 'core', 'tests', 'fixtures', 'calc-oracle', 'locale-pt-BR.env.json'), JSON.stringify({ build, international: intl, errors: env.errors, values: valCases }, null, 1) + '\n');
 console.log(`catálogo: ${sheet.length} de planilha, ${reserved.length} reservadas, ${unavailable.length} indisponíveis; pt-BR: ${Object.keys(localNames).length} nomes que mudam; ${synCases.length} casos de sintaxe, ${valCases.length} de valor`);

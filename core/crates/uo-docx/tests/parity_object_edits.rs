@@ -66,7 +66,7 @@ fn run(shard: usize, shards: usize) {
         let edit = it.next().unwrap();
         let rel = it.next().unwrap();
         assert!(EDITS.contains(&edit), "{edit}");
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         let (dirty, sources) = if variant == "all" { (DirtyHf::All, true) } else { (DirtyHf::All, false) };
         let result = match facets(&bytes, edit, dirty, sources) {
             Ok(f) => f,

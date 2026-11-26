@@ -136,6 +136,8 @@ const ENGINE = {
   '@universal-office/slides-engine': 'core/crates/uo-wasm/js/slides-engine.ts',
   // o editor do Slides (`engine="rust"`, src/rust-editor.ts, roteamento do B8): a sessão de edição sobre o deck do viewer
   '@universal-office/slides-editor-engine': 'core/crates/uo-wasm/js/slides-editor-engine.ts',
+  // the Slides exporters (`engine="rust"`, src/rust-export.ts): the JS side of uo-slides-export.wasm (PDF, HTML, Markdown)
+  '@universal-office/slides-export-engine': 'core/crates/uo-wasm/js/slides-export-engine.ts',
   // o Sheet (`engine="rust"`, src/rust-engine.ts, frente C4): o lado JS do módulo uo-sheet.wasm
   '@universal-office/sheet-engine': 'core/crates/uo-wasm/js/sheet-engine.ts',
   // o editor do Sheet (`engine="rust"`, src/rust-engine.ts, frente C5b): a sessão de edição de uo-sheet-editor.wasm
@@ -149,7 +151,7 @@ const ENGINE = {
 const WRITE_WASM = () => process.env.UO_WRITE_WASM ?? 'core/target/pkg-wasm/uo-write.wasm';
 const EDITOR_WASM = () => process.env.UO_WRITE_EDITOR_WASM ?? 'core/target/pkg-wasm/uo-write-editor.wasm';
 /** Os fontes do lado JS do motor, por tipo de módulo (o que o bundle importa decide qual .wasm vai junto). */
-const ENGINE_SOURCES = { viewer: 'write/packages/viewer/src/rust-engine.ts', editor: 'write/packages/editor/src/rust-engine.ts', slides: 'slides/packages/viewer/src/rust-engine.ts', slidesEditor: 'slides/packages/slides/src/rust-editor.ts', sheet: 'sheet/packages/sheet/src/rust-engine.ts' };
+const ENGINE_SOURCES = { viewer: 'write/packages/viewer/src/rust-engine.ts', editor: 'write/packages/editor/src/rust-engine.ts', slides: 'slides/packages/viewer/src/rust-engine.ts', slidesEditor: 'slides/packages/slides/src/rust-editor.ts', slidesExport: 'slides/packages/slides/src/rust-export.ts', sheet: 'sheet/packages/sheet/src/rust-engine.ts' };
 
 /**
  * Ferramentas de build (esbuild, dts-bundle-generator, node_modules). Normalmente `<projeto>/node_modules` deste checkout;
@@ -401,10 +403,13 @@ export function shipSlidesWasm(id, dist, kind = 'viewer') {
   const main = kind === 'editor'
     ? { name: 'uo-slides-editor.wasm', env: 'UO_SLIDES_EDITOR_WASM', feature: 'slides,slides-edit', artifact: 'wasm-slides', needs: 'uo_slides_editor_new', never: 'uo_slides_ppt_convert' }
     : { name: 'uo-slides.wasm', env: 'UO_SLIDES_WASM', feature: 'slides', artifact: 'wasm-slides', needs: 'uo_slides_open', never: 'uo_slides_ppt_convert' };
-  const MODULES = [
-    main,
-    { name: 'uo-slides-ppt.wasm', env: 'UO_SLIDES_PPT_WASM', feature: 'slides-ppt', artifact: 'wasm-slides-ppt', needs: 'uo_slides_ppt_convert', never: 'uo_slides_open' },
-  ];
+  const MODULES = kind === 'export'
+    // the exporters (`--no-default-features --features slides-export` → `chunks/uo-slides-export.wasm`, loaded on the first export)
+    ? [{ name: 'uo-slides-export.wasm', env: 'UO_SLIDES_EXPORT_WASM', feature: 'slides-export', artifact: 'wasm-slides-export', needs: 'uo_slides_export_open', never: 'uo_slides_open' }]
+    : [
+      main,
+      { name: 'uo-slides-ppt.wasm', env: 'UO_SLIDES_PPT_WASM', feature: 'slides-ppt', artifact: 'wasm-slides-ppt', needs: 'uo_slides_ppt_convert', never: 'uo_slides_open' },
+    ];
   let shipped = false;
   for (const m of MODULES) {
     const source = process.env[m.env] ?? `core/target/pkg-wasm/${m.name}`;
@@ -537,13 +542,13 @@ async function buildProduct(id) {
   //     CONTEÚDO do bundle (metafile), não o nome do chunk: o rust-engine do viewer e o do editor ficam em chunks diferentes.
   let withLicenses = false;
   const outDir = path.relative(pkgDir, dist).replace(/\\/g, '/');
-  for (const kind of ['viewer', 'editor', 'slides', 'slidesEditor', 'sheet']) {
+  for (const kind of ['viewer', 'editor', 'slides', 'slidesEditor', 'slidesExport', 'sheet']) {
     const holders = Object.entries(built.metafile.outputs).filter(([, o]) => Object.keys(o.inputs).some((f) => path.resolve(pkgDir, f) === p(ENGINE_SOURCES[kind])));
     if (!holders.length) continue;
     for (const [o] of holders) {
       if (path.posix.dirname(o) !== `${outDir}/chunks`) throw new Error(`build-pkg: ${id}: o motor ${kind} (${o}) não está em chunks/: new URL(arquivo, import.meta.url) não acharia o .wasm ao lado`);
     }
-    const shipped = kind === 'slides' ? shipSlidesWasm(id, dist) : kind === 'slidesEditor' ? shipSlidesWasm(id, dist, 'editor') : kind === 'sheet' ? shipSheetWasm(id, dist) : shipEngineWasm(id, dist, kind);
+    const shipped = kind === 'slides' ? shipSlidesWasm(id, dist) : kind === 'slidesEditor' ? shipSlidesWasm(id, dist, 'editor') : kind === 'slidesExport' ? shipSlidesWasm(id, dist, 'export') : kind === 'sheet' ? shipSheetWasm(id, dist) : shipEngineWasm(id, dist, kind);
     if (shipped) withLicenses = true;
   }
   // fase 0: o import estático da entrada principal não traz o lado JS do motor (nem o wasm: só com engine="rust")

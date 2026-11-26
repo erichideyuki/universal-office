@@ -10,6 +10,7 @@
 //   const xlsx = ed.save(); ed.free();
 
 import { bindRender } from './render.mjs';
+import { decodeDmlNeeds, decodeEdges, decodeNeeds, decodeRegion, encodeAnswers, readFontDesc } from './sheet.mjs';
 
 export const STATUS = { 0: 'ok', 3: 'the workbook could not be read', 5: 'invalid argument', 6: 'no such sheet', 10: 'the list did not encode', 11: 'null handle', 12: 'measurements needed', 13: 'the save failed' };
 
@@ -38,17 +39,7 @@ export function bindSheetEditor(w) {
   const arg = (bytes) => (bytes.length === 0 ? [0, 0] : [put(bytes), bytes.length]);
   const MAX_ROUNDS = 8;
 
-  const readFont = (data) => {
-    const d = dv(data);
-    let at = 0;
-    const f64 = () => { const v = d.getFloat64(at, true); at += 8; return v; };
-    const u32 = () => { const v = d.getUint32(at, true); at += 4; return v; };
-    const str = () => { const n = u32(); if (n === 0xffffffff) return null; const s = dec.decode(data.subarray(at, at + n)); at += n; return s; };
-    const sizePt = f64(), zoom = f64(), ppem = d.getInt32(at, true); at += 4;
-    const bold = data[at++] !== 0, italic = data[at++] !== 0;
-    const name = str(), alt = str(), metric = str();
-    return { sizePt, zoom, ppem, bold, italic, name, alt, metric };
-  };
+  const readFont = readFontDesc;
 
   class SheetEditor {
     #ptr;
@@ -70,8 +61,68 @@ export function bindSheetEditor(w) {
       return { result: j.result, state: j.state };
     }
 
-    /** The state of the session (selection, sheets, undo/redo, dirty, panes, grid lines, the formula bar, the editor). */
+    /** The state of the session (selection, sheets, undo/redo, dirty, panes, grid lines, the formula bar, the editor, `fit`: the row
+     * fit waits for measurements). */
     state() { return this.cmd('state').state; }
+
+    /**
+     * A command whose answer may need the session's measurements (`{"$need":1}`: `displays`): the table is answered with `m` (the
+     * fit protocol) and the command asked again.
+     */
+    query(m, op, ...args) {
+      for (let i = 0; i < MAX_ROUNDS; i++) {
+        const r = this.cmd(op, ...args);
+        const x = r.result;
+        if (!(x && typeof x === 'object' && !Array.isArray(x) && x.$need)) return r;
+        this.#fitAnswer(m);
+      }
+      throw new SheetEditError(12, op, 'does not settle');
+    }
+
+    /** Answers the session's measurement table (the row fit of wrapped text, `debugCellDisplays`) with `m`. */
+    #fitAnswer(m) {
+      const needs = decodeNeeds(take(w.uo_sheet_edit_fit_needs(this.#live())).data);
+      if (!needs.texts.length && !needs.boxes.length) return false;
+      const fonts = new Map();
+      const fontOf = (id) => {
+        let f = fonts.get(id);
+        if (!f) {
+          const b = take(w.uo_sheet_edit_fit_font(this.#live(), id));
+          if (b.status !== 0) throw new SheetEditError(b.status, 'fit font');
+          f = readFontDesc(b.data);
+          fonts.set(id, f);
+        }
+        return f;
+      };
+      const [p, n] = arg(encodeAnswers(needs, fontOf, m));
+      const st = w.uo_sheet_edit_fit_provide(this.#live(), p, n);
+      if (st !== 0) throw new SheetEditError(st, 'fit provide');
+      return true;
+    }
+
+    /**
+     * The row fit that waited for measurements (`state.fit`): answers the session's table with `m` and fits again, until it settles
+     * (S2: the measurer of the editor module). Returns the last state.
+     */
+    settleFit(m, state) {
+      let st = state ?? this.state();
+      for (let i = 0; i < MAX_ROUNDS && st.fit; i++) {
+        this.#fitAnswer(m);
+        st = this.cmd('refit').state;
+      }
+      return st;
+    }
+
+    /** The whole-text widths the autofit of `cols` (comma-separated; empty = the selection) needs: measured by `width(font, text)`
+     * and given to the session (S2). */
+    provideAutofit(cols, width) {
+      const needs = this.cmd('autofit_needs', cols ?? '').result;
+      if (!needs.length) return 0;
+      const args = [];
+      for (const [key, name, size, bold, italic, text] of needs) args.push(key, text, String(width({ name, sizePt: size, bold, italic }, text)));
+      this.cmd('text_widths', ...args);
+      return needs.length;
+    }
 
     /** The `.xlsx` bytes (the surgical save). */
     save() {
@@ -82,87 +133,104 @@ export function bindSheetEditor(w) {
 
     setAccent(css) { const [p, n] = arg(enc.encode(css)); w.uo_sheet_edit_set_accent(this.#live(), p, n); }
 
-    #needs() {
-      const b = take(w.uo_sheet_edit_needs(this.#live()));
-      const d = dv(b.data);
-      let at = 0;
-      const texts = [];
-      const nt = d.getUint32(at, true); at += 4;
-      for (let i = 0; i < nt; i++) {
-        const font = d.getUint32(at, true); at += 4;
-        const n = d.getUint32(at, true); at += 4;
-        const units = new Uint16Array(n);
-        for (let k = 0; k < n; k++) { units[k] = d.getUint16(at, true); at += 2; }
-        texts.push({ font, text: String.fromCharCode(...units) });
-      }
-      const boxes = [];
-      const nb = d.getUint32(at, true); at += 4;
-      for (let i = 0; i < nb; i++) { boxes.push(d.getUint32(at, true)); at += 4; }
-      return { texts, boxes };
-    }
-
     font(id) {
       const b = take(w.uo_sheet_edit_font(this.#live(), id));
       if (b.status !== 0) throw new SheetEditError(b.status, 'font');
       return readFont(b.data);
     }
 
-    #answer(m) {
-      const { texts, boxes } = this.#needs();
-      const parts = [];
+    /** Answers the viewer's cell measurements (after a status 12) with `m`, then the drawings' requests with `answer`. */
+    #answer(m, answer) {
+      const needs = decodeNeeds(take(w.uo_sheet_edit_needs(this.#live())).data);
       const fonts = new Map();
       const fontOf = (id) => { let f = fonts.get(id); if (!f) { f = this.font(id); fonts.set(id, f); } return f; };
-      for (const t of texts) {
-        const f = fontOf(t.font);
-        const cps = [...t.text];
-        if (cps.length === 1 && t.text.length === cps[0].length) {
-          const b = new Uint8Array(13); const d = dv(b);
-          b[0] = 0; d.setUint32(1, t.font, true); d.setUint32(5, cps[0].codePointAt(0), true); d.setInt32(9, m.advance(f, cps[0].codePointAt(0)), true);
-          parts.push(b);
-        } else {
-          const n = t.text.length;
-          const b = new Uint8Array(1 + 4 + 4 + n * 2 + 4); const d = dv(b);
-          b[0] = 1; d.setUint32(1, t.font, true); d.setUint32(5, n, true);
-          for (let k = 0; k < n; k++) d.setUint16(9 + k * 2, t.text.charCodeAt(k), true);
-          d.setInt32(9 + n * 2, m.width(f, t.text), true);
-          parts.push(b);
-        }
-      }
-      for (const id of boxes) {
-        const b = new Uint8Array(21); const d = dv(b);
-        const [a, de] = m.box(fontOf(id)) ?? [NaN, NaN];
-        b[0] = 2; d.setUint32(1, id, true); d.setFloat64(5, a, true); d.setFloat64(13, de, true);
-        parts.push(b);
-      }
-      const all = new Uint8Array(parts.reduce((s, p) => s + p.length, 0));
-      let o = 0;
-      for (const p of parts) { all.set(p, o); o += p.length; }
-      const [p, n] = arg(all);
+      const [p, n] = arg(encodeAnswers(needs, fontOf, m));
       const st = w.uo_sheet_edit_provide(this.#live(), p, n);
       if (st !== 0) throw new SheetEditError(st, 'provide');
+      const reqs = this.dmlNeeds();
+      if (reqs.length) {
+        const nums = answer ? answer(reqs) : null;
+        if (!nums) throw new SheetEditError(12, 'viewport', 'drawing measurements not answered');
+        this.dmlAnswer(nums);
+      }
     }
 
-    /** One frame of view `q.sheet` (the session's sheet index): a message of the Slides list stream. */
-    viewport(q, m) {
+    /** One frame of view `q.sheet` (the session's sheet index): a message of the Slides list stream; `answer(requests)` answers the
+     * drawings' measurements (the viewer's protocol). */
+    viewport(q, m, answer) {
       const s = q.selection ?? [1, 1, 1, 1, 1, 1];
       for (let i = 0; i < MAX_ROUNDS; i++) {
         const b = take(w.uo_sheet_edit_viewport(this.#live(), q.sheet, q.width, q.height, q.dpr ?? 1, q.scrollX ?? 0, q.scrollY ?? 0, q.zoom ?? 1, s[0], s[1], s[2], s[3], s[4], s[5], q.capture ? 1 : 0, q.editing?.[0] ?? 0, q.editing?.[1] ?? 0));
         if (b.status === 0) return b.data;
         if (b.status !== 12) throw new SheetEditError(b.status, 'viewport');
-        this.#answer(m);
+        this.#answer(m, answer);
       }
       throw new SheetEditError(12, 'viewport', 'does not settle');
     }
 
     /** `{ width, height }` of view `sheet` at zoom 1 (px). */
-    extent(sheet, m) {
+    extent(sheet, m, answer) {
       for (let i = 0; i < MAX_ROUNDS; i++) {
         const b = take(w.uo_sheet_edit_extent(this.#live(), sheet));
         if (b.status === 0) { const d = dv(b.data); return { width: d.getFloat64(0, true), height: d.getFloat64(8, true) }; }
         if (b.status !== 12 || !m) return null;
-        this.#answer(m);
+        this.#answer(m, answer);
       }
       return null;
+    }
+
+    /** The column and row edges of view `sheet` at `zoom` (`{ xs, ys }`; `which` 1 = columns, 2 = rows, 0 = both), the extents grown to
+     * `minCols` × `minRows`; null when there is no such view. */
+    edges(sheet, zoom, minCols, minRows, which, m, answer) {
+      for (let i = 0; i < MAX_ROUNDS; i++) {
+        const b = take(w.uo_sheet_edit_edges(this.#live(), sheet, zoom, minCols >>> 0, minRows >>> 0, which >>> 0));
+        if (b.status === 0) return decodeEdges(b.data);
+        if (b.status !== 12 || !m) return null;
+        this.#answer(m, answer);
+      }
+      return null;
+    }
+
+    /** `renderRegionToCanvas`: `{ w, h, bytes }` of columns 1..nCols × rows 1..nRows of view `sheet` at zoom 1. */
+    region(sheet, nCols, nRows, m, answer) {
+      for (let i = 0; i < MAX_ROUNDS; i++) {
+        const b = take(w.uo_sheet_edit_region(this.#live(), sheet, nCols >>> 0, nRows >>> 0));
+        if (b.status === 0) return decodeRegion(b.data);
+        if (b.status !== 12) throw new SheetEditError(b.status, 'region');
+        this.#answer(m, answer);
+      }
+      throw new SheetEditError(12, 'region', 'does not settle');
+    }
+
+    /** The drawings' measurement requests of the last status-12 frame. */
+    dmlNeeds() { return decodeDmlNeeds(take(w.uo_sheet_edit_dml_needs(this.#live())).data); }
+    /** The answers to `dmlNeeds()` (numbers, in order). */
+    dmlAnswer(nums) {
+      const f = Float64Array.from(nums);
+      const [p, n] = arg(new Uint8Array(f.buffer));
+      const st = w.uo_sheet_edit_dml_answer(this.#live(), p, n);
+      if (st !== 0) throw new SheetEditError(st, 'dml answer');
+    }
+    /** A picture finished decoding: its natural size (0, 0 = it failed). */
+    setImageSize(media, wpx, hpx) { w.uo_sheet_edit_set_image_size(this.#live(), media, wpx, hpx); }
+    /** A picture of the list (`tables.media[index]`): `{ part, bytes }` or null. */
+    media(index) {
+      const b = take(w.uo_sheet_edit_media(this.#live(), index));
+      if (b.status !== 0) return null;
+      const k = dv(b.data).getUint32(0, true);
+      return { part: dec.decode(b.data.subarray(4, 4 + k)), bytes: b.data.slice(4 + k) };
+    }
+    /** Whether bitmap `handle` is a metafile/PICT/TIFF recipe rather than RGBA. */
+    isRecipe(handle) { return w.uo_sheet_edit_is_recipe(this.#live(), handle) === 1; }
+    /** The drawings' rules: `true` = the frozen TS behaviour (parity harnesses), else the Office-measured ones. */
+    setTsRules(on) { w.uo_sheet_edit_set_rules(this.#live(), on ? 1 : 0); }
+    /** The font names of the styles. */
+    fontNames() { const b = take(w.uo_sheet_edit_font_names(this.#live())); return b.status === 0 && b.data.length ? dec.decode(b.data).split('\n') : []; }
+    /** The metric family of each name (`[[name, metric]]`, as the viewer's). */
+    setMetrics(pairs) {
+      const [p, n] = arg(enc.encode(pairs.map(([a, b]) => `${a}\t${b}`).join('\n')));
+      const st = w.uo_sheet_edit_set_metrics(this.#live(), p, n);
+      if (st !== 0) throw new SheetEditError(st, 'metrics');
     }
 
     /** The RGBA bytes of a bitmap handle of the stream. */

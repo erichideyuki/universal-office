@@ -350,7 +350,7 @@ fn check(name: &str, m: &Measured) {
 
 fn oracle(step: usize) -> Vec<Package> {
     let root = repo_root(env!("CARGO_MANIFEST_DIR"));
-    let dir = root.join("write/packages/docx-layout/test/oracle");
+    let dir = root.join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE);
     let mut all: Vec<std::path::PathBuf> = Vec::new();
     for d in std::fs::read_dir(&dir).unwrap().filter_map(Result::ok).map(|e| e.path()).filter(|p| p.is_dir()) {
         for f in std::fs::read_dir(&d).unwrap().filter_map(Result::ok).map(|e| e.path()) {

@@ -22,7 +22,7 @@ use memory_support::{Kind, open_options, read_repo_file, repo_root};
 use uo_opc::Limits;
 use uo_opc::package::Package;
 
-const ORACLE: &str = "write/packages/docx-layout/test/oracle";
+const ORACLE: &str = "core/tests/fixtures/word-layout-oracle";
 const GIANT: &str = "sheet/samples/giant-1m.xlsx";
 const GIANT_SHEET: &str = "xl/worksheets/sheet1.xml";
 

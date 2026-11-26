@@ -9,7 +9,7 @@
 // Writes tests/parity/doc.capture (or `--out`). Run twice: byte-identical.
 //
 // THE INPUTS. A record's input is rebuilt from what the capture stores about it, never from a PRNG:
-//   doc/<name>            the fixture write/packages/docx-core/test/fixtures/doc/<name>.doc
+//   doc/<name>            the fixture core/tests/fixtures/docx/doc/<name>.doc
 //   mut/<name>/<tag>-<k>  that fixture with `edits=pos:val,...` applied (positions past the end are ignored),
 //                         then truncated to `cut=len` (`-` = none)
 //   gen/grpprl/<k>        the grpprl in `hex`
@@ -58,7 +58,7 @@ import { join } from 'node:path';
 import { Buffer } from 'node:buffer';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
-import { CaptureWriter, Stream } from '../../uo-testkit/js/testkit.mjs';
+import { CaptureWriter, Stream, fixtureDir } from '../../uo-testkit/js/testkit.mjs';
 
 const HEADER = '`.doc` converter (D4), frontiers F0-F6: digests of the TS docx-core/src/doc over the fixtures, generated mutations and generated grpprls, see js/capture-doc.mjs';
 const DOP_KEYS = 'facingPages,mirrorMargins,dxaTab,dxaHotZ,cConsecHypLim,autoHyphen,hyphCapitals,revMarking,fpc,rncFtn,nFtn,rncEdn,nEdn,epc,zoom,copts60,copts80hi,copts,copts2,protForms,lockAtn,lockRev,lockAtnReadOnly,styleLock,enforceDocProt,docProtCur,printFormData,saveFormData,shadeFormData,includeSubdocsInStats,snapBorder,includeHeader,includeFooter,kerningPunct,justification';
@@ -71,7 +71,7 @@ const DOP_LIST = DOP_KEYS.split(',');
 const here = fileURLToPath(new URL('.', import.meta.url));
 const crate = join(here, '..');
 const repo = join(here, '..', '..', '..', '..');
-const FIXTURES = join(repo, 'write', 'packages', 'docx-core', 'test', 'fixtures', 'doc');
+const FIXTURES = join(fixtureDir(repo, 'write/packages/docx-core/test/fixtures'), 'doc');
 const DEFAULT_CAPTURE = join(crate, 'tests', 'parity', 'doc.capture');
 
 const argv = process.argv.slice(2);

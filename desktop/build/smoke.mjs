@@ -22,7 +22,7 @@ const appDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(appDir, '..');
 const electron = process.env.UO_ELECTRON || createRequire(import.meta.url)('electron');
 const FIXTURES = {
-  docx: join(repo, 'write', 'packages', 'docx-core', 'test', 'fixtures', 'doc', 'estilos.word.docx'),
+  docx: join(repo, 'core', 'tests', 'fixtures', 'docx', 'doc', 'estilos.word.docx'),
   xlsx: join(repo, 'sheet', 'samples', 'showcase.xlsx'),
   pptx: join(repo, 'slides', 'samples', 'reference.pptx'),
 };

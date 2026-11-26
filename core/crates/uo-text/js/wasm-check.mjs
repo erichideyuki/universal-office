@@ -3,13 +3,17 @@
 // TS collation, over 300,000 triples of random UTF-16 code units. Needs the example built with the wasm profile:
 //   cargo build -p uo-text --features collation --example size_probe_all --target wasm32-unknown-unknown --profile wasm
 //   node crates/uo-text/js/wasm-check.mjs core/target/text/wasm32-unknown-unknown/wasm/examples/size_probe_all.wasm
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 
 const path = process.argv[2];
 if (!path) throw new Error('usage: node wasm-check.mjs <size_probe_all.wasm>');
 const { instance } = await WebAssembly.instantiate(readFileSync(path), {});
 const probe = instance.exports.probe;
-const col = await import(new URL('../../../../sheet/packages/calc/src/collation.ts', import.meta.url).href);
+// the frozen TS collation (rust-only plan step 0: never the in-repo calc package, which goes away)
+const tsRoot = process.env.UO_TS_ROOT ?? 'D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx';
+const col = await import(pathToFileURL(join(tsRoot, 'sheet/packages/calc/src/collation.ts')).href);
 
 const classes = [/^\p{L}$/u, /^\p{M}$/u, /^\p{N}$/u, /^\p{P}$/u];
 const mask = (cp) => {

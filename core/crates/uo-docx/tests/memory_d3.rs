@@ -44,7 +44,7 @@ fn sample() -> Vec<(String, Vec<u8>)> {
     let list = std::fs::read_to_string(Path::new(manifest).join("tests/parity/d3/corpus.list")).unwrap();
     let mut v = fixtures();
     for l in list.lines().filter(|l| !l.is_empty() && !l.starts_with('#') && !l.contains("d3/fixtures")).step_by(25) {
-        v.push((l.to_owned(), std::fs::read(root.join(l)).unwrap()));
+        v.push((l.to_owned(), std::fs::read(uo_testkit::fixtures::path(&root, l)).unwrap()));
     }
     v
 }

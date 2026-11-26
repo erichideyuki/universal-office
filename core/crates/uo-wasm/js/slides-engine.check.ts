@@ -4,7 +4,7 @@
 import type * as Declared from '@universal-office/slides-engine';
 import * as Real from './slides-engine.ts';
 
-export const functions: Pick<typeof Declared, 'loadSlidesModule' | 'slidesModuleLoaded' | 'slidesHandles' | 'slidesLiveBytes' | 'slidesMemoryBytes' | 'PENDING' | 'currentSlidesModule'> = Real;
+export const functions: Pick<typeof Declared, 'loadSlidesModule' | 'slidesModuleLoaded' | 'slidesHandles' | 'slidesLiveBytes' | 'slidesMemoryBytes' | 'PENDING' | 'currentSlidesModule' | 'paintTransition'> = Real;
 export const slidesError: Declared.SlidesError = new Real.SlidesError(3, 'x');
 export const types = {
   module: null as unknown as Real.SlidesModule satisfies Declared.SlidesModule,

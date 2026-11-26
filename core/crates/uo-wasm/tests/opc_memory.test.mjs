@@ -22,8 +22,8 @@ const ITERATIONS = Number(process.env.UO_OPC_SOAK ?? 1000);
 const EVERY = 50;
 
 const files = [
-  ['write/packages/docx-layout/test/oracle/justify4/sw-16-8.docx', 0],
-  ['write/packages/docx-layout/test/oracle/emwidth/ew-emb.docx', 0],
+  ['core/tests/fixtures/word-layout-oracle/justify4/sw-16-8.docx', 0],
+  ['core/tests/fixtures/word-layout-oracle/emwidth/ew-emb.docx', 0],
   ['sheet/samples/showcase.xlsx', 1],
   ['slides/samples/stress-media.pptx', 2],
   ['slides/samples/legacy/lo-reference.ppt', 3],

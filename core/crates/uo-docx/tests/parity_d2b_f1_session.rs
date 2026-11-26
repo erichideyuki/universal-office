@@ -163,7 +163,7 @@ fn d2b_f1_session_matches_the_element() {
     let mut sh;
     for rec in cap.records().iter().filter(|r| r.key.ends_with("#0")) {
         let rel = rec.key.trim_end_matches("#0");
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         // `UO_D2A_SIG=canon`: the canonical signatures of G23 (the U6 count); default `Ts` (D2a-U6)
         let sig_mode = if std::env::var("UO_D2A_SIG").is_ok_and(|v| v == "canon") { SigMode::Canonical } else { SigMode::Ts };
         let mut s = Session::open(

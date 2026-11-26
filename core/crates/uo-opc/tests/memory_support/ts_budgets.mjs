@@ -83,8 +83,8 @@ function edit(pkg, main) {
 const setup = {
   'giant-open-read-parse': () => ({ input: file('sheet/samples/giant-1m.xlsx') }),
   'giant-save-untouched': () => ({ pkg: XlsxPackage.load(file('sheet/samples/giant-1m.xlsx')) }),
-  'docx-open-read-parse': () => ({ input: file('write/packages/docx-layout/test/oracle/justify4/sw-16-8.docx') }),
-  'docx-edit-save': () => ({ pkg: DocxPackage.load(file('write/packages/docx-layout/test/oracle/justify4/sw-16-8.docx')) }),
+  'docx-open-read-parse': () => ({ input: file('core/tests/fixtures/word-layout-oracle/justify4/sw-16-8.docx') }),
+  'docx-edit-save': () => ({ pkg: DocxPackage.load(file('core/tests/fixtures/word-layout-oracle/justify4/sw-16-8.docx')) }),
   'deck-open-parse': () => ({ input: deck() }),
   'deck-edit-save': () => ({ pkg: PptxPackage.load(deck()) }),
 };

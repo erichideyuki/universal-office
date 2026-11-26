@@ -24,7 +24,7 @@ public class LayoutParityTests
     internal static readonly Lazy<string> RepoRoot = new(() =>
         new DirectoryInfo(Fixtures.Dir).Parent!.Parent!.Parent!.FullName);
 
-    internal static string OracleDir => Path.Combine(RepoRoot.Value, "write", "packages", "docx-layout", "test", "oracle");
+    internal static string OracleDir => Path.Combine(RepoRoot.Value, "core", "tests", "fixtures", "word-layout-oracle");
     private static string ExpectedDir => Path.Combine(Fixtures.Dir, "expected", "layout");
 
     /// <summary>Casos "grupo/caso" em ordem ordinal (a mesma do gerador JS).</summary>

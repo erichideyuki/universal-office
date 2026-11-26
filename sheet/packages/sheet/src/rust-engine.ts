@@ -1,5 +1,12 @@
-import { openSheetWorkbook, convertXls, exportWorkbook, isCompoundFile, type LoadSheetOptions, type SheetBook, type SheetExportOptions } from '@universal-office/sheet-engine';
+import {
+  openSheetWorkbook, convertXls, exportWorkbook, isCompoundFile, currentFormatter, loadFormatter,
+  type LoadSheetOptions, type SheetBook, type SheetExportOptions,
+} from '@universal-office/sheet-engine';
 import { loadSheetEditorModule, currentSheetEditorModule, type LoadSheetEditorOptions, type SheetEditBook } from '@universal-office/sheet-editor-engine';
+import { registerRustFormatter } from './format-numeric.js';
+
+// `formatNumeric` answers from the sheet module on the page from now on (S2)
+registerRustFormatter(currentFormatter);
 
 /**
  * `engine="rust"` of `<universal-sheet>` (read path: open, scroll, zoom, sheet tabs, selection display, frozen panes): the side of
@@ -57,6 +64,11 @@ export async function preloadSheetEditor(source: LoadSheetEditorOptions | undefi
 /** The workbook in the editor module (`locale` = the `formula-locale`), or null while the module is not instantiated. */
 export function openSheetEditor(bytes: Uint8Array, locale: string): SheetEditBook | null {
   return currentSheetEditorModule()?.open(bytes, { locale, seed: (Math.random() * 0xffffffff) >>> 0 || 1 }) ?? null;
+}
+
+/** Loads the viewer module (when no sheet module is on the page) for `formatNumeric`. */
+export function loadNumericFormatter(source: LoadSheetOptions | undefined): Promise<void> {
+  return loadFormatter(withDefaults(source));
 }
 
 // ───────────────────────── exporters ─────────────────────────

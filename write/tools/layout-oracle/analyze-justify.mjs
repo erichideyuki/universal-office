@@ -10,7 +10,7 @@ const AVAIL = (11906 - 1701 * 2) / 20;
 const rows = [];
 for (const font of ['Arial', 'Calibri', 'Times New Roman', 'Aptos', 'Verdana']) {
   for (const kind of ['just', 'left']) {
-    const word = JSON.parse(readFileSync(join(here, '..', '..', 'packages', 'docx-layout', 'test', 'oracle', 'justify', `${kind}-${font.toLowerCase().replace(/\s+/g, '-')}.word.json`), 'utf8'));
+    const word = JSON.parse(readFileSync(join(here, '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', 'justify', `${kind}-${font.toLowerCase().replace(/\s+/g, '-')}.word.json`), 'utf8'));
     const face = prov.face(font, false, false);
     const u = face.font.metrics.unitsPerEm;
     const lines = word.pages.flatMap((pg) => pg.lines);

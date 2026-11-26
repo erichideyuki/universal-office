@@ -476,8 +476,8 @@ fn editing_api_matches_csharp() {
         if filter.as_deref().is_some_and(|f| !SCRIPTS.iter().any(|s| format!("{file}|{s}").contains(f))) {
             continue;
         }
-        let bytes = std::fs::read(root.join(file)).unwrap();
-        let next = std::fs::read(root.join(&list[(i + 1) % list.len()])).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, file)).unwrap();
+        let next = std::fs::read(uo_testkit::fixtures::path(&root, &list[(i + 1) % list.len()])).unwrap();
         for &script in SCRIPTS {
             let key = format!("{file}|{script}");
             if cap.record(&key).is_none() {

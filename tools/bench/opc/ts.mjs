@@ -38,10 +38,10 @@ const charts = await importFrom(root, 'shared/charts/dist/xml.js');
 const fflate = await importFrom(root, 'sheet/node_modules/fflate/esm/index.mjs');
 
 const file = (rel) => new Uint8Array(readFileSync(join(repo, rel)));
-const ORACLE = 'write/packages/docx-layout/test/oracle';
+const ORACLE = 'core/tests/fixtures/word-layout-oracle';
 const GIANT = 'sheet/samples/giant-1m.xlsx';
 const GIANT_SHEET = 'xl/worksheets/sheet1.xml';
-const DOCX = 'write/packages/docx-layout/test/oracle/justify4/sw-16-8.docx';
+const DOCX = 'core/tests/fixtures/word-layout-oracle/justify4/sw-16-8.docx';
 const XML_EXT = ['.xml', '.rels', '.vml', '.xaml', '.fdseq', '.fdoc', '.fpage'];
 // uo_opc::limits::is_xml_like
 const isXmlLike = (name) => {

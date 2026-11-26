@@ -405,7 +405,7 @@ fn run(shard: u32, shards: u32) {
         let mut containers: Vec<String> = cap.records().iter().filter(|r| !r.key.contains('#')).map(|r| r.key.clone()).collect();
         containers.sort();
         for rel in containers {
-            let bytes = std::fs::read(root.join(&rel)).unwrap();
+            let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
             let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default()).unwrap();
             let mut ordinal = 0u32;
             for name in pkg.part_names().filter(|n| n.strip_prefix("word/").is_some_and(|r| !r.contains('/') && r.ends_with(".xml"))) {

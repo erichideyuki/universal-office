@@ -80,7 +80,10 @@ jobs:
             ../write/packages/editor/src/write-session-completion.d.ts ../write/packages/editor/src/write-session-format.d.ts \
             crates/uo-wasm/js/session-completion.d.ts crates/uo-wasm/js/session-format.d.ts \
             crates/uo-wasm/js/slides-editor-engine.ts crates/uo-wasm/js/slides-editor-engine.check.ts \
-            ../slides/packages/slides/src/slides-editor-engine.d.ts
+            ../slides/packages/slides/src/slides-editor-engine.d.ts \
+            crates/uo-wasm/js/slides-light.ts crates/uo-wasm/js/slides-transition.ts \
+            crates/uo-wasm/js/slides-export-engine.ts crates/uo-wasm/js/slides-export-engine.check.ts \
+            ../slides/packages/slides/src/slides-export-engine.d.ts
       # the Slides painter and the draw-op recorder (R-S3/R-S4) against hand-built display lists
       - run: node --test crates/uo-pptx/js/selftest-drawops.mjs
       # C-6: the chart facets of charts-c1a that paint a picture tile, emitted into a Slides list by the Rust engine and painted by the TS

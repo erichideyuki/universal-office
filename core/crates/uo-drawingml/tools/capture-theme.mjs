@@ -1,6 +1,6 @@
 // Differential capture of the theme reader (uo-docx plan G12, uo-drawingml `theme`): the frozen
 // TS `readTheme` (docx-core ooxml/parts.ts) over the `word/theme/theme1.xml` of every docx of
-// the oracle corpus (write/packages/docx-layout/test/oracle), deduplicated by the SHA-256 of the
+// the oracle corpus (core/tests/fixtures/word-layout-oracle), deduplicated by the SHA-256 of the
 // part text; written to tests/captures/theme.capture as `sha256 \t JSON.stringify(theme minus
 // the shape-style lists)` (fillStyles/bgFillStyles/effectStyles are Word `readSpPr` output,
 // compared by uo-docx R2). The Rust test `theme_parity` maps the as-written view with the Word
@@ -11,14 +11,14 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { importFrom, tsRoot, walk, platform, Rng } from '../../uo-testkit/js/testkit.mjs';
+import { fixtureDir, importFrom, tsRoot, walk, platform, Rng } from '../../uo-testkit/js/testkit.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = tsRoot();
 const { DocxPackage } = await importFrom(root, 'write/packages/docx-core/dist/package.js');
 const { readTheme } = await importFrom(root, 'write/packages/docx-core/dist/ooxml/parts.js');
 
-const corpus = join(here, '..', '..', '..', '..', 'write', 'packages', 'docx-layout', 'test', 'oracle');
+const corpus = fixtureDir(join(here, '..', '..', '..', '..'), 'write/packages/docx-layout/test/oracle');
 const seen = new Map();
 for (const f of walk(corpus, (p) => p.endsWith('.docx'))) {
   let text;

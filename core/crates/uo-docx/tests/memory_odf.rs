@@ -266,7 +266,7 @@ fn m2_d5_soak_flat() {
     let mut pkgs: Vec<(String, Package)> = Vec::new();
     for (rel, _, _) in corpus_docs(40, 200_000).into_iter().step_by(2) {
         let root = uo_testkit::repo_root(env!("CARGO_MANIFEST_DIR"));
-        if let Some(p) = d5_support::open_file(&root.join(&rel)) {
+        if let Some(p) = d5_support::open_file(&uo_testkit::fixtures::path(&root, &rel)) {
             pkgs.push((rel, p));
         }
     }

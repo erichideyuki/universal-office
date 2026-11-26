@@ -369,9 +369,9 @@ pub fn quirk_corpus() -> Vec<(String, Vec<u8>)> {
     // embedded compound files (OLE objects): real .doc files and seeded mutations of them in the
     // header, FAT and directory sectors, read by the three CFB readers
     let docs: [&[u8]; 3] = [
-        include_bytes!("../../../../../write/packages/docx-core/test/fixtures/doc/tabelas.doc"),
-        include_bytes!("../../../../../write/packages/docx-core/test/fixtures/doc/notas-campos.doc"),
-        include_bytes!("../../../../../write/packages/docx-core/test/fixtures/doc/imagens.doc"),
+        include_bytes!("../../../../tests/fixtures/docx/doc/tabelas.doc"),
+        include_bytes!("../../../../tests/fixtures/docx/doc/notas-campos.doc"),
+        include_bytes!("../../../../tests/fixtures/docx/doc/imagens.doc"),
     ];
     let mut crng = Rng::new(0x0c0f_be11);
     let mut p = base.clone();

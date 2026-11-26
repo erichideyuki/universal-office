@@ -7,6 +7,8 @@
 //   [UO_SE_DECKS=<n of b1a decks, default 24>] [UO_SE_B6A=<n of b6a decks, default 8>] [UO_SE_STEPS=<steps per script, default 40>]
 //   [UO_SE_LIMIT=<first n decks only>] [UO_SE_SOAK=300] node crates/uo-wasm/tests/browser/slides_edit_switch.mjs [--mode all|phase0|parity|memory|faults]
 //
+// The TS side is the FROZEN editor (`UO_TS_ROOT`, default ts-ref-092: its `<universal-slides>` with its own packages, defined as
+// `universal-slides-ts`; support/slides-frozen.mjs); `UO_SE_TS=repo` compares with this repository's element on engine="ts" instead.
 // The page is the real thing: the editor's `src/index.ts`, the viewer's source and both engine JS sides bundled by the frozen esbuild
 // (splitting, the alias table of tools/build-pkg.mjs: `@universal-office/slides-engine`, `@universal-office/slides-editor-engine`),
 // served with `chunks/uo-slides-editor.wasm` and `chunks/uo-slides-ppt.wasm` at the DEFAULT URLs, the open fonts and the decks.
@@ -17,14 +19,24 @@
 //           format of the selection, notes, the font option), the pixels of the current slide (`renderSlideToCanvas`, 960 px) and of
 //           the main canvas; every 8 steps and at the end the bytes `savePptx()` writes (read back part by part); tolerance 0
 //   memory  300 edit/undo steps on the Rust element: the module's live bytes and the wasm buffer flat; handles and sessions 0 after removal
-//   faults  a trap of the instance mid-session (the element keeps editing on the TS engine from the same package), a DOM move then undo
-//           (the session and its history survive), the engine attribute switched with the document open
+//   faults  a trap of the instance mid-session (since "Slides without the TS model": `us-engine-error`, no TS model is built and the
+//           presentation is gone; the next load opens on a fresh module), a DOM move then undo (the session and its history survive),
+//           the engine attribute switched with the document open (the package moves to the other engine)
+//   guard   "Slides without the TS model": the page bundle reaches slides-core, shared/charts and shared/drawingml only through
+//           COUNTING SHIMS (support/slides-guard.mjs); the parity scripts run with BOTH elements on engine="rust" (with the bars,
+//           `topbar bottombar`, mounted) over every UO_SE_GUARD-th deck (default 3), plus newPresentation, findText, previewSlide and
+//           the save with fonts, with the counters on: any use of an engine export by the Rust path fails the run; a self-check shows
+//           the shims see a TS element's uses.
+// The Rust element keeps NO copy of the package (the answers carry only the names of the changed parts): its package facet is read
+// from the session's own save (`rx.save()`, read back part by part; the zip keeps the store order).
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { guardAliases } from './support/slides-guard.mjs';
+import { buildFrozen } from './support/slides-frozen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const core = resolve(here, '../../../..');
@@ -72,14 +84,20 @@ const INTERNAL = {
 const alias = Object.fromEntries(Object.entries(INTERNAL).map(([n, f]) => [n, join(repo, f)]));
 alias['@universal-office/slides-engine'] = join(repo, 'core/crates/uo-wasm/js/slides-engine.ts');
 alias['@universal-office/slides-editor-engine'] = join(repo, 'core/crates/uo-wasm/js/slides-editor-engine.ts');
+alias['@universal-office/slides-export-engine'] = join(repo, 'core/crates/uo-wasm/js/slides-export-engine.ts');
 const esbuildPath = join(root, 'write/node_modules/esbuild/lib/main.js');
 const esbuild = createRequire(join(root, 'write/package.json'))(existsSync(esbuildPath) ? esbuildPath : 'esbuild');
+// guard: the engine packages through the counting shims
+if (MODE === 'guard') Object.assign(alias, await guardAliases(esbuild, { repo, outDir, alias, nodePaths: [join(root, 'write/node_modules'), join(root, 'slides/node_modules'), join(root, 'sheet/node_modules')] }));
 const built = await esbuild.build({
   entryPoints: { entry: join(outDir, 'entry.mjs'), stats: join(outDir, 'stats.mjs') },
   outdir: out, bundle: true, format: 'esm', platform: 'browser', target: 'es2022', splitting: true, chunkNames: 'chunks/[name]-[hash]',
   minify: true, legalComments: 'none', alias, absWorkingDir: repo, external: ['pdfjs-dist', 'pdfjs-dist/*'],
   nodePaths: [join(root, 'write/node_modules'), join(root, 'slides/node_modules'), join(root, 'sheet/node_modules')], logLevel: 'warning', metafile: true,
 });
+// the TS side: the frozen editor (UO_SE_TS=repo: this repository's element on engine="ts")
+const FROZEN_TS = (process.env.UO_SE_TS ?? 'frozen') === 'frozen';
+if (FROZEN_TS) await buildFrozen(esbuild, { root, outDir, out });
 copyFileSync(wasmPath, join(out, 'chunks', 'uo-slides-editor.wasm'));
 if (existsSync(pptPath)) copyFileSync(pptPath, join(out, 'chunks', 'uo-slides-ppt.wasm'));
 
@@ -90,7 +108,7 @@ const staticSet = closure(entryOut);
 const staticInputs = [...staticSet].flatMap((o) => Object.keys(outs[o].inputs)).map((f) => fwd(resolve(repo, f)));
 const leaked = staticInputs.filter((f) => /core\/crates\/uo-wasm\/js\/|\/rust-editor\.ts$|\/rust-engine\.ts$/.test(f));
 const kb = (n) => (n / 1024).toFixed(0);
-console.log(`bundle: entry static closure ${staticSet.size} output(s) ${kb([...staticSet].reduce((n, o) => n + outs[o].bytes, 0))} KB; uo-slides-editor.wasm ${kb(readFileSync(wasmPath).length)} KB`);
+console.log(`bundle: entry static closure ${staticSet.size} output(s) ${kb([...staticSet].reduce((n, o) => n + outs[o].bytes, 0))} KB; uo-slides-editor.wasm ${kb(readFileSync(wasmPath).length)} KB; TS side: ${FROZEN_TS ? `the frozen editor of ${root}` : 'this repository (engine="ts")'}`);
 let failures = 0;
 const fail = (m) => { failures++; console.log(`FAIL ${m}`); };
 if (leaked.length) fail(`the entry's static closure holds the engines' code: ${leaked.map((f) => f.replace(`${fwd(repo)}/`, '')).join(', ')}`);
@@ -109,7 +127,7 @@ const server = createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   requests.push(url);
   const send = (file) => res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
-  if (url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">import * as e from "/out/entry.js"; window.__e = e; window.__ready = true;</script></body>');
+  if (url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">import * as e from "/out/entry.js"; window.__e = e; ' + (FROZEN_TS ? 'window.__f = await import("/out/frozen.js"); ' : '') + 'window.__ready = true;</script></body>');
   if (url === '/img.png') return res.writeHead(200, { 'content-type': 'image/png' }).end(PNG);
   if (url.startsWith('/out/')) { const f = join(out, url.slice(5)); return f.startsWith(out) && existsSync(f) ? send(f) : res.writeHead(404).end(); }
   if (url.startsWith('/fonts/')) {
@@ -150,17 +168,22 @@ const driverFn = () => {
   const El = window.__e.UniversalSlidesElement;
   const Pkg = window.__e.PptxPackage;
   const fnv = (u8) => { let h = 0x811c9dc5; for (let i = 0; i < u8.length; i++) h = Math.imul(h ^ u8[i], 0x01000193); return (h >>> 0).toString(16); };
+  /** 'ts': the TS side (the frozen editor, or this repository's on engine="ts" with UO_SE_TS=repo); 'repo': this repository's
+   *  element without the attribute (phase 0, the guard's self-check); 'rust': this repository's element on engine="rust" */
   const mk = (engine) => {
-    const el = new El();
+    const Ts = window.__f?.TsSlides;
+    const el = engine === 'ts' && Ts && !window.__seGuard ? new Ts() : new El();
     el.setAttribute('fonts', '/fonts');
-    if (engine === 'rust') el.setAttribute('engine', 'rust');
+    // guard: both elements of a session on the Rust engine, with the bars (everything the page does is the Rust path)
+    if (engine === 'rust' || window.__seGuard) el.setAttribute('engine', 'rust');
+    if (window.__seGuard) { el.setAttribute('topbar', ''); el.setAttribute('bottombar', ''); }
     el.style.cssText = 'display:block;width:960px;height:600px;position:absolute;left:0;top:0';
     document.body.appendChild(el);
     return el;
   };
   const settle = async (el, wait = 4000) => {
     await el.fontsReady();
-    await el.rustReady();
+    await el.rustReady?.();
     const t0 = performance.now();
     while (performance.now() - t0 < wait && [...el.imageCache.values()].some((e) => !e.ready)) await sleep(20);
     await sleep(30);
@@ -176,7 +199,8 @@ const driverFn = () => {
   };
   const render = (el, i) => { const cv = document.createElement('canvas'); el.renderSlideToCanvas(i, cv, 960); return pixels(cv); };
   /** the element's package: names in order and a digest of each part */
-  const pkgFacet = (el) => { const p = el.pkg; if (!p) return '-'; return [...p.partNames()].map((n) => `${n}=${fnv(p.getPart(n))}`).join('|'); };
+  const pkgOf = (el) => { if (el.pkg) return el.pkg; if (!el.rx) return null; try { return Pkg.load(el.rx.save()); } catch { return null; } };
+  const pkgFacet = (el) => { const p = pkgOf(el); if (!p) return '-'; return [...p.partNames()].map((n) => `${n}=${fnv(p.getPart(n))}`).join('|'); };
   const savedFacet = (bytes) => { const p = Pkg.load(bytes); return [...p.partNames()].map((n) => `${n}=${fnv(p.getPart(n))}`).join('|'); };
   const state = (el) => {
     const i = el.getCurrentSlide ? el.getCurrentSlide() : el.index;
@@ -185,6 +209,31 @@ const driverFn = () => {
       i, n: el.getSlideCount(), sel, u: el.canUndo(), r: el.canRedo(), d: el.isDirty(), info: el.getShapeInfo(), fmt: el.getTextFormat(),
       notes: el.getSlideNotes(i), emb: el.getFontEmbedding(), tr: el.getSlideTransition(i), hid: el.isSlideHidden(i), bg: el.getSlideBackgroundColor(i),
       props: el.getProperties(), show: el.getShowSettings(), editing: el.getEditingShape(),
+      // the read queries the Rust element answers from its session since "Slides without the TS model"
+      lay: el.getSlideLayout(i), layouts: el.getLayouts(), anims: el.getSlideAnimations(i), link: el.getLink(),
+      find: el.findText('e'), findCase: el.findText('Line', { matchCase: true }), notesOk: el.canEditNotes(i), size: el.getSlideSize(),
+    });
+  };
+  /**
+   * The editing read model of slide `i` (every field `ed-model.ts` declares, presence normalized as the element reads it): the TS
+   * element's `Slide` against the Rust element's slide read from its session (`slideAt`, the `slide` query). Hit tests, selection,
+   * handles, the prompts and the overlay read nothing else.
+   */
+  const edView = (el, i) => {
+    const s = el.slideAt ? el.slideAt(i) : el.slides[i];
+    if (!s) return null;
+    const tm = s.timing ?? { hidden: false, steps: [] };
+    const tr = tm.transition;
+    const body = (b) => (b ? [b.anchor ?? null, b.fontScale ?? null, b.paragraphs.map((p) => [p.align ?? null, p.endSz ?? null, !!p.bullet, p.bulletAutoNum ?? null,
+      p.runs.map((r) => [r.text, !!r.bold, !!r.italic, !!r.underline, !!r.strike, r.sz ?? null, r.font ?? null, r.color ?? null, r.hyperlink ?? null])])] : null);
+    return JSON.stringify({
+      bg: s.bg?.type === 'solid' && s.bg.color ? s.bg.color : null,
+      h: !!tm.hidden,
+      tr: tr ? [tr.type, tr.attrs?.dir ?? null, tr.durMs, tr.advTmMs ?? null, !!tr.advClick] : null,
+      st: tm.steps.map((st) => [!!st.auto, st.effects.map((e) => [e.nodeType ?? null, e.presetClass, e.presetId, String(e.durMs), e.startMs, e.target?.spid ?? null])]),
+      sh: s.shapes.map((x) => [x.id, x.name, !!x.inherited, !!x.isTextBox, !!x.media, !!x.image, !!x.table, !!x.chartXml, x.phType ?? null, x.phIdx ?? null,
+        x.geom ?? null, x.dgmId ?? null, x.dgmTextOf ?? null, x.groupIds?.length ? x.groupIds : null,
+        x.xfrm ? [x.xfrm.x, x.xfrm.y, x.xfrm.cx, x.xfrm.cy, x.xfrm.rot ?? null] : null, body(x.txBody)]),
     });
   };
   // xorshift32 (the scripts are the same for both elements: generated from the TS element's state)
@@ -197,7 +246,7 @@ const driverFn = () => {
   /** one step for both elements: returns the description of the step */
   const step = async (ts, rs, r, clip) => {
     const n = ts.getSlideCount();
-    const shapes = (el) => (el.slides[el.index]?.shapes ?? []).map((s, k) => ({ s, k })).filter(({ s }) => !s.inherited);
+    const shapes = (el) => ((el.slideAt ? el.slideAt(el.index) : el.slides[el.index])?.shapes ?? []).map((s, k) => ({ s, k })).filter(({ s }) => !s.inherited);
     const own = shapes(ts);
     const pickShape = () => (own.length ? r.pick(own).k : null);
     // both elements, each in its own try: a command that throws in one engine must throw in the other too
@@ -274,7 +323,7 @@ const driverFn = () => {
   /** one deck: both elements, `steps` scripted steps, everything compared after each */
   const session = async (name, seed, steps) => {
     const ts = mk('ts'), rs = mk('rust');
-    const res = { name, engine: 'ts', steps: 0, throwDiff: 0, pkgDiff: 0, stateDiff: 0, pixelDiff: 0, mainDiff: 0, saveDiff: 0, saves: 0, errors: [], first: null };
+    const res = { name, engine: 'ts', steps: 0, throwDiff: 0, pkgDiff: 0, stateDiff: 0, pixelDiff: 0, mainDiff: 0, saveDiff: 0, saves: 0, reads: 0, readDiff: 0, tsModel: 0, errors: [], first: null };
     const errs = [];
     rs.addEventListener('us-engine-error', (e) => errs.push(String(e.detail?.error?.message ?? e.detail?.error)));
     try {
@@ -288,6 +337,7 @@ const driverFn = () => {
       let xs = 1;
       Math.random = () => { xs ^= xs << 13; xs >>>= 0; xs ^= xs >>> 17; xs ^= xs << 5; xs >>>= 0; return xs / 4294967296; };
       rs.rx.setRandomSeed(1);
+      ts.rx?.setRandomSeed(1);
       const r = rng(seed);
       const clip = { ts: null, rs: null };
       const check = async (k, d) => {
@@ -300,7 +350,7 @@ const driverFn = () => {
             const n = res.first.onlyTs[0]?.split('=')[0];
             if (n) {
               const dec = new TextDecoder();
-              const a = dec.decode(ts.pkg.getPart(n) ?? new Uint8Array()), b = dec.decode(rs.pkg.getPart(n) ?? new Uint8Array());
+              const a = dec.decode(pkgOf(ts)?.getPart(n) ?? new Uint8Array()), b = dec.decode(pkgOf(rs)?.getPart(n) ?? new Uint8Array());
               let at = 0;
               while (at < a.length && a[at] === b[at]) at++;
               res.first.at = at;
@@ -311,6 +361,15 @@ const driverFn = () => {
         }
         const sa = state(ts), sb = state(rs);
         if (sa !== sb) { res.stateDiff++; res.first ??= { k, d, what: 'state', sa, sb }; }
+        // the read model of the current slide (every slide after the load); the Rust element has no TS model, ever
+        const nn = ts.getSlideCount();
+        for (const i of k === 0 ? [...Array(nn).keys()] : [Math.min(ts.index, nn - 1)]) {
+          if (i < 0) continue;
+          res.reads++;
+          const va = edView(ts, i), vb = edView(rs, i);
+          if (va !== vb) { res.readDiff++; res.first ??= { k, d, what: `read model of slide ${i}`, va: va?.slice(0, 1500), vb: vb?.slice(0, 1500) }; }
+        }
+        if (rs.pkg !== null || rs.tsModelLoads !== 0) { res.tsModel++; res.first ??= { k, d, what: 'the Rust element built a TS model' }; }
         await settle(ts, 800); await settle(rs, 800);
         const n = ts.getSlideCount();
         if (n) {
@@ -355,7 +414,7 @@ if (MODE === 'all' || MODE === 'phase0') {
   await openPage(); await install();
   const before = requests.length;
   await page.evaluate(async (n) => {
-    const el = window.__d.mk('ts');
+    const el = window.__d.mk('repo');
     el.loadPptx(new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer()));
     await window.__d.settle(el);
     el.insertTextBox('x'); el.undo();
@@ -368,7 +427,7 @@ if (MODE === 'all' || MODE === 'phase0') {
 
 // ── parity ──────────────────────────────────────────────────────────────────────────────────────────
 if (MODE === 'all' || MODE === 'parity') {
-  const totals = { decks: 0, rust: 0, steps: 0, throwDiff: 0, pkgDiff: 0, stateDiff: 0, pixelDiff: 0, mainDiff: 0, saves: 0, saveDiff: 0, errors: 0 };
+  const totals = { decks: 0, rust: 0, steps: 0, throwDiff: 0, pkgDiff: 0, stateDiff: 0, pixelDiff: 0, mainDiff: 0, saves: 0, saveDiff: 0, reads: 0, readDiff: 0, tsModel: 0, errors: 0 };
   const t0 = Date.now();
   for (let k = 0; k < names.length; k++) {
     if (k % 6 === 0) { await openPage(); await install(); }
@@ -376,12 +435,12 @@ if (MODE === 'all' || MODE === 'parity') {
     totals.decks++;
     if (r.engine === 'rust') totals.rust++;
     else fail(`${basename(deckByName.get(names[k]))}: engine ${r.engine} (${r.errors.join('; ')})`);
-    for (const f of ['steps', 'throwDiff', 'pkgDiff', 'stateDiff', 'pixelDiff', 'mainDiff', 'saves', 'saveDiff']) totals[f] += r[f];
-    const bad = r.throwDiff + r.pkgDiff + r.stateDiff + r.pixelDiff + r.mainDiff + r.saveDiff;
-    if (bad) fail(`${basename(deckByName.get(names[k]))}: one-engine throws ${r.throwDiff}, package ${r.pkgDiff}, state ${r.stateDiff}, pixels ${r.pixelDiff}, main ${r.mainDiff}, saves ${r.saveDiff}; first ${JSON.stringify(r.first)}`);
+    for (const f of ['steps', 'throwDiff', 'pkgDiff', 'stateDiff', 'pixelDiff', 'mainDiff', 'saves', 'saveDiff', 'reads', 'readDiff', 'tsModel']) totals[f] += r[f] ?? 0;
+    const bad = r.throwDiff + r.pkgDiff + r.stateDiff + r.pixelDiff + r.mainDiff + r.saveDiff + (r.readDiff ?? 0) + (r.tsModel ?? 0);
+    if (bad) fail(`${basename(deckByName.get(names[k]))}: one-engine throws ${r.throwDiff}, package ${r.pkgDiff}, state ${r.stateDiff}, pixels ${r.pixelDiff}, main ${r.mainDiff}, saves ${r.saveDiff}, read model ${r.readDiff}, TS model ${r.tsModel}; first ${JSON.stringify(r.first)}`);
     if (r.errors.length) { totals.errors += r.errors.length; console.log(`  ${basename(deckByName.get(names[k]))}: ${r.errors.slice(0, 3).join(' | ')}`); }
   }
-  console.log(`parity: ${totals.decks} decks (${totals.rust} on the Rust engine), ${totals.steps} steps; after every step package ${totals.steps + totals.decks - totals.pkgDiff}/${totals.steps + totals.decks} equal, state ${totals.steps + totals.decks - totals.stateDiff}, slide pixels ${totals.steps + totals.decks - totals.pixelDiff}, main canvas ${totals.steps + totals.decks - totals.mainDiff}; saves ${totals.saves - totals.saveDiff}/${totals.saves} equal; ${totals.errors} step errors (both engines threw); ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`parity: ${totals.decks} decks (${totals.rust} on the Rust engine), ${totals.steps} steps; after every step package ${totals.steps + totals.decks - totals.pkgDiff}/${totals.steps + totals.decks} equal, state ${totals.steps + totals.decks - totals.stateDiff}, slide pixels ${totals.steps + totals.decks - totals.pixelDiff}, main canvas ${totals.steps + totals.decks - totals.mainDiff}; saves ${totals.saves - totals.saveDiff}/${totals.saves} equal; read model ${totals.reads - totals.readDiff}/${totals.reads} slides equal; Rust element with a TS model ${totals.tsModel}; ${totals.errors} step errors (both engines threw); ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 
 // ── memory ──────────────────────────────────────────────────────────────────────────────────────────
@@ -425,6 +484,57 @@ if (MODE === 'all' || MODE === 'memory') {
   }
 }
 
+// ── guard ("Slides without the TS model") ─────────────────────────────────────────────────────────────
+if (MODE === 'guard') {
+  const every = Number(process.env.UO_SE_GUARD ?? 3);
+  const pick = names.filter((_, k) => k % every === 0);
+  const t0 = Date.now();
+  let decks = 0, steps = 0, errors = 0;
+  const used = new Map();
+  for (let k = 0; k < pick.length; k++) {
+    if (k % 6 === 0) { await openPage(); await install(); await page.evaluate(() => { window.__seGuard = true; }); }
+    const r = await page.evaluate(async ({ n, seed, steps }) => {
+      const g = (globalThis.__uoGuard ??= { on: false, calls: new Map() });
+      g.calls.clear(); g.on = true;
+      const out = { errors: [] };
+      try {
+        const s = await window.__d.session(n, seed, steps);
+        out.steps = s.steps; out.errors.push(...s.errors.filter((e) => !/^step \d+:/.test(e)));
+        // what the scripts do not reach: a new presentation, find, the previews, the save with fonts
+        const el = window.__d.mk('rust');
+        el.newPresentation();
+        await window.__d.settle(el);
+        el.addSlide(); el.insertTextBox('find me'); el.findText('me'); el.replaceText('me', 'you');
+        el.previewSlide('transition'); el.stopPlayback(); el.previewSlide('animations'); el.stopPlayback();
+        el.setFontEmbedding({ embed: true }); await el.savePptx();
+        if (el.getEngine() !== 'rust') out.errors.push(`newPresentation on ${el.getEngine()}`);
+        el.remove();
+      } catch (e) { out.errors.push(String(e?.stack ?? e)); }
+      g.on = false;
+      out.used = [...g.calls.entries()];
+      return out;
+    }, { n: pick[k], seed: 1 + k, steps: Math.min(STEPS, 24) });
+    decks++; steps += r.steps ?? 0; errors += r.errors.length;
+    for (const [name, c] of r.used) used.set(name, (used.get(name) ?? 0) + c);
+    if (r.used.length || r.errors.length) console.log(`guard ${basename(deckByName.get(pick[k]))}: ${JSON.stringify(r.used.slice(0, 12))} ${JSON.stringify(r.errors.slice(0, 3)).slice(0, 600)}`);
+  }
+  await openPage(); await install();
+  const self = await page.evaluate(async (n) => {
+    const g = (globalThis.__uoGuard ??= { on: false, calls: new Map() });
+    const el = window.__d.mk('repo');
+    g.calls.clear(); g.on = true;
+    el.loadPptx(new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer()));
+    el.insertTextBox('ts');
+    g.on = false;
+    el.remove();
+    return g.calls.size;
+  }, pick[0]);
+  console.log(`guard: ${decks} decks (both elements on engine="rust", bars mounted), ${steps} scripted steps; engine exports used by the Rust path: ${used.size} (${[...used.keys()].slice(0, 20).join(', ')}); errors ${errors}; self-check: a TS element used ${self} engine exports; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  if (used.size) fail(`guard: the Rust path used ${used.size} engine exports`);
+  if (!self) fail('guard: the shims saw nothing of a TS element (the counters do not work)');
+  if (errors) fail(`guard: ${errors} errors`);
+}
+
 // ── faults ──────────────────────────────────────────────────────────────────────────────────────────
 if (MODE === 'all' || MODE === 'faults') {
   await openPage(); await install();
@@ -455,12 +565,15 @@ if (MODE === 'all' || MODE === 'faults') {
     el.setAttribute('engine', 'rust');
     await d.settle(el);
     out.toRust = el.getEngine() === 'rust' && d.pkgFacet(el) === pkgA;
-    // 3. a trap mid-session: the element drops the module and keeps editing on the TS engine from the same package
+    // 3. a trap mid-session: the element drops the session (`us-engine-error`) and builds no TS model; the next load opens on a
+    // fresh module
     const errs = [];
     el.addEventListener('us-engine-error', (e) => errs.push(String(e.detail?.error?.message ?? e.detail?.error)));
     try { stats.__trapForTest(); } catch { /* the trap */ }
-    const pkgB = d.pkgFacet(el);
-    try { el.insertTextBox('after the trap'); out.afterTrap = d.pkgFacet(el) !== pkgB && el.getEngine() === 'ts'; } catch (e) { out.afterTrap = `threw ${e.message}`; }
+    try { el.isDirty(); el.canUndo(); el.getShapeInfo(); el.paint(); out.afterTrap = el.getEngine() !== 'rust' && el.pkg === null && el.tsModelLoads === 0; } catch (e) { out.afterTrap = `threw ${e.message}`; }
+    el.loadPptx(bytes);
+    await d.settle(el);
+    out.reopened = el.getEngine() === 'rust' && el.getSlideCount() > 0;
     out.trapEvent = errs.length > 0;
     el.remove();
     return out;
@@ -468,7 +581,7 @@ if (MODE === 'all' || MODE === 'faults') {
   console.log(`faults: ${JSON.stringify(r)}`);
   if (r.moveEngine !== 'rust' || !r.moveCanUndo || !r.moveUndone) fail('faults: the session or its history did not survive a DOM move');
   if (!r.toTs || !r.toRust) fail('faults: the engine switch lost the package');
-  if (r.afterTrap !== true || !r.trapEvent) fail(`faults: after a trap ${r.afterTrap} (event ${r.trapEvent})`);
+  if (r.afterTrap !== true || !r.trapEvent || !r.reopened) fail(`faults: after a trap ${r.afterTrap} (event ${r.trapEvent}, reopened ${r.reopened})`);
 }
 
 await browser.close();

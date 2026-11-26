@@ -19,8 +19,9 @@ export const repoDir = resolve(coreDir, '..');
 export const capturesDir = join(crateDir, 'tests', 'captures');
 /** big local runs (gitignored) */
 export const bigDir = join(coreDir, 'target', 'sheet-cap');
-/** the oracle bank, read from this worktree (the same files as the frozen checkout; the capture stamps their digest) */
-export const oracleDir = join(repoDir, 'sheet', 'packages', 'calc', 'test', 'oracle');
+/** the oracle bank, read from this worktree (core/tests/fixtures/calc-oracle: the same files as the frozen checkout's
+ *  sheet/packages/calc/test/oracle; the capture stamps their digest) */
+export const oracleDir = join(repoDir, 'core', 'tests', 'fixtures', 'calc-oracle');
 
 export const DEFAULT_TS_ROOT = 'D:/Projects/OfficeNext/.claude/worktrees/ts-ref-092';
 /** "now" of every calc capture: 45658.5 = 2025-01-01 12:00 (the default of the TS testing.ts mock). */

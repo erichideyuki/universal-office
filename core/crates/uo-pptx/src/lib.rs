@@ -30,6 +30,8 @@ pub mod deck;
 pub mod edit;
 pub mod emit;
 pub mod error;
+#[cfg(feature = "export")]
+pub mod export;
 pub mod fonts;
 pub mod limits;
 pub mod links;

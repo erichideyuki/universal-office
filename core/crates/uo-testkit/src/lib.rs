@@ -12,6 +12,7 @@
 //! - [`capture`]: the capture file format (one line per input, `facet=value` fields), its
 //!   reader and [`capture::Replay`], the exact comparator that reports mismatches, accepted
 //!   differences (named decisions, never tolerances) and capture records never replayed.
+//! - [`fixtures`]: the committed fixture trees of `core/tests/fixtures/` and the capture keys that name their files.
 //! - [`generate`]: seeded generators for differential corpora (the PRNG of the JS generators and a
 //!   raw zip builder for archives no real writer produces).
 //! - [`zipdir`]: an independent, strict listing of a zip central directory, to check what a
@@ -25,6 +26,7 @@
 //! This crate has no dependencies, and in particular never depends on the crates it verifies.
 
 pub mod capture;
+pub mod fixtures;
 pub mod generate;
 pub mod sha256;
 pub mod stream;

@@ -96,7 +96,7 @@ fn font_usage_matches_the_element() {
     let mut not_opened: Vec<String> = Vec::new();
     for rec in cap.records().iter().filter(|r| r.key.ends_with("#0")) {
         let rel = rec.key.trim_end_matches("#0");
-        let mut s = open(std::fs::read(root.join(rel)).unwrap()).unwrap();
+        let mut s = open(std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap()).unwrap();
         let check = |replay: &mut Replay<'_>, k: u32, s: &Session| {
             let key = format!("{rel}#{k}");
             let (fu, n) = facets(s);

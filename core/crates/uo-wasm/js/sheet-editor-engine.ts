@@ -4,10 +4,8 @@
 // `SheetBook`). Typed for the component by the ambient `sheet/packages/sheet/src/sheet-engine.d.ts`
 // (alias `@universal-office/sheet-editor-engine`). Erasable TypeScript only.
 import { bindSheetEditor, SheetEditError } from './sheet-editor.mjs';
-import { decodeSlidesList, newTables } from './gen/slides.ts';
-import type { Tables } from './gen/slides.ts';
-import { SlidesPainter } from './paint-slides.ts';
-import { instantiateSheetWasm } from './sheet-engine.ts';
+import { instantiateSheetWasm, rememberFormatter, sheetMeasurer, SheetFrames } from './sheet-engine.ts';
+import type { SheetFacts, SheetViewportQuery } from './sheet-engine.ts';
 
 export { SheetEditError };
 
@@ -23,10 +21,8 @@ export interface LoadSheetEditorOptions {
 }
 
 /** What the host (the component) gives the painter and the measurement loop (the viewer's `SheetHost`). */
-export interface SheetHost {
-  fontStack(family: string, bold: boolean, italic: boolean): string;
-  measureContext(): CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
-}
+export type { SheetHost } from './sheet-engine.ts';
+import type { SheetHost } from './sheet-engine.ts';
 
 /** The state of the session after a command (what the shell shows). */
 export interface SheetEditState {
@@ -35,9 +31,9 @@ export interface SheetEditState {
   dirty: boolean; frozen: [number, number]; gridlines: boolean; clip: boolean;
   bar: { formula: string; edit: string; ghost: boolean };
   editing: { col: number; row: number; text: string } | null;
+  /** the row fit waits for the shell's measurements (`settleFit`) */
+  fit: boolean;
 }
-
-interface FontDesc { sizePt: number; zoom: number; ppem: number; bold: boolean; italic: boolean; name: string; alt: string | null; metric: string }
 
 type Ue = ReturnType<typeof bindSheetEditor>;
 let current: Ue | null = null;
@@ -53,6 +49,7 @@ export function loadSheetEditorModule(opts: LoadSheetEditorOptions): Promise<She
     // the same instance as the calc viewer's when both come from one URL (SH3: the editor module is the component's calc module)
     const instance = await instantiateSheetWasm(opts.wasm);
     current = bindSheetEditor(instance.exports);
+    rememberFormatter(instance.exports);
     return current;
   })().catch((e) => { loading = null; throw e; });
   return loading.then((u) => new SheetEditorModule(u));
@@ -72,13 +69,25 @@ export class SheetEditorModule {
 
 type Ed = ReturnType<Ue['open']>;
 
-/** One workbook in the editor module: commands, state, save and the painter of its frames. */
+/** One workbook in the editor module: commands, state, save, the painter of its frames (`SheetFrames`, as the viewer's) and the reads
+ * of the element without its TS model (S1/S2, record uo-xlsx.md "Sheet without the TS mirror (as built)"). */
 export class SheetEditBook {
   #e: Ed;
-  #tables: Tables = newTables();
-  #painter: SlidesPainter | null = null;
-  #host: SheetHost | null = null;
-  constructor(e: Ed) { this.#e = e; }
+  #frames: SheetFrames;
+  constructor(e: Ed) {
+    this.#e = e;
+    this.#frames = new SheetFrames({
+      get freed() { return e.freed; },
+      viewport: (q, m, answer) => e.viewport(q, m, answer),
+      region: (sheet, nCols, nRows, m, answer) => e.region(sheet, nCols, nRows, m, answer),
+      media: (i) => e.media(i),
+      setImageSize: (i, w, h) => e.setImageSize(i, w, h),
+      isRecipe: (h) => e.isRecipe(h),
+      bitmap: (h) => e.bitmap(h),
+      fontNames: () => e.fontNames(),
+      setMetrics: (pairs) => e.setMetrics(pairs),
+    });
+  }
   get freed(): boolean { return this.#e.freed; }
   free(): void { this.#e.free(); }
 
@@ -87,49 +96,60 @@ export class SheetEditBook {
     return this.#e.cmd(op, ...args.map((a) => (typeof a === 'boolean' ? (a ? '1' : '0') : a))) as { result: unknown; state: SheetEditState };
   }
 
+  /** A command whose answer may need the session's measurements (`displays`): answered with the host's canvas and asked again. */
+  query(host: SheetHost, op: string, ...args: (string | number | undefined)[]): { result: unknown; state: SheetEditState } {
+    return this.#e.query(sheetMeasurer(host), op, ...args) as { result: unknown; state: SheetEditState };
+  }
+
+  /** The row fit that waited for measurements (`state.fit`): measured with the host's canvas until it settles; the last state. */
+  settleFit(host: SheetHost, state?: SheetEditState): SheetEditState {
+    return this.#e.settleFit(sheetMeasurer(host), state) as SheetEditState;
+  }
+
+  /** The whole-text widths of the autofit of `cols` (`a,b,c`; empty = the selection), measured as the TS `autofitCol` does. */
+  provideAutofit(cols: string, width: (font: { name: string; sizePt: number; bold: boolean; italic: boolean }, text: string) => number): number {
+    return this.#e.provideAutofit(cols, width);
+  }
+
   state(): SheetEditState { return this.#e.state() as SheetEditState; }
   save(): Uint8Array { return this.#e.save(); }
   setAccent(css: string): void { this.#e.setAccent(css); }
-
-  #measurer(host: SheetHost) {
-    const ctx = host.measureContext();
-    const css = (f: FontDesc): string => {
-      const alt = f.alt ? `${f.name}|${f.alt}` : f.name;
-      return `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${f.ppem}px ${host.fontStack(alt, f.bold, f.italic)}`;
-    };
-    const use = (f: FontDesc): void => { const c = css(f); if (ctx.font !== c) ctx.font = c; };
-    return {
-      advance: (f: FontDesc, cp: number): number => { use(f); return Math.round(ctx.measureText(String.fromCodePoint(cp)).width); },
-      width: (f: FontDesc, t: string): number => { use(f); return Math.round(ctx.measureText(t).width); },
-      box: (f: FontDesc): [number, number] | null => {
-        use(f);
-        const m = ctx.measureText('Hg');
-        return [m.fontBoundingBoxAscent ?? NaN, m.fontBoundingBoxDescent ?? NaN];
-      },
-    };
+  /** The drawings and charts with the frozen TS rules (`true`; the parity harnesses) or the Office-measured ones (default). */
+  setTsRules(on: boolean): void { this.#e.setTsRules(on); }
+  /** The font names of the workbook's styles. */
+  fontNames(): string[] { return this.#e.fontNames(); }
+  /** The facts of view `index` (merges, comments, links, list validations, panes, grid lines, the names, the Normal font). */
+  info(index: number): SheetFacts | null {
+    try { return this.cmd('info', index).result as SheetFacts; } catch { return null; }
   }
 
-  /** The viewer's `activate` (the editor activates the sheet of each frame itself). */
-  activate(_index: number, _host: SheetHost): void {}
+  /** The viewer's `activate`: the metric families once (the editor activates the sheet of each frame itself). */
+  activate(_index: number, host: SheetHost): void { this.#frames.ensureMetrics(host); }
 
-  extent(sheet: number, host: SheetHost): { width: number; height: number } | null { return this.#e.extent(sheet, this.#measurer(host)); }
-
-  #painterFor(host: SheetHost): SlidesPainter {
-    if (!this.#painter || this.#host !== host) {
-      this.#host = host;
-      this.#painter = new SlidesPainter({
-        fontStack: (f, b, i) => host.fontStack(f, b, i),
-        media: () => null,
-        bitmap: (index) => { const t = this.#tables.bitmaps[index]; return t ? this.#e.bitmap(t.data) : null; },
-      });
-    }
-    return this.#painter;
+  extent(sheet: number, host: SheetHost): { width: number; height: number } | null {
+    this.#frames.ensureMetrics(host);
+    return this.#e.extent(sheet, sheetMeasurer(host), (reqs: never[]) => this.#frames.answers(reqs, host));
   }
+
+  /** The column and row edges of view `sheet` at `zoom` (`which` 1 = columns, 2 = rows, 0 = both), the extents grown to `minCols` ×
+   * `minRows` (the shell's `recalcGrid` from the painting viewer's grid). */
+  edges(sheet: number, zoom: number, minCols: number, minRows: number, which: number, host: SheetHost): { xs: Float64Array | null; ys: Float64Array | null } | null {
+    this.#frames.ensureMetrics(host);
+    return this.#e.edges(sheet, zoom, minCols, minRows, which, sheetMeasurer(host), (reqs: never[]) => this.#frames.answers(reqs, host));
+  }
+
+  /** `renderRegionToCanvas` of view `sheet`. */
+  region(canvas: HTMLCanvasElement | OffscreenCanvas, sheet: number, nCols: number, nRows: number, host: SheetHost): { w: number; h: number } {
+    this.#frames.ensureMetrics(host);
+    return this.#frames.region(canvas, sheet, nCols, nRows, host);
+  }
+
+  /** Resolves when the pictures asked so far are decoded. */
+  settled(): Promise<void> { return this.#frames.settled(); }
 
   /** Paints one frame of view `q.sheet` on `ctx` (the session's sheet index). */
-  paint(ctx: CanvasRenderingContext2D, q: { sheet: number; width: number; height: number; dpr?: number; scrollX: number; scrollY: number; zoom: number; selection: number[]; capture?: boolean; editing?: [number, number] }, host: SheetHost): void {
-    const bytes = this.#e.viewport(q, this.#measurer(host));
-    const list = decodeSlidesList(bytes, this.#tables);
-    this.#painterFor(host).paint(ctx, list, this.#tables, undefined);
+  paint(ctx: CanvasRenderingContext2D, q: SheetViewportQuery, host: SheetHost): void {
+    this.#frames.ensureMetrics(host);
+    this.#frames.paint(ctx, q, host);
   }
 }

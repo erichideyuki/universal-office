@@ -100,7 +100,7 @@ fn d2b_f9_ops_match_the_ts() {
     let (mut max_steps, mut budget_hits, mut accepted_a1) = (0u64, 0usize, 0usize);
     for rec in cap.records().iter().filter(|r| r.key.ends_with("#st")) {
         let rel = rec.key.trim_end_matches("#st");
-        let bytes = std::fs::read(root.join(rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
         let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
         let doc = read_document(&pkg, &ReadOptions { sources: true, ..ReadOptions::default() }).unwrap();
         let paras = &doc.body.paras;

@@ -14,7 +14,7 @@ configs.forEach(([font, size, head, next, tail], ci) => {
   const nat = W(first), spaces = first.split(' ').length - 1, sp = W(' ');
   const lo = TEXT_W - nat - 0.02 * spaces * sp;
   const steps = Math.ceil((0.42 * spaces * sp) / 4);
-  const word = JSON.parse(readFileSync(join(here, '..', '..', 'packages', 'docx-layout', 'test', 'oracle', 'justify3', `rej-${ci}.word.json`), 'utf8'));
+  const word = JSON.parse(readFileSync(join(here, '..', '..', '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', 'justify3', `rej-${ci}.word.json`), 'utf8'));
   const lines = word.pages.flatMap((p) => p.lines);
   const nextNs = next.replace(/\s/g, '');
   let li = 0, lastFit = null, firstRej = null;

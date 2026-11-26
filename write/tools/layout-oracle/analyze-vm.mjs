@@ -22,7 +22,7 @@ for (const fam of FONTS) {
   const f = new SfntFont(new Uint8Array(reg.bytes));
   const m = f.metrics;
   const u = m.unitsPerEm;
-  const data = JSON.parse(readFileSync(join(writeRoot, 'packages', 'docx-layout', 'test', 'oracle', 'vmetrics', `vm-${fam.toLowerCase().replace(/\s+/g, '-')}.word.json`), 'utf8'));
+  const data = JSON.parse(readFileSync(join(writeRoot, '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', 'vmetrics', `vm-${fam.toLowerCase().replace(/\s+/g, '-')}.word.json`), 'utf8'));
   console.log(`\n${fam}: upem ${u} hhea ${m.ascender}/${m.descender}/${m.lineGap} win ${m.usWinAscent}/${m.usWinDescent} typo ${m.sTypoAscender}/${m.sTypoDescender}/${m.sTypoLineGap}`);
   data.pages.forEach((pg, i) => {
     const s = SIZES[i];

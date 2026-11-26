@@ -222,7 +222,7 @@ fn hostile_packages_never_panic() {
     let root = repo_root(env!("CARGO_MANIFEST_DIR"));
     let list = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/parity/d3/corpus.list")).unwrap();
     for l in list.lines().filter(|l| !l.is_empty() && !l.starts_with('#') && !l.contains("d3/fixtures")).step_by(97) {
-        let b = std::fs::read(root.join(l)).unwrap();
+        let b = std::fs::read(uo_testkit::fixtures::path(&root, l)).unwrap();
         no_panic(l, &b, &base);
         n += 1;
     }

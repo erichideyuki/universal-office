@@ -24,9 +24,9 @@
     <Compile Include="$(HarnessDir)Fixtures.cs" Link="Harness\Fixtures.cs" />
     <Compile Include="$(HarnessDir)Semantics.cs" Link="Harness\Semantics.cs" />
     <Compile Include="$(HarnessDir)Tables.cs" Link="Harness\Tables.cs" />
-    <!-- the fixture builders of the frozen test suite, linked (not copied, not edited) -->
-    <Compile Include="..\..\..\dotnet\tests\UniversalOffice.Tests\Editing\DocxBuilder.cs" Link="Frozen\DocxBuilder.cs" />
-    <Compile Include="..\..\..\dotnet\tests\UniversalOffice.Tests\Editing\SampleTemplate.cs" Link="Frozen\SampleTemplate.cs" />
+    <!-- the fixture builders of the frozen test suite (verbatim copies in core/dotnet/FrozenTests, not edited) -->
+    <Compile Include="..\FrozenTests\Editing\DocxBuilder.cs" Link="Frozen\DocxBuilder.cs" />
+    <Compile Include="..\FrozenTests\Editing\SampleTemplate.cs" Link="Frozen\SampleTemplate.cs" />
   </ItemGroup>
   <Import Project="..\UoNative.targets" />
 </Project>

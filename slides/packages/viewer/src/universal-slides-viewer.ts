@@ -217,10 +217,12 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   // pré-carrega ao conectar; `src` espera por ele) o deck abre SÓ no Rust: sem `PptxPackage`/`readSlide`, `this.pkg` fica null e
   // tudo vem do módulo — layout e lista de desenho (paradas, miniaturas, palco com animações), o modelo de leitura (texto
   // acessível, hiperlinks, imagens a decodificar, mídia, fontes embutidas e famílias, configuração da apresentação), a
-  // apresentação e a reprodução (as máquinas de estado do Rust dão os eventos) e o estado da mídia de cada quadro. O modelo TS
-  // só é montado (`ensureTsModel`, contado em `tsModelLoads`) se o módulo falhar ou o atributo voltar a `ts`. Um `loadPptx` antes
-  // de o módulo carregar (ou um .ppt) abre no TS e o Rust por trás; quando o Rust abre, o modelo TS sai (`dropTsModel`).
-  // Registro: uo-bindings.md "Slides viewer (B7)", "Wave 4".
+  // apresentação e a reprodução (as máquinas de estado do Rust dão os eventos) e o estado da mídia de cada quadro. Com
+  // `engine="rust"` o modelo TS NUNCA é montado: um `loadPptx` antes de o módulo carregar (ou um .ppt, conversor assíncrono)
+  // abre o deck no Rust quando ele chega (o deck anterior fica até lá; `rustReady()`), e um trap do módulo é um evento
+  // (`us-engine-error`) seguido da reabertura do arquivo numa instância nova. O modelo TS só existe com o atributo em `ts`
+  // (e ao voltar para `ts` com um deck aberto). Registro: uo-bindings.md "Slides viewer (B7)", "Wave 4", "Slides without the
+  // TS model (as built)".
   /** a sessão do motor Rust (carregada sob demanda) e o módulo que a define */
   private rust: RustSlides | null = null;
   private rustMod: Promise<typeof import('./rust-engine.js')> | null = null;
@@ -264,8 +266,11 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     return (this.rustMod ??= import('./rust-engine.js').then((m) => { this.rustModLoaded = m; return m; }));
   }
 
+  /** O motor pedido pelo atributo é o Rust (o editor responde pelo próprio atributo). Com ele, nada monta o modelo TS. */
+  protected rustMode(): boolean { return this.engineAttr() === 'rust'; }
+
   /** engine="rust": carrega o código do motor e instancia o .wasm antes de o deck chegar (a abertura fica síncrona, sem o TS). */
-  private preloadRust(): Promise<void> {
+  protected preloadRust(): Promise<void> {
     if (this.engineAttr() !== 'rust') return Promise.resolve();
     return this.loadRustEngine().then((m) => m.preloadSlidesEngine(UniversalSlidesViewerElement.engineSource)).catch(() => {});
   }
@@ -317,6 +322,8 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   /** Monta o modelo TS do arquivo aberto (deck que estava só no Rust: o módulo falhou, ou o atributo voltou a `ts`). */
   protected ensureTsModel(): boolean {
     if (this.pkg) return true;
+    // engine="rust": nunca (a falha do módulo é um evento e uma reabertura no Rust)
+    if (this.rustMode()) return false;
     const bytes = this.fileBytes;
     if (!bytes) return false;
     try {
@@ -338,8 +345,8 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   }
 
   /**
-   * O módulo morreu (um trap) sob um deck aberto só no Rust: o modelo TS assume já (o aviso diz por quê) — antes de qualquer
-   * pergunta de contagem ou tamanho, que sem isso responderia "sem deck".
+   * O módulo morreu (um trap) sob um deck aberto só no Rust: o aviso sai já — antes de qualquer pergunta de contagem ou
+   * tamanho — e o deck reabre no Rust (`engine="rust"`) ou o modelo TS assume (`ts`).
    */
   private healRust(): void {
     if (!this.rust || this.rustAdopted || this.rustDoc() || !this.rust.document) return;
@@ -347,10 +354,42 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     this.ensureTsModel();
   }
 
-  /** O módulo falhou (um trap): o deck segue no TS (montado se preciso) e o aviso sai uma vez. */
+  /** reaberturas automáticas depois de um trap neste deck (uma só: um deck que derruba o módulo sempre não entra em laço) */
+  private healTries = 0;
+
+  /**
+   * O módulo falhou (um trap): o aviso sai uma vez. Com `engine="rust"` o viewer reabre o arquivo numa instância nova (sem o
+   * TS; a sessão de um editor é do editor); com `ts`, o deck segue no TS (montado se preciso).
+   */
   private rustFailed(error: unknown): void {
+    const adopted = this.rustAdopted;
     this.disposeRust();
     this.dispatchEvent(new CustomEvent('us-engine-error', { detail: { engine: 'rust', error } }));
+    if (!adopted && this.rustMode() && this.fileBytes && this.healTries < 1) {
+      this.healTries++;
+      this.openRust(this.fileBytes);
+    }
+  }
+
+  /**
+   * engine="rust" sem o módulo pronto (ou um .ppt): o deck abre no Rust quando o módulo chega, sem o modelo TS no meio; o deck
+   * atual fica até lá. Uma falha (arquivo inválido, o .wasm que não carrega) é o evento `us-engine-error`.
+   */
+  private openRustLater(bytes: Uint8Array): void {
+    const seq = ++this.rustSeq;
+    const load = ++this.loadSeq;
+    this.rustOpening = (async () => {
+      try {
+        const mod = await this.loadRustEngine();
+        const rs = new mod.RustSlides(this.rustHost());
+        try { await rs.open(bytes); } catch (e) { rs.dispose(); throw e; }
+        if (seq !== this.rustSeq || load !== this.loadSeq) { rs.dispose(); return; }
+        this.installDeck(null, bytes, rs);
+      } catch (error) {
+        if (seq !== this.rustSeq) return;
+        this.dispatchEvent(new CustomEvent('us-engine-error', { detail: { engine: 'rust', error } }));
+      }
+    })();
   }
 
   private openRust(bytes: Uint8Array): void {
@@ -394,6 +433,29 @@ export class UniversalSlidesViewerElement extends HTMLElement {
 
   /** A sessão do motor Rust em uso (ou null). */
   protected rustSession(): RustSlides | null { return this.rust; }
+
+  /**
+   * O editor (subclasse) abriu uma apresentação na própria sessão Rust: o viewer a mostra só por ela (sem modelo TS), como um
+   * deck aberto por `loadPptx`; a sessão é do editor (sobrevive a `disconnectedCallback`).
+   */
+  protected installRustDeck(bytes: Uint8Array, rs: RustSlides): void {
+    this.installDeck(null, bytes, rs);
+    this.rustAdopted = true;
+  }
+
+  /**
+   * O editor mudou o pacote na sessão Rust: anotações e imagens são relidas do Rust, o slide atual passa a ser `index` (limitado
+   * aos slides que há) e a tela e as miniaturas repintam.
+   */
+  protected rustDeckChanged(index: number): void {
+    this.notesCache = [];
+    this.anyNotes = null;
+    this.warmAllImages();
+    this.index = Math.max(0, Math.min(index, this.slideCount() - 1));
+    this.resize();
+    this.paint();
+    this.controls?.renderThumbs();
+  }
 
   private disposeRust(): void {
     // os espelhos do palco são do deck que sai: apresentação e reprodução seguem pintando pelo TS
@@ -652,7 +714,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
         let rs: RustSlides | null = null;
         try { rs = this.openRustOnly(this.fileBytes); } catch { rs = null; }
         if (rs) { this.rust = rs; this.rustOpening = Promise.resolve(); this.notesCache = []; }
-        else { if (!this.pkg) this.ensureTsModel(); this.openRust(this.fileBytes); }
+        else this.openRust(this.fileBytes);
       }
     }
     const src = this.getAttribute('src');
@@ -866,10 +928,14 @@ export class UniversalSlidesViewerElement extends HTMLElement {
    * o deck atual fica intacto (tudo é lido antes de trocar o estado).
    */
   loadPptx(bytes: Uint8Array): void {
-    // engine="rust" com o módulo pronto: o deck abre só no Rust (sem o modelo TS); um arquivo que o Rust recusa tenta o TS
-    let rs: RustSlides | null = null;
-    try { rs = this.openRustOnly(bytes); } catch { rs = null; }
-    if (rs) { this.installDeck(null, bytes, rs); return; }
+    if (this.engineAttr() === 'rust') {
+      // engine="rust": o deck abre só no Rust (sem o modelo TS). Com o módulo pronto, já (um arquivo que o Rust recusa LANÇA e
+      // o deck atual fica); antes disso, ou um .ppt (conversor assíncrono), quando ele chega (`rustReady()`)
+      const rs = this.openRustOnly(bytes);
+      if (rs) { this.installDeck(null, bytes, rs); return; }
+      this.openRustLater(bytes);
+      return;
+    }
     const pkg = PptxPackage.load(bytes);
     const pres = readPresentation(pkg);
     const { slides, paths } = readAllSlides(pkg, pres);
@@ -894,6 +960,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     this.notesCache = [];
     this.anyNotes = null;
     this.fileBytes = bytes;
+    this.healTries = 0;
     if (rs) { this.rustSeq++; this.disposeRust(); this.rust = rs; this.rustOpening = Promise.resolve(); }
     else if (this.engineAttr() === 'rust') this.openRust(bytes);
     else { this.rustSeq++; this.disposeRust(); }
@@ -1626,7 +1693,9 @@ export class UniversalSlidesViewerElement extends HTMLElement {
       x: fit.ox * dpr, y: fit.oy * dpr,
       w: z.w * fit.scale * dpr, h: z.h * fit.scale * dpr,
     };
-    paintTransition(ctx, fromCv, to, tr, progress, rect, this.canvas.width, this.canvas.height);
+    // deck só no Rust: o pintor de transições do lado do motor (P5: nada do slides-core no caminho Rust)
+    const paintTr = this.rustOnly() && this.rustModLoaded ? this.rustModLoaded.paintTransition : paintTransition;
+    paintTr(ctx, fromCv, to, tr, progress, rect, this.canvas.width, this.canvas.height);
     ctx.restore();
     if (this.media.mode === 'realtime') this.media.syncRealtime();
   }
