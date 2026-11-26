@@ -866,40 +866,6 @@ pub unsafe extern "C" fn uo_shell_fmt_toc_crop(h: *mut UoWriteSession, id: u32) 
     buf(OK, out.into_bytes())
 }
 
-// ───────────────────────────── File > Compare ─────────────────────────────
-
-/// File > Compare (wave 7, A1, D-A1-3): `diffDocuments(a, b, opts)` of the compare package ported in uo-docx (`compare`,
-/// D5a) over two `.docx` (the session's saved document and the picked one), both consumed; the answer is
-/// `JSON.stringify(diff)` of the TS `DocDiff` (UTF-8, `DocDiff::to_json`). `flags`: bit 0 the Myers algorithm (else
-/// histogram), bit 1 no word refinement. The work is bounded by the default limits of `compare::budget` (the TS has none:
-/// a hostile pair answers a valid, not minimal, script). Status 5 with the reason when a document does not read.
-///
-/// # Safety
-/// The buffers come from `uo_alloc_bytes` (or are empty: `len` 0).
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn uo_shell_fmt_compare(a_ptr: *mut u8, a_len: usize, b_ptr: *mut u8, b_len: usize, flags: u32) -> *mut UoBuf {
-    use uo_docx::compare::{DiffAlgorithm, DocDiffOptions, diff_documents};
-    // SAFETY: the caller guarantees the buffers; both are consumed here.
-    let a = if a_len == 0 { Vec::new() } else { unsafe { take_bytes(a_ptr, a_len) } };
-    // SAFETY: as above.
-    let b = if b_len == 0 { Vec::new() } else { unsafe { take_bytes(b_ptr, b_len) } };
-    // `readFullDocument(DocxPackage.load(bytes))` of the diff element
-    let read = |bytes: &[u8], side: &str| -> Result<Document, String> {
-        let pkg = uo_opc::Package::open(bytes, &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default())
-            .map_err(|e| format!("{side}: {e}"))?;
-        uo_docx::read::read_document(&pkg, &uo_docx::read::ReadOptions::default()).map_err(|e| format!("{side}: {e}"))
-    };
-    let (da, db) = match (read(&a, "a"), read(&b, "b")) {
-        (Ok(da), Ok(db)) => (da, db),
-        (Err(e), _) | (_, Err(e)) => return buf(BAD_ARGUMENT, e.into_bytes()),
-    };
-    let opts = DocDiffOptions {
-        algorithm: if flags & 1 != 0 { DiffAlgorithm::Myers } else { DiffAlgorithm::Histogram },
-        intra_word: flags & 2 == 0,
-    };
-    buf(OK, diff_documents(&da, &db, &opts).to_json().into_bytes())
-}
-
 // ───────────────────────────── XPS (fix round 2) ─────────────────────────────
 
 /// File > Save as XPS (`exportXps()`, universal-write.ts 22640; D-A1-2, fix round 2): the XPS package of layout `l`'s

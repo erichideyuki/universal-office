@@ -48,6 +48,10 @@ pub mod shell_stories;
 pub mod shell_format;
 // wave 7 (A2): lists, paste, tables, objects and the page
 pub mod shell_completion;
+// wave B (W3): the engine math of the bars' galleries, previews and dialogs (record "Write editor chrome without the TS
+// engine (as built)")
+pub mod shell_chrome;
+pub mod shell_table_style;
 pub mod wire;
 
 #[cfg(all(feature = "session-selftest", not(test)))]

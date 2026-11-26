@@ -1,27 +1,37 @@
+// @universal-office/compare 0.10: the comparison of two .docx on the Rust engine (`uo-compare.wasm`, loaded on demand)
+// and the <universal-write-diff> element that shows it. No document model in JS (rust-only plan W5).
 export {
-  diffBlocks,
-  diffDocuments,
-  intraWordMarks,
+  compareDocx,
+  diffDocx,
+  configureCompare,
+  loadCompareModule,
+  CompareError,
   DEFAULT_DOC_DIFF_OPTIONS,
-  type BlockRange,
-  type DocDiff,
-  type DocDiffOptions,
-  type DocDiffStats,
-  type DocEdit,
-  type DocEditKind,
-  type DocIntraEdit,
-  type TableRowEdit,
-} from './diff.js';
-export { myersDiff, type DiffOp, type EqFn } from './myers.js';
-export { histogramDiff } from './histogram.js';
+  type CompareWasmSource,
+  type DocxBytes,
+} from './compare.js';
+export type {
+  BlockRange,
+  DiffBlock,
+  DiffCell,
+  DiffDocument,
+  DiffImage,
+  DiffParagraph,
+  DiffParaProps,
+  DiffRun,
+  DiffRunProps,
+  DiffTable,
+  DiffView,
+  DocDiff,
+  DocDiffOptions,
+  DocDiffStats,
+  DocEdit,
+  DocEditKind,
+  DocIntraEdit,
+  TableRowEdit,
+} from './view.js';
 export {
-  tokenizeBlock,
-  tokenizeBlocks,
-  tokensEqual,
-  bytesEqual,
-  fnv1a,
-  type BlockToken,
-} from './tokens.js';
-export { UniversalWriteDiffElement } from './universal-write-diff.js';
-// leitura do .docx para loadDocuments() (o mesmo modelo que o diff usa)
-export { DocxPackage, readFullDocument, type FullDocument } from '@universal-office/docx-core';
+  UniversalWriteDiffElement,
+  type UniversalWriteDiffLoadOptions,
+  type UniversalWriteDiffViewOptions,
+} from './universal-write-diff.js';

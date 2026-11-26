@@ -18,11 +18,7 @@ export interface BookmarkLoc {
   end: DocPosition;
 }
 
-/** Nome válido na interface do Word: começa com letra, depois letras, dígitos ou
- *  `_`, até 40 caracteres (o Word trunca o resto; `_` no começo é dos ocultos). */
-export function validBookmarkName(name: string): boolean {
-  return name.length > 0 && name.length <= 40 && /^\p{L}[\p{L}\p{N}_]*$/u.test(name);
-}
+export { validBookmarkName } from './shell-rules.js';
 
 /** Oculto (_Ref, _Toc, _GoBack…): só o Word cria; a lista os mostra com a opção. */
 export const isHiddenBookmark = (name: string): boolean => name.startsWith('_');

@@ -4,7 +4,8 @@
 // @universal-office/ui; textos { en, pt, es } (inglês por padrão); medidas em cm,
 // como o Word pt-BR.
 import { dialogTabs, openDialog, pickLabels, type UiLang } from '@universal-office/ui';
-import { FORMULA_FUNCTIONS, type TblPr, type TblpPr, type TcPr, type TextSeparator, type WidthSpec } from '@universal-office/docx-core';
+import type { TblPr, TblpPr, TcPr, TextSeparator, WidthSpec } from '@universal-office/docx-core';
+import { FORMULA_FUNCTIONS } from './shell-pure.js';
 import type { SortRequest, TablePropertiesInput } from './universal-write.js';
 import { bordersShadingDialog } from './chrome-borders.js';
 import { tableStyleDialog } from './chrome-table-style.js';

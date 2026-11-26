@@ -25,8 +25,6 @@ export interface FormatBinding {
   setContinuous(engine: { readonly ptr: number }, kind: number, widthTw?: number, marginTw?: number, tsStrict?: boolean): void;
   tocTemplate(session: WriteSession, env: WriteEnv, id: number, now?: number | Date): WriteLayout;
   tocCrop(session: WriteSession, id: number): { cropLeft: number; marginRight: number } | null;
-  /** File > Compare: the Rust diffDocuments over two .docx (the compare package's DocDiff: { edits, stats }) */
-  compare(a: Uint8Array, b: Uint8Array, opts?: { algorithm?: 'histogram' | 'myers'; intraWord?: boolean }): { edits: unknown[]; stats: { inserted: number; deleted: number; changed: number; formatOnly: number; equal: number } };
   /** File > Save as XPS (fix round 2, D-A1-2): the XPS package of a layout's pages, written in Rust (uo-pdf `xps`) */
   xps(layout: WriteLayout): Uint8Array;
   utf8(s: string): Uint8Array;

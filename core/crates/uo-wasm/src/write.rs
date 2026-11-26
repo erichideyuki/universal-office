@@ -355,6 +355,117 @@ pub unsafe extern "C" fn uo_write_hyphenation_patterns(
     buf(OK, ids.join("\n").into_bytes())
 }
 
+// ─────────────────── the viewer's document queries (wave B, W2) ───────────────────
+//
+// What `<universal-document-viewer engine="rust">` answered from a TS model read on demand (SW-5): `getLinks()`,
+// `getCustomInlines(type?)` and the block of a bookmark (`goToBookmark`, link anchors). The editor answers the same from its
+// session (`uo_shell_fmt` 7 and 8); these read the document the viewer opened.
+
+/// A model value as the TS `JSON.stringify` writes it.
+fn json_of(v: &dyn uo_docx::js::JsValue) -> String {
+    uo_docx::js::JsonWriter::stringify(v, None).unwrap_or_else(|| "null".to_owned())
+}
+
+/// A JSON array of model values.
+fn json_array<'a, T: uo_docx::js::JsValue + 'a>(items: impl IntoIterator<Item = &'a T>) -> String {
+    let mut out = String::from("[");
+    for (i, v) in items.into_iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        out.push_str(&json_of(v));
+    }
+    out.push(']');
+    out
+}
+
+/// `getLinks()` = `documentLinks(full.blocks)`: the body's links in document order, a JSON array (UTF-8) of
+/// `{ address?, anchor?, text }`.
+///
+/// # Safety
+/// `doc` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_write_links(doc: *const UoWriteDocument) -> *mut UoBuf {
+    // SAFETY: the caller guarantees the handle is null or live.
+    let Some(doc) = (unsafe { doc.as_ref() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    let links = uo_docx::read::inspect::document_links(&doc.opened.doc.body);
+    buf(OK, json_array(&links).into_bytes())
+}
+
+/// `getCustomInlines(type?)` = `documentCustomInlines(full.blocks, type)`: the body's plugin inlines in document order, a JSON
+/// array (UTF-8) of `{ type, data, fallbackText }`. `has_type` 0 = every type (the buffer is ignored), else `(ptr, len)` is the
+/// type (UTF-8, consumed).
+///
+/// # Safety
+/// `doc` must be null or a live handle; `(ptr, len)` a buffer of `uo_alloc_bytes(len)` filled by JS (or null with 0).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_write_custom_inlines(doc: *const UoWriteDocument, ptr: *mut u8, len: usize, has_type: u32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees the buffer; it is consumed here.
+    let t = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees the handle is null or live.
+    let Some(doc) = (unsafe { doc.as_ref() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    let ty = if has_type == 0 {
+        None
+    } else {
+        match utf8(&t) {
+            Some(s) => Some(s),
+            None => return buf(BAD_ARGUMENT, Vec::new()),
+        }
+    };
+    let items = uo_docx::read::inspect::document_custom_inlines(&doc.opened.doc.body, ty);
+    buf(OK, json_array(&items).into_bytes())
+}
+
+/// The body block a bookmark starts in (`full.bookmarks.get(name)`), or -1 when the document has no bookmark of that name
+/// (`(ptr, len)` the name, UTF-8, consumed; -1 too for a name that is not UTF-8 and for a null handle). The viewer then asks the
+/// layout for the block's first line (`uo_layout_block_line`).
+///
+/// # Safety
+/// `doc` must be null or a live handle; `(ptr, len)` a buffer of `uo_alloc_bytes(len)` filled by JS (or null with 0).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_write_bookmark_block(doc: *const UoWriteDocument, ptr: *mut u8, len: usize) -> f64 {
+    // SAFETY: the caller guarantees the buffer; it is consumed here.
+    let name = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees the handle is null or live.
+    let Some(doc) = (unsafe { doc.as_ref() }) else { return -1.0 };
+    let Some(name) = utf8(&name) else { return -1.0 };
+    doc.opened.doc.bookmarks.starts.get(name).map_or(-1.0, |b| b.block.to_number())
+}
+
+/// The plugin inline (`{ type, data, fallbackText }` as JSON) of each inline box, in box order: what the TS `runBoxes(full,
+/// layout, (r) => r.custom)` keeps as the box's `value` (`None` for a box whose run is not found: never, the boxes are the runs').
+fn inline_customs(model: DocView<'_>, boxes: &[RunBox]) -> Vec<Option<Box<str>>> {
+    if boxes.is_empty() {
+        return Vec::new();
+    }
+    let loc = uo_docx_layout::refs::Locator::new(model);
+    boxes
+        .iter()
+        .map(|b| {
+            let p = loc.story_paragraph(&b.run.story, &b.run.path)?;
+            let run = p.runs.get(usize::try_from(b.run.run).ok()?)?;
+            let c = run.ext().and_then(|e| e.custom.as_deref())?;
+            Some(json_of(c).into_boxed_str())
+        })
+        .collect()
+}
+
+/// The text of the run of each link box, in box order (the TS box's `run.text`: what `udv-link-click` gives as `detail.text`;
+/// empty for a box whose run is not found: never). SW-6 closed (wave B, W2).
+fn link_texts(model: DocView<'_>, boxes: &[RunBox]) -> Vec<Box<[u16]>> {
+    if boxes.is_empty() {
+        return Vec::new();
+    }
+    let loc = uo_docx_layout::refs::Locator::new(model);
+    boxes
+        .iter()
+        .map(|b| {
+            let run = loc.story_paragraph(&b.run.story, &b.run.path).and_then(|p| p.runs.get(usize::try_from(b.run.run).ok()?));
+            run.map_or_else(Box::default, |r| Box::from(r.text.units()))
+        })
+        .collect()
+}
+
 // ───────────────────────────── layouts ─────────────────────────────
 
 /// One layout: the render view (pages and resources), the Write geometry, what the Write section
@@ -375,6 +486,10 @@ pub struct UoLayout {
     navigation: OnceCell<Navigation>,
     links: OnceCell<Vec<RunBox>>,
     inlines: OnceCell<Vec<RunBox>>,
+    /// the plugin inline of each `inlines` box as JSON (wave B, W2: `uo_layout_inline_boxes`)
+    inline_customs: OnceCell<Vec<Option<Box<str>>>>,
+    /// the run text of each `links` box (wave B, W2: `uo_layout_link_texts`)
+    link_texts: OnceCell<Vec<Box<[u16]>>>,
     annotations: OnceCell<Annotations>,
     /// what only an editor shell layout has (wave 6, L)
     #[cfg(feature = "session")]
@@ -444,6 +559,8 @@ impl UoLayout {
             navigation: OnceCell::from(laid.navigation),
             links: OnceCell::from(laid.links),
             inlines: OnceCell::from(laid.inlines),
+            inline_customs: OnceCell::from(laid.inline_customs),
+            link_texts: OnceCell::from(laid.link_texts),
             annotations: OnceCell::from(laid.annotations),
             #[cfg(feature = "session")]
             shell: ShellPart::default(),
@@ -476,6 +593,20 @@ impl UoLayout {
     fn annotations(&self) -> &Annotations {
         self.annotations.get_or_init(|| self.with_model(|v, g| g.annotations(v)))
     }
+
+    fn inline_customs(&self) -> &[Option<Box<str>>] {
+        self.inline_customs.get_or_init(|| {
+            let boxes = self.inlines();
+            self.with_model(|v, _| inline_customs(v, boxes))
+        })
+    }
+
+    fn link_texts(&self) -> &[Box<[u16]>] {
+        self.link_texts.get_or_init(|| {
+            let boxes = self.links();
+            self.with_model(|v, _| link_texts(v, boxes))
+        })
+    }
 }
 
 /// The derived values of an eager handle.
@@ -483,7 +614,19 @@ struct Derived {
     navigation: Navigation,
     links: Vec<RunBox>,
     inlines: Vec<RunBox>,
+    inline_customs: Vec<Option<Box<str>>>,
+    link_texts: Vec<Box<[u16]>>,
     annotations: Annotations,
+}
+
+impl Derived {
+    /// The derived values of `laid` over `model` (the plugin inlines' values and the link runs' texts read once, here: the
+    /// handle keeps no model).
+    fn of(navigation: Navigation, links: Vec<RunBox>, inlines: Vec<RunBox>, annotations: Annotations, model: DocView<'_>) -> Derived {
+        let inline_customs = inline_customs(model, &inlines);
+        let link_texts = link_texts(model, &links);
+        Derived { navigation, links, inlines, inline_customs, link_texts, annotations }
+    }
 }
 
 /// `layout_flags` bits 0–1: hyphenation 0 on, 1 off, 2 force.
@@ -718,7 +861,7 @@ pub unsafe extern "C" fn uo_write_layout(
             if env.phone {
                 view.limits.max_fx_px = view.limits.max_fx_px.min(PHONE_MAX_FX_PX);
             }
-            let derived = Derived { navigation: laid.navigation, links: laid.links, inlines: laid.inlines, annotations };
+            let derived = Derived::of(laid.navigation, laid.links, laid.inlines, annotations, model);
             Box::into_raw(Box::new(UoLayout::eager(view_handle(view), geom, section, generation, derived)))
         }
         Err(e) => {
@@ -946,6 +1089,24 @@ pub unsafe extern "C" fn uo_layout_run_boxes(l: *const UoLayout, filter: u32) ->
     buf(OK, o.0)
 }
 
+/// The text of the run of each link box (`uo_layout_run_boxes(l, 0)` order): `n u32` then each string (UTF-16), the TS box's
+/// `run.text` that `udv-link-click` gives as `detail.text` (wave B, W2; SW-6 closed).
+///
+/// # Safety
+/// `l` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_layout_link_texts(l: *const UoLayout) -> *mut UoBuf {
+    // SAFETY: forwarded.
+    let Some(l) = (unsafe { layout_ref(l) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    let texts = l.link_texts();
+    let mut o = Out::default();
+    o.u32(texts.len());
+    for t in texts {
+        units(&mut o, t);
+    }
+    buf(OK, o.0)
+}
+
 /// `blockLine(layout, block)`: the page and top of the first line of body block `block`.
 ///
 /// # Safety
@@ -962,6 +1123,116 @@ pub unsafe extern "C" fn uo_layout_block_line(l: *const UoLayout, block: f64) ->
         }
         None => buf(NONE, Vec::new()),
     }
+}
+
+/// `paintCustomInlines`' `run0` lookup for a plugin inline's box (uo-docx-layout `Layout::custom_inline_face`, read here over
+/// the render view the layout's pages and resources moved into): the first glyph run within 400 twips of the baseline with a
+/// glyph inside the box, its face, size and colour; without one the run's `szHalfPt / 2` (22 when absent) and `color`
+/// (`'000000'`).
+fn inline_face(view: &RenderView, b: &RunBox) -> (Option<uo_render::FaceId>, f64, Vec<u16>) {
+    use uo_jsnum::math as jm;
+    let run0 = view.page(b.page as usize).and_then(|p| {
+        let list = &p.list;
+        list.items.iter().find_map(|it| match *it {
+            uo_render::types::Item::Glyphs { face, color, size_pt, y, glyphs, .. }
+                if jm::abs(y - b.baseline) < 400.0 && list.glyphs_of(glyphs).any(|(_, gx, _)| gx >= b.x - 0.5 && gx < b.x + b.w) =>
+            {
+                Some((face, color, size_pt))
+            }
+            _ => None,
+        })
+    });
+    match run0 {
+        Some((face, color, size_pt)) => (Some(face), size_pt, view.resources().sym(color).to_vec()),
+        None => {
+            let half = match b.props.sz_half_pt {
+                Some(uo_docx::js::JsNumber::Num(v)) => v,
+                _ => 22.0,
+            };
+            let color = b.props.color.as_deref().unwrap_or("000000").encode_utf16().collect();
+            (None, half / 2.0, color)
+        }
+    }
+}
+
+/// The plugin inlines' boxes with what their renderers need (wave B, W2: `paintCustomInlines` and `udv-inline-click` of
+/// `<universal-document-viewer engine="rust">`, SW-7), a JSON array (UTF-8): `{ page, x, y, w, h, baseline, value, props, face,
+/// sizePt, color }` per box in `runBoxes` order (twips): `value` the plugin inline (`{ type, data, fallbackText }`), `props` the
+/// run's properties (the renderer's `props`), `face` the index of the glyph run's face in the layout's faces (-1 without a glyph
+/// run over the box), `sizePt` and `color` as [`inline_face`] reads them.
+///
+/// # Safety
+/// `l` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_layout_inline_boxes(l: *const UoLayout) -> *mut UoBuf {
+    use uo_jsnum::json::{push_number, push_string_utf16};
+    // SAFETY: forwarded.
+    let Some(l) = (unsafe { layout_ref(l) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    let boxes = l.inlines();
+    let customs = l.inline_customs();
+    let view = view_of(&l.view);
+    let mut out = String::from("[");
+    for (i, b) in boxes.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        let (face, size_pt, color) = inline_face(view, b);
+        for (k, v) in [
+            ("{\"page\":", f64::from(b.page)),
+            (",\"x\":", b.x),
+            (",\"y\":", b.y),
+            (",\"w\":", b.w),
+            (",\"h\":", b.h),
+            (",\"baseline\":", b.baseline),
+        ] {
+            out.push_str(k);
+            push_number(&mut out, v);
+        }
+        out.push_str(",\"value\":");
+        out.push_str(customs.get(i).and_then(Option::as_deref).unwrap_or("null"));
+        out.push_str(",\"props\":");
+        out.push_str(&json_of(&*b.props));
+        out.push_str(",\"face\":");
+        push_number(&mut out, face.and_then(|f| u32::try_from(f.index()).ok()).map_or(-1.0, f64::from));
+        out.push_str(",\"sizePt\":");
+        push_number(&mut out, size_pt);
+        out.push_str(",\"color\":");
+        push_string_utf16(&mut out, &color);
+        out.push('}');
+    }
+    out.push(']');
+    buf(OK, out.into_bytes())
+}
+
+/// The `measureText(text)` a plugin renderer gets (uo-docx-layout `Layout::measure_text`, over the render view's faces): the
+/// advances of `text`'s code points in face `face` at `size_pt` (`advanceWidth(glyphId(cp)) * sizePt * 20 / (unitsPerEm ||
+/// 1000)`, twips), or `text.length * sizePt * 10` when `face` is -1 or has no parsed font. `(ptr, len)` is the text (UTF-8,
+/// consumed); a null handle or a text that is not UTF-8 answers NaN.
+///
+/// # Safety
+/// `l` must be null or a live handle; `(ptr, len)` a buffer of `uo_alloc_bytes(len)` filled by JS (or null with 0).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_layout_measure_text(l: *const UoLayout, face: i32, size_pt: f64, ptr: *mut u8, len: usize) -> f64 {
+    // SAFETY: the caller guarantees the buffer; it is consumed here.
+    let text = unsafe { take_bytes(ptr, len) };
+    // SAFETY: forwarded.
+    let Some(l) = (unsafe { layout_ref(l) }) else { return f64::NAN };
+    let Some(text) = utf8(&text) else { return f64::NAN };
+    let font = usize::try_from(face)
+        .ok()
+        .and_then(uo_render::FaceId::from_index)
+        .and_then(|f| view_of(&l.view).resources().face(f))
+        .and_then(|f| f.face.as_ref());
+    let Some(font) = font else {
+        return f64::from(u32::try_from(text.encode_utf16().count()).unwrap_or(u32::MAX)) * size_pt * 10.0;
+    };
+    let upm = font.metrics().units_per_em;
+    let upm = if upm == 0 { 1000.0 } else { f64::from(upm) };
+    let mut w = 0.0;
+    for ch in text.chars() {
+        w += (f64::from(font.advance_width(font.glyph_id(u32::from(ch)))) * size_pt * 20.0) / upm;
+    }
+    w
 }
 
 /// The layout's warnings (UTF-8 lines, the TS `Set` order).
@@ -1180,7 +1451,7 @@ pub(crate) fn layout_handle(laid: pipeline::LaidOut, model: DocView<'_>, phone: 
         geom,
         section,
         generation,
-        Derived { navigation: laid.navigation, links: laid.links, inlines: laid.inlines, annotations },
+        Derived::of(laid.navigation, laid.links, laid.inlines, annotations, model),
     )
 }
 
@@ -1205,6 +1476,8 @@ pub(crate) fn layout_handle_shell(mut geom: Layout, model: DocView<'_>, phone: b
         navigation: OnceCell::new(),
         links: OnceCell::new(),
         inlines: OnceCell::new(),
+        inline_customs: OnceCell::new(),
+        link_texts: OnceCell::new(),
         annotations: OnceCell::new(),
         shell: ShellPart { model: Some(Box::new(ModelSnapshot::of(model))), lend, ..ShellPart::default() },
     }

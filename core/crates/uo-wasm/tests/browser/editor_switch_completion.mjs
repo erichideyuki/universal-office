@@ -18,10 +18,10 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { setup, core } from './editor_switch_lib.mjs';
+import { setup, tsRoot, core } from './editor_switch_lib.mjs';
+import { galleryPage, GALLERY_DIALOGS } from './support/write-gallery.mjs';
 
-const root = process.env.UO_TS_ROOT;
-if (!root) throw new Error('set UO_TS_ROOT to the frozen TS checkout');
+const root = tsRoot;
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
 const MODE = arg('--mode', 'all');
 const SOAK = Number(process.env.UO_EC_SOAK ?? 30);
@@ -84,7 +84,7 @@ const helpers = () => {
       try { localStorage.removeItem('uw:textbox-gallery'); } catch { /* none */ }
       // decision 6: a deterministic <universal-sheet> (the same answers for both engines): Insert/Edit Excel Spreadsheet
       defineSheetStub();
-      const el = document.createElement('universal-write');
+      const el = document.createElement(window.__wtag(engine));
       if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       el.setAttribute('author', 'Ana');
@@ -521,7 +521,7 @@ const SCRIPTS = {
       { key: 'Control+c' },
       { key: 'End' },
       { js: `const f = await el.pasteSpecialFormats(); await el.pasteSpecial('rtf', { link: f.link }); return [f.link, f.formats, el.getBookmarks({ hidden: true }).map((b) => b.name)];` },
-      { js: `const el2 = document.createElement('universal-write'); if (el.getAttribute('engine')) el2.setAttribute('engine', el.getAttribute('engine')); el2.setAttribute('fonts', '/fonts'); el2.style.cssText = 'display:block;width:600px;height:300px'; const ready = new Promise((r) => el2.addEventListener('uw-ready', r, { once: true })); document.body.appendChild(el2); await ready; el2.newDocument(); await new Promise((r) => setTimeout(r, 300)); el2.documentPath = 'C:\\\\docs\\\\outro.docx'; el2.pasteData({ text: 'Texto da origem' }, 'text'); el2.setSelection({ para: 0, offset: 0 }, { para: 0, offset: 15 }); await el2.copy(); await new Promise((r) => setTimeout(r, 200)); el.setSelection(${P(0, 0)}); el.focusEditor(); const f = await el.pasteSpecialFormats(); await el.pasteSpecial('text', { link: f.link }); const marks = el2.getBookmarks({ hidden: true }).map((b) => b.name); el2.remove(); return [f.link, f.source, marks];` },
+      { js: `const el2 = document.createElement(el.localName); if (el.getAttribute('engine')) el2.setAttribute('engine', el.getAttribute('engine')); el2.setAttribute('fonts', '/fonts'); el2.style.cssText = 'display:block;width:600px;height:300px'; const ready = new Promise((r) => el2.addEventListener('uw-ready', r, { once: true })); document.body.appendChild(el2); await ready; el2.newDocument(); await new Promise((r) => setTimeout(r, 300)); el2.documentPath = 'C:\\\\docs\\\\outro.docx'; el2.pasteData({ text: 'Texto da origem' }, 'text'); el2.setSelection({ para: 0, offset: 0 }, { para: 0, offset: 15 }); await el2.copy(); await new Promise((r) => setTimeout(r, 200)); el.setSelection(${P(0, 0)}); el.focusEditor(); const f = await el.pasteSpecialFormats(); await el.pasteSpecial('text', { link: f.link }); const marks = el2.getBookmarks({ hidden: true }).map((b) => b.name); el2.remove(); return [f.link, f.source, marks];` },
       { key: 'Control+z' },
       // wave 7 (A2, fix round): the Paste Options re-paste (repaste after a paste: Text Only, Merge, Keep Source)
       { js: `el.setSelection(${P(0, 0)}); el.pasteData({ text: 'opcoes R', html: '<p><b>opcoes</b> <i>R</i></p>' }); return el.pasteOptions();` },
@@ -1065,10 +1065,86 @@ const t0 = Date.now();
 const usedAll = new Set();
 for (const f of fams) for (const k of await runFamily(f)) usedAll.add(k);
 if (MODE === 'memory' || MODE === 'all') await runMemory();
+
+/** the gallery differences with their evidence (none is a chrome-kit helper: each is a session preview) */
+const DECLARED_G = {
+  // the Table Styles gallery thumbnails (`renderTableStyleThumb`, the session's preview): the conditional borders by region,
+  // Word's (the previews mode declares the same tiles: 'blank|previews' answers 4–5)
+  'ribbonTable|Design da Tabela|inline': 'Word manda sobre o TS (WordCraft tables B6, conditional table-style borders)',
+};
+// wave B (W3; record "Write editor chrome without the TS engine (as built)"): every menu, inline gallery, dialog and pane of
+// the ribbon over a document with a numbered paragraph, a table, a picture and a text box (support/write-gallery.mjs); the
+// TS run and the Rust run must show the same canvases, tiles and options (the chrome kit of each engine)
+async function runGallery() {
+  const runs = {};
+  const PARTS = ['ribbonPicture', 'dialogsPicture', 'ribbonTable', 'dialogsTable', 'ribbonShape', 'dialogsShape'];
+  // the picture's client point, from the TS run (the layouts are equal: the Rust run clicks the same point)
+  let picAt = null;
+  const js = (c) => ev((x) => window.__es.js(x), c);
+  for (const engine of ['ts', 'rust']) {
+    await env.openPage();
+    await env.page.evaluate(helpers);
+    await env.page.evaluate(galleryPage);
+    const errs0 = env.errors.length;
+    await ev((e) => window.__es.make(e), engine);
+    await ev((x) => window.__es.load(x), 'blank');
+    // a wide element: every ribbon group shown (none collapsed into a group trigger)
+    await ev(() => { window.__es.el.style.width = '2600px'; });
+    await ev(() => window.__es.settle(300));
+    const r = {};
+    // 1. a picture, selected by a real click: Picture Format (Corrections, Color, Transparency, Picture Effects, Crop to Shape)
+    await js(`el.setSelection(${P(0, 0)}); el.focusEditor(); return null;`);
+    await js("el.pasteData({ text: 'Texto com uma imagem e uma lista numerada.' }, 'text'); return null;");
+    await js(`el.setSelection(${P(0, 0)}); await el.insertImage(await es.image('png'), 'png'); return null;`);
+    if (engine === 'ts') picAt = await ev(() => window.__es.target('inline:0'));
+    else if (picAt) await ev((s) => { window.__harnessScroll = true; window.__es.el.scrollTop = s; window.__harnessScroll = false; }, picAt.scrollTop);
+    if (picAt) { await env.page.mouse.click(picAt.x, picAt.y); await ev(() => window.__es.settle(300)); }
+    if (!(await ev(() => !!window.__es.el.selectedImage()))) fail(`gallery ${engine}: the picture is not selected (Picture Format not crawled)`);
+    r.ribbonPicture = await ev(() => window.__gallery('ribbon'));
+    r.dialogsPicture = await ev((d) => window.__gallery(d), GALLERY_DIALOGS.filter(([id]) => ['pic:format', 'dlg:pageFill', 'dlg:watermark'].includes(id)));
+    // 2. a numbered list and a table: the list galleries and dialogs, Table Design (styles, New Table Style), the Formula
+    await js(`el.setSelection(${P(0, 3)}); el.toggleList('number'); return null;`);
+    await js(`el.setSelection(${P(0, 3)}); el.insertTable(2, 2); return el.getTableState?.() ? 'table' : null;`);
+    r.ribbonTable = await ev(() => window.__gallery('ribbon'));
+    r.dialogsTable = await ev((d) => window.__gallery(d), GALLERY_DIALOGS.filter(([id]) => ['table:style:new', 'table:formula'].includes(id)));
+    await js(`el.setSelection(${P(0, 3)}); return null;`);
+    const lists = await ev((d) => window.__gallery(d), GALLERY_DIALOGS.filter(([id]) => id.startsWith('list:')));
+    Object.assign(r.dialogsTable, lists);
+    // 3. a text box: Shape Format (Shape Styles, Shape Effects, Edit Shape), Format Shape
+    await js(`el.setSelection(${P(0, 0)}); el.insertTextbox('simple'); return el.editingTextbox();`);
+    await env.page.keyboard.press('Escape');
+    await ev(() => window.__es.settle(200));
+    r.ribbonShape = await ev(() => window.__gallery('ribbon'));
+    r.dialogsShape = await ev((d) => window.__gallery(d), GALLERY_DIALOGS.filter(([id]) => id === 'shp:format'));
+    r.errors = env.errors.slice(errs0);
+    runs[engine] = r;
+    await ev(() => window.__es.remove());
+  }
+  let same = 0, diff = 0;
+  const keys = new Set();
+  for (const part of PARTS) {
+    const a = runs.ts[part], b = runs.rust[part];
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      keys.add(`${part}|${k}`);
+      const x = JSON.stringify(a[k] ?? null), y = JSON.stringify(b[k] ?? null);
+      if (x === y) { same++; continue; }
+      diff++;
+      const d = DECLARED_G[`${part}|${k}`];
+      if (d) { console.log(`  gallery ${part} ${k}: declared (${d})`); continue; }
+      fail(`gallery ${part} ${k}: ts ${x.slice(0, 400)} vs rust ${y.slice(0, 400)}`);
+    }
+  }
+  const items = (r) => PARTS.map((p) => Object.values(r[p]).filter(Array.isArray).reduce((n, v) => n + v.length, 0)).join('+');
+  console.log(`gallery: ${keys.size} menus/galleries/dialogs, ${same} equal, ${diff} different; items ts ${items(runs.ts)}, rust ${items(runs.rust)}; page errors ts ${runs.ts.errors.length}, rust ${runs.rust.errors.length}`);
+  if (runs.rust.errors.length || runs.ts.errors.length) fail(`gallery: page errors ${JSON.stringify([...runs.ts.errors, ...runs.rust.errors]).slice(0, 600)}`);
+  if (process.env.UO_EC_GALLERY_DUMP) writeFileSync(join(outDir, 'gallery.json'), JSON.stringify(runs, null, 1));
+}
+if (MODE === 'gallery' || MODE === 'all') await runGallery();
 const ranKeys = new Set(fams.flatMap((f) => SCRIPTS[f].docs.map((d) => `${d.replace(/\.docx$/, '')}|${f}`)));
 const stale = Object.keys(DECLARED_C).filter((k) => ranKeys.has(k) && !usedAll.has(k) && !entriesOf(k).every((d) => d.intermittent));
 if (stale.length) fail(`declared but equal now (remove from DECLARED_C): ${stale.join(', ')}`);
 writeFileSync(join(outDir, `diffs-${MODE}.json`), JSON.stringify(allDiffs, null, 1));
+if (await env.guardReport()) { failures++; console.log('FAIL guard: this repository\'s element used TS engine exports (above)'); }
 await env.close();
 console.log(`editor_switch_completion (${MODE}): ${((Date.now() - t0) / 1000).toFixed(0)} s; ${failures ? `${failures} FAILURE(S)` : 'ok'}`);
 process.exit(failures ? 1 : 0);

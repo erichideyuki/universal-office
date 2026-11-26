@@ -38,6 +38,14 @@ pub mod sheet_export;
 #[cfg(feature = "slides-export")]
 pub mod slides_export;
 
+// the Write `.doc` converter (D4): src/doc.rs, its own module `uo-doc.wasm` (wave B, W1)
+#[cfg(feature = "write-doc")]
+pub mod doc;
+
+// the document comparison (rust-only plan W5): src/compare.rs, its own module `uo-compare.wasm`
+#[cfg(feature = "compare")]
+pub mod compare;
+
 #[cfg(feature = "render-fixture")]
 pub mod render_fixture;
 

@@ -151,10 +151,8 @@ export interface ResolvedPolicy {
   char(f: CharacterFormat): boolean;
 }
 
-/** Chave de comparação de um estilo: minúsculas, sem espaços/hífens/sublinhados ("heading 1" = "Heading1"). */
-export function styleKey(nameOrId: string): string {
-  return nameOrId.toLowerCase().replace(/[\s_-]+/g, '');
-}
+export { styleKey } from './shell-rules.js';
+import { styleKey } from './shell-rules.js';
 
 export function resolvePolicy(p: FormattingPolicy | null | undefined): ResolvedPolicy | null {
   if (!p) return null;

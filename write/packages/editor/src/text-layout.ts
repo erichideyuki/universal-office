@@ -5,19 +5,10 @@ import type { LineNumbering, ParaProps, PPr, SectPr } from '@universal-office/do
 
 // ───────────────────────── números de linha ─────────────────────────
 
-/** Item do menu Números de Linha (Nenhum, Contínuo, Reiniciar a Cada Página/Seção). */
-export type LineNumberMode = 'none' | 'continuous' | 'page' | 'section';
+export type { LineNumberMode } from './shell-rules.js';
+import { lineNumberingOn, type LineNumberingInfo, type LineNumberMode } from './shell-rules.js';
 
-/** Numeração de linhas da seção, como o diálogo a mostra. */
-export interface LineNumberingInfo {
-  mode: LineNumberMode;
-  /** "Iniciar em" (o 1º número) */
-  startAt: number;
-  /** "Contar por" */
-  countBy: number;
-  /** "Do texto" em twips; 0 = Automático */
-  distanceTwips: number;
-}
+export type { LineNumberingInfo } from './shell-rules.js';
 
 /** Diálogo Números de Linha (Configurar Página › Layout). */
 export interface LineNumberingOptions {
@@ -35,19 +26,9 @@ export const LINE_NUMBER_LIMITS = { startAt: [1, 32767], countBy: [1, 100], dist
 
 const clamp = (v: number, [lo, hi]: readonly [number, number]): number => Math.min(hi, Math.max(lo, Math.round(v)));
 
-/** A numeração está ligada? (sem countBy, ou 0, o Word não numera — oráculo lnnum3) */
-export const lineNumberingOn = (ln: LineNumbering | undefined): ln is LineNumbering => !!ln && (ln.countBy ?? 0) >= 1;
+export { lineNumberingOn } from './shell-rules.js';
 
-export function lineNumberingInfo(sp: SectPr): LineNumberingInfo {
-  const ln = sp.lnNumType;
-  const on = lineNumberingOn(ln);
-  return {
-    mode: !on ? 'none' : ln.restart === 'continuous' ? 'continuous' : ln.restart === 'newSection' ? 'section' : 'page',
-    startAt: (ln?.start ?? 0) + 1,
-    countBy: on ? ln.countBy! : 1,
-    distanceTwips: ln?.distance ?? 0,
-  };
-}
+export { lineNumberingInfo } from './shell-rules.js';
 
 /** O que a sessão lembra de uma seção cuja numeração foi desligada (o Word lembra
  *  o início e a distância; "contar por" volta a 1 — oráculo ln-off-on). */

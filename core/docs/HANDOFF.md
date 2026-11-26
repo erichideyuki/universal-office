@@ -163,6 +163,21 @@ Wave A (this commit):
 - Guard tests in the three harnesses: 0 TS-engine uses on the Rust path. Pre-existing failure kept:
   `parity_d2b_f8_session` (84 `cbw` mismatches, present before Step 0).
 
+Wave B (Write, next commit; records in `uo-bindings.md`):
+- **W1+W2** ("Write viewer and .doc without the TS engine"): `uo-doc.wasm` (feature `write-doc`, 239 KB gzip) for
+  `.doc` in the viewer and the editor (editor `.doc` load now async, W12-1); viewer `getLinks`/`getCustomInlines`/
+  `goToBookmark` and plugin inlines from `uo-write.wasm`; `viewer_switch` vs the frozen viewer 78 docs / 592 pages,
+  0 undeclared.
+- **W3** ("Write editor chrome without the TS engine"): galleries, previews and shell helpers through a chrome kit
+  (wasm exports in `session/shell_chrome.rs`, `shell_table_style.rs`; shell modules `shell-pure.ts`, `shell-rules.ts`);
+  public types re-homed (`public-types.ts`); all editor harnesses on the frozen TS side, 0 undeclared; gallery crawl
+  319/320 + 1 declared.
+- **W5** ("Diff on Rust"): `uo-compare.wasm` (474 KB gzip), `@universal-office/compare` on bytes (`compareDocx`,
+  `diffDocx`, async `loadPair`; TS-model exports removed — CHANGELOG 0.10), 6,347/6,347 pairs render as the frozen
+  element; `uo_docx_compare` + C# `DocxCompare`.
+- Guards: 0 TS-engine uses on the Write Rust paths. Flaky under load (pass alone): `nopanic_w4` 10 s timing,
+  `sheet_abi::m1_every_export…` 5-byte lazy table.
+
 **Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.

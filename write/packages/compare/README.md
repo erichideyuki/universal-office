@@ -1,6 +1,7 @@
 # @universal-office/compare
 
-Compare two .docx documents: a **diff engine** for Word documents and the
+Compare two .docx documents: `compareDocx` (the diff of two Word documents,
+computed by the Universal Office Rust engine compiled to WebAssembly) and the
 `<universal-write-diff>` web component that shows the result side by side.
 
 ![Comparing two versions of a report](../../../site/assets/gifs/compare.gif)
@@ -20,8 +21,11 @@ npm install @universal-office/compare
 ```
 
 The package is self-contained: one ES module plus `chunks/` (loaded on
-demand), served next to it. No fonts are needed — the comparison is drawn
-with the page's CSS fonts.
+demand), served next to it. The engine is `chunks/uo-compare.wasm` (1.3 MB,
+about 360 KB with brotli), fetched on the first comparison; serve it with
+`Content-Type: application/wasm` for streaming compilation, or point
+`configureCompare(urlOrBytes)` at another copy. WebAssembly is required. No
+fonts are needed — the comparison is drawn with the page's CSS fonts.
 
 ```js
 import '@universal-office/compare';
@@ -37,9 +41,9 @@ const diff = document.getElementById('diff');
 const [a, b] = await Promise.all(['/v1.docx', '/v2.docx'].map(async (u) =>
   new Uint8Array(await (await fetch(u)).arrayBuffer())));
 
-diff.loadPair(a, b);
 diff.addEventListener('ready', (e) => console.log(e.detail.stats));
 // { inserted, deleted, changed, formatOnly, equal }
+await diff.loadPair(a, b); // rejects with a CompareError if a file is not a readable .docx
 ```
 
 ## Attributes and properties
@@ -56,8 +60,8 @@ Properties: `view` (get/set) and `stats` (the last result's counts, or `null`).
 
 | Method | Description |
 |---|---|
-| `loadPair(aBytes, bBytes, { leftLabel?, rightLabel?, diff? })` | Compares two .docx files. `diff(aBytes, bBytes)`, optional, answers the `DocDiff` from another engine (the editor with `engine="rust"` passes the Rust one); the element still reads both documents for the view. |
-| `loadDocuments(aDoc, bDoc, opts)` | Compares documents already read with `readFullDocument` (exported). |
+| `loadPair(aBytes, bBytes, { leftLabel?, rightLabel?, algorithm?, intraWord? })` | Compares two .docx and shows the result. Returns a promise: it resolves when the comparison is shown (then `ready` fires) and rejects with a `CompareError` when a file is not a readable .docx (the previous comparison stays). A newer call wins over one still running. |
+| `loadView(view, { leftLabel?, rightLabel? })` | Shows a comparison already computed with `compareDocx`. |
 
 ## Events
 
@@ -77,23 +81,47 @@ Set these on the element (they use `light-dark()`):
 `--uwd-stripe-delete`, `--uwd-stripe-minor`, `--uwd-border`, `--uwd-text`,
 `--uwd-text-2`, `--uwd-chrome`, `--uwd-page`.
 
-## Diff engine (no UI)
+## Comparison API (no UI)
 
 The engine runs without the DOM (browser or Node):
 
 ```js
-import { DocxPackage, readFullDocument, diffDocuments } from '@universal-office/compare';
+import { compareDocx, diffDocx, configureCompare } from '@universal-office/compare';
 
-const read = (bytes) => readFullDocument(DocxPackage.load(bytes));
-const result = diffDocuments(read(a), read(b));
-// result.edits: equal / insert / delete / change blocks, with word-level marks
-// result.stats: { inserted, deleted, changed, formatOnly, equal }
+// in Node (or to serve the module from elsewhere): give the module's bytes or URL once
+configureCompare(await readFile('node_modules/@universal-office/compare/chunks/uo-compare.wasm'));
+
+const view = await compareDocx(a, b);              // a, b: Uint8Array (or ArrayBuffer) of .docx files
+view.diff.edits;  // equal / insert / delete / change blocks, with word-level marks and table row diffs
+view.diff.stats;  // { inserted, deleted, changed, formatOnly, equal }
+view.a.blocks;    // document A as compared: paragraphs (props, runs, images) and tables
+view.b.blocks;    // document B
+
+const diff = await diffDocx(a, b, { algorithm: 'myers', intraWord: false }); // only the diff
 ```
 
 Options: `{ algorithm: 'histogram' | 'myers', intraWord: boolean }`
-(defaults: histogram, word-level marks on). The lower-level pieces
-(`diffBlocks`, `tokenizeBlocks`, `myersDiff`, `histogramDiff`…) are exported
-too.
+(defaults: histogram, word-level marks on; `DEFAULT_DOC_DIFF_OPTIONS`). Both
+documents are compared in the final view of their tracked changes. The work
+is bounded: on a pathological pair the result is still a valid script, not a
+minimal one, and `view.limited` is `true`. Errors are `CompareError`s
+(`status` 5 and `side` `'a'`/`'b'` for an unreadable file, 14 when the module
+cannot be loaded).
+
+`loadCompareModule()` fetches and compiles the module ahead of the first
+comparison.
+
+### From 0.9
+
+0.10 moves the reading and the diff to the Rust engine. Removed: `diffDocuments`,
+`diffBlocks`, `intraWordMarks`, `tokenizeBlock`, `tokenizeBlocks`,
+`tokensEqual`, `bytesEqual`, `fnv1a`, `myersDiff`, `histogramDiff` and the
+types `BlockToken`, `DiffOp`, `EqFn`; the re-exports `DocxPackage`,
+`readFullDocument` and `FullDocument`; the element's `loadDocuments`. Instead
+of `diffDocuments(readFullDocument(DocxPackage.load(a)), …)` call
+`diffDocx(a, b)` (the same `DocDiff` object); instead of `loadDocuments`, pass
+the bytes to `loadPair` or a `compareDocx` result to `loadView`. `loadPair` is
+now asynchronous, and its `diff` option is ignored.
 
 ## License
 

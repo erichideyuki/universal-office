@@ -1,9 +1,12 @@
 // The TS/Rust switch of <universal-write> in a real Chromium (headless; record core/docs/modules/uo-bindings.md "Milestone 2:
 // the editor switch"): `engine` absent (the TS engine) against `engine="rust"` (the TS shell over the wasm session).
 //
-//   UO_TS_ROOT=<frozen checkout: tools only> UO_WASM_PATH=<.wasm: the session build> [UO_CHROMIUM=<chrome-headless-shell.exe>]
-//   [UO_ES_STRIDE=6] [UO_ES_STEPS=12] [UO_ES_SEED=1] [UO_ES_SOAK=100] [UO_ES_ONLY=<regex>]
-//   node crates/uo-wasm/tests/browser/editor_switch.mjs --mode phase0|parity|memory|latency|keys|chrome|all
+//   [UO_TS_ROOT=<frozen checkout: tools and the TS side>] UO_WASM_PATH=<.wasm: the session build> [UO_CHROMIUM=<chrome-headless-shell.exe>]
+//   [UO_ES_STRIDE=6] [UO_ES_STEPS=12] [UO_ES_SEED=1] [UO_ES_SOAK=100] [UO_ES_ONLY=<regex>] [UO_ES_GUARD=1] [UO_ES_TS=repo]
+//   node crates/uo-wasm/tests/browser/editor_switch.mjs --mode phase0|parity|memory|latency|keys|chrome|guard|all
+//
+// Wave B (W3): the TS side is the FROZEN element (editor_switch_lib.mjs); UO_ES_GUARD=1 counts the TS engine exports this
+// repository's element uses (0 = pass), and `guard` (in `all` with the guard on) is its self-check.
 //
 // - phase0: an editor without `engine` requests neither the .wasm nor the engine's chunk, and the entry's static closure holds no
 //   code of core/crates/uo-wasm/js nor of either rust-engine.ts.
@@ -34,11 +37,10 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { setup, core, NOW } from './editor_switch_lib.mjs';
+import { setup, tsRoot, core, NOW } from './editor_switch_lib.mjs';
 
 void NOW;
-const root = process.env.UO_TS_ROOT;
-if (!root) throw new Error('set UO_TS_ROOT to the frozen TS checkout (tools only: esbuild, playwright, fflate, the converter dist)');
+const root = tsRoot;
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
 const MODE = arg('--mode', 'all');
 const STRIDE = Number(process.env.UO_ES_STRIDE ?? 6);
@@ -89,7 +91,10 @@ const helpers = () => {
   const api = {
     el: null,
     async make(engine, o = {}) {
-      const el = document.createElement('universal-write');
+      // 'repo' (phase 0, the chrome probe's control): this repository's element on the TS engine, outside the guard's count
+      if (engine === 'repo' && globalThis.__uoGuard && api.guardWas === undefined) { api.guardWas = globalThis.__uoGuard.on; globalThis.__uoGuard.on = false; }
+      // 'repo-counted' (the guard's self-check): this repository's element on the TS engine WITH the counters on
+      const el = document.createElement(window.__wtag(engine === 'repo-counted' ? 'repo' : engine));
       if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       if (o.topbar) el.setAttribute('topbar', '');
@@ -131,7 +136,10 @@ const helpers = () => {
       log.length = 0;
       return api.el.layoutPageCount();
     },
-    remove() { api.el?.remove(); api.el = null; },
+    remove() {
+      api.el?.remove(); api.el = null;
+      if (api.guardWas !== undefined) { globalThis.__uoGuard.on = api.guardWas; api.guardWas = undefined; }
+    },
     drain() { const out = log.slice(); log.length = 0; return out; },
     /** the TS run: a click target on a body position drawn by `r1`, `r2` (the element's own paragraphs) */
     clickTarget(r1, r2) {
@@ -296,7 +304,7 @@ if (MODE === 'phase0' || MODE === 'all') {
   const page = await env.openPage();
   await page.evaluate(helpers);
   const before = env.pageRequests.length;
-  await ev(() => window.__es.make('ts'));
+  await ev(() => window.__es.make('repo'));
   await ev((n) => window.__es.load(n), [...env.docsByName.keys()][0]);
   const reqs = env.pageRequests.slice(before);
   const wasm = reqs.filter((u) => /\.wasm(\?|$)/.test(u));
@@ -685,7 +693,7 @@ if (MODE === 'memory' || MODE === 'all') {
 const latencyRun = async ({ engine, name, nType, nKey, bm }) => {
   const now = () => performance.now();
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const el = document.createElement('universal-write');
+  const el = document.createElement(window.__wtag(engine));
   if (engine === 'rust') el.setAttribute('engine', 'rust');
   el.setAttribute('fonts', '/fonts');
   el.style.cssText = 'display:block;width:1000px;height:800px';
@@ -874,6 +882,24 @@ if (MODE === 'keys' || MODE === 'all') {
 }
 
 // ── chrome ─────────────────────────────────────────────────────────────────────────────────────
+// wave B (W3; record "Write editor chrome without the TS engine (as built)"): the guard's self-check — with UO_ES_GUARD=1,
+// this repository's element on the TS engine, loaded and typed into with the bars mounted, must be SEEN by the counting shims
+// (else a 0 elsewhere would prove nothing); its counts are then cleared, so the final report holds the Rust element's only
+if ((MODE === 'guard' || MODE === 'all') && process.env.UO_ES_GUARD === '1') {
+  await env.guardClear();
+  await env.openPage();
+  await env.page.evaluate(helpers);
+  await ev(() => window.__es.make('repo-counted', { topbar: true, toolbar: 'ribbon' }));
+  await ev((n) => window.__es.load(n), [...env.docsByName.keys()][0]);
+  await env.page.keyboard.type('abc');
+  await env.page.waitForTimeout(300);
+  await ev(() => window.__es.remove());
+  const seen = (await env.guard()) ?? [];
+  console.log(`guard self-check: the TS engine of this repository's element uses ${seen.length} engine export(s) through the shims (${seen.slice(0, 6).map(([k, n]) => `${k.replace('@universal-office/', '')} ×${n}`).join(', ')}…)`);
+  if (seen.length < 5) fail('guard self-check: the counting shims did not see the TS engine');
+  await env.guardClear();
+}
+
 if (MODE === 'chrome' || MODE === 'all') {
   const n = [...env.docsByName.keys()][0];
   // wave 7 (F3): the fail-closed check of the engine gate (chrome.ts: a bar command outside ROUTED_COMMAND_IDS is visible and
@@ -1019,7 +1045,7 @@ if (MODE === 'chrome' || MODE === 'all') {
     if (sk.dialogs !== 1 || sk.warns.some((w) => /link|Hyperlink/i.test(w))) fail(`chrome ${toolbar}: Ctrl+K did not open the hyperlink dialog (${sk.dialogs} dialog(s), ${sk.warns.join(' | ')})`);
     await ev(() => window.__es.remove());
     // the control: the same probe with the TS engine (no gate) is enabled and a click runs it, so the check above is real
-    await ev(([t, p]) => window.__es.make('ts', { topbar: true, toolbar: t, probeButton: p }), [toolbar, PROBE]);
+    await ev(([t, p]) => window.__es.make('repo', { topbar: true, toolbar: t, probeButton: p }), [toolbar, PROBE]);
     await ev((x) => window.__es.load(x), n);
     await env.page.waitForTimeout(300);
     const control = await probeState(PROBE);
@@ -1034,6 +1060,7 @@ if (MODE === 'chrome' || MODE === 'all') {
   }
 }
 
+if (await env.guardReport()) { failures++; console.log('FAIL guard: this repository\'s element used TS engine exports (above)'); }
 await env.close();
 console.log(failures ? `editor_switch: ${failures} FAILURE(S)` : 'editor_switch: ok');
 process.exit(failures ? 1 : 0);

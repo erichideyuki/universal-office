@@ -164,17 +164,6 @@ export function bindFormat(w, uo) {
       if (status !== 0) throw new SessionError(status, dec.decode(data), 'tocCrop');
       return JSON.parse(dec.decode(data));
     },
-    /**
-     * File > Compare: `diffDocuments(a, b, opts)` (the compare package's) in Rust (uo-docx compare) over two `.docx`:
-     * the `DocDiff` object (`{ edits, stats }`). `opts` as `DocDiffOptions` (`algorithm`, `intraWord`). Throws
-     * `SessionError` (status 5) when a document does not read.
-     */
-    compare(a, b, opts = {}) {
-      const flags = (opts.algorithm === 'myers' ? 1 : 0) | (opts.intraWord === false ? 2 : 0);
-      const { status, data } = raw('compare', () => w.uo_shell_fmt_compare(...arg(a), ...arg(b), flags));
-      if (status !== 0) throw new SessionError(status, dec.decode(data), 'compare');
-      return JSON.parse(dec.decode(data));
-    },
     /** File > Save as XPS (fix round 2, D-A1-2): the XPS package of a layout's pages, written in Rust (uo-pdf `xps`) */
     xps(layout) {
       const { status, data } = raw('xps', () => w.uo_shell_fmt_xps(layout.ptr));

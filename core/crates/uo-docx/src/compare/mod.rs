@@ -1,7 +1,7 @@
 //! Document comparison (the `compare` package of the TS, D5a): the diff of the bodies of two documents
 //! read with the docx reader, in the final view of the track-changes state. Feature `compare`.
-//! The `<universal-write-diff>` element of that package is the shell's (it queries the two documents
-//! through the binding).
+//! The `<universal-write-diff>` element of that package renders the buffer of [`view`] (the diff and both
+//! final views, rust-only plan W5), which `uo-compare.wasm`, the C ABI and the .NET facade return.
 //!
 //! | TS | module |
 //! |---|---|
@@ -9,6 +9,7 @@
 //! | `myers.ts` | [`myers`] |
 //! | `histogram.ts` | [`histogram`] |
 //! | `diff.ts` | [`diff`] (+ [`json`] for the shape of the result) |
+//! | `universal-write-diff.ts` (what it reads) | [`view`] |
 //!
 //! The algorithms are unbounded in the TS (Myers keeps a snapshot of its vector per step, the
 //! histogram diff compares every candidate of a bucket); here their work is capped ([`budget`]) and
@@ -22,6 +23,7 @@ pub mod json;
 pub mod matchers;
 pub mod myers;
 pub mod tokens;
+pub mod view;
 
 use std::borrow::Cow;
 
@@ -36,6 +38,7 @@ pub use diff::{
 pub use histogram::histogram_diff;
 pub use myers::{DiffOp, DiffOpKind, myers_diff};
 pub use tokens::{BlockToken, Interner, KeyId, bytes_equal, fnv1a, tokenize_block, tokenize_blocks, tokens_equal};
+pub use view::{VIEW_MAGIC, VIEW_VERSION, ViewError, compare_docx, diff_view, encode_view, read_docx};
 
 /// A block of the diff: a paragraph (borrowed, or owned when the final view changed it), or a table.
 /// `final_cells` says that the table is a body table in the final view: the top-level paragraphs of

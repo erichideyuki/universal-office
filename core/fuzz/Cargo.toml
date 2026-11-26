@@ -642,6 +642,14 @@ doc = false
 bench = false
 
 [[bin]]
+name = "compare_view"
+path = "fuzz_targets/compare_view.rs"
+required-features = ["libfuzzer"]
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "image_decode"
 path = "fuzz_targets/image_decode.rs"
 required-features = ["libfuzzer"]

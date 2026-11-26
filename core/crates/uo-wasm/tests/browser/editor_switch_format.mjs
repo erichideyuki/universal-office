@@ -18,10 +18,9 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
-import { setup, core, NOW } from './editor_switch_lib.mjs';
+import { setup, tsRoot, core, NOW } from './editor_switch_lib.mjs';
 
-const root = process.env.UO_TS_ROOT;
-if (!root) throw new Error('set UO_TS_ROOT to the frozen TS checkout');
+const root = tsRoot;
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
 const MODE = arg('--mode', 'all');
 const SOAK = Number(process.env.UO_EF_SOAK ?? 30);
@@ -63,7 +62,7 @@ const helpers = () => {
   const api = {
     el: null,
     async make(engine) {
-      const el = document.createElement('universal-write');
+      const el = document.createElement(window.__wtag(engine));
       if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       el.setAttribute('author', 'Ana');
@@ -104,9 +103,6 @@ const helpers = () => {
         };
       }
       // the bar's Compare under engine="rust" must run the Rust diffDocuments (counted; checked by the node side)
-      window.__rustDiffCalls = 0;
-      const f0 = el.rust?.compareDiff;
-      if (f0) Object.defineProperty(el.rust, 'compareDiff', { configurable: true, value: (a, b) => { window.__rustDiffCalls++; return f0(a, b); } });
       api.el = el;
       return true;
     },
@@ -398,7 +394,7 @@ const helpers = () => {
         f.exported = window.__exp.splice(0);
         // the printed pages: taken by the step that waits for host.print (both engines then compared, never a race)
         f.printed = window.__printedTaken ?? null; window.__printedTaken = null;
-        const wd = el.shadowRoot.querySelector('.uw-compare universal-write-diff');
+        const wd = el.shadowRoot.querySelector('.uw-compare universal-write-diff, .uw-compare universal-write-diff-ts');
         // the diff itself (the Rust diffDocuments under engine="rust", the TS one in the TS element) and its view
         f.compare = wd ? { comparing: el.classList.contains('uw-comparing'), stats: wd.stats, diff: wd._diff ?? null, text: fnv(new TextEncoder().encode(wd.shadowRoot?.textContent ?? '')) } : null;
         f.protected = el.isProtected();
@@ -442,7 +438,7 @@ const helpers = () => {
       const bytes = el.saveDocx();
       let bin = '';
       for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      return { pages: cs.length, screen, shots, sel: keepSel, docx: btoa(bin), rustDiffCalls: window.__rustDiffCalls ?? 0, midShots: window.__shots ?? [] };
+      return { pages: cs.length, screen, shots, sel: keepSel, docx: btoa(bin), midShots: window.__shots ?? [] };
     },
     async exports() {
       const el = api.el;
@@ -767,8 +763,8 @@ const SCRIPTS = {
       { button: 'mailmerge' },
       { button: 'mergefield' },
       { button: 'compare' },
-      { js: `for (let i = 0; !el.shadowRoot.querySelector('.uw-compare universal-write-diff')?.stats; i++) { if (i > 2400) throw new Error('compare not ready in 120 s'); await new Promise((r) => setTimeout(r, 50)); } return el.classList.contains('uw-comparing');` },
-      { js: `el.shadowRoot.querySelector('.uw-compare universal-write-diff')?.dispatchEvent(new CustomEvent('close-request', { bubbles: true, composed: true })); return el.classList.contains('uw-comparing');` },
+      { js: `for (let i = 0; !el.shadowRoot.querySelector('.uw-compare universal-write-diff, .uw-compare universal-write-diff-ts')?.stats; i++) { if (i > 2400) throw new Error('compare not ready in 120 s'); await new Promise((r) => setTimeout(r, 50)); } return el.classList.contains('uw-comparing');` },
+      { js: `el.shadowRoot.querySelector('.uw-compare universal-write-diff, .uw-compare universal-write-diff-ts')?.dispatchEvent(new CustomEvent('close-request', { bubbles: true, composed: true })); return el.classList.contains('uw-comparing');` },
       { js: `el.loadDocx(new Uint8Array(await (await fetch('/docs/' + window.__doc)).arrayBuffer()), { protected: true }); await es.settle(); return el.isProtected();` },
       { button: 'enableEditing' },
       { js: `return [el.isProtected(), el.layoutPageCount()];` },
@@ -832,11 +828,21 @@ const WC_F7A0 = { id: 'Word manda sobre o TS (WordCraft fields C1b and B22)', wh
 const wcRoman = (t) => (typeof t === 'string' ? t.replace(/(coração|documento)([ivxlc]+)(?=\s)/g, (_, w, r) => w + r.toUpperCase()) : t);
 /** the printed pages of the ED-713 block (f7a__7__0, a heading and the TOC added) that C1b and B22 change */
 const WC_ED713_PRINTED = [0, 1, 2, 3, 5, 6];
+/** wave B (W3): the TS side is the FROZEN element (editor_switch_lib.mjs): its chrome predates wave 7c W fix round 1 (the Tabs
+ *  dialog's OK without touching the default stop keeps Word's 708; the frozen chrome writes the shown 709 and dispatches uw-change);
+ *  this repository's chrome does the fix for both engines. The defTab facet from that step on, its event at that step */
+const FROZEN_TABS_OK = [
+  { from: 4, facets: ['defTab'], end: [], id: 'frozen chrome (wave 7c W fix round 1, Tabs dialog)', why: 'the frozen Tabs dialog writes 709 on OK; Word and this chrome keep 708' },
+  { from: 4, to: 4, facets: ['events'], end: [], id: 'frozen chrome (wave 7c W fix round 1, Tabs dialog)', why: 'the uw-change of that write' },
+];
+/** wave B (W5): loadPair of the compare package is asynchronous now (uo-compare.wasm): the facet of the Compare click itself can
+ *  precede the view; the next step waits for the view and compares it (stats, diff, text) */
+const W5_ASYNC_COMPARE = { from: 17, to: 17, facets: ['compare'], end: [], id: 'W5 async loadPair', why: 'the view appears after the click; compared at the next step' };
 const DECLARED = {
   'headers|para': W7C_DEFTAB,
   'tables|ruler': [W7C_DEFTAB, W7C_TABLES_RULER],
   'sections|ruler': W7C_DEFTAB,
-  'hyperlinks|bar': W7C_DEFTAB,
+  'hyperlinks|bar': [W7C_DEFTAB, ...FROZEN_TABS_OK, W5_ASYNC_COMPARE],
   // the pages printed by File > Print of f2-3-0 (the `file` family): the run coloured by a theme colour of a document without a
   // theme part — TS C00000 (`w:color`), Rust accent2 of Word's 2023 scheme E97132 (front B's gate-O3, theme_word.rs: Word decides)
   'f2-3-0|file': { end: ['printed pages'], id: 'ED-314 / B gate-O3', why: 'theme colors of a document without a theme part (Word 2023 scheme)' },
@@ -860,7 +866,7 @@ const DECLARED = {
   ],
   'f7a__7__0|para': [{ ...WC_F7A0, from: 4, facets: ['ruler'], end: ['screen (A1 overlays on)'] }, { ...WC_F7A0, from: 32, facets: ['answer'], end: [] }],
   'f7a__7__0|ruler': { ...WC_F7A0, from: 2, facets: ['ruler'], end: ['screen (A1 overlays on)'] },
-  'f7a__7__0|bar': { ...WC_F7A0, from: 11, facets: ['printed'], end: ['screen (A1 overlays on)'] },
+  'f7a__7__0|bar': [{ ...WC_F7A0, from: 11, facets: ['printed'], end: ['screen (A1 overlays on)'] }, ...FROZEN_TABS_OK, W5_ASYNC_COMPARE],
   'f8__7__0|file': { end: ['printed pages'], id: 'Word manda sobre o TS (WordCraft fields C1b and B22)', why: 'the printed pages: Word\'s text height of multiple-spaced lines over several faces, Word\'s \\* switch results' },
   'f7b__7__0|file': { end: ['printed pages'], id: 'Word manda sobre o TS (WordCraft fields C1b)', why: 'the printed pages: Word\'s text height of multiple-spaced lines over several faces' },
   'styles|font': { tags: { 'glow-shot': ['answer'] }, end: [], id: 'ED-710', why: 'as f7a__7__0|font' },
@@ -985,8 +991,8 @@ async function runFamily(fam) {
       const ta = a.steps[i].facets.canvases;
       if (ta && (tag === 'web' || tag === 'draft' || tag === 'outline') && cssH(cv) > cssH(ta) * 1.15 + 40) fail(`${key}: @${i} ${tag} sheet ${cssH(cv)} px tall, the TS strip ${cssH(ta)} px`);
     });
-    if (fam === 'bar' && !b.end.rustDiffCalls) fail(`${key}: the bar's Compare did not run the Rust diffDocuments under engine="rust"`);
-    if (fam === 'bar' && a.end.rustDiffCalls) fail(`${key}: the TS element ran the Rust diff`);
+    // wave B (W3/W5): both engines' Compare is the compare package on uo-compare.wasm (the TS side: the frozen package); the
+    // `compare` facet (stats, the diff, the view's text) is compared above
     if (process.env.UO_EF_DUMP) for (const [e, r] of Object.entries(runs)) (r.end.midShots ?? []).forEach((sh, k) => sh.forEach((u, i) => { if (u) writeFileSync(join(outDir, `${key.replace(/[|]/g, '_')}-${e}-shot${k}-p${i}.png`), Buffer.from(u.split(',')[1], 'base64')); }));
     check('pages after load', a.pages, b.pages);
     a.steps.forEach((sa, i) => {
@@ -1831,6 +1837,7 @@ for (const f of fams) await runFamily(f);
 if (MODE === 'file' || MODE === 'all') await runFile();
 if (MODE === 'extra' || MODE === 'all') await runExtra();
 if (MODE === 'memory' || MODE === 'all') await runMemory();
+if (await env.guardReport()) { failures++; console.log('FAIL guard: this repository\'s element used TS engine exports (above)'); }
 await env.close();
 console.log(`editor_switch_format (${MODE}): ${((Date.now() - t0) / 1000).toFixed(0)} s; ${failures ? `${failures} FAILURE(S)` : 'ok'}`);
 process.exit(failures ? 1 : 0);

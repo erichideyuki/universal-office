@@ -179,6 +179,20 @@ export function bindWrite(w, host) {
       const flags = o.tsHyphenation ? 1 << 16 : 0;
       return lines(take(w.uo_write_hyphenation_patterns(this.#live(), env.ptr, ...text(appLanguages.join('\n')), flags), 'hyphenationPatterns'));
     }
+    /** wave B (W2): `getLinks()` = `documentLinks(full.blocks)`: `[{ address?, anchor?, text }]` in document order */
+    links() {
+      return JSON.parse(dec.decode(take(w.uo_write_links(this.#live()), 'links')));
+    }
+    /** wave B (W2): `getCustomInlines(type?)` = `documentCustomInlines(full.blocks, type)`: `[{ type, data, fallbackText }]` */
+    customInlines(type) {
+      const has = type !== undefined && type !== null;
+      return JSON.parse(dec.decode(take(w.uo_write_custom_inlines(this.#live(), ...(has ? text(String(type)) : [0, 0]), has ? 1 : 0), 'customInlines')));
+    }
+    /** wave B (W2): the body block bookmark `name` starts in (`full.bookmarks.get(name)`), or null */
+    bookmarkBlock(name) {
+      const b = w.uo_write_bookmark_block(this.#live(), ...text(String(name)));
+      return b < 0 ? null : b;
+    }
     /** `layoutDocument(full, viewer provider, options)` */
     layout(env, o = {}) {
       const now = o.now instanceof Date ? o.now.getTime() : (o.now ?? Date.now());
@@ -302,6 +316,24 @@ export function bindWrite(w, host) {
       const g = reader(take(w.uo_layout_run_boxes(this.#live(), kind === 'links' ? 0 : 1), 'runBoxes'));
       const out = [];
       for (let i = 0, n = g.u32(); i < n; i++) out.push({ page: g.u32(), x: g.f64(), y: g.f64(), w: g.f64(), h: g.f64(), baseline: g.f64(), value: g.str() });
+      return out;
+    }
+    /**
+     * wave B (W2): the plugin inlines' boxes with what a renderer needs: `[{ page, x, y, w, h, baseline, value: { type, data,
+     * fallbackText }, props, face, sizePt, color }]` (twips; `face` the index of the glyph run's face, -1 without one)
+     */
+    inlineBoxes() {
+      return JSON.parse(dec.decode(take(w.uo_layout_inline_boxes(this.#live()), 'inlineBoxes')));
+    }
+    /** wave B (W2): a renderer's `measureText(text)` in face `face` (-1: none) at `sizePt`, twips */
+    measureText(face, sizePt, s) {
+      return w.uo_layout_measure_text(this.#live(), face, sizePt, ...text(s));
+    }
+    /** wave B (W2): the text of each link box's run (`runBoxes('links')` order): the TS box's `run.text` (`udv-link-click`) */
+    linkTexts() {
+      const g = reader(take(w.uo_layout_link_texts(this.#live()), 'linkTexts'));
+      const out = [];
+      for (let i = 0, n = g.u32(); i < n; i++) out.push(g.str());
       return out;
     }
     /** `blockLine(layout, block)`: `{ page, y }` or null */

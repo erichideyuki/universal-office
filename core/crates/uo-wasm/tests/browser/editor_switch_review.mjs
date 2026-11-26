@@ -17,10 +17,9 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
-import { setup, core, repo, fwd } from './editor_switch_lib.mjs';
+import { setup, tsRoot, core, repo, fwd } from './editor_switch_lib.mjs';
 
-const root = process.env.UO_TS_ROOT;
-if (!root) throw new Error('set UO_TS_ROOT to the frozen TS checkout');
+const root = tsRoot;
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
 const MODE = arg('--mode', 'all');
 const SOAK = Number(process.env.UO_ER_SOAK ?? 30);
@@ -63,7 +62,7 @@ const helpers = () => {
   const api = {
     el: null,
     async make(engine) {
-      const el = document.createElement('universal-write');
+      const el = document.createElement(window.__wtag(engine));
       if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       el.setAttribute('author', 'Ana');
@@ -937,6 +936,7 @@ for (const f of fams) await runFamily(f);
 if (MODE === 'spell' || MODE === 'all') await runSpell();
 if (MODE === 'wordmarks' || MODE === 'all') await runWordMarks();
 if (MODE === 'memory') await runMemory();
+if (await env.guardReport()) { failures++; console.log('FAIL guard: this repository\'s element used TS engine exports (above)'); }
 await env.close();
 console.log(`editor_switch_review (${MODE}): ${((Date.now() - t0) / 1000).toFixed(0)} s; ${failures ? `${failures} FAILURE(S)` : 'ok'}`);
 process.exit(failures ? 1 : 0);

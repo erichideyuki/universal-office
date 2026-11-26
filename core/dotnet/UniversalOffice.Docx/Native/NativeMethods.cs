@@ -86,6 +86,15 @@ internal static unsafe partial class NativeMethods
     [LibraryImport(Library, EntryPoint = "uo_docx_to_pdf")]
     internal static partial int DocxToPdf(ConverterHandle converter, byte* data, nuint len, PdfJob* job, CancelHandle cancel, out BufferHandle pdf);
 
+    // document comparison (rust-only plan W5, uo-ffi src/compare.rs)
+    internal const uint CompareMyers = 1;
+    internal const uint CompareNoIntra = 2;
+    internal const uint CompareTrusted = 4;
+    internal const uint CompareView = 8;
+
+    [LibraryImport(Library, EntryPoint = "uo_docx_compare")]
+    internal static partial int DocxCompare(byte* a, nuint aLen, byte* b, nuint bLen, uint flags, out BufferHandle result);
+
     [LibraryImport(Library, EntryPoint = "uo_buf_ptr")]
     internal static partial byte* BufPtr(BufferHandle buf);
 

@@ -1,10 +1,12 @@
-import { DocxPackage, convertDocToDocx, isWordBinary, readFullDocument, type FullDocument } from '@universal-office/docx-core';
+import type { CustomInline, DocumentLink } from '@universal-office/docx-core';
+import type { InlineRenderer } from '@universal-office/docx-layout';
 import { isFontFile, type FontResolver, type FontVariant } from '@universal-office/fonts';
 import {
-  WriteError, loadViewerModule,
-  type DecodedLayout, type Face, type FontSource, type LayoutOptions, type LoadWriteOptions, type PaintEnv, type ViewerEnv, type ViewerModule,
+  WriteError, convertDoc, isCompoundFile, loadViewerModule,
+  type DecodedLayout, type DocSource, type Face, type FontSource, type InlineBox, type LayoutOptions, type LoadWriteOptions, type PaintEnv,
+  type ViewerEnv, type ViewerModule,
 } from '@universal-office/write-engine';
-import { ASSET_FILES, advancesFile } from './fonts.js';
+import { ASSET_FILES, advancesFile } from './font-assets.js';
 import { decodeImage } from './image-decode.js';
 import type { TextLine } from './text-layer.js';
 
@@ -21,6 +23,16 @@ import type { TextLine } from './text-layer.js';
 
 /** O .wasm do motor: ao lado deste módulo (no pacote publicado, `chunks/uo-write.wasm`). */
 const WASM_FILE = 'uo-write.wasm';
+/** wave B (W1): o conversor de .doc, carregado só quando um .doc é aberto (`chunks/uo-doc.wasm`, ao lado deste módulo) */
+const DOC_WASM_FILE = 'uo-doc.wasm';
+
+/**
+ * wave B (W1): .doc (Word 97-2003) → .docx pelo módulo `uo-doc.wasm` (o D4 do Rust), carregado só no 1º .doc da página; `src`
+ * o módulo configurado, ou o do pacote. Os bytes que não são um Compound File voltam como estão. Lança `DocError`.
+ */
+export async function docxOf(bytes: Uint8Array, src?: DocSource): Promise<Uint8Array> {
+  return isCompoundFile(bytes) ? convertDoc(bytes, src ?? new URL(DOC_WASM_FILE, import.meta.url)) : bytes;
+}
 const LANGS = ['pt-BR', 'en', 'es'];
 /** Passadas de layout por carga: 1ª sem nada empurrado + as que as fontes pedidas refazem (o TS tem 4). */
 const MAX_PASSES = 5;
@@ -43,6 +55,8 @@ export interface RustHost {
    * The editor sets it; the viewer does not (the TS viewer has no such fallback: the picture stays a placeholder).
    */
   rasterFallback?: boolean;
+  /** wave B (W1): o `uo-doc.wasm` configurado (`configureEngine({ doc })`); sem ele, o do pacote */
+  docSource?(): DocSource | undefined;
 }
 
 export interface RelayoutOptions { view: 'print' | 'web'; webWidthTw: number }
@@ -56,7 +70,14 @@ export interface EngineDocument {
   layout(env: ViewerEnv, opts?: LayoutOptions): DecodedLayout;
   hyphenationPatterns(env: ViewerEnv, langs?: string[]): string[];
   free(): void;
+  /** wave B (W2): the document queries of the viewer's module (the editor's session answers them itself) */
+  links?(): DocumentLink[];
+  customInlines?(type?: string): CustomInline[];
+  bookmarkBlock?(name: string): number | null;
 }
+
+/** wave B (W2): a plugin inline's box of the Rust path: the TS `RunBox<CustomInline>` plus what the renderer reads of the page. */
+export interface RustInlineBox { page: number; x: number; y: number; w: number; h: number; baseline: number; value: CustomInline; inline: InlineBox }
 
 /** O que o motor pediu e não havia: a família e as variantes. */
 type MissingFont = { family: string; variants: FontVariant[] };
@@ -130,9 +151,7 @@ export class RustSession {
   private mod: ViewerModule | null = null;
   private page: PageFonts | null = null;
   private doc: EngineDocument | null = null;
-  private docx: Uint8Array | null = null;
   private readonly layouts = new Set<DecodedLayout>();
-  private model: FullDocument | null = null;
   private disposed = false;
   private readonly envs = new WeakMap<DecodedLayout, PaintEnv>();
   private readonly texts = new WeakMap<DecodedLayout, Map<number, PageText>>();
@@ -174,9 +193,13 @@ export class RustSession {
     return src.wasm === undefined && src.engine === undefined ? { ...src, engine: 'js' } : src;
   }
 
-  /** Abre o documento (.docx ou .doc). LANÇA em arquivo inválido ANTES de mudar qualquer estado. `false`: a sessão acabou no meio. */
+  /**
+   * Abre o documento (.docx ou .doc: wave B, W1, pelo `uo-doc.wasm`). LANÇA em arquivo inválido ANTES de mudar qualquer estado.
+   * `false`: a sessão acabou no meio.
+   */
   async open(bytes: Uint8Array): Promise<boolean> {
-    const docx = isWordBinary(bytes) ? convertDocToDocx(bytes) : bytes;
+    const docx = await docxOf(bytes, this.host.docSource?.());
+    if (this.disposed) return false;
     // uma instância parada por um trap (`WebAssembly.RuntimeError`) é largada: o próximo uso instancia um módulo novo
     if (!this.mod || this.mod.dead) this.mod = await loadViewerModule(this.moduleSource());
     const mod = this.mod;
@@ -185,28 +208,33 @@ export class RustSession {
     this.releaseLayouts();
     this.doc?.free();
     this.doc = doc;
-    this.docx = docx;
-    this.model = null;
     return true;
   }
 
   /**
    * Adota um documento aberto fora daqui (a sessão do editor) no módulo `mod`: o mesmo fim de `open()` (layouts e documento
-   * anteriores liberados). Os bytes do .docx não ficam: `tsModel()` responde null.
+   * anteriores liberados).
    */
   adoptDocument(mod: ViewerModule, doc: EngineDocument): void {
     this.releaseLayouts();
     this.doc?.free();
     this.mod = mod;
     this.doc = doc;
-    this.docx = null;
-    this.model = null;
   }
 
-  /** O modelo do documento no motor TS (só para o que o motor Rust ainda não entrega: indicadores, links, inlines). */
-  tsModel(): FullDocument | null {
-    if (!this.docx) return null;
-    return (this.model ??= readFullDocument(DocxPackage.load(this.docx)));
+  /** wave B (W2): `getLinks()` from the engine (`documentLinks(full.blocks)` of the TS); [] without a document */
+  links(): DocumentLink[] {
+    return this.doc?.links?.() ?? [];
+  }
+
+  /** wave B (W2): `getCustomInlines(type?)` from the engine (`documentCustomInlines(full.blocks, type)` of the TS) */
+  customInlines(type?: string): CustomInline[] {
+    return this.doc?.customInlines?.(type) ?? [];
+  }
+
+  /** wave B (W2): the body block a bookmark starts in (`full.bookmarks.get(name)` of the TS), or null */
+  bookmarkBlock(name: string): number | null {
+    return this.doc?.bookmarkBlock?.(name) ?? null;
   }
 
   /** Libera um layout (idempotente). */
@@ -227,8 +255,6 @@ export class RustSession {
     this.doc?.free();
     this.doc = null;
     this.page = null;
-    this.docx = null;
-    this.model = null;
   }
 
   private async prepare(page: PageFonts, doc: EngineDocument): Promise<void> {
@@ -480,6 +506,61 @@ export class RustSession {
     decodeImage({ data: data ?? new Uint8Array(0), ext: entry.ext, svg: svg ?? undefined, widthTwips: entry.widthTwips, heightTwips: entry.heightTwips }, fallback);
     if (m.get(id) === 'loading') this.pendingImages++; // wave 7c (V): still decoding after the call (an SVG/raster decode is async)
     return null;
+  }
+
+  // ───────────────────────── inlines de plugin (wave B, W2) ─────────────────────────
+
+  /**
+   * The plugin inlines' boxes of `dl`, per page (the TS `runBoxes(full, layout, (r) => r.custom)` grouped by page): the value
+   * (`{ type, data, fallbackText }`) and what a renderer reads of the page, from the engine (SW-7 closed).
+   */
+  inlineBoxes(dl: DecodedLayout): RustInlineBox[][] {
+    const out: RustInlineBox[][] = dl.pages.map(() => []);
+    for (const b of dl.inlineBoxes()) {
+      const value: CustomInline = { type: b.value.type, data: b.value.data, fallbackText: b.value.fallbackText };
+      out[b.page]?.push({ page: b.page, x: b.x, y: b.y, w: b.w, h: b.h, baseline: b.baseline, value, inline: b });
+    }
+    return out;
+  }
+
+  /**
+   * Paints the plugin inlines of a page over what the engine drew: the TS `paintCustomInlines` (docx-layout inline-renderer.ts)
+   * step for step on the engine's data — the fallback text's box cleared, the renderer's `draw` called with the glyph run's face
+   * (the engine's `FontFace`), size and colour, and `measureText` answered by the engine (`advanceWidth` of the same font file).
+   * `ctx` comes in twips (as `paintItems`); the renderer gets device px and the px/twip scale.
+   */
+  paintInlines(
+    ctx: CanvasRenderingContext2D, dl: DecodedLayout, boxes: readonly RustInlineBox[], renderers: ReadonlyMap<string, InlineRenderer>,
+    opts: { dark?: boolean; paper?: string } = {},
+  ): void {
+    const env = this.paintEnv(dl);
+    const m = ctx.getTransform();
+    const scale = m.a;
+    for (const box of boxes) {
+      const renderer = renderers.get(box.value.type);
+      if (!renderer?.draw) continue;
+      const b = box.inline;
+      const sizePt = b.sizePt;
+      const measureText = (text: string): number => dl.measureText(b.faceIndex, sizePt, text);
+      const css = b.face ? env.fontOf(b.face) : { family: 'sans-serif', weight: 400, italic: false };
+      const ink = env.color(b.color);
+      const fallbackText = renderer.toText?.(box.value.data) ?? box.value.fallbackText;
+      ctx.save();
+      ctx.fillStyle = opts.paper ?? (opts.dark ? '#1e1e1e' : '#ffffff');
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.setTransform(1, 0, 0, 1, m.e, m.f);
+      ctx.font = `${css.italic ? 'italic ' : ''}${css.weight} ${sizePt * 20 * scale}px ${css.family}`;
+      ctx.fillStyle = ink;
+      try {
+        renderer.draw({
+          data: box.value.data, fallbackText, props: b.props as unknown as Parameters<NonNullable<InlineRenderer['draw']>>[0]['props'],
+          sizePt, measureText, ctx,
+          xTwips: box.x, yTwips: box.y, baselineTwips: box.baseline, widthTwips: box.w, heightTwips: box.h,
+          scale, dark: !!opts.dark, color: ink,
+        });
+      } catch { /* renderer com erro: fica a caixa apagada com o texto de reserva por baixo */ }
+      ctx.restore();
+    }
   }
 
   // ───────────────────────── texto ─────────────────────────

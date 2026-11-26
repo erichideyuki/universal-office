@@ -23,10 +23,9 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
-import { setup, core } from './editor_switch_lib.mjs';
+import { setup, tsRoot, core } from './editor_switch_lib.mjs';
 
-const root = process.env.UO_TS_ROOT;
-if (!root) throw new Error('set UO_TS_ROOT to the frozen TS checkout');
+const root = tsRoot;
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
 const MODE = arg('--mode', 'all');
 const SOAK = Number(process.env.UO_ES_SOAK ?? 30);
@@ -67,7 +66,7 @@ const helpers = () => {
     el: null,
     reg: null,
     async make(engine, o = {}) {
-      const el = document.createElement('universal-write');
+      const el = document.createElement(window.__wtag(engine));
       if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       if (o.topbar) { el.setAttribute('topbar', ''); el.setAttribute('toolbar', 'ribbon'); el.setAttribute('lang', 'en'); }
@@ -216,7 +215,7 @@ const helpers = () => {
       return v === undefined ? null : J(v);
     },
     /** where the keyboard goes now (a probe step: the focused element through the shadow roots) */
-    focusPath() { const out = []; let d = document; while (d && d.activeElement) { const a = d.activeElement; out.push(a.tagName.toLowerCase() + (a.className && typeof a.className === 'string' ? '.' + a.className.split(' ')[0] : '')); d = a.shadowRoot; } const i = api.el.input; let n = i, inert = false; while (n) { if (n.inert) inert = true; n = n.parentNode ?? n.host; } return out.join('>') + (i ? ` ro=${i.readOnly} dis=${i.disabled} inert=${inert} val=${JSON.stringify(i.value)}` : ''); },
+    focusPath() { const out = []; let d = document; while (d && d.activeElement) { const a = d.activeElement; out.push(a.tagName.toLowerCase().replace(/^universal-write-ts$/, 'universal-write') + (a.className && typeof a.className === 'string' ? '.' + a.className.split(' ')[0] : '')); d = a.shadowRoot; } const i = api.el.input; let n = i, inert = false; while (n) { if (n.inert) inert = true; n = n.parentNode ?? n.host; } return out.join('>') + (i ? ` ro=${i.readOnly} dis=${i.disabled} inert=${inert} val=${JSON.stringify(i.value)}` : ''); },
     /** text through the proxy's input event (what the browser does on a key: used after the dialogs below) */
     async inputText(t) { const i = api.el.input; i.value = t; i.dispatchEvent(new Event('input', { bubbles: true })); await api.settle(); },
     /** the open dialogs of the element (the bars' dialogs) */
@@ -981,6 +980,7 @@ if (MODE === 'chrome' || MODE === 'all') {
 }
 
 const pe = env.errors.length;
+if (await env.guardReport()) { failures++; console.log('FAIL guard: this repository\'s element used TS engine exports (above)'); }
 await env.close();
 if (pe) fail(`${pe} page error(s)`);
 console.log(failures ? `editor_switch_stories: ${failures} failure(s)` : 'editor_switch_stories: ok');

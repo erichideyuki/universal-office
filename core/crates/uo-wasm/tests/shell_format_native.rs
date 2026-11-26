@@ -291,39 +291,6 @@ fn round(env: *const UoWriteEnv, docx: &[u8]) {
         uo_layout_free(l);
         uo_session_free(h);
     }
-    let (a, b) = (put(docx), put(&d3("styles.docx")));
-    // SAFETY: both buffers come from `put` and are consumed.
-    let _ = take(unsafe { uo_shell_fmt_compare(a.0, a.1, b.0, b.1, 0) });
-}
-
-/// **D**: File > Compare (D-A1-3): `uo_shell_fmt_compare` answers the Rust `diffDocuments` as the TS `DocDiff` JSON: a
-/// document with itself has no edits, two different documents have some (the stats add up), the options are read, and an
-/// unreadable document is status 5 with its reason.
-#[test]
-fn d_compare() {
-    let cmp = |a: &[u8], b: &[u8], flags: u32| -> (i32, String) {
-        let (pa, pb) = (put(a), put(b));
-        // SAFETY: both buffers come from `put` and are consumed.
-        let (st, d) = take(unsafe { uo_shell_fmt_compare(pa.0, pa.1, pb.0, pb.1, flags) });
-        (st, String::from_utf8(d).unwrap())
-    };
-    let (x, y) = (d3("hyperlinks.docx"), d3("styles.docx"));
-    let (st, same) = cmp(&x, &x, 0);
-    assert_eq!(st, 0, "{same}");
-    assert!(same.starts_with("{\"edits\":[") && same.contains("\"inserted\":0,\"deleted\":0,\"changed\":0,\"formatOnly\":0"), "{same}");
-    let (st, diff) = cmp(&x, &y, 0);
-    assert_eq!(st, 0);
-    assert!(!diff.contains("\"inserted\":0,\"deleted\":0,\"changed\":0,\"formatOnly\":0"), "{diff}");
-    let (st, myers) = cmp(&x, &y, 1);
-    assert_eq!(st, 0);
-    let (_, nointra) = cmp(&x, &y, 2);
-    assert!(!nointra.contains("\"intra\""), "{nointra}");
-    println!("D: compare {} B (histogram), {} B (myers), {} B (no intra)", diff.len(), myers.len(), nointra.len());
-    let (st, why) = cmp(b"not a zip", &y, 0);
-    assert_eq!(st, 5, "{why}");
-    assert!(why.starts_with("a: "), "{why}");
-    let (st, _) = cmp(&[], &[], 0);
-    assert_eq!(st, 5);
 }
 
 #[test]

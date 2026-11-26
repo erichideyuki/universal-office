@@ -4,9 +4,8 @@
 // Hifenização Manual; o localizar/substituir simples, a contagem, os links, os inlines de plugin, os campos externos e os
 // estilos internos. Cada handler é o método público do TS com o MESMO nome; os comandos são os da sessão (FormatCmd,
 // ParagraphCmd, TextLayoutCmd, ReferenceCmd) ou os nativos de shell_format.rs.
-import { validBookmarkName } from './references.js';
+import { dedupeTabs, tabInfo, validBookmarkName } from './shell-rules.js';
 import type { SessionCommand } from '@universal-office/write-session';
-import { dedupeTabs, tabInfo } from './navigation.js';
 import { FormatCtx, sync, type Handlers } from './rust-format-core.js';
 
 type ThemeRef = { themeColor: string; tint?: number; shade?: number };

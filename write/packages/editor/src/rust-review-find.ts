@@ -3,7 +3,7 @@
 // uo-bindings.md "Wave 5 — R"). As respostas na forma do TS; os números de volta (contagens, achou/não achou) vêm
 // das consultas `navigationResult`/`referencesResult` da sessão depois do comando.
 import { openExternalLink } from './external-link.js';
-import { validBookmarkName } from './references.js';
+import { validBookmarkName } from './shell-rules.js';
 import { Ctx, changed, linePx, paraLines, scrollToPos, searchLocKey, storyCtx, storyLines, toBody, type Pos } from './rust-review-core.js';
 import { runsOf } from './rust-review-revisions.js';
 

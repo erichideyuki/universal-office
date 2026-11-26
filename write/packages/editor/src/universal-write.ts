@@ -66,7 +66,6 @@ import {
   type Block,
   readStylesXml,
   blankDocxPackage,
-  isLanguageTag,
   clearRunFormatting,
   clearParaFormatting,
   clearPara,
@@ -133,7 +132,6 @@ import {
   pictureBox,
   WATERMARK_GALLERY,
   WATERMARK_TEXTS,
-  WORD_PATTERNS,
   type PageBackground,
   type WatermarkSpec,
   type WatermarkInfo,
@@ -172,6 +170,9 @@ import { pageFillFrom, themeTintShade, GRADIENT_PRESETS, GRADIENT_VARIANTS, type
 import { effectExtentOf, zFor, fillFitCrop, aspectCrop, Z_FIRST, SHADOW_PRESETS, REFLECTION_PRESETS, GLOW_SIZES, glowPreset, bevel3D, RECOLOR_PRESETS } from './picture-ops.js';
 import { adjustSaturation, adjustTemperature, adjustSharpen, adjustBrightnessContrast, wrapContour, SHAPE_STYLE_PRESETS } from '@universal-office/drawingml';
 import { isShapeFill, shapeStyleIndex, TEXTBOX_TEMPLATES, textboxTemplateSpec, gradientVariations } from './shape-ops.js';
+// wave B (W3): data and pure helpers the Rust path shares (record "Write editor chrome without the TS engine")
+import { isLanguageTag, WORD_PATTERNS } from './shell-pure.js';
+import { ShellFont } from './shell-font.js';
 import {
   ensureNoteStyles, noteBlocks, flattenBlocks, setNoteBlocks, cloneBlocks, nextNoteId, markNoteRuns, markNoteRunsInTable,
   isNoteMark, convertNoteContent, effectiveNoteOptions, notePropsOf, NOTE_DEFAULTS, type NoteOptions,
@@ -1672,6 +1673,9 @@ export class UniversalWriteElement extends HTMLElement {
     const m = await import('./rust-engine.js');
     UniversalWriteElement.rustStats = m.engineStats;
     this.rust = await m.startRustEditor(this, UniversalWriteElement.prototype, () => UniversalWriteElement.engineSource);
+    // wave B (W3): the shell's font registry asks the module for glyph ids (shell-font.ts)
+    const ck = await import('./rust-chrome-kit.js');
+    this.shellGlyphs = (bytes, cps) => ck.chromeBinding(this)?.glyphIds(bytes, cps) ?? null;
     // um load*() chamado antes do uw-ready rodou no TS (as rotas ainda não existiam): o modelo TS que ele deixou não
     // está na tela e as consultas desligadas leriam dele — com engine="rust" o modelo TS fica sempre vazio (ED-27)
     this.model = null;
@@ -1727,6 +1731,8 @@ export class UniversalWriteElement extends HTMLElement {
     }
     const req = ++this.chromeReq;
     const { setupChrome, barKit } = await import('./chrome.js');
+    // wave B (W3): the engine math of the galleries/previews comes from the kit of this element's engine (chrome-kit.ts)
+    await (await import('./chrome-kit.js')).prepareChromeKit(this);
     if (req !== this.chromeReq) return; // superado por outra mudança
     const lang = uiLang(this);
     const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, contributions: this.toolbarContributions(lang, barKit) });
@@ -1841,6 +1847,16 @@ export class UniversalWriteElement extends HTMLElement {
     }
   }
 
+  /**
+   * A font of the shell's registry: the TS engine's `SfntFont`, or under engine="rust" a `ShellFont` (the bytes, and the glyph
+   * ids from the session module when asked: the registry only answers `canvasFont`/`markerPreview` there — wave B, W3).
+   */
+  private layoutFont(bytes: Uint8Array): LayoutFont {
+    return this.engine === 'rust' ? new ShellFont(bytes, () => this.shellGlyphs) as unknown as LayoutFont : new SfntFont(bytes);
+  }
+  /** engine="rust": the session module's glyph lookup (set when the engine starts) */
+  private shellGlyphs: ((bytes: Uint8Array, cps: readonly number[]) => number[] | null) | null = null;
+
   private async installFontAssets(assets: readonly UniversalWriteFontAsset[]): Promise<void> {
     const sets: Record<string, Record<FontVariant, SfntFont>> = {};
     this.fontBytes = {};
@@ -1855,9 +1871,9 @@ export class UniversalWriteElement extends HTMLElement {
       document.fonts.add(await face.load());
       this.loadedFamilyNames.add(asset.family);
       sets[asset.family] ??= {} as Record<FontVariant, SfntFont>;
-      const font = new SfntFont(bytes);
-      if (asset.advances) font.setAdvanceTable(asset.advances);
-      sets[asset.family]![asset.variant] = font;
+      const font = this.layoutFont(bytes);
+      if (asset.advances && this.engine !== 'rust') (font as SfntFont).setAdvanceTable(asset.advances);
+      sets[asset.family]![asset.variant] = font as SfntFont;
       this.fontFiles.set(font, { name: asset.family, bytes });
       (this.fontBytes[asset.family] ??= {})[asset.variant] = bytes;
     }
@@ -3347,7 +3363,7 @@ export class UniversalWriteElement extends HTMLElement {
     const bytes = r.faces[v];
     if (bytes) {
       try {
-        const sf = new SfntFont(bytes);
+        const sf = this.layoutFont(bytes);
         if (r.embeddable) this.fontFiles.set(sf, { name: r.cssFamily, bytes });
         (this.fontBytes[r.cssFamily] ??= {})[v] = bytes;
         return sf;

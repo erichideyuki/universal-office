@@ -115,6 +115,10 @@ pub use docx::{DOCX_PACKAGE_LIMITS, DOCX_READ_LIMITS, docx_seeds, read_docx};
 mod d5;
 pub use d5::{compare_docx, d5_seeds, export_docx, odt_read};
 
+// the view buffer of uo-compare.wasm (rust-only plan W5)
+mod compare_view;
+pub use compare_view::compare_view;
+
 mod d3;
 pub use d3::{api_open_sanitize_save, api_template_apply, d3_seeds};
 
@@ -197,6 +201,7 @@ pub const TARGETS: &[(&str, Target)] = &[
     ("odt_read", odt_read),
     ("export_docx", export_docx),
     ("compare_docx", compare_docx),
+    ("compare_view", compare_view),
     ("api_open_sanitize_save", api_open_sanitize_save),
     ("api_template_apply", api_template_apply),
     ("image_decode", image_decode),

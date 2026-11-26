@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const W = resolve(here, '../../../../..').replace(/\\/g, '/');
-const R = (process.env.UO_TS_ROOT ?? '').replace(/\\/g, '/');
-if (!R) throw new Error('UO_TS_ROOT: the frozen TS root');
+// wave B (W3): the frozen root by default (record "Write editor chrome without the TS engine (as built)")
+const R = (process.env.UO_TS_ROOT ?? 'D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx').replace(/\\/g, '/');
 const PKG = process.env.UO_ES_PKG ?? 'editor';
 const NM = `${R}/write/node_modules`;
 

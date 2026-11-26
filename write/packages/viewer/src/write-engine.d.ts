@@ -85,6 +85,35 @@ declare module '@universal-office/write-engine' {
 
   export interface RunBox { page: number; x: number; y: number; w: number; h: number; baseline: number; value: string }
 
+  /** wave B (W2): a link of the document (docx-core `DocumentLink`, read by the engine) */
+  export interface DocumentLink { address?: string; anchor?: string; text: string }
+
+  /** wave B (W2): a plugin inline (docx-core `CustomInline`, read by the engine) */
+  export interface CustomInlineValue { type: string; data: unknown; fallbackText: string }
+
+  /** wave B (W2): a plugin inline's box (twips) with what its renderer reads (the TS `paintCustomInlines`) */
+  export interface InlineBox {
+    page: number; x: number; y: number; w: number; h: number; baseline: number;
+    value: CustomInlineValue;
+    /** the run's properties (the renderer's `props`) */
+    props: Record<string, unknown>;
+    /** the glyph run's face (`run0.face`), null without a glyph run over the box; `faceIndex` its index (-1) */
+    face: Face | null;
+    faceIndex: number;
+    sizePt: number;
+    color: string;
+  }
+
+  /** wave B (W1): the `.doc` converter module (bytes, URL, Response or a promise of one) */
+  export type DocSource = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
+
+  /** wave B (W1): a refused `.doc` conversion (status 3 not a `.doc`, 4 password-protected, 7 a limit) */
+  export class DocError extends Error {
+    constructor(status: number, what: string, detail?: string);
+    readonly status: number;
+    readonly detail: string;
+  }
+
   export interface Annotations {
     comments: { id: number; author?: string; text: string; rects: { page: number; x: number; y: number; w: number; h: number }[] }[];
     headings: { level: number; text: string; page: number; y: number }[];
@@ -158,6 +187,12 @@ declare module '@universal-office/write-engine' {
     runBoxes(kind: 'links' | 'inlines'): RunBox[];
     navigation(): Navigation;
     blockLine(block: number): { page: number; y: number } | null;
+    /** wave B (W2): the plugin inlines' boxes with their values and the face/size/colour of the glyph run over them */
+    inlineBoxes(): InlineBox[];
+    /** wave B (W2): a renderer's `measureText(text)` in face `faceIndex` (-1: none) at `sizePt`, twips */
+    measureText(faceIndex: number, sizePt: number, text: string): number;
+    /** wave B (W2): the text of each link box's run, in `runBoxes('links')` order */
+    linkTexts(): string[];
     pdf(o?: { compress?: boolean; untrusted?: boolean }): Uint8Array;
     free(): void;
   }
@@ -166,6 +201,12 @@ declare module '@universal-office/write-engine' {
     readonly freed: boolean;
     hyphenationPatterns(env: ViewerEnv, langs?: string[]): string[];
     layout(env: ViewerEnv, opts?: LayoutOptions): DecodedLayout;
+    /** wave B (W2): `documentLinks(full.blocks)` */
+    links(): DocumentLink[];
+    /** wave B (W2): `documentCustomInlines(full.blocks, type)` */
+    customInlines(type?: string): CustomInlineValue[];
+    /** wave B (W2): the body block a bookmark starts in (`full.bookmarks.get(name)`), or null */
+    bookmarkBlock(name: string): number | null;
     free(): void;
   }
 
@@ -190,4 +231,8 @@ declare module '@universal-office/write-engine' {
 
   export function loadViewerModule(src?: LoadWriteOptions): Promise<ViewerModule>;
   export function viewerModuleLoaded(): boolean;
+  /** wave B (W1): `.doc` → `.docx` bytes with `uo-doc.wasm` (a fresh instance per conversion); throws `DocError` */
+  export function convertDoc(bytes: Uint8Array, src: DocSource): Promise<Uint8Array>;
+  /** wave B (W1): a Compound File signature (a `.doc` or another legacy Office file) */
+  export function isCompoundFile(bytes: Uint8Array | null | undefined): boolean;
 }

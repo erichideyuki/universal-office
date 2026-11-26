@@ -31,7 +31,7 @@ pub(crate) fn esc(s: &str) -> String {
 }
 
 /// `STYLE_ORDER` (CT_Style).
-const STYLE_ORDER: &[&str] = &[
+pub const STYLE_ORDER: &[&str] = &[
     "w:name",
     "w:aliases",
     "w:basedOn",
@@ -599,7 +599,7 @@ fn num(x: f64) -> String {
 /// `patchStyleRPr(raw, f)`: the `w:rPr` with `f` applied, as Word writes on modify: the font
 /// changes only ascii/hAnsi (their themes go; East Asian and complex stay), the size touches
 /// `w:sz`, the colour loses its theme, the toggles only the Latin one.
-pub(crate) fn patch_style_rpr(raw: Option<&str>, f: &StyleFormat) -> String {
+pub fn patch_style_rpr(raw: Option<&str>, f: &StyleFormat) -> String {
     let (open, close, mut kids) = split_or_new(raw, "w:rPr");
     let set = |kids: &mut Vec<Kid>, n: &str, xml: Option<&str>| set_kid(kids, RPR_ORDER, n, xml);
     match &f.font_ascii {
@@ -664,7 +664,7 @@ pub(crate) fn patch_style_rpr(raw: Option<&str>, f: &StyleFormat) -> String {
 }
 
 /// `patchStylePPr(raw, f)`: the `w:pPr` with `f` applied (spacing and indent merge attributes).
-pub(crate) fn patch_style_ppr(raw: Option<&str>, f: &StyleFormat) -> String {
+pub fn patch_style_ppr(raw: Option<&str>, f: &StyleFormat) -> String {
     let (open, close, mut kids) = split_or_new(raw, "w:pPr");
     match &f.alignment {
         Ch::Keep => {}

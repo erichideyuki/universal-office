@@ -1,0 +1,15 @@
+# uo-doc.wasm (feature write-doc): the .docx bytes of uo_doc_convert over the D4 corpus of uo-docx/tests/parity/doc.capture
+# (tests/doc_native.rs writes and checks it natively; tests/doc_api.test.mjs checks the wasm module against it)
+# key \t status \t len:sha256 of the .docx (- for a refusal)
+doc/caracteres	0	5098:5a76a52f93bcc389a0e2598bec9dd671fb0c6385d54fc760edc57ff450eb9a5c
+doc/cp1252	0	4345:99d8ed043180f6918aac09005cf28e8c55dcb23c7eef319b38dce3a3e77a59dc
+doc/degrades	0	5002:c71fc18d89a66de91b6ef4c5bd57f86c4586c4b8fa0a6e9cb939d17a9becae42
+doc/estilos	0	5005:cf2b520c23a159b4b8aa7c9909cb00d89919620732015c69025bdb6201485ee1
+doc/formas	0	6538:d07f04947a9702b9a9e7077ead661f669b6708df0776903cb3ed243a5e93f95e
+doc/imagens	0	6035:cc63ff9a095fe2b5ec108d812844ff36c3ea02c75b6f56861e5f77ca214e4977
+doc/listas	0	5445:59ed4c7ba820ae95c303ab950dcaa29f3d1980dda5e8cf5cc8bc1fc889ba0c21
+doc/notas-campos	0	6739:7e87a5cc146b8ea8efaf1900b039840d13bfbf841584c572e48a7a7e163c18f0
+doc/paragrafos	0	5122:996460bd3d1cb72d9a42322a7d8d17b9c4080810571f86d55048c59ec43beda8
+doc/secoes	0	7343:dd5f03ef0e305379737011b839a4f71912b3adb5ad157505450e4b65f8835205
+doc/tabelas	0	5076:271982ad0d1ec6dfdded4872501e934fe53316022d0693f0049875226f0afd3b
+mut	4008	ok=3744 protected=32 refused=228 limit=4	6104572f280de98037ac51b335ba7d03028131c4022d15ae11cb9c3ec87bfa55

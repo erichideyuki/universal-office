@@ -2,7 +2,12 @@
 // a formatação de cada trecho, para Colar. As regras de COMO cada opção usa isso (Manter
 // Formatação Original, Mesclar, padrão com estilos) ficam no editor; o que o Word grava
 // para o mesmo HTML foi medido em write/tools/home-lab (exp-paste.ps1, html-*).
-import type { RunProps } from '@universal-office/docx-core';
+/** The run props a fragment carries (the members of docx-core's `RunProps` this module sets; wave B, W3: typed here so the
+ *  editor's Rust path imports nothing of the TS engine). */
+interface RunProps {
+  bold: boolean; italic: boolean; underline: boolean; strike: boolean; vertAlign: 'superscript' | 'subscript';
+  fontAscii: string; color: string; szHalfPt: number; link: string; allCaps: boolean; smallCaps: boolean;
+}
 
 export interface HtmlRun {
   text: string;

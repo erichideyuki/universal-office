@@ -3,14 +3,13 @@
 // Imagem e o menu de contexto da imagem. Só DECLARA sobre a API pública do
 // <universal-write>; comando cuja API não existe fica oculto (supports).
 import { symbol, colorGrid, themePaletteColors, parseThemePick, STANDARD_COLORS, tileGrid, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type Lbl, type MenuEntry, type MenuItem } from '@universal-office/ui';
-import type { PicWrapKind, DmlColor, InlineImage } from '@universal-office/docx-core';
-import { paintPicture, type PictureLook } from '@universal-office/docx-layout';
+import type { PicWrapKind, DmlColor } from '@universal-office/docx-core';
+import { kitOf, type ChromeKit, type KitPictureLook as PictureLook } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
 import type { ChromeCtl } from './chrome-commands.js';
 import type { WidgetEnv } from './chrome-widgets.js';
 import { adjustCells, correctionsMenu, colorMenu as pictureColorMenu, transparencyMenu } from './chrome-picture-adjust.js';
-import { presetOutline } from '@universal-office/drawingml';
 import { CROP_SHAPES, POSITION_PRESETS, ASPECT_RATIOS, SHADOW_PRESETS, REFLECTION_PRESETS, SOFT_EDGE_PRESETS, GLOW_SIZES, BEVEL_PRESETS, ROTATION_PRESETS, LINE_WEIGHTS_PT, LINE_DASHES } from './picture-ops.js';
 
 const L = (en: string, pt: string, es: string): { en: string; pt: string; es: string } => ({ en, pt, es });
@@ -132,7 +131,7 @@ export const positionMenu = (): MenuEntry[] => [
 export const rotateMenu = (): MenuEntry[] => ['pic:rotate:right', 'pic:rotate:left', 'pic:flip:v', 'pic:flip:h', '-', 'pic:rotate:more'];
 
 /** Miniatura de uma forma predefinida (contorno oficial do DrawingML). */
-export function shapeThumb(tile: HTMLElement, prst: string): void {
+export function shapeThumb(kit: ChromeKit, tile: HTMLElement, prst: string): void {
   const W = 26, H = 22, dpr = Math.max(1, window.devicePixelRatio || 1);
   const c = document.createElement('canvas');
   c.width = W * dpr; c.height = H * dpr;
@@ -140,7 +139,7 @@ export function shapeThumb(tile: HTMLElement, prst: string): void {
   const x = c.getContext('2d')!;
   x.scale(dpr, dpr);
   x.translate(1.5, 1.5);
-  const o = presetOutline(prst, W - 3, H - 3);
+  const o = kit.presetOutline(prst, W - 3, H - 3);
   o.subs.forEach((sub, i) => {
     const p = new Path2D();
     for (const g of sub) {
@@ -165,7 +164,7 @@ const cropMenu = (env: WidgetEnv, ctx: BarContext) => (): MenuEntry[] => [
       content: (close) => tileGrid({
         sections: CROP_SHAPES.map((g) => ({ label: g.label, items: g.shapes.map(([prst, en, pt, es]) => ({ id: prst, label: L(en, pt, es) })) })),
         tile: { w: 30, h: 26 }, cols: 10, close, text: (l) => ctx.registry.text(l),
-        render: (tile, it) => shapeThumb(tile, it.id),
+        render: (tile, it) => shapeThumb(kitOf(env.ed), tile, it.id),
         onPick: (id) => { env.ed.cropImageToShape(id); ctx.after(); },
       }),
     }],
@@ -356,8 +355,7 @@ function sampleBitmap(hex: string): HTMLCanvasElement {
   }
   return c;
 }
-const THUMB_IMG = { data: new Uint8Array(0), ext: 'png', widthTwips: 0, heightTwips: 0 } as unknown as InlineImage;
-export function effectThumb(tile: HTMLElement, look: PictureLook | null, base: string): void {
+export function effectThumb(kit: ChromeKit, tile: HTMLElement, look: PictureLook | null, base: string): void {
   const W = 56, H = 48;
   const c = document.createElement('canvas');
   const dpr = window.devicePixelRatio || 1;
@@ -369,8 +367,8 @@ export function effectThumb(tile: HTMLElement, look: PictureLook | null, base: s
   // twips → px; a amostra tem 30×22 pt no centro (o reflexo a sobe um pouco)
   x.scale((dpr * 96) / 1440, (dpr * 96) / 1440);
   const w = 30 * 20, h = 22 * 20;
-  const it = { t: 'image' as const, x: (W * 15 - w) / 2, y: (H * 15 - h) / 2 - (look?.reflection ? 120 : 0), w, h, image: THUMB_IMG, ...(look ? { pic: look } : {}) };
-  if (look) paintPicture(x as unknown as CanvasRenderingContext2D, it, sampleBitmap(base));
+  const it = { x: (W * 15 - w) / 2, y: (H * 15 - h) / 2 - (look?.reflection ? 120 : 0), w, h };
+  if (look) kit.paintPicturePreview(x as unknown as CanvasRenderingContext2D, { ...it, pic: look }, sampleBitmap(base));
   else x.drawImage(sampleBitmap(base), it.x, it.y, it.w, it.h);
   tile.replaceChildren(c);
 }
@@ -430,7 +428,7 @@ export function effectsMenu(env: WidgetEnv, ctx: BarContext, shape = false): Men
   const grid = (sections: { label?: Lbl; items: GalleryItem[] }[], look: (id: string) => PictureLook | null, pick: (id: string) => void, selected: string | undefined, cols: number) => (close: () => void): HTMLElement =>
     tileGrid({
       sections, tile: { w: 64, h: 56 }, cols, text: t, close, ...(selected ? { selected } : {}),
-      render: (tile, it) => effectThumb(tile, look(it.id), base), onPick: (id) => { pick(id); ctx.after(); },
+      render: (tile, it) => effectThumb(kitOf(ed), tile, look(it.id), base), onPick: (id) => { pick(id); ctx.after(); },
     });
   const shadowLook = (id: string): PictureLook | null => {
     const p = SHADOW_PRESETS.find((x) => x.id === id);

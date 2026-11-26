@@ -3,7 +3,7 @@
 // <universal-sheet> num diálogo — o componente é do produto Sheet e vem sob
 // demanda (registrado pela página ou pelo `sheetLoader` do <universal-write>),
 // nunca embutido no Write.
-import { DocxPackage } from '@universal-office/docx-core';
+import { zipSync, type Zippable } from 'fflate';
 import { openDialog, pickLabels, type UiLang } from '@universal-office/ui';
 
 /** O que o diálogo usa do <universal-sheet>. */
@@ -20,8 +20,11 @@ const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n';
 
 /** Pasta de trabalho em branco (uma planilha) — o que o Word incorpora ao inserir. */
 export function blankXlsx(lang: UiLang): Uint8Array {
-  const pkg = DocxPackage.empty();
-  for (const p of pkg.partNames()) pkg.removePart(p);
+  // wave B (W3): the parts in order, zipped as the TS engine's `DocxPackage.save()` zips (`zipSync(parts, { level: 6 })`): the
+  // same bytes, without the engine's package (record "Write editor chrome without the TS engine")
+  const enc = new TextEncoder();
+  const parts: Zippable = {};
+  const pkg = { setPartText: (path: string, text: string): void => { parts[path] = enc.encode(text); } };
   pkg.setPartText('[Content_Types].xml', XML + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
     + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
     + '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
@@ -44,7 +47,7 @@ export function blankXlsx(lang: UiLang): Uint8Array {
     + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
     + '<cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>'
     + `<cellStyles count="1"><cellStyle name="${pickLabels(lang, { en: 'Normal', pt: 'Normal', es: 'Normal' })}" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
-  return pkg.save();
+  return zipSync(parts, { level: 6 });
 }
 
 /** O componente <universal-sheet> está disponível (registrado ou carregável). */

@@ -344,6 +344,10 @@ fn main() {
     // D5: the exporters, the ODF reader and the diff (docx seeds re-labelled, the generated .odt, packed pairs)
     for (target, data) in uo_opc_fuzz::d5_seeds(&repo) {
         c.add(target, &data);
+        // the view buffer of the diff (W5) takes the same packed pairs
+        if target == "compare_docx" {
+            c.add("compare_view", &data);
+        }
     }
     // D3: the Editing API over its harness fixtures (selectors and template/content pairs)
     for (target, data) in uo_opc_fuzz::d3_seeds(&repo) {
