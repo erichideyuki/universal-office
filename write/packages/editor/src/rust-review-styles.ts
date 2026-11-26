@@ -3,11 +3,12 @@
 // A sessão responde a lista 'all' com o uso (`listStyles`), a aparência (`styleLook`) e os padrões; o filtro, a ordem
 // (prioridade e a colação do idioma da interface: ED-302) e a política de formatação ficam aqui, como no TS.
 import { uiLang, uiLocale } from '@universal-office/ui';
-import { styleKey, type ResolvedPolicy } from './formatting-policy.js';
+import type { ResolvedPolicy } from './formatting-policy.js';
+import { styleKey } from './shell-rules.js';
 import type { RustEditor } from './rust-engine.js';
 import { Ctx, changed, outerCtx, storyCtx, type Pos } from './rust-review-core.js';
 import { loadedState } from './rust-format-core.js';
-import type { StyleFilter, StyleInfo, StyleLook } from './styles.js';
+import type { StyleFilter, StyleInfo, StyleLook } from './style-types.js';
 
 type Handlers = Record<string, (...args: never[]) => unknown>;
 

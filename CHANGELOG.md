@@ -11,6 +11,30 @@ by module; the behaviour changes decided for each module are listed here. The cr
 are not published: their APIs are internal until the npm, wasm and NuGet APIs of
 0.10 are designed.
 
+### Compare (`@universal-office/compare`): on the Rust engine
+
+- The reading and the diff run in the Rust core as `chunks/uo-compare.wasm` (1.3 MB, about 360 KB
+  brotli), fetched on the first comparison. `configureCompare(source)` serves it from elsewhere;
+  WebAssembly is required. The package's own JS drops from about 160 KB (with the TS reader) to 17 KB
+  plus a 6 KB chunk, and it no longer depends on docx-core.
+- New: `compareDocx(a, b, opts)` → `Promise<DiffView>` (`{ diff, a, b, limited }`: the `DocDiff` and
+  both documents' final views); `diffDocx(a, b, opts)` → `Promise<DocDiff>`; `configureCompare`,
+  `loadCompareModule`, `CompareError`, the view types; `<universal-write-diff>.loadView(view, opts)`.
+- Changed: `loadPair` is asynchronous. It resolves when the comparison is shown and rejects with a
+  `CompareError` (`status` 5, `side` `'a'`/`'b'`) for an unreadable file instead of throwing; a newer
+  call wins; it takes `algorithm`/`intraWord`, and its `diff` option is ignored.
+- Removed: `diffDocuments`, `diffBlocks`, `intraWordMarks`, `myersDiff`, `histogramDiff`,
+  `tokenizeBlock`, `tokenizeBlocks`, `tokensEqual`, `bytesEqual`, `fnv1a`, the types `BlockToken`,
+  `DiffOp`, `EqFn`, the re-exports `DocxPackage`, `readFullDocument`, `FullDocument`, and the element's
+  `loadDocuments`. Migration: `diffDocuments(readFullDocument(DocxPackage.load(a)), …, opts)` →
+  `await diffDocx(a, b, opts)` (the same object, the same JSON); `loadDocuments(docA, docB)` →
+  `loadPair(bytesA, bytesB)` or `loadView(await compareDocx(a, b))`.
+- Same results as 0.9 (the diff and the rendered comparison are identical over 6,347 document pairs).
+  The diff's work is now bounded: a pathological pair gets a valid but not minimal script
+  (`limited: true`), where 0.9 could run out of memory or time.
+- .NET: `UniversalOffice.Export.DocxCompare` (`Diff`, `DiffJson`, `ViewBuffer`) in
+  `UniversalOffice.Docx`.
+
 ### Container layer (`uo-opc`: zip, deflate, XML, OPC packages)
 
 - Sheet: an unclosed comment, CDATA section, processing instruction or tag at the
@@ -171,10 +195,7 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
   engine loaded first makes `engine="rust"` on the editor fail with an error naming the
   editor module. `build:pkg` refuses to ship a test build (exports `test_`/`selftest_`/
   `memtest_`/`fixture_`, the counting allocator) as either module.
-- Compare (`@universal-office/compare`): `loadPair(aBytes, bBytes, opts)` takes an optional
-  `opts.diff(aBytes, bBytes)` that answers the `DocDiff` from another engine; the documents are still
-  read by the element for the view. The editor's File > Compare under `engine="rust"` passes the Rust
-  port of `diffDocuments` (the session module gains about the compare code's size).
+- Compare: see "Compare (`@universal-office/compare`): on the Rust engine" below.
 - A strict `script-src` needs `'wasm-unsafe-eval'` (Safari 15: `'unsafe-eval'`); see the
   viewer README, "Content Security Policy".
 - Nothing stays disabled in `rust`. A command or method added later without a route is shown grayed out and

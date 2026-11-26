@@ -20,6 +20,7 @@
 //! Native only: the browser binding is uo-wasm (which shares [`pipeline`]); on wasm32 this crate is empty.
 #![cfg(not(target_arch = "wasm32"))]
 
+pub mod compare;
 pub mod editing;
 pub mod pipeline;
 pub mod server;

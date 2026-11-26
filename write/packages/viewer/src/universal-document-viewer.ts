@@ -13,7 +13,7 @@ import { LiveRegion, PluginRegistry, ColorSchemeWatcher, forceColorScheme, theme
 import { onBrowserLangChange, uiLang, type UiLang } from '@universal-office/ui';
 import { ViewerFonts } from './fonts.js';
 import { decodeImage, PX_PER_TWIP } from './image-decode.js';
-import type { RustSession } from './rust-engine.js';
+import type { RustInlineBox, RustSession } from './rust-engine.js';
 import type { DecodedLayout } from '@universal-office/write-engine';
 import { collectAnnotations, levelResolver, type Annotations } from './annotations.js';
 import { fillTextLayer, TEXT_LAYER_CSS } from './text-layer.js';
@@ -32,9 +32,15 @@ export interface EngineSource {
   wasm?: Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
   js?: string | URL;
   engine?: 'auto' | 'wasm' | 'js';
+  /** o conversor de .doc (`uo-doc.wasm`), carregado só quando um .doc é aberto; sem ele, `chunks/uo-doc.wasm` do pacote */
+  doc?: Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 }
 
-/** Caixa de um link/inline na página (twips): a do motor TS traz a execução (`run`); a do motor Rust, só o valor. */
+/** A assinatura de um Compound File (`D0 CF 11 E0 A1 B1 1A E1`): o .doc do motor Rust (o TS pergunta ao `isWordBinary`). */
+const isCompoundFile = (b: Uint8Array): boolean =>
+  b.length >= 8 && [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1].every((v, i) => b[i] === v);
+
+/** Caixa de um link/inline na página (twips): a do motor TS traz a execução (`run`); a do motor Rust, o texto dela (links) ou o que o renderer lê (inlines: `RustInlineBox`). */
 interface Box<T> { page: number; x: number; y: number; w: number; h: number; value: T; run?: { text: string } }
 
 /** Mesmas opções de layout do editor (ENGINE_LAYOUT_OPTS em universal-write.ts). */
@@ -653,6 +659,7 @@ export class UniversalDocumentViewerElement extends HTMLElement {
       resolver: this.fonts.resolver,
       repaint: () => this.repaintAll(),
       source: () => UniversalDocumentViewerElement.engineSource,
+      docSource: () => UniversalDocumentViewerElement.engineSource?.doc,
     };
   }
 
@@ -769,11 +776,13 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     }
     this.headingIndex = -2; // anuncia de novo o título atual no documento novo
     if (this.isRust(res)) {
-      // motor Rust: comentários e títulos e as caixas de link vêm do layout; inlines de plugin ainda não (runBoxes('inlines') só traz o tipo)
+      // motor Rust: comentários, títulos, caixas de link e de inlines de plugin (wave B, W2: com o valor do inline) vêm do layout
       this.notes = res.annotations();
-      this.inlineBoxes = res.pages.map(() => []);
+      this.inlineBoxes = this.rust ? this.rust.inlineBoxes(res) : res.pages.map(() => []);
       this.linkBoxes = res.pages.map(() => []);
-      for (const b of res.runBoxes('links')) this.linkBoxes[b.page]?.push(b);
+      // the run of each box carries its text (wave B, W2: `udv-link-click` gives the run text, as the TS; SW-6 closed)
+      const texts = res.linkTexts();
+      res.runBoxes('links').forEach((b, k) => { this.linkBoxes[b.page]?.push({ ...b, run: { text: texts[k] ?? '' } }); });
       this.levelOf = () => undefined;
     } else {
       this.notes = this.full ? collectAnnotations(this.full, res) : { comments: [], headings: [] };
@@ -1063,6 +1072,12 @@ export class UniversalDocumentViewerElement extends HTMLElement {
         const env = rs.paintEnv(lay);
         try { lay.paintBackground(ctx, i, env, { devicePxTw: (window.devicePixelRatio || 1) / sc, screen: true, paper: '#ffffff' }); } catch { /* fundo que não pinta: a página fica branca */ }
         try { lay.paintItems(ctx, i, env); } catch { /* item que o pintor não conhece: o resto fica */ }
+        // inlines de plugin (wave B, W2): o renderer desenha por cima do texto de reserva, como no motor TS
+        const inlines = this.inlineBoxes[i];
+        if (inlines?.length && this.inlineRenderers.size) {
+          const renderers = new Map([...this.inlineRenderers].map(([type, e]) => [type, e.renderer]));
+          rs.paintInlines(ctx, lay, inlines as RustInlineBox[], renderers);
+        }
       }
     } else {
       const p = lay.pages[i]!;
@@ -1398,9 +1413,9 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   goToBookmark(name: string): boolean {
     const cur = this.layout;
     if (cur && this.isRust(cur)) {
-      // motor Rust: o nome do indicador vem do modelo TS (lido uma vez, sob demanda), a linha do layout
-      const b = this.rust?.tsModel()?.bookmarks.get(name);
-      const at = b === undefined ? null : cur.blockLine(b);
+      // motor Rust (wave B, W2): o bloco do indicador e a linha do layout vêm do motor
+      const b = this.rust?.bookmarkBlock(name) ?? null;
+      const at = b === null ? null : cur.blockLine(b);
       if (!at) return false;
       this.reveal(at.page, at.y, 24);
       return true;
@@ -1432,14 +1447,14 @@ export class UniversalDocumentViewerElement extends HTMLElement {
 
   /** Links do corpo (externos e indicadores), na ordem do documento. */
   getLinks(): DocumentLink[] {
-    const full = this.full ?? this.rust?.tsModel();
-    return full ? documentLinks(full.blocks) : [];
+    if (this.full) return documentLinks(this.full.blocks);
+    return this.rust?.links() ?? []; // motor Rust (wave B, W2)
   }
 
   /** Inlines de plugin do corpo (todos ou de um tipo), na ordem do documento. */
   getCustomInlines(type?: string): CustomInline[] {
-    const full = this.full ?? this.rust?.tsModel();
-    return full ? documentCustomInlines(full.blocks, type) : [];
+    if (this.full) return documentCustomInlines(this.full.blocks, type);
+    return this.rust?.customInlines(type) ?? []; // motor Rust (wave B, W2)
   }
 
   /** Repinta as páginas (o estado que os renderers de inline consultam mudou). */
@@ -1525,11 +1540,16 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  /** O arquivo é um .doc? O motor TS pergunta ao `isWordBinary`; o Rust (que já o abriu pelo `uo-doc.wasm`), à assinatura. */
+  private isLegacy(bytes: Uint8Array): boolean {
+    return this.rust ? isCompoundFile(bytes) : isWordBinary(bytes);
+  }
+
   /** Baixa o arquivo ORIGINAL (.docx/.doc): `udv-download` cancelável. */
   download(): void {
     const bytes = this.fileBytes;
     if (!bytes) return;
-    const doc = isWordBinary(bytes);
+    const doc = this.isLegacy(bytes);
     const name = this.sourceName(doc);
     if (!this.dispatchEvent(new CustomEvent('udv-download', { cancelable: true, detail: { bytes, filename: name } }))) return;
     this.save(bytes, doc ? 'application/msword' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', name);
@@ -1539,7 +1559,7 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   downloadPdf(): void {
     if (!this.hasDocument() || !this.fileBytes) return;
     const pdf = this.exportPdf();
-    const name = this.sourceName(isWordBinary(this.fileBytes)).replace(/\.[^.]+$/, '.pdf');
+    const name = this.sourceName(this.isLegacy(this.fileBytes)).replace(/\.[^.]+$/, '.pdf');
     if (!this.dispatchEvent(new CustomEvent('udv-download-pdf', { cancelable: true, detail: { pdf, filename: name } }))) return;
     this.save(pdf, 'application/pdf', name);
   }

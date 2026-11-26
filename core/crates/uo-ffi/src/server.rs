@@ -28,7 +28,7 @@ pub const UNTRUSTED_PACKAGE_TOTAL_BYTES: u64 = 512 << 20;
 
 /// The read limits of a trust level: the target defaults when trusted, those capped at the C#
 /// package limits when untrusted (with deflate's 1,032:1 a 4 MB upload could otherwise inflate to 4 GiB).
-fn read_limits(trust: Trust) -> DocxLimits {
+pub(crate) fn read_limits(trust: Trust) -> DocxLimits {
     match trust {
         Trust::Trusted => DocxLimits::DEFAULT,
         Trust::Untrusted => {

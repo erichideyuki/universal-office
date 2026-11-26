@@ -11,8 +11,8 @@ import { spawnSync } from 'node:child_process';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const W = resolve(here, '../../../../..').replace(/\\/g, '/');
-const R = (process.env.UO_TS_ROOT ?? '').replace(/\\/g, '/');
-if (!R) throw new Error('UO_TS_ROOT: the frozen TS root');
+// wave B (W3): the frozen root by default (record "Write editor chrome without the TS engine (as built)")
+const R = (process.env.UO_TS_ROOT ?? 'D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx').replace(/\\/g, '/');
 const out = join(process.env.CARGO_TARGET_DIR ?? join(W, 'core/target'), 'es').replace(/\\/g, '/');
 mkdirSync(out, { recursive: true });
 const NM = `${R}/write/node_modules`;

@@ -6,29 +6,33 @@
 // A formatação dos runs é aproximada em CSS; a fidelidade glifo-a-glifo fica
 // com o editor.
 //
+// 0.10 (rust-only plan W5): the reading and the diff are the Rust engine's (`uo-compare.wasm`, uo-docx `compare`):
+// `compareDocx` answers a `DiffView` (the DocDiff and both documents' final views), which this element only renders.
+// No document model in JS.
+//
 // Layout: UMA grade CSS de 4 colunas (gutter A | conteúdo A | gutter B |
 // conteúdo B). Cada par alinhado de blocos ocupa a mesma linha da grade, então
 // o alinhamento vertical entre os lados é garantido pelo próprio grid — sem
 // sincronização de scroll (um único scroll surface).
 //
 // API:
-//   el.loadPair(aBytes, bBytes, { leftLabel?, rightLabel?, diff? })  — carrega .docx
-//     (`diff(aBytes, bBytes)`: outro motor calcula o DocDiff — o <universal-write engine="rust"> passa o
-//     diffDocuments do núcleo Rust; os documentos continuam lidos aqui para a exibição)
-//   el.loadDocuments(aDoc, bDoc, { leftLabel?, rightLabel? }) — já parseados
+//   await el.loadPair(aBytes, bBytes, { leftLabel?, rightLabel?, algorithm?, intraWord? })  — compares two .docx
+//   el.loadView(view, { leftLabel?, rightLabel? })  — shows a DiffView already computed (`compareDocx`)
 //   atributos: view="all" | "diffs", left-label, right-label
 //   eventos: "ready" {stats}, "close-request", "block-click" {editIndex, side, blockIndex}
 
-import {
-  DocxPackage,
-  finalBlocks,
-  readFullDocument,
-  type FullDocument,
-  type Paragraph,
-  type Run,
-  type TableBlock,
-} from '@universal-office/docx-core';
-import { diffDocuments, type DocDiff, type DocEdit, type DocIntraEdit, type TableRowEdit } from './diff.js';
+import { compareDocx, type DocxBytes } from './compare.js';
+import type {
+  DiffParagraph,
+  DiffRun,
+  DiffTable,
+  DiffView,
+  DocDiff,
+  DocDiffOptions,
+  DocEdit,
+  DocIntraEdit,
+  TableRowEdit,
+} from './view.js';
 import { onBrowserLangChange, pickLabels } from '@universal-office/ui';
 
 // Textos da interface: `lang` no elemento força; sem ele, o idioma do
@@ -238,14 +242,16 @@ interface RowSpec {
   bBlock: number | null;
 }
 
-interface LoadOpts {
+/** Options of `loadView`: the column titles. */
+export interface UniversalWriteDiffViewOptions {
   leftLabel?: string;
   rightLabel?: string;
-  /**
-   * Só no `loadPair`: calcula o diff dos dois .docx em outro motor (o mesmo `DocDiff` de `diffDocuments`
-   * sobre os mesmos bytes — o editor com engine="rust" passa o porte em Rust). Sem ele, `diffDocuments`.
-   */
-  diff?: (aBytes: Uint8Array, bBytes: Uint8Array) => DocDiff;
+}
+
+/** Options of `loadPair`: the column titles and the diff's options. */
+export interface UniversalWriteDiffLoadOptions extends UniversalWriteDiffViewOptions, DocDiffOptions {
+  /** @deprecated 0.10: ignored (the element always compares with the Rust engine, which also reads the documents). */
+  diff?: unknown;
 }
 
 export class UniversalWriteDiffElement extends Base {
@@ -254,9 +260,9 @@ export class UniversalWriteDiffElement extends Base {
   }
 
   private _shadow: ShadowRoot;
-  private _aDoc: FullDocument | null = null;
-  private _bDoc: FullDocument | null = null;
+  private _view: DiffView | null = null;
   private _diff: DocDiff | null = null;
+  private _seq = 0;
   private _blobUrls: string[] = [];
   private _expandedBands = new Set<number>();
   private _renderScheduled = false;
@@ -294,27 +300,30 @@ export class UniversalWriteDiffElement extends Base {
     this.setAttribute('view', v);
   }
 
-  /** Carrega e compara dois .docx (bytes). */
-  loadPair(aBytes: Uint8Array, bBytes: Uint8Array, opts: LoadOpts = {}): void {
-    const aDoc = readFullDocument(DocxPackage.load(aBytes));
-    const bDoc = readFullDocument(DocxPackage.load(bBytes));
-    this._load(aDoc, bDoc, opts, opts.diff?.(aBytes, bBytes));
+  /**
+   * Compara dois .docx (bytes) com o motor Rust (`uo-compare.wasm`, carregado na 1ª comparação) e mostra o resultado.
+   * Resolve quando a comparação está montada (o evento `ready` vem em seguida); rejeita com um `CompareError` quando um
+   * documento não é um .docx legível (a comparação anterior continua na tela). Uma chamada mais nova vence uma em curso.
+   */
+  async loadPair(aBytes: DocxBytes, bBytes: DocxBytes, opts: UniversalWriteDiffLoadOptions = {}): Promise<void> {
+    const seq = ++this._seq;
+    const view = await compareDocx(aBytes, bBytes, { algorithm: opts.algorithm, intraWord: opts.intraWord });
+    if (seq !== this._seq) return;
+    this._show(view, opts);
   }
 
-  /** Compara dois documentos já parseados. */
-  loadDocuments(aDoc: FullDocument, bDoc: FullDocument, opts: LoadOpts = {}): void {
-    this._load(aDoc, bDoc, opts, undefined);
+  /** Mostra uma comparação já calculada (`compareDocx`). */
+  loadView(view: DiffView, opts: UniversalWriteDiffViewOptions = {}): void {
+    ++this._seq;
+    this._show(view, opts);
   }
 
-  private _load(aDoc: FullDocument, bDoc: FullDocument, opts: LoadOpts, diff: DocDiff | undefined): void {
-    // controle de alterações: compara e mostra a visão final (como o diff do Word)
-    aDoc = { ...aDoc, blocks: finalBlocks(aDoc.blocks) };
-    bDoc = { ...bDoc, blocks: finalBlocks(bDoc.blocks) };
-    this._aDoc = aDoc;
-    this._bDoc = bDoc;
+  private _show(view: DiffView, opts: UniversalWriteDiffViewOptions): void {
+    // controle de alterações: o motor compara e devolve a visão final (como o diff do Word)
+    this._view = view;
     if (opts.leftLabel !== undefined) this.setAttribute('left-label', opts.leftLabel);
     if (opts.rightLabel !== undefined) this.setAttribute('right-label', opts.rightLabel);
-    this._diff = diff ?? diffDocuments(aDoc, bDoc);
+    this._diff = view.diff;
     this._expandedBands.clear();
     this._schedule();
     queueMicrotask(() => {
@@ -358,7 +367,7 @@ export class UniversalWriteDiffElement extends Base {
     const style = doc.createElement('style');
     style.textContent = STYLE;
 
-    if (!this._diff || !this._aDoc || !this._bDoc) {
+    if (!this._diff || !this._view) {
       const empty = doc.createElement('div');
       empty.className = 'uwd-empty';
       empty.textContent = this._L.noComparison;
@@ -517,7 +526,7 @@ export class UniversalWriteDiffElement extends Base {
     const cell = doc.createElement('div');
     cell.className = 'uwd-cell';
     const blockIdx = side === 'a' ? row.aBlock : row.bBlock;
-    const docModel = side === 'a' ? this._aDoc! : this._bDoc!;
+    const docModel = side === 'a' ? this._view!.a : this._view!.b;
 
     if (blockIdx === null) {
       cell.dataset['kind'] = 'pad';
@@ -536,7 +545,7 @@ export class UniversalWriteDiffElement extends Base {
     const rowDiff = row.kind === 'change' ? edit.tableRows?.[row.pairOffset] ?? null : null;
 
     if (block.type === 'paragraph') {
-      cell.append(this._renderParagraph(doc, block.paragraph, marks));
+      cell.append(this._renderParagraph(doc, block, marks));
       if (row.kind === 'format') {
         const badge = doc.createElement('span');
         badge.className = 'uwd-badge';
@@ -559,7 +568,7 @@ export class UniversalWriteDiffElement extends Base {
 
   // ─────────────── blocos ───────────────
 
-  private _renderParagraph(doc: Document, p: Paragraph, marks: DocIntraEdit[]): HTMLElement {
+  private _renderParagraph(doc: Document, p: DiffParagraph, marks: DocIntraEdit[]): HTMLElement {
     const el = doc.createElement('div');
     el.className = 'uwd-para';
     const pr = p.props;
@@ -600,7 +609,7 @@ export class UniversalWriteDiffElement extends Base {
 
   private _renderRun(
     doc: Document,
-    r: Run,
+    r: DiffRun,
     marks: { start: number; end: number; kind: 'insert' | 'delete' }[],
   ): Node[] {
     if (r.image) {
@@ -644,7 +653,7 @@ export class UniversalWriteDiffElement extends Base {
     return [base];
   }
 
-  private _styledSpan(doc: Document, r: Run): HTMLElement {
+  private _styledSpan(doc: Document, r: DiffRun): HTMLElement {
     const s = doc.createElement('span');
     const p = r.props;
     if (p.bold) s.style.fontWeight = '700';
@@ -670,7 +679,7 @@ export class UniversalWriteDiffElement extends Base {
 
   private _renderTable(
     doc: Document,
-    t: TableBlock,
+    t: DiffTable,
     side: 'a' | 'b',
     rowDiff: TableRowEdit[] | null,
   ): HTMLElement {

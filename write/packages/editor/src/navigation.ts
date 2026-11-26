@@ -3,13 +3,8 @@
 // Word medidos em write/tools/nav-lab (memória word-ruler-nav-facts).
 import type { IndSpec, ParaProps, ParaTabStop, TabLeader, TabSpec } from '@universal-office/docx-core';
 
-/** Tabulação efetiva de um parágrafo (o que a régua mostra e o diálogo lista). */
-export interface TabStopInfo {
-  /** posição em twips a partir da borda esquerda do quadro do parágrafo */
-  pos: number;
-  align: 'left' | 'center' | 'right' | 'decimal' | 'bar';
-  leader?: TabLeader;
-}
+export type { TabStopInfo } from './shell-rules.js';
+import { dedupeTabs, tabInfo, type TabStopInfo } from './shell-rules.js';
 
 /** Recuos efetivos de um parágrafo (twips; firstLine < 0 = deslocamento). */
 export interface IndentInfo {
@@ -18,11 +13,7 @@ export interface IndentInfo {
   firstLine: number;
 }
 
-/** Tabulação do pPr tipado → a da régua (num vira esquerda; clear não chega aqui). */
-export function tabInfo(t: TabSpec): TabStopInfo {
-  const align = t.val === 'center' || t.val === 'right' || t.val === 'decimal' || t.val === 'bar' ? t.val : 'left';
-  return { pos: Math.round(t.pos), align, ...(t.leader && t.leader !== 'none' ? { leader: t.leader } : {}) };
-}
+export { tabInfo } from './shell-rules.js';
 
 const sameTab = (a: TabSpec, b: TabStopInfo): boolean =>
   Math.round(a.pos) === b.pos && tabInfo(a).align === b.align && (tabInfo(a).leader ?? '') === (b.leader ?? '');
@@ -52,12 +43,7 @@ export function tabsDirect(inherited: readonly TabSpec[] | undefined, wanted: re
   return out.length ? out : undefined;
 }
 
-/** Uma tabulação por posição (a última vence), em ordem. */
-export function dedupeTabs(tabs: readonly TabStopInfo[]): TabStopInfo[] {
-  const m = new Map<number, TabStopInfo>();
-  for (const t of tabs) m.set(Math.round(t.pos), { ...t, pos: Math.round(t.pos) });
-  return [...m.values()].sort((a, b) => a.pos - b.pos);
-}
+export { dedupeTabs } from './shell-rules.js';
 
 /**
  * Recuos DIRETOS mínimos: cada atributo (esquerdo, direito, primeira linha /

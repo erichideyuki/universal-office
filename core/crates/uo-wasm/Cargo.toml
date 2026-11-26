@@ -116,6 +116,16 @@ sheet-export = ["buf", "dep:uo-xlsx", "uo-xlsx/export", "dep:uo-numfmt", "dep:uo
 # and editor modules stay without it (the plan's `slides-pdf` build)
 slides-export = ["buf", "dep:uo-pptx", "uo-pptx/pdf", "uo-pptx/export", "dep:uo-dml-render", "dep:uo-fonts", "dep:uo-opc", "dep:uo-pdf"]
 
+# the Write `.doc` converter as its own lazily loaded module `uo-doc.wasm` (wave B, W1, src/doc.rs; record uo-bindings.md "Write viewer
+# and .doc without the TS engine (as built)"): the bytes of a `.doc` (Word 97-2003) in, the bytes of the equivalent `.docx` out (the D4
+# port, `uo_docx::doc`), which the viewer and the editor modules then open like any `.docx`; neither of them carries the converter
+write-doc = ["buf", "dep:uo-docx", "uo-docx/doc"]
+
+# the document COMPARISON as its own module `uo-compare.wasm` (rust-only plan W5, src/compare.rs; record uo-bindings.md "Diff on Rust
+# (as built)"): two `.docx` in, the view buffer of `uo_docx::compare::view` out (the DocDiff and both final views), for
+# `<universal-write-diff>` and `compareDocx` of @universal-office/compare. No layout, no render, no session
+compare = ["buf", "dep:uo-docx", "uo-docx/compare"]
+
 # test-only exports of the Slides module (tests/slides_*.test.mjs): the memory counters and a trap; never shipped
 # (the `count` feature does both: this name is for the CI line)
 

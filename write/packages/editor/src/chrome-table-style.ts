@@ -2,12 +2,11 @@
 // Estilos de Tabela): nome, base, "Aplicar formatação a" (tabela inteira,
 // cabeçalho, total, colunas, faixas e cantos), fonte, bordas, preenchimento e
 // alinhamento por condição, com a prévia pintada pelo motor. O w:style sai
-// pelo docx-core (patchTableStyleXml) e entra na folha pelo DocStyles.
+// pelo motor do elemento (o kit: patchTableStyleXml) e entra na folha pelo DocStyles.
 import { openDialog, pickLabels, type UiLang } from '@universal-office/ui';
-import {
-  TABLE_STYLE_CONDS, newTableStyleXml, patchTableStyleXml, readStyleSheet, retitleTableStyleXml,
-  type BorderSpec, type TableCondFormat, type TableStyleCond, type TableStyleSide,
-} from '@universal-office/docx-core';
+import type { BorderSpec, TableCondFormat, TableStyleSide } from '@universal-office/docx-core';
+import { kitOf, type ChromeKit } from './chrome-kit.js';
+import { newTableStyleXml, TABLE_STYLE_CONDS, type TableStyleCond } from './shell-pure.js';
 import type { DialogEnv } from './chrome-dialogs.js';
 import { BORDER_STYLES, BORDER_WIDTHS } from './chrome-borders.js';
 
@@ -27,6 +26,14 @@ const sel = (name: string, opts: readonly (readonly [string, string])[], value: 
   return s;
 };
 
+/** What `condState` reads of a `StyleSheet` (docx-core's, or its JSON from the Rust kit: the same shape). */
+interface PartLike {
+  rPr?: { b?: unknown; i?: unknown; u?: { val?: string }; color?: { val?: string }; sz?: number; rFonts?: { ascii?: string } };
+  pPr?: { jc?: string };
+  tcPr?: { shd?: { fill?: string }; vAlign?: string };
+}
+interface SheetLike { styles: Record<string, PartLike & { tblStylePr?: Record<string, PartLike> }> }
+
 const COND_LABELS: Record<TableStyleCond, [string, string, string]> = {
   wholeTable: ['Whole table', 'Tabela inteira', 'Toda la tabla'], firstRow: ['Header row', 'Linha de cabeçalho', 'Fila de encabezado'], lastRow: ['Total row', 'Linha de total', 'Fila de totales'],
   firstCol: ['First column', 'Primeira coluna', 'Primera columna'], lastCol: ['Last column', 'Última coluna', 'Última columna'],
@@ -37,10 +44,10 @@ const COND_LABELS: Record<TableStyleCond, [string, string, string]> = {
 };
 
 /** O que a condição tem hoje no rascunho (para os botões de alternar e os campos). */
-function condState(xml: string, cond: TableStyleCond) {
-  const sheet = readStyleSheet('<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' + xml + '</w:styles>');
+function condState(kit: ChromeKit, xml: string, cond: TableStyleCond) {
+  const sheet = kit.readStyleSheet('<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' + xml + '</w:styles>') as SheetLike;
   const st = Object.values(sheet.styles)[0];
-  const part = cond === 'wholeTable' ? st : st?.tblStylePr?.[cond as keyof NonNullable<typeof st.tblStylePr>];
+  const part = cond === 'wholeTable' ? st : st?.tblStylePr?.[cond];
   const rPr = part?.rPr, pPr = part?.pPr, tcPr = part?.tcPr;
   return {
     bold: !!rPr?.b, italic: !!rPr?.i, underline: !!rPr?.u && rPr.u.val !== 'none',
@@ -54,6 +61,7 @@ function condState(xml: string, cond: TableStyleCond) {
 /** Novo (mode 'new') ou Modificar ('modify', estilo pelo nome/id) Estilo de Tabela. */
 export async function tableStyleDialog(env: DialogEnv, mode: 'new' | 'modify', nameOrId?: string): Promise<void> {
   const lang = env.lang, ed = env.ed;
+  const kit = kitOf(ed);
   let draft: string;
   let basedOnName: string | undefined;
   const bases = ed.tableStyleBases();
@@ -97,7 +105,7 @@ export async function tableStyleDialog(env: DialogEnv, mode: 'new' | 'modify', n
 
   const c = (): TableStyleCond => cond.value as TableStyleCond;
   const sync = (): void => {
-    const st = condState(draft, c());
+    const st = condState(kit, draft, c());
     bBtn.classList.toggle('uo-on', st.bold); iBtn.classList.toggle('uo-on', st.italic); uBtn.classList.toggle('uo-on', st.underline);
     font.value = st.font ?? '';
     size.value = st.sz ? String(st.sz) : '';
@@ -107,11 +115,11 @@ export async function tableStyleDialog(env: DialogEnv, mode: 'new' | 'modify', n
     align.value = st.jc || st.vAlign ? `${st.jc ?? 'left'}|${st.vAlign ?? 'top'}` : '';
     ed.renderTableStyleXmlThumb(cv, draft);
   };
-  const apply = (f: TableCondFormat): void => { draft = patchTableStyleXml(draft, c(), f); sync(); };
+  const apply = (f: TableCondFormat): void => { draft = kit.patchTableStyleXml(draft, c(), f as unknown as Record<string, unknown>); sync(); };
   const hex = (i: HTMLInputElement): string => i.value.replace('#', '').toUpperCase();
-  bBtn.addEventListener('click', () => apply({ bold: !condState(draft, c()).bold }));
-  iBtn.addEventListener('click', () => apply({ italic: !condState(draft, c()).italic }));
-  uBtn.addEventListener('click', () => apply({ underline: !condState(draft, c()).underline }));
+  bBtn.addEventListener('click', () => apply({ bold: !condState(kit, draft, c()).bold }));
+  iBtn.addEventListener('click', () => apply({ italic: !condState(kit, draft, c()).italic }));
+  uBtn.addEventListener('click', () => apply({ underline: !condState(kit, draft, c()).underline }));
   font.addEventListener('change', () => apply({ fontAscii: font.value.trim() || null }));
   size.addEventListener('change', () => apply({ szHalfPt: size.value ? +size.value : null }));
   color.addEventListener('change', () => apply({ color: hex(color) }));
@@ -129,7 +137,7 @@ export async function tableStyleDialog(env: DialogEnv, mode: 'new' | 'modify', n
     apply({ borders: Object.fromEntries(sides.map((x) => [x, s === 'none' ? null : pen])) });
   });
   cond.addEventListener('change', sync);
-  base.addEventListener('change', () => { draft = retitleTableStyleXml(draft, { basedOn: base.value || null }); sync(); });
+  base.addEventListener('change', () => { draft = kit.retitleTableStyleXml(draft, { basedOn: base.value || null }); sync(); });
 
   const row = (...kids: (Node | string)[]): HTMLElement => el('div', { style: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap' }, ...kids);
   const lbl = (t: string, ctl: HTMLElement): HTMLElement => el('label', { style: 'display:flex;flex-direction:column;gap:4px;flex:1;min-width:180px' }, t, ctl);
@@ -151,7 +159,7 @@ export async function tableStyleDialog(env: DialogEnv, mode: 'new' | 'modify', n
   });
   if ((await h.result) !== 'ok') return;
   const nm = name.value.trim() || headName;
-  draft = retitleTableStyleXml(draft, { name: nm });
+  draft = kit.retitleTableStyleXml(draft, { name: nm });
   if (mode === 'new') {
     const id = ed.newTableStyleId(nm);
     draft = draft.replace(/w:styleId="[^"]*"/, () => `w:styleId="${id.replace(/"/g, '')}"`);

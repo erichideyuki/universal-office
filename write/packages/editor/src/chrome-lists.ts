@@ -9,11 +9,11 @@ import {
   uiLocale, openDialog, pickLabels, tileGrid,
   type BarContext, type Command, type CommandRegistry, type MenuEntry, type UiLang,
 } from '@universal-office/ui';
-import { formatNumber } from '@universal-office/docx-layout';
 import type { ListLevelFormat, ListLevelSpec, UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
 import type { ChromeCtl } from './chrome-commands.js';
 import type { WidgetEnv } from './chrome-widgets.js';
+import { kitOf } from './chrome-kit.js';
 import type { DialogEnv } from './chrome-dialogs.js';
 import { colorButton, type Pick } from './chrome-borders.js';
 
@@ -58,7 +58,7 @@ export const NUMBER_STYLES: [string, { en: string; pt: string; es: string }][] =
 const docLang = (lang: UiLang): string => uiLocale(lang);
 
 /** Texto do número de um nível com os valores dados (o motor numera igual). */
-export function markerText(levels: readonly ListLevelSpec[], ilvl: number, values: readonly number[], lang: UiLang): string {
+export function markerText(ed: UniversalWriteElement, levels: readonly ListLevelSpec[], ilvl: number, values: readonly number[], lang: UiLang): string {
   const lvl = levels.find((l) => l.ilvl === ilvl);
   if (!lvl) return '';
   if (lvl.numFmt === 'bullet') return lvl.lvlText;
@@ -66,7 +66,7 @@ export function markerText(levels: readonly ListLevelSpec[], ilvl: number, value
     const i = Number(k) - 1;
     const src = levels.find((l) => l.ilvl === i);
     const fmt = lvl.isLgl && i !== ilvl ? 'decimal' : (src?.numFmt ?? 'decimal');
-    return formatNumber(values[i] ?? src?.start ?? 1, fmt === 'bullet' ? 'decimal' : fmt, docLang(lang));
+    return kitOf(ed).formatNumber(values[i] ?? src?.start ?? 1, fmt === 'bullet' ? 'decimal' : fmt, docLang(lang));
   });
 }
 
@@ -95,7 +95,7 @@ export function listTile(ed: UniversalWriteElement, levels: readonly ListLevelSp
     const lvl = levels.find((l) => l.ilvl === ilvl);
     const values = [1, 1, 1, 1, 1, 1, 1, 1, 1];
     values[ilvl!] = v!;
-    const txt = markerText(levels, ilvl!, values, lang);
+    const txt = markerText(ed, levels, ilvl!, values, lang);
     box.append(el('div', { style: `display:flex;align-items:center;gap:4px;padding-left:${kind === 'multi' ? ilvl! * 9 : 0}px` },
       markerSpan(ed, txt, lvl, 10), bar('100%')));
   }
@@ -172,8 +172,8 @@ export function multilevelMenu(env: WidgetEnv, ctx: BarContext): MenuEntry[] {
   const all = new Map<string, ListLevelSpec[]>();
   const put = (id: string, lv: ListLevelSpec[], label: string): { id: string; label: { en: string; pt: string; es: string } } => { all.set(id, lv); return { id, label: L(label, label, label) }; };
   const cur = info && info.levels.length ? [put('c', info.levels, tr(lang, 'Current List', 'Lista Atual', 'Lista actual'))] : [];
-  const lib = ed.listLibrary('multilevel').map((lv, i) => put(`l${i}`, lv, markerText(lv, 0, [1], lang)));
-  const docs = ed.documentLists().map((d, i) => put(`d${i}`, d.levels, markerText(d.levels, 0, [1], lang)));
+  const lib = ed.listLibrary('multilevel').map((lv, i) => put(`l${i}`, lv, markerText(ed, lv, 0, [1], lang)));
+  const docs = ed.documentLists().map((d, i) => put(`d${i}`, d.levels, markerText(ed, d.levels, 0, [1], lang)));
   const styles = ed.listStylesInDocument().map((s) => put(`s:${s.id}`, s.levels, s.name));
   return [
     {
@@ -216,7 +216,7 @@ export function levelMenu(env: WidgetEnv, ctx: BarContext): MenuEntry[] {
         const ilvl = Number(it.id);
         const lvl = levels.find((l) => l.ilvl === ilvl);
         b.replaceChildren(el('div', { style: `display:flex;align-items:center;gap:6px;width:100%;padding-left:${6 + ilvl * 12}px;box-sizing:border-box` },
-          markerSpan(ed, markerText(levels, ilvl, [1, 1, 1, 1, 1, 1, 1, 1, 1], lang), lvl, 12), bar('60%')));
+          markerSpan(ed, markerText(ed, levels, ilvl, [1, 1, 1, 1, 1, 1, 1, 1, 1], lang), lvl, 12), bar('60%')));
       },
       onPick: (id) => { ed.setListLevel(Number(id)); ctx.after(); },
     }),
@@ -343,7 +343,7 @@ function levelPreview(ed: UniversalWriteElement, lang: UiLang, levels: () => Lis
       const values = [1, 1, 1, 1, 1, 1, 1, 1, 1];
       values[k] = (lvl?.start ?? 1) + v - 1;
       const jc = lvl?.jc ?? 'left';
-      const mk = markerSpan(ed, markerText(lv, k, values, lang), lvl, 13);
+      const mk = markerSpan(ed, markerText(ed, lv, k, values, lang), lvl, 13);
       const cell = el('span', { style: `display:inline-flex;justify-content:${jc === 'right' ? 'flex-end' : jc === 'center' ? 'center' : 'flex-start'};width:36px;flex:none` }, mk);
       return el('div', { style: 'display:flex;align-items:center;gap:8px' }, cell, bar('100%'));
     }));
@@ -416,7 +416,7 @@ async function numberDialog(env: DialogEnv, families: string[]): Promise<void> {
   const style = select(NUMBER_STYLES.map(([v, l]): [string, string] => [v, pickLabels(lang, l)]), NUMBER_STYLES.some(([v]) => v === cur.numFmt) ? cur.numFmt : 'decimal');
   // o texto do formato com o número de exemplo (o Word o mostra sombreado); o 1º número
   // de exemplo vira o %n ao confirmar
-  const sample = (): string => (style.value === 'none' ? '' : formatNumber(1, style.value, docLang(lang)));
+  const sample = (): string => (style.value === 'none' ? '' : kitOf(ed).formatNumber(1, style.value, docLang(lang)));
   const toText = (lvlText: string): string => lvlText.replace(new RegExp(`%${k + 1}`), () => sample());
   const fmt = el('input', { type: 'text', value: toText(cur.lvlText), style: 'width:180px' });
   const fromText = (): string => {
@@ -474,7 +474,7 @@ async function valueDialog(env: DialogEnv): Promise<void> {
     adv.disabled = !cont.input.checked;
     value.disabled = cont.input.checked && !adv.checked;
     const v = Math.max(0, Math.round(Number(value.value) || 0));
-    prev.textContent = formatNumber(v, info.numFmt, docLang(lang));
+    prev.textContent = kitOf(ed).formatNumber(v, info.numFmt, docLang(lang));
   };
   for (const x of [fresh.input, cont.input, adv]) x.addEventListener('change', paint);
   value.addEventListener('input', paint);
@@ -544,7 +544,7 @@ async function multilevelDialog(env: DialogEnv, families: string[], asStyle: boo
   const tabAt = cmInput(lang, 0);
   const applyTo = select([['list', tr(lang, 'Whole list', 'Lista inteira', 'Toda la lista')], ['forward', tr(lang, 'This point forward', 'Deste ponto em diante', 'De aquí en adelante')]], 'list');
 
-  const sampleOf = (fmtId: string): string => (fmtId === 'bullet' ? '•' : fmtId === 'none' ? '' : formatNumber(1, fmtId, docLang(lang)));
+  const sampleOf = (fmtId: string): string => (fmtId === 'bullet' ? '•' : fmtId === 'none' ? '' : kitOf(ed).formatNumber(1, fmtId, docLang(lang)));
   /** número de exemplo do nível `i` dentro do texto do nível `l` (legal: algarismos) */
   const sampleFor = (l: ListLevelSpec, i: number): string => sampleOf(l.isLgl && i !== l.ilvl ? 'decimal' : levels.find((x) => x.ilvl === i)?.numFmt ?? 'decimal');
   /** w:lvlText em pedaços: texto e níveis citados (0–8) */
@@ -578,7 +578,7 @@ async function multilevelDialog(env: DialogEnv, families: string[], asStyle: boo
       const vals = counts.map((c, j) => (c || (levels.find((x) => x.ilvl === j)?.start ?? 1)));
       const l = levels.find((x) => x.ilvl === i);
       if (!l) continue;
-      const txt = markerText(levels, i, vals, lang);
+      const txt = markerText(ed, levels, i, vals, lang);
       const left = Math.max(0, (l.indLeft - l.hanging) / 1440 * 96 * 0.5);
       const r = el('div', { style: `display:flex;align-items:center;gap:4px;padding-left:${left}px;${i === k ? 'font-weight:700' : ''}` }, markerSpan(ed, txt, l, 11), bar('100%'));
       rows.push(r);

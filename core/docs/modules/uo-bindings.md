@@ -7816,3 +7816,342 @@ this repository's element without the attribute (`mk('repo')`).
 3. A trap still loses an editor's unsaved edits (no mirror to reopen from); a host that wants recovery saves periodically.
 4. The viewer harness's serve mode (real Safari) keeps this repository's TS element as its TS side.
 5. `insertImage` still measures the picture's natural size in the browser (B8 decision 9; not a TS engine use).
+
+## Write viewer and .doc without the TS engine (as built) (2026-11-25, Opus 5.5 — wave B, W1 + W2)
+
+Rust-only plan wave B, frontier W1 + W2 (`core/docs/rust-only-plan.md`). `<universal-document-viewer engine="rust">` now opens `.doc`,
+answers `getLinks()`, `getCustomInlines()` and `goToBookmark()`, paints plugin inline renderers and fires `udv-inline-click` /
+`udv-link-click` without any module of docx-core, docx-layout, compare, charts or drawingml (guard: 0 uses); `<universal-write
+engine="rust">` opens `.doc` through the same converter. It closes SW-3, SW-5, SW-6 and SW-7 of "The TS/Rust switch of the viewer"
+(those lines are left as they were). The `engine` switch and the TS path are unchanged (deletion is Step 3).
+
+### W1 — `.doc` through `uo-doc.wasm`
+
+- **Module**: feature `write-doc` = `["buf", "dep:uo-docx", "uo-docx/doc"]`, `src/doc.rs`: `uo_doc_convert(ptr, len) -> UoBuf` (status 0 +
+  the `.docx` bytes of `uo_docx::doc::convert_doc_to_docx` with `DocLimits::default()` — `WASM32` in wasm; 3 not a readable Word
+  97-2003 document, 4 encrypted or XOR-obfuscated, 7 a limit; the converter's message as UTF-8), `uo_doc_live_bytes` (count build).
+  The way `uo-xls.wasm` works: its own lazily loaded module, the zip is the interface, the viewer and editor modules carry no converter.
+- **JS**: `js/doc.mjs` (+ `doc.d.mts`): `bindDoc(exports)` (`convert`, `lastGrew`, `memoryBytes`, `liveBytes`; the result through
+  render.mjs `Buf`: explicit `free()` + FinalizationRegistry), `DocError`, `isCompoundFile`, `docReserveBytes` (heap reserved in a call
+  of its own first, the iOS 15.4 `memory.grow` pattern: 8 MiB + 16 B per input byte; measured: the 11 fixtures grow 0.56–0.63 MiB
+  for 23–38 KB in), `convertDoc(bytes, { wasm })` (compiled once per page and source, a FRESH instance per conversion, dropped
+  afterwards; one retry with a larger reserve on a trap). `js/viewer.ts` re-exports `convertDoc(bytes, src)`, `DocError`,
+  `isCompoundFile` (declared in `write-engine.d.ts`, drift-checked in `viewer.check.ts`).
+- **Viewer**: `rust-engine.ts` `docxOf(bytes, src?)` (a Compound File → `convertDoc` with `configureEngine({ doc })` or
+  `new URL('uo-doc.wasm', import.meta.url)`, else the bytes as they are); `RustSession.open` awaits it before changing any state (an
+  invalid file still throws first). `EngineSource.doc` is new. The download name (`isLegacy`) asks the signature on the Rust path
+  (`isWordBinary` on the TS path, unchanged).
+- **Editor** (`write/packages/editor/src/rust-engine.ts`, the `.doc` lines only): `loadDocx` of a Compound File goes to `loadDoc`
+  (W12-1 below): `docxOf` with the configured `doc` source (read from `configureEngine`'s object; the element's type has no field
+  for it) or the package's, then the normal `.docx` load; a later load or `newDocument()` drops a conversion still running.
+- **Packaging**: `tools/build-pkg.mjs` `shipDocWasm` (called by `shipEngineWasm` for the viewer and the editor chunks:
+  `chunks/uo-doc.wasm` in `write` and `document-viewer`, `UO_DOC_WASM`, refuses a test build, a module with imports or one without
+  `uo_doc_convert`/with `uo_write_open`; notices `licenses/uo-doc-wasm/`). `core/tools/licenses/gen-notices.mjs` artifact `wasm-doc`
+  (`core/licenses` regenerated: `notices.json`, `THIRD-PARTY-NOTICES.md`; `--check` current). `.github/workflows/publish-packages.yml`
+  "Engine modules": `build uo-doc.wasm write-doc`. Checked: `build-pkg document-viewer` and `write` ship `chunks/uo-doc.wasm` (590 KB)
+  with `licenses/uo-doc-wasm/`.
+- **Parity**: `tests/doc_native.rs` (feature `write-doc`) converts the D4 corpus of `uo-docx/tests/parity/doc.capture` (the 11
+  committed `.doc` and its 4,008 mutations) through the export natively: every status agrees with the frozen TS class (`convert`
+  facet), every converted package has the TS's parts (`parts` facet, 3,755 packages), and the output is pinned in
+  `tests/doc_convert.digests` (per fixture `len:sha256`, one aggregate over the mutations). `tests/doc_api.test.mjs` converts the same
+  corpus in the wasm module: **every `.docx` byte equals the native export** (3,744 + 11 converted, 32 password-protected, 228
+  refused, 4 at a limit). Plus the D4 record's own parity (`parity_doc`: parts and model against the frozen TS). In Chromium the 11
+  `.doc` open with the frozen TS (`convertDocToDocx` + TS layout) and with `uo-doc.wasm` + the Rust layout: equal pages, headings, link
+  boxes, text layer, find, pixels and PDF but two documents whose layout follows Word where the frozen TS differs (W12-6).
+
+### W2 — the viewer's queries and plugin inlines from Rust
+
+New exports of the viewer module (`src/write.rs`, feature `write`; `js/write.mjs`, `write.d.ts`, `viewer.ts`, `write-engine.d.ts`):
+
+| Export | JS | TS it replaces |
+|---|---|---|
+| `uo_write_links(doc)` → JSON | `ViewerDocument.links()` | `documentLinks(full.blocks)` (`getLinks`) |
+| `uo_write_custom_inlines(doc, type?)` → JSON | `customInlines(type?)` | `documentCustomInlines(full.blocks, type)` |
+| `uo_write_bookmark_block(doc, name)` → f64 (-1) | `bookmarkBlock(name)` | `full.bookmarks.get(name)` (`goToBookmark`, anchors) |
+| `uo_layout_inline_boxes(l)` → JSON | `DecodedLayout.inlineBoxes()` (face resolved to the decoded `Face`) | `runBoxes(full, layout, r => r.custom)` + `paintCustomInlines`' `run0` lookup |
+| `uo_layout_measure_text(l, face, sizePt, text)` → f64 | `measureText(faceIndex, sizePt, text)` | the renderer's `measureText` (`advanceWidth` of the face) |
+| `uo_layout_link_texts(l)` → UTF-16 list | `linkTexts()` | the link box's `run.text` (`udv-link-click` `detail.text`) |
+
+The document queries are `uo_docx::read::inspect` (the editor's `uo_shell_fmt` 7 and 8 answer the same from the session). The
+plugin inline's value and the link run's text are read from the model when the layout is made (the handle keeps no model:
+`Derived::of`, two vectors, empty for a document without inlines/links) or, for an editor shell layout, on first use from its
+snapshot. `inline_face` / the measure read the render view's pages and faces (uo-docx-layout `custom_inline_face`/`measure_text`, the
+same lookup over the view the pages moved into).
+
+Viewer side: `RustSession.links/customInlines/bookmarkBlock` (the old `tsModel()` and the kept `.docx` bytes are gone), `inlineBoxes(dl)`
+per page and `paintInlines(ctx, dl, boxes, renderers)` (the TS `paintCustomInlines` step for step: box cleared, `ctx.font` from the
+engine's `FontFace` of the glyph run, `env.color`, the renderer's contract unchanged); the element fills `inlineBoxes` (so
+`udv-inline-click` and the pointer cursor work) and link boxes with `run: { text }` (SW-6: the run's text, as the TS). The asset list
+moved to `font-assets.ts` (no docx-layout import; `fonts.ts` re-exports it), so the Rust path's chunk reaches no TS engine module
+through it. `annotations.ts` (`collectAnnotations`, `levelResolver`) and `views.ts` (`webDocument`) are reached only on the TS branch
+(`res.annotations()` and the engine's web view serve the Rust one): unchanged, proven by the guard.
+
+### The guard and the harness
+
+- `viewer_switch.mjs --mode guard` (not part of `all`): the page bundle reaches docx-core, docx-layout, compare, charts and drawingml
+  through the counting shims of `support/write-guard.mjs` (shared with the editor harnesses); with the counters on, this repository's
+  element on `engine="rust"` loads every 6th fixture, the 11 `.doc` and the plugin document, and runs headings, comments, `getLinks`,
+  `getCustomInlines` (all and by type), `goToBookmark` (every anchor and a missing name), the inline and anchor clicks, every page
+  painted and its text layer, `exportPdf`, `download`/`downloadPdf` (cancelled) and a Web-view round trip. **0 engine exports used**
+  (25 documents, 126 pages, 0 errors); self-check: the same element without the attribute uses 219.
+- The TS side is now the FROZEN viewer (`UO_TS_ROOT`, default `clickcompliance-docx`; `support/viewer-frozen.mjs`: the frozen
+  `<universal-document-viewer>` as `universal-document-viewer-ts` with the frozen packages, and the frozen `renderPdf`/`pdfNavigation`
+  for the PDF facet; the method of `support/slides-frozen.mjs`). Phase 0 runs this repository's element without the attribute; serve
+  mode keeps this repository's TS element.
+- New facets on every document: `getLinks()`, `getCustomInlines()` (all and by type), `goToBookmark` for every bookmark of the frozen
+  model (and the scroll position after it, except on documents with a Word-authority declaration), the plugin renderer's draw
+  contexts (box, baseline, size, colour, font style, fallback text, data, props, two `measureText` values; each distinct context once)
+  and the inline and anchor click details. A harness plugin (renderers for `acme.mark` and the f8 fixtures' `mention`/`chip` inlines; each records its context and paints a box over the fallback text, so the pixels compare the overlay too) is installed on both elements; the draw contexts are those of the settled layouts (recorded again after both elements settle), and on a document with a Word-authority declaration the renderer is removed before the renders (its boxes may sit elsewhere, and the contract clears the fallback text's box).
+- The EXTRA documents run after the fixtures and are reported apart (the fixture counts stay comparable): the 11 `.doc` and a
+  generated plugin document (external and internal links, a bookmark on page 2, a `wordnext:inline:acme.mark` inline).
+
+### Numbers (2026-11-25, Chromium headless-shell 1248, win32)
+
+```
+viewer_switch --mode all (UO_SW_STRIDE=1 UO_SW_BATCH=10, count,write build + uo-doc.wasm): ok
+parity: 78 documents, 592 pages — page count/sizes, headings (153) / comments / link boxes (838), text layer (693,538 chars),
+  find (425 queries, 22,164 hits), pixels (1,180 renders, 2,674,878,841 px, tolerance 0), PDF (54,195,401 B): 0 undeclared;
+  links / inlines / bookmarks 0 differ (356 links, 125 plugin inlines, 128 bookmarks); clicks 0 differ (23 inline and anchor events);
+  plugin draws: every fixture with plugin inlines (the f8 group) carries a Word-authority declaration, so no renderer runs there
+  (an exploratory run that drew them anyway: 226 distinct contexts, equal but on f8__7__1 and f8__7__7, whose boxes move with their
+  declared layout differences)
+extra: 12 documents (11 .doc + the plugin document), 18 pages: 0 undeclared (caracteres.doc, listas.doc declared: W12-6);
+  4 links, 1 plugin inline, 2 bookmarks, the 2 distinct plugin draw contexts and the 2 click details equal
+memory: 200 open/close cycles, handles 0 after every close, page envs 1, live bytes 1 distinct value, buffer 1 distinct value
+viewer_switch --mode guard: 25 documents (11 .doc, the plugin document), 126 pages, 0 engine exports used; self-check 219
+```
+
+| Module (`--profile wasm`, gzip = Node zlib level 9) | Raw | Gzip |
+|---|---|---|
+| `uo-write.wasm` (`write`) before (HEAD `e029cf73`) | 4,440,994 | 1,589,138 |
+| `uo-write.wasm` after | 4,455,549 (+14,555, +0.33 %) | 1,593,461 (+4,323, +0.27 %) |
+| `uo-doc.wasm` (`write-doc`, new) | 604,225 | 239,208 |
+
+Tests: `doc_native` 1/1 (4,019 records; 4 TS `corrupt` refused at a limit, W12-2), `doc_api.test.mjs` 6/6 (corpus bytes, viewer opens
+each converted fixture, errors, reserve without `memory.grow`, `convertDoc` one compile + fresh instances, M4: 10,000 refused + 300
+converted in one instance, live bytes 0 → 0), `write_queries.test.mjs` 3/3 (shapes over 12 f8 fixtures: 356 links, 29 anchors with a
+bookmark, 125 plugin inlines, 161 inline boxes; null handles; M4: 10,000 rounds of the six queries, live bytes flat),
+`write_api`/`write_cancel`/`write_section`/`viewer_trap` 18/18, `write_native` + `write_unsafe` 8/8 (checksums unchanged), viewer
+vitest `engine-queries.test.ts` 2/2 (new: queries, clicks and renderer contexts equal to the in-repo TS engine; three `.doc` with the
+same pages, links and headings; an invalid `.doc` throws; handles 0), viewer and editor tsc (viewer exit 0; the editor's two errors
+belong to the W3/W5 frontiers' work in progress), the core strict tsc line (only `editor.check.ts` `ChromeBinding`, W3's). Native (shared tree, other frontiers' edits included): `cargo test -p uo-docx --all-features` 159 + 821 passed, 0 failed (`parity_d2b_f8_session`, the brief's known failure, passes in this tree), `cargo test -p uo-ffi` all passed (digests unchanged, nothing re-blessed), `cargo check --lib --bins` in `core/fuzz` clean; clippy `-D warnings --no-deps` clean native (`--all-targets --features write,session,write-doc`) and wasm32 (`write,session,write-doc`, `write`, `write-doc` alone); `grep-bans.sh`, `float-casts.sh` exit 0; rustfmt clean on the files of this frontier.
+Editor (a one-off Chromium check, not committed: the in-repo `<universal-write engine="rust">` with a `session` build and `uo-doc.wasm`): the 11
+`.doc` through `load()` are adopted after `idle()` (the document changes after the call returns, W12-1) and equal the module's `.docx` loaded
+directly (pages, words, characters, links, comments, bookmarks); a refused `.doc` leaves the current document; the converter module is
+compiled once per source.
+
+### Declarations
+
+| # | Decision | Alternative |
+|---|---|---|
+| W12-1 | The editor's `.doc` load is ASYNCHRONOUS: `loadDocx`/`load` return at once and the converted document is adopted when `uo-doc.wasm` answers (compiled on the first `.doc` of the page); `idle()` waits for it; a refused file is logged (`console.error`) and the current document stays — the TS threw from `loadDocx` synchronously | put the converter in the editor module (`session` + `uo-docx/doc`: synchronous, but the converter in every editor download), or pre-load `uo-doc.wasm` with the engine |
+| W12-2 | A refusal keeps the converter's class as a status (3/4/7); 4 mutations the frozen TS refuses as `corrupt` (its catch-all: a RangeError or a stack overflow) stop at a `DocLimits` limit in Rust (status 7, D4 declaration 8). The digests pin a refusal by status only: its message names the target's limits (wasm32's are a quarter of the native ones) | pin the message too (differs native/wasm32) |
+| W12-3 | A fresh instance per conversion (`uo-xls.wasm`'s rule): the heap a conversion grows is not kept by the page | one instance per page (faster for many `.doc`, keeps the high-water mark) |
+| W12-4 | `measureText` of a plugin renderer comes from the engine (the face's advances: the TS's `SfntFont` formula, equal in the harness and in vitest) | the canvas `measureText` (the editor's `paintEngineInlines` design; differs from the TS by hinting/rounding) |
+| W12-5 | The plugin inline values and the link run texts are computed when the layout is made (eager handles keep no model) | a document handle argument on the query (the layout outlives its document) |
+| W12-6 | `caracteres.doc` and `listas.doc` lay out with Word's rules where the frozen TS differs; declared in `viewer_switch.mjs` `WC` by AREA (equal to the TS with `UO_SW_TS_WC=fields` for caracteres and `fields,lines` for listas; no single other area), not per switch | attribute each switch (the uo-docx-layout attribution tests over these two documents) |
+| W12-7 | A `.doc` needs WebAssembly: `uo-doc.wasm` has no wasm2js build, so under the viewer's wasm2js engine (`configureEngine({ js })`) a `.doc` throws (the TS converter opened it there) | a wasm2js build of the converter (the plan's later opt-in package) |
+| W12-8 | `viewer_switch`'s TS side is the frozen viewer (`UO_TS_ROOT` optional now, default `clickcompliance-docx`); serve mode keeps the in-repo TS element (no frozen bundle on real Safari runs) | the frozen bundle in serve mode too |
+| W12-9 | The guard reuses `support/write-guard.mjs` (the editor frontier's file, the same five packages) instead of a viewer copy | a viewer-only shim writer |
+| W12-10 | The viewer's vitest `engine-switch.test.ts` fails on f8__7__1's link boxes with `UO_WASM_PATH` (y of two boxes): pre-existing since wave 7c — the Chromium harness declares that document's `linkBoxes` as Word's rules (WordCraft lines/fields); not touched here | update the vitest to skip declared facets |
+
+### Wanted CI lines (not added: `rust-core.yml` is outside this frontier)
+
+- `cargo test -p uo-wasm --release --no-default-features --features write-doc --test doc_native` and `cargo clippy -p uo-wasm --no-deps
+  --target wasm32-unknown-unknown --no-default-features --features write-doc -- -D warnings`;
+- build `write-doc,count` → `node --test crates/uo-wasm/tests/doc_api.test.mjs`; the `count,write` build → `write_queries.test.mjs`;
+- the viewer vitest with `UO_WASM_PATH` and `UO_DOC_WASM` (`engine-queries.test.ts`); `viewer_switch.mjs --mode guard`.
+
+### Left for Step 2 in the viewer
+
+1. The element still imports docx-core and docx-layout statically for its TS path (module bodies evaluate at page load; the guard
+   counts uses, not loads), and `ViewerFonts` is constructed on both paths (the Rust path reads only its `resolver`).
+2. `EngineDocument`'s queries are optional: an adopted editor session answers `[]`/`null` through the viewer's `RustSession` (the editor
+   has its own routes); Step 2 can make them required or drop the indirection.
+3. The editor's `.doc` readiness (W12-1) belongs with Step 2's explicit module readiness (sync `load*` waiting for the module).
+4. The Web layout and Reading mode still run through the same code but are not in the parity phase (print layout only); the
+   `view=web` round trip runs only in the guard.
+5. The demo's sample list (`write/packages/viewer/demo/main.ts`) still points at `docx-core/test/fixtures/doc` (Step 0 note).
+6. `boxText` (the old SW-6 fallback) stays for a link box without a run text; it goes with the TS path.
+
+Files: `core/crates/uo-wasm/{Cargo.toml (write-doc), src/lib.rs, src/doc.rs (new), src/write.rs, js/doc.mjs (new), js/doc.d.mts (new),
+js/write.mjs, js/write.d.ts, js/viewer.ts, js/viewer.check.ts, tests/doc_native.rs (new), tests/doc_convert.digests (new),
+tests/doc_api.test.mjs (new), tests/write_queries.test.mjs (new), tests/browser/viewer_switch.mjs, tests/browser/support/viewer-frozen.mjs
+(new)}`; `write/packages/viewer/src/{rust-engine.ts, universal-document-viewer.ts, fonts.ts, font-assets.ts (new), write-engine.d.ts}`,
+`write/packages/viewer/test/engine-queries.test.ts` (new), `write/packages/viewer/README.md` (`engine` row: the `.doc` module; `configureEngine({ doc })`; the site page is regenerated by `docs:site`, Step 6); `write/packages/editor/src/rust-engine.ts` (the `.doc` lines);
+`tools/build-pkg.mjs`, `.github/workflows/publish-packages.yml`, `core/tools/licenses/gen-notices.mjs`, `core/licenses/`.
+
+Commands (from `core/`):
+`cargo build -p uo-wasm --no-default-features --features write-doc --target wasm32-unknown-unknown --profile wasm` (and `write-doc,count`);
+`cargo test -p uo-wasm --release --no-default-features --features write-doc --test doc_native` (`UO_DOC_BLESS=1` rewrites the digests —
+only when the D4 converter changes on purpose); `UO_DOC_WASM=<count build> UO_WASM_PATH=<write build> node --test
+crates/uo-wasm/tests/doc_api.test.mjs`; `UO_WASM_PATH=<count,write> node --test crates/uo-wasm/tests/write_queries.test.mjs`;
+`UO_WASM_PATH=<count,write> UO_DOC_WASM=<write-doc> UO_SW_STRIDE=1 UO_SW_BATCH=10 node crates/uo-wasm/tests/browser/viewer_switch.mjs
+--mode all` and `--mode guard`; the viewer vitest with `UO_WASM_PATH` + `UO_DOC_WASM` through `editor_switch_vitest.mjs` (`UO_ES_PKG=viewer`).
+
+## Diff on Rust (as built) (2026-11-25, Opus 5.5 — wave B, W5)
+
+`<universal-write-diff>` and the API of `@universal-office/compare` run on the Rust diff (uo-docx `compare`, D5a): the element and
+`compareDocx` hold no document model in JS and import no TS engine module. One wasm call reads both `.docx`, diffs their bodies in the
+final view of tracked changes and returns a compact buffer with the `DocDiff` and both final views; the element only renders it.
+
+### Code
+
+| Piece | Where |
+|---|---|
+| The view buffer: `read_docx` (the element's `readFullDocument(DocxPackage.load(bytes))`: default package limits and read options), `compare_docx`, `diff_view(a, b, opts, limits)`, `encode_view(docA, docB, diff)`, `ViewError` (`Read { side, message }`, `TooLarge`), `VIEW_MAGIC` `UODV`, `VIEW_VERSION` 1. Layout (little-endian, documented in the module header): a 28-byte header (magic, version, flags bit 0 `limited`, pool offset/units, blob offset/length), the body (stats, edits with `aBlocks`/`bBlocks`, intra marks and table row diffs, then side A and side B: paragraphs = alignment, five indents/spacings in twips, shading, numbering kind/level, runs = text, 9 flag bits, size, underline colour, colour, highlight, font, vertical alignment, link, image ext/blob/size; tables = rows → cells with span, shading, final paragraphs, nested tables as they are), one UTF-16 string pool (lone surrogates kept; prop strings deduplicated) and the image blobs (each media payload once per side). Absent/`null` numbers are written as 0 (the element only tests them for truth or multiplies them), NaN stays NaN. JSON-free, as the other modules' buffers | `core/crates/uo-docx/src/compare/view.rs` (feature `compare`) |
+| The module `uo-compare.wasm`: uo-wasm feature `compare` = `buf` + `uo-docx/compare` (no layout, render or session); one export `uo_compare_view(a_ptr, a_len, b_ptr, b_len, flags) -> UoBuf` (flags: 1 Myers, 2 no word refinement, 4 no work limits — parity harnesses and trusted input only); statuses 5 unreadable (`a: …`/`b: …`), 7 too large; each package is released once read | `core/crates/uo-wasm/src/compare.rs` |
+| JS binding + decoder: `bindCompare(w)` → `viewBytes`, `compare` (→ `DiffView`), `reserve`, `liveBytes`, `memoryBytes`; `decodeView(bytes)` builds the `DocDiff` with the TS object shape and key order (`JSON.stringify` is the TS's) and the two `DiffDocument`s; `CompareError` | `core/crates/uo-wasm/js/compare.mjs` + `.d.mts` |
+| Package: `compare.ts` (`compareDocx`, `diffDocx`, `configureCompare`, `loadCompareModule`, `DEFAULT_DOC_DIFF_OPTIONS`), `engine.ts` (dynamic `import()` only, so a chunk of `chunks/` next to the .wasm: the module compiled once per source — streaming for `application/wasm` — one instance reused, a trap → a fresh instance with the heap reserved and one retry), `source.ts`, `errors.ts` (`CompareError`: status, side, detail), `view.ts` (type re-exports), the element (`loadPair` async, `loadView`, rendering code unchanged). Deleted: `diff.ts`, `myers.ts`, `histogram.ts`, `tokens.ts` and their tests; `docx-core` dropped from `package.json` | `write/packages/compare/src/` |
+| C ABI and .NET: `uo_docx_compare(a, a_len, b, b_len, flags, out)` (1 Myers, 2 no refinement, 4 trusted package limits, 8 the view buffer instead of the `DocDiff` JSON; read errors with their codes, message prefixed `a: `/`b: `; on its own big-stack thread; `server::read_limits` now `pub(crate)`); C# `UniversalOffice.Export.DocxCompare.Diff/DiffJson/ViewBuffer`, `DocxCompareOptions`, records `DocxDiff`, `DocxDiffEdit`, `DocxBlockRange`, `DocxIntraEdit`, `DocxTableRowEdit`, `DocxDiffStats` (System.Text.Json, no NuGet dependency) | `core/crates/uo-ffi/src/compare.rs`, `core/dotnet/UniversalOffice.Docx/{Export/DocxCompare.cs, Native/NativeMethods.cs}` |
+| Packaging: `ENGINE_SOURCES.compare` = `engine.ts`, `shipCompareWasm` → `chunks/uo-compare.wasm` (`UO_COMPARE_WASM`; needs `uo_compare_view`, never `uo_session_open`, no imports, no counting allocator) with `licenses/uo-compare-wasm/`, for every product whose bundle holds `engine.ts` (compare, and write through File > Compare); notices artifact `wasm-compare` (`core/licenses` regenerated: the column added; the rust-std text left as committed — the local toolchain's differs); "Engine modules" builds it | `tools/build-pkg.mjs`, `core/tools/licenses/gen-notices.mjs`, `.github/workflows/publish-packages.yml` |
+| Fuzz target `compare_view` (input as `compare_docx`): `diff_view` = `encode_view` over the same documents, the buffer walked as the JS decoder walks it (offsets, strings in the pool, images in the blobs, counts = the diff's and `final_blocks`', block indices and intra marks inside the views); seeds = the `compare_docx` ones | `core/fuzz/src/compare_view.rs`, `fuzz_targets/compare_view.rs` |
+
+**Module choice (by size).** `uo-compare.wasm` 1,335,270 B raw / 473,868 gzip -9 / 358,038 brotli -q11, against the editor session
+module (10.7 MB raw, 3.45 MB gzip) where the diff already lives (`uo_shell_fmt_compare`). The compare package is a product of its own:
+loading the editor module to show a diff would cost eight times the bytes, so it ships its own module; the write package carries it
+too (lazily, on File > Compare). The package's own JS: `index.js` 17,191 B (5,859 gzip) + the engine chunk 5,751 B, where 0.9's
+`index.js` was about 160 KB (53 KB gzip) with the TS reader, plus about 330 KB of chunks (measured without `fflate` and the converter).
+
+**OpenCompare.** The TS copies of myers/histogram are deleted: the Rust port is the only copy in the repository, so an algorithm fix
+goes to uo-docx `compare` and to the OpenCompare project (D5a.md header).
+
+### Tests
+
+| Test | Result |
+|---|---|
+| Element parity against the FROZEN TS element (`write/packages/compare/test/ts-parity.test.ts`, `UO_COMPARE_PARITY=1`, frozen root `clickcompliance-docx`; both elements on the Write fake DOM; the whole shadow tree serialised — tags, classes, attributes, inline styles, dataset, element properties, text, images by their bytes — in the `all` view, the `diffs` view and after expanding the first band; `ready` stats; `JSON.stringify(diff)`) | the D5a compare corpus: **6,347/6,347 pairs identical** (257,463 blocks, 1,586,072 serialised nodes in the `all` view; the 292 generated pairs among them), 0 skipped, 0 refused; 4 pairs reach a default work limit in Rust (`limited`) and still render identically; 58 s |
+| Module parity through the decoder (`core/crates/uo-wasm/tests/compare.test.mjs`, count build) | every facet of `uo-docx/tests/parity/compare.capture` with the unlimited flag: **19,033/19,033** (6,347 pairs, the three options; every view complete: block indices and intra marks inside the paragraphs); with the shipped default limits 6,343 pairs equal and 4 `limited` (not compared there); statuses (side named) |
+| M4 (same file) | 1,000 comparisons in one instance (32 pairs incl. the largest, 109,282 B of packages; histogram/Myers/no-refinement; a refused input every 50): live bytes **0 B** after every cycle; heap 6,750,208 B |
+| Package tests (`vitest`, compare package): `compare.test.ts` 7 (API, TS object shape, options, view props, table rows, `CompareError`, the element's cells/marks/stats/`ready`/`block-click`/bands, a newer `loadPair` wins, a failed one keeps the shown comparison), `i18n-es.test.ts` 2, `guard.test.ts` 1 | 10/10 (+ the parity file skipped without its env); tsc clean (src and test) |
+| Guard (`guard.test.ts`): esbuild bundle of the package (splitting, the engine chunk included) with `@universal-office/docx-core`, `/docx-layout`, `/charts`, `/drawingml` aliased to COUNTING SHIMS | **0 engine files** among the 44 bundle inputs, no shim bundled; `compareDocx`, `diffDocx`, a refused input, the element's `loadPair` + `view="diffs"` + `loadView` with the counters on: **0 uses**; self-check: an entry importing docx-core through the same aliases is counted (3 uses) |
+| `crates/uo-ffi/tests/compare_abi.rs` | contract (null `out`, null buffer with a length, unknown flag, side named in the message); **1,456 JSON facets** of 243 corpus pairs equal to the TS capture, trusted and untrusted; the view buffer = `encode_view`; M1 global 0 B |
+| `core/dotnet/UniversalOffice.Docx.Tests/CompareTests.cs` | 4/4 (exact `DiffJson`, the records, options, format-only, table rows, view header, errors) |
+| Fuzz (stable fallback driver, 180 s) | `compare_view`: 422,830 executions, 323 seeds, 0 crashes, slowest 94 ms; `cargo check --lib --bins` (default and `fallback` features) clean |
+| Lints | clippy `-D warnings --no-deps`: uo-docx `--all-features --lib`, uo-ffi `--lib --tests`, uo-wasm `--features compare` (wasm32) and `compare,count` (native), uo-docx `--features compare` (wasm32) clean; float-casts and grep-bans clean; rustfmt clean |
+| Suites | `cargo test -p uo-docx --all-features`: lib 159 passed, `all` 821 passed (1 ignored), doc 0 (1 ignored) — `parity_d2b_f8_session` did not fail in this run; `cargo test -p uo-ffi`: 16 binaries, 96 passed (no digest re-blessed, `compare_abi` new) |
+
+### What the editor (W4) must change
+
+1. `chrome.ts` `compare()`: `await wd.loadPair(current, other.bytes, { leftLabel, rightLabel })` inside the `try` (it now returns a
+   promise and REJECTS with a `CompareError` for an unreadable file instead of throwing synchronously; today the `catch` misses it, the
+   rejection is unhandled and no "not a valid .docx" flash appears). Drop the `diff: rustDiff` option (ignored since 0.10).
+2. `rust-engine-format.ts`: the `compareDiff` property is no longer read by anything; it and the session module's
+   `uo_shell_fmt_compare` (+ `compare` of `js/session-format.mjs`, `write-session-format.d.ts`) can go (or stay until Step 3).
+3. The editor harness `tests/browser/editor_switch_format.mjs` counts `window.__rustDiffCalls` through `el.rust.compareDiff` and reads
+   `wd._diff`: the element now always diffs in `uo-compare.wasm` (the count is 0) and keeps `_diff` (and `_view`); the page must
+   serve `uo-compare.wasm` next to the chunk of `compare/src/engine.ts` (or call `configureCompare`).
+
+### Left
+
+1. No browser (Chromium/WebKit) run of the element on `uo-compare.wasm` (the parity ran on the fake DOM in Node; streaming compile and
+   blob URLs are browser paths). `build:pkg write` not run (it needs the editor module); `build:pkg compare` was run (`UO_TOOLS_ROOT`).
+2. The demo (`write/packages/compare/demo`) loads `demo/uo-compare.wasm` or `?wasm=`; its versioned `bundle.js` is not rebuilt here.
+3. The site page (`site/docs/universal-write-diff/`) is generated from the README by `npm run docs:site` (not run).
+
+## Write editor chrome without the TS engine (as built) (2026-11-25, Opus 5.5 — wave B, W3)
+
+`<universal-write engine="rust">` with its bars mounted — every menu, gallery, dialog and pane of the ribbon opened — uses no
+export of the TS engine packages (`docx-core`, `docx-layout`, `compare`, `charts`, `drawingml`), proven by a counting guard over
+every editor harness routine. The TS path stays behind the `engine` switch (default `ts`) until Step 2; its outputs are
+unchanged (the TS helpers sit behind the same interface).
+
+### What moved, and where
+
+| Call site (before) | Now | Why there |
+|---|---|---|
+| chrome galleries/previews: `formatNumber` (chrome-lists, 4 sites), `gradientTileRgba`/`patternRgba`/`patternRows`/`resolveColor2`/`oneColorGradientColor2` (chrome-page Fill Effects), `presetOutline` (`shapeThumb`), `paintPicture` (`effectThumb`), `adjust*`/`applyBlipFx` (chrome-picture-adjust), `SHAPE_STYLE_PRESETS` (chrome-shape), `PRESET_PATTERNS` (chrome-picture-pane), `isOdt` (chrome-app), `readStyleSheet`/`patchTableStyleXml`/`retitleTableStyleXml` (chrome-table-style, found by the guard) | `kitOf(ed)` of `chrome-kit.ts` (the interface, no engine import): `rust-chrome-kit.ts` under `engine="rust"` (the session module's `bindChrome`), `chrome-kit-ts.ts` for the TS engine (the old calls, verbatim; loaded only by a TS editor, deleted at Step 3). `prepareChromeKit(ed)` runs before the chrome mounts and in `openDocument()` | engine math (number formats, rasters, outlines, colour resolution, OOXML authoring): the Rust ports, one wasm call each |
+| `WATERMARK_TEXTS`, `FORMULA_FUNCTIONS`, `WORD_PATTERNS` (via the TS `pageFillOptions`), `DEFAULT_WRAP_POLYGON`, `TABLE_STYLE_CONDS`, `isLanguageTag` (via `spellDefaultLang`), `newTableStyleXml`, the column arithmetic (`contentWidth`, `maxColumns`, `columnWidths`, `columnsPresetOf`, `COLUMN_SPACE_DEFAULT`; rust-objects-page) | `shell-pure.ts`: MOVED DATA/CODE, verbatim, used by both engines | word lists, a constant polygon, a tag regex, a string template, arithmetic over the page box: shell data, not engine math (`shell-pure.test.ts` against docx-core) |
+| `imagePixelInfo` (rust-objects-page, the watermark picture) | `chromeBinding(...).imagePixelInfo` (uo-docx-layout `image_pixel_info`) | a file-format sniff the Rust layout already has |
+| `resolveDmlColor` routed through the TS body (`resolveDrawingColor(dmlColorSpec(c).spec, theme)`; 15,634 uses per completion run, the Shape Styles thumbnails) | rust-completion-objects: the module's `resolveDmlColor(c, documentThemeColors())` | the same formula in Rust (uo-docx-layout `dml_color_spec` + `resolve_color_str`) |
+| `blankXlsx` (ole-sheet: `DocxPackage.empty()` + `save()`) | the parts zipped with `zipSync(parts, { level: 6 })` (fflate, as `DocxPackage.save()` does) | the same bytes without the engine's package (vitest: equal for en/pt/es on one clock) |
+| `installFontAssets`/`layoutFontFor` (`new SfntFont` per font, 52–377 uses per run) | `layoutFont(bytes)`: under `engine="rust"` a `ShellFont` (shell-font.ts: the bytes; glyph ids from `uo_shell_glyph_ids`, uo-fonts `Face::glyph_id`, cached per code point) | the shell registry only answers `canvasFont`/`markerPreview` under the Rust engine (ED-C1's family registration kept); `SfntFont` parsed every font for metrics the session never reads |
+| public types `SectionType`, `ColumnSpec`, `ColumnPreset`, `StyleFormat`, `Watermark*`, `CustomInline`, `DocumentLink` re-exported from docx-core (index.ts) | `public-types.ts`: COPIED TYPES, verbatim (assignable both ways with docx-core's) | the public surface of `@universal-office/write` |
+| helpers the Rust path calls: `validBookmarkName` (references), `tabInfo`/`dedupeTabs` (navigation), `lineNumberingInfo` (text-layout), `styleKey` (formatting-policy) | `shell-rules.ts` (moved, with local structural types); the old modules re-export them | the Rust path imports nothing typed on docx-core |
+| `paste-html` (`RunProps`), `revisions` (`RunProps`/`ParaProps`/`RevisionSpan`), `styles.ts` (the `StyleInfo`/`StyleLook`/`StyleFilter` types the Rust path reads) | local structural types in paste-html.ts and revisions.ts; `style-types.ts` (styles.ts re-exports) | as above |
+
+`hf-templates.ts` imported no engine package already. `spell.ts` keeps its `import type` of docx-core (erased; W4).
+
+### The wasm exports (feature `session`, `src/session/shell_chrome.rs`, `src/session/shell_table_style.rs`; js/session-chrome.mjs)
+
+`uo_shell_format_number`, `uo_shell_gradient_tile`, `uo_shell_pattern_tile`, `uo_shell_resolve_color2`, `uo_shell_one_color_gradient_color2`,
+`uo_shell_preset_outline`, `uo_shell_adjust`, `uo_shell_blip_preview` (a Recolor preset by id — uo-docx `recolor_preset` — or a
+transparency), `uo_shell_resolve_dml_color`, `uo_shell_picture_preview` (a `RenderView` of ONE image item with the effect look over a
+32 × 24 sample; JS decodes the page and paints it with `js/picture.ts`, the port of `paintPicture` the document pages use),
+`uo_shell_image_pixel_info`, `uo_shell_is_odt`, `uo_shell_chrome_data` (0 `SHAPE_STYLE_PRESETS` of uo-docx, 1 the pattern names of
+uo-drawingml, as JSON), `uo_shell_glyph_ids`, `uo_shell_table_style_edit` (op 0 patch, 1 retitle) and `uo_shell_read_style_sheet`
+(`JSON.stringify` of uo-docx `read_style_sheet_text`). Declared:
+- **W3-1** `shell_table_style.rs` is a port of docx-core `table-style-edit.ts` placed in uo-wasm (uo-docx had none); it needed
+  uo-docx's `patch_style_rpr`, `patch_style_ppr` and `STYLE_ORDER` made `pub` (`session/ops/styles/sheet.rs`, visibility only).
+  Gate item: move it next to `styles::sheet`.
+- **W3-2** a TS helper that THROWS for an input answers something in Rust: the equality test skips those inputs and counts them
+  (`formatNumber` of 12 non-gallery numbers, `resolveDmlColor` of 20 `prstClr` values that are `Object.prototype` keys).
+- **W3-3** the Rust kit's effect thumbnails build a one-item view per tile (a few KB, freed at once); the TS cached its layer on
+  a module-level image object by the same key. A cache changes no pixel (the gallery comparison below).
+- W5's follow-ups folded in: `chrome.ts` awaits `loadPair` (no `diff` option); the session module's compare copy
+  (`uo_shell_fmt_compare`, `compare` of session-format.mjs/.d.ts, `compareDiff` of rust-engine-format.ts, test D of
+  shell_format_native.rs) is REMOVED; `editor/demo/site-live.ts` exposes `diffDocx` (the package's 0.10 name) instead of
+  `diffDocuments`. The `uo-docx/compare` feature stays in `session` (Cargo.toml is shared; nothing of it is linked now).
+
+### The guard and the frozen TS side of the harnesses
+
+- `tests/browser/support/write-guard.mjs` (the method of `slides-guard.mjs`): with `UO_ES_GUARD=1` any `editor_switch*.mjs`
+  aliases the five engine packages to COUNTING SHIMS in this repository's page bundle (minify off, the first stack of every
+  name kept), counts from the page's entry on (module bodies excluded), across every page of the run, and FAILS on any use.
+  `editor_switch.mjs --mode guard` (in `all` with the guard on) is the self-check: this repository's element on the TS engine,
+  loaded and typed into with the ribbon, is seen (128 exports).
+- `tests/browser/support/write-frozen.mjs`: the TS side is the FROZEN `<universal-write>` (`UO_TS_ROOT`, default
+  `clickcompliance-docx`) with its own packages, bundled into the same page and defined as `universal-write-ts` (also its
+  viewer and diff element; the frozen chrome's two element-name checks renamed); `window.__wtag(engine)` names the element of
+  an engine; the harness's `CommandRegistry` patch is applied to the frozen bundle too. `UO_ES_TS=repo` keeps this repository's
+  element on `engine="ts"` (the guard refuses it). Phase 0 and the chrome probe's fail-closed control use this repository's
+  element (`make('repo')`, outside the count). The focus-path facets map `universal-write-ts` to `universal-write`.
+- `editor_switch_tsc.mjs`/`editor_switch_vitest.mjs` default `UO_TS_ROOT` to the frozen root (npm toolchain and the converter
+  dist); the lib serves `uo-compare.wasm` (W5) next to the compare chunk.
+- `editor_switch_completion.mjs --mode gallery` (in `all`; support/write-gallery.mjs): a 2,600-px ribbon over a document with a
+  picture (selected by a real click), a numbered list, a table and a text box; EVERY menu trigger, split arrow and the first level
+  of their submenus on every tab, the inline galleries, and the dialogs/panes Fill Effects (every tab), Custom Watermark, Define
+  New Number Format, Define New Multilevel List, New Table Style, Formula, Format Picture, Format Shape; the hash of every canvas,
+  the text of every tile and the options of every list, TS (frozen) against Rust.
+
+### Numbers
+
+| Check | Result |
+|---|---|
+| Helpers against the frozen TS (`tests/write_chrome_helpers.test.mjs`, Node, `session,count` build; 13/13) | formatNumber 6,126 (+12 TS-throwing inputs skipped), gradientTile 300, patternTile 342, resolveColor2 120, oneColorGradientColor2 201, presetOutline 756 (every preset × 4 sizes), adjust 480 (4 kinds), blipPreview 360 (every Recolor preset, transparencies, 3 themes), resolveDmlColor 1,980 (+20 skipped), imagePixelInfo 172, isOdt 16, glyphIds 4,320 (the open fonts), the two data tables, patchTableStyleXml 784 + retitle 116 chained over 60 drafts with readStyleSheet 900: **all equal** |
+| Shell data/helpers (`shell-pure.test.ts`, vitest) | the six tables deep-equal; isLanguageTag 3,011 strings, the column helpers 4,000 sections, newTableStyleXml 500; `blankXlsx` byte-equal to `DocxPackage.save()` (en/pt/es) |
+| Gallery crawl (`editor_switch_completion --mode gallery`) | 320 menus/galleries/dialogs, **319 equal**, 1 declared (`Design da Tabela` inline: the session's table-style previews, B6, as `previews`); 4,199 items each side (canvases, tiles, options); page errors 0 |
+| Guard (`UO_ES_GUARD=1`, every harness below) | **0 engine exports used** by `engine="rust"`; self-check: this repository's TS element uses 128 |
+| `editor_switch --mode all` / `--mode parity` (stride 1) | ok: 13 documents × 12 steps the recorded counts (selection 149+7, caret 85+71, thumbnails 76+140, saved parts 132+1, all declared); stride 1: 74 documents, 0 undeclared; phase 0 clean; memory 100 cycles; keys; chrome |
+| `editor_switch_completion --mode all` | ok (621 s): lists 1,459+4, paste 1,069, tables 1,000+4, objects 2,460+141, inline 391+4, page 132+2, previews 191+9, gallery as above; memory flat at 13,831,737 |
+| `editor_switch_objects --mode all` | ok (531 s): page 3,710+94, objects 5,392+239, pictures 855, menu 215+4, keys 171, views 360+2; memory flat at 18,513,307 |
+| `editor_switch_format --mode all` | ok (506 s): font 942+7, para 1,050+28, ruler 652+59, text 708+7, view 2,924+438, bar 587+44 (new declarations: the frozen chrome's Tabs dialog writes 709 on OK — this repository's chrome has wave 7c W's fix for both engines; W5's asynchronous `loadPair` at the Compare click's own facet); every extra as before |
+| `editor_switch_review`, `_stories`, `_fidelity --mode all` | ok (review: revisions 810+27, styles 405+36, fields 904+5, find 502, comments 187, clipboard 155, keys 243; stories 21 scenarios, memory flat at 6,683,287; fidelity boxes, park, drop) |
+| editor/viewer tsc (`editor_switch_tsc.mjs`); the core strict tsc line (CI) | exit 0 / exit 0 (editor.check.ts references `write-session-chrome.d.ts`) |
+| editor vitest (main checkout's node_modules, a config under core/target/tmp) | 35 files / 339 tests |
+| Rust | clippy `-D warnings --no-deps`: uo-wasm `write,session` wasm32, native lib and tests (`session,count`), uo-docx lib; rustfmt clean; grep-bans clean; float-casts clean for the new code (a pre-existing `f64` cast at `shell_format.rs:212`, outside this wave, is reported by the cast lints only with `--features session`, which `float-casts.sh` does not enable); `cargo test -p uo-docx --release --all-features` 980 passed; `-p uo-ffi` 96 passed (no digest changed); uo-wasm `shell_format_native` 3, lib 5; `core/fuzz` check clean |
+
+**Sizes** (`uo-write-editor.wasm` = `--features session --profile wasm`; gzip = Node zlib level 9): HEAD 10,744,932 / 3,596,801;
+this tree (W1 + W5 + W3) 10,764,283 / 3,598,069. W3's exports alone (the same tree built without `shell_chrome`/`shell_table_style`):
+**+68,457 raw / +20,344 gzip**; removing the session's compare copy took more than that out of the tree.
+
+The `present` facet of `editor_switch_format --mode view` (`view:web` at step 50, the sheet's left 24 against 48) is an
+intermittent of HEAD too (measured: 1 of 2 HEAD runs, 2 of 4 runs here, with this repository's or the frozen TS side): not
+attributed to this wave, not declared.
+
+### What W4 (the shell out of `universal-write.ts`) still faces
+
+1. `universal-write.ts` imports docx-core/docx-layout statically for its TS path (their module bodies evaluate on every page);
+   the guard counts uses, so it passes, but the imports go only with the TS path.
+2. SHELL methods still run TS code over TS-shaped shell state: `canvasFont`/`markerPreview` over the shell registry (now
+   `ShellFont`, engine-free), `knownFontFamilies`, and the `through(c, name)` delegations of the fronts (`textboxTemplates`,
+   `userTextboxes`/`storeUserTextboxes`, `pageFillOptions`, `shapeGradientVariations`, `setSelectObjectsMode`…) — engine-free
+   now, but their code lives in the 23.5k-line element.
+3. Type-only imports of docx-core remain in the chrome (`chrome-borders`, `chrome-dialogs`, `chrome-effects`, `chrome-picture*`,
+   `chrome-shape`, `chrome-styles`, `chrome-table*`, `chrome-app` `BorderKind`), in `spell.ts`, `formatting-policy.ts`
+   (`sanitize*`), and in modules only the TS path uses (`edit-guard`, `find-engine`, `notes`, `numbering-store`, `toc`,
+   `engine-doc`, `picture-ops`, `page-design`, `text-effects-presets`, `shape-ops`); `plugins.ts` types the public inline
+   renderer contract on docx-layout's (`RunProps` inside), shared with the viewer.
+4. `chrome-kit-ts.ts` and the `engine` branch of `prepareChromeKit`/`layoutFont` go with the TS engine; `kitOf` then answers the
+   Rust kit only.
+5. Gate items of this wave: W3-1 (the table-style port into uo-docx), the `uo-docx/compare` feature of `session` (unused now).

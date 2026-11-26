@@ -29,16 +29,8 @@ export function formatHandlers(ed: RustEditor, prev: Record<string, unknown>, pr
     ...view.handlers,
   };
   marksOf.set(ed, view.paintMarks);
-  // File > Compare (D-A1-3): the Rust `diffDocuments` (uo-docx compare) over the two .docx; chrome.ts passes it to
-  // <universal-write-diff>.loadPair as `diff` under engine="rust" (the element still reads both documents for its view)
-  Object.defineProperty(ed, 'compareDiff', {
-    configurable: true,
-    value: (a: Uint8Array, b: Uint8Array): unknown => {
-      const fb = c.fb;
-      if (!fb) throw new Error('engine="rust": the compare exports are missing');
-      return fb.compare(a, b);
-    },
-  });
+  // File > Compare: the compare package's own Rust diff (`uo-compare.wasm`, wave B W5) for both engines; the session module's
+  // copy (`uo_shell_fmt_compare`, D-A1-3) is gone (wave B, W3)
   if (c.api && !hooked.has(ed) && (ed as { hooks?: unknown }).hooks) {
     hooked.add(ed);
     const hooks = ed.hooks;

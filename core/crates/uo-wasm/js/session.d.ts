@@ -282,3 +282,6 @@ export * from './session-completion.js';
 
 // ── wave 7 (A1): File, View, Font and Paragraph (js/session-format.d.ts) ──
 export * from './session-format.js';
+
+// ── wave B (W3): the chrome helpers (js/session-chrome.d.ts) ──
+export * from './session-chrome.js';

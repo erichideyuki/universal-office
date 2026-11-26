@@ -3,10 +3,10 @@ export {
   type UniversalWriteNoticeOptions, type UniversalWriteNoticeTone,
 } from './universal-write.js';
 export type { StyleInfo, StyleLook, StyleFilter, StyleKind, CreateStyleOptions, ModifyStyleOptions } from './styles.js';
-export type { SectionType, ColumnSpec, ColumnPreset, StyleFormat } from '@universal-office/docx-core';
+export type { SectionType, ColumnSpec, ColumnPreset, StyleFormat } from './public-types.js';
 // guia Design: Cor da Página, Efeitos de Preenchimento e marca-d'água
 export type { GradientStyle, PageBackgroundInfo, PageFillInput, ThemeColorRef } from './page-design.js';
-export type { WatermarkSpec, WatermarkTextSpec, WatermarkPictureSpec, WatermarkInfo, WatermarkLayout } from '@universal-office/docx-core';
+export type { WatermarkSpec, WatermarkTextSpec, WatermarkPictureSpec, WatermarkInfo, WatermarkLayout } from './public-types.js';
 // barras (topbar/bottombar/toolbar): integração opcional com o app hospedeiro
 export type { UniversalWriteHost, UniversalWriteHostFile } from './chrome-host.js';
 import type { UiLang } from '@universal-office/ui';
@@ -62,7 +62,7 @@ export type {
 export type {
   BarButtonOptions, BarButtonVariant, BarButtonSize, BarRowOptions, BarContribution, BarGroup, BarItem, BarWidget, BarContext, ColorScheme, Command, CompactMenu, CompactTitlePlacement, Lbl, MenuEntry, MenuItem, MenuSource, Placed, RibbonCell, RibbonTab, ThemeMode, UiLang,
 } from '@universal-office/ui';
-export type { CustomInline, DocumentLink } from '@universal-office/docx-core';
+export type { CustomInline, DocumentLink } from './public-types.js';
 // revisão ortográfica: o motor e os dicionários são pacotes à parte e opcionais
 // (@universal-office/spellcheck, @universal-office/dictionary-*); sem eles, sem revisão
 export {

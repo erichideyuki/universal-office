@@ -2,15 +2,16 @@
 // PÁGINA — Configurar Página, colunas, quebras, números de linha, hifenização, Cor da Página, marca-d'água, folha de rosto,
 // bordas de página — e as EXIBIÇÕES (Modo de Leitura). Cada método é o do TS (universal-write.ts) sobre os comandos da
 // sessão (SectionCmd, PageCmd, TextLayoutCmd, SettingsCmd); as consultas leem `sectionInfo` (os objetos do modelo da
-// sessão no JSON do TS) com as MESMAS funções puras de docx-core que o TS usa.
-import { COLUMN_SPACE_DEFAULT, columnsPresetOf, columnWidths, contentWidth, maxColumns } from '@universal-office/docx-core';
-import { imagePixelInfo } from '@universal-office/docx-layout';
+// sessão no JSON do TS) com as MESMAS funções puras que o TS usa (wave B, W3: as de docx-core movidas para shell-pure.ts;
+// o cabeçalho da imagem, `imagePixelInfo`, é o do módulo: rust-chrome-kit.ts).
+import { COLUMN_SPACE_DEFAULT, columnsPresetOf, columnWidths, contentWidth, maxColumns, type ColumnsSect } from './shell-pure.js';
+import { moduleChromeBinding } from './rust-chrome-kit.js';
 import { uiLang } from '@universal-office/ui';
 import { ask, cstate as a2State } from './rust-completion-core.js'; // wave 7 (A2): the watermark's measured box (ED-208)
-import { lineNumberingInfo, type LineNumberingInfo } from './text-layout.js';
+import { lineNumberingInfo, type LineNumberingInfo } from './shell-rules.js';
 import { cmd, locked, omit, pageLang, PX_PER_TWIP, sectionInfo, type ObjState } from './rust-objects-core.js';
 
-type SectPr = Parameters<typeof contentWidth>[0];
+type SectPr = ColumnsSect & { pageHeightTwips: number; marginTopTwips: number; marginBottomTwips: number };
 type Dict = Record<string, unknown>;
 
 const lang = (o: ObjState): 'en' | 'pt' | 'es' => (o.api ? pageLang(uiLang(o.ed.el)) : 'en');
@@ -178,7 +179,7 @@ export function pageHandlers(o: ObjState): Record<string, (...args: never[]) => 
       } else {
         const { kind: _k, ...s } = spec;
         void _k;
-        const info = imagePixelInfo(s['data'] as Uint8Array);
+        const info = o.api?.module ? moduleChromeBinding(o.api.module).imagePixelInfo(s['data'] as Uint8Array) : null;
         arg = omit({ t: 'picture', spec: omit(s), pixelInfo: info ? [info.w, info.h, info.dpi] : undefined });
       }
       page({ t: 'setWatermark', spec: arg, at: hfAt(o), lang: lang(o) }, 'setWatermark');

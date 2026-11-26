@@ -418,3 +418,6 @@ export { bindCompletion } from './session-completion.mjs';
 
 // ── wave 7 (A1): File, View, Font and Paragraph (src/session/shell_format.rs) ──
 export { bindFormat } from './session-format.mjs';
+
+// ── wave B (W3): the engine math of the editor bars' galleries, previews and dialogs (src/session/shell_chrome.rs) ──
+export { bindChrome } from './session-chrome.mjs';

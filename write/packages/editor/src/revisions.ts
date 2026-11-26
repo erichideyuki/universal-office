@@ -2,7 +2,21 @@
 // dos balões / do Painel de Revisão. As regras de edição e de aceitar/rejeitar
 // moram no docx-core (revisions.ts); a exibição, no docx-layout.
 import { uiLocale, type UiLang } from '@universal-office/ui';
-import type { ParaProps, RevisionSpan, RunProps } from '@universal-office/docx-core';
+
+// wave B (W3; record "Write editor chrome without the TS engine (as built)"): the members of docx-core's `RevisionSpan`,
+// `RunProps` and `ParaProps` this module reads, typed here (structural: the engine's types satisfy them) so the editor's Rust
+// path imports nothing of the TS engine
+type RevisionKind = 'insert' | 'delete' | 'format' | 'paraFormat';
+interface RunProps {
+  bold?: boolean; italic?: boolean; szHalfPt?: number; fontAscii?: string; underline?: boolean; underlineStyle?: string; strike?: boolean;
+  doubleStrike?: boolean; vertAlign?: string; allCaps?: boolean; smallCaps?: boolean; color?: string; highlight?: string; charSpacingTwips?: number;
+}
+interface ParaProps {
+  styleId?: string; numbering?: { kind: string }; alignment?: 'left' | 'center' | 'right' | 'both'; indentLeftTwips?: number;
+  indentFirstLineTwips?: number; indentRightTwips?: number; spaceBeforeTwips?: number; spaceAfterTwips?: number; lineTwentieths?: number;
+  shadingHex?: string; borders?: unknown; boxBorder?: boolean; pageBreakBefore?: boolean;
+}
+interface RevisionSpan { kind: RevisionKind; old?: unknown; now?: unknown }
 
 /** Exibir para Revisão: Marcação Simples, Todas as Marcações, Sem Marcação, Original. */
 export type MarkupMode = 'simple' | 'all' | 'none' | 'original';

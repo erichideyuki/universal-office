@@ -6,7 +6,7 @@
 import type { UiLang } from '@universal-office/ui';
 import { symbol, colorGrid, themePaletteColors, STANDARD_COLORS, tileGrid, promptDialog, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type MenuEntry, type MenuItem } from '@universal-office/ui';
 import type { DmlColor, PicWrapKind } from '@universal-office/docx-core';
-import { SHAPE_STYLE_PRESETS } from '@universal-office/drawingml';
+import { kitOf } from './chrome-kit.js';
 import type { UniversalWriteElement, ShapeState } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
 import type { ChromeCtl } from './chrome-commands.js';
@@ -147,8 +147,8 @@ function colorIn(xml: string | undefined): DmlColor | null {
 
 /** Aparência resumida de um estilo da galeria: preenchimento (1 ou 2 cores para o
  *  degradê), contorno (cor, espessura px) e a cor do texto. */
-function styleLook(n: number, hex: (c: DmlColor) => string | undefined): { fill: string[] | null; line: string | null; lw: number; text: string } {
-  const [sp, st] = SHAPE_STYLE_PRESETS[n - 1]!;
+function styleLook(presets: readonly (readonly [string, string])[], n: number, hex: (c: DmlColor) => string | undefined): { fill: string[] | null; line: string | null; lw: number; text: string } {
+  const [sp, st] = presets[n - 1]!;
   const ref = (tag: string) => /<a:(\w+Ref) idx="(\w+)">([\s\S]*?)<\/a:\1>/g;
   const refs = new Map<string, { idx: string; color: DmlColor | null }>();
   for (const m of st.matchAll(ref(''))) refs.set(m[1]!, { idx: m[2]!, color: colorIn(m[3]) });
@@ -178,14 +178,14 @@ function lighten(hex: string, k: number): string {
   return [16, 8, 0].map((s) => ch(s).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
-function styleThumb(tile: HTMLElement, n: number, hex: (c: DmlColor) => string | undefined): void {
+function styleThumb(presets: readonly (readonly [string, string])[], tile: HTMLElement, n: number, hex: (c: DmlColor) => string | undefined): void {
   const W = 56, H = 40, dpr = Math.max(1, window.devicePixelRatio || 1);
   const c = document.createElement('canvas');
   c.width = W * dpr; c.height = H * dpr;
   c.style.cssText = `width:${W}px;height:${H}px;display:block;margin:auto`;
   const x = c.getContext('2d')!;
   x.scale(dpr, dpr);
-  const lk = styleLook(n, hex);
+  const lk = styleLook(presets, n, hex);
   const r = { x: 4, y: 4, w: W - 8, h: H - 8 };
   if (lk.fill?.length) {
     if (lk.fill.length > 1) {
@@ -391,7 +391,7 @@ function changeShapeMenu(env: WidgetEnv, ctx: BarContext): MenuEntry[] {
       content: (close) => tileGrid({
         sections: CROP_SHAPES.map((g) => ({ label: g.label, items: g.shapes.map(([prst, en, pt, es]) => ({ id: prst, label: L(en, pt, es) })) })),
         tile: { w: 30, h: 26 }, cols: 10, close, text: (l) => ctx.registry.text(l),
-        render: (tile, it) => shapeThumb(tile, it.id),
+        render: (tile, it) => shapeThumb(kitOf(env.ed), tile, it.id),
         onPick: (id) => { env.ed.changeShape(id); ctx.after(); },
       }),
     }],
@@ -401,7 +401,7 @@ function changeShapeMenu(env: WidgetEnv, ctx: BarContext): MenuEntry[] {
 /** Galeria Estilos de Forma (faixa na ribbon; grade com os estilos do tema e as predefinições). */
 function shapeStylesGallery(env: WidgetEnv): BarItem {
   const ed = env.ed;
-  const items = (): GalleryItem[] => SHAPE_STYLE_PRESETS.map((_, i) => ({ id: String(i + 1), label: L(`Style ${i + 1}`, `Estilo ${i + 1}`, `Estilo ${i + 1}`), section: i < 42 ? 'theme' : 'presets' }));
+  const items = (): GalleryItem[] => kitOf(ed).shapeStylePresets().map((_, i) => ({ id: String(i + 1), label: L(`Style ${i + 1}`, `Estilo ${i + 1}`, `Estilo ${i + 1}`), section: i < 42 ? 'theme' : 'presets' }));
   return {
     gallery: {
       id: 'shp:styles', label: L('Shape Styles', 'Estilos de Forma', 'Estilos de forma'), icon: 'style',
@@ -412,7 +412,7 @@ function shapeStylesGallery(env: WidgetEnv): BarItem {
       items,
       version: () => JSON.stringify(ed.documentThemeColors()),
       selected: () => { const n = ed.selectedShape()?.styleIndex; return n ? String(n) : undefined; },
-      render: (tile, it) => styleThumb(tile, Number(it.id), (c) => ed.resolveDmlColor(c)),
+      render: (tile, it) => styleThumb(kitOf(ed).shapeStylePresets(), tile, Number(it.id), (c) => ed.resolveDmlColor(c)),
       onPick: (id) => ed.setShapeStyle(Number(id)),
       footer: () => ['shp:format'],
     },

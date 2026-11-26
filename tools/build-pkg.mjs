@@ -28,6 +28,10 @@
  *     UO_WRITE_WASM / UO_WRITE_EDITOR_WASM dizem de onde vêm (padrão core/target/pkg-wasm/);
  *     UO_REQUIRE_ENGINE_WASM=1 torna a falta do arquivo fatal (CI); UO_TOOLS_ROOT (só desenvolvimento)
  *     pega esbuild, dts-bundle-generator e node_modules de OUTRO checkout (worktree sem node_modules);
+ *   - chunks/uo-doc.wasm: o conversor de .doc (rust-only plan W1, `--features write-doc`), carregado só ao abrir um .doc, ao
+ *     lado do chunk do motor do viewer e do editor (pacotes write e document-viewer); `shipDocWasm`, UO_DOC_WASM;
+ *   - chunks/uo-compare.wasm: a comparação de .docx (rust-only plan W5, `--features compare`), ao lado do chunk de
+ *     `write/packages/compare/src/engine.ts` (pacotes compare e write); `shipCompareWasm`, UO_COMPARE_WASM;
  *   - index.d.ts (e um .d.ts por entrada extra): tipos num arquivo só (os dos
  *     pacotes internos embutidos);
  *   - licenses/<pacote>/: os textos de licença de terceiros que os pacotes
@@ -151,7 +155,7 @@ const ENGINE = {
 const WRITE_WASM = () => process.env.UO_WRITE_WASM ?? 'core/target/pkg-wasm/uo-write.wasm';
 const EDITOR_WASM = () => process.env.UO_WRITE_EDITOR_WASM ?? 'core/target/pkg-wasm/uo-write-editor.wasm';
 /** Os fontes do lado JS do motor, por tipo de módulo (o que o bundle importa decide qual .wasm vai junto). */
-const ENGINE_SOURCES = { viewer: 'write/packages/viewer/src/rust-engine.ts', editor: 'write/packages/editor/src/rust-engine.ts', slides: 'slides/packages/viewer/src/rust-engine.ts', slidesEditor: 'slides/packages/slides/src/rust-editor.ts', slidesExport: 'slides/packages/slides/src/rust-export.ts', sheet: 'sheet/packages/sheet/src/rust-engine.ts' };
+const ENGINE_SOURCES = { viewer: 'write/packages/viewer/src/rust-engine.ts', editor: 'write/packages/editor/src/rust-engine.ts', slides: 'slides/packages/viewer/src/rust-engine.ts', slidesEditor: 'slides/packages/slides/src/rust-editor.ts', slidesExport: 'slides/packages/slides/src/rust-export.ts', sheet: 'sheet/packages/sheet/src/rust-engine.ts', compare: 'write/packages/compare/src/engine.ts' };
 
 /**
  * Ferramentas de build (esbuild, dts-bundle-generator, node_modules). Normalmente `<projeto>/node_modules` deste checkout;
@@ -388,6 +392,51 @@ export function shipEngineWasm(id, dist, kind = 'viewer') {
   } catch (e) {
     throw new Error(`build-pkg: ${id} leva chunks/${name} sem os avisos de licença das caixas Rust (${e.message})`);
   }
+  // W1: the .doc converter goes with every Write engine chunk (the viewer's and the editor's rust-engine load it)
+  shipDocWasm(id, dist);
+  return true;
+}
+
+/**
+ * The `.doc` converter (rust-only plan W1): `--no-default-features --features write-doc` → `chunks/uo-doc.wasm`, next to the Write
+ * engine chunks (`write/packages/viewer/src/rust-engine.ts` `docxOf` loads it with `new URL('uo-doc.wasm', import.meta.url)` on
+ * the first .doc; the editor's rust-engine uses the same function). By default in `core/target/pkg-wasm/` (UO_DOC_WASM); with the
+ * third-party notices of its Rust crates (`licenses/uo-doc-wasm/`). Without the .wasm only a warning (the engine's rule: a .doc then
+ * fails to open under engine="rust"); with it and stale notices the build FAILS. Idempotent (the viewer and the editor chunks both
+ * ask for it in the write package).
+ */
+export function shipDocWasm(id, dist) {
+  const m = { name: 'uo-doc.wasm', env: 'UO_DOC_WASM', feature: 'write-doc', artifact: 'wasm-doc', needs: 'uo_doc_convert', never: 'uo_write_open' };
+  const source = process.env[m.env] ?? `core/target/pkg-wasm/${m.name}`;
+  const wasm = path.isAbsolute(source) ? source : p(source);
+  if (!existsSync(wasm)) {
+    const msg = `${path.relative(ROOT, wasm)} não existe (cargo build -p uo-wasm --no-default-features --features ${m.feature} --target wasm32-unknown-unknown --profile wasm e copiar para lá, ou ${m.env})`;
+    if (process.env.UO_REQUIRE_ENGINE_WASM === '1') throw new Error(`build-pkg: ${msg}; ${id} não pode sair sem ${m.name}`);
+    console.warn(`build-pkg: AVISO: ${msg}; um .doc não abre com engine="rust" em ${id}`);
+    return false;
+  }
+  let module;
+  try { module = new WebAssembly.Module(readFileSync(wasm)); } catch (e) { throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} não compila como WebAssembly (${e.message})`); }
+  const exports = WebAssembly.Module.exports(module).map((e) => e.name);
+  const tests = exports.filter((n) => TEST_EXPORT.test(n));
+  if (tests.length) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} é um build de teste (exports: ${tests.slice(0, 6).join(', ')}); use --features ${m.feature} sem count`);
+  if (!exports.includes(m.needs) || exports.includes(m.never)) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} não é o build --features ${m.feature} (espera ${m.needs}, sem ${m.never})`);
+  if (WebAssembly.Module.imports(module).length) throw new Error(`build-pkg: ${id}/chunks/${m.name}: o conversor de .doc não importa nada`);
+  const live = new WebAssembly.Instance(module, {}).exports.uo_memory_live_bytes;
+  if (typeof live !== 'function' || live() !== -1) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} tem o alocador contador (build com a feature count)`);
+  mkdirSync(path.join(dist, 'chunks'), { recursive: true });
+  copyFileSync(wasm, path.join(dist, 'chunks', m.name));
+  console.log(`build-pkg: ${id}/chunks/${m.name} (${(statSync(wasm).size / 1024).toFixed(0)} KB)`);
+  const notices = path.isAbsolute(NOTICES) ? NOTICES : p(NOTICES);
+  try {
+    for (const f of verifyNotices(notices, p('core/Cargo.lock'), m.artifact)) {
+      const to = path.join(dist, 'licenses', 'uo-doc-wasm', f);
+      mkdirSync(path.dirname(to), { recursive: true });
+      copyFileSync(path.join(notices, f), to);
+    }
+  } catch (e) {
+    throw new Error(`build-pkg: ${id} leva chunks/${m.name} sem os avisos de licença das caixas Rust (${e.message})`);
+  }
   return true;
 }
 
@@ -507,6 +556,47 @@ export function shipSheetWasm(id, dist) {
   return shipped;
 }
 
+/**
+ * The comparison module (rust-only plan W5): `--features compare` → `chunks/uo-compare.wasm`, next to the chunk of
+ * `write/packages/compare/src/engine.ts` (the compare package, and the write package whose editor loads it for File >
+ * Compare). By default in `core/target/pkg-wasm/` (UO_COMPARE_WASM); with the third-party notices of its Rust crates
+ * (`licenses/uo-compare-wasm/`). Without the .wasm only a warning (the Sheet's rule); with it and stale notices the build FAILS.
+ */
+export function shipCompareWasm(id, dist) {
+  const m = { name: 'uo-compare.wasm', env: 'UO_COMPARE_WASM', feature: 'compare', artifact: 'wasm-compare', needs: 'uo_compare_view', never: 'uo_session_open' };
+  const source = process.env[m.env] ?? `core/target/pkg-wasm/${m.name}`;
+  const wasm = path.isAbsolute(source) ? source : p(source);
+  if (!existsSync(wasm)) {
+    const msg = `${path.relative(ROOT, wasm)} não existe (cargo build -p uo-wasm --features ${m.feature} --target wasm32-unknown-unknown --profile wasm e copiar para lá, ou ${m.env})`;
+    if (process.env.UO_REQUIRE_ENGINE_WASM === '1') throw new Error(`build-pkg: ${msg}; ${id} não pode sair sem ${m.name}`);
+    console.warn(`build-pkg: AVISO: ${msg}; a comparação não funciona em ${id}`);
+    return false;
+  }
+  let module;
+  try { module = new WebAssembly.Module(readFileSync(wasm)); } catch (e) { throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} não compila como WebAssembly (${e.message})`); }
+  const exports = WebAssembly.Module.exports(module).map((e) => e.name);
+  const tests = exports.filter((n) => TEST_EXPORT.test(n));
+  if (tests.length) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} é um build de teste (exports: ${tests.slice(0, 6).join(', ')}); use --features ${m.feature} sem count`);
+  if (!exports.includes(m.needs) || exports.includes(m.never)) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} não é o build --features ${m.feature} (espera ${m.needs}, sem ${m.never})`);
+  if (WebAssembly.Module.imports(module).length) throw new Error(`build-pkg: ${id}/chunks/${m.name}: o módulo da comparação não importa nada`);
+  const live = new WebAssembly.Instance(module, {}).exports.uo_memory_live_bytes;
+  if (typeof live !== 'function' || live() !== -1) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} tem o alocador contador (build com a feature count)`);
+  mkdirSync(path.join(dist, 'chunks'), { recursive: true });
+  copyFileSync(wasm, path.join(dist, 'chunks', m.name));
+  console.log(`build-pkg: ${id}/chunks/${m.name} (${(statSync(wasm).size / 1024).toFixed(0)} KB)`);
+  const notices = path.isAbsolute(NOTICES) ? NOTICES : p(NOTICES);
+  try {
+    for (const f of verifyNotices(notices, p('core/Cargo.lock'), m.artifact)) {
+      const to = path.join(dist, 'licenses', 'uo-compare-wasm', f);
+      mkdirSync(path.dirname(to), { recursive: true });
+      copyFileSync(path.join(notices, f), to);
+    }
+  } catch (e) {
+    throw new Error(`build-pkg: ${id} leva chunks/${m.name} sem os avisos de licença das caixas Rust (${e.message})`);
+  }
+  return true;
+}
+
 async function buildProduct(id) {
   const { project, entries = {} } = PRODUCTS[id];
   const { pkgDir, src, publish, dist } = prepare(id);
@@ -542,13 +632,13 @@ async function buildProduct(id) {
   //     CONTEÚDO do bundle (metafile), não o nome do chunk: o rust-engine do viewer e o do editor ficam em chunks diferentes.
   let withLicenses = false;
   const outDir = path.relative(pkgDir, dist).replace(/\\/g, '/');
-  for (const kind of ['viewer', 'editor', 'slides', 'slidesEditor', 'slidesExport', 'sheet']) {
+  for (const kind of ['viewer', 'editor', 'slides', 'slidesEditor', 'slidesExport', 'sheet', 'compare']) {
     const holders = Object.entries(built.metafile.outputs).filter(([, o]) => Object.keys(o.inputs).some((f) => path.resolve(pkgDir, f) === p(ENGINE_SOURCES[kind])));
     if (!holders.length) continue;
     for (const [o] of holders) {
       if (path.posix.dirname(o) !== `${outDir}/chunks`) throw new Error(`build-pkg: ${id}: o motor ${kind} (${o}) não está em chunks/: new URL(arquivo, import.meta.url) não acharia o .wasm ao lado`);
     }
-    const shipped = kind === 'slides' ? shipSlidesWasm(id, dist) : kind === 'slidesEditor' ? shipSlidesWasm(id, dist, 'editor') : kind === 'slidesExport' ? shipSlidesWasm(id, dist, 'export') : kind === 'sheet' ? shipSheetWasm(id, dist) : shipEngineWasm(id, dist, kind);
+    const shipped = kind === 'slides' ? shipSlidesWasm(id, dist) : kind === 'slidesEditor' ? shipSlidesWasm(id, dist, 'editor') : kind === 'slidesExport' ? shipSlidesWasm(id, dist, 'export') : kind === 'sheet' ? shipSheetWasm(id, dist) : kind === 'compare' ? shipCompareWasm(id, dist) : shipEngineWasm(id, dist, kind);
     if (shipped) withLicenses = true;
   }
   // fase 0: o import estático da entrada principal não traz o lado JS do motor (nem o wasm: só com engine="rust")

@@ -2,6 +2,8 @@
 // binding (`./session.mjs`, typed by `./session.d.ts`): compiled with the core's strict tsc line together with that file and
 // the viewer's `write-engine.d.ts`; never imported (record uo-bindings.md "Milestone 2: the editor switch"). Assigning the real
 // shapes to the declared ones fails tsc when a signature drifts.
+// wave B (W3): the chrome binding's augmentation, referenced here so the CI line needs no new file argument
+/// <reference path="../../../../write/packages/editor/src/write-session-chrome.d.ts" />
 import type * as Declared from '@universal-office/write-session';
 import type * as Real from './session.d.ts';
 import type { WriteLayout, WriteEnv } from './write.mjs';
@@ -26,3 +28,5 @@ export const objects = null as unknown as { bindObjects: typeof Real.bindObjects
 export const completion = null as unknown as { bindCompletion: typeof Real.bindCompletion } satisfies { bindCompletion(exports: WebAssembly.Exports, uo: unknown): Declared.CompletionBinding };
 // wave 7 (A1, fix round 2): the format binding (File, View, Font and Paragraph; the XPS writer)
 export const format = null as unknown as { bindFormat: typeof Real.bindFormat } satisfies { bindFormat(exports: WebAssembly.Exports, uo: unknown): Declared.FormatBinding };
+// wave B (W3): the chrome binding (the engine math of the bars' galleries, previews and dialogs)
+export const chrome = null as unknown as { bindChrome: typeof Real.bindChrome } satisfies { bindChrome(exports: WebAssembly.Exports, uo: unknown): Declared.ChromeBinding };

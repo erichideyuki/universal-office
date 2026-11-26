@@ -77,11 +77,11 @@ does).
 
 | Id | Gap | Est. |
 |---|---|---|
-| W1 | `.doc` open in the editor and viewer through a `uo-doc.wasm` (Rust D4), like `uo-xls.wasm` | 1 h |
-| W2 | Viewer: `goToBookmark`/`getLinks`/`getCustomInlines` (SW-5) and plugin inline renderers (SW-7) from Rust | 3 h |
-| W3 | Editor chrome previews off docx-core/drawingml (data to shell, pixel helpers as wasm exports) | 3 h |
+| W1 | `.doc` open in the editor and viewer through a `uo-doc.wasm` (Rust D4), like `uo-xls.wasm` | 1 h  **Done 2026-11-25** (uo-bindings.md "Write viewer and .doc without the TS engine (as built)"; `uo-doc.wasm` bytes = native D4 over the 4,019-input D4 corpus; the editor's `.doc` load is asynchronous, W12-1) |
+| W2 | Viewer: `goToBookmark`/`getLinks`/`getCustomInlines` (SW-5) and plugin inline renderers (SW-7) from Rust | 3 h  **Done 2026-11-25** (same record; SW-6 closed too; guard: 0 engine uses; viewer harness on the frozen TS) |
+| W3 | Editor chrome previews off docx-core/drawingml (data to shell, pixel helpers as wasm exports) | 3 h  **Done 2026-11-25** (uo-bindings.md "Write editor chrome without the TS engine (as built)"; chrome kit + `shell_chrome.rs`; guard: 0 engine uses over every editor harness routine and a full gallery crawl; editor harnesses on the frozen TS) |
 | W4 | `<universal-write>`: extract the shell from `universal-write.ts` (23.5k), Rust as the only path | 8 h |
-| W5 | `<universal-write-diff>` + `@universal-office/compare` on the Rust diff (diff-view export, bytes API) | 4 h |
+| W5 | `<universal-write-diff>` + `@universal-office/compare` on the Rust diff (diff-view export, bytes API) | 4 h  **Done 2026-11-25** (uo-bindings.md "Diff on Rust (as built)"; `uo-compare.wasm`; guard: 0 engine modules) |
 | S1 | Sheet: reads, grid geometry, hit tests, comments/links/validation from the session (TS mirror gone); chart sheets in the editor module | 8 h  **Done 2026-11-25** (uo-xlsx.md "Sheet without the TS mirror (as built)"; guard: 0 engine uses) |
 | S2 | Sheet: measurer in the editor module (autofit, wrap fit); calc function/locale tables as data | 2.5 h  **Done 2026-11-25** (same record; `formatNumeric` kept, Rust-backed) |
 | P1 | Slides editor: read queries (hit tests, selection, getters, layouts, find, a11y) from Rust | 5 h  **Done 2026-11-25** (uo-bindings.md "Slides without the TS model (as built)"; guard: 0 engine uses) |

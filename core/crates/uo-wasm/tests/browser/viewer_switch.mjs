@@ -1,9 +1,23 @@
-// The TS/Rust switch of <universal-document-viewer> in a real Chromium (headless): `engine="ts"` against `engine="rust"` on the
-// committed fixture documents (record core/docs/modules/uo-bindings.md "The TS/Rust switch of the viewer"), and the memory of
-// opening and closing documents with `engine="rust"`.
+// The TS/Rust switch of <universal-document-viewer> in a real Chromium (headless): the FROZEN TS viewer against this repository's
+// `engine="rust"` on the committed fixture documents (record core/docs/modules/uo-bindings.md "The TS/Rust switch of the viewer"
+// and "Write viewer and .doc without the TS engine (as built)"), and the memory of opening and closing documents with `engine="rust"`.
 //
-//   UO_TS_ROOT=<frozen checkout: tools only> [UO_CHROMIUM=<chrome-headless-shell.exe>] [UO_WASM_PATH=<.wasm: count,write build>]
-//   [UO_SW_STRIDE=1] [UO_SW_SOAK=200] node crates/uo-wasm/tests/browser/viewer_switch.mjs [--mode parity|memory|all|phase0|speed|faults]
+//   [UO_TS_ROOT=<frozen checkout, default clickcompliance-docx>] [UO_CHROMIUM=<chrome-headless-shell.exe>]
+//   [UO_WASM_PATH=<.wasm: count,write build>] [UO_DOC_WASM=<.wasm: the write-doc build, uo-doc.wasm>]
+//   [UO_SW_STRIDE=1] [UO_SW_SOAK=200] node crates/uo-wasm/tests/browser/viewer_switch.mjs [--mode parity|memory|all|phase0|speed|faults|guard]
+//
+// Wave B (W1 + W2): the TS side is the FROZEN viewer (`UO_TS_ROOT`, support/viewer-frozen.mjs: the frozen
+// `<universal-document-viewer>` as `universal-document-viewer-ts` with the frozen packages, and the frozen `renderPdf` /
+// `pdfNavigation` for the PDF facet); this repository's TS packages serve only this repository's element (phase 0 runs it without
+// the attribute). Every compared document also compares `getLinks()`, `getCustomInlines()` and `goToBookmark` for every bookmark of
+// the document (the scroll position too, except on documents with a Word-authority declaration), with a plugin inline renderer
+// installed on both elements. Besides the fixtures, the parity phase runs the EXTRA documents, reported apart so the fixture counts
+// stay comparable: the 11 committed `.doc` (the frozen TS `convertDocToDocx` against `uo-doc.wasm`, the Rust D4) and a generated
+// plugin document (links, a bookmark, a plugin inline: the renderer's draw contexts, `measureText`, the pixels it paints and the
+// `udv-inline-click`/`udv-link-click` details are compared too). `--mode guard` (not part of `all`): this repository's bundle
+// reaches docx-core, docx-layout, compare, charts and drawingml only through COUNTING SHIMS (support/write-guard.mjs); every
+// public path of the element runs on `engine="rust"` (fixtures, `.doc`, the queries, the plugin inline, the PDF) and must use 0
+// engine exports; the self-check is the same element without the attribute, which must use some.
 //
 // The page is the real thing: the viewer's `src/index.ts` and the Rust engine's JS bundled by the frozen esbuild with the settings
 // of tools/build-pkg.mjs (`splitting`, `chunks/[name]-[hash]`, the same alias table, `@universal-office/write-engine`), served by a
@@ -28,14 +42,18 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, copyFi
 import { join, dirname, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fixtureDocs, relDoc, NOW } from '../support/paint-common.mjs';
+import { FROZEN_ROOT, buildFrozenViewer } from './support/viewer-frozen.mjs';
+import { guardAliases } from './support/write-guard.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const core = resolve(here, '../../../..');
 const repo = resolve(core, '..');
-const root = process.env.UO_TS_ROOT;
-if (!root) throw new Error('set UO_TS_ROOT to the frozen TS checkout (tools only: esbuild, playwright, the converter dist)');
+const root = process.env.UO_TS_ROOT ?? FROZEN_ROOT;
+if (!existsSync(join(root, 'write/packages/viewer/src/universal-document-viewer.ts'))) throw new Error(`UO_TS_ROOT: no frozen checkout at ${root}`);
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
 const MODE = arg('--mode', 'all');
+const GUARD = MODE === 'guard';
+const docWasmPath = process.env.UO_DOC_WASM ?? join(core, 'target/agent-sw/wasm32-unknown-unknown/wasm/uo_doc.wasm');
 const STRIDE = Number(process.env.UO_SW_STRIDE ?? 1);
 const SOAK = Number(process.env.UO_SW_SOAK ?? 200);
 const wasmPath = process.env.UO_WASM_PATH ?? join(core, 'target/agent-sw/wasm32-unknown-unknown/wasm/uo_wasm.wasm');
@@ -47,10 +65,12 @@ mkdirSync(join(out, 'chunks'), { recursive: true });
 
 // ── the bundle: the settings and the alias table of tools/build-pkg.mjs buildProduct ───────────────
 const W = (p) => fwd(join(repo, p));
+// the TS side's PDF functions: the frozen ones (frozen.js); serve mode (real Safari, no frozen bundle) uses this repository's
+const SERVE_MODE = MODE === 'serve';
 const driver = `
 import { UniversalDocumentViewerElement } from '${W('write/packages/viewer/src/index.ts')}';
-import { renderPdf, pdfNavigation } from '${W('write/packages/docx-layout/src/index.ts')}';
-export { UniversalDocumentViewerElement, renderPdf, pdfNavigation };
+${SERVE_MODE ? `export { renderPdf, pdfNavigation } from '${W('write/packages/docx-layout/src/index.ts')}';` : ''}
+export { UniversalDocumentViewerElement };
 const statsUrl = new URL('./stats.js', import.meta.url).href;
 export const engineModule = () => import(statsUrl);
 `;
@@ -70,6 +90,11 @@ alias['@universal-office/write-engine'] = join(repo, 'core/crates/uo-wasm/js/vie
 alias['@universal-office/converter'] = join(root, 'converter/packages/converter/dist/index.js'); // the worktree has no node_modules: the converter's dist of the frozen root
 const esbuildPath = join(root, 'write/node_modules/esbuild/lib/main.js');
 const esbuild = createRequire(join(root, 'write/package.json'))(existsSync(esbuildPath) ? esbuildPath : 'esbuild');
+// guard: this repository's engine packages through the counting shims
+if (GUARD) Object.assign(alias, await guardAliases(esbuild, { repo, outDir, alias, nodePaths: [join(root, 'write/node_modules')] }));
+// the TS side: the frozen viewer (serve mode: this repository's element on engine="ts")
+const FROZEN_TS = !SERVE_MODE;
+if (FROZEN_TS) await buildFrozenViewer(esbuild, { root, outDir, out });
 // WordCraft study (attribution only): UO_SW_TS_WC=lines,page,tables,fields,d1 lays the Rust viewer out with those areas'
 // frozen-TS rules (the `tsWc*` layout options, wasm bits 18–21; `d1` = the fields area's D1, the frozen English hyphenation
 // data, `tsHyphenation`, bit 16), patched into the BUNDLED copy of write.mjs (nothing shipped changes); those areas' WordCraft
@@ -99,6 +124,10 @@ const built = await esbuild.build({
 });
 if (TS_WC.length) console.log(`UO_SW_TS_WC: the Rust viewer with the frozen TS's rules of ${TS_WC.join(', ')} (WordCraft declarations left out)`);
 copyFileSync(wasmPath, join(out, 'chunks', 'uo-write.wasm'));
+// W1: the .doc converter next to the engine chunk (rust-engine.ts loads `new URL('uo-doc.wasm', import.meta.url)` on the first .doc)
+const HAVE_DOC = existsSync(docWasmPath);
+if (HAVE_DOC) copyFileSync(docWasmPath, join(out, 'chunks', 'uo-doc.wasm'));
+else console.log(`(no uo-doc.wasm at ${docWasmPath}: set UO_DOC_WASM; the .doc documents are skipped)`);
 
 // the closure the entry loads statically, and what only the dynamic import reaches
 const outs = built.metafile.outputs;
@@ -107,7 +136,7 @@ const closure = (o0) => { const seen = new Set(); const visit = (o) => { if (see
 const entryOut = Object.keys(outs).find((o) => /(^|\/)entry\.js$/.test(rel(o)));
 const staticSet = closure(entryOut);
 const staticInputs = [...staticSet].flatMap((o) => Object.keys(outs[o].inputs)).map((f) => fwd(resolve(repo, f)));
-const ENGINE_CODE = /core\/crates\/uo-wasm\/js\/(viewer|paint|picture|write|render|hyphen-patterns)\.(ts|mjs)$|core\/crates\/uo-wasm\/js\/gen\//;
+const ENGINE_CODE = /core\/crates\/uo-wasm\/js\/(viewer|paint|picture|write|render|hyphen-patterns|doc)\.(ts|mjs)$|core\/crates\/uo-wasm\/js\/gen\//;
 const leaked = staticInputs.filter((f) => ENGINE_CODE.test(f));
 const engineChunk = Object.keys(outs).find((o) => /chunks\/rust-engine-/.test(rel(o)));
 const onlyDynamic = new Set([...closure(engineChunk)].filter((o) => !staticSet.has(o)));
@@ -126,6 +155,54 @@ const F2_DOCS = [join(core, 'crates/uo-docx/tests/parity/d3/fixtures/pictures.do
   ...['chapter', 'chapter-roman', 'roman'].map((v) => join(core, `crates/uo-docx-layout/tests/fidelity/toc-chap-${v}.docx`))];
 const fixtures = [...fixtureDocs().filter((p, i) => i % STRIDE === 0), ...F2_DOCS].filter((p) => !ONLY || new RegExp(ONLY).test(p));
 const docsByName = new Map(fixtures.map((p, i) => [`d${i}.docx`, p]));
+// W1/W2: the EXTRA documents (reported apart): the committed .doc and the generated plugin document
+const DOC_DIR = join(core, 'tests/fixtures/docx/doc');
+const docFiles = HAVE_DOC ? readdirSync(DOC_DIR).filter((f) => f.endsWith('.doc')).sort().map((f) => join(DOC_DIR, f)).filter((p) => !ONLY || new RegExp(ONLY).test(p)) : [];
+const pluginDoc = join(outDir, 'plugin-sample.docx');
+writeFileSync(pluginDoc, pluginSampleDocx());
+const extraByName = new Map([...docFiles.map((p, i) => [`x${i}.doc`, p]), ['xplugin.docx', pluginDoc]]);
+for (const [n, p] of extraByName) docsByName.set(n, p);
+/** The plugin document (the viewer's plugins test sample): external links, an internal link to a bookmark on page 2, a plugin
+ *  inline (`wordnext:inline:acme.mark:{"id":7}`), as a .docx of stored entries. */
+function pluginSampleDocx() {
+  const Wn = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const r = (t) => `<w:r><w:t xml:space="preserve">${t}</w:t></w:r>`;
+  const tag = `wordnext:inline:acme.mark:${encodeURIComponent(JSON.stringify({ id: 7 }))}`;
+  const LINKS = [['rIdWeb', 'https://exemplo.test/politica'], ['rIdMail', 'mailto:etica@exemplo.test']];
+  const parts = [
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + LINKS.map(([id, url]) => `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${url}" TargetMode="External"/>`).join('') + '</Relationships>'],
+    ['word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${Wn}><w:body>`
+      + `<w:p>${r('Veja ')}<w:hyperlink r:id="rIdWeb">${r('o site')}</w:hyperlink>${r(' e ')}<w:hyperlink r:id="rIdMail">${r('escreva')}</w:hyperlink></w:p>`
+      + `<w:p>${r('Leia o ')}<w:hyperlink w:anchor="cap2">${r('capítulo 2')}</w:hyperlink></w:p>`
+      + `<w:p>${r('Marca: ')}<w:sdt><w:sdtPr><w:tag w:val="${tag}"/></w:sdtPr><w:sdtContent><w:r><w:rPr><w:b/><w:color w:val="1F4E79"/><w:sz w:val="28"/></w:rPr><w:t>Integridade</w:t></w:r></w:sdtContent></w:sdt>${r(' no meio do texto.')}</w:p>`
+      + '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+      + `<w:p><w:bookmarkStart w:id="0" w:name="cap2"/>${r('Capítulo 2')}<w:bookmarkEnd w:id="0"/></w:p>`
+      + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
+      + '</w:body></w:document>'],
+  ];
+  return storedZip(parts.map(([n, t]) => [n, new TextEncoder().encode(t)]));
+}
+/** a zip of stored entries */
+function storedZip(entries) {
+  const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = (b) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const chunks = [], central = [];
+  let off = 0;
+  for (const [name, data] of entries) {
+    const nb = new TextEncoder().encode(name), c = crc(data);
+    const h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt32LE(c, 14); h.writeUInt32LE(data.length, 18); h.writeUInt32LE(data.length, 22); h.writeUInt16LE(nb.length, 26);
+    chunks.push(h, nb, data);
+    const e = Buffer.alloc(46); e.writeUInt32LE(0x02014b50, 0); e.writeUInt16LE(20, 4); e.writeUInt16LE(20, 6); e.writeUInt32LE(c, 16); e.writeUInt32LE(data.length, 20); e.writeUInt32LE(data.length, 24); e.writeUInt16LE(nb.length, 28); e.writeUInt32LE(off, 42);
+    central.push(e, nb);
+    off += 30 + nb.length + data.length;
+  }
+  const cd = Buffer.concat(central);
+  const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10); end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(off, 16);
+  return Buffer.concat([...chunks, cd, end]);
+}
 const FONT_DIRS = [join(repo, 'site/assets/fonts'), join(repo, 'shared/fonts/files')];
 const requests = [];
 const SERVE = MODE === 'serve';
@@ -133,7 +210,7 @@ const TRACKED = SERVE ? new Set((await import('node:child_process')).execFileSyn
 const resultsFile = join(outDir, 'serve-results.jsonl');
 const CSP = { strict: "default-src 'self'; script-src 'self'", wasm: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'", eval: "default-src 'self'; script-src 'self' 'unsafe-eval'" };
 const CSP_NEXT = { strict: '/csp?v=wasm', wasm: '/csp?v=eval', eval: '/done' };
-const MIME = { '.js': 'text/javascript', '.wasm': 'application/wasm', '.ttf': 'font/ttf', '.json': 'application/json', '.docx': 'application/octet-stream' };
+const MIME = { '.js': 'text/javascript', '.wasm': 'application/wasm', '.ttf': 'font/ttf', '.json': 'application/json', '.docx': 'application/octet-stream', '.doc': 'application/msword' };
 const server = createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   requests.push(url);
@@ -152,7 +229,7 @@ const server = createServer((req, res) => {
     if (url === '/csp.js') return res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }).end(cspProbe);
     if (url === '/done') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><meta name="viewport" content="width=device-width"><body style="font:28px sans-serif">DONE</body>');
   }
-  if (url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">import * as e from "/out/entry.js"; window.__e = e; window.__ready = true;</script></body>');
+  if (url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">import * as e from "/out/entry.js"; window.__e = e; ' + (FROZEN_TS ? 'window.__f = await import("/out/frozen.js"); ' : '') + 'window.__ready = true;</script></body>');
   if (url.startsWith('/out/')) { const f = join(out, url.slice(5)); return f.startsWith(out) && existsSync(f) ? send(f) : res.writeHead(404).end(); }
   if (url.startsWith('/fonts/')) {
     const name = basename(url);
@@ -192,16 +269,42 @@ async function openPage() {
 }
 const BATCH = Number(process.env.UO_SW_BATCH ?? 0);
 if (!SERVE) await openPage();
-const names = [...docsByName.keys()];
+const names = [...docsByName.keys()].filter((n) => !extraByName.has(n));
+const extras = [...extraByName.keys()];
 const label = (n) => relDoc(docsByName.get(n));
 
 // the page-side driver (a function evaluated in the page; everything it needs is passed by argument)
 const driverFn = () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const fnv = (u8) => { let h = 0x811c9dc5; for (let i = 0; i < u8.length; i++) h = Math.imul(h ^ u8[i], 0x01000193); return (h >>> 0).toString(16).padStart(8, '0'); };
+  /** the plugin of the harness: a renderer for `acme.mark` (the plugin document) and for the fixtures' `mention` and `chip` inlines
+   *  that records every draw context and paints over the fallback text */
+  const draws = (window.__draws ??= { ts: [], rust: [], repo: [] });
+  const plugin = (engine) => ({
+    id: 'acme.harness',
+    inlineRenderers: ['acme.mark', 'mention', 'chip'].map((type) => ({
+      type,
+      toText: (d) => `#${d?.id ?? '?'}`,
+      draw: (c) => {
+        const r = (v) => Math.round(v * 1000) / 1000;
+        draws[engine].push({ x: r(c.xTwips), y: r(c.yTwips), b: r(c.baselineTwips), w: r(c.widthTwips), h: r(c.heightTwips), sizePt: c.sizePt, color: c.color,
+          fallback: c.fallbackText, data: c.data, scale: r(c.scale), dark: c.dark, font: c.ctx.font.split('px')[0],
+          props: JSON.stringify(Object.keys(c.props ?? {}).sort().map((k) => [k, c.props[k]])), m1: r(c.measureText('Integridade')), m2: r(c.measureText('Ã ç 中')) });
+        c.ctx.fillStyle = '#2060c0';
+        c.ctx.fillRect(c.xTwips * c.scale, c.yTwips * c.scale, c.widthTwips * c.scale, c.heightTwips * c.scale);
+        c.ctx.fillStyle = '#ffffff';
+        c.ctx.fillRect((c.xTwips + 40) * c.scale, (c.yTwips + 40) * c.scale, Math.max(0, c.measureText(c.fallbackText) - 80) * c.scale, 20 * c.scale);
+      },
+    })),
+  });
+  /** 'ts': the FROZEN viewer (serve mode: this repository's on engine="ts"); 'repo': this repository's without the attribute
+   *  (phase 0, the guard's self-check); 'rust': this repository's on engine="rust" */
   const make = (engine) => {
-    const el = document.createElement('universal-document-viewer');
-    el.setAttribute('engine', engine);
+    const frozen = engine === 'ts' && !!window.__f;
+    if (frozen && !customElements.get('universal-document-viewer-ts')) throw new Error('the frozen viewer is not defined');
+    const el = document.createElement(frozen ? 'universal-document-viewer-ts' : 'universal-document-viewer');
+    if (engine !== 'repo') el.setAttribute('engine', engine === 'rust' ? 'rust' : 'ts');
+    if (typeof el.use === 'function') el.use(plugin(engine));
     el.setAttribute('fonts', '/fonts');
     el.setAttribute('zoom', '100%');
     el.setAttribute('nocontrols', '');
@@ -210,6 +313,38 @@ const driverFn = () => {
     return el;
   };
   const fetchDoc = async (n) => new Uint8Array(await (await fetch(`/docs/${n}`)).arrayBuffer());
+  /** the queries of W2: links, plugin inlines, every bookmark (the TS model's names; the scroll position after each jump) */
+  const queriesOf = async (ts, rust, bad, res, positions) => {
+    const j = (v) => JSON.stringify(v);
+    const la = ts.getLinks(), lb = rust.getLinks();
+    if (j(la) !== j(lb)) bad('links', `${j(la).slice(0, 160)} vs ${j(lb).slice(0, 160)}`);
+    const ia = ts.getCustomInlines(), ib = rust.getCustomInlines();
+    if (j(ia) !== j(ib)) bad('inlines', `${j(ia).slice(0, 160)} vs ${j(ib).slice(0, 160)}`);
+    for (const t of new Set(ia.map((c) => c.type))) if (j(ts.getCustomInlines(t)) !== j(rust.getCustomInlines(t))) bad('inlines', `type ${t}`);
+    const marks = [...(ts.full?.bookmarks?.keys?.() ?? [])];
+    for (const name of [...marks, 'nao-existe']) {
+      const a = ts.goToBookmark(name), b = rust.goToBookmark(name);
+      if (a !== b) { bad('bookmarks', `${name}: ${a} vs ${b}`); continue; }
+      if (a && positions) {
+        const sa = ts.scroller.scrollTop, sb = rust.scroller.scrollTop;
+        if (Math.abs(sa - sb) > 0.5) bad('bookmarks', `${name}: scroll ${sa} vs ${sb}`);
+      }
+    }
+    res.facets.links = la.length; res.facets.inlines = ia.length; res.facets.bookmarks = marks.length;
+  };
+  /** the plugin inline and the anchor link clicked (`activate` at the box centre): the event details */
+  const clicks = (el) => {
+    const out = [];
+    const on = (t) => (e) => { out.push([t, JSON.stringify(e.detail)]); e.preventDefault?.(); };
+    const fi = on('inline'), fl = on('link');
+    el.addEventListener('udv-inline-click', fi); el.addEventListener('udv-link-click', fl);
+    const inl = el.inlineBoxes.flat()[0];
+    if (inl) el.activate({ page: inl.page, x: inl.x + inl.w / 2, y: inl.y + inl.h / 2 });
+    const anchor = el.linkBoxes.flat().find((b) => b.value.startsWith('#'));
+    if (anchor) el.activate({ page: anchor.page, x: anchor.x + anchor.w / 2, y: anchor.y + anchor.h / 2 });
+    el.removeEventListener('udv-inline-click', fi); el.removeEventListener('udv-link-click', fl);
+    return out;
+  };
   const settle = async (el) => {
     let last = -1, stable = 0;
     for (let n = 0; n < 80 && stable < 4; n++) {
@@ -303,7 +438,7 @@ const driverFn = () => {
     async phase0(names) {
       const out = [];
       for (const n of names) {
-        const el = make('ts');
+        const el = make('repo');
         const t0 = performance.now();
         await el.loadDocx(await fetchDoc(n));
         out.push({ n, pages: el.getPageCount(), ms: performance.now() - t0, engine: loadedLayoutEngine(el) });
@@ -311,11 +446,12 @@ const driverFn = () => {
       }
       return out;
     },
-    async compare(n, scales) {
+    async compare(n, scales, positions = true) {
       window.__step = `${n}: fetch`;
       const bytes = await fetchDoc(n);
       const ts = make('ts'), rust = make('rust');
       const res = { n, mismatches: [], facets: {} };
+      draws.ts.length = 0; draws.rust.length = 0;
       const bad = (facet, detail) => res.mismatches.push({ facet, detail });
       try {
         let t0 = performance.now();
@@ -329,6 +465,11 @@ const driverFn = () => {
         res.rustMs = performance.now() - t0;
         await document.fonts.ready;
         await Promise.all([settle(ts), settle(rust)]);
+        // the draw contexts of the settled layouts only (the passes before the fonts arrived paint other boxes)
+        draws.ts.length = 0; draws.rust.length = 0;
+        // a document with a Word-authority declaration: its inline boxes may sit elsewhere, so no renderer is installed there (the
+        // renderer's contract clears the fallback text's box, which would paint the moved box)
+        if (!positions) for (const el of [ts, rust]) el.unuse?.('acme.harness');
         if (loadedLayoutEngine(ts) !== 'ts' || loadedLayoutEngine(rust) !== 'rust') bad('engine', `${loadedLayoutEngine(ts)} / ${loadedLayoutEngine(rust)}`);
         const A = ts.layout.pages, B = rust.layout.pages;
         res.pages = A.length;
@@ -367,6 +508,8 @@ const driverFn = () => {
           if (a !== b) bad('find', `"${q}" page ${i}: ${a} vs ${b}`);
         }
         res.facets.queries = queries.length; res.facets.hits = hits;
+        window.__step = `${n}: links, inlines, bookmarks`;
+        await queriesOf(ts, rust, bad, res, positions);
         window.__step = `${n}: pixels`;
         // (5) pixels: warm up (images and faces decode asynchronously), then two settled renders per page and scale
         for (const s of scales) for (let i = 0; i < n0; i++) { await render(ts, i, s); await render(rust, i, s); }
@@ -385,6 +528,15 @@ const driverFn = () => {
           if (diff) bad('pixels', `page ${i} scale ${s.toFixed(4)}: ${diff} of ${a.W * a.H} px differ (first at ${first % a.W},${Math.floor(first / a.W)})${a.settled && b.settled ? '' : ' [unsettled]'}`);
         }
         res.facets.pixels = px; res.facets.ink = ink; res.facets.renders = renders; res.facets.unsettled = unsettled;
+        // the plugin inline renderer: every draw context (the TS `paintCustomInlines` against the Rust path's), and the clicks
+        const dj = (v) => JSON.stringify(v);
+        const uniq = (list) => [...new Set(list.map((d) => dj(d)))].map((t) => JSON.parse(t));
+        draws.ts.splice(0, draws.ts.length, ...uniq(draws.ts)); draws.rust.splice(0, draws.rust.length, ...uniq(draws.rust));
+        if (dj(draws.ts) !== dj(draws.rust)) bad('inlineDraws', `${draws.ts.length} vs ${draws.rust.length}: ${dj(draws.ts[0] ?? null).slice(0, 300)} vs ${dj(draws.rust[0] ?? null).slice(0, 300)}`);
+        res.facets.inlineDraws = draws.ts.length;
+        const ca = clicks(ts), cb = clicks(rust);
+        if (dj(ca) !== dj(cb)) bad('clicks', `${dj(ca).slice(0, 200)} vs ${dj(cb).slice(0, 200)}`);
+        res.facets.clicks = ca.length;
         window.__step = `${n}: pdf`;
         // (6) the uncompressed PDF of the print layout
         const lay = ts.printLayout();
@@ -489,6 +641,39 @@ const driverFn = () => {
       out.pagesD = D.getPageCount();
       D.remove();
       return out;
+    },
+    /** guard: every public path of this repository's element on engine="rust" with the counters on; then the self-check */
+    async guard(names) {
+      const g = () => (globalThis.__uoGuard ??= { on: false, calls: new Map(), stacks: new Map() });
+      const start = () => { g().calls.clear(); g().stacks?.clear?.(); g().on = true; };
+      const read = () => { g().on = false; return [...g().calls.entries()].sort((a, b) => b[1] - a[1]).map(([k, c]) => [k, c, g().stacks?.get?.(k) ?? '']); };
+      const errors = [];
+      let pages = 0, docs = 0;
+      start();
+      for (const n of names) {
+        const el = make('rust');
+        try {
+          await el.loadDocx(await fetchDoc(n));
+          await settle(el);
+          docs++;
+          el.getHeadings(); el.getComments(); el.getLinks(); el.getCustomInlines(); el.getCustomInlines('acme.mark');
+          for (const l of el.getLinks()) if (l.anchor) el.goToBookmark(l.anchor);
+          el.goToBookmark('nao-existe');
+          clicks(el);
+          for (let i = 0; i < el.getPageCount(); i++) { await render(el, i, 1 / 15); textOf(el, i); pages++; }
+          if (el.exportPdf().length < 100) errors.push(`${n}: empty PDF`);
+          el.addEventListener('udv-download', (e) => e.preventDefault()); el.addEventListener('udv-download-pdf', (e) => e.preventDefault());
+          el.download(); el.downloadPdf();
+          el.setAttribute('view', 'web'); await settle(el); el.setAttribute('view', 'print'); await settle(el);
+        } catch (e) { errors.push(`${n}: ${String(e?.stack ?? e).slice(0, 300)}`); } finally { el.remove(); }
+      }
+      const used = read();
+      // self-check: the same element without the attribute (the TS path) must reach the shims
+      start();
+      const T = make('repo');
+      try { await T.loadDocx(await fetchDoc(names[0])); await settle(T); T.getLinks(); await render(T, 0, 1 / 15); } finally { T.remove(); }
+      const self = read().reduce((n, [, c]) => n + c, 0);
+      return { used, errors, self, pages, docs };
     },
     async soak(names, count) {
       const engine = await engineModuleFn();
@@ -616,7 +801,7 @@ if (SERVE) {
   console.log(`serve: http://127.0.0.1:${server.address().port}/ (${names.length} documents; results in ${resultsFile}); Ctrl+C to stop`);
   await new Promise(() => {});
 }
-const evalDriver = () => page.evaluateHandle(`(() => { const renderPdfFn = window.__e.renderPdf, pdfNavFn = window.__e.pdfNavigation, engineModuleFn = window.__e.engineModule; return (${driverFn.toString()})(); })()`);
+const evalDriver = () => page.evaluateHandle(`(() => { const renderPdfFn = window.__f ? window.__f.tsRenderPdf : window.__e.renderPdf, pdfNavFn = window.__f ? window.__f.tsPdfNavigation : window.__e.pdfNavigation, engineModuleFn = window.__e.engineModule; return (${driverFn.toString()})(); })()`);
 
 const t00 = Date.now();
 let api = await evalDriver();
@@ -682,9 +867,15 @@ for (const [id, docs] of Object.entries(W7C)) for (const d of docs) WORD_AUTHORI
 // `textLayer`/`pixels` are scoped to the pages listed (one list for both, or { textLayer, pixels } where they differ); find,
 // headings, linkBoxes, pages and pdf stay per document. With
 // UO_SW_TS_WC=lines,page,tables,fields,d1 every document is equal to the TS but for the declarations above (the proof).
-// The lines area moves no document of this harness (its run equals the all-TS run). `d1` is the fields area's D1 (the
+// The lines area moves no fixture of this harness (its run equals the all-TS run); it moves listas.doc (the extras, wave B). `d1` is the fields area's D1 (the
 // English hyphenation data, wasm bit 16 — not bit 21).
 const WC = {
+  lines: {
+    // wave B (W1): the rest of listas.doc once the fields area is at the TS's rules (the comment of the fields entry)
+    'Word manda sobre o TS (WordCraft lines, the .doc fixtures; attributed by area)': {
+      'listas.doc': [['textLayer', 'pixels', 'pdf'], [0]],
+    },
+  },
   page: {
     'Word manda sobre o TS (WordCraft page A15, no space before after an opening page break)': {
       f7a__7__13: [['textLayer', 'pixels', 'pdf'], [1]],
@@ -731,6 +922,13 @@ const WC = {
     },
   },
   fields: {
+    // wave B (W1): the .doc fixtures through uo-doc.wasm (parts exact against the frozen convertDocToDocx, D4) lay out with Word's
+    // rules where the frozen TS differs; attributed by area: equal to the TS with UO_SW_TS_WC=fields (caracteres) and
+    // UO_SW_TS_WC=fields,lines (listas), not with any other single area
+    'Word manda sobre o TS (WordCraft fields, the .doc fixtures; attributed by area)': {
+      'caracteres.doc': [['textLayer', 'pixels', 'pdf'], [0]],
+      'listas.doc': [['textLayer', 'pixels', 'pdf'], [0]],
+    },
     'Word manda sobre o TS (WordCraft fields B25, header/footer formulas)': {
       'f2-3-1': [['textLayer'], [0]],
     },
@@ -872,7 +1070,7 @@ if (MODE === 'parity' || MODE === 'all') {
     if (BATCH > 0 && inBatch++ >= BATCH) { await openPage(); api = await evalDriver(); inBatch = 1; }
     let timer = null;
     const r = await Promise.race([
-      api.evaluate((a, [n, s]) => a.compare(n, s), [n, scales]),
+      api.evaluate((a, [n, s, p]) => a.compare(n, s, p), [n, scales, !WORD_AUTHORITY[label(n).replace(/^.*\//, '').replace(/\.docx$/, '')]]),
       new Promise((_, rej) => { timer = setTimeout(async () => {
         // the page is not answering: pause it through CDP and print where it is
         const cdp = await context.newCDPSession(page);
@@ -908,9 +1106,34 @@ if (MODE === 'parity' || MODE === 'all') {
   console.log(`  pixels               ${by('pixels')} documents differ (${F('renders')} renders, ${F('pixels')} px, ${F('ink')} ink px, ${F('unsettled')} unsettled renders), tolerance 0`);
   console.log(`  PDF (print layout)   ${by('pdf')} differ (${F('pdfBytes')} B)`);
   console.log(`  exceptions           ${by('exception')}`);
+  console.log(`  links / inlines / bookmarks  ${by('links') + by('inlines') + by('bookmarks')} differ (${F('links')} links, ${F('inlines')} plugin inlines, ${F('bookmarks')} bookmarks); plugin draws ${by('inlineDraws')} differ (${F('inlineDraws')} draw contexts); clicks ${by('clicks')} differ (${F('clicks')} events)`);
   const tsMs = sumBy(rows, (r) => r.tsMs), rustMs = sumBy(rows, (r) => r.rustMs);
   const med = (k) => { const v = rows.map((r) => r[k]).sort((x, y) => x - y); return v[Math.floor(v.length / 2)]; };
-  console.log(`  loadDocx (open + layout, incl. fonts): TS ${tsMs.toFixed(0)} ms total, median ${med('tsMs').toFixed(0)} ms; Rust ${rustMs.toFixed(0)} ms total, median ${med('rustMs').toFixed(0)} ms`);
+  if (rows.length) console.log(`  loadDocx (open + layout, incl. fonts): TS ${tsMs.toFixed(0)} ms total, median ${med('tsMs').toFixed(0)} ms; Rust ${rustMs.toFixed(0)} ms total, median ${med('rustMs').toFixed(0)} ms`);
+
+  // W1/W2: the extra documents (the .doc fixtures and the plugin document), apart from the fixture counts
+  await openPage(); api = await evalDriver();
+  const xr = [];
+  for (const n of extras) {
+    const key = label(n).replace(/^.*\//, '').replace(/\.docx$/, '');
+    const r = await api.evaluate((a, [n, s, p]) => a.compare(n, s, p), [n, scales, !WORD_AUTHORITY[key]]);
+    xr.push(r);
+    if (process.env.UO_SW_VERBOSE) console.log(`  ${label(n)}: ${r.pages}p ${r.mismatches.map((m) => `${m.facet}: ${m.detail}`).join(' | ')}`);
+    const decl = WORD_AUTHORITY[key];
+    if (decl) {
+      const met = new Set(r.mismatches.filter((m) => declares(decl, m)).map((m) => m.facet));
+      for (const f of decl.facets) if (!met.has(f)) fail(`${label(n)}: declared ${f} (${decl.id}) is equal now (stale)`);
+      r.mismatches = r.mismatches.filter((m) => !declares(decl, m));
+      if (met.size) console.log(`  declared (Word authority over TS): ${label(n)} ${[...met].join('+')} (${decl.id.replace(/^.*\((.*)\)$/, '$1')})`);
+    }
+    if (r.mismatches.length) fail(`${label(n)}: ${r.mismatches.slice(0, 3).map((m) => `${m.facet}: ${m.detail}`).join(' | ')}`);
+  }
+  const xby = (facet) => xr.filter((r) => r.mismatches.some((m) => m.facet === facet)).length;
+  const XF = (k) => sumBy(xr, (r) => r.facets[k]);
+  console.log(`extra: ${xr.length} documents (${xr.filter((r) => /\.doc$/.test(r.n)).length} .doc: the frozen convertDocToDocx vs uo-doc.wasm; the plugin document), ${sumBy(xr, (r) => r.pages)} pages`);
+  console.log(`  pages/sizes ${xby('pages') + xby('sizes')}, headings/comments/link boxes ${xby('headings') + xby('comments') + xby('linkBoxes')}, text layer ${xby('textLayer')} (${XF('textChars')} chars), find ${xby('find')}, pixels ${xby('pixels')} (${XF('renders')} renders, ${XF('pixels')} px), PDF ${xby('pdf')}, exceptions ${xby('exception')} — documents that differ`);
+  console.log(`  links / inlines / bookmarks ${xby('links') + xby('inlines') + xby('bookmarks')} differ (${XF('links')} links, ${XF('inlines')} plugin inlines, ${XF('bookmarks')} bookmarks); plugin draws ${xby('inlineDraws')} differ (${XF('inlineDraws')} draw contexts); clicks ${xby('clicks')} differ (${XF('clicks')} events)`);
+  if (!XF('inlineDraws') || !XF('clicks')) fail('extra: the plugin document drew no inline or fired no click (the comparison did not run)');
 }
 
 // ── speed ───────────────────────────────────────────────────────────────────────────────────────
@@ -986,6 +1209,19 @@ if (MODE === 'faults') {
   if (!r.thrown) fail('faults: no pushFamily was refused: the test did not exercise the path');
   if (r.c || r.eventsC.join() !== 'loaded') fail(`faults: a refused font failed the document: ${r.c ?? r.eventsC.join()}`);
   if (r.d || r.eventsD.join() !== 'loaded') fail(`faults: another document after the refusals: ${r.d ?? r.eventsD.join()}`);
+}
+
+// ── guard ("Write viewer and .doc without the TS engine") ──────────────────────────────────────────────
+if (MODE === 'guard') {
+  const pick = [...names.filter((_, i) => i % 6 === 0), ...extras];
+  const t0 = Date.now();
+  const r = await api.evaluate((a, ns) => a.guard(ns), pick);
+  for (const [k, n, stack] of r.used.slice(0, 8)) console.log(`  used ${k} x${n}\n    ${stack.replace(/\n/g, '\n    ')}`);
+  for (const e of r.errors.slice(0, 5)) console.log(`  error ${e}`);
+  console.log(`guard: ${r.docs} documents (${pick.filter((n) => /\.doc$/.test(n)).length} .doc, the plugin document) on engine="rust", ${r.pages} pages painted; engine exports used by the Rust path: ${r.used.length} (${r.used.reduce((n, [, c]) => n + c, 0)} uses); errors ${r.errors.length}; self-check: the element without the attribute used ${r.self} engine exports; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  if (r.used.length) fail(`guard: the Rust path used ${r.used.length} engine exports`);
+  if (!r.self) fail('guard: the shims saw nothing of a TS element (the counters do not work)');
+  if (r.errors.length) fail(`guard: ${r.errors.length} errors`);
 }
 
 // ── memory ──────────────────────────────────────────────────────────────────────────────────────

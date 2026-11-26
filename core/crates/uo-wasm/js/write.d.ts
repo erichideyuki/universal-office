@@ -253,6 +253,12 @@ export declare class WriteLayout {
   rasters(): RasterSource;
   navigation(): Navigation;
   runBoxes(kind?: 'links' | 'inlines'): RunBox[];
+  /** wave B (W2): the plugin inlines' boxes with their values, run props and the face/size/colour of the glyph run over them */
+  inlineBoxes(): InlineBox[];
+  /** wave B (W2): a renderer's measureText in face `face` (-1: none) at `sizePt` (twips) */
+  measureText(face: number, sizePt: number, text: string): number;
+  /** wave B (W2): the text of each link box's run (`runBoxes('links')` order) */
+  linkTexts(): string[];
   blockLine(block: number): { page: number; y: number } | null;
   warnings(): string[];
   missingFaces(): { family: string; bold: boolean; italic: boolean }[];
@@ -270,6 +276,29 @@ export declare class WriteDocument {
   /** `o.tsHyphenation`: the ids for a layout under the frozen TS's English data (parity tests only) */
   hyphenationPatterns(env: WriteEnv, appLanguages?: string[], o?: { tsHyphenation?: boolean }): string[];
   layout(env: WriteEnv, o?: LayoutOptions): WriteLayout;
+  /** wave B (W2): `documentLinks(full.blocks)` */
+  links(): DocumentLink[];
+  /** wave B (W2): `documentCustomInlines(full.blocks, type)` */
+  customInlines(type?: string): CustomInlineValue[];
+  /** wave B (W2): the body block a bookmark starts in, or null */
+  bookmarkBlock(name: string): number | null;
+}
+
+/** wave B (W2): a link of the document (docx-core `DocumentLink`) */
+export interface DocumentLink { address?: string; anchor?: string; text: string }
+
+/** wave B (W2): a plugin inline (docx-core `CustomInline`) */
+export interface CustomInlineValue { type: string; data: unknown; fallbackText: string }
+
+/** wave B (W2): a plugin inline's box (twips) with what its renderer reads */
+export interface InlineBox {
+  page: number; x: number; y: number; w: number; h: number; baseline: number;
+  value: CustomInlineValue;
+  props: Record<string, unknown>;
+  /** the index of the glyph run's face in the layout's faces, -1 without a glyph run over the box */
+  face: number;
+  sizePt: number;
+  color: string;
 }
 
 export interface WriteBinding {

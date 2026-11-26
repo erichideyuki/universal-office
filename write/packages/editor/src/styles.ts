@@ -13,62 +13,8 @@ import {
 } from '@universal-office/docx-core';
 import { StyleResolver, cascadeRPr, emptyFormatting, fontOfSlot, mergePPr, resolveColor } from '@universal-office/docx-layout';
 
-export type StyleKind = 'paragraph' | 'character' | 'linked';
-/** Filtros do painel (como as opções do painel de estilos). */
-export type StyleFilter = 'gallery' | 'recommended' | 'inUse' | 'document' | 'all';
-
-/** Um estilo como a interface o mostra. */
-export interface StyleInfo {
-  /** styleId (latente: o id que ele terá ao ser usado) */
-  id: string;
-  /** nome na língua da interface (built-in traduzido; personalizado como gravado) */
-  name: string;
-  /** w:name gravado */
-  rawName: string;
-  kind: StyleKind;
-  builtIn: boolean;
-  /** já definido no styles.xml (false = latente) */
-  defined: boolean;
-  /** na galeria de estilos (w:qFormat) */
-  quick: boolean;
-  /** oculto (w:semiHidden / w:hidden) */
-  hidden: boolean;
-  priority: number;
-  inUse: boolean;
-  isDefault: boolean;
-  basedOn?: string;
-  next?: string;
-  /** par de caractere de um vinculado */
-  link?: string;
-  autoUpdate: boolean;
-}
-
-/** Formatação efetiva de um estilo (cascata docDefaults → basedOn → estilo). */
-export interface StyleLook {
-  fontFamily: string;
-  sizePt: number;
-  bold: boolean;
-  italic: boolean;
-  underline: boolean;
-  strike: boolean;
-  allCaps: boolean;
-  smallCaps: boolean;
-  /** RRGGBB; undefined = automática */
-  color?: string;
-  charSpacingTwips: number;
-  alignment: 'left' | 'center' | 'right' | 'both';
-  spaceBeforeTwips: number;
-  spaceAfterTwips: number;
-  /** entrelinhas "múltiplos" (240 = simples); undefined = exata/pelo menos */
-  lineTwentieths?: number;
-  indentLeftTwips: number;
-  indentRightTwips: number;
-  /** >0 primeira linha, <0 deslocamento */
-  indentFirstLineTwips: number;
-  shadingHex?: string;
-  borderTop?: string;
-  borderBottom?: string;
-}
+export type { StyleKind, StyleFilter, StyleInfo, StyleLook } from './style-types.js';
+import type { StyleKind, StyleFilter, StyleInfo, StyleLook } from './style-types.js';
 
 const W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const EMPTY_STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="${W_NS}"></w:styles>`;

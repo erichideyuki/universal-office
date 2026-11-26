@@ -1,9 +1,8 @@
-import { convertDocToDocx, isWordBinary } from '@universal-office/docx-core';
 import { FontResolver, type FontVariant } from '@universal-office/fonts';
 import { uiLang } from '@universal-office/ui';
-import { loadViewerModule, type BandSnap, type DecodedLayout, type EngineLayout, type LoadWriteOptions, type ViewerEnv, type ViewerModule } from '@universal-office/write-engine';
+import { isCompoundFile, loadViewerModule, type BandSnap, type DocSource, type DecodedLayout, type EngineLayout, type LoadWriteOptions, type ViewerEnv, type ViewerModule } from '@universal-office/write-engine';
 import { bindSession, encodePaste, type Caret, type ExecOutcome, type RelayoutReport, type SessionBinding, type SessionCommand, type SessionEvent, type ShellEngine, type WriteSession } from '@universal-office/write-session';
-import { RustSession, type EngineDocument } from '../../viewer/src/rust-engine.js';
+import { RustSession, docxOf, type EngineDocument } from '../../viewer/src/rust-engine.js';
 import { NEUTRAL_QUERIES, ROUTED_PRIVATE, ROUTED_PUBLIC, SHELL, isMutator, neutralOf } from './engine-routes.js';
 import { PUBLIC_METHODS } from './engine-public.js';
 import { objectsAfterCanvases, objectsHandlers, objectsJobs, objectsPasteImage, objectsPointerFirst } from './rust-engine-objects.js'; // wave 5 (O): hooks
@@ -311,9 +310,30 @@ export class RustEditor {
 
   loadDocx(bytes: Uint8Array, opts: { protected?: boolean } = {}): void {
     const prot = opts.protected ?? true;
-    if (isWordBinary(bytes)) bytes = convertDocToDocx(bytes);
+    this.docLoads++; // wave B (W1): a later load wins over a .doc still converting
+    if (isCompoundFile(bytes)) { this.loadDoc(bytes, prot); return; }
     const session = this.ss.open(bytes, { protected: prot, author: this.el.author, clock: this.clock = new Date(), seed: 1 });
     this.adopt(session, bytes, prot);
+  }
+
+  /** wave B (W1): loads since this editor started (a .doc converting is dropped when another load comes first) */
+  private docLoads = 0;
+
+  /**
+   * wave B (W1): a `.doc` (Word 97-2003) is converted to `.docx` by the `uo-doc.wasm` module (the Rust D4), loaded only when a
+   * `.doc` is opened (the configured `configureEngine({ doc })`, or `chunks/uo-doc.wasm` next to this module), then opened as the
+   * `.docx`. The conversion is ASYNCHRONOUS (the module compiles on the first `.doc` of the page): `loadDocx` returns at once and
+   * the document is adopted when the conversion ends, unless another load or `newDocument()` came first; `idle()` waits for it.
+   * A refused file (`DocError`: not a `.doc`, password-protected, a limit) is reported on the console and the current document
+   * stays (the TS threw from `loadDocx`).
+   */
+  private loadDoc(bytes: Uint8Array, prot: boolean): void {
+    const seq = this.docLoads;
+    const src = (this.source() as { doc?: DocSource } | undefined)?.doc;
+    const run = docxOf(bytes, src).then((docx) => {
+      if (seq === this.docLoads) this.loadDocx(docx, { protected: prot });
+    }).catch((e: unknown) => { console.error('[universal-write] engine="rust": the .doc could not be opened', e); });
+    this.fontLoop = this.fontLoop.then(() => run);
   }
 
   load(bytes: Uint8Array, format = 'auto', opts: { protected?: boolean } = {}): void {
@@ -326,6 +346,7 @@ export class RustEditor {
   }
 
   newDocument(): void {
+    this.docLoads++; // wave B (W1)
     const session = this.ss.newBlank({ protected: false, author: this.el.author, lang: this.el.spellDefaultLang() ?? 'pt-BR', clock: this.clock = new Date(), seed: 1 });
     this.adopt(session, null, false);
   }

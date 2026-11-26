@@ -6,18 +6,32 @@
 // seeded `Math.random` (`window.__seed(n)`) and reduced motion (instant scrolls).
 // Declared: the bundle, server and browser boilerplate is copy-adapted from viewer_switch.mjs (not shared: that file is not
 // this frontier's).
+// Wave B (W3; record "Write editor chrome without the TS engine (as built)"): the TS side is the FROZEN element (UO_TS_ROOT,
+// default clickcompliance-docx; support/write-frozen.mjs), defined as `universal-write-ts` in the same page; `window.__wtag(engine)`
+// names the element of an engine ('ts' → the frozen one, 'rust' and 'repo' → this repository's; UO_ES_TS=repo: this repository's
+// element for 'ts' too, as before). UO_ES_GUARD=1 (support/write-guard.mjs): this repository's bundle reaches the TS engine
+// packages through counting shims, counted from the page's entry on; `env.guardReport()` prints the uses of every page so far.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, rmSync } from 'node:fs';
 import { join, dirname, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fixtureDocs, relDoc, NOW } from '../support/paint-common.mjs';
+import { buildFrozenWrite, FROZEN_WRITE_ROOT } from './support/write-frozen.mjs';
+import { guardAliases, pageGuard } from './support/write-guard.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const core = resolve(here, '../../../..');
 export const repo = resolve(core, '..');
 export const fwd = (p) => p.replace(/\\/g, '/');
 export { NOW, relDoc };
+/** The frozen TS root: tools (esbuild, playwright, fflate, the converter's dist) and the TS side of the harnesses. */
+export const tsRoot = (process.env.UO_TS_ROOT ?? FROZEN_WRITE_ROOT).replace(/\\/g, '/');
+/** UO_ES_TS=repo: this repository's element on the TS engine as the TS side (the harnesses before wave B). */
+export const tsSide = process.env.UO_ES_TS === 'repo' ? 'repo' : 'frozen';
+/** UO_ES_GUARD=1: the engine guard on (refused with UO_ES_TS=repo: the TS side would be counted). */
+export const guardOn = process.env.UO_ES_GUARD === '1';
+if (guardOn && tsSide === 'repo') throw new Error('UO_ES_GUARD=1 needs the frozen TS side (not UO_ES_TS=repo)');
 
 /** The esbuild of the frozen root (the worktree has no node_modules). */
 function esbuildOf(root) {
@@ -58,12 +72,21 @@ ${entryExtra}
   const alias = Object.fromEntries(Object.entries(INTERNAL).map(([n, f]) => [n, join(repo, f)]));
   alias['@universal-office/converter'] = join(root, 'converter/packages/converter/dist/index.js');
   const esbuild = esbuildOf(root);
+  const nodePaths = [join(root, 'write/node_modules')];
+  if (guardOn) Object.assign(alias, await guardAliases(esbuild, { repo, outDir, alias, nodePaths }));
+  // the frozen element (the TS side), with the harness's registry patch when it has one (resolved against the frozen packages)
+  if (tsSide === 'frozen') await buildFrozenWrite(esbuild, { root, outDir, out, extra: /@universal-office\/ui/.test(entryExtra) ? entryExtra : '' });
   const built = await esbuild.build({
     entryPoints: { entry: join(outDir, 'entry.mjs') },
     outdir: out, bundle: true, format: 'esm', platform: 'browser', target: 'es2022', splitting: true, chunkNames: 'chunks/[name]-[hash]',
-    minify: true, legalComments: 'none', alias, absWorkingDir: repo, nodePaths: [join(root, 'write/node_modules')], logLevel: 'error', metafile: true,
+    // with the guard on, the names kept: its first stacks name the call sites
+    minify: !guardOn, keepNames: guardOn, legalComments: 'none', alias, absWorkingDir: repo, nodePaths, logLevel: 'error', metafile: true,
   });
   copyFileSync(wasmPath, join(out, 'chunks', 'uo-write-editor.wasm'));
+  // wave B (W5): the compare package diffs on `uo-compare.wasm`, fetched next to its module (`new URL(..., import.meta.url)`:
+  // the entry or a chunk); UO_COMPARE_WASM or the shipped build of core/target/pkg-wasm
+  const compareWasm = process.env.UO_COMPARE_WASM ?? join(core, 'target/pkg-wasm/uo-compare.wasm');
+  if (existsSync(compareWasm)) for (const d of [out, join(out, 'chunks')]) copyFileSync(compareWasm, join(d, 'uo-compare.wasm'));
 
   // the static closure of the entry (phase 0)
   const outs = built.metafile.outputs;
@@ -92,7 +115,7 @@ ${entryExtra}
     const url = decodeURIComponent(req.url.split('?')[0]);
     requests.push(url);
     const send = (file) => res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
-    if (url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">import * as e from "/out/entry.js"; window.__e = e; window.__ready = true;</script></body>');
+    if (url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end(PAGE);
     if (url.startsWith('/out/')) { const f = join(out, url.slice(5)); return f.startsWith(out) && existsSync(f) ? send(f) : res.writeHead(404).end(); }
     if (url.startsWith('/fonts/')) {
       const name = basename(url);
@@ -102,6 +125,14 @@ ${entryExtra}
     if (url.startsWith('/docs/')) { const f = docsByName.get(basename(url)); return f ? send(f) : res.writeHead(404).end(); }
     res.writeHead(404).end();
   });
+  // the frozen element is imported first (its bundle and this repository's define different names; the shared ones — u-ripple —
+  // are guarded by both); the guard counts from here on (the entries' module bodies excluded)
+  const PAGE = '<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">'
+    + (tsSide === 'frozen' ? 'import * as f from "/out/frozen.js"; window.__f = f;' : '')
+    + 'import * as e from "/out/entry.js"; window.__e = e;'
+    + `window.__wtag = (engine) => (engine === 'ts' && ${tsSide === 'frozen'} ? 'universal-write-ts' : 'universal-write');`
+    + (guardOn ? 'const g = (globalThis.__uoGuard ??= { on: false, calls: new Map(), stacks: new Map() }); g.calls.clear(); g.stacks.clear(); g.on = true;' : '')
+    + 'window.__ready = true;</script></body>';
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
 
   const { chromium } = createRequire(join(root, 'sheet/package.json'))('playwright');
@@ -123,7 +154,16 @@ ${entryExtra}
   const pageRequests = [];
   let page = null;
   let cdp = null;
+  /** the guard's counts of the pages closed so far, by name: [count, first stack] */
+  const guardTotals = new Map();
+  async function collectGuard() {
+    if (!guardOn || !page || page.isClosed()) return;
+    const rows = await page.evaluate(pageGuard.read).catch(() => null);
+    for (const [k, n, st] of rows ?? []) { const t = guardTotals.get(k); guardTotals.set(k, [(t?.[0] ?? 0) + n, t?.[1] ?? st]); }
+    await page.evaluate(pageGuard.start).catch(() => undefined);
+  }
   async function openPage() {
+    await collectGuard();
     if (page) await page.close();
     page = await context.newPage();
     // wave 7c (S): a CDP session per page for `gc()`
@@ -158,6 +198,19 @@ ${entryExtra}
   }
   return {
     bundle, fixtures, docsByName, requests, pageRequests, errors, openPage, gc,
+    /** the guard's uses so far (every page), most used first: [name, count, first stack]; null without UO_ES_GUARD=1 */
+    guard: async () => { if (!guardOn) return null; await collectGuard(); return [...guardTotals.entries()].sort((a, b) => b[1][0] - a[1][0]).map(([k, [n, st]]) => [k, n, st]); },
+    /** the guard's report: prints the uses (with the first stack of each) and answers their number (0 = pass) */
+    guardReport: async (label = '') => {
+      if (!guardOn) return 0;
+      await collectGuard();
+      const rows = [...guardTotals.entries()].sort((a, b) => b[1][0] - a[1][0]);
+      console.log(`guard${label ? ` ${label}` : ''}: ${rows.length} engine export(s) used by this repository's element${rows.length ? '' : ' (0 uses)'}`);
+      for (const [k, [n, st]] of rows) console.log(`  ${k} ×${n}\n    ${st.replace(/\n/g, '\n    ')}`);
+      return rows.length;
+    },
+    /** clears the guard's counts (every page so far), e.g. after a self-check */
+    guardClear: async () => { await collectGuard(); guardTotals.clear(); },
     get page() { return page; },
     label: (n) => (fixtures.includes(docsByName.get(n)) ? relDoc(docsByName.get(n)) : n),
     close: async () => { await browser.close(); server.close(); },

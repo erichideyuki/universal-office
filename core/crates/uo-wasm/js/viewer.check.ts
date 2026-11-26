@@ -4,9 +4,11 @@
 import type * as Declared from '@universal-office/write-engine';
 import * as Real from './viewer.ts';
 import { WriteError } from './write.mjs';
+import { DocError } from './doc.mjs';
 
-export const functions: Pick<typeof Declared, 'loadViewerModule' | 'viewerModuleLoaded'> = Real;
+export const functions: Pick<typeof Declared, 'loadViewerModule' | 'viewerModuleLoaded' | 'convertDoc' | 'isCompoundFile'> = Real;
 export const writeError: typeof Declared.WriteError = WriteError;
+export const docError: typeof Declared.DocError = DocError;
 export const types = {
   module: null as unknown as Real.ViewerModule satisfies Declared.ViewerModule,
   env: null as unknown as Real.ViewerEnv satisfies Declared.ViewerEnv,

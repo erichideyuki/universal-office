@@ -4,7 +4,8 @@
 // (the lasso, Shift/Ctrl+click, the drag, Delete and the arrows of several objects: ED-211), Edit Text of a selected box, and
 // the methods whose TS bodies only read the shell's state or call routed methods (the text box gallery's storage, the page
 // fill presets, the gradient variations, the DrawingML colour). Record uo-bindings.md "Wave 7 — A2".
-import { DEFAULT_WRAP_POLYGON } from '@universal-office/docx-core';
+import { DEFAULT_WRAP_POLYGON } from './shell-pure.js';
+import { moduleChromeBinding } from './rust-chrome-kit.js';
 import type { CompletionObjFacts } from '@universal-office/write-session';
 import { ask, command, cstate, edit, locked, pagePoint, PX_PER_TWIP, sync, through, type CState } from './rust-completion-core.js';
 import { cmd as oCmd, objects, selectedHandle, selectedHandles, storyCtx, type Handle } from './rust-objects-core.js';
@@ -420,6 +421,13 @@ export function objectsHandlersA2(ed: RustEditor): Handlers {
     removeTextboxGalleryItem: ((id: string) => through(c, 'removeTextboxGalleryItem', [id])) as never,
     pageFillOptions: () => through(c, 'pageFillOptions', []),
     shapeGradientVariations: () => through(c, 'shapeGradientVariations', []),
-    resolveDmlColor: ((col: unknown) => through(c, 'resolveDmlColor', [col])) as never,
+    // wave B (W3): the TS body (`resolveDrawingColor(dmlColorSpec(c).spec, theme)` with the colours of the routed
+    // `documentThemeColors()`) as the module's port; nothing of the TS engine runs
+    resolveDmlColor: ((col: Parameters<ReturnType<typeof moduleChromeBinding>['resolveDmlColor']>[0]) => {
+      const mod = c.api?.module;
+      if (!mod) return undefined;
+      const colors = (c.ed.el as unknown as { documentThemeColors(): Record<string, string> }).documentThemeColors();
+      return moduleChromeBinding(mod).resolveDmlColor(col, colors);
+    }) as never,
   };
 }

@@ -5,7 +5,7 @@
 // setShapeFill, setTextboxOptions, setImageAdjust, setImageCrop, *AltText…).
 import { colorGrid, openMenu, openPane, paneOpen, pickLabels, symbol, themePaletteColors, STANDARD_COLORS, type UiLang } from '@universal-office/ui';
 import type { DmlColor, PicLine, PicShadow, PicReflection, Pic3D, PictureFormat, ShapeFormat, ShapeFill } from '@universal-office/docx-core';
-import { PRESET_PATTERNS } from '@universal-office/drawingml';
+import { kitOf } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import { dmlFromPick } from './chrome-picture.js';
 import { SHADOW_PRESETS, REFLECTION_PRESETS, BEVEL_PRESETS, ROTATION_PRESETS, LINE_DASHES, glowPreset, GLOW_SIZES } from './picture-ops.js';
@@ -161,7 +161,7 @@ export function toggleFormatPane(env: FormatPaneEnv, tab: FormatTab, onClose: ()
       () => { const g = grad(); return g ? (g.path ? g.path.path : 'linear') : undefined; },
       (v) => { const g = grad(); if (!g) return; const { lin: _l, path: _p, ...rest } = g; void _l; void _p; setGrad(v === 'linear' ? { ...rest, lin: { ang: 5400000, scaled: true } } : { ...rest, path: { path: v, fillToRect: { l: 50000, t: 50000, r: 50000, b: 50000 } } }); }),
     num(tr('Angle', 'Ângulo', 'Ángulo'), '°', () => { const g = grad(); return g?.lin ? g.lin.ang / ANG : undefined; }, (v) => { const g = grad(); if (g?.lin) setGrad({ lin: { ...g.lin, ang: Math.round((((v % 360) + 360) % 360) * ANG) } }); }, { min: 0, max: 359.9 }),
-    choice(tr('Pattern', 'Padrão', 'Trama'), Object.keys(PRESET_PATTERNS).map((k): [string, string] => [k, k]), () => patt()?.prst, (v) => setPatt({ prst: v })),
+    choice(tr('Pattern', 'Padrão', 'Trama'), kitOf(ed).presetPatternNames().map((k): [string, string] => [k, k]), () => patt()?.prst, (v) => setPatt({ prst: v })),
     color(tr('Background', 'Plano de fundo', 'Fondo'), () => patt()?.bg, (c) => setPatt({ bg: c })),
     row(tr('Picture source', 'Fonte da imagem', 'Origen de la imagen'), el('span', { style: 'display:inline-flex;gap:4px' },
       ((): HTMLElement => { const b = el('button', { type: 'button', className: 'uo-btn', textContent: tr('Insert…', 'Inserir...', 'Insertar…') }); b.addEventListener('click', () => pickPicture(false)); return b; })(),

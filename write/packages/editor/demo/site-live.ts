@@ -5,7 +5,7 @@
 // demo toolbars. It does not define any elements itself.
 import '../src/index.js'; // side effect: registers <universal-write>
 import { createMentionPlugin } from '../src/index.js';
-import { diffDocuments } from '@universal-office/compare'; // side effect: registers <universal-write-diff>
+import { diffDocx } from '@universal-office/compare'; // side effect: registers <universal-write-diff> (0.10: the Rust diff, W5)
 import { DocxPackage, readFullDocument } from '@universal-office/docx-core';
 
 // Material buttons (@universal-material/web) used in the live examples.
@@ -29,7 +29,7 @@ if (!document.documentElement.style.colorScheme) {
 
 (globalThis as unknown as { UniversalOffice: unknown }).UniversalOffice = {
   createMentionPlugin,
-  diffDocuments,
+  diffDocx,
   DocxPackage,
   readFullDocument,
 };

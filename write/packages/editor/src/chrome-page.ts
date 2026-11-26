@@ -6,9 +6,9 @@ import {
   matchUiLang, uiLocale, colorGrid, dialogTabs, openDialog, pickLabels, parseThemePick, STANDARD_COLORS, themePaletteColors,
   type BarContext, type Command, type CommandRegistry, type MenuEntry, type MenuItem, type UiLang,
 } from '@universal-office/ui';
-import { gradientTileRgba, patternRgba, type PageFillPaint } from '@universal-office/docx-layout';
-import { oneColorGradientColor2, resolveColor2, WATERMARK_TEXTS, type WatermarkSpec } from '@universal-office/docx-core';
-import { patternRows } from '@universal-office/drawingml';
+import type { WatermarkSpec } from './public-types.js';
+import { WATERMARK_TEXTS } from './shell-pure.js';
+import { kitOf, type KitFillPaint } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
 import type { ChromeCtl } from './chrome-commands.js';
@@ -219,6 +219,7 @@ export async function pageFillDialog(env: DialogEnv): Promise<void> {
   const lang = env.lang, ed = env.ed;
   const opts = ed.pageFillOptions();
   const cur = ed.pageBackground();
+  const kit = kitOf(ed);
   // ── Gradiente: estado inicial do fundo atual (estilo/variante pela geometria gravada) ──
   const f = cur?.fill;
   const isGrad = f?.type === 'gradient' || f?.type === 'gradientRadial';
@@ -226,7 +227,7 @@ export async function pageFillDialog(env: DialogEnv): Promise<void> {
   const cMode = isGrad && f?.colors ? 'preset' : isGrad && oneM ? 'one' : 'two';
   const color1 = f?.color ?? cur?.color ?? '4472C4';
   const c1 = colorInput('c1', color1);
-  const c2 = colorInput('c2', isGrad && !oneM && f?.color2 ? resolveColor2(f.color2, color1) : 'FFFFFF');
+  const c2 = colorInput('c2', isGrad && !oneM && f?.color2 ? kit.resolveColor2(f.color2, color1) : 'FFFFFF');
   const deg0 = !oneM?.[1] ? 0.5 : oneM[1].toLowerCase() === 'darken' ? Number(oneM[2]) / 510 : 1 - Number(oneM[2]) / 510;
   const degree = el('input', { type: 'range', name: 'degree', min: '0', max: '1', step: '0.01', value: String(Math.round(deg0 * 100) / 100), style: 'width:140px' });
   const preset = el('select', { name: 'preset' });
@@ -256,12 +257,12 @@ export async function pageFillDialog(env: DialogEnv): Promise<void> {
   const sample = el('canvas', { style: 'border:1px solid rgba(127,127,127,.4)' });
   const gStyle = (): GradientStyle => (styles.querySelector<HTMLInputElement>('input:checked')?.value ?? 'horizontal') as GradientStyle;
   const cmode = (): 'one' | 'two' | 'preset' => (modes.querySelector<HTMLInputElement>('input:checked')?.value ?? 'two') as 'one' | 'two' | 'preset';
-  const paintOf = (style: GradientStyle, v: number): PageFillPaint => {
+  const paintOf = (style: GradientStyle, v: number): KitFillPaint => {
     const geo = gradientGeometry(style, v);
     const m = cmode();
     const pre = GRADIENT_PRESETS.find((p) => p.id === preset.value) ?? GRADIENT_PRESETS[0]!;
     const a = m === 'preset' ? pre.stops[0]!.color : hexOf(c1);
-    const b = m === 'one' ? resolveColor2(oneColorGradientColor2(Number(degree.value)), a) : m === 'two' ? hexOf(c2) : pre.stops[pre.stops.length - 1]!.color;
+    const b = m === 'one' ? kit.resolveColor2(kit.oneColorGradientColor2(Number(degree.value)), a) : m === 'two' ? hexOf(c2) : pre.stops[pre.stops.length - 1]!.color;
     return { type: geo.type as 'gradient', c1: a, c2: b, angle: geo.angle ?? 0, focus: geo.focus ?? 0, ...(geo.focusPosition ? { focusPosition: geo.focusPosition } : {}), ...(geo.gradientCenter ? { gradientCenter: true } : {}), ...(m === 'preset' ? { stops: pre.stops } : {}) };
   };
   const refreshGradient = (): void => {
@@ -277,11 +278,11 @@ export async function pageFillDialog(env: DialogEnv): Promise<void> {
     for (let v = 1; v <= n; v++) {
       const cv = el('canvas', { style: `cursor:pointer;border:2px solid ${v === variant ? 'var(--u-color-primary,#005bc0)' : 'transparent'}` });
       cv.title = `${tr(lang, 'Variant', 'Variante', 'Variante')} ${v}`;
-      paintRgba(cv, gradientTileRgba(paintOf(style, v), 64, 48), 64, 48, 64, 48);
+      paintRgba(cv, kit.gradientTile(paintOf(style, v), 64, 48), 64, 48, 64, 48);
       cv.addEventListener('click', () => { variant = v; refreshGradient(); });
       variants.append(cv);
     }
-    paintRgba(sample, gradientTileRgba(paintOf(style, variant), 96, 72), 96, 72, 96, 72);
+    paintRgba(sample, kit.gradientTile(paintOf(style, variant), 96, 72), 96, 72, 96, 72);
   };
   const gradBody = el('div', { style: 'display:grid;grid-template-columns:auto auto;gap:14px 18px;align-items:start' },
     el('div', { style: 'display:flex;flex-direction:column;gap:8px' }, el('strong', {}, tr(lang, 'Colors', 'Cores', 'Colores')), modes, colorsRow),
@@ -293,11 +294,12 @@ export async function pageFillDialog(env: DialogEnv): Promise<void> {
   // ── Padrão ──
   const isPat = f?.type === 'pattern';
   let pattern = (isPat ? opts.patterns.find((p) => p.name === f!.title?.trim())?.id : undefined) ?? opts.patterns[0]!.id;
-  const fg = colorInput('fg', isPat && f!.color ? f!.color : '000000'), bg = colorInput('bg', isPat ? resolveColor2(f!.color2, f!.color ?? '000000') : 'FFFFFF');
+  const fg = colorInput('fg', isPat && f!.color ? f!.color : '000000'), bg = colorInput('bg', isPat ? kit.resolveColor2(f!.color2, f!.color ?? '000000') : 'FFFFFF');
   const patGrid = el('div', { style: 'display:grid;grid-template-columns:repeat(8, auto);gap:4px' });
   const patSample = el('canvas', { style: 'border:1px solid rgba(127,127,127,.4);image-rendering:pixelated' });
   const patName = el('span', { style: 'font-size:12px;opacity:.85' });
-  const patPaint = (prst: string): PageFillPaint => ({ type: 'pattern', c1: hexOf(fg), c2: hexOf(bg), angle: 0, focus: 0, pattern: patternRows(prst) ?? [] });
+  // `patternRgba({ type: 'pattern', c1: fg, c2: bg, angle: 0, focus: 0, pattern: patternRows(prst) ?? [] })` (the kit)
+  const patTile = (prst: string): Uint8Array => kit.patternTile(prst, hexOf(fg), hexOf(bg));
   const tileRgba = (rgba8: Uint8Array, reps: number): Uint8Array => {
     const n = 8 * reps, out = new Uint8Array(n * n * 4);
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) out.set(rgba8.subarray(((y % 8) * 8 + (x % 8)) * 4, ((y % 8) * 8 + (x % 8)) * 4 + 4), (y * n + x) * 4);
@@ -308,12 +310,12 @@ export async function pageFillDialog(env: DialogEnv): Promise<void> {
     for (const p of opts.patterns) {
       const cv = el('canvas', { style: `cursor:pointer;image-rendering:pixelated;border:2px solid ${p.id === pattern ? 'var(--u-color-primary,#005bc0)' : 'rgba(127,127,127,.3)'}` });
       cv.title = p.name;
-      paintRgba(cv, tileRgba(patternRgba(patPaint(p.id)), 3), 24, 24, 24, 24);
+      paintRgba(cv, tileRgba(patTile(p.id), 3), 24, 24, 24, 24);
       cv.addEventListener('click', () => { pattern = p.id; refreshPattern(); });
       patGrid.append(cv);
     }
     patName.textContent = opts.patterns.find((p) => p.id === pattern)?.name ?? '';
-    paintRgba(patSample, tileRgba(patternRgba(patPaint(pattern)), 12), 96, 96, 96, 96);
+    paintRgba(patSample, tileRgba(patTile(pattern), 12), 96, 96, 96, 96);
   };
   const patBody = el('div', { style: 'display:flex;flex-direction:column;gap:10px' },
     el('strong', {}, tr(lang, 'Pattern', 'Padrão', 'Trama')), patGrid, patName,

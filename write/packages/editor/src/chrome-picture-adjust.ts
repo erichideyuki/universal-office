@@ -2,11 +2,9 @@
 // Brilho/Contraste), Cor (Saturação, Tom, Recolorir, Mais Variações, Definir Cor
 // Transparente), Transparência, Compactar Imagens, Alterar Imagem e Redefinir
 // Imagem. As miniaturas são a PRÓPRIA imagem selecionada com o ajuste aplicado
-// pelos mesmos caminhos do desenho (@universal-office/drawingml e applyBlipFx).
+// pelos mesmos caminhos do desenho (o kit do motor do elemento: chrome-kit.ts).
 import { colorGrid, themePaletteColors, STANDARD_COLORS, tileGrid, type BarContext, type Command, type CommandRegistry, type GalleryItem, type Lbl, type MenuEntry, type RibbonCell } from '@universal-office/ui';
-import { adjustBrightnessContrast, adjustSaturation, adjustSharpen, adjustTemperature } from '@universal-office/drawingml';
-import { applyBlipFx } from '@universal-office/docx-layout';
-import type { PicBlipFx, Theme } from '@universal-office/docx-core';
+import { kitOf } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
 import type { ChromeCtl } from './chrome-commands.js';
@@ -34,8 +32,9 @@ export function registerPictureAdjustCommands(reg: CommandRegistry, ed: Universa
   );
 }
 
-function docTheme(env: WidgetEnv): Theme {
-  return { major: { scripts: {} }, minor: { scripts: {} }, colors: env.ed.documentThemeColors() };
+/** the theme colours of the thumbnails (`docTheme`: `{ major, minor, colors: documentThemeColors() }`) */
+function docTheme(env: WidgetEnv): { colors: Record<string, string> } {
+  return { colors: env.ed.documentThemeColors() };
 }
 
 /** Miniatura: a prévia da imagem com um ajuste nos pixels (xadrez atrás quando
@@ -82,8 +81,9 @@ export function correctionsMenu(env: WidgetEnv, ctx: BarContext): MenuEntry[] {
       },
     ], (id) => {
       const [k, x, y] = id.split(':');
-      if (k === 'sh') return (d, w, h) => adjustSharpen(d, w, h, Number(x));
-      return (d) => adjustBrightnessContrast(d, Number(x), Number(y));
+      const kit = kitOf(ed);
+      if (k === 'sh') return (d, w, h) => kit.adjust('sharpen', d, w, h, Number(x));
+      return (d, w, h) => kit.adjust('brightContrast', d, w, h, Number(x), Number(y));
     }, (id) => {
       const [k, x, y] = id.split(':');
       void (k === 'sh' ? ed.setImageAdjust({ sharpen: Number(x) }) : ed.setImageAdjust({ bright: Number(x), contrast: Number(y) })).then(() => ctx.after());
@@ -107,10 +107,10 @@ export function colorMenu(env: WidgetEnv, ctx: BarContext): MenuEntry[] {
         { label: L('Recolor', 'Recolorir', 'Volver a colorear'), items: RECOLOR_PRESETS.map((p) => ({ id: `re:${p.id}`, label: p.label })) },
       ], (id) => {
         const [k, v] = id.split(':') as [string, string];
-        if (k === 'sat') return (d) => adjustSaturation(d, Number(v) / 100000);
-        if (k === 'temp') return (d) => adjustTemperature(d, Number(v));
-        const fx: PicBlipFx | undefined = RECOLOR_PRESETS.find((x) => x.id === v)?.fx;
-        return fx ? (d) => applyBlipFx(d, fx, theme) : null;
+        const kit = kitOf(ed);
+        if (k === 'sat') return (d, w, h) => kit.adjust('saturation', d, w, h, Number(v) / 100000);
+        if (k === 'temp') return (d, w, h) => kit.adjust('temperature', d, w, h, Number(v));
+        return RECOLOR_PRESETS.some((x) => x.id === v) ? (d) => { kit.blipPreview({ recolor: v }, theme.colors, d); } : null;
       }, (id) => {
         const [k, v] = id.split(':') as [string, string];
         if (k === 'sat') void ed.setImageAdjust({ saturation: Number(v) / 100000 }).then(() => ctx.after());
@@ -141,7 +141,7 @@ export function transparencyMenu(env: WidgetEnv, ctx: BarContext): MenuEntry[] {
   return [{
     content: grid(env, ctx, [
       { items: TRANSPARENCY_PRESETS.map((v) => ({ id: `t:${v}`, label: L(`Transparency: ${v}%`, `Transparência: ${v}%`, `Transparencia: ${v}%`) })) },
-    ], (id) => (d) => applyBlipFx(d, { alphaModFix: (100 - Number(id.slice(2))) * 1000 }, theme), (id) => ed.setImageTransparency(Number(id.slice(2))), sel, 7),
+    ], (id) => (d) => { kitOf(ed).blipPreview({ alphaModFix: (100 - Number(id.slice(2))) * 1000 }, theme.colors, d); }, (id) => ed.setImageTransparency(Number(id.slice(2))), sel, 7),
   }, '-', { id: 'pic:transparency:options', label: L('Picture Transparency Options…', 'Opções de Transparência da Imagem...', 'Opciones de transparencia de imagen…'), icon: 'tune', onClick: () => env.ctl.pictureDialog('format:picture') }];
 }
 

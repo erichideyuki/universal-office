@@ -21,8 +21,13 @@ import { fnv } from './render.mjs';
 import { changedBand } from './band.ts';
 import type { BandPage } from './band.ts';
 import { hyphenationPatternText } from './hyphen-patterns.mjs';
+import { convertDoc as convertDocModule } from './doc.mjs';
+import type { DocSource } from './doc.mjs';
+import type { CustomInlineValue, DocumentLink, InlineBox } from './write.mjs';
 
 export { WriteError } from './write.mjs';
+export { DocError, isCompoundFile } from './doc.mjs';
+export type { CustomInlineValue, DocSource, DocumentLink, InlineBox };
 export type { Annotations, FontSource, HostFaceInput, LayoutOptions, LoadWriteOptions, Navigation, RunBox, Variant };
 export type { Face, ImageEntry, Item, LaidOutLine, PaintEnv, TextPara };
 
@@ -147,6 +152,21 @@ export class ViewerDocument {
   /** Lays the document out and decodes every page. Throws a `WriteError` (code 10 when `opts.cancelCheck` stopped it). */
   layout(env: ViewerEnv, opts?: LayoutOptions): DecodedLayout {
     return new DecodedLayout(this.#inst, call(this.#inst, () => this.inner.layout(env.inner, opts)));
+  }
+
+  /** wave B (W2): the viewer's `getLinks()` (`documentLinks(full.blocks)` of the TS) */
+  links(): DocumentLink[] {
+    return call(this.#inst, () => this.inner.links());
+  }
+
+  /** wave B (W2): the viewer's `getCustomInlines(type?)` (`documentCustomInlines(full.blocks, type)` of the TS) */
+  customInlines(type?: string): CustomInlineValue[] {
+    return call(this.#inst, () => this.inner.customInlines(type));
+  }
+
+  /** wave B (W2): the body block bookmark `name` starts in (`full.bookmarks.get(name)` of the TS), or null */
+  bookmarkBlock(name: string): number | null {
+    return call(this.#inst, () => this.inner.bookmarkBlock(name));
   }
 
   get freed(): boolean {
@@ -387,6 +407,29 @@ export class DecodedLayout {
     return call(this.#inst, () => this.inner.blockLine(block));
   }
 
+  /**
+   * wave B (W2): the plugin inlines' boxes (twips) with their value (`{ type, data, fallbackText }`), the run's props and what the
+   * TS `paintCustomInlines` reads of the page: the glyph run's face (`face`: the decoded `Face` of this layout's tables, null
+   * without a glyph run over the box; reading it decodes the box's page), its size and its colour. Empty after `free()`.
+   */
+  inlineBoxes(): (Omit<InlineBox, 'face'> & { faceIndex: number; face: Face | null })[] {
+    if (this.freed) return [];
+    return call(this.#inst, () => this.inner.inlineBoxes()).map((b) => {
+      if (b.face >= 0) this.#decode(b.page); // the page's faces reach the tables with its message
+      return { ...b, faceIndex: b.face, face: b.face >= 0 ? this.tables.faces[b.face] ?? null : null };
+    });
+  }
+
+  /** wave B (W2): the text of each link box's run, in `runBoxes('links')` order (the TS box's `run.text`, `udv-link-click`) */
+  linkTexts(): string[] {
+    return this.freed ? [] : call(this.#inst, () => this.inner.linkTexts());
+  }
+
+  /** wave B (W2): a plugin renderer's `measureText(text)` in face `faceIndex` (-1: none) at `sizePt`, twips (0 after `free()`) */
+  measureText(faceIndex: number, sizePt: number, text: string): number {
+    return this.freed ? 0 : call(this.#inst, () => this.inner.measureText(faceIndex, sizePt, text));
+  }
+
   /** the PDF of this layout (compressed, as the TS `renderPdf`), the chunks joined */
   pdf(o: { compress?: boolean; untrusted?: boolean } = {}): Uint8Array {
     const { chunks, length } = call(this.#inst, () => this.inner.pdf(o));
@@ -489,6 +532,16 @@ function makeModule(inst: Instance, uo: WriteBinding, engine: 'wasm' | 'js', exp
     adopt: (inner, prev) => new DecodedLayout(inst, inner, prev),
     kill: () => kill(inst),
   };
+}
+
+/**
+ * wave B (W1): `.doc` (Word 97-2003) → `.docx` bytes with the converter module `uo-doc.wasm` (js/doc.mjs `convertDoc`: compiled
+ * once per page and source, a FRESH instance per conversion, dropped afterwards; the viewer and editor modules never carry the
+ * converter). `src` is the module (bytes, URL, `Response` or a promise of one). Throws `DocError` (3 not a `.doc`, 4
+ * password-protected, 7 a limit) or the module's load error.
+ */
+export function convertDoc(bytes: Uint8Array, src: DocSource): Promise<Uint8Array> {
+  return convertDocModule(bytes, { wasm: src });
 }
 
 /**
