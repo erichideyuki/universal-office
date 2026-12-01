@@ -27,6 +27,9 @@ use uo_docx::api::text::{self, TextScope};
 use uo_docx::api::{ApiError, DocxDocument, ErrorKind, custom_inlines, fields, net, numbering, pictures, review, samples};
 use uo_testkit::{Capture, Digest, Replay, repo_root};
 
+/// The scripts that run the sanitizer (compared again under the SEC2 product rules).
+const SANITIZING: &[&str] = &["content", "output", "valid", "unsafe"];
+
 const SCRIPTS: &[&str] = &[
     "open", "content", "output", "valid", "empty", "apply", "applysec", "import", "text", "fields", "unsafe", "props", "writer", "shapes",
     "inlines", "parts", "rowtpl", "samples",
@@ -166,7 +169,9 @@ fn utc_o(d: Option<UtcDateTime>) -> String {
     d.map_or_else(|| "<null>".to_owned(), |d| d.round_trip())
 }
 
-fn run(script: &str, bytes: &[u8], next: &[u8], log: &mut Vec<String>) -> Result<Vec<(String, Vec<u8>)>, ApiError> {
+/// `csharp_09`: the sanitizer as the C# 0.9 ran it (the findings S1-S5 of `uo-docx-d3.md` 9 left alone), for the
+/// comparison with the frozen C#; `false` runs the product rules (SEC2).
+fn run(script: &str, bytes: &[u8], next: &[u8], log: &mut Vec<String>, csharp_09: bool) -> Result<Vec<(String, Vec<u8>)>, ApiError> {
     let mut doc = DocxDocument::open(bytes)?;
     doc.set_seed(0x5EED);
     let png = png_of_size(2000, 1000);
@@ -175,10 +180,10 @@ fn run(script: &str, bytes: &[u8], next: &[u8], log: &mut Vec<String>) -> Result
             log.push(doc.main_part_path().to_owned());
             log.push(doc.part_names().len().to_string());
         }
-        "content" => sanitizer::sanitize(&mut doc, &SanitizeOptions::content())?,
-        "output" => sanitizer::sanitize(&mut doc, &SanitizeOptions::output())?,
+        "content" => sanitizer::sanitize(&mut doc, &SanitizeOptions { csharp_09, ..SanitizeOptions::content() })?,
+        "output" => sanitizer::sanitize(&mut doc, &SanitizeOptions { csharp_09, ..SanitizeOptions::output() })?,
         "valid" => {
-            let opts = SanitizeOptions { validate_custom_inlines: true, ..SanitizeOptions::content() };
+            let opts = SanitizeOptions { validate_custom_inlines: true, csharp_09, ..SanitizeOptions::content() };
             let stage = sanitizer::sanitize_begin(&mut doc, &opts)?;
             let verdicts: Vec<bool> = stage
                 .inlines()
@@ -227,7 +232,11 @@ fn run(script: &str, bytes: &[u8], next: &[u8], log: &mut Vec<String>) -> Result
             log.push(fields::get_instructions(&mut doc)?.len().to_string());
         }
         "unsafe" => {
-            sanitizer::remove_unsafe_content(&mut doc, Some(&["http", "https", "mailto", "file"]))?;
+            if csharp_09 {
+                sanitizer::remove_unsafe_content_csharp_09(&mut doc, Some(&["http", "https", "mailto", "file"]))?;
+            } else {
+                sanitizer::remove_unsafe_content(&mut doc, Some(&["http", "https", "mailto", "file"]))?;
+            }
             sanitizer::remove_custom_xml(&mut doc)?;
             sanitizer::merge_sections(&mut doc)?;
             sanitizer::remove_headers_and_footers(&mut doc)?;
@@ -472,6 +481,7 @@ fn editing_api_matches_csharp() {
     let cap = cap.subset(|k| filter.as_deref().is_none_or(|f| k.contains(f)));
     let mut replay = Replay::new(&cap);
     let mut by_script: std::collections::BTreeMap<&str, (usize, usize)> = std::collections::BTreeMap::new();
+    let mut sec2_changed: Vec<String> = Vec::new();
     for (i, file) in list.iter().enumerate() {
         if filter.as_deref().is_some_and(|f| !SCRIPTS.iter().any(|s| format!("{file}|{s}").contains(f))) {
             continue;
@@ -484,7 +494,21 @@ fn editing_api_matches_csharp() {
                 continue;
             }
             let mut log = Vec::new();
-            let result = run(script, &bytes, &next, &mut log);
+            let result = run(script, &bytes, &next, &mut log, true);
+            // SEC2: the product rules on the same input; where they differ from the C# 0.9 the document must carry one
+            // of the findings (listed for the record)
+            if SANITIZING.contains(&script) {
+                let mut log2 = Vec::new();
+                let now = run(script, &bytes, &next, &mut log2, false);
+                let same = match (&result, &now) {
+                    (Ok(a), Ok(b)) => pkg(a, false, None) == pkg(b, false, None) && log == log2,
+                    (Err(a), Err(b)) => a.class() == b.class(),
+                    _ => false,
+                };
+                if !same {
+                    sec2_changed.push(key.clone());
+                }
+            }
             let masked = matches!(script, "apply" | "applysec" | "import");
             let e = by_script.entry(script).or_default();
             e.0 += 1;
@@ -514,6 +538,10 @@ fn editing_api_matches_csharp() {
     }
     for (s, (t, m)) in &by_script {
         eprintln!("{s}: {t} runs, {m} mismatching");
+    }
+    eprintln!("SEC2: the product rules change {} sanitizing runs: {}", sec2_changed.len(), sec2_changed.join(", "));
+    if let Ok(expected) = std::env::var("UO_D3_SEC2_EXPECT") {
+        assert_eq!(sec2_changed.len().to_string(), expected, "SEC2 changed runs");
     }
     let report = replay.finish();
     eprintln!("{}", report.summary());

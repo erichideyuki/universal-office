@@ -243,7 +243,7 @@ impl PptDocument<'_> {
 const HEADER_TOKEN_ENCRYPTED: u32 = 0xf3d1_c4df;
 
 fn encrypted() -> PptError {
-    PptError::Format("Apresentação protegida por senha (criptografada) — não é possível abri-la.".to_owned())
+    PptError::Format("the presentation is password-protected (encrypted) and cannot be opened".to_owned())
 }
 
 /// Deepest nesting of containers a recursive read follows (a JS engine fails at a depth of some
@@ -273,7 +273,7 @@ pub fn read_ppt_document<'a>(doc: &'a [u8], pics: Option<&'a [u8]>, current_user
     }
     let edits = collect_user_edits(doc, current_edit);
     let Some(newest) = edits.first() else {
-        return Err(PptError::Format("Estrutura do .ppt não reconhecida (UserEditAtom ausente).".to_owned()));
+        return Err(PptError::Format("unrecognized .ppt structure (no UserEditAtom)".to_owned()));
     };
     if newest.len >= 0x20 && u32_at(doc, newest.start + 28) != 0 {
         return Err(encrypted());
@@ -282,7 +282,7 @@ pub fn read_ppt_document<'a>(doc: &'a [u8], pics: Option<&'a [u8]>, current_user
     let doc_persist_id = u32_at(doc, newest.start + 16);
     let doc_rec = rec_at_persist(doc, &persist, doc_persist_id);
     let Some(doc_rec) = doc_rec.filter(|r| r.rec_type == rt::DOCUMENT) else {
-        return Err(PptError::Format("DocumentContainer ausente no .ppt.".to_owned()));
+        return Err(PptError::Format("the .ppt has no DocumentContainer".to_owned()));
     };
 
     let mut out = PptDocument {

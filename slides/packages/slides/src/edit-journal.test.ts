@@ -23,6 +23,7 @@ function fakeSession(id = 7, failAt = -1): JournalSession & { calls: Call[] } {
     setUi: (index, selected) => call(['ui', [index, selected]]),
     markClean: () => call(['clean']),
     setFontEmbedding: (o) => call(['fonts', o]),
+    setUndoLevels: (n) => call(['levels', n]),
   };
 }
 
@@ -80,6 +81,20 @@ describe('EditJournal', () => {
     expect(s.calls).toEqual([
       ['ui', [2, '9']], ['apply', { t: 'setShapeFill', shape: '9', color: '#FF0000' }], ['undo'], ['redo'], ['fonts', { embed: true }], ['clean'],
     ]);
+  });
+
+  it('the undo levels: the base value first, then each change in order (gate P1)', () => {
+    const j = new EditJournal(new Uint8Array(0), 1, 'en-US');
+    j.baseLevels = 40;
+    j.record({ k: 'op', op: { t: 'addSlide' } });
+    j.record({ k: 'levels', n: 5 });
+    const s = fakeSession();
+    j.replay(s);
+    expect(s.calls).toEqual([['levels', 40], ['apply', { t: 'addSlide' }], ['levels', 5]]);
+    j.checkpoint(new Uint8Array([1]), false, 5);
+    const t = fakeSession();
+    j.replay(t);
+    expect(t.calls).toEqual([['levels', 5]]);
   });
 
   it('a paste of a clip of the lost session gets the fresh session identity; a foreign clip identity 0', () => {

@@ -10,8 +10,9 @@ install:
 - **Markdown and HTML** (not paginated: the final view of tracked changes, tables, lists, notes, comments).
 - **`.doc` → `.docx`** conversion and **document comparison**.
 
-The engine is a native library (the Rust core over a C ABI), shipped inside this package for win-x64, win-arm64,
-linux-x64, linux-arm64, osx-x64 and osx-arm64 (`runtimes/<rid>/native/`). `UniversalOffice.Xlsx`,
+The engine is a native library (the Rust core over a C ABI) for win-x64, win-arm64, linux-x64, linux-musl-x64
+(Alpine), linux-arm64, osx-x64 and osx-arm64, in the package `UniversalOffice.Native` (a dependency at the same
+exact version, installed with this one: `runtimes/<rid>/native/`). `UniversalOffice.Xlsx`,
 `UniversalOffice.Pptx` and `UniversalOffice.Converter` use the same library through this package.
 
 ## Install
@@ -73,4 +74,4 @@ provider types are gone, and `UniversalOffice.Core` has no successor. The full l
 ## License
 
 MIT. The native library carries third-party Rust code and the hyph-utf8 hyphenation patterns; their notices are in
-`licenses/rust/` inside the package.
+`licenses/rust/` inside the `UniversalOffice.Native` package.

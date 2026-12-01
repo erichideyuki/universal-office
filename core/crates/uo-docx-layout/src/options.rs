@@ -251,10 +251,10 @@ pub struct LayoutOptions {
     /// bookmark (the start paragraph's text, page 1, the cached result); the default `false` writes Word's error texts
     /// (bold) and a multi-paragraph range as Word does. Only the strict parity replays set it.
     pub ts_ref_bookmarks: bool,
-    /// Wave 7c (W, item 5), given its meaning by the WordCraft study (fields, D1): `true` = the frozen TS's English
-    /// patterns (hyph-utf8 `en-us`); the default `false` takes `en-us-word` for English when it is loaded (DesignCraft's
-    /// CC0 patterns + the Moby Hyphenator II exceptions: 95.80 % of Word's paragraphs on `hyphword1k` against 88.27 %).
-    /// pt and es are unchanged. The strict replays set it.
+    /// Wave 7c (W, item 5), given its meaning by the WordCraft study (fields, D1) and W14: `true` = the frozen TS's
+    /// patterns (hyph-utf8 `en-us`, `pt`, `es`); the default `false` takes Word's data for those languages when it is
+    /// loaded — `en-us-word`, `pt-word`, `es-word`, Liang patterns learned from the break points Microsoft Word uses
+    /// (record uo-docx-layout.md "Hyphenation equal to Word (as built)"). The strict replays set it.
     pub ts_hyphenation_patterns: bool,
     /// Wave 7c (W, item 6; F2's f7a__7__0): `true` = the frozen TS's keepLines rule (engine.ts:1860: a keep-together
     /// paragraph moves only when it fits a whole page); the default `false` follows Word, which moves it to the next

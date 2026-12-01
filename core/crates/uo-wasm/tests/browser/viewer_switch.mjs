@@ -4,7 +4,7 @@
 //
 //   [UO_TS_ROOT=<frozen checkout, default clickcompliance-docx>] [UO_CHROMIUM=<chrome-headless-shell.exe>]
 //   [UO_WASM_PATH=<.wasm: count,write build>] [UO_DOC_WASM=<.wasm: the write-doc build, uo-doc.wasm>]
-//   [UO_SW_STRIDE=1] [UO_SW_SOAK=200] node crates/uo-wasm/tests/browser/viewer_switch.mjs [--mode parity|memory|all|phase0|speed|faults|guard]
+//   [UO_SW_STRIDE=1] [UO_SW_SOAK=200] node crates/uo-wasm/tests/browser/viewer_switch.mjs [--mode parity|memory|all|phase0|speed|faults|guard|release]
 //
 // Wave B (W1 + W2): the TS side is the FROZEN viewer (`UO_TS_ROOT`, support/viewer-frozen.mjs: the frozen
 // `<universal-document-viewer>` as `universal-document-viewer-ts` with the frozen packages, and the frozen `renderPdf` /
@@ -25,8 +25,13 @@
 // fixtures. Phase 0 proves that a viewer without `engine="rust"` requests neither the .wasm nor the engine's chunk and that the
 // entry's static closure holds none of the engine's code. The parity phase compares, per fixture: page count and sizes, headings,
 // comments, link boxes, the text layer (innerHTML), find hits, canvas pixels at two scales (byte for byte, tolerance 0) and the
-// uncompressed PDF of the print layout. The memory phase opens and closes documents with `engine="rust"` and checks that the
-// module's live bytes return to a flat line and no handle stays alive. `--mode speed` (not part of `all`) times the open: per-stage
+// uncompressed PDF of the print layout. The memory phase opens and closes documents with `engine="rust"` and checks that every
+// close releases the module (gate W3: no viewer holds a document) and that the live bytes and the buffer while a document is open
+// are a flat line per document (each open is a fresh instance). `--mode release` (not part of `all`, gate W3) measures the release:
+// the page's memory (`measureUserAgentSpecificMemory`, the page is cross-origin isolated in this mode) after closing a generated
+// 500-page document with the module released and with it kept (pinned: the behaviour before W3), and the cost of the next open
+// (a fresh instance from the cached compiled module and the fonts pushed again) against an open while another viewer keeps the
+// module alive. `--mode speed` (not part of `all`) times the open: per-stage
 // breakdown of both engines in three scenarios (S0 cold first load; S1 a new element per document; S2 one element for all documents),
 // interleaved TS/Rust per document, UO_SW_ROUNDS (3) rounds of the corpus, UO_SW_SCENARIOS (S0,S1,S2). Instrumentation wraps prototypes
 // in the page driver only; nothing in shipped code. `--mode faults` (not part of `all`; needs the count build: `uo_test_trap`) forces a
@@ -40,7 +45,7 @@ import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, rmSync, appendFileSync } from 'node:fs';
 import { join, dirname, resolve, extname, basename } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fixtureDocs, relDoc, NOW } from '../support/paint-common.mjs';
 import { FROZEN_ROOT, buildFrozenViewer } from './support/viewer-frozen.mjs';
 import { guardAliases, engineModulesOf } from './support/write-guard.mjs';
@@ -161,6 +166,15 @@ const docFiles = HAVE_DOC ? readdirSync(DOC_DIR).filter((f) => f.endsWith('.doc'
 const pluginDoc = join(outDir, 'plugin-sample.docx');
 writeFileSync(pluginDoc, pluginSampleDocx());
 const extraByName = new Map([...docFiles.map((p, i) => [`x${i}.doc`, p]), ['xplugin.docx', pluginDoc]]);
+// gate W3 (`--mode release`): the 500-page document of the memory records (gen_docs seed 14, 3,100 paragraphs), generated when absent
+if (MODE === 'release') {
+  const pages500 = join(outDir, 'pages500.docx');
+  if (!existsSync(pages500)) {
+    const { buildDocx, loadFflate } = await import(pathToFileURL(join(core, 'tools/bench/memory/gen_docs.mjs')).href);
+    writeFileSync(pages500, buildDocx({ fflate: await loadFflate(root), seed: 14, paragraphs: 3100 }));
+  }
+  extraByName.set('pages500.docx', pages500);
+}
 for (const [n, p] of extraByName) docsByName.set(n, p);
 /** The plugin document (the viewer's plugins test sample): external links, an internal link to a bookmark on page 2, a plugin
  *  inline (`wordnext:inline:acme.mark:{"id":7}`), as a .docx of stored entries. */
@@ -214,6 +228,8 @@ const MIME = { '.js': 'text/javascript', '.wasm': 'application/wasm', '.ttf': 'f
 const server = createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   requests.push(url);
+  // gate W3: `measureUserAgentSpecificMemory` needs a cross-origin isolated page (every resource is same-origin)
+  if (MODE === 'release') { res.setHeader('Cross-Origin-Opener-Policy', 'same-origin'); res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp'); }
   const send = (file) => res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
   if (SERVE) {
     const q = new URL(req.url, 'http://x').searchParams;
@@ -671,20 +687,74 @@ const driverFn = () => {
     },
     async soak(names, count) {
       const engine = await engineModuleFn();
-      let mod = null; // the memoized module: available once the first viewer loaded it (the default source is the viewer's own)
       const series = [];
       for (let k = 0; k < count; k++) {
         window.__soakK = k;
         const el = make('rust');
         await el.loadDocx(await fetchDoc(names[k % names.length]));
-        mod ??= await engine.loadViewerModule();
+        // the page's module, loaded by the viewer (the default source is the viewer's own)
+        const mod = await engine.loadViewerModule();
         const pages = el.getPageCount();
         const during = mod.stats();
         el.remove();
+        // gate W3: no viewer holds a document any more, so the module is released (a fresh instance for the next open)
         const s = mod.stats();
-        series.push({ k, pages, buffer: s.buffer, live: s.live, handles: s.handles, pageEnvs: s.pageEnvs, duringHandles: during.handles });
+        series.push({ k, pages, buffer: during.buffer, live: during.live, handles: s.handles, pageEnvs: during.pageEnvs, duringHandles: during.handles, released: mod.dead && !engine.viewerModuleLoaded() });
       }
       return series;
+    },
+    /** gate W3: opens `big` in a viewer and closes it; `pin` keeps the module as before W3 (as an editor does). The memory object is
+     *  kept behind a WeakRef (`w3Probe`: collected = returned). */
+    async w3Open(big, pin) {
+      const engine = await engineModuleFn();
+      const bytes = await fetchDoc(big);
+      const el = make('repo');
+      const t0 = performance.now();
+      await el.loadDocx(bytes);
+      await settle(el);
+      const ms = performance.now() - t0;
+      const mod = await engine.loadViewerModule();
+      if (pin) { mod.pin(); window.__w3pinned = mod; }
+      const s = mod.stats();
+      window.__w3mem = new WeakRef(mod.exports.memory);
+      const pages = el.getPageCount();
+      el.remove();
+      return { pages, ms, buffer: s.buffer, handles: s.handles, pageEnvs: s.pageEnvs, released: mod.dead, loaded: engine.viewerModuleLoaded() };
+    },
+    w3Probe() {
+      const m = window.__w3mem?.deref();
+      return { alive: m !== undefined, buffer: m ? m.buffer.byteLength : 0 };
+    },
+    async w3Uas() {
+      if (!self.crossOriginIsolated || typeof performance.measureUserAgentSpecificMemory !== 'function') return null;
+      // the harness's fixed clock replaces `performance` (Playwright's clock): the method may answer nothing there
+      const r = performance.measureUserAgentSpecificMemory();
+      if (!r || typeof r.then !== 'function') return null;
+      const m = await r.catch(() => null);
+      return m?.bytes ?? null;
+    },
+    /** gate W3: `reps` opens of `small`, each in a new viewer removed afterwards; `warm`: another viewer keeps a document open (the
+     *  module is never released), else each open follows a release (a fresh instance, the fonts pushed again). Milliseconds of
+     *  `loadDocx` (to the first layout installed) and of the settled layout; the asset bytes the page fetched are counted apart. */
+    async w3Time(small, reps, warm) {
+      const engine = await engineModuleFn();
+      const bytes = await fetchDoc(small);
+      let holder = null;
+      if (warm) { holder = make('repo'); await holder.loadDocx(bytes); await settle(holder); }
+      const rows = [];
+      for (let i = 0; i < reps; i++) {
+        const el = make('repo');
+        const t0 = performance.now();
+        await el.loadDocx(bytes);
+        const load = performance.now() - t0;
+        await settle(el);
+        const settled = performance.now() - t0;
+        const mod = await engine.loadViewerModule();
+        el.remove();
+        rows.push({ load, settled, released: mod.dead });
+      }
+      holder?.remove();
+      return rows;
     },
   };
 };
@@ -1027,6 +1097,15 @@ const WC = {
       'f2-3-1': [['textLayer'], [0]],
       'f2-3-3': [['textLayer'], [0]],
     },
+    // W14 (record uo-docx-layout.md "Hyphenation equal to Word (as built)"): Word's hyphenation — the Word-measured patterns
+    // (`en-us-word`, `pt-word`, `es-word`) and Word's line-end rules — behind the same switch (`ts_hyphenation_patterns`, bit 16).
+    // Attributed by this harness: the run with UO_SW_TS_WC=d1 has none of these (and no other failure); the pages the native
+    // attribution names on f2-3-1 (0), f7a__7__2/3/4/13 are covered by the declarations above already (their pdf too).
+    'Word manda sobre o TS (W14, Word\'s hyphenation: Word-measured patterns and line-end rules)': {
+      'f2-3-2': [['textLayer'], [0]],
+      'f2-3-3': [['textLayer', 'find'], [1]],
+      f7a__7__1: [['textLayer', 'pixels'], [6, 11]],
+    },
   },
 };
 // a document another declaration already covers keeps it: the facets and the scoped pages are joined (a facet the earlier
@@ -1232,18 +1311,81 @@ if (MODE === 'memory' || MODE === 'all') {
   }, 15000);
   const series = await api.evaluate((a, [ns, k]) => a.soak(ns, k), [cycle, SOAK]);
   clearInterval(poll);
-  const warm = cycle.length; // the first cycle warms the env tables, the hyphenation, the font caches
+  const warm = cycle.length; // the first cycle warms the browser's caches (the compiled module, the fetched fonts)
   console.log(`memory: ${series.length} open/close cycles of ${cycle.length} documents with engine="rust" in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-  for (const s of series) if (s.k % 20 === 0 || s.k === series.length - 1) console.log(`  #${String(s.k).padStart(3)}  pages ${String(s.pages).padStart(2)}  live ${s.live}  buffer ${s.buffer}  handles after close ${s.handles} (while open ${s.duringHandles}), page envs ${s.pageEnvs}`);
+  for (const s of series) if (s.k % 20 === 0 || s.k === series.length - 1) console.log(`  #${String(s.k).padStart(3)}  pages ${String(s.pages).padStart(2)}  live while open ${s.live}  buffer while open ${s.buffer}  handles after close ${s.handles} (while open ${s.duringHandles}), page envs while open ${s.pageEnvs}, released ${s.released}`);
   if (series.some((s) => s.handles !== 0)) fail(`handles left alive after close: ${series.filter((s) => s.handles !== 0).length} samples`);
-  const after0 = series.slice(warm);
-  if (after0.some((s) => s.pageEnvs !== 1)) fail(`page envs after warm-up: ${[...new Set(after0.map((s) => s.pageEnvs))].join(', ')} (expected 1)`);
+  // gate W3: every close releases the module (no viewer holds a document), and the next open makes one page environment
+  if (series.some((s) => !s.released)) fail(`the module was not released after close: ${series.filter((s) => !s.released).length} samples`);
+  if (series.some((s) => s.pageEnvs !== 1)) fail(`page envs while open: ${[...new Set(series.map((s) => s.pageEnvs))].join(', ')} (expected 1)`);
   if (series.some((s) => s.live === null)) fail('the module has no uo_memory_live_bytes export: build with --features count,write');
+  // a fresh instance per open: the live bytes and the buffer of the same document are a flat line after warm-up
   const after = series.slice(warm);
+  let drift = 0;
+  for (let d = 0; d < cycle.length; d++) {
+    const same = after.filter((s) => s.k % cycle.length === d);
+    if (new Set(same.map((s) => s.live)).size > 1 || new Set(same.map((s) => s.buffer)).size > 1) drift++;
+  }
   const liveSet = new Set(after.map((s) => s.live)), bufSet = new Set(after.map((s) => s.buffer));
-  console.log(`  after warm-up (${after.length} samples): live bytes distinct values ${liveSet.size} (${[...liveSet].slice(0, 4).join(', ')}), buffer distinct ${bufSet.size} (${[...bufSet].slice(0, 4).join(', ')}), first-cycle live ${series[warm - 1]?.live}`);
-  if (liveSet.size !== 1) fail(`live bytes are not a flat line after warm-up (${liveSet.size} distinct values: ${[...liveSet].slice(0, 6).join(', ')})`);
-  if (bufSet.size !== 1) fail(`the wasm memory grew after warm-up (${[...bufSet].join(', ')})`);
+  console.log(`  after warm-up (${after.length} samples): live bytes while open, distinct per document ${drift ? 'NOT flat' : 'flat'} (${liveSet.size} values over ${cycle.length} documents), buffer while open ${[...bufSet].slice(0, 4).join(', ')}`);
+  if (drift) fail(`live bytes or buffer while open drift across cycles for ${drift} documents`);
+}
+
+// ── release (gate W3) ─────────────────────────────────────────────────────────────────────────────
+if (MODE === 'release') {
+  const REPS = Number(process.env.UO_SW_REPS ?? 7);
+  const cdp = await context.newCDPSession(page);
+  const bcdp = await browser.newBrowserCDPSession();
+  const gc = async () => { for (let i = 0; i < 3; i++) await cdp.send('HeapProfiler.collectGarbage'); await new Promise((r) => setTimeout(r, 500)); };
+  /** the private memory of the renderer processes (the OS's view: a released WebAssembly memory is unmapped), in bytes */
+  const rendererBytes = async () => {
+    const { processInfo } = await bcdp.send('SystemInfo.getProcessInfo');
+    let sum = 0;
+    for (const { id } of processInfo.filter((p) => p.type === 'renderer')) {
+      if (process.platform === 'win32') {
+        const out = (await import('node:child_process')).execFileSync('tasklist', ['/FI', `PID eq ${id}`, '/FO', 'CSV', '/NH'], { encoding: 'utf8' });
+        const kb = /"([\d.,\s]+) K"/.exec(out);
+        if (kb) sum += Number(kb[1].replace(/[^\d]/g, '')) * 1024;
+      } else {
+        const st = readFileSync(`/proc/${id}/status`, 'utf8');
+        const kb = /VmRSS:\s+(\d+)/.exec(st);
+        if (kb) sum += Number(kb[1]) * 1024;
+      }
+    }
+    return sum;
+  };
+  /** after a GC: the page's memory (`measureUserAgentSpecificMemory`, null where the browser has none), the V8 heap with its
+   *  ArrayBuffer backing stores (CDP `Runtime.getHeapUsage`) and the renderer processes' working set */
+  const uas = async () => {
+    await gc();
+    const h = await cdp.send('Runtime.getHeapUsage');
+    return { page: await api.evaluate((a) => a.w3Uas()), heap: h.usedSize + (h.backingStorageSize ?? 0), renderer: await rendererBytes() };
+  };
+  const mib = (n) => (n === null || n === undefined ? 'n/a' : typeof n === 'object' ? `page ${mib(n.page)}, V8 heap + backing stores ${mib(n.heap)}, renderer working set ${mib(n.renderer)}` : `${(n / 1048576).toFixed(1)} MiB`);
+  const med = (xs) => { const v = [...xs].sort((a, b) => a - b); return v.length ? v[(v.length - 1) >> 1] : NaN; };
+  const small = names[0];
+  // the cost of the next open: a released module each time against a module kept by another viewer (warm-up run first)
+  await api.evaluate((a, [n]) => a.w3Time(n, 2, false), [small]);
+  const cold = await api.evaluate((a, [n, r]) => a.w3Time(n, r, false), [small, REPS]);
+  const warmRows = await api.evaluate((a, [n, r]) => a.w3Time(n, r, true), [small, REPS]);
+  if (cold.some((r) => !r.released)) fail('release: a close did not release the module');
+  if (warmRows.some((r) => r.released)) fail('release: a module another viewer still used was released');
+  console.log(`release: next open of ${label(small)} (${REPS} runs, median): after a release loadDocx ${med(cold.map((r) => r.load)).toFixed(1)} ms, settled ${med(cold.map((r) => r.settled)).toFixed(1)} ms; module kept by another viewer loadDocx ${med(warmRows.map((r) => r.load)).toFixed(1)} ms, settled ${med(warmRows.map((r) => r.settled)).toFixed(1)} ms`);
+  const fontRequests = [...pageRequests].filter((u) => /\/fonts\//.test(u)).length;
+  console.log(`release: font requests of the page so far ${fontRequests} (fetched once per page: a fresh instance is given the cached bytes)`);
+  // the memory after closing the 500-page document: released, then kept (pinned, the behaviour before W3)
+  const base = await uas();
+  const open = await api.evaluate((a) => a.w3Open('pages500.docx', false));
+  const afterRelease = await uas();
+  const probe = await api.evaluate((a) => a.w3Probe());
+  console.log(`release: pages500.docx ${open.pages} pages, laid out in ${(open.ms / 1000).toFixed(1)} s, wasm buffer while open ${mib(open.buffer)}; after close: released ${open.released}, the memory object ${probe.alive ? `still reachable (${mib(probe.buffer)})` : 'collected'}; page memory before ${mib(base)}, after close ${mib(afterRelease)}`);
+  if (!open.released) fail('release: closing the last document did not release the module');
+  if (probe.alive) fail('release: the released module\'s memory is still reachable after GC');
+  const pinned = await api.evaluate((a) => a.w3Open('pages500.docx', true));
+  const afterPinned = await uas();
+  const probe2 = await api.evaluate((a) => a.w3Probe());
+  console.log(`release: the same with the module kept (pinned, as before W3): released ${pinned.released}, memory object ${probe2.alive ? `reachable (${mib(probe2.buffer)})` : 'collected'}; page memory after close ${mib(afterPinned)}`);
+  if (pinned.released) fail('release: a pinned module was released');
 }
 
 await browser.close();

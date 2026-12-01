@@ -1671,6 +1671,8 @@ export async function startRustEditor(el: HTMLElement, source: () => LoadWriteOp
     throw new Error('<universal-write>: the engine module of this page has no session exports (load the editor build, uo-write-editor.wasm, before any viewer)');
   }
   lastModule = mod;
+  // gate W3: an editor's session is not counted in the module's handles: the module it binds is never released under it
+  mod.pin();
   // wave 7 (F1, fix round 2): one session binding per module, not per element. The binding owns the FinalizationRegistry
   // of its sessions and shell engines; a binding dropped with its editor took the registry along, so a session dropped
   // with an element (a parked .odt never re-attached) was never freed (measured: +33,730 live bytes per dropped element)

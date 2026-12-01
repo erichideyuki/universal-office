@@ -25,6 +25,17 @@ pub struct SlidesRules {
     /// Run links as the TS reads them: http(s) runs of shapes only (PowerPoint also links table-cell runs and run-level slide
     /// and show jumps; the emission marks them, `RunLink`).
     pub ts_links: bool,
+    /// A latin family the host does not have (neither the family nor its metric-compatible substitute) drawn as the TS did:
+    /// in the host's default face (Liberation Sans). PowerPoint draws it in **Calibri** (measured on the oracle: missing
+    /// "Bellota Text" and "Archivo" come out with Calibri's metrics, even under an Aptos theme), so the default asks the
+    /// host for Calibri — installed, else its metric-compatible substitute Carlito (gate P10, 2026-12-01). Read by the PDF
+    /// and its measurer (`uo_pptx::pdf`); the browser viewer resolves the same rule in its font stack
+    /// (`MISSING_FONT_FALLBACKS`).
+    pub ts_unknown_latin: bool,
+    /// The editor's undo history as the TS kept it: 100 steps. PowerPoint keeps 20 by default (its "Maximum number of
+    /// undos" option, registry value `Number of Undos`, 3-150; gate P1, 2026-12-01), which the editor session follows
+    /// (`uo_pptx::edit::Editor::set_undo_levels`). Read by the editor session only.
+    pub ts_undo_levels: bool,
     /// The chart engine's switches.
     pub charts: ChartRules,
 }
@@ -40,6 +51,8 @@ impl SlidesRules {
             ts_date_locale: true,
             ts_warp: true,
             ts_links: true,
+            ts_unknown_latin: true,
+            ts_undo_levels: true,
             charts: ChartRules::ts_strict(),
         }
     }

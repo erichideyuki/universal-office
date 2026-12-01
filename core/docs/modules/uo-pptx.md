@@ -365,7 +365,7 @@ Corpus (C0): seeded generated decks (plan §4.3 deck generator) + `slides/sample
 | *(new)* `SlideCache` | `Deck` | 16 slides, LRU (viewer neighbours) |
 | *(new)* display lists per (slide, scale, origin) | deck view | 4 lists |
 | *(new)* `ChartModel` cache (was `PaintResources.charts`, unbounded) | deck view | 32 models |
-| `EditHistory` | `Editor` | 100 steps (TS) + byte cap 64 MiB wasm32 / 256 MiB native |
+| `EditHistory` | `Editor` | 20 steps (PowerPoint's default, settable 3-150; the TS's 100 under `ts_undo_levels`, gate P1) + byte cap 64 MiB (`Limits::max_history_bytes`, wasm32 and native) |
 
 **M1**: `Deck::open` (ok and each error), `slide`, `slide_notes`, `save`, `emit_slide` (both phases),
 `evaluate_slots`, every `SlideShow` transition, every editor op + undo/redo; live bytes back to the start
@@ -1212,3 +1212,39 @@ INDEX in the slide model, inherited decorations counted and never matched; `find
 (`readProperties`). The slide's editing fields are read from `slide_model(i)` by `uo-wasm/src/slides_edit/read.rs`. Parity against the
 frozen TS (`deck-edit.ts` bundled from `ts-ref-092`, `readSlide` of its dist): `uo-wasm/tests/slides_edit_reads.test.mjs`, 273 decks
 opened + the same 273 after six edits, 2,359 slides, 14,367 shapes, 2,730 finds, 2,090 layouts, 0 differences.
+
+## P1 — the undo history follows PowerPoint (gate 2026-12-01, Opus 5.5)
+
+The maintainer's answer to P1: "decide by PowerPoint's behaviour (measure)". Before: 100 steps (the TS's `history.ts`) and the
+64 MiB byte cap of M5 (on wasm32 AND native: `Limits::max_history_bytes` has one default; the gate sheet's "256 MiB native" was the
+XML cache's number).
+
+**PowerPoint 365 (16.0.20625), what was measured and what could not be:**
+
+| Fact | Source |
+|---|---|
+| The option is "Maximum number of undos" (File > Options > Advanced > Editing options), stored as the DWORD `Number of Undos` in `HKCU\Software\Microsoft\Office.0\PowerPoint\Options` | measured: the value name sits in `PPCORE.DLL`'s table of `Options` values (next to `WordSelection`, `SmartCutPaste`, `DragAndDrop`); absent on this machine = the default |
+| Default 20, minimum 3, maximum 150 | the policy template (`L_Maximumnumberofundos`: default 20, min 3, max 150); third-party guides agree on 20 and 150 |
+| No memory cap is documented (only "more undos need more memory") | documentation |
+| Undo is kept across Save and cleared when the presentation closes | Microsoft Q&A (MVP answers); not measured |
+| A COM-driven presentation has no undo stack without a window | measured (`tests/oracle_ppt/undo-probe.ps1`): `Presentations.Add(0)` + 30 OM edits with `StartNewUndoEntry`: `CommandBars.GetEnabledMso("Undo")` = False, `ExecuteMso("Undo")` = E_FAIL |
+
+The undo count itself, the behaviour after Save and which user actions make one step need a document WINDOW (`ExecuteMso` works on
+the active window only); per the frontier's rule (no visible Office window, no focus stealing) they were not measured — the rows
+above marked "documentation" stand in for them.
+
+**As built:** `EditHistory` keeps `POWERPOINT_UNDO_LEVELS` = 20 steps by default; `Editor::set_undo_levels(n)` sets PowerPoint's
+option, clamped to 3-150 (`POWERPOINT_UNDO_LEVELS_RANGE`); lowering it drops the oldest undo steps at once (with everything undone,
+the farthest redo steps, so undo/redo keep walking adjacent states; `EditHistory::set_limit`). The byte cap stays as the M5 memory
+guard (64 MiB, the newest step always kept) — a deviation from PowerPoint, which has none documented. Undo survives
+`mark_clean` (the save), one step per command, none for a command that changes nothing (unchanged). The TS's 100 steps stay behind
+the new `SlidesRules::ts_undo_levels` (on in `ts_strict()`; read at every step, because the parity replays set the rules after the
+session opens). Bindings: wasm `uo_slides_editor_set_undo_levels(ed, deck, n)` (an `EditResult`, the history flags may change) and
+`uo_slides_editor_undo_levels(ed)`; JS `SlidesEditor.setUndoLevels/undoLevels`, `SlidesEditSession.setUndoLevels/undoLevels`;
+the element's `undoLevels` property (20 by default, clamped 3-150, kept across presentations, set on every new session and journaled
+for the trap recovery: `EditJournal.baseLevels` + `{ k: 'levels' }` entries).
+
+**Tests:** `tests/edit_undo_levels.rs` (7: default 20 of 30 commands, clamping, lowering, redo adjacency, `ts_strict` 100, undo after
+save, `set_limit` bookkeeping); `edit_replay`, `edit_units`, `edit_memory`, `edit_nopanic` unchanged and green (the TS captures run
+under `ts_strict`); `uo-wasm` `slides_edit_native` 6/6; `slides_edit_api.test.mjs` 7/7 (M5 keeps 100 under `tsStrict`, new P1 test:
+20 by default, 3/150 clamps, lowering to 5 leaves 5); `edit-journal.test.ts` 7/7 (levels replayed first, then in order).

@@ -36,11 +36,16 @@
 // UO_WS_FAMILIES (default d2a,f1,f2,f3,f5,f6,f7,f8,f9,f10; f4 is not replayed in wasm yet), UO_WS_STRIDE (every n-th document, default 1), UO_WS_DOCS (at most).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Rng, readCapture } from '../../uo-testkit/js/testkit.mjs';
 import * as codec from '../js/gen/session.ts';
 import { loadModule, repo } from './session_support.mjs';
+import { frozenPath } from '../../../../tools/lib/frozen-ts.mjs';
+
+// a captured document: in this repository, or (since the rust-only plan's Step 3 deleted the TS packages and their oracle
+// documents, e.g. write/packages/docx-layout/test/oracle) at the same path in the frozen TS checkout (UO_TS_ROOT)
+const docBytes = (rel) => readFileSync(existsSync(join(repo, rel)) ? join(repo, rel) : frozenPath(rel));
 
 const { has, names: exportsOf, w, uo, ss } = await loadModule();
 const skip = has && exportsOf.includes('uo_session_test_next') ? false : 'this build has no session self-test (--features session-selftest)';
@@ -247,7 +252,7 @@ function replayF8() {
     if (g0('g') !== group) { group = g0('g'); w.uo_session_test_f8_group(); inGroup = 0; } else inGroup++;
     const ext = g0('x') !== undefined;
     const syn = g0('doc') !== undefined;
-    const bytes = syn ? new Uint8Array(Buffer.from(g0('doc'), 'base64')) : readFileSync(join(repo, rel));
+    const bytes = syn ? new Uint8Array(Buffer.from(g0('doc'), 'base64')) : docBytes(rel);
     const freshCounters = inGroup === 0 && !syn;
     // the page's random state before the load when the load drew from it (`rs0`), else after it
     const seed = Number(g0('rs0') ?? g0('rs'));
@@ -358,7 +363,7 @@ function replayF7() {
     if (di++ % STRIDE !== 0 || counts.docs >= MAXDOCS) continue;
     const rel = k0.slice(0, -2);
     w.uo_session_test_f7_reset();
-    const s = openProduction('f7', readFileSync(join(repo, rel)));
+    const s = openProduction('f7', docBytes(rel));
     for (let j = 0; j <= steps; j++) {
       const key = `${rel}#${j}`;
       const rec = cap.records.get(key);
@@ -440,7 +445,7 @@ function replayFamily(family) {
   for (const k0 of keys0) {
     if (di++ % STRIDE !== 0 || counts.docs >= MAXDOCS) continue;
     const rel = k0.slice(0, -2);
-    const s = openProduction(family, readFileSync(join(repo, rel)));
+    const s = openProduction(family, docBytes(rel));
     const rec0 = cap.records.get(k0);
     if (family === 'f10') f10Setup(s, Number(rec0.get('i-seed').replace(/\r$/, '')));
     // wave 7c (S): the F5 and F10 captures save after an undone style edit or note options set back to the loaded ones; the

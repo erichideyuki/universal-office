@@ -92,6 +92,10 @@ export function bindSlidesEditor(w, uo) {
       const v = (b) => (b === undefined ? -1 : b ? 1 : 0);
       return this.#result(w.uo_slides_editor_set_font_embedding(this.#live(), this.#deck, v(s.embed), v(s.subset)), 'set_font_embedding');
     }
+    /** PowerPoint's "Maximum number of undos" (clamped to 3-150; default 20): an `EditResult` with the history flags */
+    setUndoLevels(n) { return this.#result(w.uo_slides_editor_set_undo_levels(this.#live(), this.#deck, Math.max(0, Math.min(0xffffffff, Math.trunc(Number(n) || 0))) >>> 0), 'set_undo_levels'); }
+    /** the "Maximum number of undos" in force */
+    undoLevels() { return w.uo_slides_editor_undo_levels(this.#live()); }
     setRandomSeed(seed) { w.uo_slides_editor_set_random_seed(this.#live(), seed >>> 0); }
     setTextLang(lang) { w.uo_slides_editor_set_text_lang(this.#live(), ...text(lang)); }
     /** false: the answers name the changed parts without their bytes (an empty `bytes`; absent = removed) */

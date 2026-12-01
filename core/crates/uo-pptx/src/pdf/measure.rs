@@ -27,6 +27,14 @@ pub trait FontSource {
     /// font at all (the text is not drawn and measures as nothing).
     fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>>;
 
+    /// The face of `family` itself or of its metric-compatible substitute, `None` when the source would answer with its
+    /// default face (the family is unknown to it). PowerPoint's rule for an unknown latin family (gate P10,
+    /// `SlidesRules::ts_unknown_latin`) asks this first and falls to [`UNKNOWN_LATIN_FAMILY`]. By default [`Self::face`]
+    /// (a source that cannot tell keeps its own answer).
+    fn face_known(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+        self.face(family, bold, italic)
+    }
+
     /// A face with a glyph for `cp` when the run's face (`primary`) has none: by default the chain of the Write PDF
     /// ([`fallback_chain`]: the families Word falls back to, each through this source's own substitution). `None` =
     /// the character keeps the `.notdef` advance and is counted as `glyph:missing`.
@@ -88,17 +96,37 @@ pub fn powerpoint_chain<S: FontSource + ?Sized>(
     None
 }
 
+/// The family PowerPoint draws an unknown latin family in (gate P10): Calibri, through the host's own substitution — the
+/// installed Calibri, else its metric-compatible substitute Carlito (`uo_fonts::metric_substitute`).
+pub const UNKNOWN_LATIN_FAMILY: &str = "Calibri";
+
 /// The host's [`FontSource`] under the deck's fallback rule (`SlidesRules::ts_fallback_fonts`): the family names of the
 /// list may carry the run's fallback context (`uo_dml_render::text::split_face`), split off here before the host sees
-/// them; a character the face lacks goes to the TS chain or to PowerPoint's.
+/// them; a character the face lacks goes to the TS chain or to PowerPoint's. With `unknown_latin` (a deck whose rules
+/// say `!ts_unknown_latin`), a family the host does not know ([`FontSource::face_known`]) is drawn in
+/// [`UNKNOWN_LATIN_FAMILY`] before the host's default face.
 pub(crate) struct PdfFonts<'a> {
     pub inner: &'a dyn FontSource,
     pub ts: bool,
+    pub unknown_latin: bool,
 }
 
 impl FontSource for PdfFonts<'_> {
     fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
-        self.inner.face(split_face(family).0, bold, italic)
+        let family = split_face(family).0;
+        if self.unknown_latin {
+            if let Some(f) = self.inner.face_known(family, bold, italic) {
+                return Some(f);
+            }
+            if let Some(f) = self.inner.face_known(UNKNOWN_LATIN_FAMILY, bold, italic) {
+                return Some(f);
+            }
+        }
+        self.inner.face(family, bold, italic)
+    }
+
+    fn face_known(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+        self.inner.face_known(split_face(family).0, bold, italic)
     }
 
     fn fallback(&self, cp: u32, bold: bool, italic: bool, primary: &Face) -> Option<Arc<Face>> {
@@ -243,15 +271,15 @@ fn lower(s: &str) -> String {
 
 impl FontSource for FaceSet {
     fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+        self.face_known(family, bold, italic).or_else(|| self.fallback.as_deref().and_then(|fb| self.exact(fb, bold, italic)))
+    }
+
+    fn face_known(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
         if let Some(f) = self.exact(family, bold, italic) {
             return Some(f);
         }
-        if let Some(sub) = uo_fonts::metric_substitute(&lower(family))
-            && let Some(f) = self.exact(sub, bold, italic)
-        {
-            return Some(f);
-        }
-        self.fallback.as_deref().and_then(|fb| self.exact(fb, bold, italic))
+        let sub = uo_fonts::metric_substitute(&lower(family))?;
+        self.exact(sub, bold, italic)
     }
 
     fn fallback(&self, cp: u32, bold: bool, italic: bool, primary: &Face) -> Option<Arc<Face>> {
@@ -450,7 +478,11 @@ pub fn fill_measures(deck: &Deck, fonts: &dyn FontSource, table: &mut MeasureTab
         fonts,
         table,
         reqs,
-        &MeasureRules { ts_fallback_fonts: rules.ts_fallback_fonts, ts_first_baseline: rules.ts_first_baseline },
+        &MeasureRules {
+            ts_fallback_fonts: rules.ts_fallback_fonts,
+            ts_first_baseline: rules.ts_first_baseline,
+            unknown_latin: !rules.ts_unknown_latin,
+        },
         &src,
     );
 }
@@ -462,6 +494,10 @@ pub struct MeasureRules {
     pub ts_fallback_fonts: bool,
     /// The hhea font box of the first-line baseline (the TS) instead of PowerPoint's OS/2 line box.
     pub ts_first_baseline: bool,
+    /// PowerPoint's face for an unknown latin family, [`UNKNOWN_LATIN_FAMILY`] (gate P10; a deck's
+    /// `!SlidesRules::ts_unknown_latin`). Off by default: a host without a deck (the Sheet print's drawings) keeps its own
+    /// default face.
+    pub unknown_latin: bool,
 }
 
 /// [`fill_measures`] without a deck: the media sizes come from `media` (the Sheet print's drawings, whose package is not a
@@ -474,7 +510,7 @@ pub fn fill_measures_with(
     media_src: &dyn PartSource,
 ) {
     // the fallback rule and the context-carrying family names (a no-op over a source already wrapped)
-    let policy = PdfFonts { inner: fonts, ts: rules.ts_fallback_fonts };
+    let policy = PdfFonts { inner: fonts, ts: rules.ts_fallback_fonts, unknown_latin: rules.unknown_latin };
     let fonts: &dyn FontSource = &policy;
     // the font box of the first-line baseline: PowerPoint's OS/2 line box, or the hhea metrics the TS measured
     let ppt_box = !rules.ts_first_baseline;

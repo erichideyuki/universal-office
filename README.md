@@ -134,8 +134,8 @@ byte[] pdf = DocxLayoutPipeline.ToPdf(File.ReadAllBytes("report.docx"), Substitu
     new LayoutOptions { HyphenationLanguages = ["en", "pt-BR"] });
 ```
 
-The engine is a native library inside the package (Windows, Linux and macOS,
-x64 and arm64). `SubstituteFontProvider.Shared` uses the fonts embedded in the
+The engine is a native library that comes with the package (`UniversalOffice.Native`:
+Windows, Linux — glibc and Alpine's musl — and macOS, x64 and arm64). `SubstituteFontProvider.Shared` uses the fonts embedded in the
 document, then the installed ones, then installed metric-compatible open fonts —
 on Linux servers, install `fonts-liberation`, `fonts-crosextra-carlito` and
 `fonts-crosextra-caladea`. Workbooks and presentations: `UniversalOffice.Xlsx`
@@ -193,14 +193,16 @@ a strict Content Security Policy must allow compiling WebAssembly:
 
 | NuGet | | What it is |
 |---|---|---|
-| [`UniversalOffice.Docx`](https://www.nuget.org/packages/UniversalOffice.Docx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Docx?label=)](https://www.nuget.org/packages/UniversalOffice.Docx) | Word documents: lossless editing, sanitizing, templates, .docx/.doc to PDF, .doc to .docx, Markdown and HTML, comparison; carries the native engine of every runtime |
+| [`UniversalOffice.Docx`](https://www.nuget.org/packages/UniversalOffice.Docx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Docx?label=)](https://www.nuget.org/packages/UniversalOffice.Docx) | Word documents: lossless editing, sanitizing, templates, .docx/.doc to PDF, .doc to .docx, Markdown and HTML, comparison |
 | [`UniversalOffice.Xlsx`](https://www.nuget.org/packages/UniversalOffice.Xlsx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Xlsx?label=)](https://www.nuget.org/packages/UniversalOffice.Xlsx) | Excel workbooks: read, edit with Excel's entry rules, recalculate, save; .xls to .xlsx; CSV, ODS, HTML, Markdown and PDF |
 | [`UniversalOffice.Pptx`](https://www.nuget.org/packages/UniversalOffice.Pptx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Pptx?label=)](https://www.nuget.org/packages/UniversalOffice.Pptx) | PowerPoint presentations: PDF, Markdown and HTML, notes, .ppt to .pptx |
 | [`UniversalOffice.Converter`](https://www.nuget.org/packages/UniversalOffice.Converter) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Converter?label=)](https://www.nuget.org/packages/UniversalOffice.Converter) | DOCX, XLSX, PPTX and PDF to HTML, PDF or Markdown in .NET |
 
-The four are C# facades over the Rust core and always share one version.
-`UniversalOffice.Core` (0.9) is discontinued: since 0.10 the engine lives in the
-native library of `UniversalOffice.Docx` (see the [changelog](CHANGELOG.md)).
+The four are C# facades over the Rust core and always share one version. The native
+engine of every runtime is the package `UniversalOffice.Native`, which each of them brings
+at the same exact version (no need to reference it). `UniversalOffice.Core` (0.9) is
+discontinued: since 0.10 the engine lives in that native library (see the
+[changelog](CHANGELOG.md)).
 
 ## Desktop app (Beta)
 

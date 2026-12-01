@@ -26,9 +26,9 @@ pub enum ReadError {
 impl std::fmt::Display for ReadError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ReadError::Xml(m) => write!(f, "XML invalido: {m}"),
-            ReadError::Missing(p) => write!(f, "Pacote sem {p}"),
-            ReadError::Limit(w) => write!(f, "limite excedido: {w}"),
+            ReadError::Xml(m) => write!(f, "invalid XML: {m}"),
+            ReadError::Missing(p) => write!(f, "package without {p}"),
+            ReadError::Limit(w) => write!(f, "limit exceeded: {w}"),
         }
     }
 }

@@ -155,7 +155,9 @@ function pageHtml(g, doc) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(g.title)} — Universal Office</title>
   <meta name="description" content="${plainLead.replace(/"/g, '&quot;')}" />
+  <link rel="icon" href="../../favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/universal-office.svg" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" />

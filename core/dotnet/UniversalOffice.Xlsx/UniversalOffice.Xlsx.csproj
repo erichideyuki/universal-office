@@ -4,8 +4,8 @@
        cells (value, display text, formula in the language and canonical, style essentials), the edits a server needs, the surgical
        save and .xls to .xlsx; the exports (XlsxExport). It replaced the C#-only port of 0.9 (its Read/Serialize/Export surface
        is mapped in the record). The native library, the SafeHandles, the error mapping and the exception types are those of
-       UniversalOffice.Docx (a dependency): the one native library per runtime travels in that package, so this one packs no
-       native files. The metadata and the version are in core/dotnet/Directory.Build.props. -->
+       UniversalOffice.Docx (a dependency); the one native library per runtime travels in UniversalOffice.Native (gate N1, a
+       dependency at the exact version), so this one packs no native files. The metadata and the version are in core/dotnet/Directory.Build.props. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>12</LangVersion>
@@ -16,12 +16,14 @@
     <AssemblyName>UniversalOffice.Xlsx</AssemblyName>
     <IsPackable>true</IsPackable>
     <PackageId>UniversalOffice.Xlsx</PackageId>
-    <Description>Excel workbooks with the UniversalOffice Rust core: open .xlsx and Excel 97-2003 .xls, read cells (values, displayed text, formulas in your language, styles), edit with the entry rules of Excel (formulas, numbers, dates), recalculate, undo and redo, and save without losing what the file holds (.xls to .xlsx too). Native library per runtime (through UniversalOffice.Docx).</Description>
+    <Description>Excel workbooks with the UniversalOffice Rust core: open .xlsx and Excel 97-2003 .xls, read cells (values, displayed text, formulas in your language, styles), edit with the entry rules of Excel (formulas, numbers, dates), recalculate, undo and redo, and save without losing what the file holds (.xls to .xlsx too). Native library per runtime (through UniversalOffice.Native).</Description>
     <PackageTags>xlsx;excel;spreadsheet;ooxml;xls;formulas;calc;sheet</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\UniversalOffice.Docx\UniversalOffice.Docx.csproj" />
+    <!-- gate N1: the native library, an explicit dependency at the exact version (it also comes through Docx) -->
+    <ProjectReference Include="..\UniversalOffice.Native\UniversalOffice.Native.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- the tests reach the raw native buffers (the byte-for-byte parity with the Rust side) -->

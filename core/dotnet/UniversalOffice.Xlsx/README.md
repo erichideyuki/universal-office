@@ -9,7 +9,8 @@ install:
   new sheets, recalculate, undo and redo; **save** without losing what the file holds; `.xls` → `.xlsx`.
 - **Export** to CSV, TSV, ODS, SpreadsheetML 2003, HTML, Markdown and PDF (as Excel prints, or the converter's grid).
 
-The native library travels in `UniversalOffice.Docx` (a dependency).
+The native library travels in `UniversalOffice.Native` (a dependency at the same exact version, as is
+`UniversalOffice.Docx`).
 
 ## Install
 

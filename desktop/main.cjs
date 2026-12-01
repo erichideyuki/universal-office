@@ -135,7 +135,7 @@ const isAppUrl = (url) => port !== 0 && typeof url === 'string' && url.startsWit
 const fromApp = (e) => isAppUrl(e.senderFrame?.url);
 function handle(channel, fn) {
   ipcMain.handle(channel, (e, ...args) => {
-    if (!fromApp(e)) throw new Error(`IPC ${channel} recusado: origem ${e.senderFrame?.url ?? '?'}`);
+    if (!fromApp(e)) throw new Error(`IPC ${channel} refused: origin ${e.senderFrame?.url ?? '?'}`);
     return fn(e, ...args);
   });
 }
@@ -151,7 +151,7 @@ const senderWin = (e) => BrowserWindow.fromWebContents(e.sender);
 /** Perfil do editor da janela que chamou; IPC de outra janela é recusado. */
 function editorOf(e) {
   const p = EDITORS[kindOfWin(senderWin(e))];
-  if (!p) throw new Error('IPC de uma janela que não é de editor');
+  if (!p) throw new Error('IPC from a window that is not an editor');
   return p;
 }
 
@@ -304,7 +304,7 @@ handle('uo:open', async (e) => {
 // Write: o outro lado de "Comparar com…". Sem MOTW: o diff é somente leitura,
 // não passa pelo Modo Protegido.
 handle('uo:open-compare', async (e, title) => {
-  if (editorOf(e).kind !== 'write') throw new Error('comparação só no Write');
+  if (editorOf(e).kind !== 'write') throw new Error('compare is only available in Write');
   const result = await dialog.showOpenDialog(senderWin(e), {
     title: title || L().compareWith,
     filters: [{ name: L().formats.docx, extensions: ['docx'] }],
@@ -448,7 +448,7 @@ const formatOfPath = (p) => {
 function toBuffer(bytes) {
   if (bytes instanceof ArrayBuffer) return Buffer.from(bytes);
   if (ArrayBuffer.isView(bytes)) return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  throw new TypeError('bytes deve ser ArrayBuffer ou Uint8Array');
+  throw new TypeError('bytes must be an ArrayBuffer or a Uint8Array');
 }
 
 /** Grava num temporário ao lado e renomeia por cima: uma falha no meio não
@@ -491,7 +491,7 @@ handle('uo:save-file', async (e, opts = {}) => {
   if (opts.path) {
     const p = resolve(String(opts.path));
     // só grava sem perguntar num arquivo que o próprio main entregou à janela
-    if (!st.known.has(pathKey(p))) throw new Error(`caminho não autorizado para esta janela: ${p}`);
+    if (!st.known.has(pathKey(p))) throw new Error(`path not authorized for this window: ${p}`);
     // .doc/.xls/.ppt aberto e salvo no formato novo: o formato mudou → pergunta onde
     if (formatOfPath(p) === fmt) target = p;
   }
@@ -545,7 +545,7 @@ handle('uo:export-pick', async (e, opts = {}) => {
   const win = senderWin(e);
   const asked = Array.isArray(opts.formats) && opts.formats.length ? opts.formats : ed.defaultExport;
   const formats = asked.map((f) => String(f).toLowerCase()).filter((f) => ed.exportFormats.includes(f));
-  if (!formats.length) throw new Error(`formato de exportação inválido: ${asked.join(', ')}`);
+  if (!formats.length) throw new Error(`invalid export format: ${asked.join(', ')}`);
   const stem = basename(String(opts.suggestedName || L().untitled[ed.kind])).replace(/\.[^.]+$/, '');
   const filePath = await pickSavePath(win, {
     title: opts.title || L().export,
@@ -562,7 +562,7 @@ handle('uo:export-write', (e, token, bytes) => {
   const win = senderWin(e);
   const st = docStateOf(win);
   const pick = st.exports.get(token);
-  if (!pick) throw new Error('exportação desconhecida ou já gravada');
+  if (!pick) throw new Error('unknown export, or already written');
   st.exports.delete(token);
   if (bytes == null) return null; // renderer desistiu (falha ao gerar)
   const buf = toBuffer(bytes);
@@ -609,7 +609,7 @@ function getPrintSession() {
 }
 handle('uo:print', async (e, opts = {}) => {
   const ed = editorOf(e);
-  if (!ed.print) throw new Error(`${ed.name}: imprime pelo PDF`);
+  if (!ed.print) throw new Error(`${ed.name}: prints through the PDF`);
   const win = senderWin(e);
   const printOpts = { printBackground: true };
   for (const k of PRINT_KEYS) if (opts[k] !== undefined) printOpts[k] = opts[k];
@@ -742,8 +742,11 @@ handle('uo:title-theme', (e, dark, bar) => {
 // ── Navegação e pop-ups ──
 // Nenhum conteúdo navega para fora da origem do app. Pop-ups por editor:
 // Write — só about:blank e a própria origem (a janela de impressão do demo);
-// Sheet e Slides — o PDF de "Imprimir" (blob: da origem) numa janela do app, e
-// links http(s)/mailto no navegador do sistema (nunca numa janela Electron).
+// Sheet e Slides — o PDF de "Imprimir" (blob: da origem) numa janela do app.
+// Nos três, links http(s)/mailto do documento (Ctrl+clique) abrem no navegador do
+// sistema, como no Word (nunca numa janela Electron); outros esquemas (file:,
+// javascript:, protocolos registrados) não abrem (gate SEC2; o Word pede
+// confirmação antes deles — ver core/docs/modules/uo-docx-d3.md §9).
 app.on('web-contents-created', (_e, contents) => {
   contents.on('will-navigate', (ev, url) => {
     const target = typeof url === 'string' ? url : ev.url;
@@ -758,7 +761,11 @@ app.on('web-contents-created', (_e, contents) => {
       if (url.startsWith(`blob:${appOrigin()}/`)) {
         return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, webPreferences: { sandbox: true, contextIsolation: true, plugins: true } } };
       }
-      if (/^(https?:|mailto:)/i.test(url)) void shell.openExternal(url);
+    }
+    if (/^(https?:|mailto:)/i.test(url)) {
+      // the smoke run logs it instead of launching the system browser
+      if (SMOKE) smokeLog('link-external', { url });
+      else void shell.openExternal(url);
     }
     smokeLog('window-open-blocked', { url });
     return { action: 'deny' };
@@ -1043,7 +1050,7 @@ async function createWelcomeWindow(kind) {
 function welcomeOf(e) {
   const win = senderWin(e);
   const kind = kindOfWin(win) === 'welcome' ? welcomeKind.get(win) : null;
-  if (!EDITORS[kind]) throw new Error('só nas boas-vindas');
+  if (!EDITORS[kind]) throw new Error('only in the welcome window');
   return { win, kind };
 }
 handle('uo:welcome-info', (e) => {
@@ -1099,7 +1106,7 @@ handle('uo:welcome-licenses', async (e) => {
 });
 handle('uo:welcome-show', async (e, other) => {
   const { win } = welcomeOf(e);
-  if (!EDITORS[other]) throw new Error(`editor desconhecido: ${other}`);
+  if (!EDITORS[other]) throw new Error(`unknown editor: ${other}`);
   await openWelcome(other);
   if (!win.isDestroyed()) win.close();
 });
@@ -1112,7 +1119,7 @@ ipcMain.on('uo:get-lang', (e) => { e.returnValue = fromApp(e) ? uiLang() : null;
 handle('uo:set-lang', (_e, lang) => setUiLang(lang));
 function setUiLang(lang) {
   const l = normalizeLang(lang);
-  if (!l) throw new Error(`idioma desconhecido: ${lang}`);
+  if (!l) throw new Error(`unknown language: ${lang}`);
   settings.lang = l;
   writeJson('settings.json', settings);
   smokeLog('language', { lang: l });

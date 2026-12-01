@@ -7,7 +7,8 @@ Office install:
 - **PDF** (one page per slide) with the Slides renderer: gradients, effects, charts, links.
 - **Markdown and HTML** of the slides' text and pictures.
 
-The native library travels in `UniversalOffice.Docx` (a dependency).
+The native library travels in `UniversalOffice.Native` (a dependency at the same exact version, as is
+`UniversalOffice.Docx`).
 
 ## Install
 

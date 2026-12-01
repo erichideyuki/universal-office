@@ -227,6 +227,10 @@ declare module '@universal-office/write-engine' {
     adopt(inner: EngineLayout, prev?: DecodedLayout | null): DecodedLayout;
     /** marks the instance dead after a trap seen outside the viewer (the session's calls) */
     kill(): void;
+    /** gate W3: keeps the instance from being released while no document is open (the editor) */
+    pin(): void;
+    /** gate W3: nothing open and no pin: the instance is dropped (its memory returned), the next load makes a fresh one; true if released */
+    releaseIfIdle(): boolean;
   }
 
   export function loadViewerModule(src?: LoadWriteOptions): Promise<ViewerModule>;

@@ -79,7 +79,7 @@ export function standaloneFace(bytes: Uint8Array, wantPostscript?: string): Uint
   for (let i = 0; i < num; i++) {
     const o = base + 12 + i * 16;
     const off = v.getUint32(o + 8), len = v.getUint32(o + 12);
-    if (off + len > bytes.length) throw new RangeError('tabela fora do arquivo');
+    if (off + len > bytes.length) throw new RangeError('table outside the file');
     recs.push({ o, off, len });
   }
   const headerLen = 12 + num * 16;

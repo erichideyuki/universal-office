@@ -329,6 +329,9 @@ pub fn replace_text_with_image(
     let mut rel_by_part: HashMap<String, (String, super::image_info::ImageInfo)> = HashMap::new();
     #[allow(clippy::cast_precision_loss)]
     let emu = EMU_PER_POINT as f32;
+    // S7: the next free `wp:docPr` id is found once and counted up (the C# walked every story again for each
+    // match; each insertion raises the maximum by one, so the ids are the same)
+    let mut doc_pr_next: Option<i32> = None;
     for (part, root) in doc.stories(true, true)? {
         for p in pt::paragraphs(doc.dom(), root) {
             let matches = ParagraphText::build(doc.dom(), p).find(text, false, true);
@@ -345,7 +348,11 @@ pub fn replace_text_with_image(
                     max_width_pt.map(|w| net::f32_to_i64_saturating(w * emu)),
                     max_height_pt.map(|h| net::f32_to_i64_saturating(h * emu)),
                 );
-                let doc_pr = pictures::next_doc_pr_id(doc)?;
+                let doc_pr = match doc_pr_next {
+                    Some(v) => v,
+                    None => pictures::next_doc_pr_id(doc)?,
+                };
+                doc_pr_next = Some(doc_pr.wrapping_add(1));
                 let dom = doc.dom_mut();
                 ParagraphText::build(dom, p).replace_with_element(dom, s, l, |d, rpr| {
                     let run = d.new_element(n::r);

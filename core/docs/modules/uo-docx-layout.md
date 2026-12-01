@@ -4427,6 +4427,10 @@ New into the Office cloud-font cache (Word then split the run by script); now Wo
 
 ### D1 — English hyphenation: CC0 patterns + Moby exceptions (option H)
 
+**Superseded by W14** (record "Hyphenation equal to Word (as built)" at the end): `en-us-word` is now generated from
+Word's own measured points (`core/tools/hyphen/gen_word_patterns.mjs`); `gen_en_word.mjs` and the DesignCraft/Moby data
+are gone. The text below is the D1 record as it was.
+
 - Word's English points follow a dictionary: on `hyphword1k` (1,000 words × 6 widths) the paragraphs equal to Word go
   from 88.27 % (hyph-utf8 `en-us`) to 95.80 % (5,748/6,000) with DesignCraft's CC0 patterns plus the Moby Hyphenator II
   entries those patterns get wrong (19,548 patterns, 35,675 exceptions; minimums 2/3). pt and es are unchanged.
@@ -4709,3 +4713,123 @@ still differs with the observer disabled: the pre-existing declaration is kept a
 here). Completion `paste`: an image-state difference after `pic:change:clip` (steps 14–15) showed twice in full runs
 (`f2-3-0|paste` in an all-TS run, `blank|paste` in a product run) and never in nine runs of the family alone —
 intermittent and not WordCraft's (the all-TS build shows it): not declared.
+
+## Hyphenation equal to Word (as built)
+
+W14 (maintainer decision 2026-12-01, binding: "our line counts must be 100 % equal to Word, always"; measuring Word's
+output to build our own data is allowed). Word 365 16.0 pt-BR on the lab machine, invisible COM through
+`tools/parallel/word-lock.mjs`. Lab: `write/tools/hyphen-lab/` (usage in each file's header; outputs under
+`core/target/hyphen-lab/`, outside git).
+
+### History: were we closer before?
+
+No. The pattern sets of the Rust layout are byte-for-byte the frozen TS's (`uo-wasm/js/hyphen/<id>.ts` against
+`f7b09a54^:write/packages/docx-layout/src/typography/hyphen/patterns/<id>.ts`: only the header comment and the TS type
+annotation differ) and the line-end rules are its faithful port (the parity replays are equal). The two numbers that
+look far apart measure different things: the TS commit `f00cdd12` (2026-10-11) reported "words with the same points"
+(pt-BR 98.8 % of 7,463, es 98.6 %, en 82.1 %) over an unrecorded sample of mostly short, frequent words; wave 7c
+measured "paragraphs equal" (each word alone at six widths) over 150 LONG dictionary words per language (pt 877/900, en
+809/900, es 898/900), where a word has more points to get wrong. The WordCraft study's `en-us-word` (D1) had already
+raised English to 95.8 % on `hyphword1k`. The `ts_strict()` replays still give exactly 877 / 809 / 898.
+
+### Word facts measured (this work)
+
+- Proofing tools here: hyphenation dictionaries MSHY7EN (every English), MSHY7ES (every Spanish) and MSHY7PB (pt-BR
+  only; pt-PT has none); `Language.ActiveHyphenationDictionary` (`languages.ps1`). Other languages need Office language
+  accessory packs (a download; not installed).
+- Word's points are its own (lexicon + rules): 93.1 % of 149,758 random pt-BR forms, 97.3 % of 120,150 es forms, 71.1 %
+  of 74,245 en forms have hyph-utf8's points; e.g. pt "oxir-ri-n-quí-deo", "trofo-plás-mi-cas", es "compu-tado-ra", en
+  "im-pas-si-bil-ity", "ge-o-graph-ical".
+- Capitalised and ALL-CAPS words get the lower-case word's points (1,500 pt words × 2 casings, all equal).
+- Mode 15, not justified: the word that does not fit is hyphenated (at the last point whose piece and hyphen fit) when
+  the gap — line end minus the end of the last word, its space included — is at least the FRAME width / 25.6: the
+  column, or the cell's text area, before the paragraph's indents (376 tw in 9,638; 421 in 10,772 — the frozen TS's
+  constant, measured in such a column; 469 in 12,000; 586 in 15,000). Font, size, zone, words before and text after do
+  not change it (`rules.mjs` floor/fine/zone/tail, `colw.mjs`).
+- Mode 15, justified: the frozen TS's rule (expansion ratio 0.4868, compression ≤ 25 %) agrees with Word for 1–24
+  words before the word (`rules.mjs` just; the only differences were points).
+- Modes ≤ 14: the zone rule agrees (`rules.mjs`); but Word never hyphenates the part of a compound after its explicit
+  hyphen ("Third-|northeastern"): the line ends at the hyphen.
+- A line that continues a word hyphenated on the line before may break after ONE letter ("mon-|o-|gram|med",
+  "fluor-|o-|scope"); after a break by character the rest of the word is hyphenated as a word of its own
+  ("highh|an-|ded-|ness" where the word's points are 8 and 10).
+
+### The solution: our own data (no library reaches it)
+
+No pattern set reproduces Word: hyph-utf8 (the TS's), the TeX/LibreOffice `hyphen` dictionaries (the same Liang
+patterns for pt/es) and the WordCraft repository's CC0 English patterns + Moby exceptions all follow a dictionary's
+syllabification, not Word's lexicon. So the data is generated from Word's measured points:
+
+- **Measurement** (`measure.mjs`, `gen.mjs`, `extract.py`): each word alone at the start of a line in Liberation Mono
+  10 pt, one paragraph per possible point i (first line (i + 1) × 120 + 10 tw wide: it ends at the last point ≤ i),
+  modes 15 (points 2 … n − 3) and 14 (n − 2); pages of 10 columns, ~650 paragraphs a page; pdfium's text keeps the
+  automatic hyphen as U+FFFE. About 8 s a document of 6,000 paragraphs.
+- **Words** (`words.mjs`, `sample.mjs`, `captures.mjs`): the forms (stems + Hunspell affix expansion) and stems of the
+  repository's pt-BR, en-US and es dictionaries, the Moby word list for English, and the words of a local
+  real-document corpus that one of those public lists has (`corpus_words.py`; a word only the private corpus has never
+  reaches git). Captures, versioned: `core/tools/hyphen/word-points/{en-us,pt,es}.txt.gz` — English 204,497 words,
+  Portuguese 410,423, Spanish 178,120 (gzip 0.69 / 1.48 / 0.55 MB).
+- **Patterns** (`core/tools/hyphen/patgen.mjs`, `gen_word_patterns.mjs`): Liang's pattern generation (patgen's method)
+  from an empty set, 8 levels: six with weights/thresholds 1,3,10 · 1,3,10 · 1,2,4 · 1,2,4 · 1,1,2 · 1,1,2, then two
+  STRICT levels (no right slot broken, lengths up to the whole word) — so every captured word comes out with Word's
+  points (the script fails otherwise; uo-fonts `word_patterns_equal_the_word_captures` checks the shipped files).
+  Out-of-sample (words not trained on): pt 98.2 % of a 10 % hold-out of forms, 94.5 % of the dictionary stems before
+  they were added (hyph-utf8 88.9 %); es 99.5 % / 96.0 % (95.8 %); en 84–90 % (rare Moby words 59 %).
+- **Data**: `uo-fonts/data/hyphen/{en-us-word,pt-word,es-word}.txt` (embedded with `hyphen-data`) and
+  `uo-wasm/js/hyphen/<id>.mjs` (fetched by `hyphen-patterns.mjs`); sizes in the CHANGELOG. Provenance and the word
+  lists' licences: `data/hyphen/THIRD-PARTY-NOTICES.md` (regenerated into `core/licenses`). The DesignCraft/Moby
+  `en-us-word` of D1 and its `gen_en_word.mjs` are gone.
+
+### The engine (behind `ts_hyphenation_patterns`, wasm bit 16; `ts_strict()` keeps the frozen TS)
+
+- `uo_fonts::hyphen::word_pattern_id`: `en-us` → `en-us-word`, `pt` → `pt-word`, `es` → `es-word`
+  (`hyphenation_pattern_id_with`, `pattern_ids_to_load_with`: the bindings fetch only Word's data under Word's rules);
+  `HyphenSessions::session_with` takes it when loaded and registered, else the TS's set.
+- `lines::WordLineRules::hyphenation`; `hyphenate.rs`: `HYPHEN_GAP15_FRAME_RATIO` (1/25.62, the best fit over the
+  engine's gaps: 5,624 of 5,716 measured paragraphs, the rest within ±1.5 tw) × `HyphenUnit::frame_w` (frame + indents);
+  the compound rule of modes ≤ 14; `Continuation` (after a hyphen: one-letter pieces; after a break by character:
+  `LineEnv::fragment_points` → `hyphenate::fragment_points`, the fragment hyphenated with the word's gates) through
+  `choose_hyphenation_with`.
+
+### Results (Word's lines against ours; `tests/word_hyphen.rs`, open fonts)
+
+| corpus | paragraphs | equal: TS rules → Word's | same line count: TS → Word's |
+|---|---|---|---|
+| `hyphword` pt-BR (wave 7c: 150 long words × 6 widths) | 900 | 877 → 900 | 888 → 900 |
+| `hyphword` en-US | 900 | 809 → 900 | 880 → 900 |
+| `hyphword` es | 900 | 898 → 900 | 899 → 900 |
+| `hyphen` en-US (`hyphword1k`, 1,000 words × 6) | 6,000 | 5,303 → 5,994 | 5,831 → 6,000 |
+| `hyphpara` pt-BR (generated text, 12 settings × 24 ¶) | 288 | 246 → 286 | 285 → 288 |
+| `hyphpara` en-US | 288 | 168 → 287 | 274 → 288 |
+| `hyphpara` es | 288 | 248 → 283 | 284 → 287 |
+
+The measured rule experiments (`rules.mjs`, `colw.mjs`: 11,504 paragraphs, each a word at the end of a line along a gap
+sweep) are equal except for the ±1.5 tw band around the mode-15 gap and `cell6000` (below).
+
+`hyphpara` (generator `paras.mjs`, Word run `run-paras.mjs`): function words, frequent public words of the local
+corpus, dictionary forms, numbers, compounds, apostrophes, capitals and soft hyphens; left/justified, widths 120–482 pt,
+modes 15/14, zones 180/1440, limits 1/2, doNotHyphenateCaps, Liberation Sans/Serif and Carlito. Its random dictionary
+forms are mostly NOT among the captures, so it measures the out-of-sample behaviour; `hyphword`/`hyphen` words are
+captured.
+
+Word layout oracle (`word_w7c` `word_rules_agreement_on_the_oracle`, the frozen corpus's 2,741 documents with the
+installed fonts): no case went from equal to different; 79 change under Word's rules, Word-equal 74 → 79 (the same as
+before this work: the hyph* groups are equal both ways — the frame ratio gives the frozen TS's 421 tw in their
+10,772 tw columns, and "pássaro" of `hyphmin` needed the dictionary stems in the captures).
+
+Not equal yet (the test pins the counts): six `hyphen` paragraphs (a fragment after a break by character
+hyphenated by the generated patterns, not by Word's lexicon: "speed|omet|er", "highh|an-|ded"); points of words not
+measured (es "BESU-CÁNDOSE", "es-terilizadores", "es-permático"; pt "contex-tualizaçona"); and four
+justification/limit interplays — a third consecutive hyphenated line Word allows with `consecutiveHyphenLimit` 2 (es,
+pt `lim2`) and two long justified lines where Word moves the word down (en `both15` ¶3, es `lim1` ¶11) — not analysed.
+
+TS-capture harness documents this switch moves (`word_w7c` `attribute_documents_to_the_word_rules`, the
+"hyphenation" flip alone over `ts_strict()`, pages 0-based): `f2-3-1` 0, `f2-3-2` 0, `f2-3-3` 0–1, `f7a__7__1` 6 and 11,
+`f7a__7__2` 0, 2–5, 7, 8, 12, 14, `f7a__7__3` 0, `f7a__7__4` 0–2, `f7a__7__13` 1 and 3 (D1 alone moved `f2-3-1` 0 and
+`f2-3-3` 0); none of f7b, f7c, f7d, f8. The browser harnesses' declarations (editor/viewer switch against the TS
+captures) for the new ones are the coordinator's.
+
+Open: the minimal table of `colw.mjs` (`cell6000`, no `tblInd`/`tblCellMar`, mode 15) lays its text 216 tw right of
+Word's (a table-geometry difference, not hyphenation; not analysed). The .NET facade runs this engine (nothing to port).
+Languages without proofing tools here (fr, de, it, nl, pt-PT…) keep hyph-utf8 and cannot be measured until their
+Office language packs are installed.

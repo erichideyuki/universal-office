@@ -24,6 +24,9 @@ export declare class SlidesEditor {
   state(): EditResult;
   markClean(): EditResult;
   setFontEmbedding(s: { embed?: boolean; subset?: boolean }): EditResult;
+  /** PowerPoint's "Maximum number of undos" (clamped to 3-150; default 20) */
+  setUndoLevels(n: number): EditResult;
+  undoLevels(): number;
   setRandomSeed(seed: number): void;
   setTextLang(lang: string): void;
   setMirror(on: boolean): void;

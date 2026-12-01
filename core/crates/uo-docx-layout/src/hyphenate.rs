@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use uo_fonts::hyphen::{HyphenSession, HyphenationRegistry, hyphenation_pattern_id};
+use uo_fonts::hyphen::{HyphenSession, HyphenationRegistry, hyphenation_pattern_id, word_pattern_id};
 
 use crate::error::LResult;
 use crate::options::{Hyphenation, PatternId};
@@ -30,6 +30,26 @@ pub struct HyphenUnit {
     pub distribute: bool,
     /// the line's spaces' xAvgCharWidth at their sizes (twips; read only with `distribute`)
     pub spaces_xavg: f64,
+    /// W14: the unit continues a word the line before broke (read only under Word's rules)
+    pub cont: Continuation,
+    /// W14: the width of the line's frame (the column or the cell's text area; twips; read only under Word's rules)
+    pub frame_w: f64,
+}
+
+/// W14 (`hyphword1k`, 30 pt lines): how the line before ended when this line opens inside a word. Word measured: after a
+/// hyphen (automatic or optional) the rest of the word keeps the word's points and a piece of ONE letter is allowed
+/// ("mon-|o-|gram…", "fluor-|o-|scope"); after a break by character no automatic point of the word is used in the rest
+/// ("bracki|shnes|s", "speed|omet|er" — Word hyphenates the fragment as a word of its own: "highh|an-|ded-|ness", which
+/// this engine does not, a recorded residual).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Continuation {
+    /// the unit starts a word (or Word's rules are off)
+    #[default]
+    None,
+    /// the line before ended with a hyphen inside this word
+    AfterHyphen,
+    /// the line before broke this word by character
+    AfterCharBreak,
 }
 
 /// `HyphenChoice` (hyphenate.ts:158).
@@ -65,13 +85,15 @@ impl HyphenSessions {
         self.session_with(lang, loaded, false)
     }
 
-    /// [`HyphenSessions::session`] under Word's data when `word` (WordCraft study, fields D1; `!ts_hyphenation_patterns`):
-    /// English takes `en-us-word` (CC0 patterns + Moby exceptions, 96.0 % of Word's paragraphs against 88.3 %) when it
-    /// is loaded and registered, else `en-us` — a host without the new data still hyphenates.
+    /// [`HyphenSessions::session`] under Word's data when `word` (`!ts_hyphenation_patterns`; English since the WordCraft
+    /// study, fields D1, Portuguese and Spanish since W14): `en-us`, `pt` and `es` take `en-us-word`, `pt-word` and
+    /// `es-word` (patterns learned from Word's measured break points) when that data is loaded and registered, else their
+    /// own patterns — a host without the new data still hyphenates.
     pub fn session_with(&mut self, lang: &str, loaded: &indexmap::IndexSet<PatternId>, word: bool) -> Option<&mut HyphenSession> {
         let mut id = hyphenation_pattern_id(Some(lang))?;
-        if word && id == "en-us" && loaded.contains("en-us-word") && self.registry.as_ref().is_some_and(|r| r.contains("en-us-word")) {
-            id = "en-us-word";
+        let wid = word_pattern_id(id);
+        if word && wid != id && loaded.contains(wid) && self.registry.as_ref().is_some_and(|r| r.contains(wid)) {
+            id = wid;
         }
         if !loaded.contains(id) {
             return None;
@@ -235,12 +257,106 @@ pub fn mark_hyphenation(
     Ok(())
 }
 
+/// W14 ([`Continuation::AfterCharBreak`]): the automatic points of the fragment of a word that opens a line after a break
+/// by character, hyphenated as a word of its own (Word: "highh|an-|ded-|ness" where the word's points are 8 and 10),
+/// with the gates of [`mark_hyphenation`] (settings, `suppressAutoHyphens`, noProof/cs/rtl, the app's languages,
+/// `doNotHyphenateCaps`) and its minimums; glyph indices to break after.
+pub(crate) fn fragment_points(cx: &mut crate::engine::Cx<'_, '_>, p: &crate::para::PreparedPara, i: u32) -> LResult<Option<Vec<u32>>> {
+    let fmt = cx.ldoc.view.formatting();
+    let s = &fmt.settings;
+    let opts = cx.opts;
+    if (!s.auto_hyphenation && opts.hyphenation != Hyphenation::Force)
+        || p.ppr.suppress_auto_hyphens == Some(true)
+        || opts.hyphenation == Hyphenation::Off
+    {
+        return Ok(None);
+    }
+    let glyphs = &p.glyphs;
+    let styles = &p.styles;
+    let Some(g0) = glyphs.get(i as usize) else { return Ok(None) };
+    let default_lang: &str = &opts.lang;
+    let lang = lang_of(styles, g0, default_lang).to_owned();
+    let Some(rpr) = styles.get(g0.style.0 as usize).map(|st| &st.rpr) else { return Ok(None) };
+    if rpr.no_proof == Some(true)
+        || rpr.cs == Some(true)
+        || rpr.rtl == Some(true)
+        || !lang_allowed(opts.hyphenation_languages.as_deref(), &lang)
+    {
+        return Ok(None);
+    }
+    // the fragment: letters (and optional hyphens) of the same language
+    let mut idx: Vec<usize> = Vec::new();
+    let mut e = i as usize;
+    while let Some(q) = glyphs.get(e) {
+        if q.kind == GlyphKind::Shy {
+            e += 1;
+            continue;
+        }
+        if q.kind != GlyphKind::Char || !is_letter(q.ch.as_units()) || lang_of(styles, q, default_lang) != lang {
+            break;
+        }
+        idx.push(e);
+        e += 1;
+    }
+    cx.budget.charge(idx.len() as u64 + 1)?;
+    if s.do_not_hyphenate_caps
+        && idx.iter().all(|&j| {
+            let c = glyphs.get(j).map(|q| q.ch.as_units().to_vec()).unwrap_or_default();
+            let up = uo_text::case::to_uppercase(&c);
+            *uo_text::case::to_lowercase(&c) == *up || c == *up
+        })
+    {
+        return Ok(None);
+    }
+    let (left, right) = hyphen_mins(cx.ldoc.compat_mode());
+    let Some(h) = cx.hyph.session_with(&lang, &opts.hyphenation_loaded, !opts.ts_hyphenation_patterns) else { return Ok(None) };
+    let mut clusters: Vec<Vec<usize>> = Vec::new();
+    for &j in &idx {
+        let m = glyphs.get(j).is_some_and(|q| is_mark(q.ch.as_units()));
+        match clusters.last_mut() {
+            Some(last) if m => last.push(j),
+            _ => clusters.push(vec![j]),
+        }
+    }
+    if clusters.len() < (left + right) as usize {
+        return Ok(None);
+    }
+    let mut word: Vec<u16> = Vec::new();
+    for c in &clusters {
+        let t: Vec<u16> = c.iter().filter_map(|&j| glyphs.get(j)).flat_map(|q| q.ch.as_units().to_vec()).collect();
+        let n = uo_text::nfc::nfc(&t);
+        if String::from_utf16(&n).is_ok_and(|s| s.chars().count() == 1) {
+            word.extend_from_slice(&n);
+        } else if let Some(q) = c.first().and_then(|&j| glyphs.get(j)) {
+            word.extend_from_slice(q.ch.as_units());
+        }
+    }
+    let Ok(word) = String::from_utf16(&word) else { return Ok(None) };
+    let mut out = Vec::new();
+    for pt in h.hyphenate(&word, left, right) {
+        if let Some(&j) = (pt as usize).checked_sub(1).and_then(|k| clusters.get(k)).and_then(|c| c.last()) {
+            out.push(u32::try_from(j).map_err(|_| crate::error::LayoutError::Internal("hyphenate: glyph index"))?);
+        }
+    }
+    Ok(Some(out))
+}
+
 // ── the choice at the end of a line (hyphenate.ts 133–250), ported with `lines.rs` by F5 because
 //    `LineBreaker.next` calls it (record "Stage 3 — F5", F5-3); `markHyphenation` stays F4's ──
 
 /// `HYPHEN_GAP15` (hyphenate.ts:38): mode 15, unjustified: a word that would leave a gap of at
 /// least this much is hyphenated.
 pub const HYPHEN_GAP15: f64 = 421.0;
+/// W14: Word's gap of mode 15, unjustified (`HYPHEN_GAP15` under Word's rules), as a fraction of the width of the
+/// line's frame before the paragraph's indents — the column, or the cell's text area. Measured
+/// (`write/tools/hyphen-lab/rules.mjs` floor/fine/zone/tail, `colw.mjs`): the word that does not fit is hyphenated from
+/// a gap (line end − the end of the last word, its space included) of about column width / 25.6 — 376 tw in a 9,638 tw
+/// column (375.5–379 over Liberation Sans/Serif, Carlito and Liberation Mono at 8, 11 and 14 pt), 421 in 10,772 (the
+/// frozen TS's constant, measured there: `hyphzone`), 469 in 12,000, 586 in 15,000; columns of 4,465 and 4,000 tw and a
+/// 6,000 tw cell hyphenate below 300. The paragraph's indents, the font, its size, the zone, the words before and the
+/// text after do not change it. 1/25.62 is the best single ratio over the engine's gaps (5,624 of 5,716 measured
+/// paragraphs; the others sit within ±1.5 tw of it).
+pub const HYPHEN_GAP15_FRAME_RATIO: f64 = 1.0 / 25.62;
 /// `HYPHEN_EXPAND15` (hyphenate.ts:41): mode 15, justified: the expansion ratio above which the
 /// word is hyphenated.
 pub const HYPHEN_EXPAND15: f64 = 0.4868;
@@ -248,7 +364,7 @@ pub const HYPHEN_EXPAND15: f64 = 0.4868;
 pub const HYPHEN_ZONE_DEFAULT: f64 = 425.0;
 
 /// `LETTER.test(g.ch) && !MARK.test(g.ch)` (hyphenate.ts:48–49, `/^[\p{L}\p{M}]$/u`, `/^\p{M}$/u`).
-fn letter_not_mark(g: &crate::para::Glyph) -> bool {
+pub(crate) fn letter_not_mark(g: &crate::para::Glyph) -> bool {
     let ch = g.ch.units.get(..usize::from(g.ch.len)).unwrap_or(&[]);
     uo_text::props::is_single_code_point_in(ch, uo_text::props::LETTER | uo_text::props::MARK)
         && !uo_text::props::is_single_code_point_in(ch, uo_text::props::MARK)
@@ -258,6 +374,13 @@ fn letter_not_mark(g: &crate::para::Glyph) -> bool {
 /// start of the unit) and optional hyphens (no minimum).
 #[must_use]
 pub fn hyphen_candidates(gs: &[crate::para::Glyph], i: u32, e: u32) -> Vec<u32> {
+    hyphen_candidates_min(gs, i, e, 2)
+}
+
+/// [`hyphen_candidates`] with `min` letters since the start of the unit before an automatic point (W14: 1 on a line
+/// that continues a word hyphenated on the line before).
+#[must_use]
+pub fn hyphen_candidates_min(gs: &[crate::para::Glyph], i: u32, e: u32, min: u32) -> Vec<u32> {
     use crate::para::{GlyphFlags, GlyphKind};
     let mut out = Vec::new();
     let mut letters = 0u32;
@@ -275,7 +398,7 @@ pub fn hyphen_candidates(gs: &[crate::para::Glyph], i: u32, e: u32) -> Vec<u32> 
             letters += 1;
         }
         // `gs[k + 1]?.kind !== 'shy'`
-        if g.flags.has(GlyphFlags::HYPH) && gs.get(k as usize + 1).is_none_or(|n| n.kind != GlyphKind::Shy) && letters >= 2 {
+        if g.flags.has(GlyphFlags::HYPH) && gs.get(k as usize + 1).is_none_or(|n| n.kind != GlyphKind::Shy) && letters >= min {
             out.push(k);
         }
         k += 1;
@@ -290,10 +413,33 @@ pub fn choose_hyphenation<E: crate::lines::LineEnv + ?Sized>(
     gs: &[crate::para::Glyph],
     u: &HyphenUnit,
 ) -> crate::error::LResult<Option<HyphenChoice>> {
+    choose_hyphenation_with(env, gs, u, None)
+}
+
+/// [`choose_hyphenation`] with the fragment's own points (W14, [`Continuation::AfterCharBreak`], from
+/// [`crate::lines::LineEnv::fragment_points`]) in place of the word's automatic points.
+pub fn choose_hyphenation_with<E: crate::lines::LineEnv + ?Sized>(
+    env: &mut E,
+    gs: &[crate::para::Glyph],
+    u: &HyphenUnit,
+    fragment: Option<&[u32]>,
+) -> crate::error::LResult<Option<HyphenChoice>> {
     use crate::para::GlyphKind;
     use uo_jsnum::math as jm;
     let s = env.settings();
-    let mut cands = hyphen_candidates(gs, u.i, u.e);
+    let word_cont = if s.word.hyphenation { u.cont } else { Continuation::None };
+    let mut cands = hyphen_candidates_min(gs, u.i, u.e, if word_cont == Continuation::AfterHyphen { 1 } else { 2 });
+    if word_cont == Continuation::AfterCharBreak {
+        cands.retain(|&k| gs.get(k as usize).is_some_and(|g| g.kind == GlyphKind::Shy));
+        // the fragment's own points (before an optional hyphen of the same place)
+        for &k in fragment.unwrap_or(&[]) {
+            if k >= u.i && k.saturating_add(1) < u.e && gs.get(k as usize + 1).is_none_or(|n| n.kind != GlyphKind::Shy) {
+                cands.push(k);
+            }
+        }
+        cands.sort_unstable();
+        cands.dedup();
+    }
     let limit = s.consecutive_hyphen_limit;
     if limit > 0.0 && u.hyphen_run >= limit {
         cands.retain(|&k| gs.get(k as usize).is_some_and(|g| g.kind == GlyphKind::Shy));
@@ -339,6 +485,14 @@ pub fn choose_hyphenation<E: crate::lines::LineEnv + ?Sized>(
         if !u.line_start && u.right - u.x < zone - 1e-3 {
             return Ok(None);
         }
+        // W14 (hyphpara `*-left14*`, `*-lim2`: 30 paragraphs in pt-BR, en-US, es): in modes ≤ 14 Word never hyphenates
+        // the part of a compound after its hyphen ("Third-north|eastern"): the line ends at the hyphen (mode 15 does)
+        if s.word.hyphenation
+            && !u.line_start
+            && u.i.checked_sub(1).and_then(|p| gs.get(p as usize)).is_some_and(|g| g.kind == GlyphKind::Char && g.ch.as_units() == [0x2d])
+        {
+            return Ok(None);
+        }
         // automatic points: the piece with the hyphen AND the letter after the point must fit
         for n in (0..cands.len()).rev() {
             let k = cands.get(n).copied().unwrap_or(0);
@@ -363,7 +517,7 @@ pub fn choose_hyphenation<E: crate::lines::LineEnv + ?Sized>(
             if u.rest_w > 0.0 && slack / u.rest_w <= HYPHEN_EXPAND15 {
                 return Ok(None);
             }
-        } else if u.right - u.content_end < HYPHEN_GAP15 {
+        } else if u.right - u.content_end < if s.word.hyphenation { u.frame_w * HYPHEN_GAP15_FRAME_RATIO } else { HYPHEN_GAP15 } {
             return Ok(None);
         }
     }

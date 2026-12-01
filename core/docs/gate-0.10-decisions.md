@@ -10,20 +10,72 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
 ## Respostas do mantenedor (2026-12-01)
 
 - **X1:** trazer a 0.9.4 agora (juntar a main e refazer no Rust o que faltar).
-- **N1:** pacote `UniversalOffice.Native` separado; publicar os quatro (Docx, Xlsx, Pptx, Converter).
-- **G14:** incluir Linux musl x64; manter macOS Intel.
+- **N1:** pacote `UniversalOffice.Native` separado; publicar os quatro (Docx, Xlsx, Pptx, Converter). — **feito em 01/12**:
+  `UniversalOffice.Native` só com a biblioteca nativa e os avisos do Rust; Docx, Xlsx e Pptx dependem da versão exata dele
+  (Xlsx/Pptx continuam dependendo também do Docx, onde fica a camada C# comum); os cinco no `publish-packages.yml` (Native →
+  Docx → Xlsx/Pptx → Converter), `docs/publishing.md`, READMEs e CHANGELOG; pack local + restauração offline (win-x64)
+  conferidos (`uo-bindings.md` "Gate answers of 2026-12-01").
+- **G14:** incluir Linux musl x64; manter macOS Intel. — **feito em 01/12**: `linux-musl-x64` na matriz `nuget-native`
+  (compilado num contêiner Alpine, `-crt-static`) e no `UoRequireRids`; macOS Intel mantido. A compilação musl só roda no CI
+  (o alvo não está instalado nesta máquina).
 - **SEC1:** sem 0.9.x corrigida.
 - **SEC2:** o .NET segue o que outras bibliotecas fazem (pesquisar e comparar); o web component idem; no Electron, igual ao Word (medir).
-- **W3:** fazer a recriação do módulo, se for barato.
+  — **feito em 01/12** (detalhes e evidências em `uo-docx-d3.md` §9 "SEC2"). O que o Word faz, medido: link interno com
+  `javascript:` → o Word nem abre o arquivo (diz que está corrompido; reparado, o link fica morto); link externo `javascript:`
+  → vira link de verdade (o Word pede confirmação antes de seguir esquemas que não são http); relacionamentos do pacote →
+  ignorados; `href` de forma VML → link de verdade; glossário → fica fora do documento até alguém inserir o bloco; campo sem
+  fim → não é campo, a instrução vira texto comum; parte em `windows-1252` → lida como 1252 (`ISO-8859-1` como Latin-1);
+  UTF-8 inválido → recusa o arquivo. Outras bibliotecas: nenhuma filtra esquema por conta própria (o .NET recusa link interno
+  com URL absoluta); sanitizadores HTML só aceitam http/https/mailto. **O que mudou:** o sanitizador agora confere o esquema
+  de todo link (interno ou externo), examina os relacionamentos do pacote e o `href` das formas VML, limpa também o glossário e
+  os comentários, e transforma campo sem fim em texto, como o Word (S1–S5); partes em `windows-1252`/`ISO-8859-1` passam a ser
+  lidas como o Word lê, em todos os produtos (S8); o `ReplaceTextWithImage` deixou de varrer o documento inteiro a cada
+  ocorrência (S7, mesmo resultado). No corpus de paridade (2.802 documentos) só o documento de teste das falhas muda. No app
+  desktop, links http/https/mailto do Write passam a abrir no navegador, como no Word (antes eram bloqueados); no editor,
+  `HTTPS://` também abre. **Ficam com você:** (1) no desktop, outros esquemas (`file:`, protocolos registrados): o Word abre
+  depois de pedir confirmação; nós não abrimos — recomendo manter fechado (é o caminho de ataques como o `ms-msdt:`);
+  (2) UTF-8 inválido: o Word recusa, nós mostramos com `�` — recomendo recusar só na API .NET; (3) S7: limite de trabalho por
+  chamada para modelos vindos de usuários; (4) S2: lista fechada de tipos de relacionamento do pacote (o Word guarda tipos
+  desconhecidos; hoje seguimos o Word).
+- **W3:** fazer a recriação do módulo, se for barato. — **feito em 01/12** (era barato): sem nenhum visualizador com documento
+  aberto, o módulo é descartado e recriado no próximo uso (o módulo compilado fica em cache). Medido no Chromium: depois de
+  fechar o documento de 500 páginas o processo da aba fica em 181 MiB, contra 367 MiB mantendo o módulo; a próxima abertura
+  leva +29 ms (35 ms contra 6 ms até o 1º layout). Um editor na página mantém o módulo.
 - **W5:** o PDF tem que poder ser cancelado; a API do cancelamento será validada com o mantenedor antes de implementar.
 - **W6:** pergunta sobre o custo em tokens antes de decidir.
 - **W7:** investigar.
 - **W8:** manter como está.
 - **W10:** aceitar; anotar para comparar com o Word no futuro.
 - **W12:** toda mensagem para o programador (exceções, avisos) em inglês; se houver em pt-BR, acrescentar a localização en-US.
+  — **feito em 01/12**: 14 mensagens do Rust (conversor `.ppt`, leitor do Slides, sessão do Sheet) e 21 do JS (app desktop,
+  componentes, `shared/fonts`, `shared/ui`) passaram para o inglês; C# e conversor já estavam. Ficaram 7 da revisão
+  ortográfica (`shared/spell`, área do port da 0.9.4 em andamento).
 - **W14:** quantidade de linhas 100% igual ao Word, sempre: comparação focada em hifenização com o Word, incluindo outros idiomas; usar biblioteca que atenda, senão construir a partir do comportamento observado. (O mantenedor lembra de já termos estado bem mais próximos.)
-- **P1:** decidir pelo comportamento do PowerPoint (medir).
-- **P10:** seguir o PowerPoint (Calibri se instalada, senão Carlito).
+  — **feito em 01/12** (`uo-docx-layout.md` "Hyphenation equal to Word (as built)"). Não houve regressão: os padrões do Rust
+  são os do TS, byte a byte; os números "mais próximos" da época mediam outra coisa (palavras com os mesmos pontos, numa
+  amostra de palavras curtas). Nenhuma biblioteca chega no Word (hyph-utf8, os padrões do TeX/LibreOffice, os do WordCraft):
+  o Word usa léxico próprio. Então medimos o Word palavra por palavra (410 mil em português, 204 mil em inglês, 178 mil em
+  espanhol, tiradas dos dicionários abertos que já estão no repositório e da lista Moby) e geramos padrões que reproduzem
+  exatamente os pontos dele; também corrigimos quatro regras de fim de linha medidas (vão mínimo = largura da coluna ÷ 25,6;
+  palavra composta não é hifenizada depois do hífen; continuação de 1 letra; resto de palavra quebrada por caractere). Linhas
+  iguais às do Word: português 888 → 900 de 900, inglês 880 → 900, espanhol 899 → 900; em 6.000 parágrafos em inglês, 5.831 →
+  6.000; em texto gerado com palavras que NÃO foram medidas, 285 → 288 de 288 (pt), 274 → 288 (en), 284 → 287 (es). Ainda
+  diferem: palavras nunca medidas (os padrões acertam 94–99 % delas) e quatro casos-limite registrados nos testes. Outros
+  idiomas (francês, alemão, italiano, holandês, português de Portugal) não têm as ferramentas de revisão do Office instaladas
+  aqui; medir exigiria baixar os pacotes de idioma da Microsoft (precisa do seu aval). **Para confirmar:** (1) as medições
+  (~2,7 MB, só palavras de listas públicas) ficam versionadas em `core/tools/hyphen/word-points/`; (2) a licença dos dados
+  gerados: rotulei cada um com a da lista de palavras de origem (pt: LGPL-3.0 ou MPL-1.1, como o VERO; es: GPL/LGPL/MPL, como
+  o RLA-ES; en: MIT + licença SCOWL), que é a leitura conservadora; o gerador é MIT.
+- **P1:** decidir pelo comportamento do PowerPoint (medir). — **feito em 01/12** (`uo-pptx.md` "P1"): o PowerPoint guarda 20
+  passos de desfazer por padrão, configurável de 3 a 150 ("Número máximo de ações desfeitas", valor `Number of Undos` no
+  registro), sem teto de memória documentado, e desfazer continua valendo depois de salvar. O editor agora segue isso: 20 passos
+  por padrão e a propriedade `undoLevels` do `<universal-slides>` (3 a 150); o teto de 64 MiB fica como proteção de memória (o
+  passo mais novo nunca é descartado); os 100 passos do TS só nas comparações com o TS. Não deu para medir no PowerPoint sem
+  abrir uma janela (o desfazer não existe numa apresentação sem janela via COM): a contagem, o "depois de salvar" e quais ações
+  viram um passo vêm da documentação.
+- **P10:** seguir o PowerPoint (Calibri se instalada, senão Carlito). — **feito em 01/12**: o PDF (navegador, conversor e
+  .NET) agora usa Calibri/Carlito para fonte latina desconhecida; o visualizador e o editor já faziam isso; a regra antiga
+  fica no `ts_strict()`.
 - **S1:** depois da 0.10; anotado.
 - **S2:** aceitar os 3,7 %.
 
@@ -31,7 +83,8 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
 
 - [ ] **Push do `rust-core`**: o `origin/rust-core` está em `a0dcced7` (24/11); o local está em `bb665f16` (01/12), com todo o plano só-Rust commitado.
 - [ ] **1ª execução verde do `rust-core.yml`**: nunca rodou (o arquivo era recusado pelo GitHub; corrigido em `0f71b929`). Vem com o seu push. As 5 plataformas da biblioteca nativa além de win-x64 também compilam pela 1ª vez no CI.
-- [x] **Teste em Safari real** (01/12, BrowserStack + devtunnel): Safari 27 e 16.5 no macOS, iPhone e iPad com iOS 27 — Write, Sheet, Slides, diff e os dois visualizadores abrem, desenham, editam e exportam, sem erro; CSP estrita com `wasm-unsafe-eval` ok no Safari 16.5. Não coberto: digitação real no iOS, Safari/iOS 15. Evidências em `core/target/tmp/safari/`.
+- [x] **Teste em Safari real** (01/12, BrowserStack + devtunnel; os três achados — aviso falso de hifenização, `favicon.ico` e
+  `apple-touch-icon` ausentes, 404 de `liberationsans-*-advances.json` — corrigidos em 01/12): Safari 27 e 16.5 no macOS, iPhone e iPad com iOS 27 — Write, Sheet, Slides, diff e os dois visualizadores abrem, desenham, editam e exportam, sem erro; CSP estrita com `wasm-unsafe-eval` ok no Safari 16.5. Não coberto: digitação real no iOS, Safari/iOS 15. Evidências em `core/target/tmp/safari/`.
 - [ ] **Merge da 0.10 na `main`** (ver X1: a 0.9.4 do `origin/main` não está no `rust-core`).
 - [ ] **Publicar** na ordem font-files → npm → NuGet pelo `publish-packages.yml`, primeiro com `dry_run`.
 - [ ] **Trusted Publishing no nuget.org** para os ids que a 0.10 publicar.
@@ -163,7 +216,7 @@ linha batem com o Word em 97 % dos parágrafos em português (877/900), 90 % em 
 **Opções:** a) manter os padrões abertos (como está); b) eu procurar e baixar outros padrões abertos (licença verificada)
 e medir se aproximam mais do Word; c) montar uma lista de exceções com as palavras que medimos no Word.
 **Recomendo:** (b) para o inglês, que é onde está a diferença; (c) depende de você aceitar dados tirados da saída do Word.
-**Resposta:**
+**Resposta:** linhas 100 % iguais ao Word (01/12) — feito; ver "Respostas do mantenedor" no topo.
 
 ## Slides — decisões de verdade
 

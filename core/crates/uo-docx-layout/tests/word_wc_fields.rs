@@ -781,7 +781,8 @@ fn paragraphs(lines: &[String], words: &[String]) -> Vec<Vec<String>> {
 }
 
 /// D1 (option H): the English paragraphs of `hyphword1k` (20 documents, 6,000 paragraphs: 1,000 words × 6 widths, Liberation Sans) whose lines equal
-/// Word's — Word's rules (CC0 patterns + Moby exceptions) against the frozen TS's (`hyph-utf8`).
+/// Word's — Word's rules (since W14 `en-us-word` is generated from Word's measured points: 5,994 of 6,000) against the
+/// frozen TS's (`hyph-utf8`).
 #[test]
 fn d1_english_hyphenation_agreement() {
     let (mut total, mut word_eq, mut ts_eq) = (0usize, 0usize, 0usize);

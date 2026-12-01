@@ -1,5 +1,5 @@
-//! Errors of the `.ppt` converter. The messages are the TS ones (`PptFormatError`, in Portuguese:
-//! they are shown to the end user).
+//! Errors of the `.ppt` converter (the TS `PptFormatError`). The messages are in English since gate W12
+//! (developer-facing: the .NET exceptions, the JS `SlidesError`; the TS's were Portuguese).
 
 use std::fmt;
 
@@ -19,7 +19,7 @@ impl PptError {
     pub fn message(&self) -> String {
         match self {
             PptError::Format(m) => m.clone(),
-            PptError::Internal(m) => format!("Arquivo .ppt corrompido ou não suportado: {m}"),
+            PptError::Internal(m) => format!("corrupt or unsupported .ppt file: {m}"),
         }
     }
 }

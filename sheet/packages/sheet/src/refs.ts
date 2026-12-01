@@ -9,7 +9,7 @@ const COL_RE = /([A-Z]+)(\d+)/;
 /** "B3" → { col: 2, row: 3 } (1-based); throws on a text without a cell reference. */
 export function refToRowCol(ref: string): { col: number; row: number } {
   const m = COL_RE.exec(ref);
-  if (!m) throw new Error(`Referência de célula inválida: ${ref}`);
+  if (!m) throw new Error(`invalid cell reference: ${ref}`);
   const col = m[1]!.split('').reduce((acc, ch) => acc * 26 + (ch.charCodeAt(0) - 64), 0);
   return { col, row: parseInt(m[2]!, 10) };
 }

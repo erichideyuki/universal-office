@@ -85,6 +85,8 @@ pub mod sanitize_flag {
     pub const REMOVE_CUSTOM_XML: u32 = 1 << 7;
     pub const REMOVE_UNSAFE_CONTENT: u32 = 1 << 8;
     pub const CONVERT_HYPERLINK_FIELDS: u32 = 1 << 9;
+    /// The C# 0.9 behaviour of the sanitizer findings S1-S5 (`SanitizeOptions::csharp_09`): the facade's parity tools only.
+    pub const CSHARP_09: u32 = 1 << 31;
 }
 
 #[repr(C)]
@@ -123,6 +125,7 @@ impl UoSanitizeOptions {
                 allowed_hyperlink_schemes: list(o.allowed_schemes.ptr, o.allowed_schemes.len)?.into_iter().map(str::to_owned).collect(),
                 convert_hyperlink_fields: b(f::CONVERT_HYPERLINK_FIELDS),
                 validate_custom_inlines,
+                csharp_09: b(f::CSHARP_09),
             })
         }
     }

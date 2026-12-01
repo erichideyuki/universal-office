@@ -14,7 +14,7 @@ use std::borrow::Cow;
 use crate::engine::Cx;
 use crate::error::{LResult, LayoutError};
 use crate::fonts::FaceMetrics;
-use crate::hyphenate::{HyphenUnit, choose_hyphenation};
+use crate::hyphenate::{Continuation, HyphenUnit, choose_hyphenation_with};
 use crate::output::{TabAlign, TabLeader, TabStop};
 use crate::para::{Glyph, GlyphFlags, GlyphKind, LineRule, PreparedPara};
 use uo_jsnum::math as jm;
@@ -165,6 +165,9 @@ pub struct WordLineRules {
     /// WordCraft study (fields, C1b; `!ts_multiple_text_height`): "multiple" spacing adds (factor − 1) × the largest
     /// OWN height (ascent + descent) of the line's text runs, not of max ascent + max descent
     pub multiple_own_height: bool,
+    /// W14 (`!ts_hyphenation_patterns`; record "Hyphenation equal to Word (as built)"): Word's line-end hyphenation
+    /// rules (the mode-15 gap `HYPHEN_GAP15_WORD`, …) besides its points
+    pub hyphenation: bool,
 }
 
 /// `SPACE_LIKE` (para.ts:674): the characters that are spaces of the breaker (and, Word, L1: give a line no height).
@@ -207,6 +210,12 @@ pub trait LineEnv {
     /// WordCraft study (L9): the face's OS/2 `xAvgCharWidth` as a fraction of the em (`None`: absent or 0); only read
     /// under Word's jc=distribute rule
     fn x_avg(&mut self, _face: FaceId) -> LResult<Option<f64>> {
+        Ok(None)
+    }
+    /// W14: the automatic points of the FRAGMENT of a word that starts at glyph `i` (the line before broke the word by
+    /// character), hyphenated as a word of its own, as glyph indices to break after; `None` = none (the default: the
+    /// facet replays have no hyphenator). Only read under Word's rules.
+    fn fragment_points(&mut self, _p: &PreparedPara, _i: u32) -> LResult<Option<Vec<u32>>> {
         Ok(None)
     }
 }
@@ -1049,8 +1058,20 @@ impl LineBreaker {
                         hyphen_run: self.hyphen_run,
                         distribute: dist_rule,
                         spaces_xavg,
+                        // W14: a line that opens inside a word the line before broke
+                        cont: match gi.checked_sub(1).and_then(|p| gs.get(p as usize)) {
+                            Some(q) if !lb(last_break) && q.kind == GlyphKind::Shy => Continuation::AfterHyphen,
+                            Some(q) if !lb(last_break) && q.kind == GlyphKind::Char && crate::hyphenate::letter_not_mark(q) => {
+                                if self.hyphen_run > 0.0 { Continuation::AfterHyphen } else { Continuation::AfterCharBreak }
+                            }
+                            _ => Continuation::None,
+                        },
+                        // (the frame has the indents applied: the column or cell width is the frame plus them)
+                        frame_w: frame.right - frame.left + p.ind_left + p.ind_right,
                     };
-                    if let Some(ch) = choose_hyphenation(env, gs, &u)? {
+                    let frag =
+                        if u.cont == Continuation::AfterCharBreak && s.word.hyphenation { env.fragment_points(p, gi)? } else { None };
+                    if let Some(ch) = choose_hyphenation_with(env, gs, &u, frag.as_deref())? {
                         hyph_at = Some(ch.k as usize);
                         hyph_w = ch.w;
                         word_ok = true;
@@ -1630,8 +1651,13 @@ impl LineEnv for Cx<'_, '_> {
                 char_grid: !self.opts.ts_no_char_grid,
                 cjk_justify: !self.opts.ts_kinsoku_lists,
                 multiple_own_height: !self.opts.ts_multiple_text_height, // WordCraft study (fields, C1b)
+                hyphenation: !self.opts.ts_hyphenation_patterns,         // W14
             },
         }
+    }
+
+    fn fragment_points(&mut self, p: &PreparedPara, i: u32) -> LResult<Option<Vec<u32>>> {
+        crate::hyphenate::fragment_points(self, p, i)
     }
 
     fn x_avg(&mut self, face: FaceId) -> LResult<Option<f64>> {

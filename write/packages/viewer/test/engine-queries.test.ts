@@ -165,7 +165,12 @@ describe.skipIf(!WASM)('engine="rust": consultas, cliques e inlines de plugin pe
     bad.set([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
     await expect(rust.loadDocx(bad)).rejects.toThrow();
     const engine = await import('@universal-office/write-engine');
+    // gate W3: the module the viewers share, taken while they are open; removing the last one releases it (releaseIfIdle needs
+    // 0 handles), so a later `loadViewerModule()` would be a fresh instance and prove nothing
+    const mod = await engine.loadViewerModule();
+    expect(mod.dead).toBe(false);
     for (const el of live.splice(0)) (el as unknown as FakeNode).remove();
-    expect((await engine.loadViewerModule()).stats().handles).toBe(0);
+    expect(mod.stats().handles).toBe(0);
+    expect(mod.dead).toBe(true);
   }, 120_000);
 });

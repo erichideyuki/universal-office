@@ -108,6 +108,9 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
    *  presentation.xml ao abrir; padrões do PowerPoint num deck sem a opção). */
   private fontEmbedding: FontEmbeddingSettings = { ...DEFAULT_EMBEDDING.slides };
 
+  /** PowerPoint's "Maximum number of undos" (gate P1): 20 by default, 3 to 150. */
+  private undoLevelsValue = 20;
+
   /** Forma selecionada (índice no slide atual) — só com a interface embutida. */
   private selected: number | null = null;
   /** Interface embutida ligada: seleção por clique, arrastar, alças, teclas. */
@@ -250,6 +253,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     if (!journal) {
       s.setTextLang(lang);
       s.setRandomSeed(seed);
+      s.setUndoLevels(this.undoLevelsValue);
     }
     const rs = new vm.RustSlides({
       fontStack: this.fontStackFor,
@@ -264,6 +268,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     this.rxState = s.state().state;
     this.rxSlides = [];
     this.journal = journal ?? new EditJournal(bytes, seed, lang);
+    if (!journal) this.journal.baseLevels = this.undoLevelsValue;
     if (!journal) {
       this.fontEmbedding = { ...DEFAULT_EMBEDDING.slides };
       this.selected = null;
@@ -283,7 +288,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     if (!j || !s) return;
     j.record(e);
     if (!j.full) return;
-    try { j.checkpoint(s.save(), !!this.rxState?.dirty); } catch { /* a dead session: the recovery replays what was recorded */ }
+    try { j.checkpoint(s.save(), !!this.rxState?.dirty, this.undoLevelsValue); } catch { /* a dead session: the recovery replays what was recorded */ }
   }
 
   /**
@@ -648,7 +653,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     for (const plugin of this.plugins.values()) {
       if (!plugin.toolbar) continue;
       try { out.push(plugin.toolbar({ editor: this, lang, theme: this.effectiveTheme, ui: kit })); } catch (e) {
-        console.warn(`[universal-slides] plugin "${plugin.id}": toolbar falhou`, e);
+        console.warn(`[universal-slides] plugin "${plugin.id}": toolbar failed`, e);
       }
     }
     return out;
@@ -762,6 +767,22 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
 
   /** Idioma gravado no texto novo (`lang` dos runs): o da interface. */
   private textLang(): string { return uiLocale(uiLang(this)); }
+
+  /**
+   * PowerPoint's "Maximum number of undos" (File > Options > Advanced): how many steps Undo can walk back. 20 by default, as
+   * PowerPoint; clamped to PowerPoint's range 3-150. Lowering it drops the oldest steps at once. Kept across presentations.
+   */
+  get undoLevels(): number { return this.undoLevelsValue; }
+  set undoLevels(n: number) {
+    const v = Math.min(150, Math.max(3, Math.trunc(Number(n)) || 20));
+    this.undoLevelsValue = v;
+    const s = this.rxLive();
+    if (s) {
+      this.rxState = this.rxCall(s, () => s.setUndoLevels(v)).state;
+      this.journalRecord({ k: 'levels', n: v });
+      this.notifyDirty();
+    }
+  }
 
   // ───────────────────────── fontes no arquivo ─────────────────────────
 

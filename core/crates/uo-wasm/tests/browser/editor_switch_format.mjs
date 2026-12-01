@@ -846,7 +846,19 @@ const DECLARED = {
   // theme part — TS C00000 (`w:color`), Rust accent2 of Word's 2023 scheme E97132 (front B's gate-O3, theme_word.rs: Word decides)
   'f2-3-0|file': { end: ['printed pages'], id: 'ED-314 / B gate-O3', why: 'theme colors of a document without a theme part (Word 2023 scheme)' },
   // (the footer's field shading of f2-3-2: ED-304 closed in wave 7c, V — the shell's overlays read every story's lines)
-  'f2-3-2|text': { tags: { 'inline-json': ['answer', 'inlines'] }, end: [], id: 'ED-709', why: 'custom inline data as JSON' },
+  'f2-3-2|text': [
+    { tags: { 'inline-json': ['answer', 'inlines'] }, end: [], id: 'ED-709', why: 'custom inline data as JSON' },
+    // W14 (record uo-docx-layout.md "Hyphenation equal to Word (as built)"): the Manual Hyphenation steps (11–16) under Word's
+    // hyphenation — the Word-measured patterns (`pt-word`, `en-us-word`: the points the dialog offers) and Word's line-end
+    // rules in the oracle's forced layout (which word comes next after a skip) — behind `ts_hyphenation_patterns` (wasm bit
+    // 16), and what follows from them (the dialog's word at 16, the word counts of 17–18 after the hyphen the script applies).
+    // Attributed: a session build with that switch at the TS's everywhere (the registration, the layouts and the oracle's
+    // default options; local, not committed) gives 0 differences here
+    ...[[11, 13, ['answer']], [16, 18, ['answer']], [13, 13, ['events']], [13, 14, ['para', 'sel', 'selected']], [16, 18, ['para', 'sel', 'selected']], [13, 18, ['stats']]].map(
+      ([from, to, facets]) => ({ from, to, facets, end: [], id: 'Word manda sobre o TS (W14, Word\'s hyphenation)', why: 'Word\'s hyphenation (W14, Word-measured patterns and line-end rules): the points offered and the next word after a skip' })),
+    // (the end: the optional hyphen the script applies lands in another word — the screen and the saved body)
+    { end: ['screen (A1 overlays on)', 'saved word/document.xml'], id: 'Word manda sobre o TS (W14, Word\'s hyphenation)', why: 'the optional hyphen of the Manual Hyphenation steps is in another word' },
+  ],
   // custom inline data that is not plain JSON: the session stores the data as JSON text (as the .docx does), the TS element
   // keeps the object until it saves (ED-709)
   'hyperlinks|text': { tags: { 'inline-json': ['answer', 'inlines'] }, end: [], id: 'ED-709', why: 'custom inline data kept as JSON text in the session' },

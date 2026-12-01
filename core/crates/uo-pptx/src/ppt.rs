@@ -76,37 +76,33 @@ fn clock_today() -> (i32, u32, u32) {
 }
 
 fn encrypted() -> PptError {
-    PptError::Format("Apresentação protegida por senha (criptografada) — não é possível abri-la.".to_owned())
+    PptError::Format("the presentation is password-protected (encrypted) and cannot be opened".to_owned())
 }
 
 /// Converts a `.ppt` (the bytes of the file) into the parts of a `.pptx`, in the order the
 /// package lists them (`convertPptToPptx` + the entries of the ZIP it writes). The error messages
-/// are the TS ones (Portuguese: they go to the end user): encrypted files, unsupported versions and
-/// corrupt files.
+/// (encrypted files, unsupported versions, corrupt files) are in English since gate W12 (the TS's
+/// were Portuguese).
 pub fn convert_ppt_to_pptx_parts(bytes: &[u8], options: &ConvertOptions) -> Result<Vec<(String, Vec<u8>)>, PptError> {
     if !is_cfb(bytes) {
-        return Err(PptError::Format("O arquivo não é um .ppt (Compound File) — assinatura ausente.".to_owned()));
+        return Err(PptError::Format("not a .ppt file (no Compound File signature)".to_owned()));
     }
-    let cfb = CfbFile::open(bytes).map_err(|e| PptError::Format(format!("Arquivo .ppt inválido ou corrompido: {e}")))?;
+    let cfb = CfbFile::open(bytes).map_err(|e| PptError::Format(format!("invalid or corrupt .ppt file: {e}")))?;
     if cfb.has("EncryptedPackage") || cfb.has("EncryptionInfo") {
         return Err(encrypted());
     }
     let stream = |name: &str| -> Result<Option<Vec<u8>>, PptError> { cfb.stream(name).map_err(|e| PptError::Internal(e.to_string())) };
     let Some(doc_bytes) = stream("PowerPoint Document")? else {
         if cfb.has("PP40") || cfb.has("PP97_DUALSTORAGE") {
-            return Err(PptError::Format(
-                "Formato do PowerPoint 95 ou anterior não é suportado (use PowerPoint 97-2003 ou .pptx).".to_owned(),
-            ));
+            return Err(PptError::Format("PowerPoint 95 or earlier files are not supported (use PowerPoint 97-2003 or .pptx)".to_owned()));
         }
-        return Err(PptError::Format(
-            "O arquivo não contém uma apresentação do PowerPoint (stream \"PowerPoint Document\" ausente).".to_owned(),
-        ));
+        return Err(PptError::Format("the file holds no PowerPoint presentation (no \"PowerPoint Document\" stream)".to_owned()));
     };
     let current_user = stream("Current User")?;
     let pics = stream("Pictures")?;
     let doc = read_ppt_document(&doc_bytes, pics.as_deref(), current_user.as_deref())?;
     if doc.slides.is_empty() && doc.masters.is_empty() {
-        return Err(PptError::Format("Apresentação .ppt sem slides legíveis.".to_owned()));
+        return Err(PptError::Format("the .ppt presentation has no readable slides".to_owned()));
     }
     let today = options.today.unwrap_or_else(clock_today);
     let parts = ppt_to_pptx_parts(&doc, options, today)?;

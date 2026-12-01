@@ -118,6 +118,22 @@ describe('FontResolver — uso síncrono e avisos', () => {
     expect(r.cssStack('Bellota Text')).toBe('"Liberation Sans", sans-serif');
   });
 
+  it('gate P10: the Slides rule for an unknown latin family — Calibri when installed, else Carlito', async () => {
+    // the Slides viewer/editor's list (`MISSING_FONT_FALLBACKS` of universal-slides-viewer.ts), as PowerPoint draws it
+    const SLIDES = ['Calibri', 'Aptos'];
+    const withCalibri = new FontResolver(fakeEnv({ files: ALL_BUNDLED, installed: ['Calibri'] }).env);
+    withCalibri.configure({ baseUrl: '/f' });
+    await withCalibri.resolve(['Bellota Text', ...SLIDES]);
+    expect(withCalibri.cssStack('Bellota Text', SLIDES)).toBe('"Calibri", "Liberation Sans", sans-serif');
+    const open = new FontResolver(fakeEnv({ files: ALL_BUNDLED }).env);
+    open.configure({ baseUrl: '/f' });
+    await open.resolve(['Bellota Text', ...SLIDES]);
+    expect(open.cssStack('Bellota Text', SLIDES)).toBe('"Carlito", "Liberation Sans", sans-serif');
+    // a family with a metric substitute keeps it (Arial → Liberation Sans)
+    await open.resolve(['Arial']);
+    expect(open.cssStack('Arial', SLIDES)).toBe('"Liberation Sans", sans-serif');
+  });
+
   it('pedidos repetidos reaproveitam a resolução em andamento', async () => {
     const { env } = fakeEnv({ files: ALL_BUNDLED });
     const spy = vi.spyOn(env, 'isInstalled');

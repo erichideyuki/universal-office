@@ -140,6 +140,9 @@ export class SlidesEditSession {
   state(): EditResult { return this.#edit((ed) => ed.state()); }
   markClean(): EditResult { return this.#edit((ed) => ed.markClean()); }
   setFontEmbedding(s: { embed?: boolean; subset?: boolean }): EditResult { return this.#edit((ed) => ed.setFontEmbedding(s)); }
+  /** PowerPoint's "Maximum number of undos" (clamped to 3-150; default 20); lowering it drops the oldest steps */
+  setUndoLevels(n: number): EditResult { return this.#edit((ed) => ed.setUndoLevels(n)); }
+  get undoLevels(): number { return this.#call((ed) => ed.undoLevels()); }
   setRandomSeed(seed: number): void { this.#call((ed) => ed.setRandomSeed(seed)); }
   setTextLang(lang: string): void { this.#call((ed) => ed.setTextLang(lang)); }
   /** false: the answers name the changed parts without their bytes (the element without the TS model keeps no copy) */

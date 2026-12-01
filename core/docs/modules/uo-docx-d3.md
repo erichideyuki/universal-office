@@ -505,9 +505,10 @@ Fuzzing (stable driver, `fuzz/src/d3.rs`, 150 s each after the seeds of the fixt
 
 ## 9. Security review of the sanitizer
 
-The sanitizer (`DocxSanitizer`) is the host's security boundary. The port keeps the C# behaviour exactly
-(parity); what follows are the findings of the review of that behaviour, for the maintainer. None is fixed
-in the port (C# frozen; a fix changes results and needs a decision).
+The sanitizer (`DocxSanitizer`) is the host's security boundary. The port kept the C# behaviour exactly
+(parity); what follows are the findings of the review of that behaviour. Since gate SEC2 (2026-12-01) S1-S5 and S8
+are fixed and S7 partly, by the rules of "SEC2 — rules from other libraries and Word" below; the C# behaviour stays
+behind `SanitizeOptions::csharp_09` for the parity replays.
 
 | # | Finding | Severity | Evidence / recommendation |
 |---|---|---|---|
@@ -542,6 +543,79 @@ fields outside the allowlist replaced by their cached result (nested codes remov
 fields converted only for allowed absolute URLs or internal anchors, customXml removed, the host validator's
 list complete and in order (two-phase), no panic on any input (fuzz + no-panic tests), stale/foreign node
 ids refused.
+
+### SEC2 — rules from other libraries and Word (gate 2026-12-01, Opus 5.5)
+
+The maintainer's answer to SEC2: the .NET sanitizer follows what other libraries do (research and compare), the web component
+likewise, and inside the Electron app the web component behaves as Word does (measure). S6 was fixed by name in the port (A6).
+
+**Word 365 (16.0.20625, invisible COM instance under `word-lock`, read-only opens, nothing clicked; lab
+`core/crates/uo-docx/tools/sec2-lab/` — `gen.mjs`/`gen2.mjs` build one document per case, `word-probe.ps1` reads `Hyperlinks`, `Fields`,
+`Shapes(i).Hyperlink`, the text, and save a copy):**
+
+| Case | What Word does |
+|---|---|
+| S1 hyperlink relationship WITHOUT `TargetMode="External"` (`javascript:`, `https:`, `file:`, a custom scheme, even a relative `other.xml`) | refuses the file ("the file appears to be corrupted"); with Open-and-Repair it opens and the link is DEAD (`Hyperlink.Address` empty, field `HYPERLINK \h` without target). Word never follows it |
+| S1 external `javascript:` / `file:` / custom-scheme hyperlinks | opens; they are live hyperlinks (`Address` = `javascript:void(0)`, `C:\Windows\win.ini`, `uo-lab-scheme:x`); a click goes through Office's hyperlink warning for non-http protocols (documented: "Microsoft Office has identified a potential security concern", `DisableHyperlinkWarning`) |
+| S2 `_rels/.rels` with an external `javascript:` hyperlink / an external relationship of an unknown type | opens, ignores both (no hyperlink, nothing in the text); on save the hyperlink is DROPPED, the unknown type is kept |
+| S2 `_rels/.rels` with an INTERNAL `javascript:` hyperlink | refuses (corrupted); repaired: ignored |
+| S3 VML `href="javascript:…"` / `href="https://…"` on `v:rect` | live shape hyperlinks (`Shapes(i).Hyperlink.Address`, `Hyperlinks` type 1); kept on save. `o:href` is NOT a link (ignored, dropped on save) |
+| S4 glossary part with an object, a `MACROBUTTON` field and a `javascript:` link | opens; nothing of it is in the document (fields 0, hyperlinks 0); building blocks only reach the text when a user inserts them (Quick Parts). Both synthetic glossaries were dropped by Word's save (not conclusive for Word-made glossaries) |
+| S5 `begin` + `instrText` without `end` (with and without `separate`) | NO field (`Fields.Count` 0); the instruction is shown and SAVED as plain text: `<w:t xml:space="preserve"> QUOTE "open-quote" after begin</w:t>` |
+| S7 one paragraph of 10,000 / 100,000 runs | opens in 0.25 s / 0.97 s (linear) |
+| S8 part declared `windows-1252` (bytes E9 80 9C) | opens: `café € œ` — code page 1252 |
+| S8 part declared `ISO-8859-1` (same bytes) | opens: `é`, U+0080, U+009C — strict Latin-1, NOT the WHATWG 1252 mapping |
+| S8 the same bytes declared `UTF-8` (invalid UTF-8) | refuses ("Word error trying to open the file") |
+
+**What other libraries do** (documentation and source; the full notes with links are in the frontier's report):
+System.IO.Packaging (under the Open XML SDK) rejects an Internal relationship with an absolute target while loading the `.rels`
+(`RelationshipTargetMustBeRelative`) and checks no scheme on External ones; the Open XML SDK turns every hyperlink relationship into a
+`HyperlinkRelationship` and filters no scheme; OpenXmlPowerTools' `WmlToHtmlConverter` writes the target into `href` unfiltered.
+HTML sanitizers allow-list schemes: DOMPurify (http/https/ftp/mailto/tel/…), mganss HtmlSanitizer (http, https), OWASP Java
+HTML Sanitizer `LINKS` (http, https, mailto, relative), OWASP XSS cheat sheet ("allow-list http and HTTPS"). LibreOffice turns VML
+`href` into a live shape hyperlink (`oox/vml`, tdf#123626) and has a CVE history on link schemes (CVE-2023-6186, CVE-2024-3044).
+LibreOffice carries the glossary through untouched (grab bag); CDR products (Glasswall) have no glossary switch. ECMA-376 §17.16.18:
+a field not closed before the end of its story generates no field. Office loads only a few relationship types from the package root
+(officeDocument, properties, thumbnail, signatures, ribbon `customUI`, web-extension task panes). XML 1.0 §4.3.3 requires only UTF-8
+and UTF-16; OPC (ECMA-376 Part 2, M1.17) allows only those two; System.Xml on .NET 8 refuses `windows-1252` (no code-pages provider)
+and reads `ISO-8859-1` as Latin-1; it throws on invalid UTF-8.
+
+**Rules, per surface** (".NET" = the sanitizer / Editing API; "browser" = the web components; "Electron" = the web components in
+the desktop app):
+
+| # | Other libraries | Word | .NET rule | Browser rule | Electron rule (= Word) | Done |
+|---|---|---|---|---|---|---|
+| S1 | no library checks schemes; System.IO.Packaging refuses an internal absolute target | refuses the file; repaired = dead link | every hyperlink relationship is scheme-checked whatever its mode: an internal one with an absolute URI outside the allowed schemes is removed and its `w:hyperlink` unwrapped to text | already safe: Ctrl+click opens only http/https/mailto (now case-insensitive in the editor, as Word), other targets are only reported in `udv-link-click` | http/https/mailto open in the system browser (now also from Write: the desktop blocked them); every other scheme does not open (Word asks first: see "for the maintainer") | yes |
+| S2 | no sanitizer documents it; Office uses few root types | ignores external/unknown root relationships; drops a root hyperlink on save; refuses an internal one | the package relationships go through the same walk as the parts (unsafe types, external non-hyperlinks, disallowed schemes removed) | n/a (the components never follow root relationships) | n/a | yes |
+| S3 | LibreOffice makes `href` a live link; no converter filters it | `href` is a live shape link, `o:href` is ignored | `href`/`o:href` on VML elements keep only allowed URLs and internal anchors (`#…`); the shape stays | n/a: the readers do not make VML `href` a link (no link box) | n/a (same) | yes |
+| S4 | passed through (LibreOffice), not covered (CDR) | not in the document until a user inserts the building block | the glossary document and the comments part are swept like the stories: objects/controls/altChunk removed, fields outside the allowlist replaced by their result, links scheme-checked (their relationships were already walked) | n/a (no Quick Parts gallery reads the glossary) | n/a | yes |
+| S5 | spec: no field; LibreOffice/Pandoc have had bugs on it | no field; the instruction becomes plain text, saved so | Word's result: the field characters go and each `instrText` becomes a `w:t` with the same text (no reader can take it for a field) | the readers already show no field for it | same | yes |
+| S7 | size caps (Open XML SDK `MaxCharactersInPart`, default unlimited), linear algorithms; no library budgets find/replace | linear open | caps at open already bound the input (part bytes, elements, depth); `ReplaceTextWithImage` finds the next `docPr` id once and counts up (was a walk of every story per match; same ids). Left: the per-match rebuild of the paragraph text in `ReplaceTextWithImage` (quadratic in matches per paragraph) — see below | the session's own caps (W4) | same | partly |
+| S8 | OPC: only UTF-8/UTF-16; System.Xml refuses 1252, Latin-1 for 8859-1, throws on invalid UTF-8 | decodes 1252 as code page 1252, 8859-1 as Latin-1; refuses invalid UTF-8 | bytes that are not UTF-8 under a `windows-1252`/`ISO-8859-1` declaration are decoded as Word does (in `uo-opc`, so every reader agrees); the output is UTF-8. Invalid UTF-8 under a UTF-8 declaration: refuse (Word, System.Xml) — proposed, not built | same decoding (one engine) | same | decoding yes, refusal no |
+
+**Compatibility:** `SanitizeOptions::csharp_09` (hidden; ABI flag bit 31 `CSHARP_09`) keeps the C# 0.9 behaviour of S1-S5 for
+the parity replays; `remove_unsafe_content_csharp_09` is the "unsafe" script's. `parity_d3` replays every sanitizing script both
+ways: the C# capture is matched with `csharp_09`, and the product rules are listed where they differ (see the result below).
+
+**Result:** `parity_d3` 100,872 facets equal, 0 mismatches with `csharp_09`; the product rules change 4 of the 11,208 sanitizing
+runs (2,802 documents × content/output/valid/unsafe), all four on `fixtures/sanitizer-gaps.docx` (`UO_D3_SEC2_EXPECT=4` asserts
+the count); no corpus document carries an internal URL hyperlink, a root hyperlink, a VML `javascript:` link, a glossary/comments
+part with active content, an unterminated field or a non-UTF-8 part. The .NET `corpus-check` accepts the same four runs
+(`ParityMain.Sec2Changed`). Tests: `tests/sec2_sanitizer.rs` (7: S1 internal URL targets, S1 relative targets untouched, S2, S3,
+S4, S5, S7 consecutive `docPr` ids over 200 matches), `uo-opc` `declared_encoding_tests` (2), `memory_d3`/`nopanic_d3` green.
+Web component: `external-link.ts` scheme test case-insensitive (`notice.test.ts` cases added). Desktop: `main.cjs` opens
+http/https/mailto document links in the system browser from all three editors (Write blocked them), logged as `link-external`
+instead of launched in the smoke run; the rest stays denied (`window-open-blocked`).
+
+**For the maintainer (not built):**
+1. Electron, non-http schemes: Word follows `file:` and registered protocols after its security prompt; the desktop app opens none
+   (stricter). Matching Word needs a confirmation dialog in the main process before `shell.openExternal` of an arbitrary scheme —
+   the vector of Follina-style attacks (`ms-msdt:`, `search-ms:`). Recommendation: keep them closed.
+2. S8 refusal of invalid UTF-8 (Word and System.Xml refuse; the readers replace with U+FFFD): refusing in the viewer turns a
+   damaged document that shows today into an error. Recommendation: refuse in the .NET Editing API only.
+3. S7 remaining: a work budget (matches per call) for `ReplaceTextWithImage`/`Replace` when templates come from users.
+4. S2: an allow-list of root relationship types (as Office reads them) instead of the deny rules — Word itself keeps unknown root
+   relationships on save, so the deny rules are what Word does.
 
 ## 10. Files touched outside `src/api/`
 
@@ -578,7 +652,7 @@ ids refused.
   alternative, needed when Xlsx and Pptx move to Rust); D3A-10 `ImportBody(doc, doc)` imports from a clone (not
   measured against 0.9); D3A-11 negative caps count as 0, counts saturate; D3A-12 a caught panic poisons the handle;
   D3A-13 `uo_docx_run(op)`.
-- The maintainer's decisions on S1-S8 (port and C# keep the current behaviour) and G27 (ship the hybrid NuGet or wait
+- S1-S8: decided at gate SEC2 (§9 "SEC2"; four points left for the maintainer there). G27 (ship the hybrid NuGet or wait
   for the Rust PDF path): unchanged.
 - **For the milestone-2 gate**:
   1. (done in fix round 1) `dotnet test UniversalOffice.Docx.Tests` with the cargo release build inside (42/42), the

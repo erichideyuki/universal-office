@@ -16,7 +16,7 @@
 //!
 //! # Messages (schema `schema/slides_edit.uos`, generated codec in `slides_edit/codec`)
 //! - `uo_slides_editor_apply(ed, deck, Apply)`, `uo_slides_editor_undo`, `_redo`, `_set_ui`, `_mark_clean`,
-//!   `_set_font_embedding`, `_state` answer an `EditResult`: the outcome (`Ok(Outcome)` or `Err(message)`: a failed
+//!   `_set_font_embedding`, `_set_undo_levels`, `_state` answer an `EditResult`: the outcome (`Ok(Outcome)` or `Err(message)`: a failed
 //!   command leaves the package as it was, decision B8-1), the UI state the shell mirrors, and the parts that changed
 //!   since the previous answer (the shell keeps its own copy of the package in step with them).
 //! - `uo_slides_editor_copy_shape(ed, deck, id)` answers a `Clip` (status 1: nothing to copy); `Op.PasteShape` takes it
@@ -338,6 +338,29 @@ pub unsafe extern "C" fn uo_slides_editor_set_font_embedding(
     let opt = |v: i32| (v >= 0).then_some(v != 0);
     e.editor.set_font_embedding(opt(embed), opt(subset));
     e.answer(d, w::ApplyOutcome::Ok(w::Outcome::Nothing))
+}
+
+/// PowerPoint's "Maximum number of undos" of the session (gate P1): `levels` clamped to 3-150 (the default is 20). Lowering
+/// it drops the oldest steps at once, so the answer is an `EditResult` (outcome `Nothing`) with the history flags.
+///
+/// # Safety
+/// `ed`/`deck` must be null or live handles.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_editor_set_undo_levels(ed: *mut UoSlidesEditor, deck: *mut UoSlidesDeck, levels: u32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees the handles.
+    let Some((e, d)) = (unsafe { pair(ed, deck) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    e.editor.with_deck(d.deck_mut(), |s| s.set_undo_levels(levels));
+    e.answer(d, w::ApplyOutcome::Ok(w::Outcome::Nothing))
+}
+
+/// The "Maximum number of undos" in force (3-150), 0 for a null handle.
+///
+/// # Safety
+/// `ed` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_editor_undo_levels(ed: *const UoSlidesEditor) -> u32 {
+    // SAFETY: the caller guarantees `ed` is null or a live handle.
+    unsafe { ed.as_ref() }.map_or(0, |e| e.editor.undo_levels())
 }
 
 /// Seeds the editor's `Math.random()` (the creation ids of copies; the shell passes `crypto.getRandomValues`).

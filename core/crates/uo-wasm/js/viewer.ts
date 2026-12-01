@@ -55,6 +55,8 @@ class Instance {
   handles = 0;
   /** the live page-lifetime environments (`newEnv({ page: true })`): fonts and hyphenation shared by every viewer of the page */
   pageEnvs = 0;
+  /** gate W3: holders that keep the instance alive with no handle (an editor: its session is not counted in `handles`) */
+  pins = 0;
   readonly exports: WebAssembly.Exports;
 
   constructor(exports: WebAssembly.Exports) {
@@ -478,6 +480,15 @@ export interface ViewerModule {
   adopt(inner: WriteLayout, prev?: DecodedLayout | null): DecodedLayout;
   /** marks the instance dead after a trap seen outside this module (the session's own calls) */
   kill(): void;
+  /** gate W3: keeps the instance from being released while no document is open (the editor pins the module it binds) */
+  pin(): void;
+  /**
+   * Gate W3: when nothing of the instance is open (no document, layout or element-lifetime environment: `handles` 0) and nobody
+   * pinned it, the instance is dropped — its WebAssembly memory (the page environments' fonts and hyphenation included) is
+   * returned once the callers let go of this object — and the next `loadViewerModule` instantiates a fresh one from the same
+   * compiled module. `true` when it was released.
+   */
+  releaseIfIdle(): boolean;
 }
 
 let loading: Promise<ViewerModule> | null = null;
@@ -531,6 +542,12 @@ function makeModule(inst: Instance, uo: WriteBinding, engine: 'wasm' | 'js', exp
     binding: uo,
     adopt: (inner, prev) => new DecodedLayout(inst, inner, prev),
     kill: () => kill(inst),
+    pin: () => { inst.pins++; },
+    releaseIfIdle: () => {
+      if (inst.dead || inst.handles !== 0 || inst.pins !== 0) return false;
+      kill(inst);
+      return true;
+    },
   };
 }
 

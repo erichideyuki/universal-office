@@ -900,7 +900,7 @@ sigmas within 2 %, the shadow), `the_plan_scales_with_the_resolution` (the 12 pt
 | G11 | .NET `Now` + `UtcOffset`: one fixed offset per conversion (a DST change between now and a CREATEDATE is not modelled) | a time-zone table (`TimeZoneRule::Table`) from `TimeZoneInfo` |
 | G12 | The facade drops the 0.9 surfaces listed in "API breaks" (items 2–6) | keep wrappers for one release |
 | G13 | `DocxPdfConverter.Shared` = machine fonts, untrusted; `SubstituteFontProvider.Shared` returns it | — |
-| G14 | NuGet native packaging: `runtimes/<rid>/native` from `target/native-pack/<rid>`; **built 2026-12-01** for win-x64, win-arm64, linux-x64, linux-arm64, osx-x64, osx-arm64 (`nuget-native` in `publish-packages.yml`; section ".NET on the Rust facades (as built)"); linux-musl-x64 not built | Wasmtime (one `.wasm` for every RID) |
+| G14 | **Answered 2026-12-01 (gate N1/G14): the library moved to the package `UniversalOffice.Native`, linux-musl-x64 added, osx-x64 kept — section "Gate answers of 2026-12-01".** NuGet native packaging: `runtimes/<rid>/native` from `target/native-pack/<rid>`; **built 2026-12-01** for win-x64, win-arm64, linux-x64, linux-arm64, osx-x64, osx-arm64 (`nuget-native` in `publish-packages.yml`; section ".NET on the Rust facades (as built)"); linux-musl-x64 not built | Wasmtime (one `.wasm` for every RID) |
 | G15 | The foundation placeholder projects `core/dotnet/UniversalOffice.Native(.Tests)` are replaced by `UniversalOffice.Docx` (named after the NuGet; D3's Editing API joins this assembly), `.Tests`, `.Smoke`; the CI `dotnet` job line changed accordingly | — |
 | G16 | Phone profile: effect layers capped at 2^22 px | — |
 | G17 | Server hyphenation: the seven pattern sets compiled into the native library, all "loaded", filtered by `HyphenationLanguages` (the C# behaviour) | load per document |
@@ -914,7 +914,7 @@ sigmas within 2 %, the shadow), `the_plan_scales_with_the_resolution` (the 12 pt
 | G25 | **Package limits by trust (implemented).** `Trust::Untrusted` opens with the C# limits (256 MiB per part, 512 MiB in total); trusted keeps the target defaults (2 GiB per binary part, 4 GiB total natively). Evidence: with deflate's 1,032:1 a 4 MB upload could hold up to 4 GiB per conversion; the new release tests return `LIMIT_EXCEEDED` for 600 MiB over three parts and for one 257 MiB part | The C# limits for both trust levels (the frozen C# applies them to every caller), with an explicit facade option to raise them |
 | G26 | **A trap kills the instance (implemented).** After a `WebAssembly.RuntimeError` the viewer's instance is dead and the next use loads a fresh module. Not covered: the wasm2js engine (`engine: 'js'`), whose traps are plain JS errors; V8 stack exhaustion inside a wasm call (a `RangeError`, not a `RuntimeError`), which `call()` does not treat as fatal (unreachable today: nesting is capped at 64 and 200-level documents pass in wasm); an element that is not the one that trapped keeps reading its old layouts as freed until it loads again | Accept, or detect traps of the js engine (which means telling its errors from the ordinary `WriteError`s) |
 | G27 | **A full page environment (SPEED-1 with S7, implemented as a fallback).** A refused `pushFamily` (OverBudget on the shared 128 MiB ledger) keeps the substitute instead of failing the document; the environment stays full until reload (face #15 of 8 MiB is refused) | Rebuild the page environment when it is full (needs reference counting of the sessions that use it) |
-| G28 | **The viewer's wasm memory never shrinks (S8).** One module per page (SW-10) and a page environment that is never freed (SPEED-1) keep `memory.buffer` near its high-water mark (about 192 MiB after a 500-page document) until reload, where the TS memory is collected; the viewer always uses the desktop font profile (SW-11). Nothing in the records stated this for iOS 15 | Drop and re-instantiate the module when no viewer holds a document; the phone profile on touch devices; or accept and document it |
+| G28 | **Done 2026-12-01 (gate W3): the module is released when no viewer holds a document — section "Gate answers of 2026-12-01".** **The viewer's wasm memory never shrinks (S8).** One module per page (SW-10) and a page environment that is never freed (SPEED-1) keep `memory.buffer` near its high-water mark (about 192 MiB after a 500-page document) until reload, where the TS memory is collected; the viewer always uses the desktop font profile (SW-11). Nothing in the records stated this for iOS 15 | Drop and re-instantiate the module when no viewer holds a document; the phone profile on touch devices; or accept and document it |
 | G29 | **M3 baseline of the page environment (S6).** Retained after close, 200 cycles of the SW's 10 documents: 13,610,330 B live and 20,643,840 B buffer against 4,850,392 B and 17,039,360 B before SPEED-1 (+181 % live, over the 10 % M3 rule); the section-8 line (16,577,181 B) was the `--mode all` run, whose parity phase fills the environment first; stride 6 alone 12,569,061 B. Flat, 0 handles, 1 page environment | Approve the page-lifetime baseline, or ask for a reduction (fewer faces kept, free the environment when no viewer holds a document: G28) |
 | G30 | **Speed rows slower than TS, and CI.** (1) The wasm layout of the 500-page document is 1.40x TS in Node (5.9 s against 4.2 s; native 0.97x); per-page cost +45 % from 100 to 500 pages (native +9 %, TS +2 %); not tier-up (`--no-liftoff` 6.98 s against 7.12 s), not interference. Profile the allocator and `memory.grow` at the 192 MiB high-water, page faults and locality, or accept it as the stress case. (2) Chromium: S2 total 1.12-1.20x TS, S0 cold about 1.8x, wasm layout 9.0 s against 7.1 s, while the same module in Node is 0.94x TS; the tier-up explanation is unmeasured (Liftoff against TurboFan, code cache). (3) The Rust server PDF against the frozen C# was never timed. **CI (blocker, S1):** `rust-core.yml` has never run (the branch was never pushed; agents may not push), so the painter, viewer and fuzz jobs, `cargo deny bans licenses`, the dotnet matrix, LeakSanitizer and the Linux WebKit painter are unproven, as is everything in these records that says "CI covers it" | Measure the Chromium tier-up and accept or reject a Chromium-total gap above TS for the gate; push the branch (or a bundle to a private remote) and get one green run before the gate |
 | G31 | **Security review items still open.** G5's untrusted caps (kernel radius 256, masks and layers 16 Mpx, images 40 Mpx) were never measured on the corpus beyond the untrusted equality of `server_parity`; the uo-drawingml blur/fill/morph time bounds; uo-docx F21/I2 (`max_numbering_levels` 9); real Safari 15 / iOS (BrowserStack needs `/mcp` re-authorisation) | Decide the numbers; run the sweeps |
@@ -8788,3 +8788,104 @@ included), `cargo test -p uo-testkit --lib` 8/8 (the moved directories exist).
 5. Real Safari/WebKit runs of the converter (Chromium only here).
 6. The browser bundling test `test/browser-build.mjs` was not run (no `node_modules` in this worktree); the published folder was
    loaded in Chromium instead.
+
+## Gate answers of 2026-12-01 (as built) (2026-12-01, Opus 5.5 — W3, N1, G14, P10, W12, Safari findings)
+
+The maintainer's answers of 2026-12-01 (`core/docs/gate-0.10-decisions.md`) applied. Built and verified on an isolated
+snapshot (HEAD + this frontier's files: the hyphenation frontier's `uo-fonts` data was being regenerated in the shared tree)
+and copied back.
+
+### W3 — the viewer releases the engine module when nothing is open
+
+- `ViewerModule.releaseIfIdle()` (`core/crates/uo-wasm/js/viewer.ts`): with `handles` 0 (no document, layout or element
+  environment) and no pin, the instance is killed as after a trap (`current`/`loading` reset), so its `WebAssembly.Memory` —
+  the page environments' fonts and hyphenation included — is unreachable once the callers drop it; the next
+  `loadViewerModule` instantiates a fresh one. `ViewerModule.pin()`: the editor pins the module it binds
+  (`startRustEditor`; its session is not counted in `handles`), so a page with an editor never releases it.
+- `RustSession.dispose()` (`write/packages/viewer/src/rust-engine.ts`) asks for the release after freeing its document and
+  drops the page environments (`pageFonts.clear()`; the fetched asset bytes stay in `assetFiles`), then forgets the module;
+  the element's `disconnectedCallback` also drops its freed layouts (`layout`, `printLayoutCache`: a detached element kept by
+  the host would keep the dead memory reachable; a reconnection reopens from `fileBytes`).
+- `loadWrite` (`js/write.mjs`) keeps the compiled `WebAssembly.Module` per source (URL text, else object identity): the
+  re-instantiation neither fetches nor compiles, and a read-once source (a `Response`, a promise of one) still works for the
+  second instance.
+- Measured (Chromium headless shell, `viewer_switch.mjs --mode release`, count+write build): the 500-page document
+  (gen_docs seed 14, 496 pages, 15.3 s) holds a 281.8 MiB wasm buffer while open; after close and GC the renderer's working
+  set is **181.1 MiB with the release** (147.6 MiB before the open; the memory object is collected) against **366.6 MiB with
+  the module kept** (pinned: the 0.10 behaviour before W3; the memory object still reachable, 189.4 MiB). The next open of a
+  one-page document after a release: `loadDocx` to the first installed layout **35 ms** (median of 7) against **6 ms** with
+  the module kept by another viewer; settled 281 ms against 249 ms. The fonts are not fetched again (18 font requests for the
+  whole page); the cost is the instantiation and the push of the asset faces into the new environment.
+- `--mode memory` (60 cycles over 10 documents): every close released the module, one page environment while open, live
+  bytes and buffer while open flat per document after warm-up (buffer 11.4–17.4 MB per open; before W3 the page kept 20.6 MB
+  for good). `--mode faults` passes (trap → fresh module, refused fonts). `--mode parity` (stride 10): 12 documents, 0
+  differences. Viewer vitest 29 passed (with the wasm), `engine-release.test.ts` (fake module: the last close releases, a
+  pinned module never).
+- Not done: Sheet and Slides keep their module for the page (not asked); the compiled module stays cached for the page (its
+  code, not the linear memory).
+
+### N1 + G14 — `UniversalOffice.Native` and linux-musl-x64
+
+- New project `core/dotnet/UniversalOffice.Native` (no managed code: `IncludeBuildOutput=false`, no symbols, no dependency
+  groups): `runtimes/<rid>/native/` from `core/target/native-pack/<rid>/` and `licenses/rust/` from `core/licenses`; the
+  `UoRequireRids` and notices checks moved here, plus a refusal of a pack without any library. `UniversalOffice.Docx`,
+  `.Xlsx`, `.Pptx` reference it (a plain `ProjectReference`: with `ReferenceOutputAssembly=false` NuGet drops the dependency —
+  measured); `Directory.Build.targets` makes it `[x.y.z]`. Xlsx and Pptx still depend on Docx: the P/Invoke layer, the
+  SafeHandles, the error mapping and the public exception types (`UniversalOfficeException`, `OfficeLimitExceededException`)
+  live in the Docx assembly, and moving them would change the public API (the decision kept it as built).
+- `publish-packages.yml`: `nuget-native` gains `linux-musl-x64` (`ubuntu-22.04`, `rust:1-alpine` container, `RUSTFLAGS=-C
+  target-feature=-crt-static`: a static musl target drops the `cdylib`); osx-x64 kept; the pack loop is Native, Docx, Xlsx,
+  Pptx, Converter with seven RIDs required; the push order Native → Docx → Xlsx → Pptx → Converter. The workflow parses; the
+  job-level contexts are the allowed ones. **musl not built locally** (the target is not installed here): the first CI run
+  proves it.
+- Verified (win-x64, `cargo build -p uo-ffi --release --target x86_64-pc-windows-msvc`, 22,425,088 B, in
+  `core/target/native-pack/win-x64/`) `dotnet pack` of the five with `-p:Version=0.10.0-local.3 -p:UoRequireRids=win-x64`:
+  Native 8.85 MB (`runtimes/win-x64/native/uo_ffi.dll`, `licenses/rust/` 38 files, README; no `lib/`, no dependencies, no
+  `.snupkg`), Docx 74 KB (depends on `UniversalOffice.Native [0.10.0-local.3]`), Xlsx 36 KB and Pptx 15 KB (Docx + Native,
+  exact), Converter 23 KB (Docx, Xlsx, Pptx exact + PdfPig 0.1.15); each facade with its `.snupkg`. With
+  `UoRequireRids="win-x64 linux-musl-x64"` the Native pack fails ("No native library for linux-musl-x64"). Consumer
+  (`core/target/tmp/consumer-n1`, net8.0, `PackageReference UniversalOffice.Converter 0.10.0-local.3`, a folder feed of the
+  packs plus a folder of the cached PdfPig, an empty isolated `NUGET_PACKAGES`, no network): the restore brings
+  `universaloffice.native` transitively, the portable build's `deps.json` lists `runtimes/win-x64/native/uo_ffi.dll` and the run
+  converts docx → PDF 191,289 B + Markdown 94,614 chars, xlsx → Markdown 195 chars, pptx → PDF 67,744 B + Markdown 192 chars.
+  C# tests (release `uo_ffi.dll` with `count`): Docx 52/52, Xlsx 48/48, Pptx 19/19 (the re-blessed `slides-native.tsv`),
+  Converter 6/6.
+- Docs: `docs/publishing.md` (table, version rules, RID table, pack/publish steps), the root `README.md`, the Docx/Xlsx/Pptx
+  READMEs, the new `UniversalOffice.Native/README.md`, `docs/development.md`, CHANGELOG 0.10 ".NET".
+
+### P10 — unknown latin family in the Slides PDF
+
+Recorded in `uo-pdf.md` "Fallback fonts" (the "Unknown latin family" item): `SlidesRules::ts_unknown_latin`,
+`FontSource::face_known`, `UNKNOWN_LATIN_FAMILY`; the server's `ServerFaces` (`uo-ffi/src/slides.rs`) answers by the family
+alone. `slides-native.tsv` re-blessed: 44 of 93 decks changed (open fonts only); `export-pdf.tsv` 33 of 52 PowerPoint-rule PDFs.
+
+### W12 — developer messages in English
+
+Changed: Rust 14 (`uo-pptx` `.ppt` converter 10: `ppt.rs`, `ppt/reader.rs`, `ppt/error.rs`; `uo-dml-render` `ReadError` 3;
+`uo-xlsx` session `select_range` 1); JS 21 (`desktop/main.cjs` 11, `sheet` 6, `shared/fonts` `sfnt.ts` 1, `shared/ui`
+`plugin-registry.ts` 1, the plugin toolbar warnings of `universal-slides.ts` and `universal-write.ts` 2). Already English: the
+C# facades, the converter, the wasm JS glue's status tables. Left:
+- `shared/spell/src/checker.ts` (4: the Worker's errors, a missing dictionary/engine, the Worker timeout) and `engine.ts` (3:
+  dictionary encoding, `Hunspell_create`, dictionary not loaded): the 0.9.4 port is working on the spell worker; to translate
+  after it lands.
+- Not developer messages (kept, they follow the document or UI language like the Office apps, most with en/es variants): the
+  Word field results and errors (`Erro! Indicador não definido.`, `!Divisão por zero`), Word's Find/Sort refusals, Excel's entry
+  refusals (`Não é possível alterar parte de uma matriz.`), default names written into documents (`Série1`, `Planilha1`,
+  `Anotações`, `Autor desconhecido`, `Anônimo`), and the `<Application>` text of converted `.doc`/`.ppt` files.
+- Internal, not surfaced: `uo-calc` `unsure_reasons` (3 Portuguese diagnostics, keyed by the TS capture).
+- End-user display of a developer message: the Slides app's `openFailed`/`saveFailed`/`exportFailed` flash shows the
+  engine's `e.message` (now English) inside the localized sentence; the desktop app's default file names in `preload.cjs`
+  (`Apresentação.pptx`) and the `'Documento'` fallback of `main.cjs` are UI text outside `desktop/i18n.cjs`.
+
+### Safari-run findings
+
+- (a) `RustSession.prepare` checks after every await that its document is still the session's (and the session and the
+  environment alive) and stops silently otherwise; a real registration failure is still warned once. Test
+  `engine-hyphenation.test.ts` (fails without the fix: the freed session was asked, the false warning printed).
+- (b) `site/favicon.ico` (16/32/48) and `site/apple-touch-icon.png` + `-precomposed.png` (180, the suite icon on white) are
+  rasterized from `site/assets/icons/universal-office.svg` by the desktop pipeline (`desktop/build/gen-icons.mjs`, new
+  `--site` mode / `npm --prefix desktop run build:site-icons`; the full `build:icons` writes them too) and linked in the
+  `<head>` of the 15 pages and of the docs template (`tools/site/gen-docs.mjs`).
+- (c) `liberationsans-*-advances.json` came from the viewer's asset fetch (`fetchAssets`), which asked every asset face for an
+  advance table; only Aptos and Calibri have one (Word's measured advances for the proprietary faces). `ADVANCES_FAMILIES`
+  limits the request; tested in `engine-hyphenation.test.ts`.
