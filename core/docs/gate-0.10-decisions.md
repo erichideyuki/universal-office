@@ -11,7 +11,7 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
 
 - [ ] **Push do `rust-core`**: o `origin/rust-core` está em `a0dcced7` (24/11); o local está em `bb665f16` (01/12), com todo o plano só-Rust commitado.
 - [ ] **1ª execução verde do `rust-core.yml`**: nunca rodou (o arquivo era recusado pelo GitHub; corrigido em `0f71b929`). Vem com o seu push. As 5 plataformas da biblioteca nativa além de win-x64 também compilam pela 1ª vez no CI.
-- [ ] **Teste em Safari real**: em andamento pelo BrowserStack + devtunnel (resultado no resumo da sessão).
+- [x] **Teste em Safari real** (01/12, BrowserStack + devtunnel): Safari 27 e 16.5 no macOS, iPhone e iPad com iOS 27 — Write, Sheet, Slides, diff e os dois visualizadores abrem, desenham, editam e exportam, sem erro; CSP estrita com `wasm-unsafe-eval` ok no Safari 16.5. Não coberto: digitação real no iOS, Safari/iOS 15. Evidências em `core/target/tmp/safari/`.
 - [ ] **Merge da 0.10 na `main`** (ver X1: a 0.9.4 do `origin/main` não está no `rust-core`).
 - [ ] **Publicar** na ordem font-files → npm → NuGet pelo `publish-packages.yml`, primeiro com `dry_run`.
 - [ ] **Trusted Publishing no nuget.org** para os ids que a 0.10 publicar.
