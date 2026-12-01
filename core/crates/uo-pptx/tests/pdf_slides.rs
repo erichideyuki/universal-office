@@ -193,8 +193,10 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
     assert_eq!((ts_links, ts_off), (994, 2089), "the TS-era link rectangles");
 }
 
-/// `(links, off the page, not written, hidden slides)` of the 538 decks under PowerPoint's rules.
-const PP_LINKS: (u64, u64, u64, usize) = (11713, 9102, 1494, 14);
+/// `(links, off the page, not written, hidden slides)` of the 538 decks under PowerPoint's rules. P10 (2026-12-01: an
+/// unknown latin family drawn in Calibri/Carlito, not Liberation Sans) wraps some linked lines differently: was
+/// (11713, 9102, 1494, 14) with `ts_unknown_latin`.
+const PP_LINKS: (u64, u64, u64, usize) = (11668, 9074, 1491, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.

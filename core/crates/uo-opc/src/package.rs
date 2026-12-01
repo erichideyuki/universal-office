@@ -150,7 +150,61 @@ impl std::fmt::Debug for Package {
     }
 }
 
-/// Decodes part bytes like `new TextDecoder().decode(bytes)`, optionally honouring a UTF-16 BOM.
+/// The single-byte encoding an XML declaration names (`<?xml ... encoding="..."?>` at the start), for bytes that are
+/// not UTF-8: Word decodes a part declared `windows-1252` as code page 1252 and one declared `ISO-8859-1` as Latin-1
+/// (bytes 0x80-0x9F stay C1 controls), measured on Word 365 (record `uo-docx-d3.md` 9 "SEC2", S8).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum SingleByte {
+    Cp1252,
+    Latin1,
+}
+
+fn declared_single_byte(bytes: &[u8]) -> Option<SingleByte> {
+    let head = bytes.get(..bytes.len().min(256))?;
+    let rest = head.strip_prefix(b"<?xml")?;
+    let end = rest.windows(2).position(|w| w == b"?>")?;
+    let decl = rest.get(..end)?;
+    let at = decl.windows(8).position(|w| w == b"encoding")?;
+    let after = decl.get(at + 8..)?;
+    let after = after.get(after.iter().position(|&b| b == b'=')? + 1..)?;
+    let open = after.iter().position(|&b| b == b'"' || b == b'\'')?;
+    let quote = *after.get(open)?;
+    let value = after.get(open + 1..)?;
+    let label = value.get(..value.iter().position(|&b| b == quote)?)?;
+    let label = std::str::from_utf8(label).ok()?.trim_matches(|c: char| matches!(c, ' ' | '\t' | '\r' | '\n')).to_ascii_lowercase();
+    match label.as_str() {
+        "windows-1252" | "cp1252" | "x-cp1252" => Some(SingleByte::Cp1252),
+        "iso-8859-1" | "iso8859-1" | "iso_8859-1" | "latin1" | "l1" => Some(SingleByte::Latin1),
+        _ => None,
+    }
+}
+
+/// Code page 1252 over 0x80-0x9F (the five unassigned bytes map to the C1 control of the same value, as Windows does).
+const CP1252_HIGH: [u16; 32] = [
+    0x20AC, 0x0081, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008D, 0x017D, 0x008F, 0x0090,
+    0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0x009D, 0x017E, 0x0178,
+];
+
+fn decode_single_byte(bytes: &[u8], enc: SingleByte) -> String {
+    bytes
+        .iter()
+        .map(|&b| match (enc, b) {
+            (SingleByte::Cp1252, 0x80..=0x9F) => {
+                CP1252_HIGH.get(usize::from(b - 0x80)).and_then(|&u| char::from_u32(u32::from(u))).unwrap_or('\u{FFFD}')
+            }
+            _ => char::from(b),
+        })
+        .collect()
+}
+
+/// Bytes that are not UTF-8 but declare `windows-1252` or `ISO-8859-1` decoded as Word decodes them; `None` for the
+/// rest (decoded as UTF-8 with U+FFFD, as before).
+fn decode_declared(bytes: &[u8]) -> Option<String> {
+    declared_single_byte(bytes).map(|enc| decode_single_byte(bytes, enc))
+}
+
+/// Decodes part bytes like `new TextDecoder().decode(bytes)`, optionally honouring a UTF-16 BOM. Bytes that are not
+/// UTF-8 and whose XML declaration names `windows-1252` or `ISO-8859-1` are decoded with that code page, as Word does.
 pub fn decode_text(bytes: &[u8], utf16: bool) -> Cow<'_, str> {
     if utf16 {
         let le = match bytes {
@@ -169,6 +223,11 @@ pub fn decode_text(bytes: &[u8], utf16: bool) -> Cow<'_, str> {
             return Cow::Owned(char::decode_utf16(units).map(|c| c.unwrap_or('\u{FFFD}')).collect());
         }
     }
+    if std::str::from_utf8(bytes).is_err()
+        && let Some(text) = decode_declared(bytes)
+    {
+        return Cow::Owned(text);
+    }
     zip::decode_utf8(bytes)
 }
 
@@ -181,7 +240,8 @@ fn decode_text_owned(mut bytes: Vec<u8>, utf16: bool) -> String {
     if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
         bytes.drain(..3);
     }
-    String::from_utf8(bytes).unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned())
+    String::from_utf8(bytes)
+        .unwrap_or_else(|e| decode_declared(e.as_bytes()).unwrap_or_else(|| String::from_utf8_lossy(e.as_bytes()).into_owned()))
 }
 
 /// What [`Package::read`] found.
@@ -892,5 +952,42 @@ impl PartStream<'_> {
                 Ok(self.buf.get(..filled))
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod declared_encoding_tests {
+    use super::*;
+
+    fn part(decl: &str, body: &[u8]) -> Vec<u8> {
+        let mut v = format!("<?xml version=\"1.0\" encoding=\"{decl}\" standalone=\"yes\"?><a>").into_bytes();
+        v.extend_from_slice(body);
+        v.extend_from_slice(b"</a>");
+        v
+    }
+
+    #[test]
+    fn windows_1252_and_latin1_decode_as_word_does() {
+        let body = [0x63, 0x61, 0x66, 0xE9, 0x20, 0x80, 0x20, 0x9C];
+        let t = decode_text(&part("windows-1252", &body), false).into_owned();
+        assert!(t.contains("caf\u{e9} \u{20ac} \u{153}"), "{t}");
+        let t = decode_text_owned(part("ISO-8859-1", &body), false);
+        assert!(t.contains("caf\u{e9} \u{80} \u{9c}"), "{t}");
+        // single quotes, other case
+        let t = decode_text(b"<?xml version='1.0' encoding='Windows-1252'?><a>\x93x\x94</a>", false).into_owned();
+        assert!(t.contains("\u{201c}x\u{201d}"), "{t}");
+    }
+
+    #[test]
+    fn utf8_bytes_and_other_labels_are_unchanged() {
+        // valid UTF-8 under a windows-1252 label: the bytes are UTF-8 (nothing to re-decode)
+        let t = decode_text(&part("windows-1252", "caf\u{e9}".as_bytes()), false).into_owned();
+        assert!(t.contains("caf\u{e9}"), "{t}");
+        let t = decode_text(&part("UTF-8", &[0x63, 0xE9]), false).into_owned();
+        assert!(t.contains("c\u{fffd}"), "{t}");
+        let t = decode_text(&part("shift_jis", &[0x63, 0xE9]), false).into_owned();
+        assert!(t.contains("c\u{fffd}"), "{t}");
+        assert_eq!(declared_single_byte(b"<a/>"), None);
+        assert_eq!(declared_single_byte(b"<?xml version=\"1.0\"?><a/>"), None);
     }
 }

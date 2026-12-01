@@ -307,3 +307,50 @@ fn fallback_faces_follow_powerpoint_per_script() {
     assert!(ts.iter().any(|f| f == "Leelawadee UI") && ts.iter().any(|f| f == "MS Mincho"), "{ts:?}");
     assert!(!ts.iter().any(|f| f == "Angsana New"), "{ts:?}");
 }
+
+/// Gate P10 (2026-12-01): a latin family the host has neither itself nor as a metric substitute is drawn in Calibri, as
+/// PowerPoint does (measured on the oracle: missing "Bellota Text" and "Archivo" come out with Calibri's metrics) — here
+/// the open fonts only, so Calibri's metric-compatible substitute Carlito. The TS switch keeps the host's default face
+/// (Liberation Sans).
+#[test]
+fn an_unknown_latin_family_is_drawn_in_calibri_or_carlito() {
+    /// the open fonts, logging the families the PDF asks for by name alone (`face_known`)
+    struct Probe(FaceSet, RefCell<Vec<String>>);
+    impl FontSource for Probe {
+        fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+            self.0.face(family, bold, italic)
+        }
+        fn face_known(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+            self.1.borrow_mut().push(family.to_owned());
+            self.0.face_known(family, bold, italic)
+        }
+    }
+    let unknown = |d: &mut Deck| {
+        let t = d.presentation().unwrap().slides[0].target.clone().unwrap().to_string();
+        let xml = String::from_utf8(d.parts().bytes(&t).unwrap().to_vec()).unwrap();
+        assert!(xml.contains("typeface=\"Liberation Sans\""));
+        d.set_part(&t, Arc::from(xml.replace("typeface=\"Liberation Sans\"", "typeface=\"Bellota Text\"").into_bytes()));
+    };
+    let fonts = Probe(open_fonts(), RefCell::new(Vec::new()));
+    assert!(fonts.0.face_known("Bellota Text", false, false).is_none(), "an unknown family");
+    let carlito = fonts.0.face("Carlito", false, false).unwrap();
+    // Calibri through the host's substitution: Carlito here (the open fonts only)
+    assert!(Arc::ptr_eq(&fonts.0.face_known("Calibri", false, false).unwrap(), &carlito));
+    // a family with a metric substitute keeps it (Arial → Liberation Sans): only an unknown family goes to Calibri
+    assert!(Arc::ptr_eq(&fonts.0.face_known("Arial", false, false).unwrap(), &fonts.0.face("Liberation Sans", false, false).unwrap()));
+    let has = |pdf: &[u8], name: &str| pdf.windows(name.len()).any(|w| w == name.as_bytes());
+    let mut options = PdfOptions::new(&fonts);
+    options.compress = false;
+    let mut d = deck("pp-clicks.pptx");
+    unknown(&mut d);
+    let pp = uo_pptx::pdf(&mut d, &options).unwrap();
+    let asked = fonts.1.take();
+    let at = asked.iter().position(|f| f == "Bellota Text").expect("the unknown family is asked by name");
+    assert_eq!(asked.get(at + 1).map(String::as_str), Some("Calibri"), "then PowerPoint's Calibri: {asked:?}");
+    assert!(has(&pp.bytes, "Carlito"), "drawn in Calibri's substitute");
+    let mut d = deck("pp-clicks.pptx");
+    unknown(&mut d);
+    let ts = pdf_ts_strict(&mut d, &options).unwrap();
+    assert!(fonts.1.take().is_empty(), "the TS switch never asks by name alone");
+    assert!(!has(&ts.bytes, "Carlito") && has(&ts.bytes, "LiberationSans"), "the TS switch keeps Liberation Sans");
+}

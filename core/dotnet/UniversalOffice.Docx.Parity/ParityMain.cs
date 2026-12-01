@@ -72,6 +72,13 @@ internal static class ParityMain
         return (records, order, meta);
     }
 
+    /// <summary>The sanitizing runs the SEC2 product rules change against the frozen C# capture.</summary>
+    private static readonly string[] Sec2Changed =
+    [
+        "fixtures/sanitizer-gaps.docx|content", "fixtures/sanitizer-gaps.docx|output",
+        "fixtures/sanitizer-gaps.docx|valid", "fixtures/sanitizer-gaps.docx|unsafe",
+    ];
+
     private static int CorpusCheck(string[] args)
     {
         string expectedPath = args[1], root = args[2], list = args[3], outPath = args[4];
@@ -82,7 +89,7 @@ internal static class ParityMain
         long runMs = sw.ElapsedMilliseconds;
         var (want, order, wantMeta) = Read(expectedPath);
         var (got, gotOrder, gotMeta) = Read(outPath);
-        int records = 0, facets = 0, equal = 0;
+        int records = 0, facets = 0, equal = 0, accepted = 0;
         var bad = new List<string>();
         foreach (var key in order)
         {
@@ -90,6 +97,9 @@ internal static class ParityMain
             if (!got.TryGetValue(key, out var g)) { bad.Add($"{key}: missing"); continue; }
             var wf = want[key].Split('\t');
             var gf = g.Split('\t');
+            // gate SEC2 (uo-docx-d3.md 9): the product sanitizer differs from the C# 0.9 on these runs only (cargo's parity_d3
+            // checks the C# result with SanitizeOptions::csharp_09 and lists the same four)
+            if (Sec2Changed.Any(k => key.EndsWith(k, StringComparison.Ordinal)) && want[key] != g) { accepted++; facets += wf.Length; continue; }
             facets += wf.Length;
             bool same = true;
             foreach (var f in wf)
@@ -102,7 +112,7 @@ internal static class ParityMain
         foreach (var k in gotOrder) if (!want.ContainsKey(k)) bad.Add($"{k}: unexpected record");
         foreach (var (a, b) in wantMeta.Zip(gotMeta)) if (a != b) bad.Add($"meta differs: {a} vs {b}");
         int mismatches = bad.Count;
-        Console.WriteLine($"records {records}, facets equal {equal} of {facets}, mismatches {mismatches}, run {runMs / 1000.0:F1} s, total {sw.ElapsedMilliseconds / 1000.0:F1} s");
+        Console.WriteLine($"records {records}, facets equal {equal} of {facets}, accepted (SEC2) {accepted}, mismatches {mismatches}, run {runMs / 1000.0:F1} s, total {sw.ElapsedMilliseconds / 1000.0:F1} s");
         foreach (var b in bad.Take(20)) Console.WriteLine("  " + b);
         if (mismatches > 0 && dump is not null)
         {

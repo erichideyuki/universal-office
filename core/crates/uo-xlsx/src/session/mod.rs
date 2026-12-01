@@ -594,7 +594,7 @@ impl Session {
         if let Some(name) = sheet_name {
             let lower = name.to_lowercase();
             let idx = self.book.workbook.sheets.iter().position(|s| s.name.to_lowercase() == lower);
-            let Some(idx) = idx else { return Err(SessionError::BadRef(format!("Planilha inexistente: {name}"))) };
+            let Some(idx) = idx else { return Err(SessionError::BadRef(format!("no such sheet: {name}"))) };
             self.select_sheet(idx);
         }
         let up: String = rest.chars().filter(|&c| c != '$').collect::<String>().to_uppercase();

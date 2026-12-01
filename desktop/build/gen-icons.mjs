@@ -12,6 +12,10 @@
 //   build/file-<ext>.{ico,icns,png} — os tipos de arquivo associados
 //       (fileAssociations): uma folha com o ícone do editor e a etiqueta na cor
 //       do formato.
+//   site/favicon.ico (16/32/48) and site/apple-touch-icon{,-precomposed}.png (180, on
+//       white: iOS paints transparency black) — the site's root icons, which browsers
+//       and iOS ask for even with the SVG <link rel="icon"> (gate Safari run,
+//       2026-12-01: ~350 404s per session). `--site` rasterizes only these.
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -22,7 +26,9 @@ const dir = dirname(fileURLToPath(import.meta.url));
 const SVG_DIR = join(dir, '..', '..', 'site', 'assets', 'icons');
 const RASTER = join(dir, '.raster');
 const out = join(dir, 'editor-icons');
-mkdirSync(out, { recursive: true });
+const SITE = join(dir, '..', '..', 'site');
+const siteOnly = process.argv.includes('--site');
+if (!siteOnly) mkdirSync(out, { recursive: true });
 
 const ICONS = { office: 'universal-office.svg', write: 'write.svg', sheet: 'sheet.svg', slides: 'slides.svg' };
 const ICO_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256];
@@ -50,15 +56,24 @@ const fileIcon = (file, color) => `
 </svg>
 <img src="${file}" style="position:absolute;left:30%;top:46%;width:52%;height:52%;object-fit:contain">`;
 
+// the site's touch icon: the suite icon on an opaque white tile, with the margin iOS expects
+const touchIcon = (file) => `<div style="position:absolute;inset:0;background:#fff"></div>
+<img src="${file}" style="position:absolute;left:10%;top:10%;width:80%;height:80%;object-fit:contain">`;
+const SITE_ICO = [16, 32, 48];
+
 const jobs = [];
 const add = (name, size, html) => jobs.push({ name, size, html });
-add('app-1024', 1024, appIcon(ICONS.office));
-add('app-512', 512, appIcon(ICONS.office));
-for (const [name, file] of Object.entries(ICONS)) {
-  for (const size of [...ICO_SIZES, 512]) add(`${name}-${size}`, size, appIcon(file));
-}
-for (const [ext, [editor, color]] of Object.entries(DOC_TYPES)) {
-  for (const size of new Set([...FILE_ICO, ...FILE_ICNS])) add(`file-${ext}-${size}`, size, fileIcon(ICONS[editor], color));
+for (const size of SITE_ICO) add(`site-${size}`, size, appIcon(ICONS.office));
+add('site-touch-180', 180, touchIcon(ICONS.office));
+if (!siteOnly) {
+  add('app-1024', 1024, appIcon(ICONS.office));
+  add('app-512', 512, appIcon(ICONS.office));
+  for (const [name, file] of Object.entries(ICONS)) {
+    for (const size of [...ICO_SIZES, 512]) add(`${name}-${size}`, size, appIcon(file));
+  }
+  for (const [ext, [editor, color]] of Object.entries(DOC_TYPES)) {
+    for (const size of new Set([...FILE_ICO, ...FILE_ICNS])) add(`file-${ext}-${size}`, size, fileIcon(ICONS[editor], color));
+  }
 }
 
 // ── Chromium ──
@@ -108,18 +123,24 @@ function icns(images) {
   return Buffer.concat([h, ...chunks]);
 }
 
-writeFileSync(join(dir, 'icon.png'), png('app-1024'));
-writeFileSync(join(dir, 'icon-512.png'), png('app-512'));
-console.log('wrote build/icon.png (1024) and build/icon-512.png — universal-office.svg');
-for (const [name, file] of Object.entries(ICONS)) {
-  writeFileSync(join(out, `${name}.ico`), ico(ICO_SIZES.map((size) => ({ size, data: png(`${name}-${size}`) }))));
-  writeFileSync(join(out, `${name}.png`), png(`${name}-512`));
-  console.log(`wrote build/editor-icons/${name}.{ico,png} — ${file}`);
+writeFileSync(join(SITE, 'favicon.ico'), ico(SITE_ICO.map((size) => ({ size, data: png(`site-${size}`) }))));
+writeFileSync(join(SITE, 'apple-touch-icon.png'), png('site-touch-180'));
+writeFileSync(join(SITE, 'apple-touch-icon-precomposed.png'), png('site-touch-180'));
+console.log('wrote site/favicon.ico (16/32/48) and site/apple-touch-icon{,-precomposed}.png (180) — universal-office.svg');
+if (!siteOnly) {
+  writeFileSync(join(dir, 'icon.png'), png('app-1024'));
+  writeFileSync(join(dir, 'icon-512.png'), png('app-512'));
+  console.log('wrote build/icon.png (1024) and build/icon-512.png — universal-office.svg');
+  for (const [name, file] of Object.entries(ICONS)) {
+    writeFileSync(join(out, `${name}.ico`), ico(ICO_SIZES.map((size) => ({ size, data: png(`${name}-${size}`) }))));
+    writeFileSync(join(out, `${name}.png`), png(`${name}-512`));
+    console.log(`wrote build/editor-icons/${name}.{ico,png} — ${file}`);
+  }
+  for (const ext of Object.keys(DOC_TYPES)) {
+    writeFileSync(join(dir, `file-${ext}.ico`), ico(FILE_ICO.map((size) => ({ size, data: png(`file-${ext}-${size}`) }))));
+    writeFileSync(join(dir, `file-${ext}.icns`), icns(FILE_ICNS.map((size) => ({ size, data: png(`file-${ext}-${size}`) }))));
+    writeFileSync(join(dir, `file-${ext}.png`), png(`file-${ext}-256`));
+  }
+  console.log(`wrote build/file-{${Object.keys(DOC_TYPES).join(',')}}.{ico,icns,png}`);
 }
-for (const ext of Object.keys(DOC_TYPES)) {
-  writeFileSync(join(dir, `file-${ext}.ico`), ico(FILE_ICO.map((size) => ({ size, data: png(`file-${ext}-${size}`) }))));
-  writeFileSync(join(dir, `file-${ext}.icns`), icns(FILE_ICNS.map((size) => ({ size, data: png(`file-${ext}-${size}`) }))));
-  writeFileSync(join(dir, `file-${ext}.png`), png(`file-${ext}-256`));
-}
-console.log(`wrote build/file-{${Object.keys(DOC_TYPES).join(',')}}.{ico,icns,png}`);
 rmSync(RASTER, { recursive: true, force: true });

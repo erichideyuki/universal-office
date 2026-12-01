@@ -14,6 +14,7 @@
     "start": "electron .",
     "build:demos": "npm --prefix ../write/packages/editor run build:demo && npm --prefix ../sheet/packages/sheet run build:demo && npm --prefix ../slides/packages/slides run build:demo",
     "build:icons": "node build/gen-icons.mjs",
+    "build:site-icons": "node build/gen-icons.mjs --site",
     "build:license": "node -e \"require('fs').copyFileSync('../LICENSE','build/mit-license.txt')\"",
     "predist": "npm run build:icons && npm run build:license && npm run build:licenses",
     "dist": "electron-builder --publish never",

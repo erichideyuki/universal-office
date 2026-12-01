@@ -33,8 +33,10 @@ fn the_seven_files_have_the_ts_minimums_and_counts() {
         ("de-1996", 2, 2, 36_709, 0),
         ("it", 2, 2, 355, 0),
         ("nl", 2, 2, 12_724, 40),
-        // WordCraft study (fields, D1): DesignCraft's CC0 patterns + the Moby Hyphenator II exceptions
-        ("en-us-word", 2, 3, 19_548, 35_675),
+        // W14: Liang patterns generated from Word's measured points (core/tools/hyphen/gen_word_patterns.mjs)
+        ("en-us-word", 2, 3, 50_421, 0),
+        ("pt-word", 2, 3, 11_655, 0),
+        ("es-word", 2, 3, 4_570, 0),
     ];
     for (id, left, right, patterns, exceptions) in expected {
         let text = file(id);
@@ -45,7 +47,7 @@ fn the_seven_files_have_the_ts_minimums_and_counts() {
         assert!(text.starts_with('#'), "the notice of the source heads the file");
         assert!(!text.contains('\r'));
     }
-    assert_eq!(HYPHENATION_PATTERN_IDS.len(), 8);
+    assert_eq!(HYPHENATION_PATTERN_IDS.len(), 10);
     assert!(Path::new(env!("CARGO_MANIFEST_DIR")).join("data/hyphen/THIRD-PARTY-NOTICES.md").exists());
 }
 
@@ -75,15 +77,20 @@ fn known_words_hyphenate_as_the_ts_does() {
     }
 }
 
-/// WordCraft study (fields, D1): Word's English data hyphenates as Moby Hyphenator II (its exceptions), the patterns
-/// elsewhere.
+/// W14: Word's data gives the points Word measured (`write/tools/hyphen-lab`, Word 365): a few words per language.
 #[test]
-fn en_us_word_follows_moby() {
+fn word_data_hyphenates_as_word() {
     let h = hyphenator("en-us-word");
     assert_eq!(h.hyphenate("shepherdess", 2, 3), [4, 8], "shep-herd-ess");
     assert_eq!(h.hyphenate("imponderable", 2, 3), [2, 5, 8, 9], "im-pon-der-a-ble");
-    // (Moby's "hy-phen-a-tion", which the patterns already give: not an exception)
     assert_eq!(h.hyphenate("hyphenation", 2, 3), [2, 6, 7], "hy-phen-a-tion");
+    let h = hyphenator("pt-word");
+    assert_eq!(h.hyphenate("responsabilidade", 2, 2), [3, 6, 8, 10, 12, 14], "res-pon-sa-bi-li-da-de");
+    assert_eq!(h.hyphenate("oxirrinquídeo", 2, 2), [4, 6, 7, 10], "oxir-ri-n-quí-deo (Word's own split)");
+    assert_eq!(h.hyphenate("computador", 2, 2), [3, 5, 7], "com-pu-ta-dor");
+    let h = hyphenator("es-word");
+    assert_eq!(h.hyphenate("responsabilidad", 2, 2), [3, 6, 8, 10, 12], "res-pon-sa-bi-li-dad");
+    assert_eq!(h.hyphenate("computadora", 2, 2), [5, 9], "compu-tado-ra (Word's own split)");
 }
 
 #[test]
@@ -173,4 +180,42 @@ fn embedded_patterns_serve_exactly_the_files() {
         assert!(uo_fonts::embedded_patterns(bad).is_none(), "{bad}");
     }
     assert_no_leak(|| uo_fonts::embedded_patterns("pt").map(|p| p.patterns.len()));
+}
+
+/// W14 (record uo-docx-layout.md "Hyphenation equal to Word (as built)"): Word's data (`<id>-word`) gives, for every word
+/// of the versioned Word captures (`core/tools/hyphen/word-points/<id>.txt.gz`, the input of
+/// `core/tools/hyphen/gen_word_patterns.mjs`), exactly the break points Microsoft Word uses — the points 2 … n − 2 that
+/// Word's minimums let it use in compatibility modes 15 (3 after) and ≤ 14 (2 after).
+#[test]
+fn word_patterns_equal_the_word_captures() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/hyphen/word-points");
+    for (id, words) in [("en-us", 204_497usize), ("pt", 410_423), ("es", 178_120)] {
+        let gz = std::fs::read(dir.join(format!("{id}.txt.gz"))).unwrap();
+        // gzip: a 10-byte header without optional fields (Node's gzipSync), raw DEFLATE, 8-byte trailer
+        assert_eq!((gz[0], gz[1], gz[2], gz[3]), (0x1f, 0x8b, 8, 0), "{id}: plain gzip header");
+        let text = uo_opc::flate::inflate_raw(&gz[10..gz.len() - 8], None, 64 << 20).unwrap();
+        let text = String::from_utf8(text).unwrap();
+        let h = hyphenator(&format!("{id}-word"));
+        let mut n = 0usize;
+        let mut bad = Vec::new();
+        for line in text.lines().filter(|l| !l.is_empty()) {
+            let word: String = line.chars().filter(|&c| c != '-').collect();
+            let mut want = Vec::new();
+            let mut k = 0u32;
+            for c in line.chars() {
+                if c == '-' {
+                    want.push(k);
+                } else {
+                    k += 1;
+                }
+            }
+            let got = h.hyphenate(&word, 2, 2);
+            if got != want {
+                bad.push(format!("{line}: ours {got:?}"));
+            }
+            n += 1;
+        }
+        assert!(bad.is_empty(), "{id}: {} of {n} words differ from Word, e.g. {:?}", bad.len(), &bad[..bad.len().min(10)]);
+        assert_eq!(n, words, "{id}: the captured words");
+    }
 }

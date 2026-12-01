@@ -72,7 +72,7 @@ export class PluginRegistry<P extends { id: string }, H extends object> {
     try {
       return fn() !== false;
     } catch (e) {
-      console.warn(`[${this.hooks.name}] plugin "${plugin.id}": ${what === 'install' ? 'instalação' : 'remoção'} falhou`, e);
+      console.warn(`[${this.hooks.name}] plugin "${plugin.id}": ${what === 'install' ? 'install' : 'uninstall'} failed`, e);
       return false;
     }
   }

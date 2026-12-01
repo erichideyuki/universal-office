@@ -314,8 +314,8 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Installs a plugin on this instance (`setup` and, with bars, its `toolbar` contribution). */
   use(plugin: UniversalSheetPlugin): this {
-    if (!plugin?.id) throw new Error('plugin sem id');
-    if (this.plugins.has(plugin.id)) throw new Error(`plugin "${plugin.id}" já instalado`);
+    if (!plugin?.id) throw new Error('plugin without an id');
+    if (this.plugins.has(plugin.id)) throw new Error(`plugin "${plugin.id}" is already installed`);
     this.plugins.set(plugin.id, plugin);
     try {
       const cleanup = plugin.setup?.({ sheet: this });
@@ -349,7 +349,7 @@ export class UniversalSheetElement extends HTMLElement {
     for (const plugin of this.plugins.values()) {
       if (!plugin.toolbar) continue;
       try { out.push(plugin.toolbar({ sheet: this, lang, theme: this.effectiveTheme, ui: kit })); } catch (e) {
-        console.warn(`[universal-sheet] plugin "${plugin.id}": toolbar falhou`, e);
+        console.warn(`[universal-sheet] plugin "${plugin.id}": toolbar failed`, e);
       }
     }
     return out;
@@ -1653,12 +1653,12 @@ export class UniversalSheetElement extends HTMLElement {
     if (m) {
       const name = (m[1] ?? m[2] ?? '').replace(/''/g, "'");
       const idx = this.sheetNames.findIndex((s) => s.toLowerCase() === name.toLowerCase());
-      if (idx < 0) throw new Error(`Planilha inexistente: ${name}`);
+      if (idx < 0) throw new Error(`no such sheet: ${name}`);
       this.selectSheet(idx);
       ref = m[3]!;
     }
     const rg = parseRange(ref.replace(/\$/g, '').toUpperCase());
-    if (!rg) throw new Error(`Referência inválida: ${ref}`);
+    if (!rg) throw new Error(`invalid reference: ${ref}`);
     if (this.editing) this.commitEdit();
     this.activate(rg.c1 === 0 ? 1 : rg.c1, rg.r1 === 0 ? 1 : rg.r1);
     if (rg.r1 === 0) this.selectLines('cols', rg.c1, rg.c2);

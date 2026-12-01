@@ -128,10 +128,22 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
   and Wingdings line metrics when missing and multiple spacing by the tallest run;
   PostScript, camel-case and full font names, charset-suffix names ("Arial CE",
   "Times New Roman Cyr"), a missing symbol-charset font, Thai and East Asian fallbacks.
-- English hyphenation: CC0 patterns plus the Moby Hyphenator II exceptions (public
-  domain) give Word's points on 95.8% of the measured paragraphs (hyph-utf8: 88.3%).
-  The data is a new pattern set `en-us-word` (593,877 B raw, 220,531 B gzip), fetched
-  instead of `en-us`; notices in `core/licenses`.
+- Hyphenation equal to Word (decision W14): English, Portuguese and Spanish hyphenate
+  with Liang patterns generated from the break points Microsoft Word itself uses,
+  measured on 204,497 English, 410,423 Portuguese and 178,120 Spanish words of public
+  word lists (every one of them comes out as Word's; words not measured: about 94–98%
+  pt, 96–99.5% es, 84–90% en). New pattern sets `pt-word` (78,915 B raw, 38,699 B
+  gzip) and `es-word` (33,965 B, 16,450 B gzip) and a regenerated `en-us-word`
+  (360,935 B, 175,902 B gzip; it was 593,877 B), fetched instead of `pt`, `es` and
+  `en-us`. Word's line-end rules measured with them: in compatibility mode 15 a
+  non-justified word is hyphenated from a gap of the column (or cell) width / 25.6
+  (was a fixed 421 twips, right only for 10,772-twip columns); modes ≤ 14 never
+  hyphenate the part of a compound after its hyphen; a line that continues a hyphenated
+  word may start with a one-letter piece, and the rest of a word broken by character is
+  hyphenated as a word of its own. Paragraphs equal to Word, generated text in pt-BR,
+  en-US and es (864 paragraphs, mostly words not among the measured): 662 → 856 (line
+  counts 843 → 863); the wave-7c per-word measurement: pt 877 → 900, en 809 → 900, es
+  898 → 900 of 900.
 
 ### Sheet (`@universal-office/sheet`): Rust is the only engine
 
@@ -189,6 +201,10 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
 - Changed: File › Download as PDF writes the Slides PDF with PowerPoint's rules (the engine's slides as drawn on screen,
   hidden slides left out, hyperlinks and slide jumps as links), not 0.9's simpler converter painter; HTML and Markdown are
   the Rust port of 0.9's converter (byte-equal on 4,188 cases).
+- Changed (PDF): a latin font that is not available (neither the font nor a metric-compatible substitute: a brand font, or
+  Aptos without Office) is drawn in Calibri, as PowerPoint does — the installed Calibri, else its open substitute Carlito
+  (0.9's PDF used Liberation Sans). The viewer and the editor on screen already did; now File › Download as PDF, the
+  converter's `pptxToPdf` and the .NET `PptxPdf` do too (gate P10).
 - Changed: hyperlinks open only `http`, `https` and `mailto` (`noopener,noreferrer`) unless `link-schemes="any"`; shape
   clicks and slide/show jumps are followed. `play()` returns `{ slides: { index, startMs, endMs, animStartMs, transitionMs,
   animEndMs }[], durationMs, tickMs, mediaClock }` (0.9: the TS timeline with the placed effects); the types
@@ -233,6 +249,12 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
   contract (`InlineRenderer`, `InlineDrawContext`, `InlineMeasureContext`) are exported by both packages without docx-core.
 - Removed (viewer): the TS path (`collectAnnotations`, `levelResolver`, `webDocument`, `ViewerFonts` were internal); a link
   click's `text` always comes from the engine.
+- Changed (viewer): when no `<universal-document-viewer>` of the page holds a document any more (the last one was removed),
+  the engine module is released and its WebAssembly memory returned (after a 500-page document: the tab's renderer at 181 MiB
+  instead of 367 MiB); the next document instantiates it again from the compiled module (about +30 ms) and pushes the fonts
+  again. A page with a `<universal-write>` keeps the module.
+- Fixed (viewer): no false `hyphenation patterns not registered` warning when a document is replaced while its fonts load
+  (seen in Safari), and no requests for `liberationsans-*-advances.json` (404 on every page).
 - Same behaviour as the frozen 0.9 TS elements on every compared facet (the editor harnesses at their recorded counts, the
   viewer harness over the fixtures; see uo-bindings.md "Write Rust-only (as built)").
 
@@ -242,11 +264,13 @@ The C#-only port of 0.9 (`dotnet/`, a second implementation of every format) is 
 facades over the Rust core's native library (`core/dotnet`, P/Invoke into the C ABI of `uo-ffi`): the same engine as the
 browser components, so a server PDF, a Markdown export or a template edit gives what the editors give.
 
-- **Packages.** `UniversalOffice.Docx` carries the native library for win-x64, win-arm64, linux-x64, linux-arm64, osx-x64
-  and osx-arm64 (`runtimes/<rid>/native/`, plus the notices of the Rust crates and of the hyphenation patterns in
-  `licenses/rust/`); it is no longer "pure .NET". `UniversalOffice.Xlsx`, `UniversalOffice.Pptx` and
-  `UniversalOffice.Converter` use that library and depend on the exact same version of `UniversalOffice.Docx`. Other
-  runtimes (Alpine/musl, 32-bit) have no library in 0.10.
+- **Packages.** New `UniversalOffice.Native` holds the native library for win-x64, win-arm64, linux-x64, linux-musl-x64
+  (Alpine), linux-arm64, osx-x64 and osx-arm64 (`runtimes/<rid>/native/`, plus the notices of the Rust crates and of the
+  hyphenation patterns in `licenses/rust/`) and no managed code; nobody references it directly. `UniversalOffice.Docx`,
+  `UniversalOffice.Xlsx` and `UniversalOffice.Pptx` depend on its exact version (and `.Xlsx`/`.Pptx` on the exact
+  `UniversalOffice.Docx`, whose managed native layer and exception types they share); `UniversalOffice.Converter` depends on
+  the exact three. All five are published, in that order (Native first). The packages are no longer "pure .NET"; 32-bit
+  runtimes have no library in 0.10.
 - **`UniversalOffice.Core` is discontinued** (deprecated on nuget.org, no 0.10). What a host still uses from it lives in
   `UniversalOffice.Docx` under the same names: `UniversalOffice.Core.OfficeLimitExceededException` (now derived from the new
   `UniversalOffice.UniversalOfficeException`, with `Stage` and `Maximum`), `OfficeLimit`, `OpcPackageLimits`,
@@ -293,7 +317,8 @@ browser components, so a server PDF, a Markdown export or a template edit gives 
   `PptxHtmlOptions.EmbedImages`/`FullDocument`). New: `PptxDeck` (`Open`, `SlideCount`, `SlideWidthEmu`/`SlideHeightEmu`,
   `GetSlideNotes`, `Save`, `ToPdf`/`ToMarkdown`/`ToHtml`) and `PptConverter.ToPptx` (`.ppt` → `.pptx`); `.ppt` is accepted
   everywhere. Gone: `PptxPackage`, `PptxReader` and the slide model (`Slide`, `Shape`, `TextBody`, …), `Theme`,
-  `TextStyle`, `PresetPath`, `LayoutTextBody` and `PptxManipulate.SetRunText`.
+  `TextStyle`, `PresetPath`, `LayoutTextBody` and `PptxManipulate.SetRunText`. A latin font the server lacks (and has no
+  metric substitute for) is drawn in Calibri or Carlito, as PowerPoint does (0.9: Liberation Sans).
 - **Converter**: `OfficeConverter` (`Default`, `CreateDefault`, `Register`, `CanConvert`, `ConvertAsync`), `Converter`
   (`Convert`, `ToMarkdown`), `ConversionRequest`/`ConversionResult`/`ConversionHandler`, `FormatDetector`/`DocumentFormat`
   and `PdfMarkdown`/`PdfMarkdownOptions` keep their shape. The built-in handlers call the facades: DOCX → PDF is the full
@@ -310,9 +335,8 @@ browser components, so a server PDF, a Markdown export or a template edit gives 
   `DocxDocument`, `XlsxWorkbook`, `PptxDeck` and the converters you create; replace a font list by
   `DocxPdfConverterOptions.FontDirectories` (or install `fonts-liberation`, `fonts-crosextra-carlito` and
   `fonts-crosextra-caladea` on Linux); read a workbook through `XlsxWorkbook` instead of the package reader; catch
-  `UniversalOfficeException` for engine errors. The NuGet API shape of 0.10 (static one-call helpers plus disposable
-  document objects, the native library inside `UniversalOffice.Docx`) is as built and still subject to the maintainer's
-  decision before the release (gate N1).
+  `UniversalOfficeException` for engine errors. The NuGet API shape of 0.10: static one-call helpers plus disposable
+  document objects, the native library in `UniversalOffice.Native` (gate N1).
 
 ### Converter (`@universal-office/converter`): on the Rust core
 

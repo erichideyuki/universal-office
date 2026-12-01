@@ -194,6 +194,7 @@ mod regex_w2;
 mod regex_w4;
 mod regex_w5;
 mod regex_w6;
+mod sec2_sanitizer;
 mod session_d2a;
 mod session_d2b_f1;
 mod session_d2b_f10;

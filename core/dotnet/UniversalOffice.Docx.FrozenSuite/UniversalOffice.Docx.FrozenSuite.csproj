@@ -5,7 +5,10 @@
        Two files carry a test that needs what the facade does not have (the C# layout reader, the Regex overload
        removed by D3 1.6): they are compiled from a generated copy in obj/ with
        exactly those members cut (PatchFrozen below; a pattern that no longer matches fails the build), so the
-       frozen sources stay untouched. The list is in uo-docx-d3.md section 4. -->
+       frozen sources stay untouched. The list is in uo-docx-d3.md section 4. A third file loses one test whose 0.9
+       expectation the gate SEC2 rule replaces (DocxUntrustedInputTests.Campos_Sem_Fim_Sao_Ignorados_Em_Tempo_Linear: the
+       50,000 unclosed field characters are now turned into text, as Word does; the Rust test
+       sec2_sanitizer::s5_fifty_thousand_unclosed_begins_in_linear_time keeps its linear-time check; uo-docx-d3.md 9 "SEC2"). -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>12</LangVersion>
@@ -26,7 +29,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UniversalOffice.Docx\UniversalOffice.Docx.csproj" />
-    <Compile Include="$(FrozenDir)*.cs" LinkBase="Frozen" Exclude="$(FrozenDir)DocxBodyWriterTests.cs;$(FrozenDir)DocxTextTests.cs" />
+    <Compile Include="$(FrozenDir)*.cs" LinkBase="Frozen" Exclude="$(FrozenDir)DocxBodyWriterTests.cs;$(FrozenDir)DocxTextTests.cs;$(FrozenDir)DocxUntrustedInputTests.cs" />
   </ItemGroup>
   <UsingTask TaskName="PatchFrozen" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
     <ParameterGroup>
@@ -55,11 +58,13 @@
       <PatchDir>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)'))frozen\</PatchDir>
       <WriterPattern>\[Fact\]\s+public void Resultado_Passa_Pela_Leitura_Do_Motor_De_Layout\(\).*?\r?\n    \}\r?\n</WriterPattern>
       <TextPattern>\[Fact\]\s+public void Expressao_Regular_Apaga_Parametros_Que_Sobraram\(\).*?\r?\n    \}\r?\n</TextPattern>
+      <UntrustedPattern>\[Fact\]\s+public void Campos_Sem_Fim_Sao_Ignorados_Em_Tempo_Linear\(\).*?\r?\n    \}\r?\n</UntrustedPattern>
     </PropertyGroup>
     <PatchFrozen Source="$(FrozenDir)DocxBodyWriterTests.cs" Destination="$(PatchDir)DocxBodyWriterTests.cs" Patterns="$(WriterPattern)" />
     <PatchFrozen Source="$(FrozenDir)DocxTextTests.cs" Destination="$(PatchDir)DocxTextTests.cs" Patterns="$(TextPattern)" />
+    <PatchFrozen Source="$(FrozenDir)DocxUntrustedInputTests.cs" Destination="$(PatchDir)DocxUntrustedInputTests.cs" Patterns="$(UntrustedPattern)" />
     <ItemGroup>
-      <Compile Include="$(PatchDir)DocxBodyWriterTests.cs;$(PatchDir)DocxTextTests.cs" />
+      <Compile Include="$(PatchDir)DocxBodyWriterTests.cs;$(PatchDir)DocxTextTests.cs;$(PatchDir)DocxUntrustedInputTests.cs" />
     </ItemGroup>
   </Target>
   <Import Project="..\UoNative.targets" />

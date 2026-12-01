@@ -181,8 +181,8 @@ pub fn open_deck_with(bytes: &[u8], trust: Trust, ts_strict: bool) -> Result<(De
     Ok((deck, false))
 }
 
-/// The fonts of a PDF: the `server-substitute` policy (the family, else its metric substitute, else
-/// [`FALLBACK_FAMILY`]), each variant parsed once.
+/// The fonts of a PDF: the `server-substitute` policy (the family, else its metric substitute, else — under PowerPoint's
+/// rule of the deck, gate P10 — Calibri or its substitute Carlito, else [`FALLBACK_FAMILY`]), each variant parsed once.
 /// `(family, bold, italic)` to the parsed face, `None` when no face answers.
 type FaceMap = HashMap<(String, bool, bool), Option<Arc<Face>>>;
 
@@ -191,17 +191,29 @@ struct ServerFaces {
     cache: RefCell<FaceMap>,
 }
 
-impl FontSource for ServerFaces {
-    fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+impl ServerFaces {
+    /// The parsed face of the policy's answer for `family` alone (the family, else its metric substitute), cached.
+    fn known(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
         let key = (family.to_owned(), bold, italic);
         if let Some(hit) = self.cache.borrow().get(&key) {
             return hit.clone();
         }
-        let answer: Option<Arc<FontAnswer>> =
-            self.provider.face(family, bold, italic).or_else(|| self.provider.face(FALLBACK_FAMILY, bold, italic));
+        let answer: Option<Arc<FontAnswer>> = self.provider.face(family, bold, italic);
         let face = answer.and_then(|a| Face::parse(Arc::clone(a.bytes()), &FontLimits::NATIVE).ok()).map(Arc::new);
         self.cache.borrow_mut().insert(key, face.clone());
         face
+    }
+}
+
+impl FontSource for ServerFaces {
+    fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+        self.known(family, bold, italic).or_else(|| self.known(FALLBACK_FAMILY, bold, italic))
+    }
+
+    /// The family or its metric substitute only: the deck's PDF then asks for PowerPoint's Calibri (gate P10,
+    /// `uo_pptx::pdf::UNKNOWN_LATIN_FAMILY`) before [`FALLBACK_FAMILY`].
+    fn face_known(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
+        self.known(family, bold, italic)
     }
 }
 

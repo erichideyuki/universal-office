@@ -1,6 +1,7 @@
 // Package smoke (wave 6, front P): the PUBLISHED @universal-office/write (write/packages/editor/publish, from `node tools/build-pkg.mjs
 // font-files document-viewer write`) in a headless Chromium, the way a host page uses it: no esbuild of the sources, no harness entry.
-//   (a) default: <universal-write> without engine loads and fetches no .wasm and no rust-engine chunk;
+//   (a) default: <universal-write> without the attribute (Rust only since W4: no TS engine left) fetches its engine's chunk and
+//       chunks/uo-write-editor.wasm ONCE (never uo-write.wasm) and lays the document out;
 //   (b) editor first: engine="rust" fetches chunks/uo-write-editor.wasm ONCE (never uo-write.wasm), types, then
 //       <universal-document-viewer engine="rust"> from viewer.js loads a document on the same module;
 //   (c) viewer first: the viewer works, and the editor's engine="rust" initialize() REJECTS naming uo-write-editor.wasm.
@@ -62,7 +63,7 @@ async function scenario(name, run) {
   await page.context().close();
 }
 
-await scenario('(a) default engine: nothing of the Rust engine is fetched', async (page, errors) => {
+await scenario('(a) default element (Rust only since W4): the editor module and its chunk, once', async (page, errors) => {
   const r = await page.evaluate(async () => {
     await import('/pkg/index.js');
     const el = document.createElement('universal-write');
@@ -75,10 +76,11 @@ await scenario('(a) default engine: nothing of the Rust engine is fetched', asyn
     for (let i = 0; i < 200 && !(el.layoutPageCount() > 0); i++) await new Promise((s) => setTimeout(s, 100));
     return { pages: el.layoutPageCount(), stats: customElements.get('universal-write').engineStats() };
   });
-  check(r.pages > 0, `ts editor lays out the document (${r.pages} page(s))`);
-  check(r.stats === null, 'engineStats() is null without engine="rust"');
-  check(count(/\.wasm$/) === 0, `0 .wasm requests (got ${count(/\.wasm$/)})`);
-  check(count(/rust-engine-/) === 0, `0 rust-engine chunk requests (got ${count(/rust-engine-/)})`);
+  check(r.pages > 0, `the editor lays out the document (${r.pages} page(s))`);
+  check(r.stats !== null, 'engineStats() is not null without the attribute');
+  check(count(/uo-write-editor\.wasm$/) === 1, `uo-write-editor.wasm fetched once (got ${count(/uo-write-editor\.wasm$/)})`);
+  check(count(/uo-write\.wasm$/) === 0, `uo-write.wasm not fetched (got ${count(/uo-write\.wasm$/)})`);
+  check(count(/rust-engine-/) === 1, `the rust-engine chunk fetched once (got ${count(/rust-engine-/)})`);
   check(errors.length === 0, `no page errors ${errors.join(' | ')}`);
 });
 

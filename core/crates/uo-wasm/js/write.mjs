@@ -425,6 +425,24 @@ const fetchBytes = async (src) => {
 };
 
 /**
+ * Gate W3: the compiled module of each source, kept for the page, so that a viewer module released while idle
+ * (`ViewerModule.releaseIfIdle`) is instantiated again without fetching and compiling it again — and so that a source that
+ * can be read only once (a `Response`, a promise of one) still works for the second instance. URL strings and `URL`s are
+ * keyed by their text, other objects by identity. A failed compile is forgotten (a later load retries).
+ */
+const compiledByUrl = new Map();
+const compiledByObject = new WeakMap();
+function compiled(src) {
+  const url = typeof src === 'string' ? src : src instanceof URL ? src.href : null;
+  const hit = url !== null ? compiledByUrl.get(url) : compiledByObject.get(src);
+  if (hit) return hit;
+  const p = fetchBytes(src).then((bytes) => WebAssembly.compile(bytes));
+  if (url !== null) compiledByUrl.set(url, p); else compiledByObject.set(src, p);
+  p.catch(() => { if (url !== null) { if (compiledByUrl.get(url) === p) compiledByUrl.delete(url); } else compiledByObject.delete(src); });
+  return p;
+}
+
+/**
  * Loads the Write module and binds it. `engine`: `'wasm'`, `'js'` (the wasm2js build) or `'auto'` (default: WebAssembly
  * when the page may compile it, else `js`; an `'auto'` load whose WebAssembly compile or instantiate still throws
  * falls back to `js` too, when given). `wasm`: bytes, a URL, a Response or a promise of one. `js`: the factory module's
@@ -435,7 +453,7 @@ export async function loadWrite({ engine = 'auto', wasm, js } = {}) {
   const viaWasm = async () => {
     if (wasm === undefined) throw new Error('loadWrite: no wasm source');
     const { imports, host } = writeImports();
-    const { instance } = await WebAssembly.instantiate(await fetchBytes(wasm), imports);
+    const instance = await WebAssembly.instantiate(await compiled(wasm), imports);
     return { uo: bindWrite(instance.exports, host), engine: 'wasm', exports: instance.exports };
   };
   const viaJs = async () => {

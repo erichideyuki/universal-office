@@ -8,7 +8,7 @@
     <None Include="$(MSBuildProjectDirectory)/README.md" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
   <!-- the facades call internals of UniversalOffice.Docx (the native handles, the error mapping: InternalsVisibleTo) and
-       the one native library it carries: a package depends on the EXACT version of the others ([x.y.z], not >= x.y.z) -->
+       the one native library of UniversalOffice.Native: a package depends on the EXACT version of the others ([x.y.z], not >= x.y.z) -->
   <Target Name="UoExactProjectReferenceVersions" AfterTargets="_GetProjectReferenceVersions" Condition="'$(IsPackable)' == 'true'">
     <ItemGroup>
       <_ProjectReferencesWithVersions ProjectVersion="[%(_ProjectReferencesWithVersions.ProjectVersion)]" />

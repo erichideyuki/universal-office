@@ -51,12 +51,16 @@ struct Field {
     separate: Option<(NodeId, usize)>,
     end: Option<(NodeId, usize)>,
     instruction: String,
+    /// The `w:instrText` elements of the instruction (the sanitizer drops them from fields that never close).
+    instr_nodes: Vec<NodeId>,
 }
 
 /// The run children (no `w:rPr`) of the story, in document order, shared by the fields.
 struct Scan {
     elements: Vec<NodeId>,
     done: Vec<Field>,
+    /// Fields still open at the end of the story (a `begin` without `end`).
+    unclosed: Vec<Field>,
 }
 
 impl Field {
@@ -91,7 +95,14 @@ fn scan(doc: &DocxDocument, root: NodeId, part: &str) -> Result<Scan> {
                     if open.len() >= limits.max_field_nesting as usize {
                         return Err(doc.field_limit(Limit::FieldNesting, part));
                     }
-                    open.push(Field { begin: e, begin_index: index, separate: None, end: None, instruction: String::new() });
+                    open.push(Field {
+                        begin: e,
+                        begin_index: index,
+                        separate: None,
+                        end: None,
+                        instruction: String::new(),
+                        instr_nodes: Vec::new(),
+                    });
                 }
                 Some("separate") => {
                     if let Some(top) = open.last_mut()
@@ -112,12 +123,56 @@ fn scan(doc: &DocxDocument, root: NodeId, part: &str) -> Result<Scan> {
                         && top.separate.is_none()
                     {
                         top.instruction.push_str(&dom.value(e));
+                        top.instr_nodes.push(e);
                     }
                 }
             }
         }
     }
-    Ok(Scan { elements, done })
+    Ok(Scan { elements, done, unclosed: open })
+}
+
+/// Turns the complex fields of `root` that never close into plain text, as Word does (measured on Word 365,
+/// `uo-docx-d3.md` 9 "SEC2", S5): the field characters (`begin`, `separate`) go and each `w:instrText` becomes a
+/// `w:t` with the same text, so no reader can take the instruction for a field. Runs left empty go. Returns how many
+/// fields were turned into text.
+pub(crate) fn unterminated_to_text(doc: &mut DocxDocument, root: NodeId, part: &str) -> Result<usize> {
+    let s = scan(doc, root, part)?;
+    if s.unclosed.is_empty() {
+        return Ok(0);
+    }
+    let mut markers: Vec<NodeId> = Vec::new();
+    let mut instr: Vec<NodeId> = Vec::new();
+    for f in &s.unclosed {
+        markers.push(f.begin);
+        if let Some((sep, _)) = f.separate {
+            markers.push(sep);
+        }
+        instr.extend_from_slice(&f.instr_nodes);
+    }
+    let dom = &mut doc.dom;
+    for e in instr {
+        let text = dom.value(e);
+        let t = dom.new_element_with(n::t, &[(n::xml_space, "preserve")]);
+        let tx = dom.new_text(&text);
+        dom.append(t, tx);
+        dom.replace_with(e, &[t])?;
+    }
+    let mut runs: Vec<NodeId> = Vec::new();
+    let mut rs = HashSet::new();
+    for &m in &markers {
+        if let Some(p) = dom.parent(m)
+            && rs.insert(p)
+        {
+            runs.push(p);
+        }
+    }
+    dom.remove_all(&markers);
+    let empty: Vec<NodeId> =
+        runs.into_iter().filter(|&r| dom.is(r, n::r) && dom.parent(r).is_some() && dom.elements(r).all(|e| dom.is(e, n::rPr))).collect();
+    dom.remove_all(&empty);
+    doc.mark_changed();
+    Ok(s.unclosed.len())
 }
 
 fn instruction_of(f: &Field) -> FieldInstruction {
@@ -147,6 +202,22 @@ pub fn replace_disallowed_with_result(
     let mut count = 0;
     for (part, root) in doc.stories(true, true)? {
         count += replace_with_result(doc, root, &part, |i| !is_allowed(i, &fields, &schemes))?;
+    }
+    Ok(count)
+}
+
+/// [`replace_disallowed_with_result`] over the given stories (the sanitizer's list, glossary and comments included).
+pub(crate) fn replace_disallowed_in(
+    doc: &mut DocxDocument,
+    stories: &[(String, NodeId)],
+    allowed_fields: &[&str],
+    allowed_schemes: &[&str],
+) -> Result<usize> {
+    let fields: HashSet<String> = allowed_fields.iter().map(|f| net::fold_key(f)).collect();
+    let schemes: Vec<String> = allowed_schemes.iter().map(|s| (*s).to_owned()).collect();
+    let mut count = 0;
+    for (part, root) in stories {
+        count += replace_with_result(doc, *root, part, |i| !is_allowed(i, &fields, &schemes))?;
     }
     Ok(count)
 }

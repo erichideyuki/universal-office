@@ -21,9 +21,10 @@ version goes in `CHANGELOG.md`.
 | `@universal-office/sheet` | `sheet/packages/sheet` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
 | `@universal-office/slides` | `slides/packages/slides` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
 | `@universal-office/converter` | `converter/packages/converter` | 0.9.3 | 1st publication in 0.9.2 (`--access public`); was `@tools-universal/office-converter`, never published |
-| `UniversalOffice.Docx` (NuGet) | `core/dotnet/UniversalOffice.Docx` (C# facade over the Rust core: Editing API, PDF, Markdown/HTML, .doc, comparison) + the native library `uo-ffi` of six runtimes | 0.9.3 | from 0.10 the facade (0.9.x was the C#-only port) |
-| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade; native library through Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
-| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade; native library through Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
+| `UniversalOffice.Native` (NuGet) | `core/dotnet/UniversalOffice.Native` (no managed code: the native library `uo-ffi` of seven runtimes and the Rust notices) | 0.9.3 | new in 0.10 (gate N1); every facade depends on its exact version |
+| `UniversalOffice.Docx` (NuGet) | `core/dotnet/UniversalOffice.Docx` (C# facade over the Rust core: Editing API, PDF, Markdown/HTML, .doc, comparison; native library through Native) | 0.9.3 | from 0.10 the facade (0.9.x was the C#-only port) |
+| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade over Native and Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
+| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade over Native and Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
 | `UniversalOffice.Converter` (NuGet) | `core/dotnet/UniversalOffice.Converter` (over Docx, Xlsx and Pptx; PdfPig for PDF input) | 0.9.3 | 1st publication in 0.9.2; from 0.10 it depends on the three facades |
 | `UniversalOffice.Core` (NuGet) | — (the 0.9 `dotnet/src/UniversalOffice.Core`, removed) | 0.9.x only | discontinued in 0.10: deprecate on nuget.org (below) |
 
@@ -40,7 +41,7 @@ The monorepo's internal packages (`@universal-office/fonts`, `@universal-office/
 `@universal-office/spell`) are `private` and never go to the registry: they only exist inside
 the bundles. The engine is not an npm package either: the Rust core (`core/`, crates with
 `publish = false`) reaches the registry only as the WebAssembly modules in each product's
-`chunks/` (step 2) and as the native library inside `UniversalOffice.Docx`.
+`chunks/` (step 2) and as the native library inside `UniversalOffice.Native`.
 
 ## Version rules
 
@@ -55,9 +56,10 @@ the bundles. The engine is not an npm package either: the Rust core (`core/`, cr
 - `spellcheck` and the dictionaries are optional and independent of write; the
   recommendation is to install them at the same version as write.
 - NuGet: the version comes from `<Version>` in `core/dotnet/Directory.Build.props` (the
-  same for the four packages) and follows that of `write`. `UniversalOffice.Xlsx`,
-  `.Pptx` and `.Converter` depend on the EXACT version of `UniversalOffice.Docx`
-  (`[x.y.z]`: they call its internals and its native library), so the four always go
+  same for the five packages) and follows that of `write`. `UniversalOffice.Docx`,
+  `.Xlsx` and `.Pptx` depend on the EXACT version of `UniversalOffice.Native` (the one
+  native library), `.Xlsx` and `.Pptx` also on the exact `UniversalOffice.Docx` (they call
+  its internals) and `.Converter` on the exact three (`[x.y.z]`), so the five always go
   out together.
 - A published version is not republished (npm and nuget.org refuse the same number):
   any fix, even in the README only, is a new version. The package README
@@ -79,8 +81,8 @@ workflow) does the npm and NuGet steps below for one version:
    `.nupkg` and `.snupkg` (kept as run artifacts) and runs
    `npm stage publish --dry-run` (NuGet lists what it would push).
 3. Run it again with `dry_run` off. npm stages the packages in the order below
-   with `--provenance`; NuGet pushes `UniversalOffice.Docx`, `.Xlsx`, `.Pptx` and
-   `.Converter`, in that order. Versions already on a registry are skipped, so a
+   with `--provenance`; NuGet pushes `UniversalOffice.Native`, `.Docx`, `.Xlsx`, `.Pptx`
+   and `.Converter`, in that order. Versions already on a registry are skipped, so a
    failed run can be repeated. `registries` limits the run to npm or NuGet.
 4. Approve each staged package with 2FA, in the same order: on npmjs.com (the
    package page) or with `npm stage list` and `npm stage approve <stage-id>`.
@@ -191,7 +193,8 @@ the `fonts`, `spellcheck-url`, `spellcheck-languages` attributes,
 Since 0.10 the packages are C# facades over the Rust core (`core/dotnet`, record
 `core/docs/modules/uo-bindings.md`, ".NET on the Rust facades (as built)"). The engine is
 the native library `uo-ffi` (`core/crates/uo-ffi`), one per runtime, carried by
-`UniversalOffice.Docx` in `runtimes/<rid>/native/`:
+`UniversalOffice.Native` in `runtimes/<rid>/native/` (gate N1: a package of native files only,
+with the Rust notices in `licenses/rust/`; `.Docx`, `.Xlsx` and `.Pptx` depend on it):
 
 | RID | Library | Built on (workflow `nuget-native`) |
 |---|---|---|
@@ -199,11 +202,13 @@ the native library `uo-ffi` (`core/crates/uo-ffi`), one per runtime, carried by
 | `win-arm64` | `uo_ffi.dll` | `windows-latest`, `aarch64-pc-windows-msvc` (cross) |
 | `linux-x64` | `libuo_ffi.so` | `ubuntu-22.04` (glibc 2.35), `x86_64-unknown-linux-gnu` |
 | `linux-arm64` | `libuo_ffi.so` | `ubuntu-22.04-arm`, `aarch64-unknown-linux-gnu` |
+| `linux-musl-x64` | `libuo_ffi.so` | `ubuntu-22.04`, inside the `rust:1-alpine` container, `x86_64-unknown-linux-musl` with `RUSTFLAGS=-C target-feature=-crt-static` (a static musl target cannot build the shared library; gate G14: Alpine) |
 | `osx-x64` | `libuo_ffi.dylib` | `macos-latest`, `x86_64-apple-darwin` (cross, macOS 11+) |
 | `osx-arm64` | `libuo_ffi.dylib` | `macos-latest`, `aarch64-apple-darwin` (macOS 11+) |
 
 The shipped library is `cargo build -p uo-ffi --release --target <triple>` with the
-default features — never `count` (the memory counters the tests build with).
+default features — never `count` (the memory counters the tests build with). macOS Intel
+(`osx-x64`) stays (gate G14).
 
 Prerequisites: .NET 8+ SDK, the Rust toolchain (stable), Node 24 (the notices check)
 and a nuget.org account that owns (or is a member with publish permission of) the
@@ -223,24 +228,25 @@ organization that owns the packages.
    `nuget-native`; locally only the machine's own runtime, e.g.
    `cargo build -p uo-ffi --release --target x86_64-pc-windows-msvc` and copy
    `uo_ffi.dll` to `core/target/native-pack/win-x64/`), check the Rust notices
-   (`node core/tools/licenses/gen-notices.mjs --check`; they go into the Docx package in
+   (`node core/tools/licenses/gen-notices.mjs --check`; they go into the Native package in
    `licenses/rust/`) and pack:
 
    ```bash
-   for p in Docx Xlsx Pptx Converter; do
+   for p in Native Docx Xlsx Pptx Converter; do
      dotnet pack core/dotnet/UniversalOffice.$p -c Release -o out/nuget \
-       "-p:UoRequireRids=win-x64 win-arm64 linux-x64 linux-arm64 osx-x64 osx-arm64"
+       "-p:UoRequireRids=win-x64 win-arm64 linux-x64 linux-musl-x64 linux-arm64 osx-x64 osx-arm64"
    done
    ```
 
-   `UoRequireRids` makes the Docx pack fail when a runtime's library is missing (a
-   local pack for testing passes only the RIDs it has). One `.nupkg` and one `.snupkg`
-   per package; each project's `README.md` goes at the package root. To try a pack
+   `UoRequireRids` makes the Native pack fail when a runtime's library is missing, and it
+   fails without any library at all (a local pack for testing passes only the RIDs it has).
+   One `.nupkg` per package and one `.snupkg` per facade (Native has no managed code, so no
+   symbols); each project's `README.md` goes at the package root. To try a pack
    before publishing, restore it in a small project from a folder feed with a version
    of its own (`-p:Version=0.10.0-local.1`) and an isolated `NUGET_PACKAGES`, so the
    global cache never holds a local build under a published number.
-4. Publish `UniversalOffice.Docx` first, then `.Xlsx`, `.Pptx` and `.Converter` (exact
-   dependencies), through one of these paths:
+4. Publish `UniversalOffice.Native` first, then `.Docx`, `.Xlsx`, `.Pptx` and `.Converter`
+   (exact dependencies), through one of these paths:
    - **CI** (preferred): the workflow with nuget.org *Trusted Publishing* (a
      short-lived OIDC token issued to the workflow), with no key stored as a secret;
    - **web upload** (nuget.org › Upload): upload the `.nupkg`; the `.snupkg` with the
@@ -254,7 +260,7 @@ organization that owns the packages.
 
      (`dotnet nuget push` sends the `.snupkg` from the same folder automatically).
 5. nuget.org validation and indexing take a few minutes; check each package page
-   (README, MIT license, the dependencies, `runtimes/` in the Docx package).
+   (README, MIT license, the dependencies, `runtimes/` in the Native package).
 6. Prefix: ask nuget.org to reserve the `UniversalOffice.` prefix for the owning
    organization — packages with the prefix get the verified badge and nobody else can
    publish with it.
@@ -271,7 +277,8 @@ and is no longer maintained", alternate package `UniversalOffice.Docx`) with thi
 > UniversalOffice.Core is discontinued. From 0.10 the UniversalOffice NuGet packages are
 > facades over the Rust core and need no Core package: reference UniversalOffice.Docx
 > (it carries OfficeLimitExceededException, OpcPackageLimits and OpcPartName in the
-> UniversalOffice.Core namespace, and the native engine). See the 0.10 changelog:
+> UniversalOffice.Core namespace, and brings the native engine, UniversalOffice.Native).
+> See the 0.10 changelog:
 > https://github.com/erichideyuki/universal-office/blob/main/CHANGELOG.md
 
 Deprecation does not delete anything: projects that pin 0.9.x keep restoring it.

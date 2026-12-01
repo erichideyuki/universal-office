@@ -32,7 +32,10 @@ public sealed record DocxSanitizeOptions
     /// <summary>
     /// Removes active or external content: OLE objects, ActiveX controls, altChunk, subdocuments,
     /// frames and external relationships that are not hyperlinks to an allowed scheme (hyperlinks
-    /// with another scheme become text).
+    /// with another scheme become text). Since 0.10 (gate SEC2) every hyperlink relationship is checked
+    /// by its scheme whatever its target mode, the package relationships and VML shape links
+    /// (<c>href</c>) are checked too, and the glossary (building blocks) and comments parts are cleaned
+    /// like the body; fields that never close become plain text, as Word shows them.
     /// </summary>
     public bool RemoveUnsafeContent { get; init; } = true;
 

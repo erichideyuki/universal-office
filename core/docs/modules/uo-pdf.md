@@ -1172,8 +1172,18 @@ Thai). The rule (table and unit tests in `uo-dml-render/src/text/fallback.rs`):
   Segoe UI, Times New Roman, Arial and Liberation Sans are drawn in Arial; `complex_faces`, `FontSource::routes_complex`, the PDF's
   wrapper under `!ts_fallback_fonts`; test `complex_script_characters_take_the_complex_script_face`). East Asian and latin
   characters keep the latin face whenever it has the glyph (no case measured otherwise).
-- **Known difference** (the maintainer's rule): an unknown latin family is drawn in **Calibri** by PowerPoint; the repository's
-  rule (`shared/fonts`: the family, else its metric substitute, else Liberation Sans) stays. A Thai character in a slot face without Thai (an Arabic run's Arial) is drawn by PowerPoint from a face
+- **Unknown latin family (gate P10, implemented 2026-12-01)**: PowerPoint draws a latin family that is not available in
+  **Calibri** (oracle: missing "Bellota Text" and "Archivo" come out with Calibri's metrics, also under an Aptos theme). The PDF
+  follows it: `PdfFonts::face` asks the host for the family or its metric substitute alone (`FontSource::face_known`; `FaceSet`
+  and the server's `ServerFaces` answer it, a closure source keeps its own answer), else `UNKNOWN_LATIN_FAMILY` = Calibri through
+  the host's substitution (installed Calibri, else Carlito), else the host's default face (Liberation Sans). The switch is the
+  deck's `SlidesRules::ts_unknown_latin` (`ts_strict()` keeps the TS rule for the parity replays); `pdf_from_lists` and the
+  Sheet's overlay/measures (`MeasureRules::unknown_latin` off) keep their own default. The browser viewer and editor already drew
+  it so (`MISSING_FONT_FALLBACKS = ['Calibri', 'Aptos']` of the viewer's font stack, since the TS). Test
+  `pdf_ppt_rules.rs` `an_unknown_latin_family_is_drawn_in_calibri_or_carlito`; `shared/fonts` `resolver.test.ts` "gate P10".
+  Effect on the pinned digests (open fonts only): `export-pdf.tsv` 33 of the 52 PowerPoint-rule PDFs changed (the decks that
+  name Aptos or a brand font: Carlito now, Liberation Sans before), 0 of the 52 `ts-strict` ones; `uo-ffi`
+  `slides-native.tsv` re-blessed likewise. A Thai character in a slot face without Thai (an Arabic run's Arial) is drawn by PowerPoint from a face
   it links under the slot face's name (not identified): the table gives Angsana New.
 
 Implementation: `FontSource::fallback_ctx(cp, bold, italic, primary, ctx)` (default `powerpoint_chain`: the table's families through

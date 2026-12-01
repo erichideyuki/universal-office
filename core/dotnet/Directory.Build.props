@@ -1,8 +1,9 @@
 <Project>
   <!-- The common settings and NuGet metadata of the .NET facades over the Rust core (record core/docs/modules/uo-bindings.md,
-       ".NET on the Rust facades (as built)"). The packable projects are the four published ids: UniversalOffice.Docx (it
-       carries the native library of every runtime), UniversalOffice.Xlsx, UniversalOffice.Pptx and UniversalOffice.Converter
-       (they depend on Docx); everything else here (tests, smokes, parity harnesses) sets nothing and is not packable.
+       .NET on the Rust facades (as built)"). The packable projects are the five published ids: UniversalOffice.Native (the
+       native library of every runtime, no managed code; gate N1), UniversalOffice.Docx, UniversalOffice.Xlsx, UniversalOffice.Pptx
+       (each depends on Native; Xlsx and Pptx on Docx too) and UniversalOffice.Converter (on the three); everything else here
+       (tests, smokes, parity harnesses) sets nothing and is not packable.
        The version is the one of the npm packages @universal-office/* (publish-packages.yml checks it; docs/publishing.md). -->
   <PropertyGroup>
     <IsPackable>false</IsPackable>

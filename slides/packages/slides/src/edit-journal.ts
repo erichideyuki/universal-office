@@ -21,10 +21,11 @@ export type JournalEntry =
   | { k: 'redo' }
   | { k: 'ui'; index: number; shape: string | null }
   | { k: 'clean' }
-  | { k: 'fonts'; o: { embed?: boolean; subset?: boolean } };
+  | { k: 'fonts'; o: { embed?: boolean; subset?: boolean } }
+  | { k: 'levels'; n: number };
 
 /** The calls of the session the journal replays (the `SlidesEditSession` surface). */
-export type JournalSession = Pick<SlidesEditSession, 'apply' | 'undo' | 'redo' | 'setUi' | 'markClean' | 'setFontEmbedding' | 'id'>;
+export type JournalSession = Pick<SlidesEditSession, 'apply' | 'undo' | 'redo' | 'setUi' | 'markClean' | 'setFontEmbedding' | 'setUndoLevels' | 'id'>;
 
 export interface JournalLimits {
   /** recorded payload (bytes of pictures and clips, UTF-16 of the text) before a checkpoint */
@@ -57,6 +58,8 @@ export class EditJournal {
   base: Uint8Array;
   /** the session was dirty at the checkpoint (a fresh session opens clean) */
   baseDirty = false;
+  /** the "Maximum number of undos" in force at the base (the replay sets it before the recorded calls) */
+  baseLevels: number | null = null;
   readonly entries: JournalEntry[] = [];
   private payload = 0;
 
@@ -80,9 +83,10 @@ export class EditJournal {
   get full(): boolean { return this.payload > this.limits.maxBytes || this.entries.length > this.limits.maxEntries; }
 
   /** A new base: the session's package now (`save()`), and whether it was dirty; the recorded calls go. */
-  checkpoint(base: Uint8Array, dirty: boolean): void {
+  checkpoint(base: Uint8Array, dirty: boolean, levels: number | null = this.baseLevels): void {
     this.base = base;
     this.baseDirty = dirty;
+    this.baseLevels = levels;
     this.entries.length = 0;
     this.payload = 0;
   }
@@ -100,6 +104,9 @@ export class EditJournal {
    */
   replay(s: JournalSession, count = this.entries.length): void {
     let sid = -1;
+    if (this.baseLevels !== null) {
+      try { s.setUndoLevels(this.baseLevels); } catch (cause) { throw new JournalReplayError(0, cause); }
+    }
     for (let i = 0; i < count; i++) {
       const e = this.entries[i]!;
       try {
@@ -119,6 +126,7 @@ export class EditJournal {
           case 'ui': s.setUi(e.index, e.shape); break;
           case 'clean': s.markClean(); break;
           case 'fonts': s.setFontEmbedding(e.o); break;
+          case 'levels': s.setUndoLevels(e.n); break;
         }
       } catch (cause) {
         throw new JournalReplayError(i, cause);

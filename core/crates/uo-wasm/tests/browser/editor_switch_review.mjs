@@ -470,6 +470,11 @@ const DECLARED = {
   // base under the squiggles
   'f7a__7__0|revisions': { from: 2, facets: ['anchors'], end: ['screen (R overlays on)', 'screen (overlays off)', 'overlay mask'], id: 'Word manda sobre o TS (WordCraft fields C1b and B22)', why: 'Word\'s text height of multiple-spaced lines over several faces moves the lines the revision balloons anchor to' },
   'f8__7__0|spell': { end: ['screen (R overlays on)', 'overlay mask'], id: 'Word manda sobre o TS (WordCraft fields C1b and B22)', why: 'Word\'s text height and \\* switch results move the lines under the squiggles' },
+  // W14 (record uo-docx-layout.md "Hyphenation equal to Word (as built)"): Word's hyphenation (the Word-measured patterns and
+  // line-end rules, behind `ts_hyphenation_patterns`, wasm bit 16) breaks f2-3-2's page 0 elsewhere: the end screens and the
+  // search hits' mask follow its lines (every step equal). Attributed by this harness: a local session build with bit 16 forced
+  // on (not committed) gives 0 differences on f2-3-2|find
+  'f2-3-2|find': { end: ['screen (R overlays on)', 'screen (overlays off)', 'overlay mask'], id: 'Word manda sobre o TS (W14, Word\'s hyphenation)', why: 'Word\'s hyphenation (W14, Word-measured patterns and line-end rules) breaks the lines of page 0 elsewhere' },
 };
 /** the style ids whose look is left out of the 'looks' facet (declared per id) */
 const looksOut = (key) => (DECLARED[key] ?? DECLARED[`${key.split('|')[0]}|*`])?.looks ?? [];

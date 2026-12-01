@@ -144,10 +144,11 @@ by hand. A generated page is not edited: change the README and run the generator
 
 Since 0.10 the NuGet packages are C# facades over the Rust core's native library (`core/dotnet`,
 P/Invoke into `uo-ffi`; the C#-only port of 0.9 in `dotnet/` was removed): `UniversalOffice.Docx`
-(Editing API, .docx/.doc to PDF with the layout engine, Markdown/HTML, .doc to .docx, comparison; it
-carries the native library of every runtime in `runtimes/<rid>/native/`), `UniversalOffice.Xlsx`,
-`UniversalOffice.Pptx` and `UniversalOffice.Converter` (they depend on Docx; the converter reads PDF
-input with PdfPig). `UniversalOffice.Core` has no successor (deprecated on nuget.org). Common metadata
+(Editing API, .docx/.doc to PDF with the layout engine, Markdown/HTML, .doc to .docx, comparison),
+`UniversalOffice.Xlsx`, `UniversalOffice.Pptx` and `UniversalOffice.Converter` (they depend on Docx; the
+converter reads PDF input with PdfPig); the native library of every runtime is the package
+`UniversalOffice.Native` (`runtimes/<rid>/native/`, no managed code; Docx, Xlsx and Pptx depend on its
+exact version — gate N1). `UniversalOffice.Core` has no successor (deprecated on nuget.org). Common metadata
 (version, `PackageProjectUrl`, `RepositoryUrl`) in `core/dotnet/Directory.Build.props`; the tests are
 `dotnet test core/dotnet/<project>.Tests` (each builds `uo-ffi`); the record is
 `core/docs/modules/uo-bindings.md` (".NET on the Rust facades (as built)"); publishing in

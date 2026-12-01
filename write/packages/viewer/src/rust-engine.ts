@@ -5,7 +5,7 @@ import {
   type DecodedLayout, type DocSource, type Face, type FontSource, type InlineBox, type LayoutOptions, type LoadWriteOptions, type PaintEnv,
   type ViewerEnv, type ViewerModule,
 } from '@universal-office/write-engine';
-import { ASSET_FILES, advancesFile } from './font-assets.js';
+import { ADVANCES_FAMILIES, ASSET_FILES, advancesFile } from './font-assets.js';
 import { decodeImage } from './image-decode.js';
 import type { TextLine } from './text-layer.js';
 
@@ -97,7 +97,7 @@ function fetchAssets(base: string): Promise<AssetFile[]> {
         const bytes = new Uint8Array(await resp.arrayBuffer());
         if (!isFontFile(bytes)) return null; // 200 com o HTML de fallback de uma SPA: ausente
         let advances: string | undefined;
-        try {
+        if (ADVANCES_FAMILIES.has(family)) try {
           const r = await fetch(`${base}/${advancesFile(family, variant)}`);
           if (r.ok) advances = await r.text();
         } catch { /* tabela opcional */ }
@@ -247,13 +247,20 @@ export class RustSession {
     this.layouts.clear();
   }
 
-  /** Libera layouts e documento (idempotente); o ambiente da página fica (é de todos os elementos). */
+  /**
+   * Libera layouts e documento (idempotente). Gate W3: when that was the last thing open in the page's module (no other viewer
+   * holds a document, no editor pinned it), the module is released — the page environment with it — and its WebAssembly memory
+   * is returned; the next open instantiates it again (`loadViewerModule`) and pushes the fonts again.
+   */
   dispose(): void {
     this.disposed = true;
     this.releaseLayouts();
     this.doc?.free();
     this.doc = null;
     this.page = null;
+    // the page environments belong to the released instance: dropped with it (the fetched asset bytes stay, `assetFiles`)
+    if (this.mod?.releaseIfIdle()) pageFonts.clear();
+    this.mod = null;
   }
 
   private async prepare(page: PageFonts, doc: EngineDocument): Promise<void> {
@@ -270,19 +277,26 @@ export class RustSession {
       assets.catch(() => { if (page.assets === assets) page.assets = null; }); // a failed fetch is tried again by the next session
     }
     if (page.assets) await page.assets;
+    // gate Safari run (2026-12-01): the document may have been replaced or freed while the assets were awaited (the
+    // editor's blank document replaced by `load()`): asking a freed session for its patterns threw 'session freed', which
+    // was reported as a false 'patterns not registered'. Checked after every await; a gone document is skipped silently.
+    const gone = (): boolean => this.disposed || this.doc !== doc || env.freed;
+    if (gone()) return;
     try {
       const mod = this.mod!;
       for (const id of doc.hyphenationPatterns(env, LANGS)) {
         let reg = page.patterns.get(id);
         if (!reg) {
-          const made = mod.patternText(id).then((text) => { if (text) env.registerHyphenation(text); });
+          const made = mod.patternText(id).then((text) => { if (text && !env.freed) env.registerHyphenation(text); });
           reg = made;
           page.patterns.set(id, made);
           made.catch(() => { if (page.patterns.get(id) === made) page.patterns.delete(id); });
         }
         await reg;
+        if (gone()) return;
       }
     } catch (e) {
+      if (gone()) return; // the document went away during the registration: nothing to report
       // sem padrões: sem hifenização. Wave 6 (C, D-C5): said once — a refused registration hid the editor's missing
       // hyphenation for two waves ('patterns in use', fixed by the copy-on-write registration of uo-wasm write.rs)
       if (!patternsWarned) { patternsWarned = true; console.warn('uo-wasm: hyphenation patterns not registered', e); }

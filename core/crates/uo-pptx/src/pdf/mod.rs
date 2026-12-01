@@ -44,8 +44,8 @@ use crate::error::PptxError;
 use crate::links::{LinkSource, LinkTarget, ShowJump};
 use measure::PdfFonts;
 pub use measure::{
-    FaceSet, FontSource, MeasureRules, fallback_chain, fallback_families, fill_measures, fill_measures_with, powerpoint_chain, text_width,
-    text_width_in,
+    FaceSet, FontSource, MeasureRules, UNKNOWN_LATIN_FAMILY, fallback_chain, fallback_families, fill_measures, fill_measures_with,
+    powerpoint_chain, text_width, text_width_in,
 };
 
 /// 1 px of the display list is 1 pt of the page: the slide is emitted at `1 / 12700` px per EMU.
@@ -537,7 +537,8 @@ pub fn pdf(deck: &mut Deck, options: &PdfOptions<'_>) -> Result<PdfOutput, PdfFa
         return Err(PdfFail::NoVisibleSlides);
     }
     // the host's fonts under the deck's fallback rule (`SlidesRules::ts_fallback_fonts`)
-    let policy = PdfFonts { inner: options.fonts, ts: deck.rules().ts_fallback_fonts };
+    let rules = deck.rules();
+    let policy = PdfFonts { inner: options.fonts, ts: rules.ts_fallback_fonts, unknown_latin: !rules.ts_unknown_latin };
     let opts = options.clone_settings(&policy);
     let mut w = Writer::new(&opts);
     let mut table = MeasureTable::default();
@@ -634,7 +635,7 @@ pub fn pdf_from_lists(
     src: &dyn PartSource,
     options: &PdfOptions<'_>,
 ) -> Result<PdfOutput, PdfFail> {
-    let policy = PdfFonts { inner: options.fonts, ts: false };
+    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false };
     let opts = options.clone_settings(&policy);
     let mut w = Writer::new(&opts);
     for (list, res) in slides {
@@ -655,7 +656,7 @@ pub struct Overlay<'a> {
 
 /// Runs `f` with an [`Overlay`] over a new document (`options`' compression and limits, PowerPoint's fallback faces).
 pub fn with_overlay<R>(options: &PdfOptions<'_>, f: impl FnOnce(&mut Overlay<'_>) -> R) -> R {
-    let policy = PdfFonts { inner: options.fonts, ts: false };
+    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false };
     let opts = options.clone_settings(&policy);
     let mut o = Overlay { w: Writer::new(&opts) };
     f(&mut o)
@@ -721,7 +722,7 @@ pub fn pdf_from_lists_with_links(
     src: &dyn PartSource,
     options: &PdfOptions<'_>,
 ) -> Result<PdfOutput, PdfFail> {
-    let policy = PdfFonts { inner: options.fonts, ts: false };
+    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false };
     let opts = options.clone_settings(&policy);
     let mut w = Writer::new(&opts);
     let page_count = u32::try_from(slides.len()).unwrap_or(u32::MAX);

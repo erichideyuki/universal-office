@@ -7,7 +7,9 @@
 //!
 //! Snapshot undo: a step keeps the package before and after (one `Arc` per part, shared: the editor
 //! replaces whole parts, never bytes in place) and the UI state (slide index, selected shape). The
-//! byte cap is new (memory gate M5, `uo-pptx.md` P6 and "B8"); the 100-step limit is the TS's.
+//! byte cap is new (memory gate M5, `uo-pptx.md` P6 and "B8"). The step limit follows PowerPoint (gate P1): 20 undo
+//! levels by default, the "Maximum number of undos" option settable from 3 to 150 ([`POWERPOINT_UNDO_LEVELS`],
+//! [`Editor::set_undo_levels`]); the TS's 100 steps stay behind `SlidesRules::ts_undo_levels` (`ts_strict()`).
 
 use std::collections::VecDeque;
 use std::sync::Arc;
@@ -28,6 +30,14 @@ pub mod xml;
 pub use pkg::EditError;
 pub use random::Xorshift32;
 pub use session::{Editor, Op, Outcome, Reread, SavedPackage, Target, Then};
+
+/// PowerPoint's default "Maximum number of undos" (File > Options > Advanced; registry value `Number of Undos` under
+/// `HKCU\Software\Microsoft\Office.0\PowerPoint\Options`, absent = 20; gate P1, `uo-pptx.md` "P1").
+pub const POWERPOINT_UNDO_LEVELS: usize = 20;
+/// The range PowerPoint accepts for the option (the policy template: minimum 3, maximum 150).
+pub const POWERPOINT_UNDO_LEVELS_RANGE: std::ops::RangeInclusive<usize> = 3..=150;
+/// The step limit of the frozen TS history (`history.ts`), kept behind `SlidesRules::ts_undo_levels`.
+pub const TS_UNDO_LEVELS: usize = 100;
 
 /// The UI state saved with a step (`EditState`, `history.ts:13`).
 #[derive(Clone, PartialEq, Eq, Debug, Default)]
@@ -103,7 +113,7 @@ fn addr(a: &Arc<[u8]>) -> usize {
 }
 
 impl EditHistory {
-    /// An empty history with the step limit (100 in the TS) and a byte cap.
+    /// An empty history with the step limit (20 in PowerPoint, 100 in the TS) and a byte cap.
     pub fn new(limit: usize, byte_cap: u64) -> EditHistory {
         EditHistory {
             steps: VecDeque::new(),
@@ -178,6 +188,24 @@ impl EditHistory {
         }
     }
 
+    /// Changes the step limit; when the history holds more, the oldest undo steps go at once, then (everything undone)
+    /// the farthest redo steps, so that undo and redo keep walking adjacent states.
+    pub fn set_limit(&mut self, limit: usize) {
+        self.limit = limit.max(1);
+        while self.steps.len() > self.limit && self.pos > 0 {
+            self.drop_oldest();
+        }
+        while self.steps.len() > self.limit {
+            if let Some(s) = self.steps.pop_back() {
+                self.release(&s.before);
+                self.release(&s.after);
+            }
+            if self.saved_pos.is_some_and(|p| p > self.steps.len()) {
+                self.saved_pos = None;
+            }
+        }
+    }
+
     pub fn can_undo(&self) -> bool {
         self.pos > 0
     }
@@ -234,7 +262,7 @@ impl EditHistory {
         self.saved_pos != Some(self.pos)
     }
 
-    /// The step limit (100 in the TS) and the byte cap.
+    /// The step limit (20 in PowerPoint, 100 in the TS) and the byte cap.
     pub fn caps(&self) -> (usize, u64) {
         (self.limit, self.byte_cap)
     }
@@ -262,6 +290,6 @@ impl EditHistory {
 
 impl Default for EditHistory {
     fn default() -> Self {
-        EditHistory::new(100, 64 << 20)
+        EditHistory::new(POWERPOINT_UNDO_LEVELS, 64 << 20)
     }
 }

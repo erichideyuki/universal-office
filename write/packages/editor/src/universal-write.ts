@@ -1239,7 +1239,7 @@ export class UniversalWriteElement extends HTMLElement {
     for (const plugin of this.plugins.values()) {
       if (!plugin.toolbar) continue;
       try { out.push(plugin.toolbar({ editor: this, lang, theme: this.effectiveTheme, ui: kit })); } catch (e) {
-        console.warn(`[universal-write] plugin "${plugin.id}": toolbar falhou`, e);
+        console.warn(`[universal-write] plugin "${plugin.id}": toolbar failed`, e);
       }
     }
     return out;

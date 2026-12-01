@@ -239,9 +239,11 @@ jobs:
           done < out/npm/order.txt
 
   # the native library of the .NET facades (uo-ffi, core/crates/uo-ffi) for each runtime the NuGet package
-  # UniversalOffice.Docx carries in runtimes/<rid>/native/ (G14). The shipped build: release, default
+  # UniversalOffice.Native carries in runtimes/<rid>/native/ (G14, N1). The shipped build: release, default
   # features, never `count` (the memory counters of the tests). Cross builds where the runner has the
-  # other architecture's toolchain (win-arm64 on x64 Windows, osx-x64 on arm64 macOS).
+  # other architecture's toolchain (win-arm64 on x64 Windows, osx-x64 on arm64 macOS). linux-musl-x64
+  # (Alpine, gate G14) builds inside an Alpine container: a cdylib on musl needs `-crt-static` (a static
+  # musl target drops the cdylib) and the result links to Alpine's own libc.so, as the .NET runtime there.
   nuget-native:
     name: NuGet native (${{ matrix.rid }})
     needs: check
@@ -254,6 +256,7 @@ jobs:
           - { rid: win-arm64,   os: windows-latest,   target: aarch64-pc-windows-msvc,   lib: uo_ffi.dll }
           - { rid: linux-x64,   os: ubuntu-22.04,     target: x86_64-unknown-linux-gnu,  lib: libuo_ffi.so }
           - { rid: linux-arm64, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, lib: libuo_ffi.so }
+          - { rid: linux-musl-x64, os: ubuntu-22.04,  target: x86_64-unknown-linux-musl, lib: libuo_ffi.so, alpine: true }
           - { rid: osx-x64,     os: macos-latest,     target: x86_64-apple-darwin,       lib: libuo_ffi.dylib }
           - { rid: osx-arm64,   os: macos-latest,     target: aarch64-apple-darwin,      lib: libuo_ffi.dylib }
     runs-on: ${{ matrix.os }}
@@ -263,15 +266,33 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Rust toolchain
+        if: ${{ !matrix.alpine }}
         shell: bash
         run: rustup toolchain install stable --profile minimal -t ${{ matrix.target }} && rustup default stable
 
       - name: uo-ffi (release, ${{ matrix.target }})
+        if: ${{ !matrix.alpine }}
         working-directory: core
         shell: bash
         run: |
           set -euo pipefail
           cargo build -p uo-ffi --release --target ${{ matrix.target }}
+
+      # musl: the Alpine image's host target is x86_64-unknown-linux-musl; the files it writes are root's
+      - name: uo-ffi (release, ${{ matrix.target }}, Alpine)
+        if: ${{ matrix.alpine }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/work" -w /work/core -e RUSTFLAGS="-C target-feature=-crt-static" rust:1-alpine \
+            sh -euc 'apk add --no-cache gcc musl-dev && cargo build -p uo-ffi --release --target ${{ matrix.target }}'
+          sudo chown -R "$(id -u):$(id -g)" core/target
+
+      - name: Gather the library
+        working-directory: core
+        shell: bash
+        run: |
+          set -euo pipefail
           mkdir -p "target/native-pack/${{ matrix.rid }}"
           cp "target/${{ matrix.target }}/release/${{ matrix.lib }}" "target/native-pack/${{ matrix.rid }}/"
           ls -l "target/native-pack/${{ matrix.rid }}"
@@ -282,9 +303,10 @@ jobs:
           path: core/target/native-pack/${{ matrix.rid }}/${{ matrix.lib }}
           if-no-files-found: error
 
-  # the .NET facades over the Rust core (core/dotnet): UniversalOffice.Docx (with the native library of
-  # every runtime above), UniversalOffice.Xlsx, UniversalOffice.Pptx and UniversalOffice.Converter (they
-  # depend on the exact Docx version). UniversalOffice.Core has no successor in 0.10 (deprecated on
+  # the .NET packages over the Rust core (core/dotnet, gate N1): UniversalOffice.Native (the native library
+  # of every runtime above, no managed code), UniversalOffice.Docx, UniversalOffice.Xlsx and
+  # UniversalOffice.Pptx (each depends on the exact Native version; Xlsx and Pptx on Docx too) and
+  # UniversalOffice.Converter (on the three). UniversalOffice.Core has no successor in 0.10 (deprecated on
   # nuget.org by hand, docs/publishing.md).
   nuget:
     name: NuGet
@@ -323,7 +345,7 @@ jobs:
             dotnet test "core/dotnet/UniversalOffice.$p.Tests" -c Release -m:2
           done
 
-      # the third-party notices of the Rust crates inside the native library go into the Docx package
+      # the third-party notices of the Rust crates inside the native library go into the Native package
       - name: Rust notices are current
         run: node core/tools/licenses/gen-notices.mjs --check
 
@@ -332,7 +354,7 @@ jobs:
           pattern: native-*
           path: core/target/native-pack
 
-      # one .nupkg and one .snupkg per facade; the Docx pack fails unless every runtime's library is there
+      # one .nupkg per package (and a .snupkg per facade); the Native pack fails unless every runtime's library is there
       - name: Pack
         shell: bash
         run: |
@@ -341,8 +363,9 @@ jobs:
           for d in native-*; do mv "$d" "${d#native-}"; done
           ls -lR .
           cd "$GITHUB_WORKSPACE"
-          for p in Docx Xlsx Pptx Converter; do
-            dotnet pack "core/dotnet/UniversalOffice.$p" -c Release -o out/nuget               "-p:UoRequireRids=win-x64 win-arm64 linux-x64 linux-arm64 osx-x64 osx-arm64"
+          for p in Native Docx Xlsx Pptx Converter; do
+            dotnet pack "core/dotnet/UniversalOffice.$p" -c Release -o out/nuget \
+              "-p:UoRequireRids=win-x64 win-arm64 linux-x64 linux-musl-x64 linux-arm64 osx-x64 osx-arm64"
           done
           ls -l out/nuget
 
@@ -360,9 +383,9 @@ jobs:
         with:
           user: ${{ env.NUGET_USER }}
 
-      # Docx first (the others depend on its exact version); Converter last (it depends on Xlsx and
-      # Pptx). Which ids 0.10 publishes is the maintainer's call (gate N1, docs/publishing.md): all four
-      # by default. push sends the .snupkg along.
+      # Native first (every facade depends on its exact version), then Docx (Xlsx and Pptx depend on it),
+      # Xlsx and Pptx, Converter last (it depends on the three). Gate N1 (2026-12-01): the five are
+      # published. push sends the .snupkg along (Native has none: no managed code).
       - name: Publish${{ inputs.dry_run && ' (dry run)' || '' }}
         shell: bash
         env:
@@ -371,7 +394,7 @@ jobs:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY || env.NUGET_KEY_SECRET }}
         run: |
           set -euo pipefail
-          for id in UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter; do
+          for id in UniversalOffice.Native UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter; do
             pkg="out/nuget/$id.$VERSION.nupkg"
             [ -f "$pkg" ] || { echo "::error::$pkg was not packed"; exit 1; }
             if [ "$DRY_RUN" = "true" ]; then

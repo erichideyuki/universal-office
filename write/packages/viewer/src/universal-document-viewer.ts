@@ -485,6 +485,10 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     this.controls.dispose();
     this.rust?.dispose();
     this.rust = null;
+    // gate W3: the freed layouts would keep a released module's memory reachable from a detached element; a reconnection
+    // reopens from `fileBytes`
+    this.layout = null;
+    this.printLayoutCache = null;
   }
 
   attributeChangedCallback(name: string, oldV: string | null, newV: string | null): void {

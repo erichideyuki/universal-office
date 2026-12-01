@@ -234,3 +234,24 @@ test('M2: 600 edit/undo/redo cycles keep live bytes and the wasm memory flat; M5
   assert.equal(undos, 100, 'the 100-step limit of the TS history');
   ed.free(); v.free(); d.free();
 });
+
+test('P1: the history follows PowerPoint (20 levels by default, the option clamped to 3-150, lowering drops the oldest)', () => {
+  const d = uo.open(deckBytes('b1a', 6));
+  const ed = ue.newEditor(d.ptr);
+  ed.setRandomSeed(7);
+  const box = (i) => ed.apply({ t: 'setShapeText', shape: ed.apply({ t: 'insertTextBox', text: 'x' }).outcome.v.value, text: `y${i}` });
+  const undoAll = () => { let n = 0; while (ed.state().state.canUndo) { ed.undo(); n++; } return n; };
+  assert.equal(ed.undoLevels(), 20, "PowerPoint's default");
+  for (let i = 0; i < 15; i++) box(i);
+  assert.equal(undoAll(), 20, '30 commands: 20 steps');
+  let r = ed.setUndoLevels(1);
+  assert.equal(ed.undoLevels(), 3);
+  assert.equal(r.state.canUndo, false);
+  assert.equal(ed.setUndoLevels(1000).state.canRedo, true);
+  assert.equal(ed.undoLevels(), 150);
+  for (let i = 0; i < 80; i++) box(i);
+  r = ed.setUndoLevels(5);
+  assert.equal(r.state.canUndo, true);
+  assert.equal(undoAll(), 5, 'lowering drops the oldest steps at once');
+  ed.free(); d.free();
+});

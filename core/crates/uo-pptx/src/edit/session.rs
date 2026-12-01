@@ -29,7 +29,7 @@ use super::shapes::{
     insert_image, insert_shape, insert_text_box, replace_in_shape, scale_shape_text, set_shape_bullets, set_shape_fill, set_shape_frame,
     set_shape_link, set_shape_outline, set_shape_text,
 };
-use super::{EditHistory, EditState, changed_since, restore};
+use super::{EditHistory, EditState, POWERPOINT_UNDO_LEVELS, POWERPOINT_UNDO_LEVELS_RANGE, TS_UNDO_LEVELS, changed_since, restore};
 use crate::Deck;
 use crate::error::PptxError;
 use crate::limits::Limits;
@@ -212,6 +212,8 @@ pub struct Editor {
     lang: Box<str>,
     embedding: FontEmbeddingSettings,
     embedding_touched: bool,
+    /// PowerPoint's "Maximum number of undos" of this session (gate P1): 20 unless the host sets it.
+    undo_levels: usize,
 }
 
 const FONT_STEPS: [f64; 24] = [
@@ -229,7 +231,7 @@ impl Editor {
         let max = deck.limits().max_history_bytes;
         let mut e = Editor {
             deck,
-            history: EditHistory::new(100, max),
+            history: EditHistory::new(POWERPOINT_UNDO_LEVELS, max),
             index: 0,
             selected: None,
             rng: Xorshift32::default(),
@@ -237,7 +239,9 @@ impl Editor {
             lang: "en-US".into(),
             embedding: POWERPOINT_DEFAULT_EMBEDDING,
             embedding_touched: false,
+            undo_levels: POWERPOINT_UNDO_LEVELS,
         };
+        e.history.set_limit(e.effective_undo_levels());
         e.embedding = read_pptx_embedding(e.deck.parts()).0.over(POWERPOINT_DEFAULT_EMBEDDING);
         e
     }
@@ -292,6 +296,27 @@ impl Editor {
     /// Seeds the source of `Math.random()` (new creation ids of copies).
     pub fn set_random_seed(&mut self, seed: u32) {
         self.rng = Xorshift32::new(seed);
+    }
+
+    /// PowerPoint's "Maximum number of undos" (gate P1): how many steps undo can walk back. Clamped to PowerPoint's range
+    /// (3-150, [`POWERPOINT_UNDO_LEVELS_RANGE`]); the default is 20 ([`POWERPOINT_UNDO_LEVELS`]). Lowering it drops the
+    /// oldest steps at once. Returns the value in force. Under `SlidesRules::ts_undo_levels` (the TS parity replays) the
+    /// history keeps the TS's 100 steps whatever the value.
+    pub fn set_undo_levels(&mut self, levels: u32) -> u32 {
+        let n = usize::try_from(levels).unwrap_or(usize::MAX);
+        self.undo_levels = n.clamp(*POWERPOINT_UNDO_LEVELS_RANGE.start(), *POWERPOINT_UNDO_LEVELS_RANGE.end());
+        self.history.set_limit(self.effective_undo_levels());
+        u32::try_from(self.undo_levels).unwrap_or(u32::MAX)
+    }
+
+    /// The "Maximum number of undos" of the session (the value set, not the TS's 100 of the parity replays).
+    pub fn undo_levels(&self) -> u32 {
+        u32::try_from(self.undo_levels).unwrap_or(u32::MAX)
+    }
+
+    /// The step limit the history applies: the session's levels, or the TS's 100 under `ts_undo_levels`.
+    fn effective_undo_levels(&self) -> usize {
+        if self.deck.rules().ts_undo_levels { TS_UNDO_LEVELS } else { self.undo_levels }
     }
 
     /// The identity of this session (a clip made here pastes without copying shared parts).
@@ -416,6 +441,8 @@ impl Editor {
         self.select_by_id(keep);
         let after = self.deck.parts().snapshot();
         let state_after = self.edit_state();
+        // the deck's rules may change after the session opened (the parity replays set `ts_strict()` then)
+        self.history.set_limit(self.effective_undo_levels());
         self.history.push(label, before, after, state_before, state_after);
         Ok(result)
     }

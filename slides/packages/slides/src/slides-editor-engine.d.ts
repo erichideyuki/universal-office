@@ -104,6 +104,9 @@ declare module '@universal-office/slides-editor-engine' {
     state(): EditResult;
     markClean(): EditResult;
     setFontEmbedding(s: { embed?: boolean; subset?: boolean }): EditResult;
+    /** PowerPoint's "Maximum number of undos" (clamped to 3-150; default 20); lowering it drops the oldest steps */
+    setUndoLevels(n: number): EditResult;
+    readonly undoLevels: number;
     setRandomSeed(seed: number): void;
     setTextLang(lang: string): void;
     setMirror(on: boolean): void;

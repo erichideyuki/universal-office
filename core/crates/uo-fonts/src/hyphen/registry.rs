@@ -8,29 +8,39 @@ use std::sync::Arc;
 use super::liang::{HyphenationPatterns, Hyphenator};
 use uo_jsnum::text::to_lowercase;
 
-/// The ids with patterns, in the TS order, then `en-us-word` (WordCraft study, fields D1: English under Word's rules —
-/// DesignCraft's CC0 patterns + the Moby Hyphenator II exceptions —, which no language tag maps to by itself: the
-/// layout takes it for English when its strict TS switch is off and the data is loaded; see
-/// [`hyphenation_pattern_id_with`]).
-pub const HYPHENATION_PATTERN_IDS: [&str; 8] = ["pt", "en-us", "es", "fr", "de-1996", "it", "nl", "en-us-word"];
+/// The ids with patterns, in the TS order, then Word's data for the three languages Word hyphenates here (`en-us-word`,
+/// `pt-word`, `es-word`: patterns learned from Microsoft Word's measured break points, W14; record "Hyphenation equal to
+/// Word (as built)" in core/docs/modules/uo-docx-layout.md), which no language tag maps to by itself: the layout takes
+/// them under Word's rules (its strict TS switch off) when the data is loaded; see [`hyphenation_pattern_id_with`].
+pub const HYPHENATION_PATTERN_IDS: [&str; 10] = ["pt", "en-us", "es", "fr", "de-1996", "it", "nl", "en-us-word", "pt-word", "es-word"];
 
 /// The frozen TS's ids (`HYPHENATION_PATTERN_IDS` of hyphen/index.ts): what [`pattern_ids_to_load`] knows as ids and
 /// what the parity replays compare.
 pub const TS_HYPHENATION_PATTERN_IDS: [&str; 7] = ["pt", "en-us", "es", "fr", "de-1996", "it", "nl"];
 
-/// [`hyphenation_pattern_id`] with Word's data (WordCraft study, fields D1): every English gives `en-us-word` when
-/// `word_data`.
-pub fn hyphenation_pattern_id_with(lang: Option<&str>, word_data: bool) -> Option<&'static str> {
-    match hyphenation_pattern_id(lang)? {
-        "en-us" if word_data => Some("en-us-word"),
-        id => Some(id),
+/// The id of Word's data for a TS pattern id (W14): `en-us` → `en-us-word`, `pt` → `pt-word`, `es` → `es-word`; the
+/// other ids (languages Word does not hyphenate on the measured installation) are unchanged.
+#[must_use]
+pub fn word_pattern_id(id: &'static str) -> &'static str {
+    match id {
+        "en-us" => "en-us-word",
+        "pt" => "pt-word",
+        "es" => "es-word",
+        id => id,
     }
 }
 
-/// [`pattern_ids_to_load`] with Word's data (WordCraft study, fields D1): English loads `en-us-word` when `word_data`
-/// (the layout under Word's rules), `en-us` otherwise (under the frozen TS's switch `ts_hyphenation_patterns`, bit 16
-/// of the bindings' layout flags): the bindings pass the bit, so the product never fetches the English data it does not
-/// use.
+/// [`hyphenation_pattern_id`] with Word's data (W14; English since the WordCraft study, fields D1): English, Portuguese
+/// and Spanish give `en-us-word`, `pt-word` and `es-word` when `word_data`.
+pub fn hyphenation_pattern_id_with(lang: Option<&str>, word_data: bool) -> Option<&'static str> {
+    let id = hyphenation_pattern_id(lang)?;
+    Some(if word_data { word_pattern_id(id) } else { id })
+}
+
+/// [`pattern_ids_to_load`] with Word's data (W14; English since the WordCraft study, fields D1): English, Portuguese and
+/// Spanish load `en-us-word`, `pt-word` and `es-word` when `word_data` (the layout under Word's rules), the TS's
+/// `en-us`, `pt` and `es` otherwise (under the frozen TS's switch `ts_hyphenation_patterns`, bit 16 of the bindings'
+/// layout flags): the bindings pass the bit, so the product never fetches the data it does not use.
 pub fn pattern_ids_to_load_with<'a>(
     langs: impl IntoIterator<Item = Option<&'a str>>,
     loaded: &HyphenationRegistry,
@@ -43,7 +53,7 @@ pub fn pattern_ids_to_load_with<'a>(
                 .iter()
                 .copied()
                 .find(|id| *id == l)
-                .map(|id| if word_data && id == "en-us" { "en-us-word" } else { id })
+                .map(|id| if word_data { word_pattern_id(id) } else { id })
                 .or_else(|| hyphenation_pattern_id_with(Some(l), word_data)),
             None => None,
         };
@@ -201,11 +211,13 @@ mod tests {
         assert_eq!(pattern_ids_to_load([], &registry), Vec::<&str>::new());
     }
 
-    /// WordCraft study (fields, D1): Word's English data only under Word's rules, the TS's `en-us` only under its switch.
+    /// WordCraft study (fields, D1) and W14: Word's data only under Word's rules, the TS's ids only under its switch.
     #[test]
     fn word_data_loads_en_us_word_or_en_us() {
         let mut registry = HyphenationRegistry::new();
-        assert_eq!(pattern_ids_to_load_with([Some("en-GB"), Some("pt-BR")], &registry, true), ["en-us-word", "pt"]);
+        assert_eq!(pattern_ids_to_load_with([Some("en-GB"), Some("pt-BR")], &registry, true), ["en-us-word", "pt-word"]);
+        assert_eq!(pattern_ids_to_load_with([Some("es-MX"), Some("fr"), Some("pt-PT")], &registry, true), ["es-word", "fr", "pt-word"]);
+        assert_eq!(pattern_ids_to_load_with([Some("es-MX"), Some("pt-BR")], &registry, false), ["es", "pt"]);
         assert_eq!(pattern_ids_to_load_with([Some("en-us")], &registry, true), ["en-us-word"]);
         assert_eq!(pattern_ids_to_load_with([Some("en-US"), Some("en-GB")], &registry, false), ["en-us"]);
         assert_eq!(pattern_ids_to_load_with([Some("en-us-word")], &registry, false), ["en-us-word"], "an id is taken as it is");
@@ -213,7 +225,10 @@ mod tests {
         assert_eq!(pattern_ids_to_load_with([Some("en-US")], &registry, true), Vec::<&str>::new());
         assert_eq!(pattern_ids_to_load_with([Some("en-US")], &registry, false), ["en-us"]);
         assert_eq!(hyphenation_pattern_id_with(Some("en-AU"), true), Some("en-us-word"));
-        assert_eq!(hyphenation_pattern_id_with(Some("es"), true), Some("es"));
+        assert_eq!(hyphenation_pattern_id_with(Some("es"), true), Some("es-word"));
+        assert_eq!(hyphenation_pattern_id_with(Some("es"), false), Some("es"));
+        assert_eq!(hyphenation_pattern_id_with(Some("de-AT"), true), Some("de-1996"));
+        assert_eq!(word_pattern_id("pt-word"), "pt-word");
     }
 
     #[test]

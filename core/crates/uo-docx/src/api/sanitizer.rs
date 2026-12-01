@@ -7,7 +7,7 @@
 
 use super::custom_inlines::{self, CustomInline};
 use super::document::DocxDocument;
-use super::dom::{Dom, NodeId, n};
+use super::dom::{Dom, NS_NONE, NS_O, NS_V, NodeId, n};
 use super::error::Result;
 use super::fields::{self, DEFAULT_ALLOWED_FIELDS, DEFAULT_ALLOWED_SCHEMES, DEFAULT_OUTPUT_ALLOWED_FIELDS};
 use super::net;
@@ -35,6 +35,11 @@ pub struct SanitizeOptions {
     /// plugin inlines are judged by the host (C# `IsCustomInlineValid` not null): the two-phase
     /// [`sanitize_begin`] lists them
     pub validate_custom_inlines: bool,
+    /// The C# 0.9 behaviour of the findings S1-S5 (record `uo-docx-d3.md` §9 "SEC2"): hyperlink relationships
+    /// checked only when external, the package relationships, VML `href`, the glossary and comments parts and
+    /// unterminated fields left alone. For the parity replays against the frozen C# only; no product path sets it.
+    #[doc(hidden)]
+    pub csharp_09: bool,
 }
 
 impl Default for SanitizeOptions {
@@ -53,6 +58,7 @@ impl Default for SanitizeOptions {
             allowed_hyperlink_schemes: DEFAULT_ALLOWED_SCHEMES.iter().map(|s| (*s).to_owned()).collect(),
             convert_hyperlink_fields: true,
             validate_custom_inlines: false,
+            csharp_09: false,
         }
     }
 }
@@ -133,11 +139,21 @@ pub fn sanitize_begin(doc: &mut DocxDocument, options: &SanitizeOptions) -> Resu
     }
     let schemes: Vec<&str> = options.allowed_hyperlink_schemes.iter().map(String::as_str).collect();
     if options.remove_unsafe_content {
-        remove_unsafe_content(doc, Some(&schemes))?;
+        remove_unsafe(doc, &schemes, options.csharp_09)?;
     }
     if let Some(allowed) = &options.allowed_fields {
         let a: Vec<&str> = allowed.iter().map(String::as_str).collect();
-        fields::replace_disallowed_with_result(doc, Some(&a), Some(&schemes))?;
+        if options.csharp_09 {
+            fields::replace_disallowed_with_result(doc, Some(&a), Some(&schemes))?;
+        } else {
+            // S4: the glossary and comments parts too; S5: fields that never close become plain text, the
+            // instruction included (what Word shows and saves; ECMA-376 17.16.18 generates no field for them)
+            let stories = sanitized_stories(doc)?;
+            fields::replace_disallowed_in(doc, &stories, &a, &schemes)?;
+            for (part, root) in &stories {
+                fields::unterminated_to_text(doc, *root, part)?;
+            }
+        }
     }
     if options.convert_hyperlink_fields {
         fields::convert_hyperlink_fields(doc, Some(&schemes))?;
@@ -229,11 +245,72 @@ fn is_unsafe_element(dom: &Dom, e: NodeId) -> bool {
 
 /// Removes OLE objects, ActiveX controls, altChunk, subdocuments, frames and their
 /// relationships; external relationships stay only as hyperlinks with an allowed scheme (a
-/// forbidden hyperlink becomes text, other external references leave).
+/// forbidden hyperlink becomes text, other external references leave). Every hyperlink
+/// relationship is checked by its target's scheme whatever its mode (S1), the package's own
+/// relationships too (S2), VML `href`/`o:href` keep only allowed URLs and internal anchors (S3),
+/// and the glossary and comments parts are swept like the stories (S4) - record `uo-docx-d3.md` 9.
 pub fn remove_unsafe_content(doc: &mut DocxDocument, allowed_schemes: Option<&[&str]>) -> Result<()> {
-    let schemes: Vec<&str> = allowed_schemes.unwrap_or(DEFAULT_ALLOWED_SCHEMES).to_vec();
-    for (_, root) in doc.stories(true, true)? {
+    remove_unsafe(doc, allowed_schemes.unwrap_or(DEFAULT_ALLOWED_SCHEMES), false)
+}
+
+/// [`remove_unsafe_content`] as the C# 0.9 did it (the parity replays only).
+#[doc(hidden)]
+pub fn remove_unsafe_content_csharp_09(doc: &mut DocxDocument, allowed_schemes: Option<&[&str]>) -> Result<()> {
+    remove_unsafe(doc, allowed_schemes.unwrap_or(DEFAULT_ALLOWED_SCHEMES), true)
+}
+
+/// The story parts the sanitizer sweeps: the main document, headers, footers, notes, and (S4) the
+/// glossary document (building blocks, which Word inserts from Quick Parts) and the comments.
+fn sanitized_stories(doc: &mut DocxDocument) -> Result<Vec<(String, NodeId)>> {
+    let mut out = doc.stories(true, true)?;
+    let main = doc.main_part_path().to_owned();
+    for rel in doc.get_relationships(&main)? {
+        if !(rel_types::is(&rel.rel_type, "glossaryDocument") || rel_types::is(&rel.rel_type, "comments")) {
+            continue;
+        }
+        let Some(target) = doc.resolve_target(&main, &rel) else { continue };
+        if out.iter().any(|(p, _)| net::eq_ignore_case(p, &target)) {
+            continue;
+        }
+        if let Some(root) = doc.root_of(&target)? {
+            out.push((target, root));
+        }
+    }
+    Ok(out)
+}
+
+/// Whether `target` names a URI scheme (`scheme:` first): an absolute URI, which an internal
+/// relationship must not be (OPC: internal targets are relative references).
+fn has_scheme(target: &str) -> bool {
+    let t = net::trim_start(target);
+    let Some(colon) = t.find(':') else { return false };
+    let scheme = t.get(..colon).unwrap_or("");
+    scheme.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
+        && scheme.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '-' | '.'))
+}
+
+/// A VML shape link kept by S3: an internal anchor (`#bookmark`) or an absolute URL with an allowed scheme.
+fn is_allowed_vml_href(value: &str, schemes: &[&str]) -> bool {
+    net::trim_start(value).starts_with('#') || fields::is_allowed_url(net::trim(value), schemes)
+}
+
+fn remove_unsafe(doc: &mut DocxDocument, schemes: &[&str], csharp_09: bool) -> Result<()> {
+    let schemes: Vec<&str> = schemes.to_vec();
+    let stories = if csharp_09 { doc.stories(true, true)? } else { sanitized_stories(doc)? };
+    for (_, root) in stories {
         let dom = doc.dom_mut();
+        if !csharp_09 {
+            // S3: legacy VML shape links (`href`, `o:href`) outside the allowed schemes go
+            for e in dom.descendants(root) {
+                if dom.ns_of(e) != NS_V && dom.ns_of(e) != NS_O {
+                    continue;
+                }
+                dom.remove_attrs_where(e, |d, a| {
+                    let ns = d.name_ns(a.name);
+                    (ns == NS_NONE || ns == NS_O) && d.local(a.name) == "href" && !is_allowed_vml_href(&a.value, &schemes)
+                });
+            }
+        }
         let found: Vec<NodeId> = dom.descendants(root).into_iter().filter(|&e| is_unsafe_element(dom, e)).collect();
         for e in found {
             let Some(run) = dom.parent(e) else { continue };
@@ -255,7 +332,12 @@ pub fn remove_unsafe_content(doc: &mut DocxDocument, allowed_schemes: Option<&[&
             }
         }
     }
-    for part in doc.part_names() {
+    let mut sources = doc.part_names();
+    if !csharp_09 {
+        // S2: the package's own relationships (`_rels/.rels`)
+        sources.push(String::new());
+    }
+    for part in sources {
         if net::ends_with_ignore_case(&part, ".rels") || part == "[Content_Types].xml" {
             continue;
         }
@@ -263,9 +345,12 @@ pub fn remove_unsafe_content(doc: &mut DocxDocument, allowed_schemes: Option<&[&
         let mut removed: Vec<String> = Vec::new();
         for rel in rels {
             let unsafe_type = UNSAFE_RELATIONSHIP_TYPES.iter().any(|t| net::eq_ignore_case(t, rel_types::last(&rel.rel_type)));
-            let external_not_allowed =
-                rel.external && !(rel_types::is(&rel.rel_type, "hyperlink") && fields::is_allowed_url(&rel.target, &schemes));
-            if !unsafe_type && !external_not_allowed {
+            let hyperlink = rel_types::is(&rel.rel_type, "hyperlink");
+            let external_not_allowed = rel.external && !(hyperlink && fields::is_allowed_url(&rel.target, &schemes));
+            // S1: an internal hyperlink relationship whose target is an absolute URI is checked like an external one
+            let internal_url_not_allowed =
+                !csharp_09 && !rel.external && hyperlink && has_scheme(&rel.target) && !fields::is_allowed_url(&rel.target, &schemes);
+            if !unsafe_type && !external_not_allowed && !internal_url_not_allowed {
                 continue;
             }
             doc.remove_relationship(&part, &rel.id)?;
@@ -273,7 +358,7 @@ pub fn remove_unsafe_content(doc: &mut DocxDocument, allowed_schemes: Option<&[&
                 removed.push(rel.id);
             }
         }
-        if !removed.is_empty() {
+        if !removed.is_empty() && !part.is_empty() {
             drop_references(doc, &part, &removed)?;
         }
     }

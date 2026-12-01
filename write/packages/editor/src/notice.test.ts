@@ -122,7 +122,7 @@ describe('setNotice', () => {
 describe('Ctrl+clique em hiperlink (openExternalLink)', () => {
   it('http, https e mailto abrem numa aba nova sem opener nem Referer', () => {
     const open = vi.fn();
-    for (const url of ['https://example.com/a', 'http://x.test/', 'mailto:a@b.c']) {
+    for (const url of ['https://example.com/a', 'http://x.test/', 'mailto:a@b.c', 'HTTPS://EXAMPLE.COM/', 'MailTo:a@b.c']) {
       expect(openExternalLink(url, open)).toBe(true);
       expect(open).toHaveBeenLastCalledWith(url, '_blank', 'noopener,noreferrer');
     }
@@ -131,7 +131,7 @@ describe('Ctrl+clique em hiperlink (openExternalLink)', () => {
 
   it('outros esquemas e âncoras não abrem nada', () => {
     const open = vi.fn();
-    for (const url of ['javascript:alert(1)', 'data:text/html,x', 'file:///c:/x', '#_Toc1', 'vbscript:x', ' https://x']) {
+    for (const url of ['javascript:alert(1)', 'JavaScript:alert(1)', 'data:text/html,x', 'file:///c:/x', '#_Toc1', 'vbscript:x', ' https://x']) {
       expect(openExternalLink(url, open)).toBe(false);
     }
     expect(open).not.toHaveBeenCalled();

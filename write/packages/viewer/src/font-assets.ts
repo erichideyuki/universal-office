@@ -23,7 +23,15 @@ export const ASSET_FILES: [string, string, FontVariant][] = [
   ['Calibri', 'calibriz.ttf', 'boldItalic'],
 ];
 
-/** Nome do JSON de larguras de avanço de um arquivo de fonte (`liberationsans-bolditalic-advances.json`); o motor Rust usa o mesmo. */
+/**
+ * The families whose faces have an advance table next to them: the empirical Word advances of the proprietary faces
+ * (`aptos-advances.json`, `calibri-bold-advances.json`… in `site/assets/fonts`, read only by the PDF). Liberation Sans has
+ * none (its advances are the font's own): asking for `liberationsans-*-advances.json` was a 404 on every page (gate
+ * Safari run, 2026-12-01).
+ */
+export const ADVANCES_FAMILIES: ReadonlySet<string> = new Set(['Aptos', 'Calibri']);
+
+/** Nome do JSON de larguras de avanço de um arquivo de fonte (`calibri-bolditalic-advances.json`); o motor Rust usa o mesmo. */
 export function advancesFile(family: string, variant: FontVariant): string {
   const prefix = family.toLowerCase().replace(/\s+/g, '');
   const suffix = variant === 'regular' ? '' : variant === 'boldItalic' ? '-bolditalic' : `-${variant}`;

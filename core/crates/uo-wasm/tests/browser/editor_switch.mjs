@@ -494,6 +494,15 @@ const WC_DECLARED = {
   'gen__1__7': { from: 2, facets: ['caret rect'], end: ['thumbnail pixels', 'screen pixels (TS overlays off)'], id: 'Word manda sobre o TS (WordCraft fields C1b)', why: WC_FIELDS_WHY },
 };
 for (const [k, d] of Object.entries(WC_DECLARED)) DECLARED[k] = DECLARED[k] ? [DECLARED[k], d].flat() : d;
+// W14 (record uo-docx-layout.md "Hyphenation equal to Word (as built)"): Word's hyphenation — the Word-measured patterns
+// (`en-us-word`, `pt-word`, `es-word`) and Word's line-end rules, behind `ts_hyphenation_patterns` (wasm bit 16) — breaks
+// f2-3-2's page 0 elsewhere, so the double click of step 8 selects another word (the caret's x). Attributed by this harness: a
+// local session build with bit 16 forced on (not committed) makes the step equal again (stride 1, UO_ES_ONLY over the W14
+// documents: 0 undeclared). The end thumbnails and screens of f2-3-2 are gate-O3's already.
+const W14_DECLARED = {
+  'f2-3-2': { steps: [8], facets: ['caret rect'], end: [], id: 'Word manda sobre o TS (W14, Word\'s hyphenation)', why: 'Word\'s hyphenation (W14, Word-measured patterns and line-end rules) breaks the lines of page 0 elsewhere: the double click selects another word' },
+};
+for (const [k, d] of Object.entries(W14_DECLARED)) DECLARED[k] = DECLARED[k] ? [DECLARED[k], d].flat() : d;
 const STEP_FACETS = ['selection', 'caret rect', 'uw-* events', 'state run', 'state para', 'dirty', 'clipboard text'];
 const END_FACETS = ['page count/sizes', 'thumbnail pixels', 'screen pixels (TS overlays off)', 'saved .docx part names', 'saved .docx part bytes'];
 const INFORMATIVE = new Set(['screen pixels (TS overlays on)']);
@@ -503,6 +512,8 @@ const declaredFor = (file, facet, step) => {
   for (const d of [DECLARED[file] ?? []].flat()) {
     if (facet === 'pages after load') { if (d.pagesAfterLoad && /^Word manda sobre o TS/.test(d.id)) return d; continue; }
     if (step === undefined) { if (END_FACETS.includes(facet) && (d.end === '*' || (d.end ?? []).includes(facet))) return d; continue; }
+    // `steps` (W14): exactly the steps listed, no later ones
+    if (d.steps !== undefined) { if (d.steps.includes(step) && (d.facets ?? []).includes(facet)) return d; continue; }
     if (d.from !== undefined && step >= d.from && (d.facets === '*' || (d.facets ?? []).includes(facet))) return d;
   }
   return null;

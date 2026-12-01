@@ -2,8 +2,8 @@
   <!-- The .NET facade of the Rust core for Slides (0.10, record core/docs/modules/uo-bindings.md, "Slides .NET facade"):
        the NuGet UniversalOffice.Pptx over the C ABI of uo-ffi (core/crates/uo-ffi/src/slides.rs). It replaced the C#-only
        port of 0.9 (dotnet/src/UniversalOffice.Pptx, deleted in 0.10). The native library, the SafeHandles, the
-       error mapping and the exception types are those of UniversalOffice.Docx (a dependency): the one native library per
-       runtime travels in that package, so this one packs no native files. The metadata and the version are in core/dotnet/Directory.Build.props. -->
+       error mapping and the exception types are those of UniversalOffice.Docx (a dependency); the one native library per
+       runtime travels in UniversalOffice.Native (gate N1, a dependency at the exact version), so this one packs no native files. The metadata and the version are in core/dotnet/Directory.Build.props. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>12</LangVersion>
@@ -14,12 +14,14 @@
     <AssemblyName>UniversalOffice.Pptx</AssemblyName>
     <IsPackable>true</IsPackable>
     <PackageId>UniversalOffice.Pptx</PackageId>
-    <Description>PowerPoint presentations with the UniversalOffice Rust core: open .pptx and PowerPoint 97-2003 .ppt, slide count and size, notes, save (.ppt to .pptx), presentations to PDF (one page per slide), Markdown and HTML. Native library per runtime (through UniversalOffice.Docx).</Description>
+    <Description>PowerPoint presentations with the UniversalOffice Rust core: open .pptx and PowerPoint 97-2003 .ppt, slide count and size, notes, save (.ppt to .pptx), presentations to PDF (one page per slide), Markdown and HTML. Native library per runtime (through UniversalOffice.Native).</Description>
     <PackageTags>pptx;powerpoint;presentation;slides;ooxml;ppt;pdf;pptx-to-pdf;markdown;html</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\UniversalOffice.Docx\UniversalOffice.Docx.csproj" />
+    <!-- gate N1: the native library, an explicit dependency at the exact version (it also comes through Docx) -->
+    <ProjectReference Include="..\UniversalOffice.Native\UniversalOffice.Native.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- the parity tests reach SlidesPdfOptions.TsStrict (the frozen TS Slides, native SLIDES_JOB_TS_STRICT) -->
