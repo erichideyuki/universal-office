@@ -249,7 +249,6 @@ The words measured come from public word lists:
 The captures hold those words with Word's points; the patterns are substrings of them with Liang values, generated so
 that every captured word comes out with Word's points.
 
-Licence of each data set (captures and patterns): that of the word list it was measured on, read conservatively as a
-derived work of that list — `pt-word`: LGPL-3.0-only OR MPL-1.1 (VERO); `es-word`: GPL-3.0-or-later OR
-LGPL-3.0-or-later OR MPL-1.1 (RLA-ES); `en-us-word`: MIT AND the SCOWL licence (the Moby words are public domain). The
-generator and the lab scripts are MIT.
+Licence of the captures, the patterns, the generator and the lab scripts: MIT (UniversalOffice; maintainer decision W14,
+2026-12-01: the data are break points measured from Word's output, facts, not a copy of the word lists). The word lists
+that chose which words to measure are credited above with their own licences; none of their files is part of this data.
