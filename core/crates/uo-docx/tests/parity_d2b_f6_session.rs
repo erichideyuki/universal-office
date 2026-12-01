@@ -99,11 +99,29 @@ fn flags(s: &Session) -> String {
     format!("{}{}{}:{}", u8::from(s.is_dirty()), u8::from(s.can_undo()), u8::from(s.can_redo()), s.edits_since_load())
 }
 
+/// 0.9.4 (record core/docs/rust-only-plan.md "0.9.4 brought into 0.10"): the saves where the editor's link relationship of a
+/// removed link left the `.rels` before a later link took a new one — that link reuses the freed `rIdWnLink<n>` number, the
+/// frozen 0.9.3 TS (which kept every relationship) the next one, so `word/document.xml` differs by that `r:id` only.
+const PRUNED_LINK_ID_SAVES: [&str; 3] = [
+    "write/packages/docx-layout/test/oracle/hlink/hl-plain.docx#48",
+    "write/packages/docx-layout/test/oracle/hlink/hl-plain.docx#56",
+    "write/packages/docx-layout/test/oracle/hlink/hl-plain.docx#60",
+];
+
 fn docxml(s: &mut Session) -> String {
     match s.save_docx() {
         Ok(bytes) => {
             let pkg = uo_opc::Package::open(&bytes, &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default()).unwrap();
             let t = pkg.part_text("word/document.xml").unwrap().map(|t| t.into_owned()).unwrap_or_default();
+            if std::env::var("UO_F6_DOCXML_DUMP").is_ok() {
+                let rels = pkg.part_text("word/_rels/document.xml.rels").unwrap().map(|t| t.into_owned()).unwrap_or_default();
+                let ids = |x: &str| {
+                    x.match_indices("rIdWnLink")
+                        .map(|(i, _)| x[i..].chars().take_while(|c| *c != '"').collect::<String>())
+                        .collect::<Vec<_>>()
+                };
+                println!("DOCXML r:ids {:?} rels {:?}", ids(&t), ids(&rels));
+            }
             Digest::of(t.as_bytes()).short()
         }
         Err(_) => "err".to_owned(),
@@ -179,7 +197,7 @@ fn step(s: &mut Session, code: &str, cx: &mut Cx) -> Result<ChangeSet, String> {
         "cr" => Command::Comment(CommentCmd::Remove { id: f64::from(nn(1)) }),
         "bm" => Command::Bookmark(BookmarkCmd::Insert { name: NAMES[nn(1) as usize].into() }),
         "bd" => Command::Bookmark(BookmarkCmd::Delete { name: NAMES[nn(1) as usize].into() }),
-        "sl" => Command::Bookmark(BookmarkCmd::SetLink { url: URLS.get(nn(1) as usize).map(|u| (*u).into()) }),
+        "sl" => Command::Bookmark(BookmarkCmd::SetLink { url: URLS.get(nn(1) as usize).map(|u| (*u).into()), text: None }),
         "hl" => Command::Bookmark(BookmarkCmd::InsertHyperlink(HyperlinkOptions {
             address: Some(URLS[nn(1) as usize].into()),
             tip: (f[2] == "1").then(|| "tip".into()),
@@ -398,6 +416,9 @@ fn d2b_f6_session_matches_the_element() {
                 facets.push(("ev", ev));
             }
             if cap.get(&key, "docxml").is_some() {
+                if std::env::var("UO_F6_DOCXML_DUMP").is_ok_and(|d| d == key) {
+                    println!("{key}");
+                }
                 facets.push(("docxml", docxml(&mut s)));
             }
             if std::env::var("UO_F6_DUMP").is_ok_and(|d| d == key) {
@@ -407,6 +428,14 @@ fn d2b_f6_session_matches_the_element() {
                 match pending {
                     Some(why) if j > 0 => {
                         replay.accept(&key, f, &actual, why);
+                    }
+                    _ if f == "docxml" && PRUNED_LINK_ID_SAVES.contains(&key.as_str()) => {
+                        replay.accept(
+                            &key,
+                            f,
+                            &actual,
+                            "0.9.4: a removed link's rIdWnLink relationship left the .rels; the next link reuses its number",
+                        );
                     }
                     _ => {
                         replay.check(&key, f, &actual);

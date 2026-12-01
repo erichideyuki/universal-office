@@ -329,7 +329,7 @@ fn the_id_scan_reads_the_raw_parts() {
 fn links_set_insert_and_remove() {
     let mut s = open(doc(true));
     select(&mut s, (0, 0), (0, 5));
-    exec(&mut s, Command::Bookmark(BookmarkCmd::SetLink { url: Some("https://example.com".into()) }));
+    exec(&mut s, Command::Bookmark(BookmarkCmd::SetLink { url: Some("https://example.com".into()), text: None }));
     let linked = |s: &Session| {
         s.paras()
             .unwrap()

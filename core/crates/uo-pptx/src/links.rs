@@ -108,7 +108,10 @@ pub fn slide_links(deck: &mut Deck, index: u32, view: View) -> Result<Vec<LinkBo
         // the TS hit-test: `if (!sh.xfrm || !sh.txBody) continue` (a click needs the box too)
         let Some(x) = sh.xfrm.as_ref() else { continue };
         let rect = [view.ox + x.x * view.scale, view.oy + x.y * view.scale, x.cx * view.scale, x.cy * view.scale];
-        if let Some(url) = first_run_url(sh) {
+        // a hidden shape (0.9.4) takes no click
+        if !sh.hidden
+            && let Some(url) = first_run_url(sh)
+        {
             out.push(LinkBox { shape, rect, target: LinkTarget::Url(url.into()), source: LinkSource::RunUrl });
         }
         if sh.inherited == Some(true) {
@@ -120,6 +123,9 @@ pub fn slide_links(deck: &mut Deck, index: u32, view: View) -> Result<Vec<LinkBo
             *k += 1;
             a
         });
+        if sh.hidden {
+            continue; // its actions consumed (the XML order), none placed
+        }
         let group_click = || sh.extras.as_ref().and_then(|e| e.group_ids.as_deref()).and_then(|ids| ids.iter().find_map(|g| groups.get(g)));
         if let Some(t) = acts.and_then(|a| a.click.clone()).or_else(|| group_click().cloned()) {
             out.push(LinkBox { shape, rect, target: t, source: LinkSource::ShapeClick });
@@ -206,6 +212,38 @@ fn scan_tree(
     }
 }
 
+/// The target of a run's address as the model keeps it (`Run.hyperlink`, [`uo_dml_render::emit::RunLink::url`]): an external
+/// address, `ppaction://hlinksldjump#<slide part>` (the slide of `slides`, the presentation's slide parts) or the show action
+/// as written (`ppaction://hlinkshowjump?jump=…`); another action is none.
+#[must_use]
+pub fn run_target(url: &str, slides: &[Option<Box<str>>]) -> Option<LinkTarget> {
+    if let Some(part) = url.strip_prefix("ppaction://hlinksldjump#") {
+        let i = slides.iter().position(|s| s.as_deref() == Some(part))?;
+        return u32::try_from(i).ok().map(LinkTarget::Slide);
+    }
+    if let Some(jump) = url.strip_prefix("ppaction://hlinkshowjump?") {
+        return show_jump(jump).map(LinkTarget::Show);
+    }
+    if url.starts_with("ppaction://") {
+        return None;
+    }
+    Some(LinkTarget::Url(url.into()))
+}
+
+/// The `jump=` of a `ppaction://hlinkshowjump?…` query.
+fn show_jump(query: &str) -> Option<ShowJump> {
+    let kind = query.split('&').find_map(|kv| kv.strip_prefix("jump="))?;
+    Some(match kind.to_ascii_lowercase().as_str() {
+        "nextslide" => ShowJump::Next,
+        "previousslide" => ShowJump::Previous,
+        "firstslide" => ShowJump::First,
+        "lastslide" => ShowJump::Last,
+        "lastslideviewed" => ShowJump::LastViewed,
+        "endshow" => ShowJump::End,
+        _ => return None,
+    })
+}
+
 /// The target of an `a:hlinkClick`: an external address (action absent or empty), a slide jump or a show jump; other
 /// actions (macros, programs, OLE verbs, custom shows, "no action") are none. `jumps_only`: a run's click (its URL is
 /// the model's `hyperlink`).
@@ -225,17 +263,7 @@ fn action_target(h: Element<'_>, rels: &RelMap, slides: &[Option<Box<str>>], jum
         return u32::try_from(i).ok().map(LinkTarget::Slide);
     }
     let jump = action.strip_prefix("ppaction://hlinkshowjump?")?;
-    let kind = jump.split('&').find_map(|kv| kv.strip_prefix("jump="))?;
-    let j = match kind.to_ascii_lowercase().as_str() {
-        "nextslide" => ShowJump::Next,
-        "previousslide" => ShowJump::Previous,
-        "firstslide" => ShowJump::First,
-        "lastslide" => ShowJump::Last,
-        "lastslideviewed" => ShowJump::LastViewed,
-        "endshow" => ShowJump::End,
-        _ => return None,
-    };
-    Some(LinkTarget::Show(j))
+    show_jump(jump).map(LinkTarget::Show)
 }
 
 /// One hyperlinked run (`a:r`, `a:fld`) of a slide shape's text as PowerPoint's PDF export treats it (wave 5, record
@@ -339,6 +367,9 @@ pub fn run_ranges(deck: &mut Deck, index: u32) -> Result<Vec<RunRange>, PptxErro
         let k = used.entry(sh.id.clone()).or_insert(0);
         let Some(runs) = v.get(*k) else { continue };
         *k += 1;
+        if sh.hidden {
+            continue; // not drawn (0.9.4): its runs consumed (the XML order), none kept
+        }
         for r in runs {
             if out.len() >= MAX_LINKS * 4 {
                 return Ok(out);

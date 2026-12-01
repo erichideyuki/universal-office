@@ -824,6 +824,12 @@ struct SettingsCmdSetPolicy {
   policy: FormattingPolicy?,
 }
 
+/// the fields of `SettingsCmd::SetLinkSchemes { .. }`
+struct SettingsCmdSetLinkSchemes {
+  /// the element's `link-schemes` (absent: no restriction)
+  schemes: list<utf16>?,
+}
+
 /// `uo_docx::session::ops::settings::SettingsCmd`
 enum SettingsCmd {
   SetTracking(SettingsCmdSetTracking),
@@ -832,6 +838,7 @@ enum SettingsCmd {
   SetReadView(SettingsCmdSetReadView),
   SetMarkup(SettingsCmdSetMarkup),
   SetPolicy(SettingsCmdSetPolicy),
+  SetLinkSchemes(SettingsCmdSetLinkSchemes),
 }
 
 /// the fields of `FormatCmd::ToggleRunProp { .. }`
@@ -1677,6 +1684,8 @@ struct BookmarkCmdDelete {
 /// the fields of `BookmarkCmd::SetLink { .. }`
 struct BookmarkCmdSetLink {
   url: utf16?,
+  /// what goes in without a selection (0.9.4: the address as typed; absent = `url`)
+  text: utf16?,
 }
 
 /// `uo_docx::session::ops::bookmarks::BookmarkCmd`

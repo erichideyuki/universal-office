@@ -72,6 +72,8 @@
 <li>Slide show (F5-style) with click steps, or automatic playback with the file's timings</li>
 <li>Control bar: previous/next, play, mute, thumbnails, speaker notes, download, present, full screen and a seekable progress bar</li>
 <li>Fonts embedded in the file are used; missing ones fall back like PowerPoint</li>
+<li>Hidden items stay hidden, as in PowerPoint's slide show: hidden slides are skipped and hidden shapes (Selection Pane) are not drawn</li>
+<li>Text hyperlinks open in a new tab — each link its own address</li>
 <li>Accessible: a text version of each slide for screen readers, announced on every change; full keyboard support; English, Portuguese and Spanish UI</li>
 <li>Any control can be removed or restyled from outside</li>
 </ul>
@@ -129,7 +131,7 @@
 <tbody>
 <tr><td><code>loadPptx(bytes: Uint8Array)</code></td><td>Opens .pptx or .ppt. With the engine ready, throws on an invalid file and keeps the current one; before that, the file opens when the engine arrives (<code>rustReady()</code>).</td></tr>
 <tr><td><code>rustReady()</code></td><td>Resolves when the last open (or a recovery) finished — <code>us-loaded</code> or <code>us-engine-error</code> tell which.</td></tr>
-<tr><td><code>getSlideCount()</code> · <code>getSlideIndex()</code> · <code>selectSlide(i)</code> · <code>next()</code> · <code>prev()</code></td><td>Navigation (0-based).</td></tr>
+<tr><td><code>getSlideCount()</code> · <code>getSlideIndex()</code> · <code>selectSlide(i)</code> · <code>next()</code> · <code>prev()</code></td><td>Navigation (0-based) over the visible slides: hidden slides (<code>show="0"</code>) are left out of the count, the indexes, the thumbnails and the screen-reader text (when every slide is hidden, all are shown).</td></tr>
 <tr><td><code>present(from?, opts?)</code> · <code>stopPresentation()</code> · <code>isPresenting()</code></td><td>Slide show. <code>from = 'start'</code> begins at the first visible slide. Call from a user gesture (full screen needs one).</td></tr>
 <tr><td><code>play(opts?)</code> · <code>stopPlayback()</code> · <code>isPlaying()</code></td><td>Automatic playback with the file's timings.</td></tr>
 <tr><td><code>getSlideNotes(i)</code></td><td>Speaker notes as plain text.</td></tr>
@@ -139,14 +141,16 @@
 </tbody>
 </table>
 
-<p><code>present()</code> options (defaults come from the file's slide-show settings): <code>{ useTimings, loop, fullscreen, animations, kiosk }</code>. <code>play()</code> options: <code>{ from, loop, useTimings, defaultSlideMs, media: 'realtime' | 'seek' }</code>; it returns the timeline <code>{ slides: { index, startMs, endMs, animStartMs, transitionMs, animEndMs }[], durationMs, tickMs, mediaClock }</code>.</p>
+<p><code>present()</code> options (defaults come from the file's slide-show settings): <code>{ useTimings, loop, fullscreen, animations, kiosk }</code>. <code>play()</code> options: <code>{ from, loop, useTimings, defaultSlideMs, media: 'realtime' | 'seek' }</code>; it returns the timeline <code>{ slides: { index, startMs, endMs, animStartMs, transitionMs, animEndMs }[], durationMs, tickMs, mediaClock }</code>. The slide range of the file's slide-show settings counts the slides by their position in the file, hidden ones included, as in PowerPoint.</p>
+
+<p>Clicking a text hyperlink opens that link's address in a new tab (<code>noopener,noreferrer</code>; only <code>http</code>, <code>https</code> and <code>mailto</code> unless <code>link-schemes="any"</code>), and the pointer becomes a hand only over a link. A link covered by a filled shape on top of it does not open.</p>
 
 <h2 id="events">Events</h2>
 
 <table>
 <thead><tr><th>Event</th><th><code>detail</code></th><th>When</th></tr></thead>
 <tbody>
-<tr><td><code>us-loaded</code></td><td><code>{ count }</code></td><td>A presentation finished loading.</td></tr>
+<tr><td><code>us-loaded</code></td><td><code>{ count }</code></td><td>A presentation finished loading (<code>count</code> = visible slides).</td></tr>
 <tr><td><code>us-error</code></td><td><code>{ src, error }</code></td><td><code>src</code> could not be fetched or read.</td></tr>
 <tr><td><code>us-slide</code></td><td><code>{ index }</code> (<code>{ index, step, steps }</code> while presenting)</td><td>The slide changed.</td></tr>
 <tr><td><code>us-step</code></td><td><code>{ index, step, steps }</code></td><td>A click step while presenting.</td></tr>

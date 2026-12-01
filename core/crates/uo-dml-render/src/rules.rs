@@ -25,6 +25,9 @@ pub struct SlidesRules {
     /// Run links as the TS reads them: http(s) runs of shapes only (PowerPoint also links table-cell runs and run-level slide
     /// and show jumps; the emission marks them, `RunLink`).
     pub ts_links: bool,
+    /// Hidden shapes (`cNvPr hidden`, PowerPoint's Selection Pane) read as the 0.9.2 TS did: not marked, so they are painted,
+    /// take clicks and stay in the accessible text. PowerPoint (and 0.9.4) leaves them out (`Shape::hidden`).
+    pub ts_hidden_shapes: bool,
     /// The chart engine's switches.
     pub charts: ChartRules,
 }
@@ -40,6 +43,7 @@ impl SlidesRules {
             ts_date_locale: true,
             ts_warp: true,
             ts_links: true,
+            ts_hidden_shapes: true,
             charts: ChartRules::ts_strict(),
         }
     }

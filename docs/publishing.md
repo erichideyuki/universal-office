@@ -9,22 +9,22 @@ version goes in `CHANGELOG.md`.
 
 | Package | Source | Current version | Notes |
 |---|---|---|---|
-| `@universal-office/write` | `write/packages/editor` (+ `./viewer` entry) | 0.9.3 | |
-| `@universal-office/document-viewer` | `write/packages/viewer` | 0.9.3 | |
-| `@universal-office/font-files` | `shared/fonts/packages/font-files` | 0.9.3 | |
-| `@universal-office/spellcheck` | `shared/spell/packages/spellcheck` | 0.9.3 | |
-| `@universal-office/dictionary-pt-br` | `shared/spell/packages/dictionary-pt-br` | 0.9.3 | |
-| `@universal-office/dictionary-en-us` | `shared/spell/packages/dictionary-en-us` | 0.9.3 | |
-| `@universal-office/dictionary-es` | `shared/spell/packages/dictionary-es` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
-| `@universal-office/compare` | `write/packages/compare` | 0.9.3 | previously 0.0.1 |
-| `@universal-office/slides-viewer` | `slides/packages/viewer` | 0.9.3 | 1st publication in 0.9.2 (`--access public`); replaces `@universal-office/presentation-viewer` (0.0.1 only, deprecated) |
-| `@universal-office/sheet` | `sheet/packages/sheet` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
-| `@universal-office/slides` | `slides/packages/slides` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
-| `@universal-office/converter` | `converter/packages/converter` | 0.9.3 | 1st publication in 0.9.2 (`--access public`); was `@tools-universal/office-converter`, never published |
-| `UniversalOffice.Docx` (NuGet) | `core/dotnet/UniversalOffice.Docx` (C# facade over the Rust core: Editing API, PDF, Markdown/HTML, .doc, comparison) + the native library `uo-ffi` of six runtimes | 0.9.3 | from 0.10 the facade (0.9.x was the C#-only port) |
-| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade; native library through Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
-| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade; native library through Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
-| `UniversalOffice.Converter` (NuGet) | `core/dotnet/UniversalOffice.Converter` (over Docx, Xlsx and Pptx; PdfPig for PDF input) | 0.9.3 | 1st publication in 0.9.2; from 0.10 it depends on the three facades |
+| `@universal-office/write` | `write/packages/editor` (+ `./viewer` entry) | 0.9.4 | |
+| `@universal-office/document-viewer` | `write/packages/viewer` | 0.9.4 | |
+| `@universal-office/font-files` | `shared/fonts/packages/font-files` | 0.9.4 | |
+| `@universal-office/spellcheck` | `shared/spell/packages/spellcheck` | 0.9.4 | |
+| `@universal-office/dictionary-pt-br` | `shared/spell/packages/dictionary-pt-br` | 0.9.4 | |
+| `@universal-office/dictionary-en-us` | `shared/spell/packages/dictionary-en-us` | 0.9.4 | |
+| `@universal-office/dictionary-es` | `shared/spell/packages/dictionary-es` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
+| `@universal-office/compare` | `write/packages/compare` | 0.9.4 | previously 0.0.1 |
+| `@universal-office/slides-viewer` | `slides/packages/viewer` | 0.9.4 | 1st publication in 0.9.2 (`--access public`); replaces `@universal-office/presentation-viewer` (0.0.1 only, deprecated) |
+| `@universal-office/sheet` | `sheet/packages/sheet` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
+| `@universal-office/slides` | `slides/packages/slides` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
+| `@universal-office/converter` | `converter/packages/converter` | 0.9.4 | 1st publication in 0.9.2 (`--access public`); was `@tools-universal/office-converter`, never published |
+| `UniversalOffice.Docx` (NuGet) | `core/dotnet/UniversalOffice.Docx` (C# facade over the Rust core: Editing API, PDF, Markdown/HTML, .doc, comparison) + the native library `uo-ffi` of six runtimes | 0.9.4 | from 0.10 the facade (0.9.x was the C#-only port) |
+| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade; native library through Docx) | 0.9.4 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
+| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade; native library through Docx) | 0.9.4 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
+| `UniversalOffice.Converter` (NuGet) | `core/dotnet/UniversalOffice.Converter` (over Docx, Xlsx and Pptx; PdfPig for PDF input) | 0.9.4 | 1st publication in 0.9.2; from 0.10 it depends on the three facades |
 | `UniversalOffice.Core` (NuGet) | — (the 0.9 `dotnet/src/UniversalOffice.Core`, removed) | 0.9.x only | discontinued in 0.10: deprecate on nuget.org (below) |
 
 `@universal-office/presentation-viewer` (0.0.1) became

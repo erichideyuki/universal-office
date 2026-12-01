@@ -234,3 +234,5 @@ mod previews_bookmarks_w7c;
 mod live_drags_w7c;
 // WordCraft study — tables (TCond aside): Word's in-order read of `w:tblPr` (`read_tbl_pr_word`)
 mod tblpr_word_unit;
+// 0.9.4 into 0.10: link-schemes (the address rule, pasted links), setLink's text, the editor's link relationships
+mod link_address_094;

@@ -169,6 +169,8 @@ pub struct Cx<'a> {
     pub(super) pending_bounds: Vec<(String, String, Option<uo_charts::emit::Rect>)>,
     /// the hyperlinked text runs written so far ([`super::Emission::links`])
     pub links: Vec<super::RunLink>,
+    /// the boxes that cover the links drawn under them, written so far ([`super::Emission::covers`])
+    pub covers: Vec<super::LinkCover>,
     /// A prefix of every face family this context creates ([`Cx::face`]): a host that paints faces of two origins in one list
     /// tells its painter which font stack a face takes (the Sheet's charts, uo-xlsx C4b-3); empty for Slides.
     pub face_tag: &'static str,
@@ -233,6 +235,7 @@ impl<'a> Cx<'a> {
             stage: false,
             pending_bounds: Vec::new(),
             links: Vec::new(),
+            covers: Vec::new(),
             face_tag: "",
         }
     }

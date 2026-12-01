@@ -137,6 +137,7 @@ sheet.setActiveCellText('=SUM(B3:B9)');</code></pre>
 <tr><td><code>accent</code></td><td><code>green</code> (default) · <code>teal</code> · <code>blue</code> · <code>amber</code> · <code>red</code> · <code>purple</code> · <code>neutral</code>: the element's own palette for the bars and the selection (used even when the page has <code>--u-color-*</code> tokens).</td></tr>
 <tr><td><code>storage-key</code></td><td>Remembers this instance's bar choices (toolbar style, formula bar, sheet tabs, theme, accent) in <code>localStorage</code>. Falls back to <code>id</code>; with neither, choices last only for the session.</td></tr>
 <tr><td><code>hidden-commands</code> / <code>hiddenCommands</code></td><td>Commands, menus, groups, tabs and bar controls to hide (comma- or space-separated), everywhere: bars, menus, context menu and shortcuts — like the Write's. Example: <code>hidden-commands="file title save print sheet:insert"</code>.</td></tr>
+<tr><td><code>about</code></td><td>Shows Help › About (the demo and the desktop app set it; embedded spreadsheets usually do not).</td></tr>
 <tr><td><code>nofiledrop</code></td><td>The bars never open dropped files (the cancelable <code>us-file-drop</code> still fires).</td></tr>
 <tr><td><code>nounloadprompt</code></td><td>No browser "leave page?" prompt for unsaved changes.</td></tr>
 <tr><td><code>host</code></td><td>Optional integration with the host app (Electron): native dialogs, OS fonts, close confirmation, window controls (see <a href="#host-integration">Host integration</a>).</td></tr>

@@ -194,7 +194,8 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
 }
 
 /// `(links, off the page, not written, hidden slides)` of the 538 decks under PowerPoint's rules.
-const PP_LINKS: (u64, u64, u64, usize) = (11713, 9102, 1494, 14);
+// 0.9.4 (hidden shapes are not drawn under PowerPoint's rules): 11,713 → 11,674 links, 9,102 → 9,087 off the page, 1,494 → 1,477
+const PP_LINKS: (u64, u64, u64, usize) = (11674, 9087, 1477, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.

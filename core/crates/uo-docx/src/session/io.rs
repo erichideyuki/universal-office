@@ -252,6 +252,7 @@ impl Session {
             dirty_hf: HashSet::new(),
             flat_box: None,
             policy: None,
+            link_schemes: None,
             session_id: o.session_id,
             generation: 0,
             quiet: false,

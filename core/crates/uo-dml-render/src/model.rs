@@ -758,6 +758,10 @@ pub struct Shape {
     pub line_none: Option<bool>,
     /// Decoration inherited from the layout/master (`readSlide`).
     pub inherited: Option<bool>,
+    /// Hidden in the application (`<p:cNvPr hidden="1|true">` on the shape or on a group around it, PowerPoint's Selection
+    /// Pane; 0.9.4 `Shape.hidden`): kept in the model (the editor finds its shapes in the XML by their order), but not
+    /// painted, not hit by a click and not in the accessible text.
+    pub hidden: bool,
 }
 
 impl Shape {

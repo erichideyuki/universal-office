@@ -3,9 +3,9 @@ import { MediaPlayer, type MediaFrame } from './media-player.js';
 import { ViewerControls, CONTROL_ITEMS, type ControlsHost } from './controls.js';
 import { SlideA11y, type A11yShape } from './a11y.js';
 import { onBrowserLangChange, pickLabels, uiLang } from '@universal-office/ui';
-import type { RustSlides, RustSlidesHost } from './rust-engine.js';
+import type { RustSlides, RustSlidesHost, SlideLinkArea } from './rust-engine.js';
 import type {
-  LoadSlidesOptions, SlidesShowHandle, SlidesTimelineHandle, SlidesDocument, ShowFrame, ShowAction, LinkBoxWire, SlideAssets, PaintImage,
+  LoadSlidesOptions, SlidesShowHandle, SlidesTimelineHandle, SlidesDocument, ShowFrame, ShowAction, LinkBoxWire, LinkTargetWire, SlideAssets, PaintImage,
   TransitionWire, EmbeddedFontWire,
 } from '@universal-office/slides-engine';
 
@@ -14,7 +14,7 @@ interface RustStage { h: SlidesShowHandle | SlidesTimelineHandle; at: number }
 
 /**
  * Hyperlink schemes the viewer opens (the rule of the Write viewer): `http`, `https` and `mailto`. `link-schemes="any"` opens any
- * address of the file (`window.open` without `noreferrer`), the rule of the 0.9 TS engine.
+ * address of the file. The new tab never gets the opener nor the referrer (`noopener,noreferrer`, 0.9.4).
  */
 const SAFE_LINK = /^(https?:|mailto:)/i;
 
@@ -183,6 +183,11 @@ export class UniversalSlidesViewerElement extends HTMLElement {
 
   protected index = 0;
   /**
+   * The clickable areas of the last frame painted on the canvas (0.9.4 `linkAreas`): each text hyperlink where it was drawn
+   * (rotated, animated…) and the boxes of the shapes that take the click, which hide the links under them. Canvas pixels.
+   */
+  protected linkAreas: SlideLinkArea[] = [];
+  /**
    * Decoded pictures (`<p:pic>`, backgrounds, fills…). Key = the part name. Shared between slides (a logo on every slide decodes
    * ONCE); a paint never waits: a picture still decoding is skipped and its `onload` paints again.
    */
@@ -218,6 +223,13 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   static configureEngine(source: LoadSlidesOptions): void {
     UniversalSlidesViewerElement.engineSource = source;
   }
+
+  /**
+   * The TS-parity harnesses' mode (`configureEngine({ tsStrict: true })`, every `SlidesRules::ts_*` switch): the viewer also
+   * keeps the frozen 0.9.2 TS viewer's rules of 0.9.4's changes — every slide (no hidden one skipped) and the shape-wide link
+   * hit-test of the read model. No product path sets it.
+   */
+  private static tsStrict(): boolean { return UniversalSlidesViewerElement.engineSource?.tsStrict === true; }
 
   /** Resolves when the open of the deck in the engine finished (with or without success: `us-loaded` / `us-engine-error`). */
   rustReady(): Promise<void> { return this.rustOpening; }
@@ -488,11 +500,12 @@ export class UniversalSlidesViewerElement extends HTMLElement {
    * Paints the STILL slide `i` (navigation, thumbnail, export). The inline text editor's shape (`suppress`) goes to the engine; a
    * stopped module is the trap path (`rustFailed`).
    */
-  private paintStill(ctx: CanvasRenderingContext2D, i: number, scale: number, ox: number, oy: number, suppress?: number): void {
+  private paintStill(ctx: CanvasRenderingContext2D, i: number, scale: number, ox: number, oy: number, suppress?: number,
+    linkAreas?: SlideLinkArea[]): void {
     const rs = this.rust;
     if (!rs) return;
     try {
-      const r = rs.paint(ctx, i, scale, ox, oy, suppress);
+      const r = rs.paint(ctx, i, scale, ox, oy, suppress, linkAreas);
       // PENDING: a picture of the slide still decodes (the prepare phase); `prepared` paints again
       if (r.status === 11) this.rustFailed(stopped());
     } catch (error) {
@@ -880,8 +893,18 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     this.openRustLater(bytes);
   }
 
+  /**
+   * Hidden slides (`show="0"`) stay out of the viewer: navigation, counter, thumbnails, screen-reader text, `getSlideCount()` and
+   * `us-loaded` see only the visible ones (as PowerPoint's slide show; every slide hidden = all shown). The slide-show range
+   * (`sldRg`) still counts by the position in the file. The editor keeps them all (`false`).
+   */
+  protected skipHiddenSlides(): boolean { return true; }
+
   /** Switches the state to the new deck, already open in `rs`. `quiet` (an editor's recovery): no `us-loaded`, `index` kept. */
   private installDeck(bytes: Uint8Array, rs: RustSlides, quiet = false, index = 0): void {
+    if (this.skipHiddenSlides() && !UniversalSlidesViewerElement.tsStrict()) {
+      try { rs.document?.setSkipHidden(true); } catch { /* an older module: every slide */ }
+    }
     this.loadSeq++; // a `src` still downloading does not overwrite this deck
     this.srcUrl = this.getAttribute('src');
     // presentation/playback/media/embedded fonts belong to the previous deck
@@ -1252,7 +1275,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
    * `media = false`: video/GIF stay on their poster (frozen picture).
    */
   private paintStageSlide(ctx: CanvasRenderingContext2D, index: number, fit: { ox: number; oy: number; scale: number },
-    media: boolean, stage: RustStage | undefined, which: 0 | 1): void {
+    media: boolean, stage: RustStage | undefined, which: 0 | 1, linkAreas?: SlideLinkArea[]): void {
     const rs = this.rust, doc = this.rustDoc();
     if (!rs || !doc || !stage) return;
     let assets: SlideAssets | null = null;
@@ -1274,7 +1297,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
           ? { image: mf.image, alpha: mf.alpha } : mf ? { image: mf as PaintImage, alpha: 1 } : null;
       };
       const r = rs.paintStage(ctx, stage.h, stage.at, which, fit.scale, fit.ox, fit.oy, {
-        media: hasMedia, clock: this.media.clock, mediaFrame: (i) => (hasMedia ? frameOf(i) : null),
+        media: hasMedia, clock: this.media.clock, mediaFrame: (i) => (hasMedia ? frameOf(i) : null), ...(linkAreas ? { linkAreas } : {}),
       });
       if (r.status === 11) this.rustFailed(stopped());
     } catch (error) {
@@ -1343,7 +1366,8 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     if (!slide || !fit || !z) return;
     this.media.fullScreen = null;
     if (progress >= 1) {
-      this.paintStageSlide(ctx, slide.index, fit, true, rstage, 0);
+      // the slide at rest: its links are clickable (during the transition, not)
+      this.paintStageSlide(ctx, slide.index, fit, true, rstage, 0, this.linkAreas);
       this.paintFullScreenVideo(ctx, fit);
       if (this.media.mode === 'realtime') this.media.syncRealtime();
       return;
@@ -1449,7 +1473,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     if (hit) {
       if ('url' in hit) {
         // only http, https and mailto open (the rule of the Write viewer); `link-schemes="any"` = any address of the file
-        if (this.getAttribute('link-schemes') === 'any') window.open(hit.url, '_blank', 'noopener');
+        if (this.getAttribute('link-schemes') === 'any') window.open(hit.url, '_blank', 'noopener,noreferrer');
         else if (SAFE_LINK.test(hit.url.trim())) window.open(hit.url.trim(), '_blank', 'noopener,noreferrer');
       } else this.followJump(hit);
       e.preventDefault();
@@ -1483,20 +1507,47 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   }
 
   /**
-   * The hyperlink under the pointer: the boxes of the read model (`SlidesDocument.links`: the run's address, the shape's click and
-   * the jumps), from the top shape down, the run's address first in a shape.
+   * The hyperlink under the pointer (0.9.4): the clickable areas of the last frame painted (`linkAreas`) — each text hyperlink
+   * where it was drawn, the area on top winning, so a shape that takes the click (a fill, a picture, a table, a chart) hides the
+   * links under it and answers with its own click action, if any. Where no area is, the click action of a shape without a fill
+   * (the read model's boxes, `SlidesDocument.links`).
    */
   protected hitTestLink(e: MouseEvent): LinkHit | null {
     if (this.show?.ss.ended) return null; // end screen: nothing clickable
     const fit = this.fit();
     if (!fit || this.index < 0 || this.index >= this.slideCount()) return null;
+    const doc = this.rustDoc();
+    if (!doc) return null;
     const rect = this.canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const doc = this.rustDoc();
-    if (!doc) return null;
     let boxes: LinkBoxWire[];
     try { boxes = doc.links(this.index, fit.scale, fit.ox, fit.oy); } catch { boxes = []; }
+    if (UniversalSlidesViewerElement.tsStrict()) return this.hitModelBoxes(boxes, x, y);
+    const dpr = window.devicePixelRatio || 1;
+    const area = this.linkAreas.length ? this.rustModLoaded?.hitLinkArea(this.linkAreas, x * dpr, y * dpr) ?? null : null;
+    if (area?.target) return this.linkHit(area.target);
+    // the shape-level click actions (the run links and jumps are the painted areas above)
+    const clicks = boxes.filter((b) => b.source === 'shape');
+    if (area) {
+      // a shape on top takes the click: its own action, or nothing
+      const own = clicks.find((b) => b.shape === area.shape);
+      return own ? this.linkHit(own.target) : null;
+    }
+    for (let k = clicks.length - 1; k >= 0; k--) {
+      const b = clicks[k]!;
+      if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) continue;
+      const hit = this.linkHit(b.target);
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  /**
+   * The TS-parity hit-test (`tsStrict`): the read model's boxes (the run's address, the shape's click and the jumps), from the
+   * top shape down, the run's address first in a shape — the frozen 0.9.2 viewer's shape-wide rule.
+   */
+  private hitModelBoxes(boxes: readonly LinkBoxWire[], x: number, y: number): LinkHit | null {
     let hit: LinkBoxWire | null = null;
     for (let k = boxes.length - 1; k >= 0; k--) {
       const b = boxes[k]!;
@@ -1506,9 +1557,15 @@ export class UniversalSlidesViewerElement extends HTMLElement {
       if ('show' in t && (t.show === 'lastViewed' || (t.show === 'end' && !this.show))) continue;
       hit = b; // the shape's earliest one (run, then click, then jump) stays
     }
-    if (!hit) return null;
-    const t = hit.target;
-    return 'url' in t ? { url: t.url } : 'slide' in t ? { slide: t.slide } : { show: t.show as 'next' | 'previous' | 'first' | 'last' | 'end' };
+    return hit ? this.linkHit(hit.target) : null;
+  }
+
+  /** A link target the viewer follows: an address, a slide (-1: one the viewer does not show), or a show jump that means something here. */
+  private linkHit(t: LinkTargetWire): LinkHit | null {
+    if ('url' in t) return { url: t.url };
+    if ('slide' in t) return { slide: t.slide };
+    if (t.show === 'lastViewed' || (t.show === 'end' && !this.show)) return null;
+    return { show: t.show };
   }
 
   protected resize(): void {
@@ -1549,6 +1606,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   }
 
   private paintFrame(): void {
+    this.linkAreas = [];
     const ctx = this.canvas.getContext('2d');
     if (!ctx) return;
     if (this.auto) { this.paintPlayback(ctx); return; }
@@ -1571,7 +1629,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
       return;
     }
 
-    this.paintStill(ctx, this.index, fit.scale, fit.ox, fit.oy, this.suppressTextIdx());
+    this.paintStill(ctx, this.index, fit.scale, fit.ox, fit.oy, this.suppressTextIdx(), this.linkAreas);
 
     // the slide's shadow/border (only on the editor's desk)
     if (!this.controlsBuiltIn()) {

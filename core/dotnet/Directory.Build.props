@@ -6,7 +6,7 @@
        The version is the one of the npm packages @universal-office/* (publish-packages.yml checks it; docs/publishing.md). -->
   <PropertyGroup>
     <IsPackable>false</IsPackable>
-    <Version>0.9.3</Version>
+    <Version>0.9.4</Version>
     <Authors>Eric Kono</Authors>
     <Copyright>Copyright (c) 2026 Eric Kono</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

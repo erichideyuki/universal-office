@@ -651,8 +651,9 @@ impl Session {
         Ok(())
     }
 
-    /// `setLink(url)`.
-    fn set_link(&mut self, url: Option<&str>) -> Result<Outcome, CommandError> {
+    /// `setLink(url)`. `text`: what goes in without a selection (0.9.4: the address as typed, trimmed, while the link is
+    /// the address `link-schemes` normalized; absent = the address itself).
+    fn set_link(&mut self, url: Option<&str>, text: Option<&str>) -> Result<Outcome, CommandError> {
         let url = url.filter(|u| !u.is_empty());
         if self.paras().is_none() || self.locked() || (url.is_some() && !self.can_insert_field()) {
             return Ok(Outcome::Done(self.change_set()));
@@ -674,7 +675,7 @@ impl Session {
             }
         } else if let Some(u) = url {
             let start = self.selection.focus;
-            let units: Vec<u16> = u.encode_utf16().collect();
+            let units: Vec<u16> = text.filter(|t| !t.is_empty()).unwrap_or(u).encode_utf16().collect();
             let pos = self.insert_typed(start, &units, None)?;
             let mut patch = RunProps::default();
             obj::set(&mut patch, "link", |p| p.link = Some(u.into()));
@@ -814,7 +815,7 @@ impl Session {
             BookmarkCmd::Insert { name } => self.insert_bookmark(&name),
             BookmarkCmd::Delete { name } => self.delete_bookmark(&name),
             BookmarkCmd::InsertHyperlink(o) => self.insert_hyperlink(&o),
-            BookmarkCmd::SetLink { url } => self.set_link(url.as_deref()),
+            BookmarkCmd::SetLink { url, text } => self.set_link(url.as_deref(), text.as_deref()),
             BookmarkCmd::RemoveLink => self.remove_link(),
         }
     }
@@ -924,8 +925,8 @@ pub enum BookmarkCmd {
     Delete { name: Str },
     /// `insertHyperlink(opts)`
     InsertHyperlink(HyperlinkOptions),
-    /// `setLink(url)`: `None` removes the link of the selection
-    SetLink { url: Option<Str> },
+    /// `setLink(url)`: `None` removes the link of the selection; `text`: what goes in without a selection (absent = `url`)
+    SetLink { url: Option<Str>, text: Option<Str> },
     /// `removeLink()`
     RemoveLink,
 }

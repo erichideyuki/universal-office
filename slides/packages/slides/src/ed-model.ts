@@ -51,6 +51,8 @@ export interface EdShape {
   /** EMU; `rot` em 1/60000 grau */
   xfrm?: { x: number; y: number; cx: number; cy: number; rot?: number };
   txBody?: EdTextBody;
+  /** oculta (`cNvPr hidden`, Painel de Seleção do app): não é pintada nem selecionada pelo clique */
+  hidden?: boolean;
 }
 
 export interface EdEffect {
@@ -80,6 +82,7 @@ export function slideFromWire(s: WireSlide): EdSlide | null {
   const shapes: EdShape[] = s.shapes.map((w) => {
     const sh: EdShape = { id: w.id, name: w.name };
     if (w.inherited) sh.inherited = true;
+    if (w.hidden) sh.hidden = true;
     if (w.textBox) sh.isTextBox = true;
     if (w.media) sh.media = true;
     if (w.image) sh.image = true;

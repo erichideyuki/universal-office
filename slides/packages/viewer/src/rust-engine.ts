@@ -1,11 +1,14 @@
 import {
-  loadSlidesModule, currentSlidesModule, slidesHandles, paintTransition,
+  loadSlidesModule, currentSlidesModule, slidesHandles, paintTransition, hitLinkArea,
   type LoadSlidesOptions, type PaintImage, type SlidePaintResult, type SlidesDocument, type SlidesPaintHost,
-  type SlidesShowHandle, type SlidesTimelineHandle, type StagePaintOptions,
+  type SlidesShowHandle, type SlidesTimelineHandle, type StagePaintOptions, type SlideLinkArea,
 } from '@universal-office/slides-engine';
 
 /** The slide-show transition painter (engine-side shell code, core/crates/uo-wasm/js/slides-transition.ts). */
 export { paintTransition };
+/** The clickable area on top at a canvas point (0.9.4 `hitLinkArea`). */
+export { hitLinkArea };
+export type { SlideLinkArea };
 
 /**
  * The engine side of <universal-slides-viewer> (record core/docs/modules/uo-bindings.md "Slides Rust-only (as built)"), loaded ONLY
@@ -172,15 +175,20 @@ export class RustSlides {
 
   notes(i: number): string { return this.doc?.notes(i) ?? ''; }
 
-  /** Pinta o slide `i` (índice do viewer); `status` 0 = pintou, 11 = o módulo parou (um trap), 13 = uma imagem ainda decodifica. */
-  paint(ctx: CanvasRenderingContext2D, i: number, scale: number, ox: number, oy: number, suppress?: number): SlidePaintResult {
+  /**
+   * Pinta o slide `i` (índice do viewer); `status` 0 = pintou, 11 = o módulo parou (um trap), 13 = uma imagem ainda decodifica.
+   * `linkAreas`: recebe as áreas clicáveis do que foi pintado (links de texto e as caixas que os cobrem).
+   */
+  paint(ctx: CanvasRenderingContext2D, i: number, scale: number, ox: number, oy: number, suppress?: number, linkAreas?: SlideLinkArea[]): SlidePaintResult {
     if (!this.doc || this.doc.freed) return { status: 11, charts: 0, rounds: 0 };
     // gráficos: a lista do Rust os pinta (uo-charts, C-6): nada fica de fora por causa deles;
     // `suppress` = a forma cujo texto a edição inline cobre (fica fora da lista)
     this.settleFonts();
     this.paintCtx = ctx;
     try {
-      return this.doc.paint(ctx, i, scale, ox, oy, this.paintHost, suppress !== undefined ? { suppressText: suppress } : {});
+      return this.doc.paint(ctx, i, scale, ox, oy, this.paintHost, {
+        ...(suppress !== undefined ? { suppressText: suppress } : {}), ...(linkAreas ? { linkAreas } : {}),
+      });
     } finally { this.paintCtx = null; }
   }
 

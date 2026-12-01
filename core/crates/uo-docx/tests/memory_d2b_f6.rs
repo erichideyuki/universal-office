@@ -82,7 +82,7 @@ fn m1_session_lives_with_the_f6_commands_return_the_memory() {
             Command::Comment(CommentCmd::Remove { id: f64::NAN }),
             Command::Bookmark(BookmarkCmd::Insert { name: "1bad".into() }),
             Command::Bookmark(BookmarkCmd::Delete { name: "nada".into() }),
-            Command::Bookmark(BookmarkCmd::SetLink { url: Some("https://a.b".into()) }),
+            Command::Bookmark(BookmarkCmd::SetLink { url: Some("https://a.b".into()), text: None }),
             Command::Bookmark(BookmarkCmd::InsertHyperlink(hl())),
             Command::Bookmark(BookmarkCmd::InsertHyperlink(HyperlinkOptions::default())),
             Command::Bookmark(BookmarkCmd::RemoveLink),
