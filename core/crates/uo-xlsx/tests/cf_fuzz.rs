@@ -30,8 +30,25 @@ fn mutate(seed: &[u8], x: &mut u64, pool: &[Vec<u8>]) -> Vec<u8> {
                 v.remove(at.min(v.len() - 1));
             }
             3 => {
-                let tok: &[u8] = [b"(" as &[u8], b")", b"\"", b",", b";", b"A1:", b"$", b"!", b"#N/A", b"1e308", b"-", b"%", b"SUM(", b"<", b"&gt;", b"</cfRule>", b"<cfvo type=\"num\" val=\"0\"/>"]
-                    [usize::try_from(next() % 17).unwrap()];
+                let tok: &[u8] = [
+                    b"(" as &[u8],
+                    b")",
+                    b"\"",
+                    b",",
+                    b";",
+                    b"A1:",
+                    b"$",
+                    b"!",
+                    b"#N/A",
+                    b"1e308",
+                    b"-",
+                    b"%",
+                    b"SUM(",
+                    b"<",
+                    b"&gt;",
+                    b"</cfRule>",
+                    b"<cfvo type=\"num\" val=\"0\"/>",
+                ][usize::try_from(next() % 17).unwrap()];
                 let at = at.min(v.len());
                 v.splice(at..at, tok.iter().copied());
             }

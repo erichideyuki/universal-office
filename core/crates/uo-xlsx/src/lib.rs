@@ -26,27 +26,27 @@ mod writer;
 
 #[cfg(feature = "read")]
 pub mod book;
-#[cfg(feature = "read")]
-pub mod rules;
-#[cfg(feature = "grid")]
-pub mod grid;
-/// The viewport display list of the Sheet viewer (frontier C4).
-#[cfg(feature = "view")]
-pub mod view;
-#[cfg(feature = "read")]
-pub mod read;
-#[cfg(feature = "save")]
-pub mod save;
 /// The calc engine of an opened workbook and the open-recalc (C1b; the viewer's open-recalc needs it without the save, C4b).
 #[cfg(any(feature = "save", feature = "calc"))]
 pub mod engine;
-#[cfg(feature = "xls")]
-pub mod xls;
-#[cfg(feature = "edit")]
-pub mod session;
 /// The exporters (CSV/TSV, ODS, SpreadsheetML 2003, HTML, Markdown, PDF) of an opened workbook.
 #[cfg(feature = "export")]
 pub mod export;
+#[cfg(feature = "grid")]
+pub mod grid;
+#[cfg(feature = "read")]
+pub mod read;
+#[cfg(feature = "read")]
+pub mod rules;
+#[cfg(feature = "save")]
+pub mod save;
+#[cfg(feature = "edit")]
+pub mod session;
+/// The viewport display list of the Sheet viewer (frontier C4).
+#[cfg(feature = "view")]
+pub mod view;
+#[cfg(feature = "xls")]
+pub mod xls;
 
 pub use cell::{DateTime, column_name, date_serial};
 pub use error::{Error, Result};

@@ -110,7 +110,8 @@ pub fn slides_edit_wire(data: &[u8]) {
                     let n = ed.slide_count();
                     assert_eq!(s.exists, usize::try_from(q.i).is_ok_and(|k| k < n), "a slide exists exactly inside the deck");
                     let mut out = Vec::new();
-                    w::encode_query_result(&mut out, &w::Delta::default(), &w::QueryResult { r: w::QueryAnswer::Slide(s) }).expect("encodes");
+                    w::encode_query_result(&mut out, &w::Delta::default(), &w::QueryResult { r: w::QueryAnswer::Slide(s) })
+                        .expect("encodes");
                 }
                 w::QueryOp::FindShapes(f) => {
                     let hits = ed.find_shapes(&String::from_utf16_lossy(&f.query), f.match_case);

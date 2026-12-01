@@ -35,7 +35,8 @@ fn m2_rows_do_not_grow_memory() {
     let s = w.add_style(&Style { bold: true, ..Style::default() }).unwrap();
     w.begin_sheet(SheetOptions { name: "S".into(), ..SheetOptions::default() }).unwrap();
     let text = "Usuário 00001 — usuario@example.com";
-    let cells: Vec<Cell<'_>> = (0..40).map(|i| if i == 0 { Cell::text(text) } else { Cell::number(f64::from(i) / 7.0).with_style(s) }).collect();
+    let cells: Vec<Cell<'_>> =
+        (0..40).map(|i| if i == 0 { Cell::text(text) } else { Cell::number(f64::from(i) / 7.0).with_style(s) }).collect();
     // live bytes minus the archive buffer: what the writer holds besides its output
     let mut series = Vec::with_capacity(64);
     let _ = soak(20_000, 500, |_| {

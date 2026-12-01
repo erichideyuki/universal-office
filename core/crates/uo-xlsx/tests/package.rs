@@ -72,7 +72,8 @@ fn package_structure() {
         }
         // content types: an override for every part that is not .rels, none for a missing part
         let ct = strict(&p["[Content_Types].xml"]);
-        let overrides: Vec<String> = ct.root().children_named("Override").map(|o| o.attr("PartName").unwrap().trim_start_matches('/').to_owned()).collect();
+        let overrides: Vec<String> =
+            ct.root().children_named("Override").map(|o| o.attr("PartName").unwrap().trim_start_matches('/').to_owned()).collect();
         for name in p.keys().filter(|n| !n.ends_with(".rels") && *n != "[Content_Types].xml") {
             assert!(overrides.contains(name), "no override for {name}");
         }
@@ -106,8 +107,16 @@ fn deterministic() {
 #[test]
 fn shared_strings_and_values() {
     let p = one_sheet(sheet_opts("S"), |w| {
-        w.append_row(&RowOptions::default(), &[Cell::text("a"), Cell::text("b"), Cell::text("a"), Cell::number(-1.25), Cell::new(CellValue::Bool(true))]).unwrap();
-        w.append_row(&RowOptions::default(), &[Cell::text("b"), Cell::text(" pad "), Cell::number(f64::NAN), Cell::number(1e300), Cell::new(CellValue::Bool(false))]).unwrap();
+        w.append_row(
+            &RowOptions::default(),
+            &[Cell::text("a"), Cell::text("b"), Cell::text("a"), Cell::number(-1.25), Cell::new(CellValue::Bool(true))],
+        )
+        .unwrap();
+        w.append_row(
+            &RowOptions::default(),
+            &[Cell::text("b"), Cell::text(" pad "), Cell::number(f64::NAN), Cell::number(1e300), Cell::new(CellValue::Bool(false))],
+        )
+        .unwrap();
         w.append_row(&RowOptions::default(), &[Cell::text("=1+1"), Cell::text("x\u{1}_x0041_<&>")]).unwrap();
     });
     // ST_Xstring: the control character and the literal escape are encoded (Excel decodes them)
@@ -268,11 +277,22 @@ fn hyperlinks() {
         .first_child("hyperlinks")
         .unwrap()
         .children_named("hyperlink")
-        .map(|h| (h.attr("ref").unwrap().into(), h.attr_ns("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id").map(Into::into), h.attr("location").map(Into::into)))
+        .map(|h| {
+            (
+                h.attr("ref").unwrap().into(),
+                h.attr_ns("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id").map(Into::into),
+                h.attr("location").map(Into::into),
+            )
+        })
         .collect();
     assert_eq!(
         links,
-        [("A1".into(), Some("rId1".into()), None), ("C1".into(), None, Some("'S'!A1".into())), ("D1".into(), Some("rId2".into()), None), ("F1".into(), Some("rId3".into()), None)]
+        [
+            ("A1".into(), Some("rId1".into()), None),
+            ("C1".into(), None, Some("'S'!A1".into())),
+            ("D1".into(), Some("rId2".into()), None),
+            ("F1".into(), Some("rId3".into()), None)
+        ]
     );
     let rels = strict(&p["xl/worksheets/_rels/sheet1.xml.rels"]);
     let targets: Vec<&str> = rels.root().children_named("Relationship").map(|r| r.attr("Target").unwrap()).collect();
@@ -293,7 +313,14 @@ fn styles_are_deduplicated() {
         Style { italic: true, color: Some(Rgb(0x123456)), ..Style::default() },
         Style { fill: Some(Rgb(0xFF0000)), ..Style::default() },
         Style { fill: Some(Rgb(0xFF0000)), bold: true, ..Style::default() },
-        Style { border: Borders { left: edge(BorderStyle::Thin, None), bottom: edge(BorderStyle::Medium, Some(Rgb(0x00FF00))), ..Borders::default() }, ..Style::default() },
+        Style {
+            border: Borders {
+                left: edge(BorderStyle::Thin, None),
+                bottom: edge(BorderStyle::Medium, Some(Rgb(0x00FF00))),
+                ..Borders::default()
+            },
+            ..Style::default()
+        },
         Style { align: Some(HAlign::CenterContinuous), wrap: true, ..Style::default() },
         Style { align: Some(HAlign::Start), ..Style::default() },
         Style { align: Some(HAlign::Left), ..Style::default() },
@@ -326,7 +353,9 @@ fn styles_are_deduplicated() {
     assert!(xml.contains("<font><b/><sz val=\"11\"/><name val=\"Aptos Narrow\"/>"));
     assert!(xml.contains("<font><i/><sz val=\"11\"/><color rgb=\"FF123456\"/>"));
     assert!(xml.contains("<fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFFF0000\"/>"));
-    assert!(xml.contains("<left style=\"thin\"><color indexed=\"64\"/></left><right/><top/><bottom style=\"medium\"><color rgb=\"FF00FF00\"/></bottom>"));
+    assert!(xml.contains(
+        "<left style=\"thin\"><color indexed=\"64\"/></left><right/><top/><bottom style=\"medium\"><color rgb=\"FF00FF00\"/></bottom>"
+    ));
     assert!(xml.contains("<alignment horizontal=\"centerContinuous\" wrapText=\"1\"/>"));
     assert!(xml.contains("<numFmt numFmtId=\"164\" formatCode=\"0.000\"/>"));
     assert!(xml.contains("numFmtId=\"2\""));
@@ -380,7 +409,10 @@ fn sheet_layout() {
         w.append_row(&RowOptions { outline_level: 1, ..RowOptions::default() }, &[Cell::text("g")]).unwrap();
         w.append_row(&RowOptions { outline_level: 2, hidden: true, ..RowOptions::default() }, &[]).unwrap();
         w.append_row(&RowOptions::default(), &[]).unwrap();
-        assert_eq!(w.append_row(&RowOptions { outline_level: 3, ..RowOptions::default() }, &[]), Err(Error::OutlineLevel { level: 3, declared: 2 }));
+        assert_eq!(
+            w.append_row(&RowOptions { outline_level: 3, ..RowOptions::default() }, &[]),
+            Err(Error::OutlineLevel { level: 3, declared: 2 })
+        );
         w.merge(CellRange::new(6, 1, 6, 3)).unwrap();
         assert_eq!(w.merge(CellRange::new(6, 3, 7, 3)), Err(Error::OverlappingMerge));
         assert_eq!(w.merge(CellRange::new(6, 3, 5, 3)), Err(Error::InvalidRange));
@@ -390,7 +422,9 @@ fn sheet_layout() {
     assert!(s.contains("<sheetPr><outlinePr summaryBelow=\"1\"/></sheetPr>"));
     assert!(s.contains("<pane ySplit=\"2\" topLeftCell=\"A3\" activePane=\"bottomLeft\" state=\"frozen\"/><selection pane=\"bottomLeft\" activeCell=\"A3\" sqref=\"A3\"/>"));
     assert!(s.contains("<sheetFormatPr defaultRowHeight=\"15\" outlineLevelRow=\"2\"/>"));
-    assert!(s.contains("<cols><col min=\"1\" max=\"1\" width=\"20.5\" customWidth=\"1\"/><col min=\"3\" max=\"3\" width=\"8.43\" hidden=\"1\"/></cols>"));
+    assert!(s.contains(
+        "<cols><col min=\"1\" max=\"1\" width=\"20.5\" customWidth=\"1\"/><col min=\"3\" max=\"3\" width=\"8.43\" hidden=\"1\"/></cols>"
+    ));
     assert!(s.contains("<row r=\"2\" ht=\"30\" customHeight=\"1\">"));
     assert!(s.contains("<row r=\"3\" outlineLevel=\"1\">"));
     assert!(s.contains("<row r=\"4\" hidden=\"1\" outlineLevel=\"2\"/>"));
@@ -443,8 +477,7 @@ fn auto_filter() {
     w.end_sheet().unwrap();
     w.begin_sheet(sheet_opts("Vazia")).unwrap();
     w.append_row(&RowOptions::default(), &[Cell::text("h")]).unwrap();
-    w.set_auto_filter(AutoFilter { range: CellRange::new(1, 1, 1, 2), sort: vec![SortKey { col: 1, descending: false }] })
-        .unwrap();
+    w.set_auto_filter(AutoFilter { range: CellRange::new(1, 1, 1, 2), sort: vec![SortKey { col: 1, descending: false }] }).unwrap();
     let p = parts(&w.finish().unwrap());
     let s = &p["xl/worksheets/sheet1.xml"];
     assert!(
@@ -484,7 +517,9 @@ fn summary_above_and_frozen_columns() {
 fn document_properties() {
     let p = parts(&samples::features(true));
     let core = strict(&p["docProps/core.xml"]);
-    let get = |ns: &str, n: &str| core.root().child_elements().find(|e| e.namespace() == Some(ns) && e.local_name() == n).map(|e| e.text_content());
+    let get = |ns: &str, n: &str| {
+        core.root().child_elements().find(|e| e.namespace() == Some(ns) && e.local_name() == n).map(|e| e.text_content())
+    };
     let dc = "http://purl.org/dc/elements/1.1/";
     assert_eq!(get(dc, "title").as_deref(), Some("Relatório de conformidade"));
     assert_eq!(get(dc, "creator").as_deref(), Some("uo-xlsx tests"));
@@ -506,10 +541,14 @@ fn several_sheets_and_names() {
     w.end_sheet().unwrap();
     assert_eq!(w.begin_sheet(sheet_opts("DADOS")), Err(Error::DuplicateSheetName("DADOS".into())));
     assert_eq!(w.begin_sheet(sheet_opts("a/b")), Err(Error::SheetName("contains one of [ ] : * ? / \\")));
-    let bad_name = SheetOptions { names: vec![DefinedName { name: "A1".into(), range: CellRange::cell(1, 1), sheet_scope: true }], ..sheet_opts("N") };
+    let bad_name =
+        SheetOptions { names: vec![DefinedName { name: "A1".into(), range: CellRange::cell(1, 1), sheet_scope: true }], ..sheet_opts("N") };
     assert_eq!(w.begin_sheet(bad_name), Err(Error::InvalidName("A1".into())));
     let dup = DefinedName { name: "ColumnTitle".into(), range: CellRange::cell(1, 1), sheet_scope: true };
-    assert_eq!(w.begin_sheet(SheetOptions { names: vec![dup.clone(), dup.clone()], ..sheet_opts("N") }), Err(Error::DuplicateName("ColumnTitle".into())));
+    assert_eq!(
+        w.begin_sheet(SheetOptions { names: vec![dup.clone(), dup.clone()], ..sheet_opts("N") }),
+        Err(Error::DuplicateName("ColumnTitle".into()))
+    );
     // a sheet-scoped name may repeat across sheets
     w.begin_sheet(SheetOptions { names: vec![dup.clone()], ..sheet_opts("It's") }).unwrap();
     w.append_row(&RowOptions::default(), &[Cell::number(1.0)]).unwrap();
@@ -517,8 +556,13 @@ fn several_sheets_and_names() {
     w.begin_sheet(SheetOptions { names: vec![dup], ..sheet_opts("Third") }).unwrap();
     let p = parts(&w.finish().unwrap());
     let wb = strict(&p["xl/workbook.xml"]);
-    let sheets: Vec<(String, String)> =
-        wb.root().first_child("sheets").unwrap().children_named("sheet").map(|s| (s.attr("name").unwrap().into(), s.attr("sheetId").unwrap().into())).collect();
+    let sheets: Vec<(String, String)> = wb
+        .root()
+        .first_child("sheets")
+        .unwrap()
+        .children_named("sheet")
+        .map(|s| (s.attr("name").unwrap().into(), s.attr("sheetId").unwrap().into()))
+        .collect();
     assert_eq!(sheets, [("Dados".into(), "1".into()), ("It's".into(), "2".into()), ("Third".into(), "3".into())]);
     assert!(p["xl/workbook.xml"].contains("<definedName name=\"ColumnTitle\" localSheetId=\"1\">'It''s'!$A$1</definedName>"));
     assert!(p.contains_key("xl/worksheets/sheet3.xml"));
@@ -528,12 +572,22 @@ fn several_sheets_and_names() {
 
 #[test]
 fn limits_and_errors() {
-    assert_eq!(XlsxWriter::new(WorkbookOptions { font: uo_xlsx::FontSpec { name: "X".into(), size: f64::NAN }, ..WorkbookOptions::default() }).err(), Some(Error::InvalidSize));
-    assert!(XlsxWriter::new(WorkbookOptions { font: uo_xlsx::FontSpec { name: String::new(), size: 11.0 }, ..WorkbookOptions::default() }).is_err());
+    assert_eq!(
+        XlsxWriter::new(WorkbookOptions { font: uo_xlsx::FontSpec { name: "X".into(), size: f64::NAN }, ..WorkbookOptions::default() })
+            .err(),
+        Some(Error::InvalidSize)
+    );
+    assert!(
+        XlsxWriter::new(WorkbookOptions { font: uo_xlsx::FontSpec { name: String::new(), size: 11.0 }, ..WorkbookOptions::default() })
+            .is_err()
+    );
     assert_eq!(XlsxWriter::new(WorkbookOptions::default()).unwrap().finish(), Err(Error::NoSheets));
     let mut w = XlsxWriter::new(WorkbookOptions::default()).unwrap();
     assert_eq!(w.begin_sheet(SheetOptions { outline_levels: 8, ..sheet_opts("S") }), Err(Error::OutlineLevel { level: 8, declared: 7 }));
-    assert_eq!(w.begin_sheet(SheetOptions { columns: vec![Column { width: Some(256.0), hidden: false }], ..sheet_opts("S") }), Err(Error::InvalidSize));
+    assert_eq!(
+        w.begin_sheet(SheetOptions { columns: vec![Column { width: Some(256.0), hidden: false }], ..sheet_opts("S") }),
+        Err(Error::InvalidSize)
+    );
     assert_eq!(w.begin_sheet(SheetOptions { print_title_rows: Some((3, 2)), ..sheet_opts("S") }), Err(Error::InvalidRange));
     w.begin_sheet(sheet_opts("S")).unwrap();
     assert_eq!(w.append_row(&RowOptions::default(), &[Cell::number(1.0).with_style(StyleId(77))]), Err(Error::UnknownStyle(77)));
@@ -574,7 +628,10 @@ fn too_many_styles() {
         w.append_row(&RowOptions::default(), &row).unwrap();
     }
     let before = w.next_row();
-    assert_eq!(w.append_row(&RowOptions::default(), &[Cell::text("ok"), Cell::number(1.0).with_style(ids[63_999])]), Err(Error::TooManyStyles));
+    assert_eq!(
+        w.append_row(&RowOptions::default(), &[Cell::text("ok"), Cell::number(1.0).with_style(ids[63_999])]),
+        Err(Error::TooManyStyles)
+    );
     assert_eq!(w.next_row(), before, "the row is undone");
     w.append_row(&RowOptions::default(), &[Cell::number(1.0).with_style(ids[0])]).unwrap();
     let p = parts(&w.finish().unwrap());

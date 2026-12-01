@@ -256,8 +256,10 @@ pub fn validate_sheet_name(name: &str) -> Result<()> {
 /// removed, apostrophes trimmed at the ends, cut to 31 characters (never inside a surrogate
 /// pair); `fallback` when nothing is left or the name is `History`.
 pub fn sanitize_sheet_name(name: &str, fallback: &str) -> String {
-    let cleaned: String =
-        name.chars().filter(|&c| !matches!(c, '[' | ']' | ':' | '*' | '?' | '/' | '\\') && (c as u32) >= 0x20 && c != '\u{FFFE}' && c != '\u{FFFF}').collect();
+    let cleaned: String = name
+        .chars()
+        .filter(|&c| !matches!(c, '[' | ']' | ':' | '*' | '?' | '/' | '\\') && (c as u32) >= 0x20 && c != '\u{FFFE}' && c != '\u{FFFF}')
+        .collect();
     let trimmed = cleaned.trim_matches('\'');
     let cut = crate::cell::cut_text(trimmed, 31).trim_end_matches('\'');
     if validate_sheet_name(cut).is_ok() {
@@ -360,7 +362,11 @@ pub(crate) fn push_head(o: &mut String, opts: &SheetOptions, tab_selected: bool)
          xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">",
     );
     if opts.outline_levels > 0 || opts.summary_above {
-        o.push_str(if opts.summary_above { "<sheetPr><outlinePr summaryBelow=\"0\"/></sheetPr>" } else { "<sheetPr><outlinePr summaryBelow=\"1\"/></sheetPr>" });
+        o.push_str(if opts.summary_above {
+            "<sheetPr><outlinePr summaryBelow=\"0\"/></sheetPr>"
+        } else {
+            "<sheetPr><outlinePr summaryBelow=\"1\"/></sheetPr>"
+        });
     }
     o.push_str("<sheetViews><sheetView");
     if opts.right_to_left {

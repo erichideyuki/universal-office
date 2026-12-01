@@ -35,8 +35,12 @@ fn style_change(book: &mut Book, pool: &mut XfPool, op: &str, arg: &str) -> Opti
         "font" => {
             let flag = |k: &str| json_field(arg, k).map(|v| v == "true");
             let color = json_field(arg, "color").map(|v| if v == "null" { None } else { Some(v.trim_matches('"').to_owned()) });
-            let size = json_field(arg, "size").and_then(|v| uo_jsnum::parse::parse_float(v).is_finite().then(|| uo_jsnum::parse::parse_float(v)));
-            StyleChange { font: Some(FontChange { bold: flag("bold"), italic: flag("italic"), size, color, ..FontChange::default() }), ..StyleChange::default() }
+            let size =
+                json_field(arg, "size").and_then(|v| uo_jsnum::parse::parse_float(v).is_finite().then(|| uo_jsnum::parse::parse_float(v)));
+            StyleChange {
+                font: Some(FontChange { bold: flag("bold"), italic: flag("italic"), size, color, ..FontChange::default() }),
+                ..StyleChange::default()
+            }
         }
         "numfmt" => {
             let (id, code): (Option<u32>, Option<String>) = if let Some(k) = arg.strip_prefix('"').and_then(|a| a.strip_suffix('"')) {
@@ -106,7 +110,14 @@ fn apply_style_step(book: &mut Book, pool: &mut XfPool, sheet: usize, desc: &str
 }
 
 /// Replays the leading steps of a workbook's script and compares the save after each.
-pub(super) fn replay_edits(rec: &uo_testkit::capture::Record, key: &str, base: &BTreeMap<String, Vec<u8>>, book: &mut Book, mut dirty: Vec<usize>, t: &mut Totals) {
+pub(super) fn replay_edits(
+    rec: &uo_testkit::capture::Record,
+    key: &str,
+    base: &BTreeMap<String, Vec<u8>>,
+    book: &mut Book,
+    mut dirty: Vec<usize>,
+    t: &mut Totals,
+) {
     let mut pool = XfPool::new(&book.styles);
     // the TS builds its engine lazily (the displays of the capture do): its presence changes what a save writes
     if rec.get("engine") == Some("built") && book.engine.is_none() {
@@ -145,7 +156,11 @@ pub(super) fn replay_edits(rec: &uo_testkit::capture::Record, key: &str, base: &
         } else if has_sh1(book) {
             t.edits_sh1 += 1;
         } else {
-            t.mismatches.push(format!("{key} e{k} ({desc}): save {} chg {}", if ok1 { "ok" } else { "DIFF" }, if want_chg == ours_chg { "ok" } else { "DIFF" }));
+            t.mismatches.push(format!(
+                "{key} e{k} ({desc}): save {} chg {}",
+                if ok1 { "ok" } else { "DIFF" },
+                if want_chg == ours_chg { "ok" } else { "DIFF" }
+            ));
         }
     }
 }

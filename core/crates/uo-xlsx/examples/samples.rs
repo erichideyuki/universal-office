@@ -44,7 +44,12 @@ fn main() {
     std::fs::write(controls.join("bad-sst-index.xlsx"), edit(&m, "xl/worksheets/sheet1.xml", "<v>0</v>", "<v>9</v>")).unwrap();
     std::fs::write(
         controls.join("overlapping-merges.xlsx"),
-        edit(&m, "xl/worksheets/sheet1.xml", "</sheetData>", "</sheetData><mergeCells count=\"2\"><mergeCell ref=\"A1:B2\"/><mergeCell ref=\"B2:C3\"/></mergeCells>"),
+        edit(
+            &m,
+            "xl/worksheets/sheet1.xml",
+            "</sheetData>",
+            "</sheetData><mergeCells count=\"2\"><mergeCell ref=\"A1:B2\"/><mergeCell ref=\"B2:C3\"/></mergeCells>",
+        ),
     )
     .unwrap();
 }

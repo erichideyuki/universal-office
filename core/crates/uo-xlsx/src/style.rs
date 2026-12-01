@@ -286,7 +286,8 @@ impl StylePool {
             HAlign::End if rtl => Horizontal::Left,
             HAlign::End => Horizontal::Right,
         });
-        let xf = Xf { num_fmt: s.num_fmt.unwrap_or(implied_num_fmt), font: s.font, fill: s.fill, border: s.border, horizontal, wrap: s.wrap };
+        let xf =
+            Xf { num_fmt: s.num_fmt.unwrap_or(implied_num_fmt), font: s.font, fill: s.fill, border: s.border, horizontal, wrap: s.wrap };
         let index = match self.xf_ids.get(&xf) {
             Some(&i) => i,
             None => {
