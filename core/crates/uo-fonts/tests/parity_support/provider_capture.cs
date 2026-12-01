@@ -16,7 +16,9 @@
 // path of the key reduced to the file name and identity the index of the first answer of the
 // scenario that is the same object.
 #:property PublishAot=false
-#:project ../../../../../dotnet/src/UniversalOffice.Docx/UniversalOffice.Docx.csproj
+// the FROZEN C# (dotnet/src of a 0.9 checkout; the C#-only port left this repository in 0.10): edit the path for
+// another frozen checkout, as -p:UoFrozenCsRoot of uo-docx/dotnet-harness
+#:project D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx/dotnet/src/UniversalOffice.Docx/UniversalOffice.Docx.csproj
 using System.Security.Cryptography;
 using System.Text;
 using UniversalOffice.DocxLayout;

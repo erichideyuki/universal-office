@@ -41,15 +41,10 @@ function esbuildOf(root) {
 
 const INTERNAL = {
   '@universal-office/fonts': 'shared/fonts/src/index.ts',
-  '@universal-office/charts': 'shared/charts/src/index.ts',
-  '@universal-office/drawingml': 'shared/drawingml/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
   '@universal-office/spell': 'shared/spell/src/index.ts',
   '@universal-office/spell-sources': 'shared/spell/src/sources.ts',
-  '@universal-office/docx-core': 'write/packages/docx-core/src/index.ts',
-  '@universal-office/docx-layout': 'write/packages/docx-layout/src/index.ts',
   '@universal-office/compare': 'write/packages/compare/src/index.ts',
-  '@universal-office/collation': 'sheet/packages/calc/src/collation.ts',
   '@universal-office/write-engine': 'core/crates/uo-wasm/js/viewer.ts',
   '@universal-office/write-session': 'core/crates/uo-wasm/js/session.mjs',
 };

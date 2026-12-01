@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 
-const require = createRequire(join(process.cwd(), 'write/packages/docx-core/package.json'));
+const require = createRequire(join(process.cwd(), 'write/package.json'));
 const { unzipSync, zipSync, strFromU8, strToU8 } = require('fflate');
 const src = process.argv[2];
 const out = 'E:/UniversalWriteTest/_lab/page/wmf';

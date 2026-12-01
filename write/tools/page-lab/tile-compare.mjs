@@ -6,14 +6,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { frozenPath, frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = join(here, '../../..');
-const require = createRequire(join(root, 'write/packages/docx-layout/package.json'));
-const { gradientTileRgba } = await import(`file:///${join(root, 'write/packages/docx-layout/dist/page-fill.js').replace(/\\/g, '/')}`);
-const { readPageBackground, resolveColor2 } = await import(`file:///${join(root, 'write/packages/docx-core/dist/page-background.js').replace(/\\/g, '/')}`);
-const { parseXml } = await import(`file:///${join(root, 'write/packages/docx-core/dist/xml.js').replace(/\\/g, '/')}`);
-const { decodePng } = await import(`file:///${join(root, 'write/packages/docx-layout/dist/images.js').replace(/\\/g, '/')}`);
+const require = createRequire(frozenPath('write/packages/docx-layout/package.json'));
+const { gradientTileRgba } = await import(frozenUrl('write/packages/docx-layout/dist/page-fill.js'));
+const { readPageBackground, resolveColor2 } = await import(frozenUrl('write/packages/docx-core/dist/page-background.js'));
+const { parseXml } = await import(frozenUrl('write/packages/docx-core/dist/xml.js'));
+const { decodePng } = await import(frozenUrl('write/packages/docx-layout/dist/images.js'));
 void require;
 
 const TILES = 'E:/UniversalWriteTest/_lab/page/tiles';

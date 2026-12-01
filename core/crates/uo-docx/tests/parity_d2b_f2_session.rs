@@ -235,7 +235,7 @@ fn d2b_f2_session_matches_the_element() {
         if only.as_deref().is_some_and(|o| !rel.contains(o)) {
             continue;
         }
-        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, rel)).unwrap();
         // the element draws one `Math.random()` when it is constructed (`refSeed`, TS line 6103): the
         // session's source starts one value on
         let mut env = FixedEnv::default();

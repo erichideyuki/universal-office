@@ -6,11 +6,14 @@
 //
 //   node write/tools/textbox-lab/gen-shape-styles.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { regeneratedPath } from '../../../tools/lib/frozen-ts.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const out = join(here, '..', '..', '..', 'shared', 'drawingml', 'src', 'shape-styles.ts');
+// shared/drawingml left the repository (rust-only plan Step 3): the module goes to core/target/regenerated (tools/lib/frozen-ts.mjs);
+// the Rust table (uo-docx src/data/shape_styles.rs) is generated from it by core/crates/uo-docx/tools/gen-shape-styles.mjs
+const out = regeneratedPath('shared/drawingml/src/shape-styles.ts');
 const min = (s) => s.replace(/>\s+</g, '><').trim();
 const rows = [];
 for (let n = 1; n <= 77; n++) {

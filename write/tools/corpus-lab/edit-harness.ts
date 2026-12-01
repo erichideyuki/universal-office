@@ -7,6 +7,7 @@ import '../../packages/editor/src/universal-write.js';
 import type { UniversalWriteElement } from '../../packages/editor/src/universal-write.js';
 import { createMentionPlugin } from '../../packages/editor/src/mention-plugin.js';
 import { FontResolver, type HostFontFace } from '@universal-office/fonts';
+// the FROZEN docx-core (aliased by edit-check.mjs/styles-check.mjs through tools/lib/frozen-ts.mjs): the TS engine left the repository
 import { DocxPackage } from '@universal-office/docx-core';
 
 // o motor em desenvolvimento lê process.env (flags de experimento) — no

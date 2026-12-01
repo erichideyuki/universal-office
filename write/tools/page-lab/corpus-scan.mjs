@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { loadManifest, LAB_DIR } from '../corpus-lab/corpus.mjs';
 
-const require = createRequire(join(process.cwd(), 'write/packages/docx-core/package.json'));
+const require = createRequire(join(process.cwd(), 'write/package.json'));
 const { unzipSync, strFromU8 } = require('fflate');
 
 const limit = Number(process.argv[process.argv.indexOf('--limit') + 1]) || Infinity;

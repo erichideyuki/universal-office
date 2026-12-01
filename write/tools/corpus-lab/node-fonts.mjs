@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync, statSync, openSync, readSync, closeSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 let SfntFont;
 
@@ -114,7 +115,7 @@ function ttcFace(buf, index) {
  */
 export async function createNodeFontProvider(opts = {}) {
   const missing = new Set((opts.missing ?? []).map((f) => f.toLowerCase()));
-  ({ SfntFont } = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href));
+  ({ SfntFont } = await import(frozenUrl('write/packages/docx-layout/dist/index.js')));
   const index = new Map(); // family(lc) → faces (nome RIBBI)
   const typoIndex = new Map(); // nome tipográfico (ID 16)
   for (const r of roots()) {

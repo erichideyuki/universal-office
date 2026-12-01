@@ -126,6 +126,12 @@ write-doc = ["buf", "dep:uo-docx", "uo-docx/doc"]
 # `<universal-write-diff>` and `compareDocx` of @universal-office/compare. No layout, no render, no session
 compare = ["buf", "dep:uo-docx", "uo-docx/compare"]
 
+# the Write EXPORTERS as their own module `uo-docx-export.wasm` (rust-only plan Step 4, src/docx_export.rs; record uo-bindings.md "Converter
+# on Rust (as built)"): `.docx` bytes in, the HTML/Markdown of `uo_docx::export` and the layout PDF (the viewer's and the server's
+# `uo_docx_layout` + `uo_pdf` path, fonts given as bytes through an in-memory font index) out, for @universal-office/converter. No
+# session, no render view or paint exports, no ODF, no comparison
+docx-export = ["buf", "dep:uo-docx", "uo-docx/export", "dep:uo-docx-layout", "dep:uo-pdf", "dep:uo-fonts", "dep:uo-opc", "dep:uo-render", "dep:uo-jsnum"]
+
 # test-only exports of the Slides module (tests/slides_*.test.mjs): the memory counters and a trap; never shipped
 # (the `count` feature does both: this name is for the CI line)
 

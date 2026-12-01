@@ -4,8 +4,10 @@ import { createHash } from 'node:crypto';
 import { SlidesPainter } from '../../../uo-wasm/js/paint-slides.ts';
 import { createRecorder } from './record-ctx.mjs';
 import { imageSize } from './ts-paint.mjs';
-import * as light3d from '../../../../../shared/drawingml/src/light3d.ts';
-import { patternRows as sharedPatternRows } from '../../../../../shared/drawingml/src/patterns.ts';
+// the TS tables of shared/drawingml (the ones the frozen painter imports), frozen as test data when the TS engines left the
+// repository (core/tests/fixtures/drawingml-ts, rust-only plan Step 3)
+import * as light3d from '../../../../tests/fixtures/drawingml-ts/light3d.ts';
+import { patternRows as sharedPatternRows } from '../../../../tests/fixtures/drawingml-ts/patterns.ts';
 
 /**
  * Paint a decoded list on a fresh recording context.
@@ -14,7 +16,7 @@ import { patternRows as sharedPatternRows } from '../../../../../shared/drawingm
  *  - `frame`: a decoded `SlotFrame` or undefined, `replacements`: its decoded replacement lists by shape (B4b);
  *    `mediaFrame(shape)`: the host's video frame hook;
  *  - `light`, `patternRows`: the uo-drawingml tables for the bevel and patterned WordArt (default: the TS tables of
- *    `shared/drawingml`, the ones the frozen painter imports).
+ *    `shared/drawingml`, the ones the frozen painter imports, from core/tests/fixtures/drawingml-ts).
  * The canvas is `width` x `height` px (the producer's view box plus the origin on both sides).
  */
 export function recordList({ list, tables, frame, replacements, width, height, caps, measure, media, bitmap, recipe, mediaFrame, light, patternRows, env: extra = {} }) {

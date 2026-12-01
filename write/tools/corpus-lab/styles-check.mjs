@@ -14,6 +14,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createRea
 import { join, dirname, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
+import { productAliases } from '../../../tools/build-pkg.mjs';
+import { frozenAliases } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const writeRoot = join(here, '..', '..');
@@ -36,16 +38,9 @@ await build({
   entryPoints: [join(here, 'edit-harness.ts')],
   bundle: true, format: 'esm', logLevel: 'warning', sourcemap: 'inline',
   outfile: join(buildDir, 'harness.bundle.js'),
-  alias: {
-    '@universal-office/docx-core': join(ed, 'docx-core', 'src', 'index.ts'),
-    '@universal-office/docx-layout': join(ed, 'docx-layout', 'src', 'index.ts'),
-    '@universal-office/fonts': join(repoRoot, 'shared', 'fonts', 'src', 'index.ts'),
-    '@universal-office/drawingml': join(repoRoot, 'shared', 'drawingml', 'src', 'index.ts'),
-    '@universal-office/ui': join(repoRoot, 'shared', 'ui', 'src', 'index.ts'),
-    '@universal-office/collation': join(repoRoot, 'sheet', 'packages', 'calc', 'src', 'collation.ts'),
-    '@universal-office/spell-sources': join(repoRoot, 'shared', 'spell', 'src', 'sources.ts'),
-    '@universal-office/compare': join(ed, 'compare', 'src', 'index.ts'),
-  },
+  // the editor is Rust-only since 0.10: the product aliases of tools/build-pkg.mjs (internal packages + the engine's JS side);
+  // edit-harness.ts still reads documents with the FROZEN docx-core (tools/lib/frozen-ts.mjs)
+  alias: { ...productAliases(), '@universal-office/docx-core': frozenAliases('write')['@universal-office/docx-core'] },
 });
 writeFileSync(join(buildDir, 'harness.html'),
   '<!doctype html><meta charset="utf-8"><body style="margin:0"></body><script type="module" src="/__lab/harness.bundle.js"></script>');

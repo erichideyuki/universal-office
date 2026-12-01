@@ -8,10 +8,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
-const eng = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href);
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
+const eng = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
 const provider = await createNodeFontProvider();
 const out = join(here, '.out', 'cmp');
 mkdirSync(out, { recursive: true });

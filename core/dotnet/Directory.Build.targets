@@ -1,0 +1,17 @@
+<Project>
+  <!-- every package (the projects that set IsPackable, read here after the project body): its README, shown on nuget.org
+       (a README.md next to the project file) -->
+  <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildProjectDirectory)/README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+  <!-- the facades call internals of UniversalOffice.Docx (the native handles, the error mapping: InternalsVisibleTo) and
+       the one native library it carries: a package depends on the EXACT version of the others ([x.y.z], not >= x.y.z) -->
+  <Target Name="UoExactProjectReferenceVersions" AfterTargets="_GetProjectReferenceVersions" Condition="'$(IsPackable)' == 'true'">
+    <ItemGroup>
+      <_ProjectReferencesWithVersions ProjectVersion="[%(_ProjectReferencesWithVersions.ProjectVersion)]" />
+    </ItemGroup>
+  </Target>
+</Project>

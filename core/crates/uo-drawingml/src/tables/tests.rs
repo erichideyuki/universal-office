@@ -1,12 +1,13 @@
-//! The generated tables against the frozen TS they came from (G11): while `shared/drawingml/src`
-//! exists in the repository, the sources are parsed again here (a second implementation of the
-//! tokenization, independent of `tools/gen-tables.mjs`) and compared with the checked-in tables.
+//! The generated tables against the frozen TS they came from (G11): the TS data modules, frozen as
+//! test data in `core/tests/fixtures/drawingml-ts` when `shared/drawingml` left the repository (the
+//! rust-only plan's Step 3), are parsed again here (a second implementation of the tokenization,
+//! independent of `tools/gen-tables.mjs`) and compared with the checked-in tables.
 //! The sRGB tables of `bevel.ts` are recomputed with `uo_jsnum::math::pow`, which also checks the
 //! pow port against the Node capture the generator ran on. With `UO_TS_PARITY=1` the generator
 //! itself is run again (`--no-srgb`, it needs Node) and its output is compared byte for byte
 //! with the checked-in files.
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use uo_jsnum::math::pow;
 use uo_jsnum::parse::to_number;
@@ -20,19 +21,11 @@ fn is_ws(c: u8) -> bool {
     matches!(c, b' ' | b'\n' | b'\r' | b'\t')
 }
 
-fn ts_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../shared/drawingml/src")
-}
-
-/// The TS source, or `None` (with a note) when it is not in the checkout.
-fn ts_source(name: &str) -> Option<String> {
-    match std::fs::read_to_string(ts_dir().join(name)) {
-        Ok(s) => Some(s),
-        Err(_) => {
-            eprintln!("{name} not found; the re-parse test needs the TS source");
-            None
-        }
-    }
+/// The frozen TS source (`core/tests/fixtures/drawingml-ts`, byte-identical to the frozen checkout's
+/// `shared/drawingml/src`).
+fn ts_source(name: &str) -> String {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/drawingml-ts");
+    std::fs::read_to_string(dir.join(name)).unwrap_or_else(|e| panic!("{name}: {e}"))
 }
 
 // ── a reader of the TS literals ─────────────────────────────────────────────────────────────────
@@ -244,7 +237,7 @@ fn check_preset(got: &PresetDef, raw: &str, name: &str) {
 
 #[test]
 fn presets_equal_the_ts_definitions() {
-    let Some(src) = ts_source("preset-defs.ts") else { return };
+    let src = ts_source("preset-defs.ts");
     let entries = items(literal(&src, "PRESET_DEFS"));
     assert_eq!(entries.len(), 187);
     assert_eq!(presets::PRESETS.len(), entries.len());
@@ -266,7 +259,7 @@ fn presets_equal_the_ts_definitions() {
 
 #[test]
 fn light_tables_and_profiles_equal_the_ts() {
-    let Some(src) = ts_source("light3d.ts") else { return };
+    let src = ts_source("light3d.ts");
     let tables = items(literal(&src, "TABLES"));
     assert_eq!(tables.len(), light::LIGHT_TABLES.len());
     for ((key, raw), (got_key, got)) in tables.iter().zip(light::LIGHT_TABLES) {
@@ -285,7 +278,7 @@ fn light_tables_and_profiles_equal_the_ts() {
 
 #[test]
 fn word_bevel_equals_the_ts() {
-    let Some(src) = ts_source("bevel-word.ts") else { return };
+    let src = ts_source("bevel-word.ts");
     let tables = items(literal(&src, "WORD_BEVEL"));
     assert_eq!(tables.len(), word_bevel::WORD_BEVEL.len());
     for ((key, raw), (got_key, got)) in tables.iter().zip(word_bevel::WORD_BEVEL) {
@@ -297,7 +290,7 @@ fn word_bevel_equals_the_ts() {
 
 #[test]
 fn patterns_equal_the_ts() {
-    let Some(src) = ts_source("patterns.ts") else { return };
+    let src = ts_source("patterns.ts");
     let pats = items(literal(&src, "PRESET_PATTERNS"));
     assert_eq!(pats.len(), patterns::PRESET_PATTERNS.len());
     for ((key, raw), (got_key, got)) in pats.iter().zip(patterns::PRESET_PATTERNS) {
@@ -321,7 +314,7 @@ fn lut(src: &str, name: &str) -> Vec<(u64, Vec<u8>)> {
 
 #[test]
 fn adjust_tables_equal_the_ts() {
-    let Some(src) = ts_source("adjust.ts") else { return };
+    let src = ts_source("adjust.ts");
     for (name, got) in [("BRIGHT_LUT", adjust::BRIGHT_LUT), ("CONTRAST_LUT", adjust::CONTRAST_LUT)] {
         let want = lut(&src, name);
         assert_eq!(got.len(), want.len(), "{name}");

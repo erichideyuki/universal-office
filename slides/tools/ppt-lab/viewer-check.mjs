@@ -17,6 +17,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, normalize, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { productAliases } from '../../../tools/build-pkg.mjs';
 import { unzipSync, zipSync, strFromU8, strToU8 } from 'fflate';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -49,11 +50,9 @@ await build({
     resolveDir: work, loader: 'ts',
   },
   bundle: true, format: 'esm', outfile: join(work, 'bundle.js'), logLevel: 'warning',
-  alias: {
-    '@universal-office/slides-core': join(slidesRoot, 'packages', 'slides-core', 'src', 'index.ts'),
-    '@universal-office/charts': join(slidesRoot, '..', 'shared', 'charts', 'src', 'index.ts'),
-    '@universal-office/drawingml': join(slidesRoot, '..', 'shared', 'drawingml', 'src', 'index.ts'),
-  },
+  // the viewer is Rust-only since 0.10: the product aliases of tools/build-pkg.mjs (internal packages + the engine's JS side);
+  // its .wasm loads next to the bundle (new URL('uo-slides.wasm', import.meta.url))
+  alias: productAliases(),
 });
 writeFileSync(join(work, 'index.html'),
   '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><div id="host" style="width:800px;height:450px"></div><script type="module" src="./bundle.js"></script>');

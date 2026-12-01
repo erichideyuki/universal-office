@@ -7,8 +7,8 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
-import { parseXml, childElements, firstChild, type XmlElement } from '../../../packages/slides-core/src/xml.js';
-import { convertPptToPptx } from '../../../packages/slides-core/src/ppt/index.js';
+import { parseXml, childElements, firstChild, type XmlElement } from '@frozen-ts/slides/packages/slides-core/src/xml.js';
+import { convertPptToPptx } from '@frozen-ts/slides/packages/slides-core/src/ppt/index.js';
 
 const lab = process.env['LAB_DIR']!;
 const slidesRoot = join(lab, '..', '..', '..');

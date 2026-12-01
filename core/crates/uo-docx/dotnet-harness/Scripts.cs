@@ -36,6 +36,10 @@ internal static class Scripts
     [
         ("write/packages/docx-layout/test/oracle/", "core/tests/fixtures/word-layout-oracle/"),
         ("write/packages/docx-core/test/fixtures/", "core/tests/fixtures/docx/"),
+        ("dotnet/tests/fixtures/", "core/tests/fixtures/dotnet/"),
+        ("converter/packages/docs-processing/test/fixtures/", "core/tests/fixtures/converter-docs/"),
+        ("converter/packages/sheets-processing/test/fixtures/", "core/tests/fixtures/converter-sheets/"),
+        ("converter/packages/slides-processing/test/fixtures/", "core/tests/fixtures/converter-slides/"),
     ];
 
     /// <summary>The file a corpus key names under <paramref name="root"/>: a moved tree's new place when it is there (this

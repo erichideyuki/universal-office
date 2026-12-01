@@ -46,11 +46,17 @@ pub mod doc;
 #[cfg(feature = "compare")]
 pub mod compare;
 
+// the Write exporters (HTML, Markdown, the layout PDF) for @universal-office/converter (rust-only plan Step 4): src/docx_export.rs,
+// its own module `uo-docx-export.wasm`
+#[cfg(feature = "docx-export")]
+pub mod docx_export;
+
 #[cfg(feature = "render-fixture")]
 pub mod render_fixture;
 
-// the read path shared with uo-ffi (one file, two bindings: uo-bindings.md) and the Write exports
-#[cfg(feature = "write")]
+// the read path shared with uo-ffi (one file, two bindings: uo-bindings.md) and the Write exports; the Write exporters module
+// (`docx-export`, rust-only plan Step 4) lays out through it too
+#[cfg(any(feature = "write", feature = "docx-export"))]
 #[path = "../../uo-ffi/src/pipeline.rs"]
 pub mod pipeline;
 #[cfg(feature = "write")]

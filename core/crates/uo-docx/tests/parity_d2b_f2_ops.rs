@@ -140,7 +140,7 @@ fn d2b_f2_pure_model_files_match_the_ts() {
     let mut rels: Vec<&str> = cap.records().iter().map(|r| r.key.split('#').next().unwrap()).collect();
     rels.dedup();
     for rel in rels {
-        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap();
+        let bytes = std::fs::read(uo_testkit::fixtures::path(&root, rel)).unwrap();
         let pkg = uo_opc::Package::open(&bytes, &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default()).unwrap();
         // ── the style sheet ──
         if let Some(mut xml) = pkg.part_text("word/styles.xml").unwrap().map(|t| t.into_owned()) {

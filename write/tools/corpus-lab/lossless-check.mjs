@@ -64,8 +64,9 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'n
 import { join, extname, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { frozenPath, frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
-const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
 const { DocxPackage, readFullDocument, markSectionBreaks, writeDocument, insertText, applyRunProps, splitParagraph, parseXml, childElements, firstChild,
   readStyleIndex, styleRaw, putStyle, patchStyleXml, patchStyleRPr, styleKid, newStyleXml, styleIdFromName,
   noteRefIds, newNoteParagraphs, noteRefRun, ensureNoteParts, NOTE_STYLES } = core;
@@ -123,7 +124,7 @@ const navMode = args.includes('--nav');
 const hfMode = args.includes('--hf');
 const picturesMode = args.includes('--pictures');
 const pageMode = args.includes('--page');
-const drawingml = pageMode ? await import(new URL('../../../shared/drawingml/dist/index.js', import.meta.url).href) : null;
+const drawingml = pageMode ? await import(frozenUrl('shared/drawingml/dist/index.js')) : null;
 // os modelos de folha de rosto moram no editor (sem dist): transpilados na hora
 const covers = pageMode ? await (async () => {
   const { build } = await import('esbuild');
@@ -131,7 +132,7 @@ const covers = pageMode ? await (async () => {
   await build({ entryPoints: [fileURLToPath(new URL('../../packages/editor/src/cover-templates.ts', import.meta.url))], bundle: true, format: 'esm', outfile, logLevel: 'warning' });
   return import(pathToFileURL(outfile).href);
 })() : null;
-const layout =navMode ? await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href) : null;
+const layout =navMode ? await import(frozenUrl('write/packages/docx-layout/dist/index.js')) : null;
 const textboxesMode = args.includes('--textboxes');
 const textlayoutMode = args.includes('--textlayout');
 const homeMode = args.includes('--home');
@@ -143,7 +144,7 @@ const editorMods = homeMode ? await (async () => {
   const src = (p) => fileURLToPath(new URL(`../../packages/editor/src/${p}`, import.meta.url)).replace(/\\/g, '/');
   writeFileSync(entry, `export * from '${src('find-engine.ts')}'; export { DocNumbering } from '${src('numbering-store.ts')}';`);
   await build({ entryPoints: [entry], bundle: true, format: 'esm', outfile, logLevel: 'warning', platform: 'node',
-    alias: { '@universal-office/docx-core': fileURLToPath(new URL('../../packages/docx-core/dist/index.js', import.meta.url)) } });
+    alias: { '@universal-office/docx-core': frozenPath('write/packages/docx-core/dist/index.js') } });
   return import(pathToFileURL(outfile).href);
 })() : null;
 /** A imagem do marcador (a do lab de imagem: gerada, sem direitos de terceiros). */

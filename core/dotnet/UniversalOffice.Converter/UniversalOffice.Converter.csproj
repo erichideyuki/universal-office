@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The converter of the .NET facades (0.10, record core/docs/modules/uo-bindings.md ".NET on the Rust facades (as built)"):
+       the NuGet UniversalOffice.Converter, the source/target registry of 0.9 (OfficeConverter, Converter, FormatDetector) over
+       the Rust core through the facades UniversalOffice.Docx, .Xlsx and .Pptx (the native library travels in Docx). PDF input
+       (to HTML and Markdown) is read with PdfPig in this release; a PDF reader in the Rust core replaces it later. The 0.9
+       package's own copies of the processors, its PDF writer and SkiaSharp are gone. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>UniversalOffice.Converter</RootNamespace>
+    <AssemblyName>UniversalOffice.Converter</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <PackageId>UniversalOffice.Converter</PackageId>
+    <Description>Convert DOCX, XLSX, PPTX and PDF files to HTML, PDF or Markdown in .NET, without Microsoft Office, with the UniversalOffice Rust core. Extensible source/target registry. Native library per runtime (through UniversalOffice.Docx).</Description>
+    <PackageTags>office;converter;docx;xlsx;pptx;pdf;html;markdown</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UniversalOffice.Docx\UniversalOffice.Docx.csproj" />
+    <ProjectReference Include="..\UniversalOffice.Xlsx\UniversalOffice.Xlsx.csproj" />
+    <ProjectReference Include="..\UniversalOffice.Pptx\UniversalOffice.Pptx.csproj" />
+  </ItemGroup>
+</Project>

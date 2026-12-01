@@ -76,15 +76,9 @@ writeFileSync(join(outDir, 'stats.mjs'), `export { slidesModuleLoaded, slidesHan
 export { editSessions } from '${W('core/crates/uo-wasm/js/slides-editor-engine.ts')}';\n`);
 const INTERNAL = {
   '@universal-office/fonts': 'shared/fonts/src/index.ts',
-  '@universal-office/charts': 'shared/charts/src/index.ts',
-  '@universal-office/drawingml': 'shared/drawingml/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
-  '@universal-office/slides-core': 'slides/packages/slides-core/src/index.ts',
   '@universal-office/slides-viewer': 'slides/packages/viewer/src/index.ts',
   '@universal-office/converter': 'converter/packages/converter/src/index.ts',
-  '@universal-office/docs-processing': 'converter/packages/docs-processing/src/index.ts',
-  '@universal-office/sheets-processing': 'converter/packages/sheets-processing/src/index.ts',
-  '@universal-office/slides-processing': 'converter/packages/slides-processing/src/index.ts',
 };
 const alias = Object.fromEntries(Object.entries(INTERNAL).map(([n, f]) => [n, join(repo, f)]));
 alias['@universal-office/slides-engine'] = join(repo, 'core/crates/uo-wasm/js/slides-engine.ts');

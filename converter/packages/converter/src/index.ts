@@ -1,32 +1,21 @@
+// @universal-office/converter: DOCX, XLSX, PPTX and PDF to HTML, Markdown or PDF in Node.js and browsers. The Office formats go
+// through the exporters of the Rust core (three WebAssembly modules, loaded on first use); PDF input is read with pdfjs-dist.
 import { toUint8Array, type BinaryInput } from './binary.js';
 import { detectFormat, type SupportedFormat } from './detect.js';
-import { docxToHtml, docxToMarkdown } from './docx/from-docx.js';
-import { docxToPdf } from './docx/pdf.js';
-import { xlsxToHtml } from './xlsx/html.js';
-import { xlsxToMarkdown } from './xlsx/markdown.js';
-import { xlsxToPdf } from './xlsx/pdf.js';
-import { pptxToHtml } from './pptx/html.js';
-import { pptxToMarkdown } from './pptx/markdown.js';
-import { pptxToPdf } from './pptx/pdf.js';
+import { docxToHtml, docxToMarkdown, docxToPdf } from './docx.js';
+import { xlsxToHtml, xlsxToMarkdown, xlsxToPdf } from './xlsx.js';
+import { pptxToHtml, pptxToMarkdown, pptxToPdf } from './pptx.js';
 import { pdfToHtml } from './pdf/html.js';
 import { pdfToMarkdown } from './pdf/markdown.js';
 
 export type { BinaryInput, SupportedFormat };
 export { detectFormat, docxToHtml, docxToMarkdown, docxToPdf, xlsxToHtml, xlsxToMarkdown, xlsxToPdf, pptxToHtml, pptxToMarkdown, pptxToPdf, pdfToHtml, pdfToMarkdown };
-export type { HtmlOptions as DocxHtmlOptions } from './docx/html.js';
-export type { MarkdownOptions as DocxMarkdownOptions } from './docx/markdown.js';
-export type { DocxPdfOptions } from './docx/pdf.js';
-export type { HtmlOptions as XlsxHtmlOptions } from './xlsx/html.js';
-export type { SheetExportOptions as XlsxMarkdownOptions } from './xlsx/model.js';
-export type { SheetPdfOptions as XlsxPdfOptions } from './xlsx/pdf.js';
-export type { HtmlOptions as PptxHtmlOptions } from './pptx/html.js';
-export type { MarkdownOptions as PptxMarkdownOptions } from './pptx/markdown.js';
-export type { SlidesPdfOptions as PptxPdfOptions } from './pptx/pdf.js';
+export { configureConverter, type ConverterConfig, type PdfFont, type Source, type EngineModule } from './runtime.js';
+export { DocxExportError, type DocxHtmlOptions, type DocxMarkdownOptions, type DocxPdfOptions } from './docx.js';
+export { SheetExportError, type FormatLocale, type XlsxHtmlOptions, type XlsxMarkdownOptions, type XlsxPdfOptions } from './xlsx.js';
+export { SlidesExportError, type PptxHtmlOptions, type PptxMarkdownOptions, type PptxPdfOptions } from './pptx.js';
 export type { PdfHtmlOptions } from './pdf/html.js';
 export type { PdfMarkdownOptions } from './pdf/markdown.js';
-export { toHtml as docxModelToHtml } from './docx/html.js';
-export { toMarkdown as docxModelToMarkdown } from './docx/markdown.js';
-export type { ExportDoc as DocxExportModel } from './docx/model.js';
 
 /** Declaration-merging extension point for future built-in targets. */
 export interface ConversionTargetMap {
@@ -70,19 +59,21 @@ export class OfficeConverter {
   }
 }
 
+type Opts<F extends (input: BinaryInput, options?: never) => unknown> = Parameters<F>[1];
+
 export function createOfficeConverter(): OfficeConverter {
   return new OfficeConverter()
-    .register('docx', 'html', (input, options) => docxToHtml(input, options as Parameters<typeof docxToHtml>[1]))
-    .register('docx', 'markdown', (input, options) => docxToMarkdown(input, options as Parameters<typeof docxToMarkdown>[1]))
-    .register('docx', 'pdf', (input, options) => docxToPdf(input, options as Parameters<typeof docxToPdf>[1]))
-    .register('xlsx', 'html', (input, options) => xlsxToHtml(input, { fullDocument: true, ...(options as Parameters<typeof xlsxToHtml>[1]) }))
-    .register('xlsx', 'markdown', (input, options) => xlsxToMarkdown(input, options as Parameters<typeof xlsxToMarkdown>[1]))
-    .register('xlsx', 'pdf', (input, options) => xlsxToPdf(input, options as Parameters<typeof xlsxToPdf>[1]))
-    .register('pptx', 'html', (input, options) => pptxToHtml(input, { fullDocument: true, ...(options as Parameters<typeof pptxToHtml>[1]) }))
-    .register('pptx', 'markdown', (input, options) => pptxToMarkdown(input, options as Parameters<typeof pptxToMarkdown>[1]))
-    .register('pptx', 'pdf', (input, options) => pptxToPdf(input, options as Parameters<typeof pptxToPdf>[1]))
-    .register('pdf', 'html', (input, options) => pdfToHtml(input, options as Parameters<typeof pdfToHtml>[1]))
-    .register('pdf', 'markdown', (input, options) => pdfToMarkdown(input, options as Parameters<typeof pdfToMarkdown>[1]))
+    .register('docx', 'html', (input, options) => docxToHtml(input, options as Opts<typeof docxToHtml>))
+    .register('docx', 'markdown', (input, options) => docxToMarkdown(input, options as Opts<typeof docxToMarkdown>))
+    .register('docx', 'pdf', (input, options) => docxToPdf(input, options as Opts<typeof docxToPdf>))
+    .register('xlsx', 'html', (input, options) => xlsxToHtml(input, { fullDocument: true, ...(options as Opts<typeof xlsxToHtml>) }))
+    .register('xlsx', 'markdown', (input, options) => xlsxToMarkdown(input, options as Opts<typeof xlsxToMarkdown>))
+    .register('xlsx', 'pdf', (input, options) => xlsxToPdf(input, options as Opts<typeof xlsxToPdf>))
+    .register('pptx', 'html', (input, options) => pptxToHtml(input, { fullDocument: true, ...(options as Opts<typeof pptxToHtml>) }))
+    .register('pptx', 'markdown', (input, options) => pptxToMarkdown(input, options as Opts<typeof pptxToMarkdown>))
+    .register('pptx', 'pdf', (input, options) => pptxToPdf(input, options as Opts<typeof pptxToPdf>))
+    .register('pdf', 'html', (input, options) => pdfToHtml(input, options as Opts<typeof pdfToHtml>))
+    .register('pdf', 'markdown', (input, options) => pdfToMarkdown(input, options as Opts<typeof pdfToMarkdown>))
     .register('pdf', 'pdf', (input) => input.slice());
 }
 

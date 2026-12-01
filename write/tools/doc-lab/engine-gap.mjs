@@ -30,7 +30,8 @@ const labRoot = join(LAB_DIR, '..');
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true, maxBuffer: 1 << 26 });
 const sel = ['--only', only];
 
-if (!flag('skip-build')) run(process.execPath, [join(write, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', '.'], join(write, 'packages', 'docx-core'));
+// docx-core: the FROZEN checkout's (built there; the TS engine left the repository in 0.10, tools/lib/frozen-ts.mjs)
+if (!flag('skip-build')) run(process.execPath, [frozenPath('write/node_modules/typescript/bin/tsc'), '-p', '.'], frozenPath('write/packages/docx-core'));
 run(process.execPath, [join(corpusLab, 'run-engine.mjs'), '--tag', tag, ...sel, '--force'], write);
 if (!flag('skip-word')) run(process.execPath, [join(corpusLab, 'run-engine.mjs'), '--tag', wtag, '--doc-via', 'word', ...sel, '--force'], write);
 const py = process.env.PYTHON ?? 'python';

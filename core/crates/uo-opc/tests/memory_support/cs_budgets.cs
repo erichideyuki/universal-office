@@ -6,7 +6,9 @@
 // `allocated` = GC.GetAllocatedBytesForCurrentThread() around the operation; `retained` =
 // GC.GetTotalMemory(true) with the outputs alive minus before. .NET has no cheap per-operation
 // peak, so none is reported.
-#:project ../../../../../dotnet/src/UniversalOffice.Core/UniversalOffice.Core.csproj
+// the FROZEN C# (dotnet/src of a 0.9 checkout; the C#-only port left this repository in 0.10): edit the path for
+// another frozen checkout, as -p:UoFrozenCsRoot of uo-docx/dotnet-harness
+#:project D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx/dotnet/src/UniversalOffice.Core/UniversalOffice.Core.csproj
 #:property PublishAot=false
 using System.IO.Compression;
 using System.Runtime.CompilerServices;

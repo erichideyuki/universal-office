@@ -23,22 +23,25 @@ mkdirSync(out, { recursive: true });
 function esbuild() {
   return [process.env.UO_ESBUILD, join(root, 'sheet/node_modules/esbuild/bin/esbuild'), 'D:/Projects/OfficeNext/sheet/node_modules/esbuild/bin/esbuild'].filter(Boolean).find((p) => existsSync(p));
 }
-/** Bundles the element of `src` (`sheet/packages/sheet/src`) with the engine glue of `glue` (`core/crates/uo-wasm/js`). */
+/**
+ * Bundles the element of `src` (`sheet/packages/sheet/src`) with the engine glue of `glue` (`core/crates/uo-wasm/js`). The TS engine
+ * packages (only an earlier `--head` element imports them) come from the frozen root: they left this repository (rust-only plan Step 3).
+ */
 function bundle(name, src, glue) {
   const alias = {
-    '@universal-office/sheet-core': join(root, 'sheet/packages/sheet-core/src/index.ts'),
-    '@universal-office/sheet-calc': join(root, 'sheet/packages/calc/src/index.ts'),
+    '@universal-office/sheet-core': join(tsRoot, 'sheet/packages/sheet-core/src/index.ts'),
+    '@universal-office/sheet-calc': join(tsRoot, 'sheet/packages/calc/src/index.ts'),
     '@universal-office/fonts': join(root, 'shared/fonts/src/index.ts'),
     '@universal-office/ui': join(root, 'shared/ui/src/index.ts'),
-    '@universal-office/charts': join(root, 'shared/charts/src/index.ts'),
-    '@universal-office/drawingml': join(root, 'shared/drawingml/src/index.ts'),
-    '@universal-office/slides-core': join(root, 'slides/packages/slides-core/src/index.ts'),
+    '@universal-office/charts': join(tsRoot, 'shared/charts/src/index.ts'),
+    '@universal-office/drawingml': join(tsRoot, 'shared/drawingml/src/index.ts'),
+    '@universal-office/slides-core': join(tsRoot, 'slides/packages/slides-core/src/index.ts'),
     '@universal-office/converter': join(root, 'converter/packages/converter/src/index.ts'),
-    '@universal-office/sheets-processing': join(root, 'sheet/packages/sheet-core/src/core.ts'),
-    '@universal-office/docs-processing': join(root, 'converter/packages/docs-processing/src/index.ts'),
-    '@universal-office/slides-processing': join(root, 'converter/packages/slides-processing/src/index.ts'),
-    '@universal-office/docx-core': join(root, 'write/packages/docx-core/src/index.ts'),
-    '@universal-office/docx-layout': join(root, 'write/packages/docx-layout/src/index.ts'),
+    '@universal-office/sheets-processing': join(tsRoot, 'sheet/packages/sheet-core/src/core.ts'),
+    '@universal-office/docs-processing': join(tsRoot, 'converter/packages/docs-processing/src/index.ts'),
+    '@universal-office/slides-processing': join(tsRoot, 'converter/packages/slides-processing/src/index.ts'),
+    '@universal-office/docx-core': join(tsRoot, 'write/packages/docx-core/src/index.ts'),
+    '@universal-office/docx-layout': join(tsRoot, 'write/packages/docx-layout/src/index.ts'),
     '@universal-office/spell': join(root, 'shared/spell/src/index.ts'),
     '@universal-office/sheet-engine': join(glue, 'sheet-engine.ts'),
     '@universal-office/sheet-editor-engine': join(glue, 'sheet-editor-engine.ts'),

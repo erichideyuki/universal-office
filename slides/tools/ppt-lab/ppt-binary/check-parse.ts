@@ -5,10 +5,10 @@
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/check-parse.ts [arq.ppt…]
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { readCfb } from '../../../packages/slides-core/src/ppt/cfb.js';
-import { ByteReader, recsIn, isContainer, RT, type Rec } from '../../../packages/slides-core/src/ppt/records.js';
-import { readStyleTextProp, readPFFields, readCFFields } from '../../../packages/slides-core/src/ppt/text.js';
-import { readPptDocument } from '../../../packages/slides-core/src/ppt/ppt-reader.js';
+import { readCfb } from '@frozen-ts/slides/packages/slides-core/src/ppt/cfb.js';
+import { ByteReader, recsIn, isContainer, RT, type Rec } from '@frozen-ts/slides/packages/slides-core/src/ppt/records.js';
+import { readStyleTextProp, readPFFields, readCFFields } from '@frozen-ts/slides/packages/slides-core/src/ppt/text.js';
+import { readPptDocument } from '@frozen-ts/slides/packages/slides-core/src/ppt/ppt-reader.js';
 
 let files = process.argv.slice(2);
 if (!files.length) {

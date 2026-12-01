@@ -18,9 +18,9 @@ const FIXTURES = ['caracteres', 'cp1252', 'degrades', 'estilos', 'formas', 'imag
 const sel = $<HTMLSelectElement>('samples');
 sel.add(new Option('amostra-indice-comentarios.docx', './amostra-indice-comentarios.docx', true, true));
 for (const f of FIXTURES) {
-  const url = `../../docx-core/test/fixtures/doc/${f}.word.docx`;
+  const url = `../../../../core/tests/fixtures/docx/doc/${f}.word.docx`;
   sel.add(new Option(`${f}.docx`, url, false, url === dv.getAttribute('src')));
-  const doc = `../../docx-core/test/fixtures/doc/${f}.doc`;
+  const doc = `../../../../core/tests/fixtures/docx/doc/${f}.doc`;
   sel.add(new Option(`${f}.doc (binário)`, doc));
 }
 sel.addEventListener('change', () => dv.setAttribute('src', sel.value));

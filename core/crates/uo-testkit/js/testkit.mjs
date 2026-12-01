@@ -186,6 +186,11 @@ export const MOVED_FIXTURES = [
   ['write/packages/docx-core/test/fixtures', 'core/tests/fixtures/docx'],
   ['sheet/packages/calc/test/oracle', 'core/tests/fixtures/calc-oracle'],
   ['slides/packages/slides-core/test/fixtures', 'core/tests/fixtures/slides'],
+  ['dotnet/tests/fixtures', 'core/tests/fixtures/dotnet'],
+  // rust-only plan Step 4: the converter's TS readers left the repository; their fixtures stayed for the Rust captures
+  ['converter/packages/docs-processing/test/fixtures', 'core/tests/fixtures/converter-docs'],
+  ['converter/packages/sheets-processing/test/fixtures', 'core/tests/fixtures/converter-sheets'],
+  ['converter/packages/slides-processing/test/fixtures', 'core/tests/fixtures/converter-slides'],
 ];
 const under = (p, prefix) => (p === prefix || p.startsWith(`${prefix}/`) ? p.slice(prefix.length) : null);
 

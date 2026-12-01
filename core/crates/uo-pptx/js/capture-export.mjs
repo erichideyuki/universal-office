@@ -21,7 +21,11 @@ import { args, capturesDir, crateDir, oneLine, readSample, trackedSamples, tsCom
 const a = args();
 const root = tsRoot(a);
 const shipped = a.flag('--shipped');
-const convDir = resolve(a.opt('--converter', 'D:/Projects/OfficeNext/vendor/office-converter/packages/office-converter'));
+// the vendored office-converter left this repository with the TS converter (rust-only plan Step 4) and the frozen roots do not
+// carry the submodule: name a checkout of tools-universal/office-converter (`packages/office-converter`, dist built)
+const convArg = a.opt('--converter', process.env.UO_OFFICE_CONVERTER ?? null);
+if (!convArg) throw new Error('pass --converter <office-converter checkout>/packages/office-converter (or set UO_OFFICE_CONVERTER)');
+const convDir = resolve(convArg);
 const coreDir = resolve(crateDir, '..', '..');
 const out = a.opt('--out', shipped ? join(coreDir, 'target', 'export-shipped.tsv') : join(capturesDir, 'export.tsv'));
 const dump = a.opt('--dump', null);

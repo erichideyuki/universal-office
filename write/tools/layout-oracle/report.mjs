@@ -5,16 +5,18 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
+import { frozenPath, frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const writeRoot = join(here, '..', '..');
 const oracleDir = join(writeRoot, '..', 'core', 'tests', 'fixtures', 'word-layout-oracle');
-// compila o comparador TS (do teste) para um módulo temporário
+// compila o comparador TS (do teste do docx-layout CONGELADO: o motor TS saiu do repositório na 0.10; o lado
+// Rust deste relatório são os testes do uo-docx-layout sobre core/tests/fixtures/word-layout-oracle) para um módulo temporário
 const out = join(here, '.out', 'oracle-compare.mjs');
-await build({ entryPoints: [join(writeRoot, 'packages', 'docx-layout', 'test', 'oracle-compare.ts')], bundle: false, format: 'esm', outfile: out, logLevel: 'error' });
+await build({ entryPoints: [frozenPath('write/packages/docx-layout/test/oracle-compare.ts')], bundle: false, format: 'esm', outfile: out, logLevel: 'error' });
 const { engineLines, compareLines } = await import(new URL(`file:///${out.replace(/\\/g, '/')}`).href);
-const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
-const eng = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href);
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
+const eng = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
 const provider = await createNodeFontProvider();
 
 const args = process.argv.slice(2);

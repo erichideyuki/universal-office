@@ -12,6 +12,7 @@
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createReadStream, statSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { regeneratedPath } from '../../../tools/lib/frozen-ts.mjs';
 import { join, normalize, extname, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -136,6 +137,7 @@ export const GLYPH_FIX: Record<string, string[]> = {
 ${Object.entries(table).map(([k, rows]) => `  ${JSON.stringify(k)}: [\n${rows.map((r) => `    ${lit(r)},`).join('\n')}\n  ],`).join('\n')}
 };
 `;
-const dest = join(sheetRoot, 'packages', 'sheet-core', 'src', 'glyph-widths-data.ts');
+// sheet-core left the repository (rust-only plan Step 3): the table goes to core/target/regenerated (tools/lib/frozen-ts.mjs)
+const dest = regeneratedPath('sheet/packages/sheet-core/src/glyph-widths-data.ts');
 writeFileSync(dest, out);
 console.log(`ok: ${Object.keys(table).length} famílias/estilos, ${pairs} pares, ${out.length} bytes → ${dest}`);

@@ -5,12 +5,13 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const [group, name] = process.argv.slice(2);
-const core = await import(pathToFileURL(join(root, 'packages', 'docx-core', 'dist', 'index.js')).href);
-const layout = await import(pathToFileURL(join(root, 'packages', 'docx-layout', 'dist', 'index.js')).href);
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
+const layout = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
 const { createNodeFontProvider } = await import(pathToFileURL(join(root, 'tools', 'corpus-lab', 'node-fonts.mjs')).href);
 const dir = join(root, '..', 'core', 'tests', 'fixtures', 'word-layout-oracle', group);
 const word = JSON.parse(readFileSync(join(dir, `${name}.word.json`), 'utf8'));

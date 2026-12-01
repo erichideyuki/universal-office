@@ -1,3 +1,4 @@
+// The TS side is the frozen checkout the caller passes (UO_TS_ROOT): the TS engines are not in this repository.
 // The deterministic measurer of the chart captures: the REAL advance widths of the open fonts (Liberation Sans/Serif/Mono,
 // Carlito, Caladea; every other family through its metric-compatible substitute, else Liberation Sans), the same rule as
 // B3's `capture-textlayout.mjs` (a COPY of its `openFont`/`kernUnits`/`fakeWidth`, kept until B4 moves the measurer to

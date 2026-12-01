@@ -13,6 +13,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from 
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { productAliases } from '../../../tools/build-pkg.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const { chromium } = createRequire(path.join(ROOT, 'slides', 'package.json'))('playwright');
@@ -31,17 +32,8 @@ await build({
   entryPoints: [path.join(ed, 'editor', 'demo', 'main.ts')],
   bundle: true, format: 'esm', splitting: true, logLevel: 'warning', outdir: bdir,
   entryNames: 'bundle', chunkNames: 'chunks/[name]-[hash]',
-  alias: {
-    '@universal-office/docx-core': path.join(ed, 'docx-core', 'src', 'index.ts'),
-    '@universal-office/docx-layout': path.join(ed, 'docx-layout', 'src', 'index.ts'),
-    '@universal-office/drawingml': path.join(ROOT, 'shared', 'drawingml', 'src', 'index.ts'),
-    '@universal-office/fonts': path.join(ROOT, 'shared', 'fonts', 'src', 'index.ts'),
-    '@universal-office/ui': path.join(ROOT, 'shared', 'ui', 'src', 'index.ts'),
-    '@universal-office/collation': path.join(ROOT, 'sheet', 'packages', 'calc', 'src', 'collation.ts'),
-    '@universal-office/compare': path.join(ed, 'compare', 'src', 'index.ts'),
-    '@universal-office/spell': path.join(ROOT, 'shared', 'spell', 'src', 'index.ts'),
-    '@universal-office/spell-sources': path.join(ROOT, 'shared', 'spell', 'src', 'sources.ts'),
-  },
+  // the editor is Rust-only since 0.10: the product aliases of tools/build-pkg.mjs (internal packages + the engine's JS side)
+  alias: productAliases(),
 });
 const DEMO = '/write/packages/editor/demo/';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.wasm': 'application/wasm' };

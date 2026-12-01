@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests of the converter facade (uo-bindings.md ".NET on the Rust facades (as built)"): format detection, every built-in
+       pair equal to the facade it calls, PDF input through PdfPig, the registry, options and errors. Builds uo-ffi (release,
+       feature count, UoNative.targets) into CARGO_TARGET_DIR (or core/target) and copies the library next to the tests. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <CoreDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../..'))</CoreDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the tests read the fixtures of the repository wherever the build output goes -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>CoreDir</_Parameter1>
+      <_Parameter2>$(CoreDir)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UniversalOffice.Converter\UniversalOffice.Converter.csproj" />
+  </ItemGroup>
+  <Import Project="..\UoNative.targets" />
+</Project>

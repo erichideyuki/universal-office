@@ -8,11 +8,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { unzipSync, strFromU8 } from 'fflate';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(join(here, '..', '..', 'package.json'));
 const { PNG } = require('pngjs');
-const dml = await import(pathToFileURL(join(here, '..', '..', '..', 'shared', 'drawingml', 'dist', 'index.js')).href);
+// the FROZEN drawingml (the TS engines left the repository in 0.10: tools/lib/frozen-ts.mjs)
+const dml = await import(frozenUrl('shared/drawingml/dist/index.js'));
 
 const orig = PNG.sync.read(readFileSync(join(here, '.out', 'img', 'pattern.png')));
 const names = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(join(here, '.out')).filter((f) => /^pe-.*\.docx$/.test(f)).map((f) => f.slice(0, -5));

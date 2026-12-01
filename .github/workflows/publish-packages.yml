@@ -2,7 +2,7 @@ name: Publish packages
 
 # Publishes the npm packages (@universal-office/*) and the NuGet packages
 # (UniversalOffice.*) of one version — the same number in every package.json
-# and in dotnet/Directory.Build.props (see docs/publishing.md).
+# and in core/dotnet/Directory.Build.props (see docs/publishing.md).
 #
 # How to run it: Actions → Publish packages → Run workflow, with the version
 # (e.g. 0.9.3). Leave "dry_run" on first: everything is built, tested and
@@ -123,8 +123,6 @@ jobs:
         run: |
           npm run install:converter
           npm run install:fonts
-          npm run install:charts
-          npm run install:drawingml
           npm run install:ui
           npm run install:spell
           npm install --prefix write
@@ -150,6 +148,8 @@ jobs:
       #                            uo-slides-ppt.wasm (slides-ppt: the .ppt converter, loaded on demand)
       #   sheet                    uo-sheet.wasm (sheet), uo-sheet-editor.wasm (sheet,sheet-edit),
       #                            uo-xls.wasm (sheet-xls), uo-sheet-export.wasm (sheet-export)
+      #   converter                uo-docx-export.wasm (docx-export), uo-sheet-export.wasm, uo-slides-export.wasm
+      #                            (shipConverterWasm: a missing module always fails the converter)
       - name: Rust toolchain
         run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
 
@@ -175,6 +175,8 @@ jobs:
           build uo-slides-export.wasm  slides-export
           build uo-compare.wasm        compare
           build uo-doc.wasm            write-doc
+          # converter (rust-only plan Step 4): uo-docx-export.wasm, with uo-sheet-export.wasm and uo-slides-export.wasm above
+          build uo-docx-export.wasm    docx-export
           ls -l target/pkg-wasm
 
       # writes <package>/publish/ for every package (tools/build-pkg.mjs)
@@ -235,9 +237,57 @@ jobs:
             fi
           done < out/npm/order.txt
 
+  # the native library of the .NET facades (uo-ffi, core/crates/uo-ffi) for each runtime the NuGet package
+  # UniversalOffice.Docx carries in runtimes/<rid>/native/ (G14). The shipped build: release, default
+  # features, never `count` (the memory counters of the tests). Cross builds where the runner has the
+  # other architecture's toolchain (win-arm64 on x64 Windows, osx-x64 on arm64 macOS).
+  nuget-native:
+    name: NuGet native (${{ matrix.rid }})
+    needs: check
+    if: inputs.registries != 'npm'
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { rid: win-x64,     os: windows-latest,   target: x86_64-pc-windows-msvc,    lib: uo_ffi.dll }
+          - { rid: win-arm64,   os: windows-latest,   target: aarch64-pc-windows-msvc,   lib: uo_ffi.dll }
+          - { rid: linux-x64,   os: ubuntu-22.04,     target: x86_64-unknown-linux-gnu,  lib: libuo_ffi.so }
+          - { rid: linux-arm64, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, lib: libuo_ffi.so }
+          - { rid: osx-x64,     os: macos-latest,     target: x86_64-apple-darwin,       lib: libuo_ffi.dylib }
+          - { rid: osx-arm64,   os: macos-latest,     target: aarch64-apple-darwin,      lib: libuo_ffi.dylib }
+    runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rust toolchain
+        shell: bash
+        run: rustup toolchain install stable --profile minimal -t ${{ matrix.target }} && rustup default stable
+
+      - name: uo-ffi (release, ${{ matrix.target }})
+        working-directory: core
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build -p uo-ffi --release --target ${{ matrix.target }}
+          mkdir -p "target/native-pack/${{ matrix.rid }}"
+          cp "target/${{ matrix.target }}/release/${{ matrix.lib }}" "target/native-pack/${{ matrix.rid }}/"
+          ls -l "target/native-pack/${{ matrix.rid }}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.rid }}
+          path: core/target/native-pack/${{ matrix.rid }}/${{ matrix.lib }}
+          if-no-files-found: error
+
+  # the .NET facades over the Rust core (core/dotnet): UniversalOffice.Docx (with the native library of
+  # every runtime above), UniversalOffice.Xlsx, UniversalOffice.Pptx and UniversalOffice.Converter (they
+  # depend on the exact Docx version). UniversalOffice.Core has no successor in 0.10 (deprecated on
+  # nuget.org by hand, docs/publishing.md).
   nuget:
     name: NuGet
-    needs: check
+    needs: [check, nuget-native]
     if: inputs.registries != 'npm'
     runs-on: ubuntu-latest
     permissions:
@@ -253,13 +303,47 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # the facades' tests build uo-ffi themselves (with the test counters, core/dotnet/UoNative.targets)
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+
       - name: Test
         if: inputs.run_tests
-        run: dotnet test dotnet/UniversalOffice.sln -c Release
+        shell: bash
+        env:
+          EXTRA_FONT_DIRS: ${{ github.workspace }}/shared/fonts/files
+        run: |
+          set -euo pipefail
+          for p in Docx Xlsx Pptx Converter; do
+            dotnet test "core/dotnet/UniversalOffice.$p.Tests" -c Release -m:2
+          done
 
-      # one .nupkg and one .snupkg per packable project (Core, Docx, Xlsx, Pptx, Converter)
+      # the third-party notices of the Rust crates inside the native library go into the Docx package
+      - name: Rust notices are current
+        run: node core/tools/licenses/gen-notices.mjs --check
+
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: native-*
+          path: core/target/native-pack
+
+      # one .nupkg and one .snupkg per facade; the Docx pack fails unless every runtime's library is there
       - name: Pack
-        run: dotnet pack dotnet/UniversalOffice.sln -c Release -o out/nuget
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd core/target/native-pack
+          for d in native-*; do mv "$d" "${d#native-}"; done
+          ls -lR .
+          cd "$GITHUB_WORKSPACE"
+          for p in Docx Xlsx Pptx Converter; do
+            dotnet pack "core/dotnet/UniversalOffice.$p" -c Release -o out/nuget               "-p:UoRequireRids=win-x64 win-arm64 linux-x64 linux-arm64 osx-x64 osx-arm64"
+          done
+          ls -l out/nuget
 
       - uses: actions/upload-artifact@v7
         with:
@@ -275,8 +359,9 @@ jobs:
         with:
           user: ${{ env.NUGET_USER }}
 
-      # Core before Docx (Docx depends on it); Xlsx and Pptx are packed but not
-      # published yet (docs/publishing.md). push sends the .snupkg along.
+      # Docx first (the others depend on its exact version); Converter last (it depends on Xlsx and
+      # Pptx). Which ids 0.10 publishes is the maintainer's call (gate N1, docs/publishing.md): all four
+      # by default. push sends the .snupkg along.
       - name: Publish${{ inputs.dry_run && ' (dry run)' || '' }}
         shell: bash
         env:
@@ -285,11 +370,11 @@ jobs:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY || env.NUGET_KEY_SECRET }}
         run: |
           set -euo pipefail
-          for id in UniversalOffice.Core UniversalOffice.Docx UniversalOffice.Converter; do
+          for id in UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter; do
             pkg="out/nuget/$id.$VERSION.nupkg"
             [ -f "$pkg" ] || { echo "::error::$pkg was not packed"; exit 1; }
             if [ "$DRY_RUN" = "true" ]; then
-              echo "would push $pkg"; continue
+              echo "would push $pkg"; unzip -l "$pkg" | grep -E 'runtimes/|\.dll$|README' || true; continue
             fi
             [ -n "$NUGET_API_KEY" ] || { echo "::error::no nuget.org credentials (NUGET_USER for Trusted Publishing, or NUGET_API_KEY)"; exit 1; }
             dotnet nuget push "$pkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

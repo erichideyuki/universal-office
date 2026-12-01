@@ -28,9 +28,8 @@ open findings): `docs/security.md`.
 | `slides/` | Slides: `slides-core`, `slides`, `viewer` (`@universal-office/slides-viewer`) — `slides/ARCHITECTURE.md` |
 | `shared/` | Common engines: `fonts`, `charts`, `drawingml`, `ui`, `spell` (and the data packages `font-files`, `spellcheck`, `dictionary-*`) |
 | `desktop/` | The suite's desktop app (Electron): the three editors in a single app — `desktop/RELEASING.md` |
-| `dotnet/` | .NET port (`UniversalOffice.sln`) — `dotnet/README.md` |
 | `site/` | Static site (landing + documentation), published at <https://universaloffice.org/> |
-| `tools/` | Publishing build (`build-pkg.mjs`), JS × .NET parity, fonts, site, GIFs |
+| `tools/` | Publishing build (`build-pkg.mjs`), fonts, site, GIFs |
 | `converter/` | The format converter (`@universal-office/converter`) and its OOXML processors (`docs-processing`, `sheets-processing`, `slides-processing`, internal) |
 | `docs/` | This guide and the publishing step-by-step |
 
@@ -81,12 +80,16 @@ by hand. A generated page is not edited: change the README and run the generator
 
 ## .NET library (NuGet)
 
-`UniversalOffice.Core` and `UniversalOffice.Docx` (0.9.3): read, edit, sanitize and
-apply templates to .docx and generate PDF with the same layout engine as the editor.
-`UniversalOffice.Converter` (0.9.3): the .NET port of the converter.
-`UniversalOffice.Xlsx` and `UniversalOffice.Pptx` are packed, but not
-published yet. Common metadata (version, `PackageProjectUrl`, `RepositoryUrl`) in
-`dotnet/Directory.Build.props`. See `dotnet/README.md`.
+Since 0.10 the NuGet packages are C# facades over the Rust core's native library (`core/dotnet`,
+P/Invoke into `uo-ffi`; the C#-only port of 0.9 in `dotnet/` was removed): `UniversalOffice.Docx`
+(Editing API, .docx/.doc to PDF with the layout engine, Markdown/HTML, .doc to .docx, comparison; it
+carries the native library of every runtime in `runtimes/<rid>/native/`), `UniversalOffice.Xlsx`,
+`UniversalOffice.Pptx` and `UniversalOffice.Converter` (they depend on Docx; the converter reads PDF
+input with PdfPig). `UniversalOffice.Core` has no successor (deprecated on nuget.org). Common metadata
+(version, `PackageProjectUrl`, `RepositoryUrl`) in `core/dotnet/Directory.Build.props`; the tests are
+`dotnet test core/dotnet/<project>.Tests` (each builds `uo-ffi`); the record is
+`core/docs/modules/uo-bindings.md` (".NET on the Rust facades (as built)"); publishing in
+`docs/publishing.md`.
 
 ## Desktop app (Beta)
 

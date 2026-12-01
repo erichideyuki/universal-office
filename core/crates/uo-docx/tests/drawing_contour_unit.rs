@@ -149,7 +149,7 @@ fn shape_styles_table_and_lookups() {
 #[test]
 fn shape_styles_source_unchanged() {
     let crate_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    let repo = uo_testkit::repo_root(env!("CARGO_MANIFEST_DIR"));
+    let Some(repo) = uo_testkit::ts_root("uo-docx shape styles against shape-styles.ts") else { return };
     let text = std::fs::read_to_string(crate_dir.join("src/data/shape_styles.rs")).unwrap();
     let line = text.lines().find_map(|l| l.strip_prefix("// source: ")).unwrap();
     let (path, hash) = line.split_once(" sha256 ").unwrap();

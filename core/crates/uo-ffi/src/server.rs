@@ -187,7 +187,7 @@ impl Converter {
     }
 }
 
-fn doc_error(e: uo_docx::doc::DocError) -> JobError {
+pub(crate) fn doc_error(e: uo_docx::doc::DocError) -> JobError {
     let (c, max) = match &e {
         uo_docx::doc::DocError::Limit { max, .. } => (code::LIMIT_EXCEEDED, *max),
         _ => (code::INVALID_DATA, 0),

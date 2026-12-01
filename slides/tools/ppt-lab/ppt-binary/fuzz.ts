@@ -10,8 +10,8 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
-import { convertPptToPptx, PptFormatError } from '../../../packages/slides-core/src/ppt/index.js';
-import { PptxPackage, readPresentation, readSlide } from '../../../packages/slides-core/src/index.js';
+import { convertPptToPptx, PptFormatError } from '@frozen-ts/slides/packages/slides-core/src/ppt/index.js';
+import { PptxPackage, readPresentation, readSlide } from '@frozen-ts/slides/packages/slides-core/src/index.js';
 
 type Outcome = { kind: 'ok' } | { kind: 'format' } | { kind: 'unexpected'; key: string };
 

@@ -5,6 +5,7 @@
 //  - mdw.json: { família: { "<ppem>": { mdw, def, row } } } fonte Normal ppem 8..32.
 // Uso: node gen-grid-metrics.mjs <rowpx-low.json> <rowpx.json> <mdw.json>
 import { readFileSync, writeFileSync } from 'node:fs';
+import { regeneratedPath } from '../../../tools/lib/frozen-ts.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -58,6 +59,7 @@ export const MDW: Record<string, string> = {
 ${Object.entries(mdws).map(([k, v]) => `  ${JSON.stringify(k)}: '${v}',`).join('\n')}
 };
 `;
-const target = join(here, '..', '..', 'packages', 'sheet-core', 'src', 'excel-metrics-data.ts');
+// sheet-core left the repository (rust-only plan Step 3): the table goes to core/target/regenerated (tools/lib/frozen-ts.mjs)
+const target = regeneratedPath('sheet/packages/sheet-core/src/excel-metrics-data.ts');
 writeFileSync(target, out);
 console.log(`${Object.keys(rows).length} famílias (negrito diferente: ${Object.keys(bold).length}); MDW: ${Object.keys(mdws).length} → ${target}`);

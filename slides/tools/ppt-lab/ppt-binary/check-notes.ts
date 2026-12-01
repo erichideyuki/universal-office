@@ -4,9 +4,9 @@
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/check-notes.ts [deck…]
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { convertPptToPptx } from '../../../packages/slides-core/src/ppt/index.js';
-import { PptxPackage, readPresentation } from '../../../packages/slides-core/src/index.js';
-import { readNotes } from '../../../packages/slides-core/src/export/model.js';
+import { convertPptToPptx } from '@frozen-ts/slides/packages/slides-core/src/ppt/index.js';
+import { PptxPackage, readPresentation } from '@frozen-ts/slides/packages/slides-core/src/index.js';
+import { readNotes } from '@frozen-ts/slides/packages/slides-core/src/export/model.js';
 
 const lab = process.env['LAB_DIR']!;
 const root = join(lab, '..', '..', '..', 'samples');

@@ -4,12 +4,13 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const writeRoot = join(here, '..', '..');
 const require = createRequire(import.meta.url);
 const { resolveFonts } = require(join(writeRoot, '..', 'shared', 'fonts', 'node', 'system-fonts.cjs'));
-const { SfntFont } = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href);
+const { SfntFont } = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
 
 const FONTS = ['Arial', 'Calibri', 'Times New Roman', 'Verdana', 'Segoe UI', 'Aptos', 'Century Gothic', 'Tahoma',
   'Georgia', 'Courier New', 'Calibri Light', 'Cambria', 'Trebuchet MS', 'Open Sans', 'Arial Nova Light', 'Arial Narrow', 'Garamond', 'Lato'];

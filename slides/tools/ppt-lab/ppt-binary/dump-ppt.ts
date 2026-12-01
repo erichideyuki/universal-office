@@ -3,8 +3,8 @@
 //
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/dump-ppt.ts <arq.ppt> [--depth N] [--hex N] [--persist]
 import { readFileSync } from 'node:fs';
-import { readCfb } from '../../../packages/slides-core/src/ppt/cfb.js';
-import { ByteReader, recsIn, isContainer, RT, OA, type Rec } from '../../../packages/slides-core/src/ppt/records.js';
+import { readCfb } from '@frozen-ts/slides/packages/slides-core/src/ppt/cfb.js';
+import { ByteReader, recsIn, isContainer, RT, OA, type Rec } from '@frozen-ts/slides/packages/slides-core/src/ppt/records.js';
 
 const file = process.argv[2];
 if (!file) throw new Error('uso: dump-ppt.ts <arq.ppt>');

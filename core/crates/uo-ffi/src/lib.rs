@@ -21,6 +21,7 @@
 #![cfg(not(target_arch = "wasm32"))]
 
 pub mod compare;
+pub mod docx_text;
 pub mod editing;
 pub mod pipeline;
 pub mod server;

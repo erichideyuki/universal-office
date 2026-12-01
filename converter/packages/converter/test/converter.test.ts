@@ -1,18 +1,47 @@
-import { readFileSync } from 'node:fs';
+// The converter on the Rust core (rust-only plan Step 4): the shell's API over the three export modules, in Node.js.
+// The modules come from UO_CONVERTER_WASM (a folder with uo-docx-export.wasm, uo-sheet-export.wasm, uo-slides-export.wasm; default
+// core/target/pkg-wasm, written by `cargo build -p uo-wasm --no-default-features --features <docx|sheet|slides>-export --target
+// wasm32-unknown-unknown --profile wasm`); the open fonts from the repository (shared/fonts/files, site/assets/fonts).
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import {
+  configureConverter,
   convert,
   createOfficeConverter,
   detectFormat,
+  docxToHtml,
   docxToMarkdown,
+  docxToPdf,
+  DocxExportError,
   pdfToMarkdown,
+  pptxToHtml,
   pptxToMarkdown,
+  pptxToPdf,
+  xlsxToHtml,
   xlsxToMarkdown,
+  xlsxToPdf,
+  type PdfFont,
 } from '../src/index.js';
 
-const fixture = (name: string): Uint8Array =>
-  readFileSync(fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url)));
+const repo = new URL('../../../../', import.meta.url);
+const fixture = (name: string): Uint8Array => new Uint8Array(readFileSync(fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url))));
+const wasmDir = process.env.UO_CONVERTER_WASM ?? fileURLToPath(new URL('core/target/pkg-wasm/', repo));
+const FONT_DIRS = ['shared/fonts/files', 'site/assets/fonts'];
+const FAMILIES: [string, string][] = [['Liberation Sans', 'liberationsans'], ['Liberation Serif', 'liberationserif'], ['Liberation Mono', 'liberationmono'], ['Carlito', 'carlito'], ['Caladea', 'caladea']];
+const VARIANTS: [string, boolean, boolean][] = [['regular', false, false], ['bold', true, false], ['italic', false, true], ['bolditalic', true, true]];
+const fontFile = (file: string): Uint8Array | null => {
+  for (const d of FONT_DIRS) {
+    const u = new URL(`${d}/${file}`, repo);
+    if (existsSync(u)) return new Uint8Array(readFileSync(u));
+  }
+  return null;
+};
+const openFonts: PdfFont[] = FAMILIES.flatMap(([family, stem]) => VARIANTS.flatMap(([v, bold, italic]) => {
+  const bytes = fontFile(`${stem}-${v}.ttf`);
+  return bytes ? [{ bytes, family, bold, italic }] : [];
+}));
+const isPdf = (b: Uint8Array): boolean => new TextDecoder().decode(b.subarray(0, 5)) === '%PDF-';
 
 function simplePdf(): Uint8Array {
   const objects = [
@@ -35,6 +64,11 @@ function simplePdf(): Uint8Array {
   return new TextEncoder().encode(output);
 }
 
+beforeAll(() => {
+  expect(openFonts.length).toBe(20);
+  configureConverter({ wasm: wasmDir, fonts: openFonts });
+});
+
 describe('format detection and OOXML conversion', () => {
   it.each([
     ['synthetic.docx', 'docx'],
@@ -44,16 +78,96 @@ describe('format detection and OOXML conversion', () => {
     expect(detectFormat(fixture(name))).toBe(format);
   });
 
-  it('converts DOCX', () => expect(docxToMarkdown(fixture('synthetic.docx'))).toContain('Documento sintético'));
-  it('converts XLSX', () => expect(xlsxToMarkdown(fixture('showcase.xlsx'))).toContain('##'));
-  it('converts PPTX', () => expect(pptxToMarkdown(fixture('reference.pptx'))).toContain('## Slide 1'));
+  it('rejects what is not PDF or OOXML', () => {
+    expect(() => detectFormat(new TextEncoder().encode('hello'))).toThrow(/Unsupported input/);
+    expect(() => detectFormat(new TextEncoder().encode('PK\u0003\u0004junk'))).toThrow(/Invalid OOXML/);
+  });
+
+  it('converts DOCX', async () => {
+    const md = await docxToMarkdown(fixture('synthetic.docx'));
+    expect(md).toContain('Documento sintético');
+    expect(md).toContain('**negrito**');
+    const html = await docxToHtml(fixture('synthetic.docx'), { title: 'T', images: 'omit' });
+    expect(html).toMatch(/^<!DOCTYPE html>/i);
+    expect(html).toContain('<title>T</title>');
+    const frag = await docxToHtml(fixture('synthetic.docx'), { fullDocument: false });
+    expect(frag).not.toMatch(/<html/);
+  });
+  it('converts XLSX', async () => {
+    expect(await xlsxToMarkdown(fixture('showcase.xlsx'))).toContain('##');
+    expect(await xlsxToHtml(fixture('showcase.xlsx'))).toContain('<table');
+    expect(await xlsxToMarkdown(fixture('showcase.xlsx'), { sheet: 99 }).catch((e) => e.status)).toBe(6);
+  });
+  it('converts PPTX', async () => {
+    expect(await pptxToMarkdown(fixture('reference.pptx'))).toContain('## Slide 1');
+    expect(await pptxToHtml(fixture('reference.pptx'))).toContain('<section');
+  });
 
   it.each(['synthetic.docx', 'showcase.xlsx', 'reference.pptx'])('converts %s to HTML through the registry', async (name) => {
     expect(await convert(fixture(name), { to: 'html' })).toMatch(/^<!doctype html>/i);
   });
+
+  it('reports damaged input with the module status', async () => {
+    const junk = new TextEncoder().encode('PK\u0003\u0004 not a zip');
+    const e = await docxToHtml(junk).catch((x) => x);
+    expect(e).toBeInstanceOf(DocxExportError);
+    expect(e.status).toBe(3);
+  });
 });
 
-describe('PDF conversion', () => {
+describe('PDF output', () => {
+  it.each(['synthetic.docx', 'showcase.xlsx', 'reference.pptx'])('%s → PDF through the registry', async (name) => {
+    const pdf = await convert(fixture(name), { to: 'pdf' });
+    expect(isPdf(pdf)).toBe(true);
+    expect(pdf.length).toBeGreaterThan(1000);
+  }, 30_000);
+
+  it('the docx PDF is the layout PDF (several pages, the fonts of the document families embedded)', async () => {
+    const text = new TextDecoder('latin1').decode(await docxToPdf(fixture('synthetic.docx'), { compress: false }));
+    expect((text.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(0);
+    const names = [...text.matchAll(/\/FontName\s*\/([^\s/>]+)/g)].map((m) => m[1]);
+    expect(names).toContain('LiberationSerif');
+    expect(names).toContain('Carlito');
+  }, 30_000);
+
+  it('the xlsx PDF: Excel pagination by default, the 0.9 grid on request', async () => {
+    const excel = await xlsxToPdf(fixture('showcase.xlsx'));
+    const grid = await xlsxToPdf(fixture('showcase.xlsx'), { pagination: 'converter', marginPt: 18 });
+    expect(isPdf(excel) && isPdf(grid)).toBe(true);
+    expect(Buffer.from(excel).equals(Buffer.from(grid))).toBe(false);
+  }, 30_000);
+
+  it('a call\'s own fonts alone (openFonts: false)', async () => {
+    const carlito = openFonts.filter((f) => f.family === 'Carlito');
+    for (const run of [
+      () => docxToPdf(fixture('synthetic.docx'), { fonts: carlito, openFonts: false }),
+      () => xlsxToPdf(fixture('showcase.xlsx'), { fonts: carlito.map(({ bytes }) => ({ bytes })), openFonts: false }),
+      () => pptxToPdf(fixture('reference.pptx'), { fonts: carlito.slice(0, 1), openFonts: false }),
+    ]) expect(isPdf(await run())).toBe(true);
+  }, 30_000);
+
+  it('the open fonts from a folder, loaded per family on demand', async () => {
+    configureConverter({ fonts: fileURLToPath(new URL('shared/fonts/files/', repo)) });
+    try {
+      expect(isPdf(await docxToPdf(fixture('synthetic.docx')))).toBe(true);
+    } finally {
+      configureConverter({ fonts: openFonts });
+    }
+  }, 30_000);
+
+  it('without any font the PDF is refused with a clear message', async () => {
+    configureConverter({ fonts: false });
+    try {
+      for (const run of [() => docxToPdf(fixture('synthetic.docx')), () => xlsxToPdf(fixture('showcase.xlsx')), () => pptxToPdf(fixture('reference.pptx'))]) {
+        await expect(run()).rejects.toThrow(/no fonts for the PDF|no font/);
+      }
+    } finally {
+      configureConverter({ fonts: openFonts });
+    }
+  });
+});
+
+describe('PDF input (pdfjs-dist)', () => {
   it('extracts headings and body text', async () => {
     const pdf = simplePdf();
     expect(detectFormat(pdf)).toBe('pdf');

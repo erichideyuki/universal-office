@@ -4,8 +4,8 @@
 //
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/show-anim.ts <arq.ppt> <slide#>
 import { readFileSync } from 'node:fs';
-import { readPptDocument } from '../../../packages/slides-core/src/ppt/ppt-reader.js';
-import { recsIn, isContainer, RT, type Rec } from '../../../packages/slides-core/src/ppt/records.js';
+import { readPptDocument } from '@frozen-ts/slides/packages/slides-core/src/ppt/ppt-reader.js';
+import { recsIn, isContainer, RT, type Rec } from '@frozen-ts/slides/packages/slides-core/src/ppt/records.js';
 
 const [file, slideArg] = process.argv.slice(2);
 const d = readPptDocument(new Uint8Array(readFileSync(file!)));

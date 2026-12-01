@@ -1,7 +1,7 @@
 // POC no navegador: o motor .NET (UniversalOffice.Docx) em WebAssembly diagrama o .docx e o
 // pintor de canvas do motor TS (docx-layout/src/canvas.ts) desenha a árvore que veio do C#.
 // Clicar numa página faz o hit-test no C# (geometria das linhas do motor) e mostra o caret.
-import { paintItems, paintPageBackground, SfntFont, type EnginePaintEnv } from '../../../write/packages/docx-layout/src/index.ts';
+import { paintItems, paintPageBackground, SfntFont, type EnginePaintEnv } from '@frozen-ts/write/packages/docx-layout/src/index.ts';
 import { FONT_FILES } from '../fonts.mjs';
 
 type Engine = {

@@ -5,8 +5,8 @@
 //   UO_TS_ROOT=<checkout of main> node core/crates/uo-docx/tools/gen-data.mjs [--check]
 //
 // Deterministic: the same sources give the same bytes (the files carry the SHA-256 of each
-// source, which the Rust test `data_sources_unchanged` compares with the worktree's copy of the
-// sources). `--check` writes nothing and exits 1 when a file would change (the regeneration
+// source, which the Rust test `data_sources_unchanged` compares with the frozen checkout's copy
+// of the sources). `--check` writes nothing and exits 1 when a file would change (the regeneration
 // diff test, opt-in from `cargo test` with UO_TS_PARITY=1).
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';

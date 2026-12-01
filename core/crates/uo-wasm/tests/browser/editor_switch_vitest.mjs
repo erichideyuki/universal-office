@@ -21,15 +21,10 @@ export default {
   resolve: {
     alias: [
       { find: '@universal-office/ui', replacement: `${W}/shared/ui/src/index.ts` },
-      { find: '@universal-office/collation', replacement: `${W}/sheet/packages/calc/src/collation.ts` },
       { find: '@universal-office/spell-sources', replacement: `${W}/shared/spell/src/sources.ts` },
       { find: /^@universal-office\/spell$/, replacement: `${W}/shared/spell/src/index.ts` },
-      { find: /^@universal-office\/docx-core$/, replacement: `${W}/write/packages/docx-core/src/index.ts` },
-      { find: /^@universal-office\/docx-layout$/, replacement: `${W}/write/packages/docx-layout/src/index.ts` },
       { find: /^@universal-office\/fonts$/, replacement: `${W}/shared/fonts/src/index.ts` },
-      { find: /^@universal-office\/drawingml$/, replacement: `${W}/shared/drawingml/src/index.ts` },
       { find: /^@universal-office\/compare$/, replacement: `${W}/write/packages/compare/src/index.ts` },
-      { find: /^@universal-office\/charts$/, replacement: `${W}/shared/charts/src/index.ts` },
       { find: /^@universal-office\/write-engine$/, replacement: `${W}/core/crates/uo-wasm/js/viewer.ts` },
       { find: /^@universal-office\/write-session$/, replacement: `${W}/core/crates/uo-wasm/js/session.mjs` },
       { find: /^@universal-office\/converter$/, replacement: `${R}/converter/packages/converter/dist/index.js` },

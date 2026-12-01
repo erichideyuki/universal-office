@@ -194,7 +194,7 @@ fn b_an_inserted_picture_is_one_inline_entry() {
     // SAFETY: live handle.
     assert_eq!(take(unsafe { uo_session_set_selection(h, 0, 0, 0, 0) }).0, 0);
     // a small committed PNG (the decode job is answered with a synthetic size)
-    let png = std::fs::read(repo().join("dotnet/tests/fixtures/expected/doc/imagens/word/media/image1.png")).unwrap();
+    let png = std::fs::read(repo().join("core/tests/fixtures/dotnet/expected/doc/imagens/word/media/image1.png")).unwrap();
     let insert = w::Command::Picture(w::PictureCmd::Insert(w::PictureCmdInsert {
         data: png.clone(),
         ext: "png".encode_utf16().collect(),

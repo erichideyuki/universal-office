@@ -5,10 +5,11 @@ import { readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FONT_FILES } from './fonts.mjs';
+import { frozenRoot } from '../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 // UO_TS_ROOT: checkout whose TS engine (built dist) is measured — main, the frozen baseline
-const root = process.env.UO_TS_ROOT ? resolve(process.env.UO_TS_ROOT) : resolve(here, '../..');
+const root = frozenRoot('write'); // UO_TS_ROOT, else the frozen checkout (the TS engines left the repository)
 const core = await import(new URL('file:///' + join(root, 'write/packages/docx-core/dist/index.js').replace(/\\/g, '/')).href);
 const eng = await import(new URL('file:///' + join(root, 'write/packages/docx-layout/dist/index.js').replace(/\\/g, '/')).href);
 const catalog = readFileSync(join(root, 'shared/fonts/src/catalog.ts'), 'utf8');

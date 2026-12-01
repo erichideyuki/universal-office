@@ -19,6 +19,7 @@ import { createServer } from 'node:http';
 import { createReadStream, statSync, readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, normalize, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { productAliases } from '../../../tools/build-pkg.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const slidesRoot = join(here, '..', '..');
@@ -53,11 +54,9 @@ await build({
   entryPoints: [join(here, 'harness.ts')],
   bundle: true, format: 'esm', logLevel: 'warning',
   outfile: join(work, 'harness.bundle.js'),
-  alias: {
-    '@universal-office/slides-core': join(slidesRoot, 'packages', 'slides-core', 'src', 'index.ts'),
-    '@universal-office/charts': join(slidesRoot, '..', 'shared', 'charts', 'src', 'index.ts'),
-    '@universal-office/drawingml': join(slidesRoot, '..', 'shared', 'drawingml', 'src', 'index.ts'),
-  },
+  // the viewer is Rust-only since 0.10: the product aliases of tools/build-pkg.mjs (internal packages + the engine's JS side);
+  // its .wasm loads next to the bundle (new URL('uo-slides.wasm', import.meta.url))
+  alias: productAliases(),
 });
 writeFileSync(join(work, 'harness.html'), readFileSync(join(here, 'harness.html'), 'utf8')
   .replace(/url\('\.\/fonts\//g, "url('/tools/ppt-lab/fonts/")

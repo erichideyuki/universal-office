@@ -3,9 +3,9 @@
 //
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/profile.ts <arq.ppt>
 import { readFileSync } from 'node:fs';
-import { readCfb } from '../../../packages/slides-core/src/ppt/cfb.js';
-import { readPptDocument } from '../../../packages/slides-core/src/ppt/ppt-reader.js';
-import { pptToPptxParts } from '../../../packages/slides-core/src/ppt/to-pptx.js';
+import { readCfb } from '@frozen-ts/slides/packages/slides-core/src/ppt/cfb.js';
+import { readPptDocument } from '@frozen-ts/slides/packages/slides-core/src/ppt/ppt-reader.js';
+import { pptToPptxParts } from '@frozen-ts/slides/packages/slides-core/src/ppt/to-pptx.js';
 
 const bytes = new Uint8Array(readFileSync(process.argv[2]!));
 const t = (label: string, fn: () => unknown): unknown => {

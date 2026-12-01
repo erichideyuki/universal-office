@@ -188,7 +188,20 @@ byte-identical to the original build). Sheet: one open in `uo-sheet-editor.wasm`
 `fontsReady()` race (fixed: 7,221/7,221). Harnesses vs the frozen TS at their recorded counts. Gate decisions sheet:
 `core/docs/gate-0.10-decisions.md`. `rust-core.yml` never ran (job-level `runner.temp`): fixed in `0f71b929`.
 
-**Next (not started)**: the SH5 open items above;
+Steps 3–5 (next commit; "as built" notes in `rust-only-plan.md`, records in `uo-bindings.md`):
+- **Step 3**: the TS engines are deleted (docx-core, docx-layout, sheet-core, calc, slides-core, charts, drawingml, the
+  engine parts of fonts). The frozen reference is reached only through `tools/lib/frozen-ts.mjs` (`UO_TS_ROOT`;
+  Write `clickcompliance-docx`, Sheet/Slides `ts-ref-092`) and `uo_testkit::ts_root`; `tools/check-no-ts-engine.mjs`
+  (CI) fails on any import of the deleted trees. Labs: the "ours" side of the TS-engine labs measures the frozen TS
+  (moving them onto Rust is Step 6); product harnesses measure Rust. DrawingML tables frozen in
+  `core/tests/fixtures/drawingml-ts/`.
+- **Step 4** ("Converter on Rust"): `@universal-office/converter` = JS shell over `uo-docx-export.wasm` (new),
+  `uo-sheet-export.wasm`, `uo-slides-export.wasm`; `pdfTo*` keeps pdfjs-dist; per-format functions async.
+- **Step 5** (".NET on the Rust facades"): NuGet `UniversalOffice.Docx/Xlsx/Pptx/Converter` = `core/dotnet` facades
+  with the native library per RID (6); `dotnet/` and `tools/gen-parity-*.mjs` deleted; `UniversalOffice.Core` to be
+  deprecated (text in `docs/publishing.md`); `publish-packages.yml` NuGet job builds natives per RID (never run).
+
+**Next (not started)**: Step 6 (demos, desktop, site, docs, CLAUDE.md, the labs onto Rust); the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.
 

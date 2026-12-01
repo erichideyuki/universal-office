@@ -4,9 +4,10 @@
 //   node cmp-ul-lines.mjs <pasta .out/sonda> <.out/sonda.json> [estilo]
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { DocxPackage, readFullDocument } from '../../packages/docx-core/dist/index.js';
-import { layoutDocument } from '../../packages/docx-layout/dist/index.js';
+const { DocxPackage, readFullDocument } = await frozenImport('write/packages/docx-core/dist/index.js');
+const { layoutDocument } = await frozenImport('write/packages/docx-layout/dist/index.js');
 import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
+import { frozenImport } from '../../../tools/lib/frozen-ts.mjs';
 
 const [dir, wordJson, only] = process.argv.slice(2);
 const provider = await createNodeFontProvider();

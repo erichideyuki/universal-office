@@ -11,13 +11,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { unzipSync, zipSync, strFromU8, strToU8 } from 'fflate';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '.out');
 const require = createRequire(join(here, '..', '..', 'package.json'));
 const { PNG } = require('pngjs');
-const core = await import(pathToFileURL(join(here, '..', '..', 'packages', 'docx-core', 'dist', 'index.js')).href);
-const layout = await import(pathToFileURL(join(here, '..', '..', 'packages', 'docx-layout', 'dist', 'index.js')).href);
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
+const layout = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
 // o editor não emite dist: as predefinições saem do fonte pelo esbuild
 const opsFile = join(out, 'picture-ops.mjs');
 execFileSync(process.execPath, [require.resolve('esbuild/bin/esbuild'), join(here, '..', '..', 'packages', 'editor', 'src', 'picture-ops.ts'), '--bundle', '--format=esm', `--outfile=${opsFile}`, '--external:@universal-office/*', '--log-level=error']);

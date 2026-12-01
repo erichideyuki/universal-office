@@ -60,3 +60,15 @@ pub fn opt_in(name: &str, what: &str) -> bool {
     let _ = writeln!(std::io::stderr().lock(), "SKIPPED: {what}: set {name}=1");
     false
 }
+
+/// The frozen TS checkout (`UO_TS_ROOT`): since the rust-only plan's Step 3 the TS engines are no longer in the repository,
+/// so a test that reads a TS source (a hash, a re-parse of a table) reads it there. `None` when the variable is unset or does
+/// not name a directory, with a `SKIPPED: <what>: set UO_TS_ROOT` line on stderr (as [`opt_in`]).
+pub fn ts_root(what: &str) -> Option<PathBuf> {
+    if let Some(root) = std::env::var_os("UO_TS_ROOT").map(PathBuf::from).filter(|p| p.is_dir()) {
+        return Some(root);
+    }
+    use std::io::Write;
+    let _ = writeln!(std::io::stderr().lock(), "SKIPPED: {what}: set UO_TS_ROOT to the frozen TS checkout");
+    None
+}

@@ -129,6 +129,90 @@ Write: editor/viewer TS bodies → `compare` TS → `docx-layout` → `docx-core
 engine parts of `shared/drawingml` and `shared/fonts` (the resolver, catalog, embedding dialog data and
 `system-fonts.cjs` stay; `shared/ui` and `shared/spell` stay).
 
+### Step 3 as built (2026-12-01)
+
+Deleted with `git rm` (non-test + test lines of every text file):
+
+| Tree | Files | Lines |
+|---|---|---|
+| `write/packages/docx-core` | 120 | 31,173 |
+| `write/packages/docx-layout` | 90 | 21,566 |
+| `sheet/packages/sheet-core` | 72 | 14,070 |
+| `sheet/packages/calc` | 96 | 22,791 |
+| `slides/packages/slides-core` | 88 | 28,137 |
+| `shared/charts` | 18 | 9,979 |
+| `shared/drawingml` (all of it: no shell code imported it) | 20 | 2,247 |
+| `shared/fonts`: `ooxml.ts`, `subset.ts`, `eot.ts`, `embedding.test.ts`; `planFontEmbedding` and its types out of `embedding.ts`, `faceInfo`/`glyphIdsFor`/`hasTrueTypeOutlines` out of `sfnt.ts` | 4 (+2 trimmed) | 746 (+~190) |
+| `tools/check-universal.mjs`, `tools/universal-packages.mjs`, `tools/browser-smoke.mjs` (audits of the TS export packages) | 3 | 371 |
+| editor `shell-pure.test.ts` (shell data against docx-core) | 1 | 102 |
+
+The fonts shell keeps `resolver`, `catalog`, `environment`, `types`, `embedding` (settings, `COMMON_FONTS`, the dialog's types),
+`sfnt` (`isFontFile`, `isEmbeddable`, `standaloneFace`), `node/system-fonts.cjs`, `files/`, `packages/font-files`.
+
+- **The frozen reference, one helper**: `tools/lib/frozen-ts.mjs` (`frozenRoot(app)` = `UO_TS_ROOT`, else
+  `clickcompliance-docx` for Write and `ts-ref-092` for Sheet/Slides; `frozenPath`/`frozenUrl`/`frozenImport`; `frozenAliases`
+  incl. `@frozen-ts/<repository path>` for TS lab scripts; `regeneratedPath` for the lab generators below).
+- **Guard**: `tools/check-no-ts-engine.mjs` (`npm run check:ts-engine`; CI: `ci.yml` js job and `rust-core.yml` lint job) fails
+  when a deleted tree is tracked again or a code file imports the packages or a path into the trees without the frozen
+  mechanism (a path relative to the file itself fails even in a frozen-root file). Named exceptions: the bundle/harness guards
+  that list the trees on purpose. `PENDING`: `desktop/build/gen-licenses.mjs` still copies the deleted
+  `docx-layout/.../hyphen/patterns/THIRD-PARTY-NOTICES.md` (desktop frontier: use `core/crates/uo-fonts/data/hyphen/`).
+- **Rust tests**: `uo_testkit::ts_root(what)` (the `UO_TS_ROOT` directory or a `SKIPPED` line). `uo-docx` `data_tables.rs`
+  and `drawing_contour_unit.rs` check the `// source:` sha256 against the frozen checkout (skipped without it); `uo-opc`
+  `cfb_ts_parity.rs` reads the three `cfb.ts` there. **Frozen as data**: `core/tests/fixtures/drawingml-ts/` (`preset-defs`,
+  `light3d`, `bevel-word`, `patterns`, `adjust`: byte-identical, README with the origin) — `uo-drawingml` `src/tables/tests.rs`
+  re-parses them on every `cargo test` (no skip), and `uo-pptx/js/lib/rust-paint.mjs` takes its default `light`/`patternRows`
+  from them (CI codec and wasm jobs). The Word-measured Date & Time pictures of the editor's `hf-templates.test.ts` (they
+  exercised docx-layout's `formatWordDate`) moved to `uo-docx` `tests/word_unit.rs`
+  (`date_time_dialog_pictures_as_measured_in_word`, 32 pictures pt-BR/en-US).
+- **Workspaces**: root scripts without `install:/build:/test:charts|drawingml`, `check:universal`, `smoke:browser`; `write`,
+  `sheet`, `slides` build only the products; the lockfiles regenerated offline (`npm install --package-lock-only --offline`,
+  stale `extraneous` entries dropped); `fflate` declared where it is used (the editor's `ole-sheet.ts` as a dependency, the three
+  workspaces' tools and tests as a devDependency: it came through docx-core/sheet-core before); editor `tsconfig`/`vitest`
+  without the docx-core/docx-layout/collation paths; `build:demo-sheet` on the Sheet engine glue; viewer demo samples from
+  `core/tests/fixtures/docx/doc` (serve the repository root). `tools/build-pkg.mjs`: `INTERNAL` without the engines, exports
+  `ENGINE`/`INTERNAL`/`productAliases()` for the labs; `ENGINE_MODULES` stays as the bundle guard.
+- **CI**: `ci.yml` and the npm job of `publish-packages.yml` (and `release-desktop.yml`) install without charts/drawingml;
+  `rust-core.yml` `viewer`/`editor` check out and build the frozen references (`ts-main` = d0f45bc5, `ts-ref-092` = b92b60fa)
+  and point every harness's `UO_TS_ROOT` there (they pointed at the checkout itself); the viewer job runs the viewer's own vitest
+  with `UO_WRITE_WASM` (its `engine-switch.test.ts` was gone since C1).
+- **Harnesses (core)**: the in-repo alias tables of `editor_switch_lib/_tsc/_vitest`, `viewer_switch`, `slides_switch`,
+  `slides_edit_switch` lost the deleted packages; `support/slides-guard.mjs` skips a deleted package (as `write-guard.mjs`);
+  `sheet_element_support.mjs` gives the engine aliases only to the frozen bundle; `sheet_open_bench.mjs` takes them from the
+  frozen root (an earlier `--head` element); `uo-opc` `ts_budgets.mjs` and the `experiments/` scripts default to the frozen root.
+- **Labs** (the COM side unchanged; nothing run here — no Office in this step):
+  - *generators that wrote a TS engine source* (`styles-oracle/gen-word-styles`, `table-lab/gen-builtin-styles`,
+    `textbox-lab/gen-shape-styles`, `image-lab/bevel-fit --write`, `excel-lab/gen-glyph-widths`, `gen-grid-metrics`,
+    `slides/tools/gen-preset-defs.py`): write to `core/target/regenerated/<old path>` (outside git); the Rust tables come from
+    those modules through the crates' `tools/gen-*.mjs`. `gen-row-descents` reads the regenerated metrics, else the frozen ones.
+    `hyphen/gen-patterns.mjs` writes the Rust glue's `core/crates/uo-wasm/js/hyphen/<id>.ts` and the notices of
+    `core/crates/uo-fonts/data/hyphen`.
+  - *"ours" = the old TS engine in Node* (layout-oracle `report`/`analyze-vm`, textlayout `ln-diff`, revisions-oracle, notes-lab,
+    nav-lab, refs-lab, textbox/image/home/page/table/doc/sections labs, corpus-lab `run-engine`/`lossless-check`/`node-fonts`,
+    `pdf-smoke`, `debug-fulldoc`, `gen-plugin-sample`, excel-lab `audit-format`, ppt-lab `model-regress`, `sync-os-fonts`,
+    `playback/inspect-timing`, `ppt-binary/*` through `run-ts.mjs` + `@frozen-ts`): retargeted to the frozen checkout — they
+    now measure the FROZEN TS. Their Rust counterparts are the crates' oracle tests (e.g. the 2,742 Word layout documents of
+    `uo-docx-layout`); porting a lab's "ours" side to the native/wasm path is left to Step 6 where wanted.
+  - *harnesses that bundle a product element* (corpus-lab `run-ours`/`edit-check`/`styles-check`, page-lab `ui-shot`, ppt-lab
+    `regress`/`render-deck`/`viewer-check`/`ppt-binary/render-compare`/`playback/capture-ours`): bundle with `productAliases()`
+    (the elements are Rust-only, so they measure Rust); `edit-harness.ts` keeps the frozen docx-core to build inputs and the
+    playback harness the frozen `playbackStateAt`. Serving the engine `.wasm` next to their bundles is Step 6 (not run here).
+- **Converter (with Step 4)**: root `test` runs `test:converter`; `build:converter-wasm` (`tools/build-converter-wasm.mjs`)
+  builds the three export modules into `core/target/pkg-wasm` (CI `ci.yml` runs it before `npm test`); the guard also covers
+  `converter/packages/{docs,sheets,slides}-processing`; the harness alias tables lost them (frozen bundles only);
+  `uo-pptx/js/capture-export.mjs` takes the office-converter checkout from `--converter`/`UO_OFFICE_CONVERTER` (no default).
+- **Verification**: `uo-docx` release all features 981 passed / 0 failed (+ the three changed tests with `UO_TS_ROOT`: sources
+  unchanged, shape styles, the 32 date pictures); `uo-drawingml` (the 5 re-parse tests on the frozen data), `uo-opc` (216, and
+  `cfb_ts_parity` with `UO_TS_PARITY=1`; `other_fixtures` green once the .NET/converter frontiers moved their fixtures),
+  `uo-testkit`; clippy `-D warnings` on the four crates (20 `needless_borrow` of
+  Step 0's `fixtures::path(&root, &rel)` fixed), rustfmt, grep-bans, float-casts, `core/fuzz` check. `build-pkg` of the six
+  products with fresh engine modules: 0 TS engine modules, every chunk resolved. Vitest (main checkout's tools): fonts 18,
+  ui 79, spell 47, compare 9 + guard, editor 156, viewer 25, sheet 48, slides-viewer 1, slides 32; editor/viewer `tsc` clean.
+  `uo-pptx/js/selftest-drawops.mjs` fails 11/12 at HEAD too (its hand-built lists lack the codec's `advances`).
+- **Left**: the committed demo/site bundles and `slides/tools/ppt-lab/harness.bundle.js` still hold old TS code (rebuilt in
+  Step 6, not imports); READMEs, `docs/`, `CLAUDE.md` still describe the packages (Step 6); `desktop/build/gen-licenses.mjs`
+  (PENDING above).
+
 ## Step 4 — converter on Rust
 
 npm: `convert`/`OfficeConverter`/`detectFormat` stay as the JS shell dispatching to wasm modules (docx export entry,
@@ -136,12 +220,34 @@ npm: `convert`/`OfficeConverter`/`detectFormat` stay as the JS shell dispatching
 keep `pdfjs-dist` for the first release. Then delete `docs-`/`sheets-`/`slides-processing` and the converter's TS
 `docx/`, `xlsx/`, `pptx/`, `pdf-writer/`. Output changes (e.g. `docxToPdf` now the full layout PDF) go in the CHANGELOG.
 
+**Done 2026-12-01** (wave D; uo-bindings.md "Converter on Rust (as built)", CHANGELOG 0.10 "Converter"): the JS shell
+(`detect`, registry, `runtime.ts` for the modules and the fonts) over `uo-docx-export.wasm` (new feature `docx-export`: the
+editor's HTML/Markdown exporters and the viewer's layout PDF with fonts as bytes, 4.29 MB / 1.54 MB gzip, no session),
+`uo-sheet-export.wasm` and `uo-slides-export.wasm`; `pdfTo*` on `pdfjs-dist`. The three processing packages and the TS `docx/`,
+`xlsx/`, `pptx/`, `pdf-writer/` deleted (their test fixtures moved to `core/tests/fixtures/converter-{docs,sheets,slides}`, keys
+unchanged). Parity through the shell's public functions: HTML/Markdown byte-exact with the exporters' references (docx 13,765,
+xlsx 834, pptx 4,188 outputs; the wasm module also replays the 279 synthetic D5a packages and 57 PDFs = native); against 0.9 as
+shipped the differences are the declared classes. `build:pkg converter`: 0 TS engine modules, the three modules in `chunks/`
+with their notices; Node and Chromium smoke 9/9 each on the published folder.
+
 ## Step 5 — .NET
 
 Facades take the NuGet ids (Docx gains `.doc` conversion and Markdown/HTML; Pptx gains Markdown/HTML;
 `UniversalOffice.Converter` facade with PdfPig for PDF input in the first release); native-pack CI (G14) and
 `publish-packages.yml` switched to `core/dotnet`; `UniversalOffice.Core` deprecated; delete `dotnet/` and
 `tools/gen-parity-*.mjs`.
+
+- **Done 2026-12-01** (after wave C1, uo-bindings.md ".NET on the Rust facades (as built)"): `uo-ffi` exports `.doc` → `.docx` and
+  docx/`.doc` → Markdown/HTML (`src/docx_text.rs`; 22 conversions + 110 exports = the library and pinned digests,
+  `tests/parity/docx-text-native.tsv`); `UniversalOffice.Docx` gains `DocBinary` and `DocxExport`/`FromDocx` (0.9 names
+  kept); Pptx already had Markdown/HTML (P4); new `core/dotnet/UniversalOffice.Converter` (the 0.9 registry over the facades,
+  PdfPig for PDF input). The four packable projects take the NuGet ids with metadata and the npm version from
+  `core/dotnet/Directory.Build.props` (README per package, exact inter-package versions); the native library ships in Docx for
+  six RIDs (`nuget-native` matrix in `publish-packages.yml`, `-p:UoRequireRids`); `UniversalOffice.Core` gets no 0.10 (its
+  deprecation text is in `docs/publishing.md`). `dotnet/`, `tools/gen-parity-*.mjs`, `tools/bench-export-pdf.mjs`,
+  `tools/docx-pdf-ref.mjs` and `write/tools/doc-lab/parity-net.mjs` deleted; the 14 inputs Rust captures key moved to
+  `core/tests/fixtures/dotnet` (one more row of the moved-fixtures table). `ci.yml` runs the facades' tests; the API shape
+  stays as built, pending N1.
 
 ## Step 6 — infrastructure
 

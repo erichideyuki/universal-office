@@ -7,12 +7,13 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(join(here, '..', '..', 'package.json'));
 const { PNG } = require('pngjs');
-const dml = await import(pathToFileURL(join(here, '..', '..', '..', 'shared', 'drawingml', 'dist', 'index.js')).href);
-const core = await import(pathToFileURL(join(here, '..', '..', 'packages', 'docx-core', 'dist', 'index.js')).href);
+const dml = await import(frozenUrl('shared/drawingml/dist/index.js'));
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
 
 for (const name of process.argv.slice(2)) {
   const jf = join(here, '.out', 'fx', `${name}.json`);

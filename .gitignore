@@ -2,9 +2,6 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# Bundles browser gerados pelo check:universal / browser-smoke
-tools/dist-universal/
-
 # Specs de desenvolvimento — não versionadas
 .specs/
 

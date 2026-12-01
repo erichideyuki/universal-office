@@ -1,7 +1,8 @@
 // Sonda: uma tabela 1×1 por estilo de borda (as 4 bordas iguais) → o Word
 // exporta o PDF e border-probe.py lê como cada estilo é desenhado.
 import { writeFileSync } from 'node:fs';
-import { DocxPackage, writeDocument, tableOps as T } from '../../packages/docx-core/dist/index.js';
+import { frozenImport } from '../../../tools/lib/frozen-ts.mjs';
+const { DocxPackage, writeDocument, tableOps: T } = await frozenImport('write/packages/docx-core/dist/index.js');
 export const STYLES = ['single', 'thick', 'double', 'dotted', 'dashed', 'dotDash', 'dotDotDash', 'triple', 'thinThickSmallGap', 'thickThinSmallGap',
   'thinThickThinSmallGap', 'thinThickMediumGap', 'thickThinMediumGap', 'thinThickThinMediumGap', 'thinThickLargeGap', 'thickThinLargeGap',
   'thinThickThinLargeGap', 'wave', 'doubleWave', 'dashSmallGap', 'dashDotStroked', 'threeDEmboss', 'threeDEngrave', 'outset', 'inset'];

@@ -3,7 +3,8 @@
 // padrões; o Word exporta o PDF e shading-probe.py mede como cada um sai.
 //   node tools/table-lab/gen-shading-probe.mjs <pasta>
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { DocxPackage, writeDocument, tableOps as T } from '../../packages/docx-core/dist/index.js';
+import { frozenImport } from '../../../tools/lib/frozen-ts.mjs';
+const { DocxPackage, writeDocument, tableOps: T } = await frozenImport('write/packages/docx-core/dist/index.js');
 
 export const PATTERNS = ['clear', 'solid', 'horzStripe', 'vertStripe', 'reverseDiagStripe', 'diagStripe', 'horzCross', 'diagCross',
   'thinHorzStripe', 'thinVertStripe', 'thinReverseDiagStripe', 'thinDiagStripe', 'thinHorzCross', 'thinDiagCross',
