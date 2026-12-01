@@ -1837,13 +1837,13 @@ tr.uwd-row--format { background: var(--uwd-minor-bg); }
  *     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  *     SOFTWARE.
  */
-/*! @license MIT AND SCOWL — English hyphenation data of the Rust layout (UniversalOffice): Liang patterns generated from the
+/*! @license MIT — English hyphenation data of the Rust layout (UniversalOffice): Liang patterns generated from the
  * break points Microsoft Word uses, measured on 204497 words of public word lists (en-US SCOWL forms (shared/spell/src/dicts/en-US.ts) and the Moby Hyphenator II word list (public domain, Project Gutenberg #3204)).
  * Notices: core/crates/uo-fonts/data/hyphen/THIRD-PARTY-NOTICES.md. */
-/*! @license LGPL-3.0-only OR MPL-1.1 — Portuguese (Brazil) hyphenation data of the Rust layout (UniversalOffice): Liang patterns generated from the
+/*! @license MIT — Portuguese (Brazil) hyphenation data of the Rust layout (UniversalOffice): Liang patterns generated from the
  * break points Microsoft Word uses, measured on 410423 words of public word lists (pt-BR VERO forms (shared/spell/src/dicts/pt-BR.ts)).
  * Notices: core/crates/uo-fonts/data/hyphen/THIRD-PARTY-NOTICES.md. */
-/*! @license GPL-3.0-or-later OR LGPL-3.0-or-later OR MPL-1.1 — Spanish hyphenation data of the Rust layout (UniversalOffice): Liang patterns generated from the
+/*! @license MIT — Spanish hyphenation data of the Rust layout (UniversalOffice): Liang patterns generated from the
  * break points Microsoft Word uses, measured on 178120 words of public word lists (es RLA-ES forms (shared/spell/src/dicts/es.ts)).
  * Notices: core/crates/uo-fonts/data/hyphen/THIRD-PARTY-NOTICES.md. */
 /*! Bundled license information:

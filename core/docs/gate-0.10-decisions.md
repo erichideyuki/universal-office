@@ -36,16 +36,26 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   ocorrência (S7, mesmo resultado). No corpus de paridade (2.802 documentos) só o documento de teste das falhas muda. No app
   desktop, links http/https/mailto do Write passam a abrir no navegador, como no Word (antes eram bloqueados); no editor,
   `HTTPS://` também abre. **Ficam com você:** (1) no desktop, outros esquemas (`file:`, protocolos registrados): o Word abre
-  depois de pedir confirmação; nós não abrimos — recomendo manter fechado (é o caminho de ataques como o `ms-msdt:`);
-  (2) UTF-8 inválido: o Word recusa, nós mostramos com `�` — recomendo recusar só na API .NET; (3) S7: limite de trabalho por
+  depois de pedir confirmação; nós não abrimos — recomendo manter fechado (é o caminho de ataques como o `ms-msdt:`) → **resposta 01/12: igual ao Word** (confirmação e abre);
+  (2) UTF-8 inválido: o Word recusa, nós mostramos com `�` — recomendo recusar só na API .NET → **resposta 01/12:** recusar
+  na API .NET com opção de desligar a recusa e um método `Try…` que devolve `false` em vez de lançar, embasado no que outras
+  bibliotecas fazem; nos componentes pode abrir, se abrir não for risco, mostrando um aviso de recuperação como o do Word; (3) S7: limite de trabalho por
   chamada para modelos vindos de usuários; (4) S2: lista fechada de tipos de relacionamento do pacote (o Word guarda tipos
-  desconhecidos; hoje seguimos o Word).
+  desconhecidos; hoje seguimos o Word). → **(3) e (4), 01/12:** o mantenedor pediu recomendações elaboradas, com o que outras
+  bibliotecas fazem, antes de decidir.
 - **W3:** fazer a recriação do módulo, se for barato. — **feito em 01/12** (era barato): sem nenhum visualizador com documento
   aberto, o módulo é descartado e recriado no próximo uso (o módulo compilado fica em cache). Medido no Chromium: depois de
   fechar o documento de 500 páginas o processo da aba fica em 181 MiB, contra 367 MiB mantendo o módulo; a próxima abertura
   leva +29 ms (35 ms contra 6 ms até o 1º layout). Um editor na página mantém o módulo.
 - **W5:** o PDF tem que poder ser cancelado; a API do cancelamento será validada com o mantenedor antes de implementar.
-- **W6:** pergunta sobre o custo em tokens antes de decidir.
+  — **API aprovada em 01/12**, no padrão da plataforma (DOM/WHATWG, MDN): `exportPdf({ signal, monitor })` →
+  `Promise<Uint8Array>`; cancelar rejeita com `signal.reason` (AbortError por padrão, TimeoutError com
+  `AbortSignal.timeout`); sinal já cancelado na entrada é recusado na hora; progresso pelo `monitor(m)`, um EventTarget
+  que dispara `progress` (`ProgressEvent`, loaded = páginas prontas, total = páginas), como `Summarizer.create`; gerado num
+  Web Worker; o mesmo em `print`, `downloadPdf`, `exportPdf` do visualizador (passa a ser assíncrono) e `docxToPdf` do
+  conversor; a barra mostra progresso com Cancelar depois de ~0,5 s. Documento com efeitos pesados: **medir e acelerar**
+  (por que somos 5–8× mais lentos que o Word), sem limite que mude o desenho.
+- **W6:** anotado para depois — o fuzz do editor não impede a 0.10 (01/12).
 - **W7:** investigar.
 - **W8:** manter como está.
 - **W10:** aceitar; anotar para comparar com o Word no futuro.
@@ -53,7 +63,7 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   — **feito em 01/12**: 14 mensagens do Rust (conversor `.ppt`, leitor do Slides, sessão do Sheet) e 21 do JS (app desktop,
   componentes, `shared/fonts`, `shared/ui`) passaram para o inglês; C# e conversor já estavam. Ficaram 7 da revisão
   ortográfica (`shared/spell`, área do port da 0.9.4 em andamento).
-- **W14:** quantidade de linhas 100% igual ao Word, sempre: comparação focada em hifenização com o Word, incluindo outros idiomas; usar biblioteca que atenda, senão construir a partir do comportamento observado. (O mantenedor lembra de já termos estado bem mais próximos.)
+- **W14:** (01/12, 2ª rodada: dados de hifenização gerados = **MIT**, medições versionadas.) Quantidade de linhas 100% igual ao Word, sempre: comparação focada em hifenização com o Word, incluindo outros idiomas; usar biblioteca que atenda, senão construir a partir do comportamento observado. (O mantenedor lembra de já termos estado bem mais próximos.)
   — **feito em 01/12** (`uo-docx-layout.md` "Hyphenation equal to Word (as built)"). Não houve regressão: os padrões do Rust
   são os do TS, byte a byte; os números "mais próximos" da época mediam outra coisa (palavras com os mesmos pontos, numa
   amostra de palavras curtas). Nenhuma biblioteca chega no Word (hyph-utf8, os padrões do TeX/LibreOffice, os do WordCraft):
@@ -65,10 +75,9 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   6.000; em texto gerado com palavras que NÃO foram medidas, 285 → 288 de 288 (pt), 274 → 288 (en), 284 → 287 (es). Ainda
   diferem: palavras nunca medidas (os padrões acertam 94–99 % delas) e quatro casos-limite registrados nos testes. Outros
   idiomas (francês, alemão, italiano, holandês, português de Portugal) não têm as ferramentas de revisão do Office instaladas
-  aqui; medir exigiria baixar os pacotes de idioma da Microsoft (precisa do seu aval). **Para confirmar:** (1) as medições
-  (~2,7 MB, só palavras de listas públicas) ficam versionadas em `core/tools/hyphen/word-points/`; (2) a licença dos dados
-  gerados: rotulei cada um com a da lista de palavras de origem (pt: LGPL-3.0 ou MPL-1.1, como o VERO; es: GPL/LGPL/MPL, como
-  o RLA-ES; en: MIT + licença SCOWL), que é a leitura conservadora; o gerador é MIT.
+  aqui; medir exigiria baixar os pacotes de idioma da Microsoft (precisa do seu aval). **Decidido:** as medições (~2,7 MB, só palavras de listas
+  públicas) ficam versionadas em `core/tools/hyphen/word-points/`; dados e padrões são MIT (as listas de palavras são
+  creditadas nos avisos).
 - **P1:** decidir pelo comportamento do PowerPoint (medir). — **feito em 01/12** (`uo-pptx.md` "P1"): o PowerPoint guarda 20
   passos de desfazer por padrão, configurável de 3 a 150 ("Número máximo de ações desfeitas", valor `Number of Undos` no
   registro), sem teto de memória documentado, e desfazer continua valendo depois de salvar. O editor agora segue isso: 20 passos
