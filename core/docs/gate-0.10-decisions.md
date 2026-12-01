@@ -7,6 +7,26 @@ Estado em 2026-12-01, branch `rust-core` (HEAD `bb665f16`, todo o plano só-Rust
 recomendo. "Hoje" é como o código está agora: se você concorda com o "hoje", responda "aprovo" e nada muda. As escolhas
 puramente internas, que não mudam nada para quem usa o produto, estão juntas no fim, num bloco "só confirmar".
 
+## Respostas do mantenedor (2026-12-01)
+
+- **X1:** trazer a 0.9.4 agora (juntar a main e refazer no Rust o que faltar).
+- **N1:** pacote `UniversalOffice.Native` separado; publicar os quatro (Docx, Xlsx, Pptx, Converter).
+- **G14:** incluir Linux musl x64; manter macOS Intel.
+- **SEC1:** sem 0.9.x corrigida.
+- **SEC2:** o .NET segue o que outras bibliotecas fazem (pesquisar e comparar); o web component idem; no Electron, igual ao Word (medir).
+- **W3:** fazer a recriação do módulo, se for barato.
+- **W5:** o PDF tem que poder ser cancelado; a API do cancelamento será validada com o mantenedor antes de implementar.
+- **W6:** pergunta sobre o custo em tokens antes de decidir.
+- **W7:** investigar.
+- **W8:** manter como está.
+- **W10:** aceitar; anotar para comparar com o Word no futuro.
+- **W12:** toda mensagem para o programador (exceções, avisos) em inglês; se houver em pt-BR, acrescentar a localização en-US.
+- **W14:** quantidade de linhas 100% igual ao Word, sempre: comparação focada em hifenização com o Word, incluindo outros idiomas; usar biblioteca que atenda, senão construir a partir do comportamento observado. (O mantenedor lembra de já termos estado bem mais próximos.)
+- **P1:** decidir pelo comportamento do PowerPoint (medir).
+- **P10:** seguir o PowerPoint (Calibri se instalada, senão Carlito).
+- **S1:** depois da 0.10; anotado.
+- **S2:** aceitar os 3,7 %.
+
 ## Ações só suas
 
 - [ ] **Push do `rust-core`**: o `origin/rust-core` está em `a0dcced7` (24/11); o local está em `bb665f16` (01/12), com todo o plano só-Rust commitado.
