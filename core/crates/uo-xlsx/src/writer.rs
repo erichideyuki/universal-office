@@ -300,8 +300,12 @@ impl XlsxWriter {
             }
             let link = match c.link {
                 None => None,
-                Some(Link::Url(u)) if link_allowed(u) && sheet.links.len() < MAX_LINKS_PER_SHEET => Some(LinkTarget::External(u.to_owned())),
-                Some(Link::Location(l)) if l.encode_utf16().count() <= MAX_LINK_LEN && !l.is_empty() && sheet.links.len() < MAX_LINKS_PER_SHEET => {
+                Some(Link::Url(u)) if link_allowed(u) && sheet.links.len() < MAX_LINKS_PER_SHEET => {
+                    Some(LinkTarget::External(u.to_owned()))
+                }
+                Some(Link::Location(l))
+                    if l.encode_utf16().count() <= MAX_LINK_LEN && !l.is_empty() && sheet.links.len() < MAX_LINKS_PER_SHEET =>
+                {
                     Some(LinkTarget::Location(l.to_owned()))
                 }
                 Some(_) => {
@@ -348,7 +352,11 @@ impl XlsxWriter {
                         o.push_str("</v></c>");
                     }
                     None => {
-                        o.push_str(if needs_preserve(t) { " t=\"inlineStr\"><is><t xml:space=\"preserve\">" } else { " t=\"inlineStr\"><is><t>" });
+                        o.push_str(if needs_preserve(t) {
+                            " t=\"inlineStr\"><is><t xml:space=\"preserve\">"
+                        } else {
+                            " t=\"inlineStr\"><is><t>"
+                        });
                         push_xstring(o, t);
                         o.push_str("</t></is></c>");
                     }
@@ -525,7 +533,10 @@ impl XlsxWriter {
         z.add("xl/workbook.xml", parts::workbook_xml(&self.sheets).as_bytes())?;
         z.add("xl/_rels/workbook.xml.rels", parts::workbook_rels(self.sheets.len(), sst).as_bytes())?;
         let o = &self.opts;
-        z.add("docProps/core.xml", parts::core_xml(o.title.as_deref(), o.creator.as_deref(), o.language.as_deref(), o.created.as_deref()).as_bytes())?;
+        z.add(
+            "docProps/core.xml",
+            parts::core_xml(o.title.as_deref(), o.creator.as_deref(), o.language.as_deref(), o.created.as_deref()).as_bytes(),
+        )?;
         z.add("docProps/app.xml", parts::app_xml(&o.application).as_bytes())?;
         z.add("_rels/.rels", parts::ROOT_RELS.as_bytes())?;
         z.add("[Content_Types].xml", parts::content_types(self.sheets.len(), sst).as_bytes())?;

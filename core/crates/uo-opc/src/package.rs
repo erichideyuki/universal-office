@@ -789,7 +789,11 @@ enum Planned<'a> {
     /// written by the host ([`HostEntries`])
     Host,
     Raw(RawEntry<'a>),
-    Deflated { range: std::ops::Range<usize>, crc32: u32, size: u64 },
+    Deflated {
+        range: std::ops::Range<usize>,
+        crc32: u32,
+        size: u64,
+    },
 }
 
 /// Which entries have a compressed range that overlaps another entry's (empty ranges never do):
