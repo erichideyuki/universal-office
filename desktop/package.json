@@ -57,7 +57,9 @@
           "index.html",
           "bundle.js",
           "sheet-bundle.js",
-          "chunks/*.js"
+          "*.wasm",
+          "chunks/*.js",
+          "chunks/*.wasm"
         ]
       },
       {
@@ -65,7 +67,10 @@
         "to": "packages/sheet/demo",
         "filter": [
           "index.html",
-          "bundle.js"
+          "bundle.js",
+          "*.wasm",
+          "chunks/*.js",
+          "chunks/*.wasm"
         ]
       },
       {
@@ -74,7 +79,9 @@
         "filter": [
           "index.html",
           "bundle.js",
-          "chunks/*.js"
+          "*.wasm",
+          "chunks/*.js",
+          "chunks/*.wasm"
         ]
       },
       {

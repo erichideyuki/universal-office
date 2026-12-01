@@ -89,20 +89,22 @@
         directly in the browser. Unlike editors based on <code>contenteditable</code>, it
         paints the document to a <strong>canvas</strong> using a custom layout engine (line
         breaking, justification, pagination, and tables using real font metrics) — the result
-        is the same pagination and the same line breaks as the reference application.
+        is the same pagination and the same line breaks as the reference application. The engine
+        is written in Rust and runs as <strong>WebAssembly</strong>; the element is the shell around it.
       </p>
       <p>
         All the code ships in a single package, <code>@universal-office/write</code> (its only
         dependency is <code>@universal-office/font-files</code>, the open fonts), which internally
-        is organized into modules:
+        is organized into modules (the first three run inside the engine module,
+        <code>chunks/uo-write-editor.wasm</code>):
       </p>
       <table>
         <thead><tr><th>Module</th><th>Role</th></tr></thead>
         <tbody>
           <tr><td>Document core</td><td>Document model + OOXML parse/serialize. Lossless round-trip: parts not yet modeled are preserved byte for byte.</td></tr>
-          <tr><td>Layout engine</td><td>Absolute-position tree (pages → lines → glyph runs).</td></tr>
-          <tr><td>Editor (<code>&lt;universal-write&gt;</code>)</td><td>The web component: its own caret, selection, IME, and clipboard.</td></tr>
+          <tr><td>Layout engine</td><td>Pages, lines and glyph runs measured as Word does, painted as a display list.</td></tr>
           <tr><td>Exporters</td><td>HTML, Markdown, PDF, XPS, and ODT.</td></tr>
+          <tr><td>Editor (<code>&lt;universal-write&gt;</code>)</td><td>The web component: its own caret, selection, IME, clipboard, bars and plugins.</td></tr>
         </tbody>
       </table>
 
@@ -151,7 +153,6 @@
           <tr><td><code>spellcheck-url</code></td><td>Folder with the spell checking packages, one subfolder each: <code>spellcheck/index.js</code> and <code>dictionary-&lt;language&gt;/index.js</code>. <code>spellcheck-languages</code> lists the dictionaries present (default: all published &mdash; <code>pt-BR</code>, <code>en-US</code>, <code>es</code>).</td></tr>
           <tr><td><code>spellcheck-default-lang</code></td><td>Language of text whose language the document doesn't say (no <code>w:lang</code> on the run, its styles or the document defaults), e.g. the host app's UI language. A new document (<code>newDocument()</code>) is also created in it. Default: <code>pt-BR</code>. Also the <code>spellcheckDefaultLang</code> property.</td></tr>
           <tr><td><code>lang</code></td><td>UI language of the bars and popups: <code>en</code>, <code>pt</code> or <code>es</code> (any region: <code>es-MX</code>, <code>es-419</code>&hellip; &rarr; Spanish). Without it: the first of Spanish/Portuguese/English the browser prefers, otherwise English.</td></tr>
-          <tr><td><code>layout</code></td><td><code>legacy</code> uses the previous canvas layout instead of the Word-fidelity engine (the editor also falls back to it on its own if the engine fails on a document).</td></tr>
           <tr><td><code>manual-init</code></td><td>If present, the component does not initialize on its own — it waits for a call to <code>initialize()</code>. Use this to run fully offline, with no backend.</td></tr>
         </tbody>
       </table>
@@ -159,6 +160,35 @@
         The element sizes itself to its container: give it a size via CSS
         (for example <code>universal-write { flex: 1; }</code> in a column layout).
       </p>
+
+      <h2 id="engine">The engine (WebAssembly)</h2>
+      <p>
+        Since 0.10 the element runs on the Rust engine only: the document model, editing, undo, layout,
+        painting and the exports come from <code>chunks/uo-write-editor.wasm</code> (about 3.4&nbsp;MB gzip),
+        fetched when the element initializes (a <code>.doc</code> also loads <code>chunks/uo-doc.wasm</code>,
+        File&nbsp;&rsaquo; Compare <code>chunks/uo-compare.wasm</code>). Bundlers that understand
+        <code>new URL(&hellip;, import.meta.url)</code> copy them; otherwise serve <code>chunks/*.wasm</code> next to the
+        package's code with <code>Content-Type: application/wasm</code>, or call
+        <code>UniversalWriteElement.configureEngine({ wasm })</code> (static, before the first element initializes)
+        with bytes, a URL or a <code>Response</code>. There is no JavaScript engine and no <code>engine</code> or
+        <code>layout</code> attribute any more.
+      </p>
+      <ul>
+        <li><strong>Ready.</strong> <code>await editor.whenReady()</code> resolves when the engine is ready and the first
+          document is open (the moment <code>uw-ready</code> fires); <code>editor.ready</code> says whether it is. A load
+          asked for before that (<code>load</code>, <code>loadDocx</code>, <code>loadOdt</code>, <code>newDocument</code>) is
+          queued; any other method of the document API called before it throws.</li>
+        <li><strong>Without WebAssembly</strong> (or when the module cannot be loaded) the element shows a message where the
+          pages would be and fires <code>uw-engine-error</code> (<code>{ reason: 'no-webassembly' | 'load', error }</code>);
+          <code>whenReady()</code> and <code>initialize()</code> reject with an <code>EngineStartError</code>.</li>
+        <li><strong>One module per page.</strong> The editor's module also serves a <code>&lt;universal-document-viewer&gt;</code>
+          of the same package loaded after it; a viewer that loaded its own module first makes the editor fail, so
+          initialize the editor first.</li>
+        <li><strong>Content Security Policy.</strong> A strict policy must allow compiling WebAssembly:
+          <code>script-src 'self' 'wasm-unsafe-eval'</code> (Safari&nbsp;15 needs <code>'unsafe-eval'</code>), and
+          <code>connect-src</code> must allow the module's URL. See the
+          <a href="../document-viewer/index.html#content-security-policy">viewer's CSP section</a>.</li>
+      </ul>
 
       <h2 id="load">Load documents</h2>
       <p>

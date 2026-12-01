@@ -6,7 +6,14 @@
  *     as fontes proprietárias que o `npm run fonts:sync` copia para
  *     site/assets/fonts (Aptos, Calibri; no .gitignore) nunca podem ser publicadas;
  *   - as substitutas ABERTAS de shared/fonts/files (Carlito, Caladea, Liberation
- *     Serif/Mono e as licenças), que o fonts:sync também copia para lá fora do git.
+ *     Serif/Mono e as licenças), que o fonts:sync também copia para lá fora do git;
+ *   - the Rust engine modules (.wasm) next to the live bundles (site/assets/*.js, versioned):
+ *     build outputs outside git, read from core/target/pkg-wasm (or each one's variable,
+ *     UO_WRITE_EDITOR_WASM…; tools/lib/engine-wasm.mjs). The list comes from
+ *     site/assets/engine-modules.json (written by the build:site-live scripts) with the digest
+ *     of each module's export names when the bundle was built: a missing module or one with
+ *     different exports FAILS (the bundle's JS would call an ABI the module lacks) — rebuild
+ *     the bundles (site/assets/README.md).
  *
  * O site é publicado na RAIZ do domínio (o live.html importa
  * /assets/universal-office.js). O deploy é o .github/workflows/pages.yml.
@@ -14,9 +21,10 @@
  * Uso: node tools/site/build-dist.mjs
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE_MANIFEST, checkModule, exportsDigest, moduleSource } from '../lib/engine-wasm.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'dist', 'site');
@@ -32,6 +40,26 @@ for (const f of readdirSync(OPEN_FONTS).filter((n) => /\.ttf$|^LICENSE-/.test(n)
   copies.push([path.join(OPEN_FONTS, f), path.join(OUT, 'assets', 'fonts', f)]);
 }
 
+// the engine modules next to the live bundles (rust-only plan Step 6a)
+if (!existsSync(SITE_MANIFEST)) throw new Error(`build-dist: ${path.relative(ROOT, SITE_MANIFEST)} is missing (written by the build:site-live scripts)`);
+const wanted = new Map();
+for (const [bundle, modules] of Object.entries(JSON.parse(readFileSync(SITE_MANIFEST, 'utf8')))) {
+  for (const [name, digest] of Object.entries(modules)) {
+    const seen = wanted.get(name);
+    if (seen && seen.digest !== digest) throw new Error(`build-dist: ${name}: ${seen.bundle} and ${bundle} were built with different modules (rebuild the bundles)`);
+    wanted.set(name, { digest, bundle });
+  }
+}
+const engineErrors = [];
+for (const [name, { digest, bundle }] of wanted) {
+  const from = moduleSource(name);
+  if (!existsSync(from)) { engineErrors.push(`${name} (for ${bundle}) is missing: ${path.relative(ROOT, from)}`); continue; }
+  const have = exportsDigest(checkModule(name, from));
+  if (have !== digest) { engineErrors.push(`${name}: its exports changed since ${bundle} was built (${have} ≠ ${digest}): rebuild the bundle (site/assets/README.md)`); continue; }
+  copies.push([from, path.join(OUT, 'assets', name)]);
+}
+if (engineErrors.length) throw new Error(`build-dist: engine modules:\n  ${engineErrors.join('\n  ')}`);
+
 let bytes = 0;
 for (const [from, to] of copies) {
   mkdirSync(path.dirname(to), { recursive: true });
@@ -43,4 +71,4 @@ const fonts = readdirSync(path.join(OUT, 'assets', 'fonts'));
 const leaked = fonts.filter((f) => /\.(ttf|otf|woff2?)$/i.test(f) && PROPRIETARY.test(f));
 if (leaked.length) throw new Error(`build-dist: fonte proprietária no site: ${leaked.join(', ')}`);
 
-console.log(`build-dist: ${copies.length} arquivo(s), ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(ROOT, OUT)}`);
+console.log(`build-dist: ${copies.length} arquivo(s) (${wanted.size} engine module(s)), ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(ROOT, OUT)}`);

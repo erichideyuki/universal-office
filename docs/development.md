@@ -19,36 +19,98 @@ packages, publishing): `CLAUDE.md`. History: `CHANGELOG.md`. npm and
 NuGet publishing: `docs/publishing.md`. Untrusted documents (threat model, antivirus,
 open findings): `docs/security.md`.
 
+Since 0.10 the **Rust core** (`core/`) is the only engine of every product: the web
+components, the desktop app and `@universal-office/converter` run it as WebAssembly, the
+NuGet packages as a native library. The TypeScript engines of 0.9 (docx-core,
+docx-layout, sheet-core, calc, slides-core, charts, drawingml), the converter's
+processing packages and the C#-only port in `dotnet/` were removed
+(`core/docs/rust-only-plan.md`). The packages in `write/`, `sheet/` and `slides/` are
+the shells around the engine: input, bars, plugins, scrolling, the canvas painter of the
+engine's display list.
+
 ## Structure
 
 | Folder | Contents |
 |---|---|
-| `write/` | Write: `docx-core`, `docx-layout` (layout engine), `editor`, `viewer`, `compare`, Word labs (`tools/`) — `write/ARCHITECTURE.md` |
-| `sheet/` | Sheet: `sheet-core`, `calc`, `sheet` — `sheet/ARCHITECTURE.md` |
-| `slides/` | Slides: `slides-core`, `slides`, `viewer` (`@universal-office/slides-viewer`) — `slides/ARCHITECTURE.md` |
-| `shared/` | Common engines: `fonts`, `charts`, `drawingml`, `ui`, `spell` (and the data packages `font-files`, `spellcheck`, `dictionary-*`) |
+| `core/` | The Rust core: crates, the WebAssembly modules (`uo-wasm`), the C ABI (`uo-ffi`), the .NET facades (`core/dotnet`), fixtures, fuzzing, the port records — `core/README.md` |
+| `write/` | Write: `editor` (`<universal-write>`), `viewer` (`<universal-document-viewer>`), `compare` (`<universal-write-diff>`), Word labs (`tools/`) — `write/ARCHITECTURE.md` |
+| `sheet/` | Sheet: `sheet` (`<universal-sheet>`), Excel labs (`tools/excel-lab`) — `sheet/ARCHITECTURE.md` |
+| `slides/` | Slides: `slides` (`<universal-slides>`), `viewer` (`<universal-slides-viewer>`), PowerPoint labs (`tools/ppt-lab`) — `slides/ARCHITECTURE.md` |
+| `shared/` | Shared shell code: `fonts` (the font resolver, catalog and `node/system-fonts.cjs`; the open fonts in `files/`), `ui` (bars, menus, dialogs, i18n, light/dark), `spell` (Hunspell); the data packages `font-files`, `spellcheck`, `dictionary-*` |
+| `converter/` | `@universal-office/converter`: a JS shell over the core's export modules (PDF input on `pdfjs-dist`) |
 | `desktop/` | The suite's desktop app (Electron): the three editors in a single app — `desktop/RELEASING.md` |
 | `site/` | Static site (landing + documentation), published at <https://universaloffice.org/> |
-| `tools/` | Publishing build (`build-pkg.mjs`), fonts, site, GIFs |
-| `converter/` | The format converter (`@universal-office/converter`) and its OOXML processors (`docs-processing`, `sheets-processing`, `slides-processing`, internal) |
-| `docs/` | This guide and the publishing step-by-step |
+| `tools/` | Publishing build (`build-pkg.mjs`), the converter's modules (`build-converter-wasm.mjs`), the TS-engine guard (`check-no-ts-engine.mjs`), the frozen reference helper (`lib/frozen-ts.mjs`), fonts, site, GIFs, worktrees (`parallel/`) |
+| `docs/` | This guide, the publishing step-by-step and the security notes |
 
 ## Commands
 
 ```bash
-npm run install:all   # hooks, local fonts, converter, dependencies and builds of the common packages, desktop app
-npm run build
-npm test
-npm run build:pkg     # publishable folders in <package>/publish/
-npm run docs:site     # site pages generated from the package READMEs
-npm run docs:dist     # publishable site in dist/site (what the Pages deploy publishes)
-npm run docs:gifs     # re-records the GIFs in site/assets/gifs
-npm run desktop       # desktop app in dev (-- --editor=sheet, a file, or nothing: welcome screen)
+npm run install:all          # hooks, local fonts, converter, fonts/ui/spell, the write/sheet/slides workspaces, desktop app
+npm run build                # fonts, ui, spell, converter, write → slides → sheet (tsc dist/ of each package)
+npm test                     # converter, fonts, ui, spell, write, sheet, slides (vitest)
+npm run check:ts-engine      # nothing imports the deleted TS engines (tools/check-no-ts-engine.mjs; CI)
+npm run build:converter-wasm # the converter's three engine modules into core/target/pkg-wasm (needs the Rust toolchain)
+npm run build:pkg            # publishable folders in <package>/publish/ (with the engine modules of core/target/pkg-wasm)
+npm run docs:site            # site pages generated from the package READMEs
+npm run docs:dist            # publishable site in dist/site (what the Pages deploy publishes)
+npm run docs:gifs            # re-records the GIFs in site/assets/gifs
+npm run desktop              # desktop app in dev (-- --editor=sheet, a file, or nothing: welcome screen)
+npm run lab:word             # (and lab:excel, lab:ppt) the Office COM labs: Windows with Office only
 ```
+
+The workspaces are `write/`, `sheet/` and `slides/` (`packages/*`, each with its own
+lock file), `converter/`, and the single packages `shared/fonts`, `shared/ui`,
+`shared/spell` and `desktop/`; `install:all` installs each one. The Rust side has its own
+commands (`cargo test --workspace --all-features`, clippy, fuzzing): `core/README.md`.
 
 Proprietary fonts (Aptos, Calibri…) never go into the repository:
 `npm run fonts:sync` (part of `install:all`) copies the ones installed on the machine
 to the local folders, which are in `.gitignore` (see `CLAUDE.md`).
+
+## The engine modules
+
+Every product loads its engine as WebAssembly modules from its package's `chunks/`
+(table in `core/README.md`). A module is a build of `core/crates/uo-wasm` with a feature
+set, never with the test features (`count`, `*-selftest`, `render-fixture`):
+
+```bash
+cd core
+cargo build -p uo-wasm --features session --target wasm32-unknown-unknown --profile wasm
+cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-write-editor.wasm
+```
+
+`tools/build-pkg.mjs` copies each module from `core/target/pkg-wasm/` (or the variable
+named in `docs/publishing.md`, e.g. `UO_WRITE_EDITOR_WASM`) into `chunks/` with its
+third-party notices (`core/licenses`), after checking its exports; without a module it
+only warns, unless `UO_REQUIRE_ENGINE_WASM=1` (CI) — the converter always fails. The
+packages' vitest suites find the modules through the same variables
+(`write/test-support/write-engine-setup.ts`: `UO_WRITE_EDITOR_WASM`, `UO_WRITE_WASM`,
+`UO_DOC_WASM`); a test that needs a missing module is skipped or fails. The demos and the
+desktop app serve the modules next to their bundles.
+
+## The frozen TS reference and the labs
+
+Parity with 0.9 is measured against the **frozen** TS engines, a checkout of the last TS
+release outside this repository: `tools/lib/frozen-ts.mjs` (`frozenRoot(app)` =
+`UO_TS_ROOT`, else the Write reference `clickcompliance-docx` at `d0f45bc5` or the
+Sheet/Slides reference `ts-ref-092` at `v0.9.2`; `frozenPath`/`frozenImport`,
+`frozenAliases` for esbuild/vite, `@frozen-ts/<path>` for TS lab scripts). Nothing else
+may import the deleted trees: `tools/check-no-ts-engine.mjs` (`npm run check:ts-engine`,
+run by `ci.yml` and `rust-core.yml`) fails when a deleted tree is tracked again or a file
+imports it without that helper. The CI harnesses of `rust-core.yml` check the frozen
+references out and build them in the same run.
+
+The labs (`write/tools/*-lab`, `write/tools/layout-oracle`, `sheet/tools/excel-lab`,
+`slides/tools/ppt-lab`) measure Word, Excel and PowerPoint through COM (Windows with
+Office; every Word use goes through `tools/parallel/word-lock.mjs`). Their "ours" side
+either bundles a product element (`tools/build-pkg.mjs` `productAliases()`: the Rust
+engine) or, for the old Node-side comparisons, loads the frozen TS through
+`tools/lib/frozen-ts.mjs`; generators that wrote a TS engine table write to
+`core/target/regenerated/<old path>` (outside git), and the crates' `tools/gen-*.mjs`
+turn them into the Rust tables. New rules are measured in the reference application,
+land in the crate with its test, and are recorded in the crate's module record
+(`core/docs/modules/`).
 
 ## Web components (npm)
 

@@ -4,13 +4,13 @@
 // These artifacts carry compiled third-party Rust code:
 //   wasm    chunks/uo-write.wasm of @universal-office/write and @universal-office/document-viewer
 //           (cargo tree -p uo-wasm --features write --target wasm32-unknown-unknown)
-//   wasm-editor  chunks/uo-write-editor.wasm of @universal-office/write (the editor, engine="rust"; the session build)
+//   wasm-editor  chunks/uo-write-editor.wasm of @universal-office/write (the editor; the session build)
 //           (cargo tree -p uo-wasm --features session --target wasm32-unknown-unknown)
-//   wasm-slides  chunks/uo-slides.wasm of @universal-office/slides-viewer and @universal-office/slides (engine="rust", B7)
+//   wasm-slides  chunks/uo-slides.wasm of @universal-office/slides-viewer (B7; the editor module has the same crates)
 //           (cargo tree -p uo-wasm --features slides --target wasm32-unknown-unknown)
 //   wasm-slides-ppt  chunks/uo-slides-ppt.wasm, the lazily loaded .ppt converter of the two Slides packages
 //           (cargo tree -p uo-wasm --features slides-ppt --target wasm32-unknown-unknown)
-//   wasm-sheet  chunks/uo-sheet.wasm of @universal-office/sheet (the viewer, engine="rust", C4/C4b)
+//   wasm-sheet  uo-sheet.wasm, the Sheet viewer build (C4/C4b; not shipped since 0.10, a subset of wasm-sheet-editor)
 //           (cargo tree -p uo-wasm --features sheet --target wasm32-unknown-unknown)
 //   wasm-sheet-editor  chunks/uo-sheet-editor.wasm of @universal-office/sheet (the editor, C5b; it holds the calc and also
 //           opens the workbooks whose open recalculates, decision SH3)
@@ -245,11 +245,11 @@ function markdown(out) {
     'The Rust core ships compiled in thirteen artifacts. This file lists the third-party components in each, with the',
     'licence expression and the licence texts kept beside it (paths relative to this file).',
     '',
-    '- wasm: `chunks/uo-write.wasm` in `@universal-office/write` and `@universal-office/document-viewer` (engine="rust").',
-    '- wasm-editor: `chunks/uo-write-editor.wasm` in `@universal-office/write` (the editor, engine="rust").',
-    '- wasm-slides: `chunks/uo-slides.wasm` in `@universal-office/slides-viewer` and `@universal-office/slides` (engine="rust").',
+    '- wasm: `chunks/uo-write.wasm` in `@universal-office/write` and `@universal-office/document-viewer` (the viewer).',
+    '- wasm-editor: `chunks/uo-write-editor.wasm` in `@universal-office/write` (the editor).',
+    '- wasm-slides: `chunks/uo-slides.wasm` in `@universal-office/slides-viewer` and, as `uo-slides-editor.wasm` (the same third-party crates), in `@universal-office/slides`.',
     '- wasm-slides-ppt: `chunks/uo-slides-ppt.wasm` in the same two packages (the lazily loaded .ppt converter).',
-    '- wasm-sheet: `chunks/uo-sheet.wasm` in `@universal-office/sheet` (the viewer, engine="rust").',
+    '- wasm-sheet: `uo-sheet.wasm`, the Sheet viewer build (not shipped since 0.10; its crates are a subset of wasm-sheet-editor).',
     '- wasm-sheet-editor: `chunks/uo-sheet-editor.wasm` in `@universal-office/sheet` (the editor; it also opens the workbooks whose open recalculates).',
     '- wasm-xls: `chunks/uo-xls.wasm` in `@universal-office/sheet` (the lazily loaded .xls converter).',
     '- wasm-sheet-export: `chunks/uo-sheet-export.wasm` in `@universal-office/sheet` (the lazily loaded exporters: CSV/TSV, ODS, SpreadsheetML 2003, HTML, Markdown, PDF) and `@universal-office/converter`.',

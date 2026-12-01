@@ -107,6 +107,7 @@ exactly as in the editor) and `setup({ viewer })` (returns its cleanup).
 |---|---|---|
 | `udv-loaded` | `{ pages }` | A document finished loading. |
 | `udv-error` | `{ src, error }` | `src` could not be fetched or read. |
+| `udv-engine-error` | `{ reason, error }` | The engine could not start: `reason` `'no-webassembly'` or `'load'` (see [The engine](#the-engine)). |
 | `udv-page` | `{ index }` | The current page changed. |
 | `udv-view` | `{ view }` | The view changed. |
 | `udv-zoom` | `{ zoom, factor }` | The zoom changed. |
@@ -207,12 +208,26 @@ loaded — the viewer shows a message where the pages would be (in the interface
 `udv-engine-error` (`detail: { reason: 'no-webassembly' | 'load', error }`) and `loadDocx` rejects with that error (an
 `EngineStartError`, exported by the package).
 
+**Ready.** The module loads with the first document: `await viewer.loadDocx(bytes)` resolves when the document is laid
+out (`udv-loaded` fires then; for `src`, listen for `udv-loaded` / `udv-error`). **Hosting the modules:** by default they
+are fetched next to the chunk that loads them (serve `chunks/*.wasm` with `Content-Type: application/wasm`);
+`UniversalDocumentViewerElement.configureEngine({ wasm, doc })` (static, before the first document) gives other
+locations — bytes, a URL or a `Response`. One module per page: the first load wins.
+
 ## Content Security Policy
 
 The engine is WebAssembly, so a page whose CSP restricts `script-src` must allow compiling it:
 
 ```http
 Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'
+```
+
+The module is fetched, so `connect-src` must allow its URL (by default `chunks/` next to the package's code)
+and the fonts' folder; SVG pictures are drawn through `blob:` images (`img-src blob:`) and printing uses a `blob:`
+frame (`frame-src blob:`). A strict policy for a page served from its own origin:
+
+```http
+Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob:; frame-src blob:
 ```
 
 `'wasm-unsafe-eval'` only allows compiling WebAssembly — `eval()` and
@@ -223,8 +238,8 @@ plain-JavaScript build (the same module compiled to JS, 4–8 times slower and a
 1.6 MB gzipped; not shipped in the package) with
 `UniversalDocumentViewerElement.configureEngine({ js: '/uo-write.js' })` (a `.doc`
 still needs WebAssembly).
-With `engine="auto"` (the default of `configureEngine`) the engine falls back to
-that build when the page may not compile WebAssembly.
+With `configureEngine({ js, engine: 'auto' })` (`auto` is the default) the engine falls back to
+that build only when the page may not compile WebAssembly.
 
 ## Fonts
 

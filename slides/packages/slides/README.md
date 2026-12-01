@@ -254,6 +254,8 @@ shapes; `i` defaults to the selected shape (or the one being edited).
 | `use(plugin)` · `unuse(id)` · `UniversalSlidesElement.register(plugin)` | Plugins. |
 | `setNotice(el, { tone })` · `appHost` · `hiddenCommands` · `effectiveTheme` | Bars: notice band, host integration, hidden ids, light/dark. |
 
+The viewer's events (`us-loaded`, `us-engine-error`, `us-engine-recovered`, …) fire on the editor too, plus:
+
 | Event | `detail` | When |
 |---|---|---|
 | `us-change` | `{ kind, index }` | After every edit (and undo/redo). |
@@ -281,10 +283,10 @@ shapes; `i` defaults to the selected shape (or the one being edited).
   Page view, rulers and guides, transition durations other than
   fast/medium/slow (the p14 duration) and the newer transitions (Morph…),
   which play but cannot be chosen.
-- The PDF export is a simplified vector PDF (`@universal-office/converter`, set in the open
-  Liberation Sans; charts as placeholders, no shadows); Print paints the slides
-  exactly as on screen (use "Save as PDF" in the print dialog for a faithful
-  PDF).
+- File › Download as PDF writes the Slides PDF with PowerPoint's rules (the
+  slides as drawn on screen, hidden slides left out, links kept), from
+  `chunks/uo-slides-export.wasm`; Print paints the slides as on screen through
+  the browser's print dialog.
 
 ## License
 

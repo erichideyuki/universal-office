@@ -2,9 +2,13 @@
 // documentação: um relatório com títulos, comentários e tabela, e uma versão
 // revisada dele para o <universal-write-diff>.
 import { createRequire } from 'node:module';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 // a raiz não tem node_modules: o fflate vem do workspace do Write
-const { zipSync, strToU8 } = createRequire(new URL('../../write/package.json', import.meta.url))('fflate');
+// UO_TOOLS_ROOT=<checkout with node_modules>: a worktree without them (as tools/build-pkg.mjs)
+const TOOLS = process.env.UO_TOOLS_ROOT ? pathToFileURL(path.join(path.resolve(process.env.UO_TOOLS_ROOT), '/')) : new URL('../../', import.meta.url);
+const { zipSync, strToU8 } = createRequire(new URL('write/package.json', TOOLS))('fflate');
 
 const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

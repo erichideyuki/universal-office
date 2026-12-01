@@ -123,7 +123,7 @@
 <table>
 <thead><tr><th>Method</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>loadDocx(bytes: Uint8Array): Promise&lt;void&gt;</code></td><td>Loads a .docx or .doc. Throws on an invalid file and keeps the current one.</td></tr>
+<tr><td><code>loadDocx(bytes: Uint8Array): Promise&lt;void&gt;</code></td><td>Loads a .docx or .doc. Throws on an invalid file and keeps the current one; without WebAssembly (or when the engine's module cannot be loaded) throws an <code>EngineStartError</code> (see <a href="#the-engine">The engine</a>).</td></tr>
 <tr><td><code>getPageCount()</code> · <code>getPageIndex()</code></td><td>Page count and current page (0-based).</td></tr>
 <tr><td><code>goToPage(i, smooth = true)</code></td><td>Scrolls to a page.</td></tr>
 <tr><td><code>getView()</code> · <code>setView('print' | 'read' | 'web')</code></td><td>Current view.</td></tr>
@@ -131,6 +131,7 @@
 <tr><td><code>getHeadings()</code> · <code>goToHeading(i)</code></td><td>Outline: <code>{ level, text, page }[]</code>.</td></tr>
 <tr><td><code>getComments()</code> · <code>selectComment(id)</code></td><td>Comments: <code>{ id, author, text, page }[]</code>.</td></tr>
 <tr><td><code>exportPdf(): Uint8Array</code></td><td>PDF of the print layout.</td></tr>
+<tr><td><code>UniversalDocumentViewerElement.configureEngine({ wasm, js, engine, doc })</code></td><td>Static. Where the engine gets its module: <code>wasm</code> is the <code>.wasm</code> (bytes, URL, <code>Response</code>), <code>js</code> the wasm2js build, <code>engine</code> <code>'auto'</code> (default) · <code>'wasm'</code> · <code>'js'</code>, <code>doc</code> the <code>.doc</code> converter (<code>uo-doc.wasm</code>, same forms). Without it: <code>chunks/uo-write.wasm</code> (and <code>chunks/uo-doc.wasm</code>) next to the engine's code. There is one module per page, so the first load wins; calls after it have no effect. The module's memory grows to the largest document laid out and is returned to the browser only when the page reloads.</td></tr>
 <tr><td><code>effectiveTheme</code></td><td><code>'light'</code> · <code>'dark'</code> — the UI theme in effect (getter).</td></tr>
 <tr><td><code>print()</code> · <code>download()</code> · <code>downloadPdf()</code> · <code>toggleFullscreen()</code></td><td>Same as the control-bar buttons: Download saves the original file; Print opens a menu with <strong>Print…</strong> and <strong>Save as PDF</strong> (<code>downloadPdf()</code>, the PDF of the print layout).</td></tr>
 </tbody>
@@ -163,6 +164,7 @@ viewer.setZoom('page-fit');</code></pre>
 <tbody>
 <tr><td><code>udv-loaded</code></td><td><code>{ pages }</code></td><td>A document finished loading.</td></tr>
 <tr><td><code>udv-error</code></td><td><code>{ src, error }</code></td><td><code>src</code> could not be fetched or read.</td></tr>
+<tr><td><code>udv-engine-error</code></td><td><code>{ reason, error }</code></td><td>The engine could not start: <code>reason</code> <code>'no-webassembly'</code> or <code>'load'</code> (see <a href="#the-engine">The engine</a>).</td></tr>
 <tr><td><code>udv-page</code></td><td><code>{ index }</code></td><td>The current page changed.</td></tr>
 <tr><td><code>udv-view</code></td><td><code>{ view }</code></td><td>The view changed.</td></tr>
 <tr><td><code>udv-zoom</code></td><td><code>{ zoom, factor }</code></td><td>The zoom changed.</td></tr>
@@ -227,6 +229,24 @@ viewer.setZoom('page-fit');</code></pre>
   --udv-background: #1e1e1e;
 }
 universal-document-viewer::part(button-download) { display: none; }</code></pre>
+
+<h2 id="the-engine">The engine</h2>
+
+<p>Since 0.10 the viewer lays out and paints with the Rust engine only (WebAssembly, <code>chunks/uo-write.wasm</code>, loaded with the first document; a <code>.doc</code> through <code>chunks/uo-doc.wasm</code>, loaded only when a <code>.doc</code> is opened). There is no JavaScript engine any more and no <code>engine</code> attribute (it is ignored). Without WebAssembly — or when the module cannot be loaded — the viewer shows a message where the pages would be (in the interface language), dispatches <code>udv-engine-error</code> (<code>detail: { reason: 'no-webassembly' | 'load', error }</code>) and <code>loadDocx</code> rejects with that error (an <code>EngineStartError</code>, exported by the package).</p>
+
+<p><strong>Ready.</strong> The module loads with the first document: <code>await viewer.loadDocx(bytes)</code> resolves when the document is laid out (<code>udv-loaded</code> fires then; for <code>src</code>, listen for <code>udv-loaded</code> / <code>udv-error</code>). <strong>Hosting the modules:</strong> by default they are fetched next to the chunk that loads them (serve <code>chunks/*.wasm</code> with <code>Content-Type: application/wasm</code>); <code>UniversalDocumentViewerElement.configureEngine({ wasm, doc })</code> (static, before the first document) gives other locations — bytes, a URL or a <code>Response</code>. One module per page: the first load wins.</p>
+
+<h2 id="content-security-policy">Content Security Policy</h2>
+
+<p>The engine is WebAssembly, so a page whose CSP restricts <code>script-src</code> must allow compiling it:</p>
+
+<pre><code>Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'</code></pre>
+
+<p>The module is fetched, so <code>connect-src</code> must allow its URL (by default <code>chunks/</code> next to the package's code) and the fonts' folder; SVG pictures are drawn through <code>blob:</code> images (<code>img-src blob:</code>) and printing uses a <code>blob:</code> frame (<code>frame-src blob:</code>). A strict policy for a page served from its own origin:</p>
+
+<pre><code>Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob:; frame-src blob:</code></pre>
+
+<p><code>'wasm-unsafe-eval'</code> only allows compiling WebAssembly — <code>eval()</code> and <code>new Function()</code> stay blocked. It is supported from Chrome/Edge 97, Firefox 102 and Safari/iOS 16.0; <strong>Safari 15 does not know it</strong>, so there a strict policy needs <code>'unsafe-eval'</code> instead. Hosts that cannot allow either give the engine its plain-JavaScript build (the same module compiled to JS, 4–8 times slower and about 1.6 MB gzipped; not shipped in the package) with <code>UniversalDocumentViewerElement.configureEngine({ js: '/uo-write.js' })</code> (a <code>.doc</code> still needs WebAssembly). With <code>configureEngine({ js, engine: 'auto' })</code> (<code>auto</code> is the default) the engine falls back to that build only when the page may not compile WebAssembly.</p>
 
 <h2 id="fonts">Fonts</h2>
 

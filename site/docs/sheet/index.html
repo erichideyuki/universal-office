@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>&lt;universal-sheet&gt; — Universal Office</title>
-  <meta name="description" content="The &lt;universal-sheet&gt; web component — an .xlsx editor that draws the grid to a canvas with the look of Microsoft Excel: column widths and row heights from the workbook, number formats, fonts, borders, merged cells, conditional formatting, charts, images and shapes. Formulas are recalculated by a built-in engine with Excel's functions." />
+  <meta name="description" content="The &lt;universal-sheet&gt; web component — an .xlsx editor that draws the grid to a canvas with the look of Microsoft Excel: column widths and row heights from the workbook, number formats, fonts, borders, merged cells, conditional formatting, charts, images and shapes. Formulas are recalculated by a built-in engine with Excel's functions. The engine (the workbook, the calculation, undo, the save, the exports and what the grid draws) is written in Rust and runs as WebAssembly; the element is the shell around it." />
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/universal-office.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,7 +63,7 @@
 
     <main class="content">
       <h1>&lt;universal-sheet&gt;</h1>
-      <p class="lead-doc">The <code>&lt;universal-sheet&gt;</code> web component — an <strong>.xlsx editor</strong> that draws the grid to a <strong>canvas</strong> with the look of Microsoft Excel: column widths and row heights from the workbook, number formats, fonts, borders, merged cells, conditional formatting, charts, images and shapes. Formulas are recalculated by a built-in engine with Excel's functions.</p>
+      <p class="lead-doc">The <code>&lt;universal-sheet&gt;</code> web component — an <strong>.xlsx editor</strong> that draws the grid to a <strong>canvas</strong> with the look of Microsoft Excel: column widths and row heights from the workbook, number formats, fonts, borders, merged cells, conditional formatting, charts, images and shapes. Formulas are recalculated by a built-in engine with Excel's functions. The engine (the workbook, the calculation, undo, the save, the exports and what the grid draws) is written in Rust and runs as WebAssembly; the element is the shell around it.</p>
       <p><small>Package <code>@universal-office/sheet</code></small></p>
 
 <p><img class="doc-demo" src="../../assets/gifs/sheet.gif" alt="The spreadsheet: navigating sheets, editing cells and formulas" loading="lazy" /></p>
@@ -80,8 +80,7 @@
 <li>Zoom, resizable rows and columns (double-click to autofit)</li>
 </ul>
 
-<p>Just want to edit spreadsheets? The same editor is <strong>Universal Sheet (Beta)</strong> in the ready-to-run desktop app <strong>Universal Office (Beta)</strong> — Write, Sheet and Slides in one install — for Windows, macOS and Linux: <a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.3">download it from the releases page</a> —
-or <a href="../../live-sheet.html">try it live in your browser</a>.</p>
+<p>Just want to edit spreadsheets? The same editor is <strong>Universal Sheet (Beta)</strong> in the ready-to-run desktop app <strong>Universal Office (Beta)</strong> — Write, Sheet and Slides in one install — for Windows, macOS and Linux: <a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.3">download it from the releases page</a> — or <a href="https://universaloffice.org/live-sheet.html">try it live in your browser</a>.</p>
 
 <h2 id="installation">Installation</h2>
 
@@ -93,7 +92,7 @@ or <a href="../../live-sheet.html">try it live in your browser</a>.</p>
 <thead><tr><th>Path</th><th>What it is</th></tr></thead>
 <tbody>
 <tr><td><code>index.js</code></td><td>The component (registers <code>&lt;universal-sheet&gt;</code> on import)</td></tr>
-<tr><td><code>chunks/</code></td><td>Parts loaded on demand (the built-in bars, PDF export)</td></tr>
+<tr><td><code>chunks/</code></td><td>Parts loaded on demand: the built-in bars, the engine's JavaScript and its WebAssembly modules — <code>uo-sheet-editor.wasm</code> (the engine, fetched with the first workbook), <code>uo-xls.wasm</code> (only when a <code>.xls</code> is opened) and <code>uo-sheet-export.wasm</code> (on the first PDF/ODS/CSV… export)</td></tr>
 <tr><td><code>@universal-office/font-files</code></td><td>Open fonts used as metric-compatible substitutes (see <a href="#fonts">Fonts</a>)</td></tr>
 </tbody>
 </table>
@@ -103,8 +102,20 @@ or <a href="../../live-sheet.html">try it live in your browser</a>.</p>
 FontResolver.shared().configure({ baseUrl: '/node_modules/@universal-office/font-files' });
 
 const sheet = document.querySelector('universal-sheet');
-sheet.loadXlsx(new Uint8Array(await (await fetch('/budget.xlsx')).arrayBuffer()));
+await sheet.loadXlsx(new Uint8Array(await (await fetch('/budget.xlsx')).arrayBuffer()));
 sheet.addEventListener('us-selection', (e) =&gt; console.log(e.detail.ref, e.detail.edit));</code></pre>
+
+<h3 id="webassembly-is-required">WebAssembly is required</h3>
+
+<p>The engine runs only as WebAssembly: there is no JavaScript fallback. Serve the <code>.wasm</code> files of <code>chunks/</code> next to the chunk that loads them (the element finds them by URL relative to its own module), preferably as <code>application/wasm</code>; a Content Security Policy must allow <code>'wasm-unsafe-eval'</code> in <code>script-src</code>. To serve the modules from somewhere else, call <code>UniversalSheetElement.configureEngine({ wasm, xlsWasm, exportWasm })</code> (each a URL, bytes or a <code>Response</code>) before the first workbook. Without WebAssembly (or when the module cannot be fetched) <code>loadXlsx</code> rejects, the element shows a message (<code>role="alert"</code>, part <code>error</code>) and fires <code>us-error</code> (<code>detail.code</code>: <code>no-webassembly</code> or <code>open</code>).</p>
+
+<h3 id="opening-is-asynchronous">Opening is asynchronous</h3>
+
+<p><code>loadXlsx(bytes)</code> and <code>newWorkbook()</code> return a promise that resolves when the workbook is open in the engine (also <code>sheet.ready</code>, the promise of the last load). Until then the element has no sheets: reads answer an empty workbook (<code>getSheetNames()</code> → <code>[]</code>, <code>getCellFormat()</code> → the defaults, <code>isDirty()</code> → <code>false</code>) and the editing methods (<code>setCellValue</code>, <code>setFormat</code>, <code>saveXlsx</code>…) throw. Await the load before editing:</p>
+
+<pre><code>await sheet.loadXlsx(bytes);
+sheet.selectRange('B2');
+sheet.setActiveCellText('=SUM(B3:B9)');</code></pre>
 
 <pre><code>&lt;universal-sheet style="display:block; height:100vh"&gt;&lt;/universal-sheet&gt;</code></pre>
 
@@ -129,8 +140,9 @@ sheet.addEventListener('us-selection', (e) =&gt; console.log(e.detail.ref, e.det
 <tr><td><code>nofiledrop</code></td><td>The bars never open dropped files (the cancelable <code>us-file-drop</code> still fires).</td></tr>
 <tr><td><code>nounloadprompt</code></td><td>No browser "leave page?" prompt for unsaved changes.</td></tr>
 <tr><td><code>host</code></td><td>Optional integration with the host app (Electron): native dialogs, OS fonts, close confirmation, window controls (see <a href="#host-integration">Host integration</a>).</td></tr>
-<tr><td><code>fileName</code></td><td>File name reported by <code>CELL("filename")</code>. Set before loading (the bars set it from the title).</td></tr>
-<tr><td><code>shouldRecalcOnOpen</code></td><td><code>(workbook) =&gt; boolean</code>. Return <code>true</code> to recalculate everything on open; otherwise the values saved in the file are shown, like Excel.</td></tr>
+<tr><td><code>fileName</code></td><td>The workbook's file name (the bars set it from the title): the name the exports print for <code>&amp;F</code> in headers and footers.</td></tr>
+<tr><td><code>ready</code></td><td>The promise of the last <code>loadXlsx</code>/<code>newWorkbook</code> (see <a href="#opening-is-asynchronous">Opening is asynchronous</a>).</td></tr>
+<tr><td><code>error</code></td><td><code>{ code, message }</code> of what went wrong, or <code>null</code>: <code>no-webassembly</code>, <code>open</code> (the last load), <code>engine</code> (the engine stopped).</td></tr>
 <tr><td><code>onSelectionChange</code></td><td>Callback form of <code>us-selection</code>.</td></tr>
 <tr><td><code>activeCellEditText</code></td><td>What a formula bar should show for the active cell.</td></tr>
 <tr><td><code>effectiveTheme</code></td><td><code>'light'</code> · <code>'dark'</code>: the theme in effect (see <code>us-theme-change</code>).</td></tr>
@@ -200,9 +212,10 @@ sheet.addEventListener('us-selection', (e) =&gt; console.log(e.detail.ref, e.det
 <table>
 <thead><tr><th>Method</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>loadXlsx(bytes: Uint8Array)</code></td><td>Opens .xlsx or .xls on the workbook's active sheet. Throws on an invalid file.</td></tr>
-<tr><td><code>newWorkbook()</code></td><td>A blank workbook (one sheet, <code>Sheet1</code>/<code>Planilha1</code>, Aptos Narrow 11).</td></tr>
+<tr><td><code>loadXlsx(bytes: Uint8Array): Promise&lt;void&gt;</code></td><td>Opens .xlsx or .xls on the workbook's active sheet; resolves when it is open, rejects on an invalid file. Workbooks whose saved values are out of date are recalculated on open, as Excel does in automatic mode.</td></tr>
+<tr><td><code>newWorkbook(): Promise&lt;void&gt;</code></td><td>A blank workbook (one sheet, <code>Sheet1</code>/<code>Planilha1</code>, Aptos Narrow 11).</td></tr>
 <tr><td><code>saveXlsx(): Uint8Array</code></td><td>Commits any edit in progress and returns the .xlsx. Parts that were not edited are kept as they were.</td></tr>
+<tr><td><code>UniversalSheetElement.configureEngine({ wasm, xlsWasm, exportWasm })</code></td><td>Where the WebAssembly modules come from (see <a href="#webassembly-is-required">WebAssembly is required</a>).</td></tr>
 <tr><td><code>isDirty()</code> · <code>setDirty(v)</code></td><td>Changed since loading (or since <code>setDirty(false)</code>, which the bars call after saving).</td></tr>
 <tr><td><code>getSheetNames()</code> · <code>selectSheet(i)</code> · <code>activeSheet</code></td><td>Sheets (tabs).</td></tr>
 <tr><td><code>addSheet(name?)</code></td><td>Inserts an empty sheet at the end and selects it; returns its name. (The workbook is rewritten and reopened: undo starts over.)</td></tr>
@@ -249,7 +262,10 @@ bar.addEventListener('keydown', (e) =&gt; {
 <tr><td><code>us-selection</code></td><td><code>{ ref, range, display, formula, edit, ghost }</code></td><td>The selected cell, range or sheet changed (also after edits). <code>ghost</code> = part of a spilled array.</td></tr>
 <tr><td><code>us-edit</code></td><td><code>{ ref, text }</code></td><td>A cell was written.</td></tr>
 <tr><td><code>us-change</code></td><td><code>{ kind }</code></td><td>The workbook changed (edit, format, resize, merge, view, undo…) — once per task.</td></tr>
-<tr><td><code>us-load</code></td><td><code>{ reload }</code></td><td>A workbook was loaded (<code>reload</code>: <code>addSheet</code> reopened the same one).</td></tr>
+<tr><td><code>us-load</code></td><td><code>{ reload }</code></td><td>A workbook is being loaded (<code>loadXlsx</code>, <code>newWorkbook</code>).</td></tr>
+<tr><td><code>us-ready</code></td><td>—</td><td>The loaded workbook is open in the engine (<code>ready</code> resolved).</td></tr>
+<tr><td><code>us-error</code></td><td><code>{ code, message }</code></td><td>Something failed: <code>no-webassembly</code>, <code>open</code> (the workbook could not be opened), <code>engine</code> (the engine stopped; open the workbook again), <code>command</code> (one operation failed and changed nothing).</td></tr>
+<tr><td><code>us-link-click</code></td><td><code>{ ref, address, location }</code></td><td>Cancelable: a hyperlink was clicked. Not cancelled, an <code>http:</code>, <code>https:</code> or <code>mailto:</code> address opens in a new window and an internal location selects its sheet and cell; other schemes open only if the page handles the event.</td></tr>
 <tr><td><code>us-entry-error</code></td><td><code>{ message }</code></td><td>Input was refused (invalid formula, part of an array) — Excel's message, in the formula language.</td></tr>
 <tr><td><code>us-zoom</code></td><td><code>{ zoom }</code></td><td>Zoom changed.</td></tr>
 <tr><td><code>us-theme-change</code></td><td><code>{ theme }</code></td><td>The effective light/dark theme changed.</td></tr>
@@ -270,7 +286,7 @@ bar.addEventListener('keydown', (e) =&gt; {
 
 <h2 id="current-limitations">Current limitations</h2>
 
-<p>Not yet available (and so not in the bars): inserting or deleting rows, columns and cells; sorting and filtering; inserting charts, images, shapes, comments and hyperlinks; editing conditional formatting, data validation and cell styles; renaming, deleting and moving sheets; Paste Special beyond values; page setup and print options (print and PDF use the converter's layout); right-to-left editing (right-to-left sheets are drawn only by <code>renderRegionToCanvas</code>); hiding the row and column headings.</p>
+<p>Not yet available (and so not in the bars): inserting or deleting rows, columns and cells; sorting and filtering; inserting charts, images, shapes, comments and hyperlinks; editing conditional formatting, data validation and cell styles; renaming, deleting and moving sheets; Paste Special beyond values; page setup and print options (print and PDF follow the workbook's own page setup, paginated as Excel); right-to-left editing (right-to-left sheets are drawn only by <code>renderRegionToCanvas</code>); hiding the row and column headings.</p>
 
 <h2 id="license">License</h2>
 

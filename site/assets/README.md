@@ -4,23 +4,34 @@ Static assets for the documentation site. Most are hand-written
 (`style.css`), but a few are **generated / copied** build artifacts used by the
 live demos on `docs/write/examples.html`:
 
-## `universal-office.js` (generated)
+## Live bundles (generated): `universal-office.js`, `universal-sheet.js`, `universal-slides.js`
 
-The bundled web components (`<universal-write>`, `<universal-write-diff>`) plus
-the API used by the examples (`createMentionPlugin`, `diffDocuments`,
-`DocxPackage`, `readFullDocument`) exposed on `window.UniversalOffice`.
+The three web components on the Rust engine (0.10: the only engine), one minified file each, used by `live.html`,
+`live-sheet.html`, `live-slides.html` and `docs/write/examples.html`:
 
-It is built from `write/packages/editor/demo/site-live.ts`, which imports the
-real components (they self-register `<universal-write>` / `<universal-write-diff>`)
-and re-exposes the example API on `window.UniversalOffice`. It also imports
-`@universal-material/web` button + icon-button so the demos can use
-`<u-button>` / `<u-icon-button>`.
+- `universal-office.js` — `<universal-write>` and `<universal-write-diff>`, plus the API used by the examples
+  (`createMentionPlugin`, `diffDocx`) on `window.UniversalOffice`, and the `@universal-material/web` button +
+  icon-button the demos use. Built from `write/packages/editor/demo/site-live.ts`.
+- `universal-sheet.js` — `<universal-sheet>` (`sheet/packages/sheet/src/index.ts`).
+- `universal-slides.js` — `<universal-slides>` (`slides/packages/slides/src/index.ts`).
 
-Rebuild after changing the editor/compare/docx-core source:
+Each bundle loads its engine modules from this folder (`new URL('<name>.wasm', import.meta.url)`):
+`uo-write-editor.wasm`, `uo-write.wasm`, `uo-doc.wasm`, `uo-compare.wasm`; `uo-sheet-editor.wasm`, `uo-xls.wasm`,
+`uo-sheet-export.wasm`; `uo-slides.wasm`, `uo-slides-editor.wasm`, `uo-slides-ppt.wasm`, `uo-slides-export.wasm`.
+The modules are build outputs (`core/target/pkg-wasm`) and are **not versioned** (`.gitignore` here): the bundle
+builds copy them here for a local preview, and `tools/site/build-dist.mjs` copies them into the published site (the
+Pages workflow builds them first). `engine-modules.json` (versioned, written by the bundle builds) lists the modules
+of each bundle with a digest of their export names; `build-dist` refuses a module whose exports changed since the
+bundle was built — then rebuild the bundles:
 
 ```bash
 npm --prefix write/packages/editor run build:site-live
+npm --prefix sheet/packages/sheet run build:site-live
+npm --prefix slides/packages/slides run build:site-live
 ```
+
+(`UO_TOOLS_ROOT=<checkout with node_modules>` in a worktree without them; where the modules come from:
+`tools/lib/engine-wasm.mjs`.)
 
 ## `fonts/` (partly versioned)
 

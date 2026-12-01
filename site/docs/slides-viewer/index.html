@@ -108,15 +108,27 @@
 <tr><td><code>nocontrols</code></td><td>Removes the whole control bar.</td></tr>
 <tr><td><code>no&lt;item&gt;</code></td><td>Removes one control: <code>nonav</code>, <code>nocounter</code>, <code>noplay</code>, <code>nomute</code>, <code>nothumbnails</code>, <code>nonotes</code>, <code>nodownload</code>, <code>nopresent</code>, <code>nofullscreen</code>, <code>noprogress</code>. Items that do not apply hide themselves (mute without media, notes without notes).</td></tr>
 <tr><td><code>lang</code></td><td>UI language (<code>en</code> · <code>pt</code> · <code>es</code>; any region: <code>es-MX</code>, <code>es-419</code>… → Spanish). Without it: the first of Spanish/Portuguese/English the browser prefers (<code>es-*</code> → Spanish, <code>pt-*</code> → Portuguese), otherwise English.</td></tr>
+<tr><td><code>link-schemes</code></td><td>Hyperlinks open only <code>http</code>, <code>https</code> and <code>mailto</code> (in a new tab, <code>noopener,noreferrer</code>); <code>link-schemes="any"</code> opens any address of the file.</td></tr>
 </tbody>
 </table>
+
+<h2 id="the-engine-webassembly-required">The engine (WebAssembly required)</h2>
+
+<p>The presentation runs in the Rust core compiled to WebAssembly: layout, painting, animations, the slide show and the playback all come from <code>chunks/uo-slides.wasm</code> (<code>chunks/uo-slides-ppt.wasm</code> is loaded only for a legacy <code>.ppt</code>). Serve both next to the other files of <code>chunks/</code> with the <code>application/wasm</code> type; a strict CSP needs <code>'wasm-unsafe-eval'</code>. There is no other engine: in a browser without WebAssembly (or when the module cannot be loaded) the element shows an error message in place of the slide and dispatches <code>us-engine-error</code> with <code>reason: 'no-webassembly'</code> or <code>'load'</code>.</p>
+
+<ul>
+<li>The module is loaded when the element connects (<code>src</code> waits for it). With the module ready <code>loadPptx</code> opens the file at once; called before that (or for a <code>.ppt</code>), the file opens when the module arrives: <code>await viewer.rustReady()</code>, or listen for <code>us-loaded</code> / <code>us-engine-error</code>.</li>
+<li>One module per page: <code>UniversalSlidesViewerElement.configureEngine({ wasm, ppt })</code> gives other locations (a URL, bytes or a <code>Response</code>) before the first element connects.</li>
+<li>If the module stops (a WebAssembly trap), the viewer dispatches <code>us-engine-error</code>, reopens the file in a fresh instance by itself and dispatches <code>us-engine-recovered</code>.</li>
+</ul>
 
 <h2 id="methods">Methods</h2>
 
 <table>
 <thead><tr><th>Method</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>loadPptx(bytes: Uint8Array)</code></td><td>Opens .pptx or .ppt. Throws on an invalid file and keeps the current one.</td></tr>
+<tr><td><code>loadPptx(bytes: Uint8Array)</code></td><td>Opens .pptx or .ppt. With the engine ready, throws on an invalid file and keeps the current one; before that, the file opens when the engine arrives (<code>rustReady()</code>).</td></tr>
+<tr><td><code>rustReady()</code></td><td>Resolves when the last open (or a recovery) finished — <code>us-loaded</code> or <code>us-engine-error</code> tell which.</td></tr>
 <tr><td><code>getSlideCount()</code> · <code>getSlideIndex()</code> · <code>selectSlide(i)</code> · <code>next()</code> · <code>prev()</code></td><td>Navigation (0-based).</td></tr>
 <tr><td><code>present(from?, opts?)</code> · <code>stopPresentation()</code> · <code>isPresenting()</code></td><td>Slide show. <code>from = 'start'</code> begins at the first visible slide. Call from a user gesture (full screen needs one).</td></tr>
 <tr><td><code>play(opts?)</code> · <code>stopPlayback()</code> · <code>isPlaying()</code></td><td>Automatic playback with the file's timings.</td></tr>
@@ -127,7 +139,7 @@
 </tbody>
 </table>
 
-<p><code>present()</code> options (defaults come from the file's slide-show settings): <code>{ useTimings, loop, fullscreen, animations, kiosk }</code>. <code>play()</code> options: <code>{ from, loop, useTimings, defaultSlideMs, media: 'realtime' | 'seek' }</code>.</p>
+<p><code>present()</code> options (defaults come from the file's slide-show settings): <code>{ useTimings, loop, fullscreen, animations, kiosk }</code>. <code>play()</code> options: <code>{ from, loop, useTimings, defaultSlideMs, media: 'realtime' | 'seek' }</code>; it returns the timeline <code>{ slides: { index, startMs, endMs, animStartMs, transitionMs, animEndMs }[], durationMs, tickMs, mediaClock }</code>.</p>
 
 <h2 id="events">Events</h2>
 
@@ -142,6 +154,8 @@
 <tr><td><code>us-playback-end</code></td><td>—</td><td>Automatic playback ended.</td></tr>
 <tr><td><code>us-image</code></td><td><code>{ part }</code></td><td>An image finished decoding (redraw your own thumbnails).</td></tr>
 <tr><td><code>us-download</code></td><td><code>{ bytes, filename }</code></td><td>Download button. <strong>Cancelable</strong> — <code>preventDefault()</code> to handle the file yourself.</td></tr>
+<tr><td><code>us-engine-error</code></td><td><code>{ engine: 'rust', error, reason? }</code></td><td>The engine could not run (<code>reason: 'no-webassembly'</code> or <code>'load'</code>: the element shows an error), a file opened asynchronously was refused, or the module stopped.</td></tr>
+<tr><td><code>us-engine-recovered</code></td><td><code>{ engine: 'rust' }</code></td><td>After a stop of the module, the file was reopened in a fresh instance.</td></tr>
 </tbody>
 </table>
 
@@ -160,7 +174,7 @@
 </tbody>
 </table>
 
-<p>Parts for <code>::part()</code>: <code>controls</code>, <code>progress</code>, <code>progress-value</code>, <code>counter</code>, <code>thumbnails</code>, <code>thumbnail</code>, <code>notes</code>, <code>slide-text</code>, <code>button</code> and <code>button-&lt;name&gt;</code> (<code>prev</code>, <code>play</code>, <code>next</code>, <code>mute</code>, <code>thumbnails</code>, <code>notes</code>, <code>download</code>, <code>present</code>, <code>fullscreen</code>). The bar hides itself after 2.5 s without movement.</p>
+<p>Parts for <code>::part()</code>: <code>controls</code>, <code>progress</code>, <code>progress-value</code>, <code>counter</code>, <code>thumbnails</code>, <code>thumbnail</code>, <code>notes</code>, <code>slide-text</code>, <code>button</code> and <code>button-&lt;name&gt;</code> (<code>prev</code>, <code>play</code>, <code>next</code>, <code>mute</code>, <code>thumbnails</code>, <code>notes</code>, <code>download</code>, <code>present</code>, <code>fullscreen</code>), and <code>error</code> (the engine's error message, <code>role="alert"</code>). The bar hides itself after 2.5 s without movement.</p>
 
 <pre><code>universal-slides-viewer {
   --uo-progress-color: #e91e63;

@@ -36,13 +36,16 @@ document comes out different. Universal Office keeps the file as it is: the
 data model mirrors OOXML, parts it does not model are saved back byte for
 byte, and pages are laid out with the real font metrics — the same line
 breaks, page breaks and column widths as Word, Excel and PowerPoint. Every
-rule is measured against the reference application, not guessed.
+rule is measured against the reference application, not guessed. One engine,
+written in Rust, does the work everywhere: compiled to WebAssembly in the web
+components and the desktop app, and as a native library in .NET.
 
 - **Web components** — one HTML tag per editor, no backend, no Office install.
 - **Desktop app (Beta)** — Universal Office for Windows, macOS and Linux, with
   the three editors, offline.
-- **.NET library** — edit, sanitize and fill .docx templates and render them
-  to PDF on the server, with the same layout engine as the editor.
+- **.NET library** — edit, sanitize and fill .docx templates, read and edit
+  workbooks, and render documents, workbooks and presentations to PDF, HTML or
+  Markdown on the server, with the same engine as the editors.
 
 ## Universal Write — documents
 
@@ -109,6 +112,11 @@ built-in bars. To get the file back:
 const docx = await document.getElementById('editor').save('docx'); // or 'pdf', 'markdown'
 ```
 
+The engine is WebAssembly, loaded on demand from the package's `chunks/` folder:
+bundlers that understand `new URL(…, import.meta.url)` copy it; otherwise serve
+`chunks/*.wasm` next to the code (`Content-Type: application/wasm`) or point
+`UniversalWriteElement.configureEngine({ wasm })` at it. `await editor.whenReady()`
+(or the `uw-ready` event) tells when the engine is ready and the document open.
 Without a bundler, serve the packages as static folders and import
 `/vendor/universal-office/write/index.js` by URL — see the
 [documentation](https://universaloffice.org/docs/write/index.html).
@@ -126,10 +134,13 @@ byte[] pdf = DocxLayoutPipeline.ToPdf(File.ReadAllBytes("report.docx"), Substitu
     new LayoutOptions { HyphenationLanguages = ["en", "pt-BR"] });
 ```
 
-`SubstituteFontProvider.Shared` uses the fonts embedded in the document, then
-the installed ones, then installed metric-compatible open fonts — on Linux
-servers, install `fonts-liberation`, `fonts-crosextra-carlito` and
-`fonts-crosextra-caladea`.
+The engine is a native library inside the package (Windows, Linux and macOS,
+x64 and arm64). `SubstituteFontProvider.Shared` uses the fonts embedded in the
+document, then the installed ones, then installed metric-compatible open fonts —
+on Linux servers, install `fonts-liberation`, `fonts-crosextra-carlito` and
+`fonts-crosextra-caladea`. Workbooks and presentations: `UniversalOffice.Xlsx`
+(`XlsxWorkbook`, `XlsxExport`) and `UniversalOffice.Pptx` (`PptxPdf`, `PptxExport`,
+`PptxDeck`).
 
 ## Browser support
 
@@ -155,9 +166,13 @@ menu, comparison and the light and dark themes.
 | Safari | iOS 27 | iPhone 18 Pro |
 | Chrome | 152 | Android 17 (Pixel 11) |
 
-Any current evergreen browser with custom elements, shadow DOM, ES2022 and
-`<canvas>` should work; on phones the editors switch to a one-bar layout like
-Google's mobile apps (below 600px).
+Any current evergreen browser with custom elements, shadow DOM, ES2022,
+`<canvas>` and **WebAssembly** should work (without WebAssembly the components
+show an error message and fire an engine-error event); on phones the editors
+switch to a one-bar layout like Google's mobile apps (below 600px). A page with
+a strict Content Security Policy must allow compiling WebAssembly:
+`script-src 'self' 'wasm-unsafe-eval'` (Safari 15 needs `'unsafe-eval'`; see
+[Content Security Policy](write/packages/viewer/README.md#content-security-policy)).
 
 ## Packages
 
@@ -165,7 +180,7 @@ Google's mobile apps (below 600px).
 |---|---|---|
 | [`@universal-office/write`](https://www.npmjs.com/package/@universal-office/write) | [![npm](https://img.shields.io/npm/v/@universal-office/write?label=)](https://www.npmjs.com/package/@universal-office/write) | `<universal-write>`, the .docx editor (the `./viewer` entry registers only the viewer) |
 | [`@universal-office/document-viewer`](https://www.npmjs.com/package/@universal-office/document-viewer) | [![npm](https://img.shields.io/npm/v/@universal-office/document-viewer?label=)](https://www.npmjs.com/package/@universal-office/document-viewer) | `<universal-document-viewer>`, read-only viewer for .docx and .doc |
-| [`@universal-office/compare`](https://www.npmjs.com/package/@universal-office/compare) | [![npm](https://img.shields.io/npm/v/@universal-office/compare?label=)](https://www.npmjs.com/package/@universal-office/compare) | `<universal-write-diff>` and a diff engine for .docx |
+| [`@universal-office/compare`](https://www.npmjs.com/package/@universal-office/compare) | [![npm](https://img.shields.io/npm/v/@universal-office/compare?label=)](https://www.npmjs.com/package/@universal-office/compare) | `<universal-write-diff>` and `compareDocx`/`diffDocx` for .docx |
 | [`@universal-office/sheet`](https://www.npmjs.com/package/@universal-office/sheet) | [![npm](https://img.shields.io/npm/v/@universal-office/sheet?label=)](https://www.npmjs.com/package/@universal-office/sheet) | `<universal-sheet>`, the .xlsx editor |
 | [`@universal-office/slides`](https://www.npmjs.com/package/@universal-office/slides) | [![npm](https://img.shields.io/npm/v/@universal-office/slides?label=)](https://www.npmjs.com/package/@universal-office/slides) | `<universal-slides>`, the .pptx editor |
 | [`@universal-office/slides-viewer`](https://www.npmjs.com/package/@universal-office/slides-viewer) | [![npm](https://img.shields.io/npm/v/@universal-office/slides-viewer?label=)](https://www.npmjs.com/package/@universal-office/slides-viewer) | `<universal-slides-viewer>`, player for .pptx and .ppt |
@@ -178,12 +193,14 @@ Google's mobile apps (below 600px).
 
 | NuGet | | What it is |
 |---|---|---|
-| [`UniversalOffice.Docx`](https://www.nuget.org/packages/UniversalOffice.Docx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Docx?label=)](https://www.nuget.org/packages/UniversalOffice.Docx) | Word documents in pure .NET: lossless editing, sanitizing, templates, .docx to PDF, .doc to .docx, Markdown and HTML |
-| [`UniversalOffice.Core`](https://www.nuget.org/packages/UniversalOffice.Core) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Core?label=)](https://www.nuget.org/packages/UniversalOffice.Core) | Shared base: OPC packages, fonts, hyphenation, PDF writer, DrawingML (installed with the others) |
+| [`UniversalOffice.Docx`](https://www.nuget.org/packages/UniversalOffice.Docx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Docx?label=)](https://www.nuget.org/packages/UniversalOffice.Docx) | Word documents: lossless editing, sanitizing, templates, .docx/.doc to PDF, .doc to .docx, Markdown and HTML, comparison; carries the native engine of every runtime |
+| [`UniversalOffice.Xlsx`](https://www.nuget.org/packages/UniversalOffice.Xlsx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Xlsx?label=)](https://www.nuget.org/packages/UniversalOffice.Xlsx) | Excel workbooks: read, edit with Excel's entry rules, recalculate, save; .xls to .xlsx; CSV, ODS, HTML, Markdown and PDF |
+| [`UniversalOffice.Pptx`](https://www.nuget.org/packages/UniversalOffice.Pptx) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Pptx?label=)](https://www.nuget.org/packages/UniversalOffice.Pptx) | PowerPoint presentations: PDF, Markdown and HTML, notes, .ppt to .pptx |
 | [`UniversalOffice.Converter`](https://www.nuget.org/packages/UniversalOffice.Converter) | [![NuGet](https://img.shields.io/nuget/v/UniversalOffice.Converter?label=)](https://www.nuget.org/packages/UniversalOffice.Converter) | DOCX, XLSX, PPTX and PDF to HTML, PDF or Markdown in .NET |
 
-`UniversalOffice.Xlsx` and `UniversalOffice.Pptx` (spreadsheets and
-presentations in .NET) are built but not published yet.
+The four are C# facades over the Rust core and always share one version.
+`UniversalOffice.Core` (0.9) is discontinued: since 0.10 the engine lives in the
+native library of `UniversalOffice.Docx` (see the [changelog](CHANGELOG.md)).
 
 ## Desktop app (Beta)
 

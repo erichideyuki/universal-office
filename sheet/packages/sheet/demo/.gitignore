@@ -1,2 +1,3 @@
-# the engine modules are build outputs (core/target/pkg-wasm), copied by demo/build.mjs
+# the engine modules demo/build.mjs copies next to the bundles (build outputs: core/target/pkg-wasm)
+*.wasm
 chunks/*.wasm

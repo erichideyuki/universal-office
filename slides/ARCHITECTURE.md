@@ -35,34 +35,32 @@ COM automation (`New-Object -ComObject PowerPoint.Application`).
 - Font size (`sz`) in **hundredths of a point** (`sz="2800"` = 28pt).
 - Slide size in `<p:sldSz cx cy>` (EMU). 16:9 onscreen = 9144000×5143500.
 
-## Packages (npm workspaces)
+## Packages and crates
 
-| Package | npm | Purpose |
-|---|---|---|
-| **slides-core** | `@universal-office/slides-core` | Model + OOXML parsing. `PptxPackage` (lossless container), `parseXml`, `readPresentation`/`readSlide`, theme/color resolution (DrawingML), placeholder geometry inheritance (layout/master). |
-| **slides** | `@universal-office/slides` | Web component `<universal-slides>` — the EDITOR: inherits the viewer's painting and edits the package (`deck-edit.ts`: pure functions over the `PptxPackage` that replace only the edited fragment of each part, `xml-edit.ts`; the model is re-read from the package; undo by shallow snapshot of the parts, `history.ts`; blank presentation, `blank-deck.ts`). Optional bars (`topbar`/`bottombar`, `toolbar="compact\|ribbon"`) in `chrome*.ts`, loaded on demand, on top of the `@universal-office/ui` framework — like those of `<universal-write>`: full menus (Arquivo · Editar · Exibir · Inserir · Formatar · Slide · Apresentação · Ajuda; File · Edit · View · Insert · Format · Slide · Slide Show · Help), a ribbon with PowerPoint's tabs, a thumbnails pane and an editable notes pane (writes the slide notes, `setSlideNotes`; `NotesPane` in `chrome-panels.ts`). |
-| **slides-core/export** | (inside `@universal-office/slides-core`) | Exporters `.pptx bytes → output` in `slides-core/src/export` (browser+node, NO video): `pptxToMarkdown` (headings/bullets/GFM tables/notes), `pptxToHtml` (static sections, shapes in %), `pptxToPdf` (vector, 1 page/slide, TTF fonts required, via `@universal-office/converter` in `converter/`), `pptxToImages` (1 PNG/slide via `paintSlideTo`; in node it requires an injected canvas factory). |
-| **viewer** | `@universal-office/slides-viewer` | Web component `<universal-slides-viewer>` (read-only, with controls); `<universal-slides>` extends it. |
+Since 0.10 the engine is the Rust core (`core/`, `core/README.md`); the 0.9 TS package `slides-core` and
+the editor's TS model (`deck-edit`, `xml-edit`, `history`, `blank-deck`) were removed
+(`core/docs/rust-only-plan.md`).
 
-Slide painting is the PURE function `paintSlideTo(ctx, slide, resources, scale)`
-(`slides-core/src/render.ts`): it receives ALREADY decoded images through
-`Map<part, image>` — the web component, the thumbnails and `pptxToImages` use the
-SAME function (a single source of truth for painting).
+| Where | What |
+|---|---|
+| `slides/packages/viewer` (`@universal-office/slides-viewer`) | Web component `<universal-slides-viewer>` (read-only, with controls) over `chunks/uo-slides.wasm`: the shell (controls, slide show, playback clock, media, links) and the canvas painter of the engine's display list (`core/crates/uo-wasm/js/paint-slides.ts`). `<universal-slides>` extends it. |
+| `slides/packages/slides` (`@universal-office/slides`) | Web component `<universal-slides>` — the EDITOR over `chunks/uo-slides-editor.wasm` (the viewer's engine plus the editing session with its undo and the save with fonts); a journal of the calls since the opened bytes recovers the presentation after a WebAssembly trap (`edit-journal.ts`). Optional bars (`topbar`/`bottombar`, `toolbar="compact\|ribbon"`) in `chrome*.ts`, loaded on demand, on top of the `@universal-office/ui` framework — like those of `<universal-write>`: full menus (File · Edit · View · Insert · Format · Slide · Slide Show · Help), a ribbon with PowerPoint's tabs, a thumbnails pane and an editable notes pane (`setSlideNotes`). Exports through `chunks/uo-slides-export.wasm`. |
+| `core/crates/uo-pptx` | The deck: the lossless package session, the slide/layout/master graph, timing and animations, playback and the slide show state, the editing session, `.ppt` (`ppt`), the Slides PDF and the Markdown/HTML exporters. Record: `core/docs/modules/uo-pptx.md`. |
+| `core/crates/uo-dml-render`, `uo-drawingml`, `uo-charts` | Shapes, text, tables, SmartArt and pictures as a display list; DrawingML geometry, colours and effects; charts (shared with Sheet). |
 
 ## Rendering pipeline
 
 ```
-.pptx bytes
-   │  PptxPackage.load (fflate unzip)
+.pptx bytes (or a .ppt through uo-slides-ppt.wasm)
+   │  uo-pptx: package, presentation and slide graph (placeholders inherit from layout → master)
    ▼
-PptxPackage (parts map, order preserved)
-   │  readPresentation (sldSz, slide list via rels)
-   │  readSlide (spTree → shapes; placeholders inherit xfrm from layout→master)
+deck (inside the wasm module)
+   │  uo-dml-render: shapes, text layout, tables, charts → the Slides display list (+ animation slots)
    ▼
-Presentation + Slide[] (shapes: xfrm EMU, fill, line, txBody)
-   │  <universal-slides>.paint()  ◄── scales EMU→px, draws per slide
+display list per slide
+   │  paint-slides.ts paints it on the <canvas> (the main view, thumbnails, the slide show, PNG export)
    ▼
-visible slide in <canvas>
+visible slide
 ```
 
 ## Current coverage (bootstrap, verified against the reference app)

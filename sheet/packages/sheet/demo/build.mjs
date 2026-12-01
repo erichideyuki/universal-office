@@ -1,44 +1,48 @@
-// Build of the <universal-sheet> demo: the bundle (esbuild; the shared packages and the engine's JS side by their src) with the
-// engine in chunks/, and the engine's WebAssembly modules next to it (chunks/uo-sheet-editor.wasm, uo-xls.wasm,
-// uo-sheet-export.wasm). The modules come from core/target/pkg-wasm/ (or UO_SHEET_EDITOR_WASM, UO_XLS_WASM, UO_SHEET_EXPORT_WASM):
-//   cargo build -p uo-wasm --no-default-features --features sheet,sheet-edit --target wasm32-unknown-unknown --profile wasm
-// (and `sheet-xls`, `sheet-export`), copied there. Without them the bundle builds and the page shows the element's error.
-// Usage: npm run build:demo (in sheet/packages/sheet); serve sheet/ and open packages/sheet/demo/.
+// Build of the <universal-sheet> demo (also the Sheet page of the desktop app) and of the site's live bundle (rust-only plan
+// Step 6a). Rust is the only engine: the engine modules (uo-sheet-editor.wasm, uo-xls.wasm, uo-sheet-export.wasm) go next to the
+// output that holds the engine's JS side (tools/lib/engine-wasm.mjs, by the esbuild metafile, as tools/build-pkg.mjs does).
+//
+//   node demo/build.mjs          demo/bundle.js with the lazy parts (bars, engine) in demo/chunks/ and the modules beside the
+//                                engine chunk (git-ignored build outputs).
+//   node demo/build.mjs --site   site/assets/universal-sheet.js (src/index.ts, one minified file) + its modules in site/assets/
+//                                (git-ignored; tools/site/build-dist.mjs copies them into the published site and checks them
+//                                against site/assets/engine-modules.json).
+//
+// The modules come from core/target/pkg-wasm/ (or UO_SHEET_EDITOR_WASM, UO_XLS_WASM, UO_SHEET_EXPORT_WASM); a missing one is a
+// warning (the page shows the element's error), fatal with UO_REQUIRE_ENGINE_WASM=1 (and always for --site). A worktree without
+// node_modules: UO_TOOLS_ROOT=<checkout with them>. Usage: npm run build:demo (in sheet/packages/sheet); serve the repository root
+// (or sheet/) and open packages/sheet/demo/.
 import { createRequire } from 'node:module';
-import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
-import { delimiter, dirname, join } from 'node:path';
+import { existsSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ROOT, recordSiteModules, shipEngineModules, toolsRoot } from '../../../../tools/lib/engine-wasm.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, '..', '..', '..', '..');
-const require = createRequire(join(here, '..', 'package.json'));
-const { build } = require('esbuild');
+const pkg = join(here, '..');
+const tools = toolsRoot();
+const { build } = createRequire(join(tools, 'sheet/package.json'))('esbuild');
+const R = (p) => join(ROOT, p);
 
-const alias = {
-  '@universal-office/fonts': join(root, 'shared/fonts/src/index.ts'),
-  '@universal-office/ui': join(root, 'shared/ui/src/index.ts'),
-  '@universal-office/sheet-engine': join(root, 'core/crates/uo-wasm/js/sheet-engine.ts'),
-  '@universal-office/sheet-editor-engine': join(root, 'core/crates/uo-wasm/js/sheet-editor-engine.ts'),
+const common = {
+  bundle: true, format: 'esm', platform: 'browser', target: 'es2022', metafile: true, logLevel: 'warning', absWorkingDir: pkg,
+  alias: {
+    '@universal-office/fonts': R('shared/fonts/src/index.ts'),
+    '@universal-office/ui': R('shared/ui/src/index.ts'),
+    '@universal-office/sheet-engine': R('core/crates/uo-wasm/js/sheet-engine.ts'),
+    '@universal-office/sheet-editor-engine': R('core/crates/uo-wasm/js/sheet-editor-engine.ts'),
+  },
+  nodePaths: ['sheet', 'write', 'shared/ui', 'shared/fonts'].map((d) => join(tools, d, 'node_modules')).filter((d) => existsSync(d)),
 };
-rmSync(join(here, 'chunks'), { recursive: true, force: true });
-await build({
-  entryPoints: { bundle: join(here, 'main.ts') },
-  bundle: true,
-  format: 'esm',
-  splitting: true,
-  outdir: here,
-  chunkNames: 'chunks/[name]-[hash]',
-  alias,
-  // a checkout without node_modules (a worktree): NODE_PATH points at one that has them
-  nodePaths: (process.env.NODE_PATH ?? '').split(delimiter).filter(Boolean),
-  logLevel: 'warning',
-});
-mkdirSync(join(here, 'chunks'), { recursive: true });
-const modules = [['uo-sheet-editor.wasm', 'UO_SHEET_EDITOR_WASM'], ['uo-xls.wasm', 'UO_XLS_WASM'], ['uo-sheet-export.wasm', 'UO_SHEET_EXPORT_WASM']];
-const missing = [];
-for (const [name, env] of modules) {
-  const from = process.env[env] ?? join(root, 'core/target/pkg-wasm', name);
-  if (existsSync(from)) copyFileSync(from, join(here, 'chunks', name));
-  else missing.push(name);
+
+if (process.argv.includes('--site')) {
+  const built = await build({ ...common, entryPoints: [join(pkg, 'src', 'index.ts')], outfile: R('site/assets/universal-sheet.js'), minify: true, legalComments: 'eof' });
+  recordSiteModules('universal-sheet.js', shipEngineModules(built.metafile, pkg, { label: 'site universal-sheet.js', required: true }));
+} else {
+  rmSync(join(here, 'chunks'), { recursive: true, force: true });
+  const built = await build({
+    ...common,
+    entryPoints: { bundle: join(here, 'main.ts') }, outdir: here, splitting: true, chunkNames: 'chunks/[name]-[hash]',
+  });
+  shipEngineModules(built.metafile, pkg, { label: 'sheet demo' });
 }
-console.log(`demo/bundle.js + chunks/${missing.length ? ` (missing: ${missing.join(', ')} — see the header of demo/build.mjs)` : ' with the engine modules'}`);

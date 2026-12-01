@@ -29,7 +29,7 @@ you propose.
   allocated bytes, peak memory, wasm size, before and after.
 - Split the list in two: **result-preserving** (parity stays 100%) and **result-changing**.
   A result-changing proposal needs evidence that the new result is closer to Word (the
-  oracle in `write/packages/docx-layout/test/oracle`), and the maintainer decides each one.
+  oracle in `core/tests/fixtures/word-layout-oracle`), and the maintainer decides each one.
 - Do not propose a change whose gain you cannot measure.
 - Stay within the browser baseline of the skill (Safari 15 / iOS 15): no wasm SIMD, threads or
   memory64 unless the proposal includes a fallback build and the maintainer approves it.

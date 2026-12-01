@@ -826,7 +826,30 @@ const MIME = {
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   '.ppt': 'application/vnd.ms-powerpoint',
+  // the Rust engine modules (0.10): compiled while they download (WebAssembly.compileStreaming needs this type)
+  '.wasm': 'application/wasm',
 };
+
+// Content Security Policy of the editor pages (/packages/<editor>/demo/*.html): scripts only from the app's own origin,
+// WebAssembly allowed — 'wasm-unsafe-eval' compiles the Rust engine modules (and the Hunspell one); eval()/new Function()
+// stay blocked —, the spell checker's module Worker from a blob: URL, no plugins, no <base>, no form posts. Styles inline
+// (the components' shadow roots), images/fonts/media also from data: and blob: (pasted images, embedded fonts, media of
+// the decks). The welcome page has its own (stricter) policy in its <meta>.
+const EDITOR_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data: blob:",
+  "media-src 'self' data: blob:",
+  "connect-src 'self' data: blob:",
+  "frame-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+const EDITOR_PAGE = /^\/packages\/(editor|sheet|slides)\/demo\/([^/]*\.html)?$/;
 
 // Fontes proprietárias que as páginas do Sheet e do Slides referenciam por
 // arquivo (aptos-*.ttf, fonts/os/arial-*…) não vêm no app — a licença não
@@ -869,6 +892,7 @@ function serve() {
       const headers = (file) => ({
         'content-type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
         'cache-control': 'no-store',
+        ...(EDITOR_PAGE.test(pathname) ? { 'content-security-policy': EDITOR_CSP } : {}),
       });
       const file = fileForUrl(pathname, referer);
       if (file) {

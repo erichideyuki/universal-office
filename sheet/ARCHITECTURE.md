@@ -48,24 +48,24 @@ renders and compares with `pixel-compare.mjs` (grayscale + 3×3 blur + tolerance
 The structural metric (blur) separates structure from antialiasing phase between
 rasterizers.
 
-## Packages (npm workspaces monorepo)
+## Packages and crates
 
-| Package | npm | Purpose |
-|---|---|---|
-| **sheet-core** | `@universal-office/sheet-core` | Model + OOXML parse/serialize. `XlsxPackage` (lossless container), `parseXml`, reading of workbook/worksheets/sharedStrings/styles/theme, pt-BR `formatValue` (1:1 oracle). |
-| **sheet** | `@universal-office/sheet` | The `<universal-sheet>` web component. Renders the grid on canvas: cells, styles, merges, frozen panes (4 quadrants), rich text, charts, hyperlinks, inline editing. |
-| **sheet-core/export** | (inside `@universal-office/sheet-core`) | Pure exporters (browser+node) in `sheet-core/src/export`: CSV/TSV (`;`, RFC 4180, CRLF), Markdown (GFM), HTML (inline styles), PDF and Markdown through `@universal-office/converter` (`converter/`), ODS (OpenDocument) and SpreadsheetML 2003. Displayed values through pt-BR `formatValue`. |
-| **calc** | `@universal-office/sheet-calc` | Calculation engine (formulas, functions, recalculation) — see `calc/`. |
-| _sheet-layout_ (future) | `@universal-office/sheet-layout` | Extracted grid engine (today the layout lives in the web component; pure functions in `grid-layout.ts`). |
+Since 0.10 the engine is the Rust core (`core/`, `core/README.md`); the 0.9 TS packages
+`sheet-core` and `calc` were removed (`core/docs/rust-only-plan.md`).
 
-> **Build**: the `sheet-core` exporters (PDF and Markdown) use the
-> `@universal-office/converter` from `converter/` through its `dist/` — in a clean checkout run
-> `npm run install:converter` at the root before building sheet. Sheet no longer
-> depends on any package from `write/`.
+| Where | What |
+|---|---|
+| `sheet/packages/sheet` (`@universal-office/sheet`) | The `<universal-sheet>` web component: the shell around the engine — input, selection, inline editing, the bars, the canvas painter of the engine's display list (`core/crates/uo-wasm/js/paint-slides.ts`, shared with Slides), scrolling and zoom. |
+| `core/crates/uo-xlsx` | The workbook: the lossless reader and surgical save, `.xls` (`xls`), the grid geometry and the viewport display list (`grid`, `view`), the editing session with its undo (`session`), the exporters (`export`: CSV/TSV, Markdown, HTML, ODS, SpreadsheetML 2003, PDF as Excel prints). Record: `core/docs/modules/uo-xlsx.md`. |
+| `core/crates/uo-calc` | The cell store and the calculation engine (formulas, functions, recalculation, pt-BR and en-US formula locales). Record: `core/docs/modules/uo-calc.md`. |
+| `core/crates/uo-numfmt`, `uo-charts`, `uo-dml-render` | Number formats (the pt-BR display, 1:1 oracle), charts and drawings, shared with Slides. |
+
+The element loads `chunks/uo-sheet-editor.wasm` (the uo-wasm `sheet,sheet-edit` build) with the first
+workbook, `uo-xls.wasm` for a `.xls` and `uo-sheet-export.wasm` on the first export.
 
 ## Stack
 
-TypeScript ES2022/ESM, `fflate` (sync zip/unzip), `pngjs` (pixel diff),
+The engine in Rust (WebAssembly); the shell in TypeScript ES2022/ESM, `pngjs` (pixel diff),
 Vitest (co-located `*.test.ts` tests), `tsc` builds, `esbuild` app/demo,
 desktop app (Electron, `desktop/`, the suite with the three editors). No React/Vite
 — the editor is a web component rendering on canvas.
@@ -79,20 +79,17 @@ desktop app (Electron, `desktop/`, the suite with the three editors). No React/V
 - Docs in English; code comments in **pt-BR**; identifiers in English.
 - Experiments named `NNN-kebab-name.ps1`, results mirrored in `results/NNN-*/`.
 
-## Rendering pipeline (target)
+## Rendering pipeline
 
 ```
-.xlsx bytes
-   │  XlsxPackage.load (fflate unzip)
+.xlsx bytes (or a .xls through uo-xls.wasm)
+   │  uo-xlsx: lossless package, lazy streaming reader, open recalculation (uo-calc)
    ▼
-XlsxPackage (parts map, order preserved)
-   │  readWorkbook / readSharedStrings / readStyles / readWorksheet
+workbook + editing session (inside the wasm module)
+   │  grid geometry (column widths, row heights, merges, frozen panes) + pagination
    ▼
-Workbook (sheets, cells with style/formula/value)
-   │  <universal-sheet>.layout()  ◄── grid engine + pagination
-   ▼
-SheetLayout[] (absolute positions: columns, rows, merged cells)
-   │  <universal-sheet>.paint()    ◄── draws the grid on a <canvas> per sheet
+viewport display list (the Slides list stream with the Sheet items)
+   │  <universal-sheet> paints it on a <canvas> (paint-slides.ts)
    ▼
 visible sheet
 ```
@@ -103,9 +100,10 @@ faithfully. We control every pixel.
 
 ## Editing and bars (chrome)
 
-`<universal-sheet>` edits the workbook through the SAME model used for reading (no parallel
-model): the calculation engine writes the values into `worksheet.rows`, and the
-toolbar operations change the model directly and mark what to rewrite.
+`<universal-sheet>` edits the workbook through the engine's editing session (`uo-xlsx` `session`, the SAME
+model used for reading — no parallel model): the calculation writes the values into the cell store and the
+operations mark what the save rewrites. The rules below were measured in Excel for the 0.9 TS engine and
+ported as they were.
 
 - **Range selection**: active cell (`sel`) + corner (`corner`) +
   range (`range`, expanded until it contains whole merges); whole columns
@@ -118,19 +116,19 @@ toolbar operations change the model directly and mark what to rewrite.
 - **Copy/paste**: the tab-separated text goes to the system
   clipboard (`copy`/`cut`/`paste` events of the canvas); the internal copy carries the
   edit text with the RELATIVE references shifted
-  (`SheetCalc.copyText`: `parseFormula` at the source → `printFormula` at the
-  destination → `toLocal`) and the style.
-- **Formatting**: the `XfPool` (sheet-calc.ts), which already derived xfs for the
+  (the formula parsed at the source and printed at the destination, in the
+  formula locale) and the style.
+- **Formatting**: the style pool of the session, which already derived xfs for the
   formats that input applies, also derives font, fill, borders and
   alignment; on save it appends the new `<font>`/`<fill>`/
   `<border>`/`<xf>` to styles.xml — the new font copies the XML of the template font (theme
   color, family, scheme) changing only what changed; the `<xf>` copies the source one
   (protection, extLst) — without touching anything else. Whole columns/rows get
   `<col style>` / `<row s customFormat>`, as Excel does.
-- **Saving**: `updateWorksheetXml(xml, ws, { merges, sheetView })` rewrites
+- **Saving**: the surgical save rewrites
   `<sheetData>`/`<cols>` and, only in the sheets where they changed, `<mergeCells>` and the
   1st `<sheetView>` (`showGridLines` and the frozen `<pane>`; a plain split from the
-  file stays). File › New is `blankWorkbook()` (sheet-core/blank.ts);
+  file stays). File › New is the engine's blank workbook (`newWorkbook()`);
   Insert Sheet appends the part and reopens the saved workbook.
 - **Bars** (`chrome*.ts`, on-demand chunk; only with `topbar`/`bottombar`):
   declared on top of the `shared/ui/src/toolbar` framework like Write's —

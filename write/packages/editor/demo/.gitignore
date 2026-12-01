@@ -1,0 +1,3 @@
+# the engine modules demo/build.mjs copies next to the bundles (build outputs: core/target/pkg-wasm)
+*.wasm
+chunks/*.wasm

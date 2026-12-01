@@ -1,9 +1,10 @@
 <!doctype html>
 <!-- Demo standalone do <universal-write-diff>: carrega dois .docx por querystring
-     (?a=/caminho.docx&b=/caminho.docx) ou o par padrão de temp/. Servir a
-     partir da raiz do write/ (python -m http.server). The engine is uo-compare.wasm
-     (cargo build -p uo-wasm --features compare --target wasm32-unknown-unknown --profile wasm):
-     copy it to demo/uo-compare.wasm (next to bundle.js) or pass ?wasm=<url>. -->
+     (?a=/caminho.docx&b=/caminho.docx) ou o par de exemplo do site
+     (site/assets/samples/rel-v1.docx e rel-v2.docx). Build: node demo/build.mjs
+     (bundle.js + uo-compare.wasm ao lado, de core/target/pkg-wasm); servir a RAIZ
+     do repositório e abrir /write/packages/compare/demo/. ?wasm=<url> usa outro
+     uo-compare.wasm. -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
@@ -17,11 +18,12 @@
 <body>
   <universal-write-diff id="wd"></universal-write-diff>
   <script type="module">
-    import { configureCompare } from '/packages/compare/demo/bundle.js';
+    import { configureCompare } from './bundle.js';
     const q = new URLSearchParams(location.search);
     if (q.get('wasm')) configureCompare(q.get('wasm'));
-    const aPath = q.get('a') ?? '/temp/rel-v1.docx';
-    const bPath = q.get('b') ?? '/temp/rel-v2.docx';
+    const sample = (n) => new URL(`../../../../site/assets/samples/${n}`, location.href).pathname;
+    const aPath = q.get('a') ?? sample('rel-v1.docx');
+    const bPath = q.get('b') ?? sample('rel-v2.docx');
     const get = async (p) => new Uint8Array(await (await fetch(p)).arrayBuffer());
     const wd = document.getElementById('wd');
     await wd.loadPair(await get(aPath), await get(bPath), {

@@ -2,8 +2,12 @@
 // inglês: troca o texto de <a:t>/<c:v> nos XMLs de slides, gráficos e
 // diagramas EM MEMÓRIA — as amostras do repositório não mudam.
 import { createRequire } from 'node:module';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const { unzipSync, zipSync, strFromU8, strToU8 } = createRequire(new URL('../../write/package.json', import.meta.url))('fflate');
+// UO_TOOLS_ROOT=<checkout with node_modules>: a worktree without them (as tools/build-pkg.mjs)
+const TOOLS = process.env.UO_TOOLS_ROOT ? pathToFileURL(path.join(path.resolve(process.env.UO_TOOLS_ROOT), '/')) : new URL('../../', import.meta.url);
+const { unzipSync, zipSync, strFromU8, strToU8 } = createRequire(new URL('write/package.json', TOOLS))('fflate');
 
 const EN = {
   // reference.pptx

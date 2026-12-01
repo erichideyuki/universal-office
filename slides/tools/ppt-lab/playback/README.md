@@ -23,7 +23,7 @@ Requirements: Windows + PowerPoint 16 (COM), ffmpeg/ffprobe on the PATH, Playwri
 |---|---|---|
 | corpus | `gen-playback.ps1` | generates the decks `samples/playback/pb-*.pptx` **and** `.ppt` through COM (+ `showcase_animado.ppt`) |
 | oracle | `capture-ppt.ps1` | `Presentation.CreateVideo` (rehearsed timings, N fps, 720p, quality 100) → `ppt.mp4`; `ppt-manifest.json` (transition/timing/effects through COM); `ppt-slides/slideN.png` (final state) |
-| ours | `capture-ours.mjs` + `harness.ts/html` | viewer in `play()` in headless Chromium under a **virtual clock** (`page.clock`); each frame at the exact instant of the PowerPoint frame → lossless `ours.mkv` + `ours-timeline.json`. Video/GIF in `media: 'seek'` mode (exact seek before each frame); `.ppt` opens through the converter in `slides-core/src/ppt` |
+| ours | `capture-ours.mjs` + `harness.ts/html` | viewer in `play()` in headless Chromium under a **virtual clock** (`page.clock`); each frame at the exact instant of the PowerPoint frame → lossless `ours.mkv` + `ours-timeline.json`. Video/GIF in `media: 'seek'` mode (exact seek before each frame); `.ppt` opens through the converter (`uo-slides-ppt.wasm`, `core/crates/uo-pptx` `ppt`) |
 | compare | `compare-playback.mjs` | metrics + `report.html` per deck/format + `index.html` |
 | support | `inspect-timing.mjs`, `fonts.mjs`, `frames.mjs`, `serve.mjs` | timing model of a deck; OS fonts (theme + typefaces) for the harness; video reading; server with Range |
 | diagnostics | `diag-effects.mjs`, `strip.mjs`, `trans-curves.py`, `fade-curve.py`, `slide-phase.py` | ranking of effects by divergence; PowerPoint × ours frame strip; reveal curve per transition; blend curve of the fade; real start of each slide in the app (fade phase) |
@@ -58,7 +58,7 @@ Analysis at 640×360, channel tolerance 40 (like `compare-deck.mjs`):
 ## Timing semantics measured in PowerPoint (oracle)
 
 Measured frame by frame in the videos (calibration decks + `pb-tempo`) and
-implemented in `slides-core/src/timing.ts` + `playback.ts`:
+implemented in `core/crates/uo-pptx` (`timing*.rs`, `playback.rs`; in 0.9 `slides-core/src/timing.ts` + `playback.ts`):
 
 1. **HYBRID export clock**: the timeline (timings, animations) advances
    **33 ms per frame** (10 s = 303 frames), but **transitions and media count
@@ -157,8 +157,8 @@ implemented in `slides-core/src/timing.ts` + `playback.ts`:
 
 The video export does not show the presenter; the probe runs a real F5 through COM
 (`SlideShowSettings.Run`, `View.Next/Previous/GotoSlide`) and reads `GetClickIndex`,
-`State` and `SlideElapsedTime`. Implemented in `slides-core/src/slideshow.ts`
-(`SlideShow`) and in the viewer's `present()`.
+`State` and `SlideElapsedTime`. Implemented in `core/crates/uo-pptx` (`show.rs`; in 0.9
+`slides-core/src/slideshow.ts`) and in the viewer's `present()`.
 
 1. **Slide with a timing** ("use timings" on): "on click" steps
    fire **on their own**, at the same times as in the export (K+1 equal waits) — 3 s

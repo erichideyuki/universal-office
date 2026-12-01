@@ -1,6 +1,7 @@
-import '../src/universal-write.js';
+import { UniversalWriteElement } from '../src/universal-write.js';
 import { createMentionPlugin } from '../src/mention-plugin.js';
-import type { UniversalWriteElement } from '../src/universal-write.js';
+// the editor's engine module inside the bundle (demo/build.mjs --offline: binary loader), so nothing is fetched
+import editorWasm from 'uo-write-editor.wasm';
 import type { UniversalWriteFontAsset } from '../src/plugins.js';
 
 import aptosRegular from '../../../tools/word-lab/fonts/aptos-regular.ttf';
@@ -34,6 +35,7 @@ const assets: UniversalWriteFontAsset[] = [
 
 // Smoke test explícito: qualquer acesso de rede em runtime derruba o demo.
 globalThis.fetch = async () => { throw new Error('offline demo: fetch proibido'); };
+UniversalWriteElement.configureEngine({ wasm: editorWasm as Uint8Array });
 
 const editor = document.querySelector('universal-write') as UniversalWriteElement;
 const people = [
