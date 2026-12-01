@@ -12,10 +12,12 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { frozenRoot } from '../../../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../../../../..');
-const root = process.env.UO_TS_ROOT ? resolve(process.env.UO_TS_ROOT) : repo;
+// UO_TS_ROOT, else the frozen checkout (the TS engines left the repository: rust-only plan Step 3)
+const root = frozenRoot('write');
 const file = (rel) => new Uint8Array(readFileSync(join(repo, rel)));
 const imp = (p) => import(pathToFileURL(join(root, p)).href);
 

@@ -1,3 +1,4 @@
+// The TS side is the frozen checkout the caller passes (UO_TS_ROOT): the TS engines are not in this repository.
 // B5b: the pictures the browser cannot decode (metafiles, PICT, TIFF) as the frozen viewer makes them: `rasterizeSpecialImage` of
 // raster.ts over a canvas, once per part, at the display size of the first picture that uses the part (`picDisplaySize`,
 // universal-slides-viewer.ts). The canvas is a recording canvas of a recorder of its own, so the slide's stream does not contain

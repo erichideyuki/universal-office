@@ -1,3 +1,4 @@
+// The TS side is the frozen checkout the caller passes (UO_TS_ROOT): the TS engines are not in this repository.
 // The non-font facets of the stage-4 parity capture of uo-fonts (imported by capture_fonts.mjs, which
 // writes them to the same tests/parity/fonts.cap): odttf keys, style names, language tags, the
 // catalog tables, the hyphenation patterns and the hyphens of the oracle words, and the embedding

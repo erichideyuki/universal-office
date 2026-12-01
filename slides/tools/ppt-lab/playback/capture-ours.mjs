@@ -17,6 +17,8 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, dirname, basename, extname, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { deckFamilies, syncFonts } from './fonts.mjs';
+import { productAliases } from '../../../../tools/build-pkg.mjs';
+import { frozenAliases, frozenPath } from '../../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const slidesRoot = join(here, '..', '..', '..');
@@ -40,12 +42,12 @@ const decks = argv;
 if (!decks.length) { console.error('uso: capture-ours.mjs --out <dir> deck.pptx …'); process.exit(1); }
 
 // ── fontes do SO usadas pelos decks (harness carrega ./.fonts/fonts.css) ──
-// .ppt: converte com o MESMO conversor do player (src, via esbuild) antes de varrer o XML
+// .ppt: converte com o conversor do slides-core CONGELADO (o TS saiu do repositório: tools/lib/frozen-ts.mjs) antes de varrer o XML
 let convertPpt = null;
 if (decks.some((d) => /\.ppt$/i.test(d))) {
   const conv = join(here, '.ppt-convert.bundle.mjs');
   await build({
-    entryPoints: [join(slidesRoot, 'packages', 'slides-core', 'src', 'ppt', 'index.ts')],
+    entryPoints: [frozenPath('slides/packages/slides-core/src/ppt/index.ts', 'slides')],
     bundle: true, format: 'esm', platform: 'node', outfile: conv, logLevel: 'warning',
   });
   ({ convertPptToPptx: convertPpt } = await import(pathToFileURL(conv).href));
@@ -65,11 +67,9 @@ await build({
   bundle: true,
   format: 'esm',
   outfile: join(here, 'harness.bundle.js'),
-  alias: {
-    '@universal-office/slides-core': join(slidesRoot, 'packages', 'slides-core', 'src', 'index.ts'),
-    '@universal-office/charts': join(slidesRoot, '..', 'shared', 'charts', 'src', 'index.ts'),
-    '@universal-office/drawingml': join(slidesRoot, '..', 'shared', 'drawingml', 'src', 'index.ts'),
-  },
+  // the viewer is Rust-only since 0.10 (product aliases of tools/build-pkg.mjs); harness.ts still takes playbackStateAt from the
+  // FROZEN slides-core (tools/lib/frozen-ts.mjs) as its reference clock
+  alias: { ...productAliases(), '@universal-office/slides-core': frozenAliases('slides')['@universal-office/slides-core'] },
   logLevel: 'warning',
 });
 

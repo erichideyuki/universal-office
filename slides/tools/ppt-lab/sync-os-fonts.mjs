@@ -17,12 +17,14 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { fontInfo } from './playback/fonts.mjs';
+import { frozenPath } from '../../../tools/lib/frozen-ts.mjs';
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
 const slidesRoot = join(here, '..', '..');
-const { PptxPackage } = require(join(slidesRoot, 'packages/slides-core/dist/package.js'));
-const { collectDeckTypefaces } = require(join(slidesRoot, 'packages/slides-core/dist/fonts.js'));
+// the deck readers of the FROZEN slides-core (the TS engine left the repository: tools/lib/frozen-ts.mjs)
+const { PptxPackage } = require(frozenPath('slides/packages/slides-core/dist/package.js', 'slides'));
+const { collectDeckTypefaces } = require(frozenPath('slides/packages/slides-core/dist/fonts.js', 'slides'));
 
 const decks = process.argv.slice(2).length ? process.argv.slice(2) : [join(slidesRoot, 'samples', 'haunted-mansion.pptx')];
 const outDir = join(slidesRoot, 'packages', 'slides', 'demo', 'fonts', 'os');

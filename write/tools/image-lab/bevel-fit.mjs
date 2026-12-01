@@ -6,8 +6,9 @@
 // baixo, da normal para fora) e t = distância à borda / largura do chanfro (24
 // faixas) + a face. Saída: tabelas base64 (D, S) no formato de light3d.ts.
 //
-//   node tools/image-lab/bevel-fit.mjs [--show prst] [--write]   (--write grava shared/drawingml/src/bevel-word.ts)
+//   node tools/image-lab/bevel-fit.mjs [--show prst] [--write]   (--write grava core/target/regenerated/shared/drawingml/src/bevel-word.ts: o drawingml TS saiu do repositório; a tabela Rust é uo-drawingml src/tables/word_bevel.rs, gerada por core/crates/uo-drawingml/tools/gen-tables.mjs)
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { regeneratedPath } from '../../../tools/lib/frozen-ts.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -84,6 +85,6 @@ if (process.argv.includes('--write')) {
     '};',
     '',
   ].join(String.fromCharCode(10));
-  writeFileSync(join(here, '..', '..', '..', 'shared', 'drawingml', 'src', 'bevel-word.ts'), src);
+  writeFileSync(regeneratedPath('shared/drawingml/src/bevel-word.ts'), src);
   console.log(Object.keys(out).length, 'tabelas gravadas');
 } else console.log(JSON.stringify(out, null, 1));

@@ -8,8 +8,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { strFromU8, unzipSync } from 'fflate';
-import { convertPptToPptx } from '../../../packages/slides-core/src/ppt/index.js';
-import { PptxPackage, readPresentation, readSlide } from '../../../packages/slides-core/src/index.js';
+import { convertPptToPptx } from '@frozen-ts/slides/packages/slides-core/src/ppt/index.js';
+import { PptxPackage, readPresentation, readSlide } from '@frozen-ts/slides/packages/slides-core/src/index.js';
 
 const here = process.env['LAB_DIR'] ?? dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);

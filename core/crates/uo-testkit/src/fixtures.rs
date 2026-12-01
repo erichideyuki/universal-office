@@ -19,13 +19,25 @@ pub const DOCX: &str = "core/tests/fixtures/docx";
 pub const CALC_ORACLE: &str = "core/tests/fixtures/calc-oracle";
 /// The Slides fixtures: `Chivo-regular.fntdata` (was `slides/packages/slides-core/test/fixtures`).
 pub const SLIDES: &str = "core/tests/fixtures/slides";
+/// The inputs of the 0.9 .NET tests that Rust captures key (`input/*.docx|pptx|xlsx`, two pictures of
+/// `expected/doc/imagens`): kept when the C#-only port left the repository (rust-only plan Step 5; was `dotnet/tests/fixtures`).
+pub const DOTNET: &str = "core/tests/fixtures/dotnet";
+/// The converter's processing fixtures (`synthetic.docx`, `showcase.xlsx`, `reference.pptx`) that Rust captures key: kept when the
+/// converter's TS readers left the repository (rust-only plan Step 4; were `converter/packages/<docs|sheets|slides>-processing/test/fixtures`).
+pub const CONVERTER_DOCS: &str = "core/tests/fixtures/converter-docs";
+pub const CONVERTER_SHEETS: &str = "core/tests/fixtures/converter-sheets";
+pub const CONVERTER_SLIDES: &str = "core/tests/fixtures/converter-slides";
 
 /// Every moved tree: (the key prefix = its old repository path, its directory under the repository root).
-pub const MOVED: [(&str, &str); 4] = [
+pub const MOVED: [(&str, &str); 8] = [
     ("write/packages/docx-layout/test/oracle", WORD_LAYOUT_ORACLE),
     ("write/packages/docx-core/test/fixtures", DOCX),
     ("sheet/packages/calc/test/oracle", CALC_ORACLE),
     ("slides/packages/slides-core/test/fixtures", SLIDES),
+    ("dotnet/tests/fixtures", DOTNET),
+    ("converter/packages/docs-processing/test/fixtures", CONVERTER_DOCS),
+    ("converter/packages/sheets-processing/test/fixtures", CONVERTER_SHEETS),
+    ("converter/packages/slides-processing/test/fixtures", CONVERTER_SLIDES),
 ];
 
 /// `prefix` and the rest of `p` past it when `p` is `prefix` or `prefix/…`.

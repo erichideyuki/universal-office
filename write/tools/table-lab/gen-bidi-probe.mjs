@@ -4,12 +4,13 @@
 // célula e das bordas com o motor (node … --ours imprime as do motor).
 //   node tools/table-lab/gen-bidi-probe.mjs <pasta> [--ours]
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
-import { DocxPackage, writeDocument, readFullDocument, blankDocxPackage, tableOps as T } from '../../packages/docx-core/dist/index.js';
+import { frozenImport } from '../../../tools/lib/frozen-ts.mjs';
+const { DocxPackage, writeDocument, readFullDocument, blankDocxPackage, tableOps: T } = await frozenImport('write/packages/docx-core/dist/index.js');
 
 const out = process.argv[2];
 mkdirSync(out, { recursive: true });
 if (process.argv.includes('--ours')) {
-  const { layoutDocument } = await import('../../packages/docx-layout/dist/index.js');
+  const { layoutDocument } = await frozenImport('write/packages/docx-layout/dist/index.js');
   const { createNodeFontProvider } = await import('../corpus-lab/node-fonts.mjs');
   const pkg = DocxPackage.load(readFileSync(`${out}/${process.argv.includes("--ltr") ? "ltr" : "bidi"}.docx`));
   const full = readFullDocument(pkg);

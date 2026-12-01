@@ -13,8 +13,8 @@
 //                                   machine's installed fonts (never versioned). LQ21: for the gate
 //                                   the capture is regenerated in the same run as the Rust replay,
 //                                   on the same machine, and a face whose digest differs fails it
-//   --mode files <a.docx> …         the given files, installed fonts (the .NET synthetic inputs:
-//                                   dotnet/tests/fixtures/input/*.docx)
+//   --mode files <a.docx> …         the given files, installed fonts (e.g. the 0.9 .NET synthetic
+//                                   inputs, dotnet/tests/fixtures/input of a frozen checkout)
 // Options:
 //   --out <file>      capture file (default tests/captures/layout-<mode>.capture)
 //   --dump <dir>      per document: <key>.p1.bin (the raw P1 stream, for the Rust adapter check and

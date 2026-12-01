@@ -387,7 +387,7 @@ fn d2b_f8_session_matches_the_element() {
                 replay.skip(&rec.key, "doc");
                 b64(d)
             }
-            None => std::fs::read(uo_testkit::fixtures::path(&root, &rel)).unwrap(),
+            None => std::fs::read(uo_testkit::fixtures::path(&root, rel)).unwrap(),
         };
         // the element's save counters (`freshId` of serialize.ts) start at the page's first load,
         // unless the page saved before (the synthetic builds)

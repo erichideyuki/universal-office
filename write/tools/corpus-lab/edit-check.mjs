@@ -12,6 +12,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createRea
 import { join, dirname, normalize, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
+import { frozenAliases, frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
+import { productAliases } from '../../../tools/build-pkg.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const writeRoot = join(here, '..', '..');
@@ -31,16 +33,9 @@ await build({
   entryPoints: [join(here, 'edit-harness.ts')],
   bundle: true, format: 'esm', logLevel: 'warning', sourcemap: 'inline',
   outfile: join(buildDir, 'harness.bundle.js'),
-  alias: {
-    '@universal-office/docx-core': join(ed, 'docx-core', 'src', 'index.ts'),
-    '@universal-office/docx-layout': join(ed, 'docx-layout', 'src', 'index.ts'),
-    '@universal-office/fonts': join(repoRoot, 'shared', 'fonts', 'src', 'index.ts'),
-    '@universal-office/drawingml': join(repoRoot, 'shared', 'drawingml', 'src', 'index.ts'),
-    '@universal-office/ui': join(repoRoot, 'shared', 'ui', 'src', 'index.ts'),
-    '@universal-office/collation': join(repoRoot, 'sheet', 'packages', 'calc', 'src', 'collation.ts'),
-    '@universal-office/spell-sources': join(repoRoot, 'shared', 'spell', 'src', 'sources.ts'),
-    '@universal-office/compare': join(ed, 'compare', 'src', 'index.ts'),
-  },
+  // the editor is Rust-only since 0.10: the product aliases of tools/build-pkg.mjs (internal packages + the engine's JS side);
+  // edit-harness.ts still reads documents with the FROZEN docx-core (tools/lib/frozen-ts.mjs)
+  alias: { ...productAliases(), '@universal-office/docx-core': frozenAliases('write')['@universal-office/docx-core'] },
 });
 writeFileSync(join(buildDir, 'harness.html'),
   '<!doctype html><meta charset="utf-8"><body style="margin:0"></body><script type="module" src="/__lab/harness.bundle.js"></script>');
@@ -1064,7 +1059,7 @@ if (want('notes')) {
   // controle de conteúdo de texto sem formatação (ou data, caixa de combinação, lista
   // suspensa): o Word recusa a nota ali (oráculo notes-lab, cc-*); rich text aceita
   const ccSdt = (pr, content) => `<w:sdt><w:sdtPr><w:id w:val="7"/>${pr}</w:sdtPr><w:sdtContent>${content}</w:sdtContent></w:sdt>`;
-  const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
+  const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
   const ccPkg = core.blankDocxPackage();
   ccPkg.setPartText('word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
     ccSdt('<w:text/>', '<w:p><w:r><w:t>Titulo da capa</w:t></w:r></w:p>') +
@@ -1292,7 +1287,7 @@ if (want('refs')) {
   // ali deixam o arquivo "corrompido" no Word (corpus: lossless-check --refs ×
   // word-open-check -Refs) — o editor recusa, como a nota (canInsertNote)
   const ccSdt = (pr, content) => `<w:sdt><w:sdtPr><w:id w:val="7"/>${pr}</w:sdtPr><w:sdtContent>${content}</w:sdtContent></w:sdt>`;
-  const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
+  const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
   const ccPkg = core.blankDocxPackage();
   ccPkg.setPartText('word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
     ccSdt('<w:text/>', '<w:p><w:r><w:t>Titulo da capa</w:t></w:r></w:p>') +
@@ -1672,7 +1667,7 @@ if (want('toc')) {
 // salvos + manifest.tsv para o word-open-check -Toc (o Word atualiza o mesmo sumário
 // e compara as entradas).
 if (want('toccorpus')) {
-  const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
+  const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
   const CORPUS = process.env.CORPUS_ROOT ?? 'E:/UniversalWriteTest';
   const lim = Number(opt('toc-limit', 40));
   const outDir = opt('toc-out');

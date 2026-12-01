@@ -3,7 +3,7 @@
 //
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/show-doc.ts <arq.ppt>
 import { readFileSync } from 'node:fs';
-import { readPptDocument } from '../../../packages/slides-core/src/ppt/ppt-reader.js';
+import { readPptDocument } from '@frozen-ts/slides/packages/slides-core/src/ppt/ppt-reader.js';
 
 const d = readPptDocument(new Uint8Array(readFileSync(process.argv[2]!)));
 console.log(`slide ${d.slideW}×${d.slideH} mu, tipo ${d.slideSizeType}, 1º nº ${d.firstSlideNumber}, lcid 0x${(d.docLcid ?? 0).toString(16)}, omitTitlePlace=${d.omitTitlePlace}`);

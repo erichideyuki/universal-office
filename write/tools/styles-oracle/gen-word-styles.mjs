@@ -12,6 +12,7 @@
 // settings/fontTable do documento em branco e as definições dos built-ins
 // (sem rsids), como o Word as grava quando o estilo é usado. Nenhuma fonte.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { regeneratedPath } from '../../../tools/lib/frozen-ts.mjs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +22,9 @@ const { unzipSync, strFromU8 } = require('fflate');
 const lab = process.argv[2];
 if (!lab) { console.error('uso: gen-word-styles.mjs <pasta do lab>'); process.exit(1); }
 const here = dirname(fileURLToPath(import.meta.url));
-const outFile = join(here, '..', '..', 'packages', 'docx-core', 'src', 'word-styles.ts');
+// docx-core left the repository (rust-only plan Step 3): the module goes to core/target/regenerated (tools/lib/frozen-ts.mjs);
+// the Rust table (uo-docx src/data/word_styles.rs) is generated from it by core/crates/uo-docx/tools/gen-data.mjs
+const outFile = regeneratedPath('write/packages/docx-core/src/word-styles.ts');
 
 const part = (f, p) => strFromU8(unzipSync(readFileSync(join(lab, f)))[p]);
 const noRsid = (x) => x.replace(/<w:rsid w:val="[^"]*"\/>/g, '').replace(/ w:rsid(?:R|RDefault|P|RPr|Sect)?="[^"]*"/g, '');

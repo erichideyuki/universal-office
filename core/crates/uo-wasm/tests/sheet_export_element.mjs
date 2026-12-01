@@ -160,8 +160,9 @@ globalThis.fetch = async (url) => {
   const data = readFileSync(file);
   return { ok: true, status: 200, url: u, headers: { get: () => 'font/ttf' }, arrayBuffer: async () => data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) };
 };
-// EX-1: the converter's xlsx/ over sheet-core's reader and formatter (the reference of the Rust exporters), on both sides
-const b = bundleElements(out, { entryExports: ["export { appFor } from '@src/chrome-app.ts';"], alias: (base) => ({ '@universal-office/sheets-processing': join(base, 'sheet/packages/sheet-core/src/core.ts') }) });
+// EX-1: the converter's xlsx/ over sheet-core's reader and formatter (the reference of the Rust exporters) on the frozen side;
+// this repository has no sheet-core any more (rust-only plan Step 3), its element exports through uo-sheet-export.wasm
+const b = bundleElements(out, { entryExports: ["export { appFor } from '@src/chrome-app.ts';"], alias: (base) => (base === root ? {} : { '@universal-office/sheets-processing': join(base, 'sheet/packages/sheet-core/src/core.ts') }) });
 const { dom, ts: tsMod, rs: mod } = await loadElements(b);
 mod.FontResolver.shared().configure({ baseUrl: 'fonts:' });
 tsMod.FontResolver.shared().configure({ baseUrl: 'fonts:' });

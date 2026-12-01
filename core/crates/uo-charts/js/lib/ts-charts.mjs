@@ -1,3 +1,4 @@
+// The TS side is the frozen checkout the caller passes (UO_TS_ROOT): the TS engines are not in this repository.
 // Loaders of the frozen TS the chart capture runs over, and the TWO host bridges rebuilt with a call log:
 //   ppt  slides-core `chart-engine.ts` `parseChart` (no canonical prefixes, `colorFromDml` over the deck theme, images)
 //   xl   sheet-core `chart.ts` `parseChart` (canonicalNs, `dmlColor` over the workbook scheme, Office 2023 theme without

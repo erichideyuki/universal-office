@@ -47,6 +47,10 @@ uo-render = { path = "../crates/uo-render" }
 uo-docx = { path = "../crates/uo-docx", features = ["doc", "odf", "export", "compare", "editing-api"] }
 # the ffi_docx_to_pdf target (src/pipeline.rs): the whole server pipeline through the C ABI
 uo-ffi = { path = "../crates/uo-ffi" }
+# the docx_export target (src/docx_export.rs): the safe core of the converter's Write exporters module (uo-wasm
+# src/docx_export_engine.rs, compiled here over uo_ffi::pipeline: uo-wasm itself cannot be linked next to uo-ffi)
+uo-docx-layout = { path = "../crates/uo-docx-layout", default-features = false }
+uo-pdf = { path = "../crates/uo-pdf" }
 # the image_decode target (src/image.rs)
 uo-image = { path = "../crates/uo-image" }
 # the pptx_open and dml_shapes targets (src/pptx.rs): the Slides read path; pptx_export (src/pptx_export.rs): the text exporters
@@ -684,6 +688,14 @@ bench = false
 [[bin]]
 name = "pptx_export"
 path = "fuzz_targets/pptx_export.rs"
+required-features = ["libfuzzer"]
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "docx_export"
+path = "fuzz_targets/docx_export.rs"
 required-features = ["libfuzzer"]
 test = false
 doc = false

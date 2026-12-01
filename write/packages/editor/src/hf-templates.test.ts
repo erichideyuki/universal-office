@@ -1,32 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { DocxPackage, SourceStore, hfPartXml, pageNumberGroupIds, readHeaderFooterPart } from '@universal-office/docx-core';
-import { formatWordDate } from '@universal-office/docx-layout';
-import { DATE_TIME_FORMATS, galleryKind, hfBandLabel, hfTemplateXml, hfTemplates, sameAsPreviousLabel, type HfGallery } from './hf-templates.js';
+import { galleryKind, hfBandLabel, hfTemplateXml, sameAsPreviousLabel } from './hf-templates.js';
 
+// The parse of every template by the TS reader (docx-core) and the Date & Time pictures (docx-layout's formatWordDate) left with
+// the TS engines (rust-only plan Step 3): the pictures' Word-measured results are a Rust test now (uo-docx tests/word_unit.rs).
 const env = (lang: 'en' | 'pt' = 'pt') => {
   let n = 100;
   return { styleId: 'Cabealho', accent: '156082', lang, drawingId: () => n++ };
 };
-const GALLERIES: HfGallery[] = ['header', 'footer', 'pageTop', 'pageBottom', 'pageMargin', 'pageCurrent'];
 
 describe('modelos das galerias de cabeçalho/rodapé', () => {
-  it('todo modelo vira uma parte que o docx-core lê (com fontes)', () => {
-    for (const g of GALLERIES) {
-      for (const t of hfTemplates(g)) {
-        const xml = hfTemplateXml(g, t.id, env());
-        expect(xml, `${g}/${t.id}`).toBeTruthy();
-        const store = new SourceStore();
-        const kind = galleryKind(g) ?? 'header';
-        const read = readHeaderFooterPart(DocxPackage.empty(), `word/${kind}9.xml`, store, hfPartXml(kind, xml!));
-        expect(read?.paras.length, `${g}/${t.id}`).toBeGreaterThan(0);
-        // números de página das galerias: no sdt "Page Numbers" (Remover Números de Página os acha)
-        const ids = pageNumberGroupIds(store.stories.get(`word/${kind}9.xml`));
-        if (g === 'pageTop' || g === 'pageBottom' || g === 'pageMargin') expect(ids.size, `${g}/${t.id}`).toBeGreaterThan(0);
-        else expect(ids.size, `${g}/${t.id}`).toBe(0);
-      }
-    }
-  });
-
   it('número de página com o campo PAGE do Word (\\* MERGEFORMAT) e o sdt da galeria', () => {
     const x = hfTemplateXml('pageBottom', 'pageXofY', env())!;
     expect(x).toContain('<w:docPartGallery w:val="Page Numbers (Bottom of Page)"/><w:docPartUnique/>');
@@ -60,23 +42,5 @@ describe('etiquetas das faixas (como o Word escreve)', () => {
     expect(hfBandLabel('footer', 'first', false, 2, 3, 'en')).toBe('First Page Footer -Section 3-');
     expect(sameAsPreviousLabel('pt')).toBe('Mesmo que o Anterior');
     expect(sameAsPreviousLabel('en')).toBe('Same as Previous');
-  });
-});
-
-describe('Data e Hora', () => {
-  // quinta-feira, 5 de fevereiro de 2026, 14:07:09 — dia e mês de um dígito separam d de dd
-  const d = new Date(2026, 1, 5, 14, 7, 9);
-  it('formatos pt-BR (resultado medido no Word — campo QUOTE com \@)', () => {
-    expect(DATE_TIME_FORMATS.pt.map((p) => formatWordDate(d, p, 'pt-BR'))).toEqual([
-      '05/02/2026', 'quinta-feira, 5 de fevereiro de 2026', '5 de fevereiro de 2026', '05/02/26', '2026-02-05', '5-fev-26',
-      '05.02.2026', '5 fev. 26', '5 de fevereiro de 26', 'fevereiro de 26', 'fev-26', '05/02/2026 14:07', '05/02/2026 14:07:09',
-      '14:07', '14:07:09',
-    ]);
-  });
-  it('formatos en-US', () => {
-    expect(DATE_TIME_FORMATS.en.map((p) => formatWordDate(d, p, 'en-US'))).toEqual([
-      '2/5/2026', 'Thursday, February 5, 2026', 'February 5, 2026', '2/5/26', '2026-02-05', '5-Feb-26', '2.5.2026', 'Feb. 5, 26',
-      '5 February 2026', 'February 26', 'Feb-26', '2/5/2026 2:07 PM', '2/5/2026 2:07:09 PM', '2:07 PM', '2:07:09 PM', '14:07', '14:07:09',
-    ]);
   });
 });

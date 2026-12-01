@@ -3,7 +3,8 @@
 // mede a altura de cada linha pelas bordas.
 //   node tools/table-lab/gen-hrule-probe.mjs <pasta>
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { DocxPackage, writeDocument, tableOps as T } from '../../packages/docx-core/dist/index.js';
+import { frozenImport } from '../../../tools/lib/frozen-ts.mjs';
+const { DocxPackage, writeDocument, tableOps: T } = await frozenImport('write/packages/docx-core/dist/index.js');
 
 const out = process.argv[2];
 mkdirSync(out, { recursive: true });

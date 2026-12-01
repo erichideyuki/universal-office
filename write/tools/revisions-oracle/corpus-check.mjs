@@ -8,9 +8,10 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
-const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
-const eng = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href);
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
+const eng = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
 const ROOT = process.env.CORPUS_ROOT ?? 'E:/UniversalWriteTest';
 const limit = Number(process.argv[process.argv.indexOf('--limit') + 1] || Infinity);
 const provider = await createNodeFontProvider({ missing: [] });

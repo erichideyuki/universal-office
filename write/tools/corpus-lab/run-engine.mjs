@@ -10,11 +10,12 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadManifest, selectDocs, LAB_DIR } from './corpus.mjs';
 import { createNodeFontProvider } from './node-fonts.mjs';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
-const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
-const eng = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href);
-const layout = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href);
-const odf = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
+const eng = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
+const layout = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
+const odf = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
 
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : d; };

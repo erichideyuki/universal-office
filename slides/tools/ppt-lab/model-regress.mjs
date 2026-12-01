@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { frozenPath } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const slidesRoot = join(here, '..', '..');
@@ -22,7 +23,8 @@ const opt = (name) => { const i = args.indexOf(`--${name}`); if (i < 0) return u
 const baseTag = opt('base');
 const only = (opt('only') ?? '').split(',').filter(Boolean);
 // --core <dir>: outro src do slides-core (ex.: `git archive <commit>` extraído) — gera a base de um commit antigo
-const coreDir = opt('core') ?? join(slidesRoot, 'packages', 'slides-core', 'src');
+// default: the FROZEN slides-core (the TS engine left the repository in 0.10: tools/lib/frozen-ts.mjs)
+const coreDir = opt('core') ?? frozenPath('slides/packages/slides-core/src', 'slides');
 const tag = args[0];
 if (!tag) { console.error('uso: model-regress.mjs <tag> [--base <tag>] [--only sub1,sub2] [--core <src>]'); process.exit(1); }
 

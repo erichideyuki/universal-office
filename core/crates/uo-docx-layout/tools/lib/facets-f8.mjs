@@ -1,3 +1,4 @@
+// The TS side is the frozen checkout the caller passes (UO_TS_ROOT): the TS engines are not in this repository.
 // P4 facets of uo-docx-layout frontier F8 (record core/docs/modules/uo-docx-layout.md "Stage 3 —
 // F8"): the editor- and viewer-facing queries of a layout, run by the frozen TS over the layout of
 // the capture run, replayed by tests/f8_parity.rs through the Rust engine and the Rust queries.

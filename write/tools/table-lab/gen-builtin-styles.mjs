@@ -10,6 +10,7 @@
 // do documento ao materializar, como o Word faz); o styleId vira {ID} (vem do
 // nome local). w:rsid sai.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { regeneratedPath } from '../../../tools/lib/frozen-ts.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -75,6 +76,8 @@ export const BUILTIN_TABLE_STYLES: BuiltinTableStyleSrc[] = [
 ${body}
 ];
 `;
-const dst = join(here, '..', '..', 'packages', 'docx-core', 'src', 'table-styles-builtin.ts');
+// docx-core left the repository (rust-only plan Step 3): the module goes to core/target/regenerated (tools/lib/frozen-ts.mjs);
+// the Rust table (uo-docx src/data/table_styles_builtin.rs) is generated from it by core/crates/uo-docx/tools/gen-data.mjs
+const dst = regeneratedPath('write/packages/docx-core/src/table-styles-builtin.ts');
 writeFileSync(dst, ts);
 console.log(`${styles.length} estilos → ${out.length} modelos, ${(ts.length / 1024).toFixed(0)} KB em ${dst}`);

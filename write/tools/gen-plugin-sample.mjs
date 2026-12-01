@@ -1,11 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  DEFAULT_RUN_PROPS,
-  DocxPackage,
-  writeDocument,
-} from '../packages/docx-core/dist/index.js';
+import { frozenImport } from '../../tools/lib/frozen-ts.mjs';
+const { DEFAULT_RUN_PROPS, DocxPackage, writeDocument } = await frozenImport('write/packages/docx-core/dist/index.js');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const output = join(root, 'tools', 'word-lab', 'results', 'plugin-mention', 'plugin-mention.docx');

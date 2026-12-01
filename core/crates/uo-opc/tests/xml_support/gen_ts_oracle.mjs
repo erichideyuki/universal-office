@@ -1,3 +1,4 @@
+// The TS side is the frozen checkout the caller passes (UO_TS_ROOT): the TS engines are not in this repository.
 // Generates ts_oracle.txt: the frozen TS XML parsers (docx-core, sheet-core, slides-core, charts
 // canonicalNs over sheet-core) run over hand-written quirk cases and a seeded random corpus.
 // The Rust test xml_ts_oracle.rs replays every line with the matching preset.

@@ -1,6 +1,7 @@
 //! Differential check against the frozen TS readers (docx `doc/cfb.ts`, sheet `xls/cfb.ts`,
 //! slides `ppt/cfb.ts`), run by Node (type stripping) on generated and mutated files. Opt-in:
-//! `UO_TS_PARITY=1 cargo test -p uo-opc --test cfb_ts_parity` (needs `node` ≥ 22.18 on PATH).
+//! `UO_TS_PARITY=1 UO_TS_ROOT=<frozen TS checkout> cargo test -p uo-opc --test cfb_ts_parity` (needs
+//! `node` ≥ 22.18 on PATH).
 //! Compared per file: open error or not; per entry the name and path (UTF-8, so a lone
 //! surrogate is U+FFFD on both sides), kind, size (as the JS number), start, `has`, and each
 //! stream read (length + FNV-1a, `-` for not a stream, `E` for an error).
@@ -165,8 +166,9 @@ fn corpus() -> Vec<Vec<u8>> {
     all
 }
 
-fn ts_sources() -> Vec<PathBuf> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+/// The three TS copies in the frozen checkout (`UO_TS_ROOT`; the TS engines left the repository in the rust-only plan's
+/// Step 3).
+fn ts_sources(root: &Path) -> Vec<PathBuf> {
     ["write/packages/docx-core/src/doc/cfb.ts", "sheet/packages/sheet-core/src/xls/cfb.ts", "slides/packages/slides-core/src/ppt/cfb.ts"]
         .iter()
         .map(|p| root.join(p))
@@ -179,6 +181,7 @@ fn matches_the_ts_readers() {
     if !uo_testkit::opt_in("UO_TS_PARITY", "cfb_ts_parity, the CFB readers against the three TS copies through node") {
         return;
     }
+    let Some(root) = uo_testkit::ts_root("cfb_ts_parity, the three TS copies") else { return };
     let files = corpus();
     let dir = std::env::temp_dir().join(format!("uo-cfb-parity-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
@@ -188,7 +191,7 @@ fn matches_the_ts_readers() {
     let script = dir.join("cfb-describe.mjs");
     std::fs::write(&script, NODE_SCRIPT).unwrap();
     let expected: Vec<String> = files.iter().map(|b| describe(b)).collect();
-    let sources = ts_sources();
+    let sources = ts_sources(&root);
     assert!(!sources.is_empty(), "no TS reader found");
     for src in &sources {
         let out = Command::new("node").arg(&script).arg(src).arg(&dir).arg(files.len().to_string()).output().unwrap();

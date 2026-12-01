@@ -4,7 +4,7 @@
 //
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/inspect-model.ts <arq.pptx> <slide#> [id]
 import { readFileSync } from 'node:fs';
-import { PptxPackage, readPresentation, readSlide } from '../../../packages/slides-core/src/index.js';
+import { PptxPackage, readPresentation, readSlide } from '@frozen-ts/slides/packages/slides-core/src/index.js';
 
 const [file, slideArg, idArg] = process.argv.slice(2);
 const pkg = PptxPackage.load(new Uint8Array(readFileSync(file!)));

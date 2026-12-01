@@ -113,14 +113,8 @@ writeFileSync(join(outDir, 'entry.mjs'), driver);
 writeFileSync(join(outDir, 'stats.mjs'), statsEntry);
 const INTERNAL = {
   '@universal-office/fonts': 'shared/fonts/src/index.ts',
-  '@universal-office/charts': 'shared/charts/src/index.ts',
-  '@universal-office/drawingml': 'shared/drawingml/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
-  '@universal-office/slides-core': 'slides/packages/slides-core/src/index.ts',
   '@universal-office/converter': 'converter/packages/converter/src/index.ts',
-  '@universal-office/docs-processing': 'converter/packages/docs-processing/src/index.ts',
-  '@universal-office/sheets-processing': 'converter/packages/sheets-processing/src/index.ts',
-  '@universal-office/slides-processing': 'converter/packages/slides-processing/src/index.ts',
 };
 const alias = Object.fromEntries(Object.entries(INTERNAL).map(([n, f]) => [n, join(repo, f)]));
 alias['@universal-office/slides-engine'] = join(repo, 'core/crates/uo-wasm/js/slides-engine.ts');

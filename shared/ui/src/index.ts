@@ -4,8 +4,8 @@
 // (font-embedding-dialog.ts), o framework das barras dos editores (toolbar/:
 // comandos, barra compacta, ribbon, menus, diálogo) e o registro global de
 // plugins dos elementos (plugin-registry.ts) e o claro/escuro pelo `color-scheme`
-// do contexto (color-scheme.ts). O que não é interface fica nos pacotes de motor
-// (fontes em @universal-office/fonts, gráficos em @universal-office/charts).
+// do contexto (color-scheme.ts). O que não é interface fica fora: a resolução de
+// fontes em @universal-office/fonts, os motores no núcleo Rust (core/).
 export * from './i18n.js';
 export * from './viewer-controls.js';
 export * from './font-embedding-dialog.js';

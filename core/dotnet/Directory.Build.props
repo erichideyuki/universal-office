@@ -1,0 +1,30 @@
+<Project>
+  <!-- The common settings and NuGet metadata of the .NET facades over the Rust core (record core/docs/modules/uo-bindings.md,
+       ".NET on the Rust facades (as built)"). The packable projects are the four published ids: UniversalOffice.Docx (it
+       carries the native library of every runtime), UniversalOffice.Xlsx, UniversalOffice.Pptx and UniversalOffice.Converter
+       (they depend on Docx); everything else here (tests, smokes, parity harnesses) sets nothing and is not packable.
+       The version is the one of the npm packages @universal-office/* (publish-packages.yml checks it; docs/publishing.md). -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <Version>0.9.3</Version>
+    <Authors>Eric Kono</Authors>
+    <Copyright>Copyright (c) 2026 Eric Kono</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageProjectUrl>https://universaloffice.org/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/erichideyuki/universal-office</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Deterministic>true</Deterministic>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!-- the .nuspec carries the repository URL (above) but not the commit: no git queries in the build; the monorepo root
+         (SourceRoot below) becomes /_/ in the PDBs of a Release pack (ContinuousIntegrationBuild) -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release'">true</ContinuousIntegrationBuild>
+    <!-- XML documentation in the packages; a public member without a comment is not an error -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceRoot Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../..'))$([System.IO.Path]::DirectorySeparatorChar)" />
+  </ItemGroup>
+</Project>

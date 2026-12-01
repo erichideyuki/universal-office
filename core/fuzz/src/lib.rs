@@ -70,6 +70,9 @@ pub use pptx::{dml_shapes, pptx_open, pptx_seeds};
 mod pptx_export;
 pub use pptx_export::{pptx_export, pptx_export_seeds};
 
+mod docx_export;
+pub use docx_export::{docx_export, docx_export_seeds};
+
 mod text_layout;
 pub use text_layout::{text_layout, text_layout_seeds};
 
@@ -209,6 +212,7 @@ pub const TARGETS: &[(&str, Target)] = &[
     ("codec_roundtrip", codec_roundtrip),
     ("pptx_open", pptx_open),
     ("pptx_export", pptx_export),
+    ("docx_export", docx_export),
     ("dml_shapes", dml_shapes),
     ("text_layout", text_layout),
     ("slides_decode", slides_decode),

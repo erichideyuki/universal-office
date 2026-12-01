@@ -2,7 +2,8 @@
 // imprime o índice e o trecho em volta da 1ª diferença de cada um.
 //   node tools/refs-lab/kids-diff.mjs <original.docx> <salvo.docx> [contexto=250]
 import { readFileSync } from 'node:fs';
-const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
+const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
 const { DocxPackage, parseXml, childElements, firstChild } = core;
 const [a, b, c] = process.argv.slice(2);
 const ctx = +(c ?? 250);

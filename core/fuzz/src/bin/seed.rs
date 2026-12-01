@@ -365,6 +365,10 @@ fn main() {
     for s in uo_opc_fuzz::pptx_export_seeds(&repo) {
         c.add("pptx_export", &s);
     }
+    // the Write exporters module of the converter (src/docx_export.rs)
+    for s in uo_opc_fuzz::docx_export_seeds(&repo) {
+        c.add("docx_export", &s);
+    }
     // the Slides display list and its frame message: generated random messages (raw and framed) and round-trip seeds
     for (target, data) in uo_opc_fuzz::slides_seeds() {
         c.add(target, &data);

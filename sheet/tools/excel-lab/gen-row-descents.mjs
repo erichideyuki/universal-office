@@ -8,7 +8,8 @@
 //     onde difere do normal.
 // Uso: node gen-row-descents.mjs <dirTemporário>
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { existsSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { frozenPath, regeneratedPath } from '../../../tools/lib/frozen-ts.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,7 +20,9 @@ if (!tmp) { console.error('uso: gen-row-descents.mjs <dirTemporário>'); process
 mkdirSync(tmp, { recursive: true });
 
 // as famílias da tabela de alturas de linha (excel-metrics-data.ts)
-const metrics = readFileSync(join(sheetRoot, 'packages', 'sheet-core', 'src', 'excel-metrics-data.ts'), 'utf8');
+// the metrics table: the one gen-grid-metrics.mjs regenerated, else the frozen sheet-core's (rust-only plan Step 3)
+const METRICS = 'sheet/packages/sheet-core/src/excel-metrics-data.ts';
+const metrics = readFileSync(existsSync(regeneratedPath(METRICS)) ? regeneratedPath(METRICS) : frozenPath(METRICS, 'sheet'), 'utf8');
 const rowPx = metrics.slice(metrics.indexOf('export const ROW_PX:'), metrics.indexOf('};', metrics.indexOf('export const ROW_PX:')));
 const FAMILIES = [...rowPx.matchAll(/^\s*"([^"]+)":/gm)].map((m) => m[1]);
 const PMIN = 4, PMAX = 40;

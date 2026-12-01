@@ -55,13 +55,18 @@
  * aponta a pasta (atributo `spellcheck-url`). O build confere que nenhum
  * produto embute o motor ou um dicionário.
  *
- * BIBLIOTECA (`@universal-office/converter`, converter/packages/converter): um
- * index.js só, universal (browser e Node), com os leitores OOXML internos
- * (docs/sheets/slides-processing) dentro; as dependências npm (fflate, pdfjs-dist)
- * ficam de fora, em `dependencies`, com a faixa do package.json.
+ * BIBLIOTECA (`@universal-office/converter`, converter/packages/converter): o
+ * index.js universal (browser e Node) é a casca JS (detecção, registro, fontes)
+ * sobre os módulos de exportação do núcleo Rust — chunks/uo-docx-export.wasm,
+ * uo-sheet-export.wasm e uo-slides-export.wasm, com os avisos de licença em
+ * licenses/uo-converter-wasm/ (shipConverterWasm) — e os padrões de hifenização
+ * em chunks/ (carregados sob demanda); nenhum módulo de motor TS (rust-only plan
+ * Step 4). A dependência npm (pdfjs-dist, a entrada PDF) fica de fora, em
+ * `dependencies`, com a faixa do package.json, mais o @universal-office/font-files
+ * com a versão EXATA (as fontes abertas dos PDFs).
  *
- * Os pacotes internos (fonts, charts, drawingml, ui, spell, docx-core, docx-layout,
- * sheet-core, sheet-calc, slides-core) são `private` e NUNCA são publicados: só existem
+ * Os pacotes internos (fonts, ui, spell; os motores TS saíram na 0.10: Rust é o único
+ * motor) são `private` e NUNCA são publicados: só existem
  * dentro dos bundles. O bloco `publish` do package.json de cada pacote dá a
  * descrição/palavras-chave/licença do manifesto publicado; página, repositório
  * (com a pasta do pacote), issues e patrocínio são os mesmos para todos
@@ -131,7 +136,8 @@ export const PRODUCTS = {
   'dictionary-pt-br': { dir: 'shared/spell/packages/dictionary-pt-br', project: 'write', kind: 'data', entry: 'shared/spell/src/dicts/pt-BR.ts', types: dictionaryDts('pt-BR') },
   'dictionary-en-us': { dir: 'shared/spell/packages/dictionary-en-us', project: 'write', kind: 'data', entry: 'shared/spell/src/dicts/en-US.ts', types: dictionaryDts('en-US') },
   'dictionary-es': { dir: 'shared/spell/packages/dictionary-es', project: 'write', kind: 'data', entry: 'shared/spell/src/dicts/es.ts', types: dictionaryDts('es') },
-  converter: { dir: 'converter/packages/converter', project: 'converter', kind: 'library' },
+  // rust-only plan Step 4: the shell over uo-docx-export/uo-sheet-export/uo-slides-export.wasm, the open fonts from font-files
+  converter: { dir: 'converter/packages/converter', project: 'converter', kind: 'library', dependencies: ['font-files'], rustOnly: true },
 };
 
 /**
@@ -139,7 +145,7 @@ export const PRODUCTS = {
  * das licenças lê `<pacote>/package.json` de cada INTERNAL e `core/crates/uo-wasm` não é um pacote; e os tipos do viewer
  * declaram a superfície por `write/packages/viewer/src/write-engine.d.ts` (módulo ambiente), sem `paths`.
  */
-const ENGINE = {
+export const ENGINE = {
   '@universal-office/write-engine': 'core/crates/uo-wasm/js/viewer.ts',
   // o editor (`engine="rust"`, src/rust-engine.ts) importa a sessão de edição: sem este alias o `build:pkg write` não resolve
   '@universal-office/write-session': 'core/crates/uo-wasm/js/session.mjs',
@@ -169,36 +175,31 @@ const ENGINE_SOURCES = { viewer: 'write/packages/viewer/src/rust-engine.ts', edi
  * UO_TOOLS_ROOT (só desenvolvimento, inerte sem ela) aponta outro checkout que as tenha (worktree sem node_modules).
  */
 const TOOLS_ROOT = process.env.UO_TOOLS_ROOT ? path.resolve(process.env.UO_TOOLS_ROOT) : null;
-const TOOL_PROJECTS = ['write', 'converter', 'sheet', 'slides', 'shared/fonts', 'shared/ui', 'shared/spell', 'shared/charts', 'shared/drawingml'];
+const TOOL_PROJECTS = ['write', 'converter', 'sheet', 'slides', 'shared/fonts', 'shared/ui', 'shared/spell'];
 const toolsRequire = (project) => createRequire(path.join(TOOLS_ROOT ?? ROOT, project, 'package.json'));
 const toolsNodePaths = (project) => (TOOLS_ROOT
   ? TOOL_PROJECTS.map((d) => path.join(TOOLS_ROOT, d, 'node_modules')).filter((d) => existsSync(d))
   : [p(project, 'node_modules')]);
 
-/** Pacotes internos → src (embutidos em todo bundle que os usa). */
-const INTERNAL = {
+/**
+ * Pacotes internos → src (embutidos em todo bundle que os usa). Os motores TS (docx-core, docx-layout, sheet-core, sheet-calc,
+ * slides-core, charts, drawingml) saíram do repositório na 0.10 (core/docs/rust-only-plan.md Step 3; a referência congelada é
+ * tools/lib/frozen-ts.mjs).
+ */
+export const INTERNAL = {
   '@universal-office/fonts': 'shared/fonts/src/index.ts',
-  '@universal-office/charts': 'shared/charts/src/index.ts',
-  '@universal-office/drawingml': 'shared/drawingml/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
   '@universal-office/spell': 'shared/spell/src/index.ts',
   // só o registro de onde vêm motor e dicionários (o write o exporta sem levar o SpellChecker)
   '@universal-office/spell-sources': 'shared/spell/src/sources.ts',
-  '@universal-office/docx-core': 'write/packages/docx-core/src/index.ts',
-  '@universal-office/docx-layout': 'write/packages/docx-layout/src/index.ts',
   '@universal-office/compare': 'write/packages/compare/src/index.ts',
-  '@universal-office/sheet-core': 'sheet/packages/sheet-core/src/index.ts',
-  '@universal-office/sheet-calc': 'sheet/packages/calc/src/index.ts',
-  // só a colação do Windows do sheet-calc (Classificar do Write), sem o motor de cálculo
-  '@universal-office/collation': 'sheet/packages/calc/src/collation.ts',
-  '@universal-office/slides-core': 'slides/packages/slides-core/src/index.ts',
   '@universal-office/slides-viewer': 'slides/packages/viewer/src/index.ts',
-  // o conversor (publicado à parte, como biblioteca) e os leitores OOXML dele
+  // o conversor (publicado à parte, como biblioteca; na 0.10 sobre os módulos de exportação do núcleo Rust, sem leitores TS)
   '@universal-office/converter': 'converter/packages/converter/src/index.ts',
-  '@universal-office/docs-processing': 'converter/packages/docs-processing/src/index.ts',
-  '@universal-office/sheets-processing': 'converter/packages/sheets-processing/src/index.ts',
-  '@universal-office/slides-processing': 'converter/packages/slides-processing/src/index.ts',
 };
+
+/** Os aliases absolutos de um bundle de produto (INTERNAL + o lado JS do motor): os labs que empacotam um componente usam estes. */
+export const productAliases = () => Object.fromEntries([...Object.entries(INTERNAL), ...Object.entries(ENGINE)].map(([n, f]) => [n, p(f)]));
 
 /** Fontes ABERTAS (OFL/Apache) que vão para o @universal-office/font-files. */
 const OPEN_FONT_DIRS = ['shared/fonts/files', 'write/packages/editor/demo/fonts'];
@@ -769,9 +770,59 @@ async function buildData(id) {
 }
 
 /**
- * Biblioteca (@universal-office/converter): um módulo ES só, universal (browser e
- * Node), com os pacotes internos dentro; as dependências npm ficam de fora e vão
- * para `dependencies` do manifesto, com a faixa de versão do package.json.
+ * The converter's engine modules (rust-only plan Step 4), next to `index.js` in `chunks/` (the shell resolves them with
+ * `new URL('./chunks/<file>', import.meta.url)` from `index.js`): `--no-default-features --features docx-export` →
+ * `uo-docx-export.wasm`, `sheet-export` → `uo-sheet-export.wasm`, `slides-export` → `uo-slides-export.wasm`. By default in
+ * `core/target/pkg-wasm/` (UO_DOCX_EXPORT_WASM, UO_SHEET_EXPORT_WASM, UO_SLIDES_EXPORT_WASM); each checked (no test exports, no
+ * counting allocator, imports nothing, the module's own open export and none of a viewer or editor), with the third-party notices of
+ * its Rust crates (`licenses/uo-converter-wasm/`, the union of the three artifacts). The converter has no other engine: a missing
+ * module FAILS the build (the products only warn).
+ */
+export function shipConverterWasm(id, dist) {
+  const MODULES = [
+    { name: 'uo-docx-export.wasm', env: 'UO_DOCX_EXPORT_WASM', feature: 'docx-export', artifact: 'wasm-docx-export', needs: 'uo_docx_export_open', never: ['uo_write_open', 'uo_session_open'] },
+    { name: 'uo-sheet-export.wasm', env: 'UO_SHEET_EXPORT_WASM', feature: 'sheet-export', artifact: 'wasm-sheet-export', needs: 'uo_sheet_export_open', never: ['uo_sheet_open'] },
+    { name: 'uo-slides-export.wasm', env: 'UO_SLIDES_EXPORT_WASM', feature: 'slides-export', artifact: 'wasm-slides-export', needs: 'uo_slides_export_open', never: ['uo_slides_open'] },
+  ];
+  const notices = path.isAbsolute(NOTICES) ? NOTICES : p(NOTICES);
+  for (const m of MODULES) {
+    const source = process.env[m.env] ?? `core/target/pkg-wasm/${m.name}`;
+    const wasm = path.isAbsolute(source) ? source : p(source);
+    if (!existsSync(wasm)) {
+      throw new Error(`build-pkg: ${path.relative(ROOT, wasm)} não existe (cargo build -p uo-wasm --no-default-features --features ${m.feature} --target wasm32-unknown-unknown --profile wasm e copiar para lá, ou ${m.env}); ${id} não sai sem ${m.name}`);
+    }
+    let module;
+    try { module = new WebAssembly.Module(readFileSync(wasm)); } catch (e) { throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} não compila como WebAssembly (${e.message})`); }
+    const exports = WebAssembly.Module.exports(module).map((e) => e.name);
+    const tests = exports.filter((n) => TEST_EXPORT.test(n));
+    if (tests.length) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} é um build de teste (exports: ${tests.slice(0, 6).join(', ')}); use --features ${m.feature} sem count`);
+    if (!exports.includes(m.needs) || m.never.some((n) => exports.includes(n))) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} não é o build --no-default-features --features ${m.feature} (espera ${m.needs}, sem ${m.never.join(', ')})`);
+    if (WebAssembly.Module.imports(module).length) throw new Error(`build-pkg: ${id}/chunks/${m.name}: um módulo de exportação não importa nada`);
+    const live = new WebAssembly.Instance(module, {}).exports.uo_memory_live_bytes;
+    if (typeof live !== 'function' || live() !== -1) throw new Error(`build-pkg: ${id}/chunks/${m.name}: ${wasm} tem o alocador contador (build com a feature count)`);
+    mkdirSync(path.join(dist, 'chunks'), { recursive: true });
+    copyFileSync(wasm, path.join(dist, 'chunks', m.name));
+    console.log(`build-pkg: ${id}/chunks/${m.name} (${(statSync(wasm).size / 1024).toFixed(0)} KB)`);
+    try {
+      for (const f of verifyNotices(notices, p('core/Cargo.lock'), m.artifact)) {
+        const to = path.join(dist, 'licenses', 'uo-converter-wasm', f);
+        mkdirSync(path.dirname(to), { recursive: true });
+        copyFileSync(path.join(notices, f), to);
+      }
+    } catch (e) {
+      throw new Error(`build-pkg: ${id} leva chunks/${m.name} sem os avisos de licença das caixas Rust (${e.message})`);
+    }
+  }
+}
+
+/** The converter's own runtime (module and font loading): must be in `index.js`, where `./chunks/<file>` resolves. */
+const CONVERTER_RUNTIME = 'converter/packages/converter/src/runtime.ts';
+
+/**
+ * Biblioteca (@universal-office/converter): a casca universal (browser e Node) em `index.js`, as partes sob demanda (padrões de
+ * hifenização) em `chunks/` junto dos módulos do motor (shipConverterWasm); as dependências npm ficam de fora e vão para
+ * `dependencies` do manifesto, com a faixa de versão do package.json, mais os pacotes de dados daqui (font-files, versão exata).
+ * Nenhum módulo de motor TS no bundle (assertNoEngineModules, sem a própria pasta do conversor).
  */
 async function buildLibrary(id) {
   const { project } = PRODUCTS[id];
@@ -780,14 +831,25 @@ async function buildLibrary(id) {
   const npmDeps = Object.fromEntries(Object.entries(src.dependencies ?? {}).filter(([n]) => !INTERNAL[n]));
   const alias = Object.fromEntries(Object.entries(INTERNAL).filter(([n]) => n !== src.name).map(([n, f]) => [n, p(f)]));
   const entryPoints = { index: path.join(pkgDir, 'src', 'index.ts') };
-  await esbuild.build({
+  const built = await esbuild.build({
+    metafile: true,
     entryPoints,
     outdir: dist, bundle: true, format: 'esm', platform: 'neutral', target: 'es2022',
+    splitting: true, chunkNames: 'chunks/[name]-[hash]',
     external: Object.keys(npmDeps).flatMap((n) => [n, `${n}/*`]),
-    minify: true, legalComments: 'linked', alias, absWorkingDir: pkgDir, logLevel: 'warning',
+    minify: true, legalComments: 'linked', alias, absWorkingDir: pkgDir, nodePaths: toolsNodePaths(project), logLevel: 'warning',
   });
+  if (PRODUCTS[id].rustOnly) {
+    const modules = ENGINE_MODULES.filter((m) => m !== 'converter/').concat(['converter/packages/docs-processing/', 'converter/packages/sheets-processing/', 'converter/packages/slides-processing/', 'shared/fonts/']);
+    assertNoEngineModules(id, built.metafile, pkgDir, modules);
+  }
+  const outDir = path.relative(pkgDir, dist).replace(/\\/g, '/');
+  const holders = Object.entries(built.metafile.outputs).filter(([, o]) => Object.keys(o.inputs).some((f) => path.resolve(pkgDir, f) === p(CONVERTER_RUNTIME))).map(([o]) => o);
+  if (holders.length !== 1 || holders[0] !== `${outDir}/index.js`) throw new Error(`build-pkg: ${id}: ${CONVERTER_RUNTIME} must be in index.js (new URL('./chunks/…', import.meta.url)), found in ${holders.join(', ') || 'no output'}`);
+  shipConverterWasm(id, dist);
   writeTypes(pkgDir, dist, entryPoints);
   writeReadme(pkgDir, dist, src);
+  const deps = { ...npmDeps, ...(dependenciesOf(id) ?? {}) };
   writeManifest(dist, src, publish, {
     type: 'module',
     main: './index.js',
@@ -795,9 +857,9 @@ async function buildLibrary(id) {
     types: './index.d.ts',
     exports: { '.': { types: './index.d.ts', import: './index.js' } },
     sideEffects: false,
-    files: ['index.js', 'index.d.ts', '*.LEGAL.txt', 'README.md', 'LICENSE'],
+    files: ['index.js', 'index.d.ts', 'chunks', '*.LEGAL.txt', 'licenses', 'README.md', 'LICENSE'],
     ...(src.engines ? { engines: src.engines } : {}),
-    dependencies: Object.keys(npmDeps).length ? npmDeps : undefined,
+    dependencies: Object.keys(deps).length ? deps : undefined,
   });
   copyFileSync(p('LICENSE'), path.join(dist, 'LICENSE'));
   console.log(`build-pkg: ${src.name}@${src.version} → ${path.relative(ROOT, dist)}`);

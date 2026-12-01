@@ -3,6 +3,7 @@
 // sob relógio virtual (page.clock) — cada quadro é função pura do tempo.
 import '../../../packages/viewer/src/universal-slides-viewer';
 import type { UniversalSlidesViewerElement } from '../../../packages/viewer/src/universal-slides-viewer';
+// the FROZEN slides-core as the reference clock (aliased by capture-ours.mjs through tools/lib/frozen-ts.mjs)
 import { playbackStateAt, type PlaybackTimeline } from '@universal-office/slides-core';
 
 const pv = document.getElementById('pv') as UniversalSlidesViewerElement;

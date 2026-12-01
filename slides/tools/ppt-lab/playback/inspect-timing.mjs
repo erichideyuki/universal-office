@@ -7,9 +7,10 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { frozenUrl } from '../../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const core = await import(pathToFileURL(join(here, '..', '..', '..', 'packages', 'slides-core', 'dist', 'index.js')).href);
+const core = await import(frozenUrl('slides/packages/slides-core/dist/index.js', 'slides'));
 const { PptxPackage, readPresentation, readSlide, buildPlaybackTimeline } = core;
 
 const args = process.argv.slice(2);

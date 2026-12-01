@@ -1,9 +1,10 @@
 // Linha entre colunas: retângulos do motor × caminhos do PDF do Word (objs do .word.json)
-//   npx vite-node tools/sections-lab/seps.ts -- <caso> [<caso>…]
+//   (o motor é o TS CONGELADO, '@frozen-ts/…': tools/lib/frozen-ts.mjs; o run-ts.mjs do lab do Slides faz o alias)
+//   UO_TS_ROOT=<checkout congelado do Write> node ../slides/tools/ppt-lab/ppt-binary/run-ts.mjs tools/sections-lab/seps.ts <caso> [<caso>…]
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DocxPackage, readFullDocument } from '../../packages/docx-core/src/index.js';
-import { layoutDocument } from '../../packages/docx-layout/src/index.js';
+import { DocxPackage, readFullDocument } from '@frozen-ts/write/packages/docx-core/src/index.js';
+import { layoutDocument } from '@frozen-ts/write/packages/docx-layout/src/index.js';
 // @ts-expect-error módulo JS do lab
 import { createNodeFontProvider } from '../corpus-lab/node-fonts.mjs';
 

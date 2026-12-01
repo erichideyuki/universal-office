@@ -1,8 +1,9 @@
 name: CI
 
 # Builds and tests the whole repository on every push to main and on pull
-# requests: the JS packages (npm run build, npm test — fonts, charts, DrawingML,
-# UI, spell checking, Write, Sheet, Slides) and the .NET solution (dotnet test).
+# requests: the JS packages (npm run build, npm test — fonts, UI, spell checking,
+# Write, Sheet, Slides; their engines are the Rust core, rust-core.yml) and the .NET facades over the Rust core (core/dotnet: dotnet test of each
+# facade's tests, which build the native library uo-ffi).
 # The README and the site show its status as the "CI" badge.
 
 on:
@@ -36,16 +37,24 @@ jobs:
         run: |
           npm run install:converter
           npm run install:fonts
-          npm run install:charts
-          npm run install:drawingml
           npm run install:ui
           npm run install:spell
           npm install --prefix write
           npm install --prefix sheet
           npm install --prefix slides
 
+      # Rust is the only engine (core/docs/rust-only-plan.md Step 3): nothing may import the deleted TS engines
+      - name: No TS engine
+        run: node tools/check-no-ts-engine.mjs
+
       - name: Build
         run: npm run build
+
+      # the converter's tests run its three Rust export modules (core/target/pkg-wasm/uo-{docx,sheet,slides}-export.wasm)
+      - name: Converter engine modules
+        run: |
+          rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
+          npm run build:converter-wasm
 
       - name: Test
         run: npm test
@@ -60,5 +69,16 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      # the facades P/Invoke the Rust core: each test project builds uo-ffi (core/dotnet/UoNative.targets)
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+
       - name: Test
-        run: dotnet test dotnet/UniversalOffice.sln -c Release
+        shell: bash
+        env:
+          EXTRA_FONT_DIRS: ${{ github.workspace }}/shared/fonts/files
+        run: |
+          set -euo pipefail
+          for p in Docx Xlsx Pptx Converter; do
+            dotnet test "core/dotnet/UniversalOffice.$p.Tests" -c Release -m:2
+          done

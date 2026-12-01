@@ -23,9 +23,10 @@ default = ["sheet"]
 # `unused_dependencies` reported these dependencies there
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 uo-alloc = { path = "../uo-alloc", optional = true }
-# the read path of milestone 1 (record core/docs/modules/uo-bindings.md): docx (and .doc, D4) → model → layout → PDF
+# the read path of milestone 1 (record core/docs/modules/uo-bindings.md): docx (and .doc, D4) → model → layout → PDF;
+# `export`: docx → Markdown/HTML (src/docx_text.rs, the .NET DocxExport)
 uo-opc = { path = "../uo-opc" }
-uo-docx = { path = "../uo-docx", features = ["doc", "editing-api", "compare"] }
+uo-docx = { path = "../uo-docx", features = ["doc", "editing-api", "compare", "export"] }
 # the TS Set of the hyphenation patterns loaded (LayoutOptions)
 indexmap = "2"
 uo-docx-layout = { path = "../uo-docx-layout" }

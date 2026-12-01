@@ -1,6 +1,7 @@
 // Fumaça no navegador: empacota src/ppt para platform=browser (sem polyfills
 // de Node) e roda convertPptToPptx DENTRO do Chromium headless sobre um .ppt
-// do corpus — garante que o conversor funciona no runtime do viewer.
+// do corpus — garante que o conversor funciona no runtime do viewer. Desde a 0.10 o conversor do
+// produto é o uo-slides-ppt.wasm (Rust); este smoke roda o TS CONGELADO (tools/lib/frozen-ts.mjs) como referência.
 //
 // Uso: node tools/ppt-lab/ppt-binary/browser-smoke.mjs [arq.ppt]
 import { build } from 'esbuild';
@@ -8,6 +9,7 @@ import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { frozenPath } from '../../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const slidesRoot = join(here, '..', '..', '..');
@@ -21,7 +23,7 @@ const out = await build({
       '  const pkg = PptxPackage.load(pptx); const pres = readPresentation(pkg);\n' +
       '  const shapes = pres.slides.map((s) => readSlide(pkg, s.target).shapes.length);\n' +
       '  return { cfb: isCfb(bytes), bytes: pptx.length, ms: Math.round(ms), slides: pres.slides.length, shapes }; };',
-    resolveDir: slidesRoot, loader: 'ts',
+    resolveDir: frozenPath('slides', 'slides'), loader: 'ts',
   },
   bundle: true, format: 'iife', platform: 'browser', write: false, logLevel: 'warning',
 });

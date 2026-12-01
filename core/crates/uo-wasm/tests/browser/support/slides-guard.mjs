@@ -6,7 +6,7 @@
 // frontier's `sheet_element_support.mjs`, adapted to the browser bundles). The export lists come from esbuild's metafile of each real
 // entry. Since the Rust-only step (wave C1, "Slides Rust-only (as built)") the elements import none of those packages: the page bundle
 // holds no engine module and no shim (`engineInputs`, `guardShims` over the metafile), so the guard's pass is "0 modules + 0 uses".
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ENGINE_MODULES } from '../../../../../../tools/build-pkg.mjs';
 
@@ -29,6 +29,8 @@ export async function guardAliases(esbuild, { repo, outDir, alias, nodePaths }) 
   const over = {};
   for (const [pkg, rel] of Object.entries(GUARDED)) {
     const real = join(repo, rel);
+    // a package deleted (rust-only Step 3): nothing can reach it
+    if (!existsSync(real)) continue;
     const r = await esbuild.build({
       entryPoints: [real], bundle: true, format: 'esm', platform: 'browser', write: false, metafile: true, outdir: join(dir, 'list'),
       alias: { ...alias, [pkg]: real }, absWorkingDir: repo, external: ['pdfjs-dist', 'pdfjs-dist/*'], nodePaths, logLevel: 'silent',

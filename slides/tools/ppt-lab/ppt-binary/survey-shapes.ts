@@ -4,8 +4,8 @@
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/survey-shapes.ts [arq.ppt…] [--shapes]
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { readPptDocument, type PptSlide } from '../../../packages/slides-core/src/ppt/ppt-reader.js';
-import type { OAShape } from '../../../packages/slides-core/src/ppt/officeart.js';
+import { readPptDocument, type PptSlide } from '@frozen-ts/slides/packages/slides-core/src/ppt/ppt-reader.js';
+import type { OAShape } from '@frozen-ts/slides/packages/slides-core/src/ppt/officeart.js';
 
 let files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const listShapes = process.argv.includes('--shapes');

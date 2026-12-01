@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { LAB_DIR } from '../corpus-lab/corpus.mjs';
 
-const require = createRequire(join(process.cwd(), 'write/packages/docx-core/package.json'));
+const require = createRequire(join(process.cwd(), 'write/package.json'));
 const { unzipSync, strFromU8 } = require('fflate');
 const scan = JSON.parse(readFileSync(join(LAB_DIR, 'page', 'scan.json'), 'utf8'));
 

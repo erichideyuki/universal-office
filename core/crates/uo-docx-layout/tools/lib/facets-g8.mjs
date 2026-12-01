@@ -1,3 +1,4 @@
+// The TS side is the frozen checkout the caller passes (UO_TS_ROOT): the TS engines are not in this repository.
 // The G8 facets of uo-docx-layout (record "Write page section (G8)"): what the frozen TS hands the
 // viewer for each page — the Write geometry of the LayoutPage (lines with chars, pfmt by value,
 // objects, cells, hfItems, section, number, the clip items with a `src`) and what the viewer's text

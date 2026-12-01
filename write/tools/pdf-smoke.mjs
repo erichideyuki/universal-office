@@ -2,7 +2,8 @@
 // algoritmo de posicionamento por glifo do editor (snap de 1/600", baseline).
 // Gera temp/smoke.pdf para rasterizar com tools/word-lab/rasterize-pdf.ps1.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { SfntFont, breakRich, deviceEmPt, PdfDocument, hexColor } from '../packages/docx-layout/dist/index.js';
+import { frozenImport } from '../../tools/lib/frozen-ts.mjs';
+const { SfntFont, breakRich, deviceEmPt, PdfDocument, hexColor } = await frozenImport('write/packages/docx-layout/dist/index.js');
 
 const FONTS = 'tools/word-lab/fonts';
 const TWIPS_PER_PT = 20;

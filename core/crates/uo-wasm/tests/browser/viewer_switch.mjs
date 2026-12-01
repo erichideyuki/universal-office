@@ -79,11 +79,7 @@ writeFileSync(join(outDir, 'entry.mjs'), driver);
 writeFileSync(join(outDir, 'stats.mjs'), statsEntry);
 const INTERNAL = {
   '@universal-office/fonts': 'shared/fonts/src/index.ts',
-  '@universal-office/charts': 'shared/charts/src/index.ts',
-  '@universal-office/drawingml': 'shared/drawingml/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
-  '@universal-office/docx-core': 'write/packages/docx-core/src/index.ts',
-  '@universal-office/docx-layout': 'write/packages/docx-layout/src/index.ts',
 };
 const alias = Object.fromEntries(Object.entries(INTERNAL).map(([n, f]) => [n, join(repo, f)]));
 alias['@universal-office/write-engine'] = join(repo, 'core/crates/uo-wasm/js/viewer.ts');

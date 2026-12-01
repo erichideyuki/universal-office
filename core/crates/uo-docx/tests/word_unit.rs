@@ -1223,3 +1223,55 @@ fn replay_rev(r: &mut Replay<'_>, key: &str, f: &[String]) {
     };
     r.check(key, "ranges", &s);
 }
+
+/// The pictures of the Date & Time dialog (`DATE_TIME_FORMATS`, write/packages/editor/src/hf-templates.ts), each result
+/// measured in Word (a QUOTE field with `\@`, hf-lab datetime-formats). Moved here from the editor's `hf-templates.test.ts`
+/// when the TS formatter (docx-layout `datefmt.ts`) was deleted (core/docs/rust-only-plan.md Step 3).
+#[test]
+fn date_time_dialog_pictures_as_measured_in_word() {
+    // Thursday 5 February 2026, 14:07:09: a one-digit day and month separate d from dd
+    let d = LocalDateTime { year: 2026.0, month: 1.0, date: 5.0, day: 4.0, hours: 14.0, minutes: 7.0, seconds: 9.0 };
+    let fmt = |p: &str, lang: &str| String::from_utf16(&word::format_word_date(&d, &p.encode_utf16().collect::<Vec<u16>>(), lang)).unwrap();
+    let pt = [
+        ("dd/MM/yyyy", "05/02/2026"),
+        ("dddd, d' de 'MMMM' de 'yyyy", "quinta-feira, 5 de fevereiro de 2026"),
+        ("d' de 'MMMM' de 'yyyy", "5 de fevereiro de 2026"),
+        ("dd/MM/yy", "05/02/26"),
+        ("yyyy-MM-dd", "2026-02-05"),
+        ("d-MMM-yy", "5-fev-26"),
+        ("dd.MM.yyyy", "05.02.2026"),
+        ("d MMM. yy", "5 fev. 26"),
+        ("d' de 'MMMM' de 'yy", "5 de fevereiro de 26"),
+        ("MMMM' de 'yy", "fevereiro de 26"),
+        ("MMM-yy", "fev-26"),
+        ("dd/MM/yyyy HH:mm", "05/02/2026 14:07"),
+        ("dd/MM/yyyy HH:mm:ss", "05/02/2026 14:07:09"),
+        ("HH:mm", "14:07"),
+        ("HH:mm:ss", "14:07:09"),
+    ];
+    for (p, want) in pt {
+        assert_eq!(fmt(p, "pt-BR"), want, "pt-BR {p}");
+    }
+    let en = [
+        ("M/d/yyyy", "2/5/2026"),
+        ("dddd, MMMM d, yyyy", "Thursday, February 5, 2026"),
+        ("MMMM d, yyyy", "February 5, 2026"),
+        ("M/d/yy", "2/5/26"),
+        ("yyyy-MM-dd", "2026-02-05"),
+        ("d-MMM-yy", "5-Feb-26"),
+        ("M.d.yyyy", "2.5.2026"),
+        ("MMM. d, yy", "Feb. 5, 26"),
+        ("d MMMM yyyy", "5 February 2026"),
+        ("MMMM yy", "February 26"),
+        ("MMM-yy", "Feb-26"),
+        ("M/d/yyyy h:mm AM/PM", "2/5/2026 2:07 PM"),
+        ("M/d/yyyy h:mm:ss AM/PM", "2/5/2026 2:07:09 PM"),
+        ("h:mm AM/PM", "2:07 PM"),
+        ("h:mm:ss AM/PM", "2:07:09 PM"),
+        ("HH:mm", "14:07"),
+        ("HH:mm:ss", "14:07:09"),
+    ];
+    for (p, want) in en {
+        assert_eq!(fmt(p, "en-US"), want, "en-US {p}");
+    }
+}

@@ -5,8 +5,8 @@
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/show-blob.ts <arq.ppt> <slide#> [spid]
 import { readFileSync } from 'node:fs';
 import { unzipSync, strFromU8 } from 'fflate';
-import { readPptDocument } from '../../../packages/slides-core/src/ppt/ppt-reader.js';
-import type { OAShape } from '../../../packages/slides-core/src/ppt/officeart.js';
+import { readPptDocument } from '@frozen-ts/slides/packages/slides-core/src/ppt/ppt-reader.js';
+import type { OAShape } from '@frozen-ts/slides/packages/slides-core/src/ppt/officeart.js';
 
 const [file, slideArg, spidArg] = process.argv.slice(2);
 const d = readPptDocument(new Uint8Array(readFileSync(file!)));

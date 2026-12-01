@@ -44,6 +44,8 @@ jobs:
       - run: bash tests/clippy-ban/check.sh
       - run: bash tests/float-casts.sh
       - run: bash tests/grep-bans.sh
+      # Rust is the only engine (rust-only plan Step 3): nothing in the repository imports the deleted TS engines
+      - run: node ../tools/check-no-ts-engine.mjs
 
   codec:
     name: Schema-driven codec (regeneration check, Rust and TypeScript round trips)
@@ -535,22 +537,30 @@ jobs:
           UO_SLIDES_SOAK=2000 UO_PPT_WASM_PATH="$PWD/target/uo-slides-ppt.wasm" UO_PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright" node crates/uo-wasm/tests/browser/run.mjs --browser webkit crates/uo-wasm/tests/slides_api.test.mjs
 
   viewer:
-    name: Viewer TS/Rust switch (engine=rust - vitest with the wasm, Chromium parity, memory)
+    name: Viewers Rust vs the frozen TS (vitest with the wasm, Chromium parity, memory)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # the TS side of the harnesses is the FROZEN TS (the TS engines left this repository, rust-only plan Step 3): the Write
+      # reference (clickcompliance-docx, d0f45bc5) and the Slides reference (ts-ref-092, v0.9.2), each built in the same run
+      - uses: actions/checkout@v7
+        with:
+          ref: d0f45bc54c05fb026475d7b229efa498af8423c6
+          path: ts-main
+      - uses: actions/checkout@v7
+        with:
+          ref: b92b60fae4c1c612de1de3174c199052d43b9230
+          path: ts-ref-092
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
-      # the products bundle the converter and the shared packages from source (as ci.yml)
+      # the products bundle the shared packages from source (as ci.yml)
       - name: Install
         working-directory: ${{ github.workspace }}
         run: |
           npm run install:converter
           npm run install:fonts
-          npm run install:charts
-          npm run install:drawingml
           npm run install:ui
           npm run install:spell
           npm install --prefix write
@@ -559,24 +569,31 @@ jobs:
       - name: Build
         working-directory: ${{ github.workspace }}
         run: npm run build
+      - name: Build the frozen TS references
+        working-directory: ${{ github.workspace }}
+        run: |
+          for r in ts-main ts-ref-092; do
+            (cd "$r" && npm run install:converter && npm run install:fonts && npm run install:charts && npm run install:drawingml \
+              && npm run install:ui && npm run install:spell && npm install --prefix write && npm install --prefix sheet \
+              && npm install --prefix slides && npm run build)
+          done
       # the viewer's wasm (`count` makes the memory phase count handles and live bytes)
       - run: cargo build -p uo-wasm --features count,write --target wasm32-unknown-unknown --profile wasm
-      # engine-switch.test.ts: the viewer with engine="rust" against the TS engine over the fixtures (skipped without UO_WASM_PATH)
+      # the viewer's unit tests with its engine module (write/test-support/write-engine-setup.ts serves it)
       - name: Viewer unit tests with the wasm
         working-directory: ${{ github.workspace }}/write/packages/viewer
-        run: npx vitest run test/engine-switch.test.ts
+        run: npx vitest run
         env:
-          UO_WASM_PATH: ${{ github.workspace }}/core/target/wasm32-unknown-unknown/wasm/uo_wasm.wasm
+          UO_WRITE_WASM: ${{ github.workspace }}/core/target/wasm32-unknown-unknown/wasm/uo_wasm.wasm
       - name: Chromium for the switch runner
         working-directory: ${{ github.workspace }}
         run: npx --prefix sheet playwright install --with-deps chromium
-      # viewer_switch.mjs in Chromium: phase 0 (the viewer without engine="rust" never requests the wasm), parity TS vs Rust over every
-      # 6th fixture and the memory phase (50 rounds, flat memory, 0 handles). UO_TS_ROOT is this same checkout: the script takes only
-      # tools from it (esbuild, playwright, the converter dist) and compares the two engines of the checkout. The frozen root and the
-      # proprietary fonts are not needed: open fonts only.
+      # viewer_switch.mjs in Chromium: this repository's (Rust) viewer against the FROZEN TS viewer (ts-main) over every 6th fixture
+      # and the memory phase (50 rounds, flat memory, 0 handles); the tools (esbuild, the converter dist) come from the frozen root.
+      # Open fonts only.
       - run: node crates/uo-wasm/tests/browser/viewer_switch.mjs --mode all
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_WASM_PATH: ${{ github.workspace }}/core/target/wasm32-unknown-unknown/wasm/uo_wasm.wasm
           UO_SW_STRIDE: '6'
           UO_SW_SOAK: '50'
@@ -597,7 +614,7 @@ jobs:
           UO_WASM_PATH="$RUNNER_TEMP/uo-slides-count.wasm" node --test crates/uo-wasm/tests/slides_readmodel.test.mjs
           UO_SS_DECKS=100 node crates/uo-wasm/tests/browser/slides_switch.mjs --mode all
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-ref-092
           UO_WASM_PATH: ${{ runner.temp }}/uo-slides-count.wasm
           UO_PPT_WASM_PATH: ${{ runner.temp }}/uo-slides-ppt.wasm
       # the Slides EDITOR switch (B8 routing): <universal-slides engine="rust"> against the TS engine in Chromium, the same seeded
@@ -609,30 +626,49 @@ jobs:
           cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm "$RUNNER_TEMP/uo-slides-editor-count.wasm"
           node crates/uo-wasm/tests/browser/slides_edit_switch.mjs --mode all
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-ref-092
           UO_WASM_PATH: ${{ runner.temp }}/uo-slides-editor-count.wasm
           UO_PPT_WASM_PATH: ${{ runner.temp }}/uo-slides-ppt.wasm
       # faults: a forced trap (the viewer drops the instance, the element reloads, a new element opens) and a refused font push
       # (OverBudget on the page environment: the document still loads with the substitute)
       - run: node crates/uo-wasm/tests/browser/viewer_switch.mjs --mode faults
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_WASM_PATH: ${{ github.workspace }}/core/target/wasm32-unknown-unknown/wasm/uo_wasm.wasm
           UO_SW_STRIDE: '6'
 
   editor:
-    name: Editor TS/Rust switch (engine=rust - vitest, tsc, package build and smoke, Chromium harnesses)
+    name: Editor Rust vs the frozen TS (vitest, tsc, package build and smoke, Chromium harnesses)
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+      # the TS side of the harnesses is the FROZEN Write reference (clickcompliance-docx, d0f45bc5), built in the same run: the TS
+      # engines left this repository (rust-only plan Step 3)
+      - uses: actions/checkout@v7
+        with:
+          ref: d0f45bc54c05fb026475d7b229efa498af8423c6
+          path: ts-main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
-      # the products bundle the converter and the shared packages from source (as ci.yml)
+      # the products bundle the shared packages from source (as ci.yml)
       - name: Install
         working-directory: ${{ github.workspace }}
+        run: |
+          npm run install:converter
+          npm run install:fonts
+          npm run install:ui
+          npm run install:spell
+          npm install --prefix write
+          npm install --prefix sheet
+          npm install --prefix slides
+      - name: Build
+        working-directory: ${{ github.workspace }}
+        run: npm run build
+      - name: Build the frozen TS reference
+        working-directory: ${{ github.workspace }}/ts-main
         run: |
           npm run install:converter
           npm run install:fonts
@@ -643,16 +679,14 @@ jobs:
           npm install --prefix write
           npm install --prefix sheet
           npm install --prefix slides
-      - name: Build
-        working-directory: ${{ github.workspace }}
-        run: npm run build
+          npm run build
       # the editor and the viewer type-check (the harness writes the internal packages by source and runs the checkout's tsc; the same
       # command that core/target/m2-verify-d.sh runs), and the engine's declarations under the strictest flags (the codec job)
       - name: Editor and viewer tsc
         working-directory: ${{ github.workspace }}
         run: node core/crates/uo-wasm/tests/browser/editor_switch_tsc.mjs
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           CARGO_TARGET_DIR: ${{ runner.temp }}/es-target
       # the session wasm with the counting allocator (`count`; never shipped): the shell's unit tests and every harness below
       - run: cargo build -p uo-wasm --features session,count --target wasm32-unknown-unknown --profile wasm
@@ -663,14 +697,14 @@ jobs:
         working-directory: ${{ github.workspace }}/write/packages/editor
         run: node ../../node_modules/vitest/vitest.mjs run --config ${{ github.workspace }}/core/crates/uo-wasm/tests/browser/editor_switch_vitest.mjs
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_ES_PKG: editor
           UO_WASM_PATH: ${{ runner.temp }}/session_count.wasm
       - name: Viewer unit tests
         working-directory: ${{ github.workspace }}/write/packages/viewer
         run: node ../../node_modules/vitest/vitest.mjs run --config ${{ github.workspace }}/core/crates/uo-wasm/tests/browser/editor_switch_vitest.mjs
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_ES_PKG: viewer
           UO_WASM_PATH: ${{ runner.temp }}/session_count.wasm
       # the shell's API over the module (routes, handles, M4 through the FinalizationRegistry)
@@ -705,13 +739,13 @@ jobs:
       # a viewer loaded first makes the rust editor refuse (the module order rule)
       - run: node crates/uo-wasm/tests/browser/pkg_smoke.mjs
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
       # editor_switch.mjs in Chromium: phase 0 (an editor without engine="rust" never requests the wasm), parity TS vs Rust over every
-      # 6th fixture with scripted real input, the memory phase, the keys and the chrome. UO_TS_ROOT is this same checkout: the script
+      # 6th fixture with scripted real input, the memory phase, the keys and the chrome. UO_TS_ROOT is the frozen checkout (ts-main): the script
       # takes only tools from it. Open fonts only (the DECLARED tables were measured on Windows; the first runs here are the Linux measure).
       - run: node crates/uo-wasm/tests/browser/editor_switch.mjs --mode all
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_WASM_PATH: ${{ runner.temp }}/session_count.wasm
           UO_ES_STRIDE: '6'
           UO_ES_SOAK: '50'
@@ -720,26 +754,26 @@ jobs:
         if: github.event_name != 'push'
         run: node crates/uo-wasm/tests/browser/editor_switch_stories.mjs --mode all
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_WASM_PATH: ${{ runner.temp }}/session_count.wasm
           UO_ES_SOAK: '50'
       - name: Objects harness
         if: github.event_name != 'push'
         run: node crates/uo-wasm/tests/browser/editor_switch_objects.mjs --mode all
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_WASM_PATH: ${{ runner.temp }}/session_count.wasm
           UO_EO_SOAK: '30'
       - name: Review harness
         if: github.event_name != 'push'
         run: node crates/uo-wasm/tests/browser/editor_switch_review.mjs --mode all
         env:
-          UO_TS_ROOT: ${{ github.workspace }}
+          UO_TS_ROOT: ${{ github.workspace }}/ts-main
           UO_WASM_PATH: ${{ runner.temp }}/session_count.wasm
           UO_ER_SOAK: '50'
 
   dotnet:
-    name: .NET facade (server PDF parity, Editing API, frozen suite, D3 parity, boundary memory M4, thread soak) (${{ matrix.os }})
+    name: .NET facades (server PDF parity, Editing API, frozen suite, D3 parity, Slides, Sheet, converter, boundary memory M4, thread soak) (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -768,6 +802,12 @@ jobs:
       # the Slides facade over uo-ffi (uo-bindings.md "Slides .NET facade"): the fixture decks' PDFs equal the Rust native bytes (tests/parity/slides-native.tsv), M4, soak
       - run: dotnet test dotnet/UniversalOffice.Pptx.Tests -m:2
       - run: dotnet run --project dotnet/UniversalOffice.Pptx.Smoke -- ../slides/samples/reference.pptx "$RUNNER_TEMP/smoke-slides.pdf" --font-dir ../shared/fonts/files --font-dir ../site/assets/fonts
+      # the Sheet facade (uo-bindings.md "Sheet .NET facade"): reads, edits, saves and exports equal the Rust native bytes (tests/parity/sheet-native.tsv, sheet-export-native.tsv)
+      - run: dotnet test dotnet/UniversalOffice.Xlsx.Tests -m:2
+      # the converter facade (uo-bindings.md ".NET on the Rust facades (as built)"): every built-in pair = the facade it calls, PDF input through PdfPig
+      - run: dotnet test dotnet/UniversalOffice.Converter.Tests -m:2
+        env:
+          EXTRA_FONT_DIRS: ${{ github.workspace }}/shared/fonts/files
 
   miri:
     name: Miri (unsafe code, M6)

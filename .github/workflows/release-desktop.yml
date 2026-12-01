@@ -96,8 +96,6 @@ jobs:
         run: |
           npm run install:converter
           npm run install:fonts
-          npm run install:charts
-          npm run install:drawingml
           npm run install:ui
           npm run install:spell
           npm install --prefix write

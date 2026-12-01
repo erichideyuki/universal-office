@@ -5,8 +5,8 @@
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/show-roundtrip.ts <arq.ppt> [--full]
 import { readFileSync } from 'node:fs';
 import { unzipSync, strFromU8 } from 'fflate';
-import { readCfb } from '../../../packages/slides-core/src/ppt/cfb.js';
-import { ByteReader, recsIn, isContainer, RT, recData, type Rec } from '../../../packages/slides-core/src/ppt/records.js';
+import { readCfb } from '@frozen-ts/slides/packages/slides-core/src/ppt/cfb.js';
+import { ByteReader, recsIn, isContainer, RT, recData, type Rec } from '@frozen-ts/slides/packages/slides-core/src/ppt/records.js';
 
 const [file] = process.argv.slice(2);
 const full = process.argv.includes('--full');

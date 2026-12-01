@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatValue } from '../../packages/sheet-core/dist/format.js';
+import { frozenImport } from '../../../tools/lib/frozen-ts.mjs';
+const { formatValue } = await frozenImport('sheet/packages/sheet-core/dist/format.js', 'sheet');
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = readFileSync(join(here, 'results', 'oracle-format.json'), 'utf8').replace(/^﻿/, '');

@@ -45,23 +45,29 @@ function esbuildBin() {
   return bin;
 }
 
-/** The aliases of a source root (`base`: this repository or the frozen root). */
+/**
+ * The aliases of a source root (`base`: this repository or the frozen root). The TS engine packages exist only in the frozen
+ * root (they left this repository in the rust-only plan's Steps 3 and 4, the converter's TS readers too), so only its bundle gets them.
+ */
 function aliasesOf(base, extra = {}) {
   const sp = join(base, 'sheet/packages');
-  return {
-    '@universal-office/sheet-core': join(sp, 'sheet-core/src/index.ts'),
-    '@universal-office/sheet-calc': join(sp, 'calc/src/index.ts'),
-    '@universal-office/fonts': join(base, 'shared/fonts/src/index.ts'),
-    '@universal-office/ui': join(base, 'shared/ui/src/index.ts'),
-    '@universal-office/charts': join(base, 'shared/charts/src/index.ts'),
-    '@universal-office/drawingml': join(base, 'shared/drawingml/src/index.ts'),
-    '@universal-office/slides-core': join(base, 'slides/packages/slides-core/src/index.ts'),
-    '@universal-office/converter': join(base, 'converter/packages/converter/src/index.ts'),
+  const engines = base === root ? {} : {
     '@universal-office/docs-processing': join(base, 'converter/packages/docs-processing/src/index.ts'),
     '@universal-office/sheets-processing': join(base, 'converter/packages/sheets-processing/src/index.ts'),
     '@universal-office/slides-processing': join(base, 'converter/packages/slides-processing/src/index.ts'),
+    '@universal-office/sheet-core': join(sp, 'sheet-core/src/index.ts'),
+    '@universal-office/sheet-calc': join(sp, 'calc/src/index.ts'),
+    '@universal-office/charts': join(base, 'shared/charts/src/index.ts'),
+    '@universal-office/drawingml': join(base, 'shared/drawingml/src/index.ts'),
+    '@universal-office/slides-core': join(base, 'slides/packages/slides-core/src/index.ts'),
     '@universal-office/docx-core': join(base, 'write/packages/docx-core/src/index.ts'),
     '@universal-office/docx-layout': join(base, 'write/packages/docx-layout/src/index.ts'),
+  };
+  return {
+    ...engines,
+    '@universal-office/fonts': join(base, 'shared/fonts/src/index.ts'),
+    '@universal-office/ui': join(base, 'shared/ui/src/index.ts'),
+    '@universal-office/converter': join(base, 'converter/packages/converter/src/index.ts'),
     '@universal-office/spell': join(base, 'shared/spell/src/index.ts'),
     '@universal-office/spell-sources': join(base, 'shared/spell/src/sources.ts'),
     vitest: join(core, 'crates/uo-xlsx/js/harness/vitest-shim.mjs'),

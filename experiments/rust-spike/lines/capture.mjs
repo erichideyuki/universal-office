@@ -10,10 +10,11 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { frozenRoot } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 // UO_TS_ROOT: checkout whose TS engine (built dist) is measured — main, the frozen baseline
-const root = process.env.UO_TS_ROOT ? resolve(process.env.UO_TS_ROOT) : resolve(here, '../../..');
+const root = frozenRoot('write'); // UO_TS_ROOT, else the frozen checkout (the TS engines left the repository)
 const imp = (p) => import(pathToFileURL(join(root, p)).href);
 const core = await imp('write/packages/docx-core/dist/index.js');
 const eng = await imp('write/packages/docx-layout/dist/index.js');

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { DocxPackage, readFullDocument, parseXml, childElements } from '../packages/docx-core/dist/index.js';
+import { frozenImport } from '../../tools/lib/frozen-ts.mjs';
+const { DocxPackage, readFullDocument, parseXml, childElements } = await frozenImport('write/packages/docx-core/dist/index.js');
 
 const pkg = DocxPackage.load(new Uint8Array(readFileSync('D:/Projects/OfficeNext/write/Catalogo-Recursos-Word.docx')));
 const fnXml = pkg.getPartText('word/footnotes.xml');

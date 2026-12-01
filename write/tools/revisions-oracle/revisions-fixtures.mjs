@@ -8,10 +8,11 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const writeRoot = join(here, '..', '..');
-const { DocxPackage } = await import(pathToFileURL(join(writeRoot, 'packages', 'docx-core', 'dist', 'index.js')).href);
+const { DocxPackage } = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
 
 const src = process.argv[2];
 if (!src) { console.error('uso: revisions-fixtures.mjs <pasta>'); process.exit(1); }

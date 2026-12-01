@@ -3,7 +3,7 @@
 //
 // Uso: node tools/ppt-lab/ppt-binary/run-ts.mjs tools/ppt-lab/ppt-binary/show-styles.ts <arq.ppt> [mestre#]
 import { readFileSync } from 'node:fs';
-import { readPptDocument } from '../../../packages/slides-core/src/ppt/ppt-reader.js';
+import { readPptDocument } from '@frozen-ts/slides/packages/slides-core/src/ppt/ppt-reader.js';
 
 const [file, mArg] = process.argv.slice(2);
 const d = readPptDocument(new Uint8Array(readFileSync(file!)));

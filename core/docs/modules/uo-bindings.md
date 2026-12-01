@@ -900,7 +900,7 @@ sigmas within 2 %, the shadow), `the_plan_scales_with_the_resolution` (the 12 pt
 | G11 | .NET `Now` + `UtcOffset`: one fixed offset per conversion (a DST change between now and a CREATEDATE is not modelled) | a time-zone table (`TimeZoneRule::Table`) from `TimeZoneInfo` |
 | G12 | The facade drops the 0.9 surfaces listed in "API breaks" (items 2–6) | keep wrappers for one release |
 | G13 | `DocxPdfConverter.Shared` = machine fonts, untrusted; `SubstituteFontProvider.Shared` returns it | — |
-| G14 | NuGet native packaging: `runtimes/<rid>/native` from `target/native-pack/<rid>`; the RID matrix (win-x64, win-arm64, linux-x64, linux-arm64, linux-musl-x64, osx-arm64, osx-x64?) and its CI job are **not built** | Wasmtime (one `.wasm` for every RID) |
+| G14 | NuGet native packaging: `runtimes/<rid>/native` from `target/native-pack/<rid>`; **built 2026-12-01** for win-x64, win-arm64, linux-x64, linux-arm64, osx-x64, osx-arm64 (`nuget-native` in `publish-packages.yml`; section ".NET on the Rust facades (as built)"); linux-musl-x64 not built | Wasmtime (one `.wasm` for every RID) |
 | G15 | The foundation placeholder projects `core/dotnet/UniversalOffice.Native(.Tests)` are replaced by `UniversalOffice.Docx` (named after the NuGet; D3's Editing API joins this assembly), `.Tests`, `.Smoke`; the CI `dotnet` job line changed accordingly | — |
 | G16 | Phone profile: effect layers capped at 2^22 px | — |
 | G17 | Server hyphenation: the seven pattern sets compiled into the native library, all "loaded", filtered by `HyphenationLanguages` (the C# behaviour) | load per document |
@@ -8520,3 +8520,271 @@ the session: under the TS shell's paste it never reached the engine.
   objects, format (view 2,924+438 on reruns; one run 2,923+439, all declared), review, stories, fidelity identical,
   `viewer_switch --mode all` stride 1 ok (memory flat at the same live bytes).
 - No Rust source changed.
+
+## .NET on the Rust facades (as built) (2026-12-01, Opus 5.5 — rust-only plan Step 5)
+
+The NuGet ids move from the C#-only port (`dotnet/`, deleted) to the facades over `uo-ffi` in `core/dotnet`. Maintainer
+decisions applied: public APIs may break in 0.10 (CHANGELOG "### .NET (NuGet): facades over the Rust core" has the breaks and
+the migration); `UniversalOffice.Core` is deprecated, not republished; PdfPig stays for PDF input in the first 0.10 release.
+The NuGet API shape (N1) is **as built, pending N1**: static one-call helpers + disposable document objects, the native
+library inside `UniversalOffice.Docx`, the other three depending on it — nothing was redesigned.
+
+### New C ABI (`core/crates/uo-ffi/src/docx_text.rs`; the conventions of section 3)
+
+| Export | What |
+|---|---|
+| `uo_doc_is_word_binary(data, len, u32* out)` | 1/0: a Compound File with a `WordDocument` stream (`uo_docx::doc::is_word_binary`); status 1 only for a null output |
+| `uo_doc_to_docx(data, len, const UoDocJob*, UoBuf**)` | `.doc` → `.docx` (D4, `convert_doc_to_docx_with`, `DocLimits::DEFAULT`); `UoDocJob { size, flags }`, `DOC_NO_DOC_PROPS = 1`; a `DocError` is code 3 (code 5 for `DocError::Limit`, `max` set), stage READ |
+| `uo_docx_to_text(data, len, format, const UoDocxTextJob*, UoBuf**)` | `.docx` (a `.doc` converted first) → Markdown (`format` 0) or HTML (1), UTF-8: the standalone read (`pipeline::open`, `sources: false`) → `export_doc_from_full_document` → `to_markdown`/`to_html` (D5a, docx-core's exporters, final view of the revisions). `UoDocxTextJob { size, flags, title ptr/len }`: `DOCX_TEXT_TRUSTED = 1` (untrusted = the C# package caps of `server::read_limits`), `DOCX_TEXT_OMIT_IMAGES = 2`, `DOCX_TEXT_FRAGMENT = 4` (HTML without `<head>`); `ExportError::InvalidListLevel` is code 3, the list-level and output limits code 5 |
+
+Each conversion runs on its own thread of `CONVERSION_STACK_BYTES` (`slides::on_big_stack`). `uo-ffi` turns on `uo-docx`'s
+`export` feature (no new third-party crate: `gen-notices.mjs --check` is current). Tests: `tests/docx_text_abi.rs` — over the 22
+Word fixtures of `core/tests/fixtures/docx/doc` (eleven `.doc` and the `.docx` Word saved from each) the ABI equals the library
+called directly for 22 `.doc` conversions (with and without `docProps`) and 110 exports (five option sets per file), and the
+digests are pinned in `tests/parity/docx-text-native.tsv` (new file, `UO_BLESS=1`; the C# tests read it); refusals by code
+(junk, a docx given as `.doc`, bad format, short/null job, a title that is not UTF-8, null output); M1: every call, ok or
+refused, leaves 0 B (global counters). Parity of the exporters with the frozen TS is D5a's (`uo-docx` export captures), of the
+`.doc` converter D4's; not re-claimed here.
+
+### The facades (`core/dotnet`)
+
+| Package (= project) | Contents | Depends on |
+|---|---|---|
+| `UniversalOffice.Docx` | the Editing API (D3), `DocxPdfConverter`/`DocxLayoutPipeline`/`DocxPdf`, `DocxCompare`, **new** `DocxExport` (`ToMarkdown`, `ToHtml`, `ToPdf`), `FromDocx` (the 0.9 `DocxToMarkdown`/`DocxToHtml`), `DocBinary` (`IsWordBinary`, `ConvertDocToDocx`, `ConvertDocToParts`, `ConvertOptions`, `DocFormatException`), the surviving `UniversalOffice.Core` types, `NativeCore`; `runtimes/<rid>/native/` for six RIDs and `licenses/rust/` (the notices of `core/licenses`, `licenses/rust/texts/...` kept as subfolders) | — |
+| `UniversalOffice.Xlsx` | `XlsxWorkbook`, `XlsConverter`, `XlsxExport` (unchanged code) | Docx `[=version]` |
+| `UniversalOffice.Pptx` | `PptxDeck`, `PptConverter`, `SlidesPdfConverter`, `PptxPdf`, `PptxExport` (Markdown/HTML since P4: the Step 5 gap was already closed) | Docx `[=version]` |
+| `UniversalOffice.Converter` | **new project**: the 0.9 registry (`OfficeConverter`, `Converter`, `ConversionRequest`/`ConversionResult`/`ConversionHandler`, `FormatDetector`/`DocumentFormat`) over the three facades; `PdfMarkdown` (copied from 0.9, PdfPig 0.1.15) | Docx, Xlsx, Pptx `[=version]`; PdfPig `0.1.15` |
+
+- **Packaging.** `core/dotnet/Directory.Build.props`: version (= the npm packages, 0.9.3 today; `publish-packages.yml`'s
+  `check` compares it), authors, copyright, MIT, project/repository URLs, deterministic + `ContinuousIntegrationBuild` in
+  Release, `.snupkg`, no git queries, `SourceRoot` = the repository. `core/dotnet/Directory.Build.targets` (read after the
+  project body): the project's `README.md` as the package readme for every packable project, and every inter-package dependency
+  written as an exact version (`[x.y.z]`, target `UoExactProjectReferenceVersions`) because Xlsx/Pptx/Converter call Docx
+  internals (`InternalsVisibleTo`) and its native library. The facades' own `<Version>0.10.0-dev</Version>` and metadata copies
+  are gone. `-p:UoRequireRids="<rid> <rid> …"` (space-separated) makes the Docx pack fail unless each RID's library is in
+  `UoNativeRoot` (default `core/target/native-pack/<rid>/`); the notices check (`UoCheckRustNotices`) was there already.
+- **`UniversalOffice.Core`: no 0.10 package.** By the records it has no facade and no consumer once the old packages go
+  (D3A-9 put the surviving types — `OfficeLimitExceededException`, `OfficeLimit`, `OpcPackageLimits`, `OpcPartName` — in the
+  Docx assembly under the `UniversalOffice.Core` namespace). The deprecation text for nuget.org is in `docs/publishing.md`
+  ("`UniversalOffice.Core` (discontinued in 0.10)"); deprecating is the maintainer's action.
+- **`DocFormatException`** stays the 0.9 type (`Exception`, not `InvalidDataException`, which is sealed); the facade's
+  `InvalidDataException` is its `InnerException`. A limit is `OfficeLimitExceededException` as everywhere else.
+
+### Old API → new (the Docx and Converter rows; Xlsx and Pptx are mapped in their sections above)
+
+| 0.9 (C#-only) | 0.10 facade | |
+|---|---|---|
+| `DocBinary.IsWordBinary/ConvertDocToDocx/ConvertDocToParts`, `ConvertOptions.DocProps`, `DocFormatException` | same names (`UniversalOffice.DocBinary`) | **kept**; parts = the entries of the converted zip, in order; messages in English (0.9: Portuguese) |
+| `FromDocx.DocxToMarkdown/DocxToHtml(bytes, opts)`, `DocxMarkdownOptions { Title, Images }`, `DocxHtmlOptions { FullDocument, Title, Images }` | same + `DocxExport.ToMarkdown/ToHtml/ToPdf`; options gain `TrustedInput` | **kept**; a `.doc` is accepted; `Images` other than `data`/`omit` is `ArgumentException` |
+| `DocxMarkdown.ToMarkdown(ExportDoc, …)`, `DocxHtml.ToHtml(ExportDoc, …)`, `ExportDoc`, `DocxExportModel`, `FromDocx.ExportDocFromFullDocument` | — | **dropped** (no model crosses the ABI; call with the bytes) |
+| `DocxPdf.ToPdf(byte[])` | same | kept (milestone 1 breaks above for the other overloads) |
+| Converter `OfficeConverter`, `Converter`, `ConversionRequest/Result/Handler`, `FormatDetector`, `DocumentFormat`, `PdfMarkdown`, `PdfMarkdownOptions` | same names, namespace `UniversalOffice.Converter` | **kept** |
+| Converter docx→pdf options `List<PdfFontSource>` (mandatory) | `LayoutOptions` or null (`DocxPdfConverter.Shared`) | **changed** |
+| Converter xlsx options `SheetExportOptions`/`SheetPdfOptions` | `XlsxExportOptions`/`XlsxHtmlOptions` (whole document by default, as 0.9)/`XlsxPdfOptions` (fonts required, as 0.9) | **changed** |
+| Converter pptx options `PptxHtml.Options`/`PptxMarkdown.Options`/`SlidesPdfOptions { Fonts }` | `PptxHtmlOptions` (whole document by default)/`PptxMarkdownOptions`/`SlidesPdfOptions` (no fonts; `SlidesPdfConverter.Shared`) | **changed** |
+| Converter: options of another type ignored (the `as` cast gave null) | `ArgumentException` | **changed** |
+| Converter `Export/*`, `Processing/*`, `Pdf/*` (its own C# copies), SkiaSharp | — | **dropped** |
+
+Output changes (CHANGELOG): the converter's DOCX Markdown/HTML now shows the final view of tracked changes (it is the same
+exporter as `UniversalOffice.Docx`; the 0.9 converter copy skipped `FinalExportDoc`); DOCX → PDF is the layout engine; the PDFs
+are the Rust ones.
+
+### CI and publishing
+
+- `publish-packages.yml`: `check` reads `core/dotnet/Directory.Build.props`; new matrix job `nuget-native` (six RIDs:
+  `windows-latest` x64 + arm64 cross, `ubuntu-22.04`, `ubuntu-22.04-arm`, `macos-latest` arm64 + x64 cross,
+  `MACOSX_DEPLOYMENT_TARGET` 11.0) builds `cargo build -p uo-ffi --release --target <triple>` (default features, never
+  `count`) and uploads `native-<rid>`; `nuget` (needs it) runs the four facades' tests, `gen-notices.mjs --check`, downloads
+  the artifacts into `core/target/native-pack/<rid>/`, packs Docx, Xlsx, Pptx, Converter with all six RIDs required, and
+  pushes them in that order (dry run lists them and the `runtimes/` entries). Publishing all four in 0.10 is the default
+  (N1 leaves Xlsx/Pptx open; Converter cannot go without them, exact dependencies).
+- `ci.yml` `dotnet`: Rust toolchain + `dotnet test` of the four facades' test projects (was `dotnet test dotnet/UniversalOffice.sln`).
+- `rust-core.yml` `dotnet`: adds `UniversalOffice.Xlsx.Tests` (it was never in the job) and `UniversalOffice.Converter.Tests`.
+- Workflow files parsed (PyYAML) and checked: job-level `name`/`runs-on`/`env`/`if` use only allowed contexts
+  (`matrix`, `inputs`, `secrets`, `needs`), every `needs` exists.
+
+### Removed and moved
+
+- `git rm`: `dotnet/` (solution, `src/`, `tests/`, README, props: 3,189 tracked files, 3,175 deleted and the 14 below moved), `tools/gen-parity-*.mjs`
+  (8 scripts that wrote `dotnet/tests/fixtures` from the TS), `tools/bench-export-pdf.mjs` + `tools/docx-pdf-ref.mjs` (TS vs
+  the deleted C# benchmark) and `write/tools/doc-lab/parity-net.mjs` (ran the deleted `UniversalOffice.DocBinary.Tests`).
+- Kept by moving (`git mv`): the 14 files Rust captures key under `dotnet/tests/fixtures` — `input/{page,page-frame,
+  page-pattern,page-tile,pictures,synthetic,textboxes,texteffects}.docx`, `input/gaps-smoke.{pptx,xlsx}`, `input/reference.pptx`,
+  `input/showcase.xlsx`, `expected/doc/imagens/word/media/image{1,2}.png` (uo-docx `drawing`, `drawing-runs`, `props-map`
+  captures and the D3 corpus, uo-image `image.capture`, uo-opc `opc.cap`, uo-wasm `shell_objects_native.rs`) — to
+  `core/tests/fixtures/dotnet/`, with one more row in the moved-fixtures table (`uo_testkit::fixtures::DOTNET`, `MOVED_FIXTURES`
+  of `testkit.mjs`, `MovedFixtures` of `dotnet-harness/Scripts.cs`); capture keys unchanged.
+- The three capture scripts that ran against the in-repo C# (`uo-fonts` `legacy_kern.cs`, `provider_capture.cs`, `uo-opc`
+  `cs_budgets.cs`) point `#:project` at the frozen checkout (the D3 harness's default path).
+
+### Verification (2026-12-01, Windows)
+
+- `cargo test -p uo-ffi --features count` (debug): **98 passed, 0 failed, 4 ignored** (release-only) over 16 test binaries; the new
+  `docx_text_abi` 2/2 (22 `.doc` conversions + 110 exports = the library and the pinned digests; M1 0 B). Existing digests
+  (`server-native.tsv`, `slides-native.tsv`, `sheet-native.tsv`, `sheet-export-native.tsv`) not re-blessed; only the new
+  `docx-text-native.tsv` was written.
+- `cargo clippy -p uo-ffi --all-targets --all-features --no-deps -- -D warnings`: clean; `uo-testkit` too. `cargo fmt -p uo-ffi
+  --check`, `-p uo-testkit --check`: clean. `tests/float-casts.sh`, `tests/grep-bans.sh`: clean. `cargo check --lib --bins` in
+  `core/fuzz`: clean. `gen-notices.mjs --check`: current (38 files).
+- C# (`dotnet test`, the release `uo_ffi.dll` with `count`): `UniversalOffice.Docx.Tests` **52/52** (5 new in `DocxTextTests`:
+  the 132 digests, parts, refusals, the 0.9 entry points, native live bytes back exactly over 20 rounds),
+  `UniversalOffice.Xlsx.Tests` **48/48**, `UniversalOffice.Pptx.Tests` **19/19**, `UniversalOffice.Converter.Tests` **6/6**,
+  `UniversalOffice.Docx.FrozenSuite` **134/134**; D3 harness through the facade: `semantics-check` 13,429 checked, 0 mismatches;
+  `corpus-check` 100,833 of 100,836 facets equal, the 22 mismatches all from the converter frontier's deleted
+  `converter/packages/docs-processing/test/fixtures/synthetic.docx` (19 missing keys + 3 whose "next document" shifted), run
+  on a list without that row.
+- Moved fixtures: `uo-docx` D3 parity over the `dotnet/tests/fixtures` keys (`UO_D3_FILTER`) ok; `parity_drawing` shards 0/2/3,
+  `parity_drawing_runs` 0/2/3 and the quirk shards ok; shard 1 of both, `parity_props_map` and `uo-opc` `other_fixtures` stop
+  at the same deleted converter fixture (every `dotnet/` key of every capture resolves: checked by listing the capture keys whose
+  files are missing — only `converter/packages/{docs,sheets,slides}-processing/test/fixtures/*`); `uo-image` `image_parity` 3/3;
+  `uo-wasm` `shell_objects_native` 5/5.
+- Packing (win-x64 only): `cargo build -p uo-ffi --release --target x86_64-pc-windows-msvc` (no `count`, 22,426,112 B) gathered
+  in `core/target/native-pack/win-x64/`; `dotnet pack` of the four with `-Version 0.10.0-local.2 -p:UoRequireRids=win-x64`:
+  Docx 8.9 MB (`lib/net8.0` dll + xml, `runtimes/win-x64/native/uo_ffi.dll`, `licenses/rust/` 38 files, README), Xlsx 36 KB,
+  Pptx 15 KB, Converter 23 KB, each with a `.snupkg`; nuspec: MIT expression, readme, project and repository URLs, dependencies
+  `UniversalOffice.Docx [0.10.0-local.2]` (Xlsx, Pptx) and Docx/Xlsx/Pptx exact + PdfPig 0.1.15 (Converter). A pack with
+  `UoRequireRids="win-x64 linux-x64"` fails with "No native library for linux-x64".
+- Consumer (`core/target/tmp/consumer`, net8.0 console, `PackageReference UniversalOffice.Converter 0.10.0-local.2` from the
+  folder feed, isolated `NUGET_PACKAGES`, offline): with `RuntimeIdentifier=win-x64` and portable (the host picks
+  `runtimes/win-x64/native`) — docx → PDF 93,375 B + Markdown 523 chars, xlsx → PDF 18,032 B (Carlito) + Markdown 195 chars,
+  pptx → PDF 67,744 B + Markdown 192 chars, and each PDF back to Markdown through PdfPig.
+
+### Left (counted)
+
+1. N1 (maintainer): the API shape and whether `.Xlsx`/`.Pptx` (and so `.Converter`) publish in 0.10 — default all four.
+2. Only win-x64 was built and packed locally; the five other RIDs exist only as the CI matrix (never run; cross builds
+   win-arm64 and osx-x64 unverified). linux-musl-x64 (Alpine) is not in the matrix.
+3. `UniversalOffice.Core` deprecation on nuget.org and Trusted Publishing for the four ids are the maintainer's actions.
+4. Outside this frontier: the converter frontier's deletion of `converter/packages/{docs,sheets,slides}-processing/test/fixtures/*`
+   breaks the captures that key them (`uo-docx` `drawing`, `drawing-runs`, `props-map`, the D3 corpus; `uo-opc` `opc.cap`)
+   until a moved-fixtures row (as `core/tests/fixtures/dotnet` here; `showcase.xlsx` and `reference.pptx` are byte-identical to
+   the copies moved here) or a re-capture.
+5. References left for the coordinator: the root `README.md` NuGet table (`UniversalOffice.Core` row, "pure .NET", Xlsx/Pptx
+   "not published yet"), `CLAUDE.md` (`dotnet/UniversalOffice.sln`, `dotnet/Directory.Build.props`,
+   `dotnet/README.md`, `tools/gen-parity-layout.mjs`, the ".NET: porta com paridade" section), `write/ARCHITECTURE.md`
+   (the C# port line), `experiments/` (spike projects referencing `dotnet/src`),
+   `core/docs/gate-0.10-decisions.md` (the "Atenção" note on the NuGet job is now stale).
+
+## Converter on Rust (as built) (2026-12-01, Opus 5.5 — rust-only plan Step 4)
+
+`@universal-office/converter` (the published npm library) keeps its API shape but has no TS engine: DOCX, XLSX and PPTX go through
+three wasm modules of the core, PDF input stays on `pdfjs-dist` (maintainer decision; a Rust PDF reader later). The 0.9 package was a
+second implementation of each format over its own older readers (`docs-`/`sheets-`/`slides-processing`, 7.6k lines) and an older
+copy of the PDF writer; all of it is deleted.
+
+### Code
+
+| Piece | Where |
+|---|---|
+| The Write exporters module: feature `docx-export` of `uo-wasm` = `buf` + `uo-docx/export` + `uo-docx-layout` (no oracle) + `uo-pdf` + `uo-fonts` + `uo-opc` + `uo-render` (types) + `uo-jsnum`; exports `uo_docx_export_open(ptr, len, flags)` (bit 0 trusted; null on failure, then `_error()`), `_free`, `_add_font(h, ptr, len, flags 1 bold / 2 italic / 4 style from the file, family ptr, len)` (empty family = the font's name ID 1), `_clear_fonts`, `_hyphenation_patterns(h)` (ids, lines), `_add_hyphenation(h, text)`, `_missing(h)` (the families the last PDF asked for in vain), `_run(h, format 0 md / 1 html / 2 pdf, flags 1 omit pictures / 2 HTML fragment / 4 PDF uncompressed / 8 title given, title ptr, len, now_ms, tz_offset_min) -> UoBuf`, `_live_bytes` (`count`). Imports nothing. | `crates/uo-wasm/src/docx_export.rs` (the extern functions, status table in its header) + `docx_export_engine.rs` (the safe core, see "Fuzz") |
+| HTML/Markdown: `uo_docx::export::{to_html, to_markdown}` over `ExportDoc::from_document` of the reader's model (`ReadOptions { sources: false }`): the editor's File › Download, the docx-core exporters of D5a | (no new export code) |
+| PDF: the shared read/layout path (`uo-ffi` `pipeline.rs`, now compiled into the module under `cfg(any(feature = "write", feature = "docx-export"))`: `open`, `lay_out`, `take_pages`, `pdf_options`) with the `server-substitute` policy over `HostFonts`, an in-memory `FaceSource` of the given faces (the pick of `SystemFontIndex`: lower-cased family, the lowest bold/italic/weight score; misses noted); `uo_pdf::render_pdf_to` into a `Vec` | `docx_export_engine.rs` |
+| JS binding: `bindDocxExport(w)` → `open(bytes, { trusted, reserveScale, signal })` → a handle with `addFont`, `clearFonts`, `hyphenationPatterns`, `addHyphenation`, `missing`, `export(format, { images, fullDocument, title, compress, now, tzOffsetMin, signal })`, `free()` + `FinalizationRegistry`; `exportReserveBytes` (24 MiB + 8 × input) | `crates/uo-wasm/js/docx-export.mjs` + `.d.mts`; `js/sheet-export.d.mts` (new: types of the existing binding for TS callers) |
+| The shell: `detect.ts` (the ZIP central directory read directly: no inflating, no `fflate`), `index.ts` (registry, `convert`), `runtime.ts` (`configureConverter`, module compile cache, a FRESH instance per conversion and two retries with a larger reserve on a trap, the open fonts, `fontInfo` for family/style of a given face), `docx.ts`, `xlsx.ts`, `pptx.ts`, `pdf/` (pdfjs, unchanged) | `converter/packages/converter/src/` |
+| Packaging: `buildLibrary` with code splitting (`chunks/` = the hyphenation patterns), `assertNoEngineModules` (ENGINE_MODULES minus `converter/` plus the three processing paths and `shared/fonts/`), `runtime.ts` must be in `index.js` (where `./chunks/…` resolves), `shipConverterWasm` (the three modules checked as the products' and FATAL when missing; notices `licenses/uo-converter-wasm/`), manifest `dependencies` = `pdfjs-dist` + `@universal-office/font-files` (exact) | `tools/build-pkg.mjs` |
+| Notices artifact `wasm-docx-export`; the Sheet/Slides export rows name the converter too | `core/tools/licenses/gen-notices.mjs`, `core/licenses/{THIRD-PARTY-NOTICES.md, notices.json}` (the local rust-std text left as committed) |
+| Publish workflow: `build uo-docx-export.wasm docx-export` in "Engine modules" | `.github/workflows/publish-packages.yml` |
+
+### API (0.9 → 0.10)
+
+| 0.9 | 0.10 |
+|---|---|
+| `docxToHtml/Markdown`, `xlsxToHtml/Markdown/Pdf`, `pptxToHtml/Markdown/Pdf`, `docxToPdf`: synchronous | `async` (break) |
+| `docxModelToHtml`, `docxModelToMarkdown`, `DocxExportModel` | removed (break; the TS model is gone) |
+| `DocxPdfOptions { fonts (required), marginPt }` | `{ fonts?, openFonts?, compress?, now?, tzOffsetMin?, hyphenation?, trusted?, signal? }` (`marginPt` gone: the layout) |
+| `XlsxPdfOptions { sheet, locale, fonts (required), marginPt }` | + `pagination` (`excel` default / `converter`), `rules`, `now` (Date), `fileName`, `filePath`, `defaultPaper`, `maxPages`, `openFonts`, `trusted`, `signal` |
+| `PptxPdfOptions { fonts (required) }` | `{ fonts?, openFonts?, compress?, rules?, trusted?, signal? }` |
+| `PdfFontSource { bytes, bold?, italic?, name? }` | `PdfFont { bytes, family?, bold?, italic?, name? (deprecated) }`: family and style read from the file when absent |
+| — | `configureConverter({ wasm, fonts })`, `DocxExportError`/`SheetExportError`/`SlidesExportError` (`status`), `FormatLocale` |
+| `detectFormat`, `convert`, `OfficeConverter`, `createOfficeConverter`, `defaultOfficeConverter`, `pdfToHtml/Markdown`, the registry defaults (`xlsx`/`pptx` → HTML as a whole document) | unchanged |
+
+### Fonts (the product modules' flow)
+
+The open fonts are `@universal-office/font-files` (a dependency, exact version). Node.js finds it with `createRequire(import.meta.url)`;
+a browser gets its URL from `configureConverter({ fonts })` (or `import.meta.resolve` where the page has an import map); `fonts` may
+also be the faces themselves or `false`. A call's own `fonts` come first. XLSX and PPTX get every open face (Liberation Sans first:
+the Sheet's "same style" and the Slides' fallback, as `FontResolver.bundledFaces` in the Slides element). DOCX loads open families on
+demand: the layout runs, `missing()` names the families Word's chain asked for (`Calibri`, then its substitute `Carlito` …), the
+shell adds the open ones it has and lays out again (at most 4 passes; families earlier PDFs needed are given up front, so a later PDF
+is usually one pass). With `openFonts: false` the call's first family also stands in as `Liberation Sans`, the end of Word's chain
+(the 0.9 behaviour "one font draws everything", and the Sheet/Slides "first font is the fallback"). Hyphenation: the pattern sets the
+document's languages need (`hyphenationPatterns()`), from `js/hyphen-patterns.mjs` (lazy chunks).
+
+### Parity (HTML/Markdown: `converter/packages/converter/test/parity.mjs`, through the shell's public functions; TS side = the frozen `clickcompliance-docx`)
+
+| Format | Reference (the capture the Rust exporter was proven against) | Equal | Against 0.9 as shipped | Equal | Declared classes of the rest |
+|---|---|---|---|---|---|
+| DOCX | `uo-docx/tests/parity/export.capture` (docx-core `toHtml`/`toMarkdown` over `readFullDocument`): 2,753 corpus documents × html, html-frag, html-title, md, md-omit | **13,765/13,765** | the 0.9 converter (`docs-processing`, `wn-` classes) | 6,986/13,765 | class prefix only `wn-` → `uw-`: 5,319; the reader and the final view (drawing anchors U+FFFC, hidden text, soft hyphens kept, list numbers, tracked changes in the final view): 1,460 |
+| XLSX | `uo-xlsx/tests/captures/sheet-export.capture` (the converter's `xlsx/` over sheet-core; `rules: 'ts-strict'`): samples, `wb/*`, traps × html, html.full, html.s*, md, md.s* | **834/834** (the 14 `.xls`: refused on both sides) | the 0.9 converter (`sheets-processing`; Rust with Excel's rules) | 521/834 | EX-1 (one reader and formatter: tints, early serials, pattern fills): 219; 0.9 refuses, Rust converts (`Referência de célula inválida`, cells without `r`): 88; reading rules only (`ts-strict` = 0.9): 6 |
+| PPTX | `uo-pptx/tests/captures/export.tsv` (the converter's `pptx/` over slides-core; `ts-strict`): 698 decks × 6 variants | **4,188/4,188** | the 0.9 converter (`slides-processing`; PowerPoint's rules) | 552/4,188 | one reader (`‹#›` fields, backgrounds, clrMap/inheritance, colour transforms): 3,636 |
+
+0 unexplained. The synthetic D5a packages (parts, no package file) are replayed by the module test below (279 of the 3,032 records).
+PDF: no byte comparison with 0.9 (declared output changes: the DOCX layout PDF, Excel's pagination, the Slides PDF); the module's PDF
+equals the native one (below).
+
+### Tests
+
+| Test | Result |
+|---|---|
+| `crates/uo-wasm/tests/docx_export_native.rs` (`cargo test -p uo-wasm --no-default-features --features docx-export --test docx_export_native`): the PDF of every 60th Word-oracle document + the docx-core fixtures with the open fonts → `tests/parity/docx-export-pdf.tsv` (`UO_BLESS=1` writes it; first written here); HTML/Markdown of a handle = `uo_docx::export` over the reader; refusals and the missing families | 3/3; 57 PDFs, 0 refused |
+| `crates/uo-wasm/tests/docx_export.test.mjs` (`docx-export,count` build, `UO_DOCX_EXPORT_WASM`; `node --expose-gc --test`): every record of `export.capture` through the module (ONE handle per document, five facets) incl. the 279 synthetic packages (zipped stored in the test); the 57 PDFs = native; missing families; refusals (empty, junk, an `.xlsx`, unknown format, null/freed handles, a non-font, an empty font, bad patterns, 65 fonts, aborted signals); M4 (10 rounds of every format + a refusal leave the live bytes exactly, 10,000 open/free + 200 refused opens, 2,000 handles through the finalizer) | 6/6: **3,031/3,032 byte-exact + 1 accepted** (`export-list-huge`, the D5a list-level limit, as the native replay), PDF 57/57 |
+| `converter/packages/converter/test/converter.test.ts` (vitest, Node): detection, the three formats to HTML/Markdown/PDF through the functions and the registry, damaged input, the layout PDF (fonts embedded), Excel × converter pagination, a call's own fonts alone, open fonts from a folder (lazy), no fonts → a clear error, PDF input (pdfjs), the registry extension | 21/21 |
+| `converter/packages/converter/test/package-smoke.mjs` (the PUBLISHED folder copied into a scratch project as an installed package; Node with no configuration; Chromium headless 1248 over HTTP with `configureConverter({ fonts })`) | Node 9/9, Chromium 9/9 (same output sizes), each module fetched once, 20 font files fetched once |
+| `converter/packages/converter/test/parity.mjs` | "Parity" |
+| tsc (strict, the package's `tsconfig.json`, noEmit) | 0 errors |
+
+### Sizes (`--profile wasm`; gzip = Node zlib level 9)
+
+| Artifact | Raw B | gzip B | brotli B |
+|---|---|---|---|
+| `uo-docx-export.wasm` (new) | 4,292,356 | 1,538,154 | 1,105,111 |
+| `uo-sheet-export.wasm` | 4,387,552 | 1,606,425 | 1,168,534 |
+| `uo-slides-export.wasm` | 3,720,264 | 1,342,897 | 996,072 |
+| `index.js` (the shell) | 32,203 | 10,882 | — |
+| all JS of the package (`index.js` + 8 hyphenation chunks) | 1,078,821 | 424,542 | — |
+
+The editor's session module (`uo-write-editor.wasm`, 10.7 MB) is not needed: the docx module is the reader, the exporters, the layout
+and the PDF writer, without the session, the render view, ODF, XPS or the comparison. 0.9's package was one 0.4 MB `index.js` with
+three simpler exporters.
+
+### Decisions (declared)
+
+| # | Decision |
+|---|---|
+| CV-1 | **One exporter per format**: the converter's output is the components' File › Download. DOCX HTML classes become `uw-` (the editor's); the 0.9 `wn-` copy was a second exporter. |
+| CV-2 | **`docxToPdf` is the layout PDF** (the viewer's path, `server-substitute` policy over the given faces): the same PDF the server's `uo_docx_to_pdf` draws with the same fonts installed. |
+| CV-3 | **Fonts optional**: the open fonts of `@universal-office/font-files` by default (Node reads the installed package; browsers configure its URL). |
+| CV-4 | **A fresh instance per conversion**, the compiled module kept (the products' export pattern): a large document does not keep its heap. |
+| CV-5 | **Untrusted by default** (the server path's package caps, the PDF's image/effect caps): the converter is what a server runs on uploads. `trusted: true` lifts them. |
+| CV-6 | **`.xls`/`.doc`/`.ppt` not accepted** by `detectFormat` (as 0.9): the modules for them exist (`uo-xls`, `uo-doc`, `uo-slides-ppt`) but adding inputs is new API, left. |
+| CV-7 | **No `fflate`**: the format detection reads the ZIP central directory itself (names only, ZIP64 included). |
+
+### Fuzz
+
+`core/fuzz` target `docx_export` (`src/docx_export.rs`; seeds: the converter's `synthetic.docx` and four docx-core fixtures × 8
+selectors): open (untrusted), Markdown/HTML twice (deterministic), the PDF of inputs up to 32 KiB with a font built in code; statuses
+documented. uo-wasm and uo-ffi cannot be linked into one binary (both define the C ABI's symbols), so the target compiles the module's
+safe core `docx_export_engine.rs` itself (`#[path]`) over `uo_ffi::pipeline` — the same two source files the wasm module compiles.
+`cargo check --lib --bins` passes; the stable fallback driver (release, 9 seeds): 2,256,980 executions in 60 s, 0 crashes, slowest
+15.5 ms.
+
+### Moved fixtures
+
+The processing packages' test fixtures are keyed by Rust captures (uo-docx `drawing`, `drawing-runs`, `props-map`, the D3 corpus;
+uo-opc `other_fixtures`): moved with `git mv` to `core/tests/fixtures/converter-docs/synthetic.docx`,
+`converter-sheets/showcase.xlsx`, `converter-slides/reference.pptx`, one row each in the three moved-fixture tables
+(`uo-testkit` `fixtures.rs` and `js/testkit.mjs`, `uo-docx/dotnet-harness/Scripts.cs`): the keys stay the old paths. Re-run: `cargo test -p uo-docx
+--release --all-features --test all -- parity_drawing parity_props_map parity_d3` 13/13 (drawing and drawing-runs shards and quirks,
+props-map, D3 semantics and the D3 corpus replay), `cargo test -p uo-opc --release` 221 passed / 0 failed / 1 ignored (`other_fixtures`
+included), `cargo test -p uo-testkit --lib` 8/8 (the moved directories exist).
+
+### Left
+
+1. A Rust PDF reader for `pdfToHtml`/`pdfToMarkdown` (then `pdfjs-dist` goes; decided for after the first 0.10 release).
+2. `.doc`/`.xls`/`.ppt` input in `detectFormat`/`convert` (CV-6).
+3. The viewer's advance tables (`*-advances.json`: Calibri/Aptos widths without the font files) are not given to the docx PDF; an
+   Aptos document lays out with Word's chain over the open fonts.
+4. Cancellation inside a conversion (the modules have no polling hook; the signal is read before and after, as the products').
+5. Real Safari/WebKit runs of the converter (Chromium only here).
+6. The browser bundling test `test/browser-build.mjs` was not run (no `node_modules` in this worktree); the published folder was
+   loaded in Chromium instead.

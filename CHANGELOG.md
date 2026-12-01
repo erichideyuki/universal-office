@@ -236,6 +236,132 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
 - Same behaviour as the frozen 0.9 TS elements on every compared facet (the editor harnesses at their recorded counts, the
   viewer harness over the fixtures; see uo-bindings.md "Write Rust-only (as built)").
 
+### .NET (NuGet): facades over the Rust core
+
+The C#-only port of 0.9 (`dotnet/`, a second implementation of every format) is gone. The NuGet ids now belong to C#
+facades over the Rust core's native library (`core/dotnet`, P/Invoke into the C ABI of `uo-ffi`): the same engine as the
+browser components, so a server PDF, a Markdown export or a template edit gives what the editors give.
+
+- **Packages.** `UniversalOffice.Docx` carries the native library for win-x64, win-arm64, linux-x64, linux-arm64, osx-x64
+  and osx-arm64 (`runtimes/<rid>/native/`, plus the notices of the Rust crates and of the hyphenation patterns in
+  `licenses/rust/`); it is no longer "pure .NET". `UniversalOffice.Xlsx`, `UniversalOffice.Pptx` and
+  `UniversalOffice.Converter` use that library and depend on the exact same version of `UniversalOffice.Docx`. Other
+  runtimes (Alpine/musl, 32-bit) have no library in 0.10.
+- **`UniversalOffice.Core` is discontinued** (deprecated on nuget.org, no 0.10). What a host still uses from it lives in
+  `UniversalOffice.Docx` under the same names: `UniversalOffice.Core.OfficeLimitExceededException` (now derived from the new
+  `UniversalOffice.UniversalOfficeException`, with `Stage` and `Maximum`), `OfficeLimit`, `OpcPackageLimits`,
+  `OpcPartName`. Gone with no replacement: `OpcPackage`, `MiniXml`, `JsNumber`, the units, `SfntFont`, `SystemFontIndex`,
+  the hyphenation API, the PDF writer (`PdfDocument`, `PdfFontSource`) and the DrawingML interpreter
+  (`UniversalOffice.DrawingML`). Remove the `UniversalOffice.Core` reference; the engine is inside the native library.
+- **Docx, kept (source compatible)**: the Editing API (`UniversalOffice.Docx.Editing`: `DocxDocument`, `DocxSanitizer`,
+  `DocxTemplate`, `DocxText`, `DocxTableRowTemplate`, `DocxShapes`, `DocxBodyWriter`, `DocxRunFormat`,
+  `DocxParagraphFormat`, …), `CustomInlineTag`, `DocxLayoutPipeline.ToPdf(docx, SubstituteFontProvider.Shared, options)`,
+  `DocxPdf.ToPdf(byte[])`, `DocBinary.IsWordBinary`/`ConvertDocToDocx`/`ConvertDocToParts` (with `ConvertOptions.DocProps`
+  and `DocFormatException`), `FromDocx.DocxToMarkdown`/`DocxToHtml` with `DocxMarkdownOptions`/`DocxHtmlOptions` (`Title`,
+  `Images`, `FullDocument`).
+- **Docx, changed**: `DocxLayoutPipeline.ToPdf` takes a `DocxPdfConverter` (thread-safe, `IDisposable`; options
+  `SystemFonts`, `FontDirectories`, `TrustedInput`) and a `CancellationToken`; `SubstituteFontProvider.Shared` is a
+  `DocxPdfConverter`. `LayoutOptions` keeps `Lang`, `Now`, `Hyphenation`, `HyphenationLanguages` and `Revisions.Mode`, adds
+  `UtcOffset` and `MaxPages`, and drops `AdvanceEm`, `AdvanceRound`, `JustifyShrink`, `OnWordFit` and the other `Revisions`
+  fields. `PdfRenderOptions` keeps `Compress` (`DecodeImage` and `Navigation` are gone: links and the outline always come
+  from the document). Errors: damaged input is `InvalidDataException`, a limit `OfficeLimitExceededException`, cancellation
+  `OperationCanceledException`, anything else `UniversalOfficeException` (`Code`, `Stage`); messages are in English.
+  `DocxDocument` is `IDisposable` (the document lives in native memory; the finalizer releases it too). New:
+  `DocxExport.ToMarkdown`/`ToHtml`/`ToPdf`, `DocxMarkdownOptions.TrustedInput`/`DocxHtmlOptions.TrustedInput`,
+  `DocxCompare`, `NativeCore` (version, caches). A `.doc` is accepted by the PDF and the Markdown/HTML exports.
+- **Docx, removed**: the read model and its readers (`DocxPackage`, `DocumentReader`, `FullDocReader`, `FullDocument`, the
+  `Model` types, `ModelOps`, `Serialize`, `StylesReader`, `EmbeddedFonts`, `Drawing`, `PictureXml`, `PageBackground`,
+  `Revisions`), the layout tree and its tools (`LayoutEngine`, `DocxLayoutPipeline.Layout`, `LayoutResult`, `LayoutDump`,
+  `PdfRenderer`, `PdfNavigation`, `RunBoxes`), the font provider types (`IFontProvider`, `FontFace`, `SystemFontProvider`,
+  `DocxPdf.FixedFontProvider`, `DocxPdf.ToPdf(byte[], List<PdfFontSource>)` and `ToPdf(byte[], IFontProvider, …)`: font
+  folders are `DocxPdfConverterOptions.FontDirectories`), the export model (`ExportDoc`, `DocxExportModel`,
+  `DocxMarkdown.ToMarkdown(ExportDoc, …)`, `DocxHtml.ToHtml(ExportDoc, …)`, `FromDocx.ExportDocFromFullDocument`: call
+  `DocxExport` with the bytes), the `Regex` overloads of `DocxText.Replace` and `ParagraphText.Find`, and
+  `DocxCustomInlines.Create`.
+- **Xlsx**: `XlsxPackage`, `XlsxReader`, `Worksheet` and the XML setters (`XlsxSerialize.SetCell*`, `UpdateWorksheetXml`)
+  are replaced by `XlsxWorkbook` (`Open`/`Create`, `Sheets`, `ReadRange`/`ReadSheet`/`GetCell`, `SetCellText` with Excel's
+  entry rules, `SetNumberFormat`, `Merge`, `Clear`, `AddSheet`, `Undo`/`Redo`, `Recalculate`, `Save`), with `.xls` input
+  and `XlsConverter.ToXlsx`. The exporters moved to `UniversalOffice.Xlsx.XlsxExport` (`ToCsv`, `ToTsv`, `ToOds`,
+  `ToXml2003`, `ToHtml`, `ToMarkdown`, `ToPdf`); `SheetExportOptions` → `XlsxExportOptions` (`Locale` → `Culture`, new
+  `Trusted`); the CSV delimiter and the HTML `fullDocument` moved into `XlsxCsvOptions`/`XlsxHtmlOptions`;
+  `SheetPdfOptions` → `XlsxPdfOptions` (fonts as `XlsxPdfFont`, still required). Gone: column widths, row heights,
+  hyperlinks, comments, conditional formats, drawings, tables and validations as objects, `SheetModelOps`, `CellValueOps`,
+  `XlsxOds.BuildContentXml` and the 0.9 `Format.FormatValue`.
+- **Pptx**: `PptxPdf.ToPdf(bytes, opts)` keeps its shape but needs no fonts (`SlidesPdfOptions.Fonts` is gone: the
+  machine's fonts and the metric substitutes, `SlidesPdfConverter`), with a `CancellationToken` overload;
+  `PptxMarkdown`/`PptxHtml` → `PptxExport.ToMarkdown`/`ToHtml` (`PptxMarkdownOptions.EmbedImages`,
+  `PptxHtmlOptions.EmbedImages`/`FullDocument`). New: `PptxDeck` (`Open`, `SlideCount`, `SlideWidthEmu`/`SlideHeightEmu`,
+  `GetSlideNotes`, `Save`, `ToPdf`/`ToMarkdown`/`ToHtml`) and `PptConverter.ToPptx` (`.ppt` → `.pptx`); `.ppt` is accepted
+  everywhere. Gone: `PptxPackage`, `PptxReader` and the slide model (`Slide`, `Shape`, `TextBody`, …), `Theme`,
+  `TextStyle`, `PresetPath`, `LayoutTextBody` and `PptxManipulate.SetRunText`.
+- **Converter**: `OfficeConverter` (`Default`, `CreateDefault`, `Register`, `CanConvert`, `ConvertAsync`), `Converter`
+  (`Convert`, `ToMarkdown`), `ConversionRequest`/`ConversionResult`/`ConversionHandler`, `FormatDetector`/`DocumentFormat`
+  and `PdfMarkdown`/`PdfMarkdownOptions` keep their shape. The built-in handlers call the facades: DOCX → PDF is the full
+  layout engine and takes `LayoutOptions` (or nothing) instead of a mandatory `List<PdfFontSource>`; PPTX → PDF takes
+  `SlidesPdfOptions` and needs no fonts; XLSX → PDF takes `XlsxPdfOptions`; DOCX/XLSX/PPTX → HTML/Markdown take the facades'
+  options (`DocxHtmlOptions`, `XlsxHtmlOptions` and `PptxHtmlOptions` default to a whole document, as before). Options of
+  another type are an `ArgumentException` (0.9 ignored them). PDF input is still read with PdfPig; SkiaSharp is no longer a
+  dependency, and the package's own C# copies of the converter's processors and PDF writer are gone.
+- **Output** follows the Rust core, which equals the 0.9 TS engines (the reference), not the 0.9 C# port where the two
+  differed: PDF bytes change (deflate by miniz_oxide); the converter's DOCX HTML/Markdown now shows the final view of tracked
+  changes (as `UniversalOffice.Docx` did); the Slides PDF draws the gradients, effects and charts the C# approximated; the
+  converter's DOCX → PDF is the paginated layout.
+- **Migration**: replace `UniversalOffice.Core` + `UniversalOffice.Docx` 0.9 by `UniversalOffice.Docx` 0.10; dispose
+  `DocxDocument`, `XlsxWorkbook`, `PptxDeck` and the converters you create; replace a font list by
+  `DocxPdfConverterOptions.FontDirectories` (or install `fonts-liberation`, `fonts-crosextra-carlito` and
+  `fonts-crosextra-caladea` on Linux); read a workbook through `XlsxWorkbook` instead of the package reader; catch
+  `UniversalOfficeException` for engine errors. The NuGet API shape of 0.10 (static one-call helpers plus disposable
+  document objects, the native library inside `UniversalOffice.Docx`) is as built and still subject to the maintainer's
+  decision before the release (gate N1).
+
+### Converter (`@universal-office/converter`): on the Rust core
+
+The converter keeps its API shape (`convert`, `detectFormat`, `OfficeConverter`, `createOfficeConverter`,
+`defaultOfficeConverter`, the per-format functions) but DOCX, XLSX and PPTX now go through the exporters of the Rust core,
+the same code as the components' File › Download: three WebAssembly modules in the package's `chunks/`
+(`uo-docx-export.wasm`, `uo-sheet-export.wasm`, `uo-slides-export.wasm`, 1.3–1.6 MB gzip each), each loaded on first use, a
+fresh instance per conversion. The 0.9 readers (`docs-processing`, `sheets-processing`, `slides-processing`, older copies of the
+engines) and the converter's own TS exporters and PDF writer are gone. `index.js` is 32 KB (11 KB gzip); PDF input still uses
+`pdfjs-dist`. WebAssembly is required (Node.js 20+ and current browsers).
+
+- **API breaks.** `docxToHtml`, `docxToMarkdown`, `docxToPdf`, `xlsxToHtml`, `xlsxToMarkdown`, `xlsxToPdf`, `pptxToHtml`,
+  `pptxToMarkdown` and `pptxToPdf` return promises (they were synchronous; `convert` was already async). Removed:
+  `docxModelToHtml`, `docxModelToMarkdown` and the `DocxExportModel` type (the 0.9 TS model; convert the bytes). Option types
+  keep their names; `DocxPdfOptions.marginPt` is gone (the PDF follows the document's page setup). The `fflate` dependency is
+  gone; `@universal-office/font-files` (exact version) is a new one.
+- **New.** `configureConverter({ wasm, fonts })`: where the engine modules are (default `new URL('./chunks/…',
+  import.meta.url)`) and the open fonts of the PDFs (Node.js default: the installed `@universal-office/font-files`; browsers:
+  its URL). PDF fonts are optional: `fonts` (`{ bytes, family?, bold?, italic? }`, family and style read from the file when
+  absent) come first, then the open fonts (`openFonts: false` to use only yours). Every Office conversion takes `trusted`
+  (the engine's default limits instead of the caps for untrusted uploads) and `signal`. XLSX options: `pagination`, `rules`,
+  `now`, `fileName`, `filePath`, `defaultPaper`, `maxPages`; PPTX: `rules`, `compress`; DOCX PDF: `compress`, `now`,
+  `tzOffsetMin`, `hyphenation`. Engine errors are `DocxExportError`, `SheetExportError` or `SlidesExportError` with a
+  `status` (3 unreadable, 5 invalid argument, 6 no such sheet, 7 a limit, 13 no font for a PDF…).
+- **Output: DOCX.** HTML and Markdown are the editor's File › Download (`uo_docx::export`, byte-exact with 0.9's docx-core
+  exporters over the 2,753 corpus documents × 5 option sets): the classes are `uw-…` (`.wn-note`, `.wn-comment`,
+  `.wn-comments`, `.wn-notes`, `.wn-author`, `.wn-img-placeholder` were the converter's; rename your CSS selectors), and the
+  Write reader replaces the 0.9 `docs-processing`: tracked changes in their final view, drawings anchored as U+FFFC, soft
+  hyphens kept, list numbers as Word computes them. Against 0.9 as shipped: 6,986 of 13,765 outputs equal, 5,319 differ only
+  in the class prefix, 1,460 in the reader. **`docxToPdf` is the full page layout** of the viewer (pages, fonts, tables,
+  pictures, headers and footers, links and outline; Word's hyphenation when the document asks for it) instead of 0.9's
+  single-column text dump; fonts are optional (the families the layout asks for are loaded from the open fonts).
+- **Output: XLSX.** HTML and Markdown are byte-exact with 0.9's converter code over the Sheet engine's reader and number
+  formatter (834/834); against 0.9 as shipped 521 of 834 equal: theme tints rounded as Excel does, serials before
+  1900-03-01, pattern fills (the older reader); workbooks 0.9 refused ("Referência de célula inválida", cells without a
+  reference) now convert; a malformed sheet is read as Excel repairs it (`rules: 'ts-strict'` keeps 0.9's file order).
+  **The PDF is paginated as Excel prints** (page setup, print areas and titles, breaks, scaling, headers and footers);
+  `pagination: 'converter'` gives 0.9's A4 grid (with `marginPt`), drawn by the core's PDF writer (same pages and content
+  streams, other object order and deflate bytes). A `.xls` is still not accepted by the converter (`detectFormat` needs a ZIP).
+- **Output: PPTX.** HTML and Markdown are byte-exact with 0.9's converter code over the Slides engine's reader (4,188/4,188);
+  against 0.9 as shipped 552 of 4,188 equal (slide-number fields, backgrounds, theme colours with the clrMap and colour
+  transforms of the real reader; `rules: 'ts-strict'` for 0.9's `sysClr`). **The PDF is the Slides PDF** with PowerPoint's
+  rules (hidden slides left out, links kept, gradients, effects and charts drawn) instead of 0.9's simple painter; a deck
+  whose every slide is hidden is refused (status 8).
+- **Migration.** `await` the per-format functions; drop `docxModelTo*`; rename `.wn-` CSS selectors to `.uw-`; in a
+  browser, serve `@universal-office/font-files` and call `configureConverter({ fonts: '<its URL>' })` before a PDF (and
+  `configureConverter({ wasm: '<folder>' })` if your bundler does not copy `new URL(…, import.meta.url)` assets); pass
+  `pagination: 'converter'` for 0.9's spreadsheet PDF.
+
 ## Unreleased
 
 ### Document viewer: engine switch (`engine="rust"`)

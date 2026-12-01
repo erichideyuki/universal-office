@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { unzipSync, strFromU8 } from 'fflate';
 import { acquireWordLock, releaseWordLock } from '../../../tools/parallel/word-lock.mjs';
 import { loadManifest, LAB_DIR } from '../corpus-lab/corpus.mjs';
+import { frozenUrl } from '../../../tools/lib/frozen-ts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -65,8 +66,8 @@ if (args.includes('--oracle')) {
 
 // ── 3. comparação ──
 if (args.includes('--compare')) {
-  const core = await import(new URL('../../packages/docx-core/dist/index.js', import.meta.url).href);
-  const layout = await import(new URL('../../packages/docx-layout/dist/index.js', import.meta.url).href);
+  const core = await import(frozenUrl('write/packages/docx-core/dist/index.js'));
+  const layout = await import(frozenUrl('write/packages/docx-layout/dist/index.js'));
   // o Range.Text do Word põe "/" no lugar de objeto em linha; o painel e nós não
   const norm = (s) => s.replace(/[\u0007\u000b\u000c\r\t/]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
   const report = [];

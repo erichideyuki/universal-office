@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @universal-office/sheet-core -w @universal-office/sheet-calc && npm run build -w @universal-office/sheet",
+    "build": "npm run build -w @universal-office/sheet",
     "test": "npm run test --workspaces --if-present",
     "electron": "npm start --prefix ../desktop -- --app=sheet",
     "lab": "pwsh -ExecutionPolicy Bypass -File tools/excel-lab/run-experiment.ps1",
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.1",
+    "fflate": "^0.8.2",
     "playwright": "^1.61.0",
     "pngjs": "^7.0.0",
     "typescript": "^5.6.0",
