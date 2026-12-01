@@ -50,6 +50,23 @@ products, the converter and the NuGet packages run on the core.
 | wasm2js fallback + wasm-opt, measured | `ba3e15b9` | `uo-bindings.md` "No-WebAssembly fallback" | works under strict CSP; 4–8× slower, 1.57 MB gzip |
 | wasm size items 1–3a (planner → Sonnet → reviewer) | `da31758d` | `size-optimization.md` §8 | raw −33.5%, gzip −4.1%, same output, same speed |
 
+## Update 2026-12-01 (late) — gate answers committed, 0.9.4 merged
+
+- `7272010e`: W14 (hyphenation equal to Word: Word-measured patterns pt/es/en-us and four line-end rules, behind
+  `ts_hyphenation_patterns`; record `modules/uo-docx-layout.md` "Hyphenation equal to Word (as built)"), SEC2 (`uo-docx-d3.md`
+  §9), P1 (`undoLevels`, 20 by default), P10 (unknown latin → Calibri/Carlito; `PP_LINKS` re-pinned), N1 (`UniversalOffice.Native`),
+  G14 (linux-musl-x64), W3 (viewer module released when idle), W12 (developer messages in English), the Safari fixes. Harness
+  declarations "Word manda sobre o TS (W14, Word's hyphenation)" in viewer/editor/review/format switch harnesses; Manual
+  Hyphenation looks up Word's pattern ids when loaded.
+- `b8224845`: 0.9.4 merged (X1, via `095a6505`); `PP_LINKS` = (11629, 9059, 1474, 14) (P10 + hidden shapes); site bundles and
+  `engine-modules.json` rebuilt; the last 8 spell developer messages in English.
+- Verified: Rust crate tests/clippy (native + wasm32)/rustfmt/fuzz check/bans/notices in isolated snapshots, C# facade tests,
+  every browser harness (`--mode all`), vitest of all packages, the uo-wasm node tests, `dist/site` headless 5/5.
+- Known, not caused by this: `editor_switch_format` Web-view check on f7a__7__0 step 50 is intermittent (`present.left` 24 vs
+  48 px); `write_wasm2js` fails binaryen validation (`i64.trunc_sat`) — toolchain; under heavy load `la7`
+  `no_panic_seeded_steps` and `nopanic_w4` exceed their time limits (pass alone).
+- Open with the maintainer: W5 cancel API, W6, W7 (queued), SEC2's 4 questions, W14 licence label and versioned captures.
+
 ## Update 2026-11-24/25 — Sheet port: code complete for M3/M5/M6, SH1–SH8 answered with Excel
 
 The maintainer said "faz todas em sequência" after task 1; every frontier of plan §16 ran (≤ 3 agents, never two
