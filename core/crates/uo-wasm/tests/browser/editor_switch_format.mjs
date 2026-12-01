@@ -63,7 +63,6 @@ const helpers = () => {
     el: null,
     async make(engine) {
       const el = document.createElement(window.__wtag(engine));
-      if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       el.setAttribute('author', 'Ana');
       el.setAttribute('lang', 'pt');

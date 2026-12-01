@@ -36,10 +36,9 @@ const usefulAlt = (d: string | undefined): string | undefined =>
 
 /** O texto de um parágrafo como o leitor o recebe: os textos das corridas juntos, espaços normalizados. */
 const norm = (t: string): string => t.replace(/\s+/g, ' ').trim();
-const joinRuns = (p: { runs: { text: string }[] }): string => p.runs.map((r) => r.text).join('');
 
 /**
- * O que o texto acessível lê de cada forma (a mesma coisa do modelo TS e do modelo de leitura do motor Rust,
+ * O que o texto acessível lê de cada forma (o modelo de leitura do motor,
  * `SlidesDocument.outline`): os parágrafos são o texto das corridas juntas, sem normalizar.
  */
 export interface A11yShape {
@@ -52,32 +51,6 @@ export interface A11yShape {
   hasText: boolean;
   paragraphs: string[];
   table: { hMerge: boolean; vMerge: boolean; paragraphs: string[] }[][] | null;
-}
-
-/** O corpo de texto do modelo TS (os campos que o texto acessível lê). */
-interface TsBody { paragraphs: { runs: { text: string }[] }[] }
-/** Uma forma do modelo TS (os campos que o texto acessível lê; o `Shape` do slides-core os tem: sem importar o motor TS). */
-interface TsShape {
-  inherited?: boolean; phType?: string; descr?: string; image?: unknown; media?: unknown; txBody?: TsBody;
-  table?: { rows: { cells: { txBody?: TsBody }[] }[] };
-}
-
-/** As formas de um slide do modelo TS como o texto acessível as lê (só o motor TS). */
-export function a11yShapesOf(slide: { shapes: readonly TsShape[] }): A11yShape[] {
-  return slide.shapes.map((s) => ({
-    inherited: !!s.inherited,
-    phType: s.phType,
-    descr: s.descr,
-    image: !!s.image,
-    media: !!s.media,
-    hasText: !!s.txBody,
-    paragraphs: (s.txBody?.paragraphs ?? []).map(joinRuns),
-    table: s.table ? s.table.rows.map((row) => row.cells.map((cell) => ({
-      hMerge: !!(cell as { hMerge?: boolean }).hMerge,
-      vMerge: !!(cell as { vMerge?: boolean }).vMerge,
-      paragraphs: (cell.txBody?.paragraphs ?? []).map(joinRuns),
-    }))) : null,
-  }));
 }
 
 /** Título do slide: o placeholder de título; sem ele, a 1ª linha de texto. */
@@ -122,7 +95,7 @@ export class SlideA11y {
 
   /**
    * Slide em cena mudou (ou o deck): refaz o texto e, se `announce`, anuncia. `shapesOf(i)` dá as formas do slide `i` (do modelo
-   * TS ou do modelo de leitura do Rust); só é chamado quando o slide ou a contagem mudou.
+   * de leitura do motor); só é chamado quando o slide ou a contagem mudou.
    */
   show(count: number, index: number, shapesOf: (i: number) => A11yShape[] | undefined, announce: boolean): void {
     if (index === this.shown && count === this.count) return;

@@ -335,6 +335,30 @@ fn abi_save_with_fonts_matches_the_ts() {
     run("edit-fonts");
 }
 
+/// `uo_slides_editor_session_id`: a distinct identity per editor, the `sourceId` of the clips it copies (the element's trap
+/// recovery gives the clips of the lost session this identity of the rebuilt one); 0 for a null handle.
+#[test]
+fn session_id_is_the_identity_of_the_clips() {
+    let bytes = edit_capture::deck_bytes("gen/b1a/0000");
+    let mut a = AbiDriver::default();
+    a.init(Init::Deck(&bytes, "en-US".into()));
+    let mut b = AbiDriver::default();
+    b.init(Init::Deck(&bytes, "en-US".into()));
+    // SAFETY: live handles; a null one.
+    let (ia, ib, none) =
+        unsafe { (uo_slides_editor_session_id(a.ed), uo_slides_editor_session_id(b.ed), uo_slides_editor_session_id(std::ptr::null())) };
+    assert!(ia >= 1.0 && ib >= 1.0 && (ia - ib).abs() > 0.5, "distinct identities: {ia} {ib}");
+    assert_eq!(none.to_bits(), 0.0f64.to_bits());
+    let out = a.apply(Op::InsertTextBox { text: "clip".into(), frame: None });
+    let id = out.strip_prefix('s').filter(|s| !s.is_empty()).unwrap_or_else(|| panic!("a new shape: {out}")).to_owned();
+    let (p, n) = put(id.as_bytes());
+    // SAFETY: live handles; a fresh buffer.
+    let (status, data) = take(unsafe { uo_slides_editor_copy_shape(a.ed, a.deck, p, n) });
+    assert_eq!(status, 0, "copy");
+    let clip = w::decode_clip(&data, &mut w::Tables::new(), &w::limits()).unwrap().clip;
+    assert_eq!(clip.source_id.to_bits(), ia.to_bits(), "the clip carries the editor's identity");
+}
+
 #[test]
 fn foreign_deck_and_null_handles_are_refused() {
     let bytes = edit_capture::deck_bytes("gen/b1a/0000");

@@ -5,12 +5,12 @@
 // (listStyles, styleFormatting, applyStyle, createStyle, modifyStyle…).
 import {
   uiDecimal, uiLocale, openDialog, openMenu, openPane, pickLabels, promptDialog, symbol,
-  type BarContext, type BarItem, type MenuEntry, type PaneHandle, type UiLang,
+   type BarItem, type MenuEntry, type PaneHandle, type UiLang,
 } from '@universal-office/ui';
-import type { StyleFormat } from '@universal-office/docx-core';
+import type { StyleFormat } from './write-types.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
-import type { StyleInfo, StyleLook, StyleFilter, StyleKind } from './styles.js';
+import type { StyleInfo, StyleLook, StyleFilter, StyleKind } from './write-types.js';
 
 const T = {
   en: {

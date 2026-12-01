@@ -3,34 +3,18 @@
 // Texto (os blocos de construção do Word são dele e não entram no repositório) e as
 // variações de degradê do Preenchimento da Forma.
 import type { UiLang } from '@universal-office/ui';
-import type { DmlColor, ShapeFill } from '@universal-office/docx-core';
-import { SHAPE_STYLE_PRESETS } from '@universal-office/drawingml';
+import type { DmlColor, ShapeFill } from './write-types.js';
 
-/** É um preenchimento completo (e não só uma cor)? */
-export function isShapeFill(x: DmlColor | ShapeFill): x is ShapeFill {
-  return ['none', 'style', 'solid', 'gradient', 'pattern', 'picture', 'raw'].includes((x as { kind: string }).kind);
-}
 
-const squash = (s: string): string => s.replace(/>\s+</g, '><').replace(/\s+/g, ' ');
 
-/** Estilo da galeria (1..77) que o XML da forma tem — o wps:style e o preenchimento/
- *  contorno do spPr iguais aos do estilo — ou 0. */
-export function shapeStyleIndex(raw: string): number {
-  const style = /<wps:style>[\s\S]*?<\/wps:style>/.exec(raw)?.[0];
-  if (!style) return 0;
-  const st = squash(style);
-  const sp = /<wps:spPr\b[^>]*>([\s\S]*?)<\/wps:spPr>/.exec(raw)?.[1] ?? '';
-  const fillLn = squash(sp.replace(/^[\s\S]*?(<\/a:prstGeom>|<\/a:custGeom>|<a:prstGeom\b[^>]*\/>)/, '')).replace(/<a:effectLst[\s\S]*$|<a:scene3d[\s\S]*$|<a:sp3d[\s\S]*$|<a:extLst[\s\S]*$/, '');
-  for (let i = 0; i < SHAPE_STYLE_PRESETS.length; i++) {
-    const [p, s] = SHAPE_STYLE_PRESETS[i]!;
-    if (s === st && p === fillLn) return i + 1;
-  }
-  return 0;
-}
+
+
+
+
 
 // ───────────────────────── galeria Caixa de Texto (modelos próprios) ─────────────────────────
 
-export interface TextboxTemplate {
+interface TextboxTemplate {
   id: string;
   name: { en: string; pt: string; es: string };
 }
@@ -49,7 +33,7 @@ export const TEXTBOX_TEMPLATES: readonly TextboxTemplate[] = [
 
 /** Uma caixa de modelo: o que vai no XML (EMU, referências da posição/tamanho) e os
  *  parágrafos do conteúdo (w:p). */
-export interface TextboxTemplateSpec {
+interface TextboxTemplateSpec {
   cx: number;
   cy: number;
   posH: { relativeFrom: string; align?: string; offset?: number };

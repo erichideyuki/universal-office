@@ -3,7 +3,7 @@
 // atalhos e sobre. Todos sobre o openDialog de @universal-office/ui (<dialog>
 // nativo — sem a trava de animação do u-dialog).
 import { uiLocale, dialogTabs, formatMeasure, openDialog, parseMeasure, pickLabels, promptDialog, type UiLang } from '@universal-office/ui';
-import type { SectionType } from '@universal-office/docx-core';
+import type { SectionType } from './write-types.js';
 import type { LineNumberingOptions, SectionApplyTo, UniversalWriteElement } from './universal-write.js';
 import { lineNumbersDialog } from './chrome-textlayout.js';
 import { tableDialog } from './chrome-table-dialogs.js';

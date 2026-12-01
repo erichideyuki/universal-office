@@ -1,8 +1,8 @@
 // O que o <universal-slides> lê de um slide para editar (seleção, alças, testes de clique, a barra, os avisos dos
 // placeholders vazios, a caixa de texto no lugar, ocultar/fundo/transição/animações): um SUBCONJUNTO do modelo do slide,
-// com os nomes de campo do modelo TS. No motor TS o elemento lê o `Slide` do slides-core (que satisfaz estes tipos); com
-// `engine="rust"` lê o mesmo do Rust (`QueryOp` `slide` da sessão de edição, `core/crates/uo-wasm/src/slides_edit/read.rs`),
-// sem modelo TS. Registro: core/docs/modules/uo-bindings.md "Slides without the TS model (as built)".
+// com os nomes de campo do modelo TS da 0.9. O elemento o lê da sessão de edição do motor (`QueryOp` `slide`,
+// `core/crates/uo-wasm/src/slides_edit/read.rs`). Registros: core/docs/modules/uo-bindings.md "Slides without the TS model (as built)",
+// "Slides Rust-only (as built)".
 import type { EdSlide as WireSlide } from '@universal-office/slides-editor-engine';
 
 export interface EdRun {

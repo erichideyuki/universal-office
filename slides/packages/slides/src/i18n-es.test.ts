@@ -2,7 +2,7 @@
 // as barras saem em espanhol (compacta e ribbon) e TODO comando do registro tem
 // o texto em espanhol. Elemento de verdade sobre o DOM falso.
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { installFakeDom, type FakeDom, type FakeNode } from '../../../../write/test-support/fake-dom.js';
 import { installColorSchemeEnv } from '../../../../write/test-support/color-scheme-env.js';
@@ -13,6 +13,14 @@ import type { UniversalSlidesPlugin } from './plugins.js';
 const SAMPLES = join(__dirname, '../../../samples');
 const showcase = (): Uint8Array => new Uint8Array(readFileSync(join(SAMPLES, 'showcase_animado.pptx')));
 
+/**
+ * The engine: the editor module `uo-slides-editor.wasm` (the `slides,slides-edit` build) from UO_SLIDES_EDITOR_WASM or the package
+ * build's place (core/target/pkg-wasm). The element has no other engine (Rust-only, wave C1): without the module these suites skip.
+ */
+const EDITOR_WASM = process.env['UO_SLIDES_EDITOR_WASM'] ?? join(__dirname, '../../../../core/target/pkg-wasm/uo-slides-editor.wasm');
+const HAVE_ENGINE = existsSync(EDITOR_WASM);
+if (!HAVE_ENGINE) console.warn(`i18n-es.test: ${EDITOR_WASM} not found (UO_SLIDES_EDITOR_WASM): the suites that need the engine are skipped`);
+
 let dom: FakeDom;
 let Ctor: typeof Slides;
 let el: Slides;
@@ -21,6 +29,7 @@ beforeAll(async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
   dom = installFakeDom();
   Ctor = (await import('./universal-slides.js')).UniversalSlidesElement;
+  if (HAVE_ENGINE) Ctor.configureEngine({ wasm: new Uint8Array(readFileSync(EDITOR_WASM)) });
   await import('./chrome.js');
 }, 60_000);
 afterAll(() => {
@@ -29,14 +38,17 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-beforeEach(() => {
+beforeEach(async (ctx) => {
+  if (!HAVE_ENGINE) { ctx.skip(); return; }
   installColorSchemeEnv();
   el = new Ctor();
   el.setAttribute('lang', 'es-ES');
   dom.document.body.appendChild(el as unknown as FakeNode);
   el.openPresentation(showcase(), { name: 'Informe.pptx' });
+  await el.rustReady();
 });
 afterEach(() => {
+  if (!HAVE_ENGINE) return;
   (el as unknown as FakeNode).remove();
   vi.clearAllTimers();
 });

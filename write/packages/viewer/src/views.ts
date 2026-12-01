@@ -1,4 +1,3 @@
-import type { FullDocument } from '@universal-office/docx-core';
 
 /** O que `webPageHeight` lê de uma página (a `LayoutPage` do motor TS e a página decodificada do motor Rust). */
 export interface WebPage {
@@ -25,35 +24,6 @@ export const VIEW_MODES: readonly ViewMode[] = ['read', 'print', 'web'];
 
 /** Margem do texto no Layout da Web (twips): o Word usa um recuo pequeno da janela. */
 const WEB_MARGIN = 288;
-/** Altura da "folha" do Layout da Web (twips, ~11 m): uma folha só para quase todo
- *  documento; as que passarem disso continuam em outra, emendada sem espaço. */
-const WEB_PAGE_H = 31680 * 20;
-
-/**
- * Documento para o Layout da Web: o motor diagrama numa folha da largura do
- * viewer e altura enorme — sem cabeçalho/rodapé, sem colunas, seções contínuas.
- * Notas de rodapé ficam no pé dessa folha e não aparecem (como no Word, que não
- * as mostra neste modo).
- */
-export function webDocument(full: FullDocument, widthTw: number): FullDocument {
-  const w = Math.max(2880, Math.round(widthTw));
-  return {
-    ...full,
-    sections: full.sections.map((s) => {
-      const { cols: _cols, ...sp } = s.sectPr;
-      return {
-        ...s,
-        sectPr: {
-          ...sp, pageWidthTwips: w, pageHeightTwips: WEB_PAGE_H,
-          marginLeftTwips: WEB_MARGIN, marginRightTwips: WEB_MARGIN,
-          marginTopTwips: WEB_MARGIN, marginBottomTwips: WEB_MARGIN, titlePg: false,
-        },
-        ...(s.sect ? { sect: { type: 'continuous' } as typeof s.sect } : {}),
-        headerBlocks: {}, footerBlocks: {}, headers: {}, footers: {},
-      };
-    }),
-  };
-}
 
 /**
  * Altura exibida da folha no Layout da Web: até o fim do CORPO (linhas do

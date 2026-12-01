@@ -3,8 +3,8 @@
 // `<universal-slides-viewer>` with the frozen packages (slides-core, charts, drawingml, fonts, ui, the vendored converter), bundled
 // into the same page as this repository's elements. The frozen elements are defined as `universal-slides-ts` and
 // `universal-slides-viewer-ts` (a load-time rename of their `customElements.define`), so both bundles live side by side; the page
-// creates them with `new` from the exported classes. Nothing of this repository's TS packages is in that bundle, so the in-repo
-// engine packages serve only the Rust side (what the guard counts).
+// creates them with `new` from the exported classes. Nothing of this repository's TS packages is in that bundle; since the Rust-only
+// step (wave C1) this is the ONLY TS side of the harnesses (serve mode included): this repository has no TS Slides element any more.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -42,9 +42,9 @@ function renameElements(root) {
 
 /**
  * Builds `<out>/frozen.js`: the frozen editor class as `TsSlides`, the frozen viewer class as `TsViewer`, the frozen
- * `PptxPackage` as `TsPptxPackage` (a zip reader for the harness's own facets).
+ * `PptxPackage` as `TsPptxPackage` (a zip reader for the harness's own facets). `supported`: esbuild's (serve `?v8math=1` lowers `**`).
  */
-export async function buildFrozen(esbuild, { root, outDir, out }) {
+export async function buildFrozen(esbuild, { root, outDir, out, supported }) {
   const entry = join(outDir, 'frozen-entry.mjs');
   const { writeFileSync } = await import('node:fs');
   writeFileSync(entry, [
@@ -55,7 +55,7 @@ export async function buildFrozen(esbuild, { root, outDir, out }) {
   await esbuild.build({
     entryPoints: { frozen: entry }, outdir: out, bundle: true, format: 'esm', platform: 'browser', target: 'es2022', splitting: true,
     chunkNames: 'chunks/frozen-[name]-[hash]', minify: true, legalComments: 'none', alias: frozenAlias(root), absWorkingDir: root,
-    external: ['pdfjs-dist', 'pdfjs-dist/*'], plugins: [renameElements(root)],
+    external: ['pdfjs-dist', 'pdfjs-dist/*'], plugins: [renameElements(root)], ...(supported ? { supported } : {}),
     nodePaths: [join(root, 'slides/node_modules'), join(root, 'write/node_modules'), join(root, 'sheet/node_modules')], logLevel: 'warning',
   });
 }

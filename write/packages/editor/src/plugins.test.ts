@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_RUN_PROPS } from '@universal-office/docx-core';
+/** the run defaults of a renderer's props (docx-core's DEFAULT_RUN_PROPS, gone with the TS engine) */
+const DEFAULT_RUN_PROPS = { bold: false, italic: false, underline: false, strike: false, allCaps: false, smallCaps: false };
 import { createMentionPlugin } from './mention-plugin.js';
 
 describe('plugin de mention', () => {

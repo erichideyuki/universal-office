@@ -3,7 +3,7 @@
 // Imagem e o menu de contexto da imagem. Só DECLARA sobre a API pública do
 // <universal-write>; comando cuja API não existe fica oculto (supports).
 import { symbol, colorGrid, themePaletteColors, parseThemePick, STANDARD_COLORS, tileGrid, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type Lbl, type MenuEntry, type MenuItem } from '@universal-office/ui';
-import type { PicWrapKind, DmlColor } from '@universal-office/docx-core';
+import type { PicWrapKind, DmlColor } from './write-types.js';
 import { kitOf, type ChromeKit, type KitPictureLook as PictureLook } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';

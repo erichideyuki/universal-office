@@ -6,127 +6,26 @@
 //   menor − 1025;
 // - Preencher/Ajustar: srcRect simétrico pela razão das proporções;
 // - predefinições de sombra/reflexo/bordas suaves/bisel/rotação 3D = as do COM.
-import type {
-  PictureFormat, PicShadow, PicReflection, DmlColor, Pic3D, PicLine, PicBlipFx,
-} from '@universal-office/docx-core';
+import type { PicShadow, PicReflection, DmlColor, PicBlipFx } from './write-types.js';
 
-export type Lbl = { en: string; pt: string; es: string };
+type Lbl = { en: string; pt: string; es: string };
 
-const STEP = 19050;
-const up = (v: number): number => (v <= 0.5 ? 0 : Math.ceil(v / STEP - 1e-6) * STEP);
 
-/** wp:effectExtent que o Word grava para a formatação (EMU). */
-export function effectExtentOf(f: Pick<PictureFormat, 'cx' | 'cy' | 'rot' | 'line' | 'effects' | 'threeD'>): { l: number; t: number; r: number; b: number } {
-  const { cx, cy } = f;
-  let l = 0, t = 0, r = 0, b = 0;
-  const grow = (L: number, T: number, R: number, B: number): void => {
-    l = Math.max(l, L); t = Math.max(t, T); r = Math.max(r, R); b = Math.max(b, B);
-  };
-  // giro: a caixa envolvente do retângulo girado (giro 30° de 144×108 pt → 18/30 pt)
-  let ex = 0, ey = 0;
-  if (f.rot) {
-    const a = ((f.rot / 60000) * Math.PI) / 180;
-    const bw = Math.abs(cx * Math.cos(a)) + Math.abs(cy * Math.sin(a));
-    const bh = Math.abs(cx * Math.sin(a)) + Math.abs(cy * Math.cos(a));
-    ex = (bw - cx) / 2; ey = (bh - cy) / 2;
-    grow(ex, ey, ex, ey);
-  }
-  // contorno: inteiro do lado de fora (a largura toda)
-  const ln = f.line;
-  if (ln && ln.fill !== null && (ln.fill !== undefined || ln.fillRaw)) {
-    const w = ln.w ?? 9525;
-    grow(ex + w, ey + w, ex + w, ey + w);
-  }
-  const fx = f.effects;
-  const s = fx.shadow;
-  if (s && s.kind === 'outer') {
-    const blur = s.blurRad ?? 0, d = s.dist ?? 0;
-    const a = (((s.dir ?? 0) / 60000) * Math.PI) / 180;
-    const dx = d * Math.cos(a), dy = d * Math.sin(a);
-    // escala/inclinação: a sombra cresce em volta da âncora (algn)
-    const sx = (s.sx ?? 100000) / 100000, sy = (s.sy ?? 100000) / 100000;
-    const kx = Math.tan((((s.kx ?? 0) / 60000) * Math.PI) / 180), ky = Math.tan((((s.ky ?? 0) / 60000) * Math.PI) / 180);
-    const al = s.algn ?? 'b';
-    const ax = al.includes('l') ? 0 : al.includes('r') ? 1 : 0.5;
-    const ay = al.startsWith('t') ? 0 : al.startsWith('b') ? 1 : 0.5;
-    const corners = [[0, 0], [cx, 0], [0, cy], [cx, cy]].map(([x, y]) => {
-      const px = ax * cx + (x! - ax * cx) * sx + (y! - ay * cy) * kx * sy;
-      const py = ay * cy + (y! - ay * cy) * sy + (x! - ax * cx) * ky * sx;
-      return [px + dx, py + dy] as const;
-    });
-    const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
-    grow(blur - Math.min(...xs), blur - Math.min(...ys), Math.max(...xs) - cx + blur, Math.max(...ys) - cy + blur);
-  }
-  if (fx.glow) grow(fx.glow.rad + ex, fx.glow.rad + ey, fx.glow.rad + ex, fx.glow.rad + ey);
-  const rf = fx.reflection;
-  if (rf) {
-    const blur = rf.blurRad ?? 0;
-    const span = ((rf.endPos ?? 100000) / 100000) * cy;
-    grow(blur, 0, blur, (rf.dist ?? 0) + span + blur * 4);
-  }
-  return { l: up(l), t: up(t), r: up(r), b: up(b) };
-}
+
+
+
 
 // ───────────────────────── ordem z ─────────────────────────
 
-export const Z_FIRST = 251658240;
 
-/** relativeHeight novo para a operação de ordem (medido: frente = maior + 1024,
- *  trás = menor − 1025; avançar/recuar passam o vizinho de cima/baixo). */
-export function zFor(op: 'front' | 'back' | 'forward' | 'backward', mine: number, others: number[]): number {
-  const all = others.filter((v) => v !== mine).sort((a, b) => a - b);
-  if (!all.length) return mine;
-  const max = all[all.length - 1]!, min = all[0]!;
-  if (op === 'front') return max + 1024;
-  if (op === 'back') return min - 1025;
-  if (op === 'forward') {
-    const above = all.filter((v) => v > mine);
-    if (!above.length) return mine;
-    const next = above[0]!, after = above[1];
-    return after === undefined ? next + 1024 : Math.floor((next + after) / 2);
-  }
-  const below = all.filter((v) => v < mine);
-  if (!below.length) return mine;
-  const prev = below[below.length - 1]!, before = below[below.length - 2];
-  return before === undefined ? prev - 1025 : Math.floor((prev + before) / 2);
-}
+
+
 
 // ───────────────────────── corte ─────────────────────────
 
-/** Preencher/Ajustar (medido): a imagem inteira cobre (Preencher) ou cabe
- *  (Ajustar) no quadro atual; srcRect simétrico, milésimos de %. */
-export function fillFitCrop(mode: 'fill' | 'fit', box: { cx: number; cy: number }, natural: { w: number; h: number }): { l: number; t: number; r: number; b: number } {
-  const boxA = box.cx / box.cy, imgA = natural.w / natural.h;
-  const r = { l: 0, t: 0, r: 0, b: 0 };
-  if (Math.abs(boxA - imgA) < 1e-9) return r;
-  const wide = boxA > imgA;
-  if (mode === 'fill') {
-    // a imagem cobre o quadro: corta em cima/embaixo (quadro mais largo) ou dos lados
-    if (wide) r.t = r.b = Math.round(((1 - imgA / boxA) / 2) * 100000);
-    else r.l = r.r = Math.round(((1 - boxA / imgA) / 2) * 100000);
-  } else {
-    // a imagem cabe no quadro: margem negativa dos lados (quadro mais largo) ou em cima/embaixo
-    if (wide) r.l = r.r = -Math.round(((boxA / imgA - 1) / 2) * 100000);
-    else r.t = r.b = -Math.round(((imgA / boxA - 1) / 2) * 100000);
-  }
-  return r;
-}
 
-/** Corte numa proporção: a maior região centrada da imagem visível com a razão
- *  pedida; o quadro passa a ter essa razão mantendo a escala da imagem. */
-export function aspectCrop(f: Pick<PictureFormat, 'cx' | 'cy' | 'srcRect'>, ratio: number): { crop: { l: number; t: number; r: number; b: number }; cx: number; cy: number } {
-  const s = f.srcRect;
-  const visW = 1 - (s.l + s.r) / 100000, visH = 1 - (s.t + s.b) / 100000;
-  // tamanho da imagem inteira na escala atual
-  const fullW = f.cx / visW, fullH = f.cy / visH;
-  let cx = f.cx, cy = f.cy;
-  if (cx / cy > ratio) cx = cy * ratio; else cy = cx / ratio;
-  const dx = (f.cx - cx) / 2 / fullW, dy = (f.cy - cy) / 2 / fullH;
-  return {
-    crop: { l: Math.round(s.l + dx * 100000), r: Math.round(s.r + dx * 100000), t: Math.round(s.t + dy * 100000), b: Math.round(s.b + dy * 100000) },
-    cx: Math.round(cx), cy: Math.round(cy),
-  };
-}
+
+
 
 export const ASPECT_RATIOS: { id: string; group: 'square' | 'portrait' | 'landscape'; w: number; h: number }[] = [
   { id: '1:1', group: 'square', w: 1, h: 1 },
@@ -280,10 +179,7 @@ export const BEVEL_PRESETS: { prst: string; label: Lbl }[] = [
   { prst: 'artDeco', label: { en: 'Art Deco', pt: 'Art Déco', es: 'Art Decó' } },
 ];
 
-/** Bisel aplicado pela galeria (medido): câmera ortográfica + luz threePt t. */
-export function bevel3D(prst: string): Pic3D {
-  return { camera: { prst: 'orthographicFront' }, lightRig: { rig: 'threePt', dir: 't' }, bevelT: prst === 'circle' ? {} : { prst } };
-}
+
 
 /** Galeria de Rotação 3D: câmeras por grupo. */
 export const ROTATION_PRESETS: { group: 'parallel' | 'perspective' | 'oblique'; prst: string; label: Lbl }[] = [
@@ -364,11 +260,7 @@ export const LINE_DASHES: { val: string; label: Lbl }[] = [
   { val: 'lgDashDotDot', label: { en: 'Long Dash Dot Dot', pt: 'Traço Longo Ponto Ponto', es: 'Guion largo punto punto' } },
 ];
 
-/** Contorno novo a partir do atual (o Word grava a cor sólida; padrão 0,75 pt). */
-export function lineWith(cur: PicLine | null | undefined, patch: Partial<PicLine>): PicLine {
-  const base: PicLine = cur && cur.fill !== null ? { ...cur } : { w: 9525, fill: { kind: 'schemeClr', val: 'tx1' } };
-  return { ...base, ...patch };
-}
+
 
 // ───────────────────────── posição ─────────────────────────
 

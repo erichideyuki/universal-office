@@ -1,12 +1,12 @@
-// The chrome kit of `engine="rust"` (wave B, W3; record core/docs/modules/uo-bindings.md "Write editor chrome without the TS
-// engine (as built)"): the kit of chrome-kit.ts over the editor's wasm module — `bindChrome` of
-// core/crates/uo-wasm/js/session-chrome.mjs (src/session/shell_chrome.rs, the Rust ports of the TS helpers). Loaded only under
-// `engine="rust"`; imports no TS engine package. The Rust path's own files (rust-objects-page.ts, rust-completion-objects.ts)
-// take the binding itself through `chromeBinding(ed)`.
+// The chrome kit (wave B, W3; record core/docs/modules/uo-bindings.md "Write editor chrome without the TS engine (as built)"):
+// the kit of chrome-kit.ts over the editor's wasm module — `bindChrome` of core/crates/uo-wasm/js/session-chrome.mjs
+// (src/session/shell_chrome.rs, the Rust ports of the TS helpers); imports no TS engine package. The engine's own files
+// (rust-objects-page.ts, rust-completion-objects.ts) take the binding itself through `chromeBinding(ed)`.
 import { bindChrome, type ChromeBinding } from '@universal-office/write-session';
 import type { ChromeKit, KitOutline } from './chrome-kit.js';
 
-interface ModuleOwner { readonly engine: 'ts' | 'rust' }
+/** The element (its `rust` editor gives the module). */
+type ModuleOwner = object;
 interface FrontModule { exports: WebAssembly.Exports; binding: unknown }
 
 /** one binding per module (one module per page; the binding holds no per-editor state) */

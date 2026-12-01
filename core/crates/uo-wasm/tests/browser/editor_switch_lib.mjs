@@ -18,7 +18,7 @@ import { join, dirname, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fixtureDocs, relDoc, NOW } from '../support/paint-common.mjs';
 import { buildFrozenWrite, FROZEN_WRITE_ROOT } from './support/write-frozen.mjs';
-import { guardAliases, pageGuard } from './support/write-guard.mjs';
+import { guardAliases, pageGuard, engineModulesOf } from './support/write-guard.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const core = resolve(here, '../../../..');
@@ -27,11 +27,11 @@ export const fwd = (p) => p.replace(/\\/g, '/');
 export { NOW, relDoc };
 /** The frozen TS root: tools (esbuild, playwright, fflate, the converter's dist) and the TS side of the harnesses. */
 export const tsRoot = (process.env.UO_TS_ROOT ?? FROZEN_WRITE_ROOT).replace(/\\/g, '/');
-/** UO_ES_TS=repo: this repository's element on the TS engine as the TS side (the harnesses before wave B). */
-export const tsSide = process.env.UO_ES_TS === 'repo' ? 'repo' : 'frozen';
-/** UO_ES_GUARD=1: the engine guard on (refused with UO_ES_TS=repo: the TS side would be counted). */
+/** The TS side is always the FROZEN element (rust-only W4: this repository's element has no TS engine any more). */
+export const tsSide = 'frozen';
+if (process.env.UO_ES_TS) throw new Error('UO_ES_TS is gone (rust-only W4): the TS side is the frozen element (UO_TS_ROOT)');
+/** UO_ES_GUARD=1: the counting shims too (the bundle check below runs always). */
 export const guardOn = process.env.UO_ES_GUARD === '1';
-if (guardOn && tsSide === 'repo') throw new Error('UO_ES_GUARD=1 needs the frozen TS side (not UO_ES_TS=repo)');
 
 /** The esbuild of the frozen root (the worktree has no node_modules). */
 function esbuildOf(root) {
@@ -103,7 +103,10 @@ ${entryExtra}
     engineChunks: engineChunks.map((o) => basename(o)),
     engineKB: kb(engineChunks.reduce((n, o) => n + outs[o].bytes, 0)),
     wasmKB: kb(readFileSync(wasmPath).length),
+    /** rust-only W4: the TS engine modules in this repository's page bundle (must be none) */
+    engineModules: engineModulesOf(built.metafile, repo, repo),
   };
+  console.log(`bundle: ${bundle.engineModules.length} TS engine module(s) in this repository's page bundle${bundle.engineModules.length ? `: ${bundle.engineModules.slice(0, 8).join(', ')}` : ''}`);
 
   const fixtures = fixtureDocs().filter((p, i) => i % stride === 0 && (!only || new RegExp(only).test(p)));
   const docsByName = new Map(fixtures.map((p, i) => [`d${i}.docx`, p]));
@@ -202,12 +205,14 @@ ${entryExtra}
     guard: async () => { if (!guardOn) return null; await collectGuard(); return [...guardTotals.entries()].sort((a, b) => b[1][0] - a[1][0]).map(([k, [n, st]]) => [k, n, st]); },
     /** the guard's report: prints the uses (with the first stack of each) and answers their number (0 = pass) */
     guardReport: async (label = '') => {
-      if (!guardOn) return 0;
+      // rust-only W4: the bundle check is the guard (always on); the counting shims add their uses with UO_ES_GUARD=1
+      if (bundle.engineModules.length) console.log(`guard${label ? ` ${label}` : ''}: ${bundle.engineModules.length} TS engine module(s) bundled: ${bundle.engineModules.join(', ')}`);
+      if (!guardOn) return bundle.engineModules.length;
       await collectGuard();
       const rows = [...guardTotals.entries()].sort((a, b) => b[1][0] - a[1][0]);
       console.log(`guard${label ? ` ${label}` : ''}: ${rows.length} engine export(s) used by this repository's element${rows.length ? '' : ' (0 uses)'}`);
       for (const [k, [n, st]] of rows) console.log(`  ${k} ×${n}\n    ${st.replace(/\n/g, '\n    ')}`);
-      return rows.length;
+      return rows.length + bundle.engineModules.length;
     },
     /** clears the guard's counts (every page so far), e.g. after a self-check */
     guardClear: async () => { await collectGuard(); guardTotals.clear(); },

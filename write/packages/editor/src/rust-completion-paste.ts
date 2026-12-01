@@ -5,7 +5,7 @@
 // `documentPath` pushed to the session (Paste Special's link formats). Record uo-bindings.md "Wave 7 — A2".
 import { encodePaste } from '@universal-office/write-session';
 import { fragmentOf } from './paste-html.js';
-import { ask, cb, command, cstate, locked, through, type CState } from './rust-completion-core.js';
+import { ask, cb, command, cstate, locked,  type CState } from './rust-completion-core.js';
 import type { RustEditor } from './rust-engine.js';
 
 type Handlers = Record<string, (...args: never[]) => unknown>;
@@ -117,6 +117,5 @@ export function pasteHandlers(ed: RustEditor): Handlers {
       command(c, { t: 'clipboard', v } as never, 'pasteData');
     }) as never,
     // the TS body reads `navigator.clipboard` and calls `this.changeImage` (routed: front O's two-phase change)
-    changeImageFromClipboard: (() => through(c, 'changeImageFromClipboard', [])) as never,
   };
 }

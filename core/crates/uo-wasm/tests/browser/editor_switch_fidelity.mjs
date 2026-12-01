@@ -161,7 +161,6 @@ const helpers = () => {
     reg: null,
     async make(engine, o = {}) {
       const el = document.createElement(window.__wtag(engine));
-      if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       if (o.topbar) { el.setAttribute('topbar', ''); el.setAttribute('toolbar', 'ribbon'); el.setAttribute('lang', 'en'); }
       el.style.cssText = `display:block;width:1000px;height:${o.topbar ? 950 : 800}px`;
@@ -988,7 +987,6 @@ if (MODE === 'drop' || MODE === 'all') {
     for (let i = 0; i < N; i++) {
       const r = await ev(async ([kind, o, docName]) => {
         let el = document.createElement('universal-write');
-        el.setAttribute('engine', 'rust');
         el.setAttribute('fonts', '/fonts');
         el.style.cssText = 'display:block;width:900px;height:700px';
         const ready = new Promise((q) => el.addEventListener('uw-ready', q, { once: true }));

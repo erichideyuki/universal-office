@@ -8,7 +8,7 @@
 // antigo) — o 1º modelo segue o mais comum no corpus (Preenchimento: Preto; Sombra), os
 // outros seguem a composição dos modelos do Office (preenchimento, contorno, sombra, brilho,
 // reflexo e degradê nas cores do tema). Pendência registrada para medir pela interface.
-import type { FxColor, FxFill, FxShadow, FxReflection, FxGlow, FxOutline, TextEffects } from '@universal-office/docx-core';
+import type { FxColor, FxFill, FxShadow, FxReflection, FxGlow, FxOutline, TextEffects } from './write-types.js';
 
 type Lbl = { en: string; pt: string; es: string };
 const L = (en: string, pt: string, es: string): Lbl => ({ en, pt, es });
@@ -74,7 +74,7 @@ export const GRADIENT_DIRECTIONS: [number, Lbl][] = [
   [90, L('Linear Down', 'Linear para Baixo', 'Lineal hacia abajo')], [0, L('Linear Right', 'Linear à Direita', 'Lineal hacia la derecha')],
   [270, L('Linear Up', 'Linear para Cima', 'Lineal hacia arriba')], [180, L('Linear Left', 'Linear à Esquerda', 'Lineal hacia la izquierda')],
 ];
-export function textGradient(color: FxColor, angleDeg: number, light: boolean): FxFill {
+function textGradient(color: FxColor, angleDeg: number, light: boolean): FxFill {
   const other: FxColor = { ...color, mods: [...(color.mods ?? []), ...(light ? [['lumMod', 20000], ['lumOff', 80000]] as [string, number][] : [['lumMod', 50000]] as [string, number][])] };
   return { type: 'grad', stops: [{ pos: 0, color }, { pos: 100000, color: other }], lin: { ang: Math.round(angleDeg * 60000), scaled: false } };
 }

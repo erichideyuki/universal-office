@@ -69,18 +69,27 @@ deck.formatText({ bold: true, size: 32 });
 const pptx = await deck.savePptx();
 ```
 
-### The Rust engine (preview)
+### The engine (WebAssembly required)
 
-`engine="rust"` runs the presentation in the Rust core compiled to WebAssembly: every editing method, undo/redo and
-`savePptx()` (with the font option) go to the Rust editing session, and the slides, thumbnails, slide show and playback are
-painted from the edited package by the viewer's Rust engine (same pixels and same saved package as the default `ts` engine,
-checked step by step). It loads `chunks/uo-slides-editor.wasm` on first use (`chunks/uo-slides-ppt.wasm` only for a legacy
-`.ppt`) and needs `'wasm-unsafe-eval'` in a strict CSP; an editor without the attribute never fetches a `.wasm`. There is one
-module per page: on a page that also has `<universal-slides-viewer engine="rust">`, call
-`UniversalSlidesElement.configureEngine({ wasm })` with the editor's file (it serves both elements). Changing the attribute
-with a presentation open moves the current presentation to the other engine (the undo history starts again). Events:
-`us-engine` when the Rust session is in use, `us-engine-error` when it could not open or stopped (the editor goes on with
-the `ts` engine and the same presentation); `rustReady()` resolves when the opening finished.
+The presentation runs in the Rust core compiled to WebAssembly: every editing method, undo/redo and `savePptx()` (with the
+font option) go to the editing session of `chunks/uo-slides-editor.wasm`, and the slides, thumbnails, slide show and playback
+are painted from the edited package by the same module. `chunks/uo-slides-ppt.wasm` is loaded only for a legacy `.ppt` and
+`chunks/uo-slides-export.wasm` on the first File › Download as PDF, web page or Markdown. Serve them with the
+`application/wasm` type; a strict CSP needs `'wasm-unsafe-eval'`. There is no other engine: without WebAssembly (or when the
+module cannot be loaded) the element shows an error message and dispatches `us-engine-error` with
+`reason: 'no-webassembly'` or `'load'`.
+
+- The module is loaded when the element connects. With it ready, `loadPptx`, `openPresentation` and `newPresentation` are
+  synchronous (an invalid file throws and the current presentation stays); before that (or for a `.ppt`) the presentation
+  opens when the module arrives: `await deck.rustReady()`, or listen for `us-loaded` / `us-engine-error`.
+- One module per page: on a page that also has `<universal-slides-viewer>`, call `UniversalSlidesElement.configureEngine({ wasm })`
+  with the editor's file before the first element connects (it serves both elements).
+- **Recovery after a stop of the module** (a WebAssembly trap): the editor keeps the bytes the presentation was opened from and
+  a journal of every change since then; it dispatches `us-engine-error` (`recovering: true`), rebuilds the presentation in a
+  fresh instance — package, undo/redo history and unsaved state as they were before the operation that met the stop — and
+  dispatches `us-engine-recovered` (`{ replayed, dropped }`); `rustReady()` resolves then. The edit that met the stop is not
+  applied. A long session folds its journal into a checkpoint (64 MB of inserted pictures and pasted shapes, or 4,096
+  changes): a recovery after that restores the package and the unsaved state, and the undo history from the checkpoint on.
 
 ## Built-in interface
 

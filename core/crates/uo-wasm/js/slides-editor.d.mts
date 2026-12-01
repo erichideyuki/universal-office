@@ -27,6 +27,7 @@ export declare class SlidesEditor {
   setRandomSeed(seed: number): void;
   setTextLang(lang: string): void;
   setMirror(on: boolean): void;
+  sessionId(): number;
   copyShape(id: string): Uint8Array | null;
   query(q: QueryOp): QueryAnswer;
   fontRequests(): FontRequests;

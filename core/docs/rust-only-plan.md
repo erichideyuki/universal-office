@@ -80,7 +80,7 @@ does).
 | W1 | `.doc` open in the editor and viewer through a `uo-doc.wasm` (Rust D4), like `uo-xls.wasm` | 1 h  **Done 2026-11-25** (uo-bindings.md "Write viewer and .doc without the TS engine (as built)"; `uo-doc.wasm` bytes = native D4 over the 4,019-input D4 corpus; the editor's `.doc` load is asynchronous, W12-1) |
 | W2 | Viewer: `goToBookmark`/`getLinks`/`getCustomInlines` (SW-5) and plugin inline renderers (SW-7) from Rust | 3 h  **Done 2026-11-25** (same record; SW-6 closed too; guard: 0 engine uses; viewer harness on the frozen TS) |
 | W3 | Editor chrome previews off docx-core/drawingml (data to shell, pixel helpers as wasm exports) | 3 h  **Done 2026-11-25** (uo-bindings.md "Write editor chrome without the TS engine (as built)"; chrome kit + `shell_chrome.rs`; guard: 0 engine uses over every editor harness routine and a full gallery crawl; editor harnesses on the frozen TS) |
-| W4 | `<universal-write>`: extract the shell from `universal-write.ts` (23.5k), Rust as the only path | 8 h |
+| W4 | `<universal-write>`: extract the shell from `universal-write.ts` (23.5k), Rust as the only path | 8 h  **Done 2026-11-26** (wave C1; uo-bindings.md "Write Rust-only (as built)": the element 23,526 → 4,401 lines, the document API delegates to `engineImpl`; 0 TS engine modules in `write`/`document-viewer`) |
 | W5 | `<universal-write-diff>` + `@universal-office/compare` on the Rust diff (diff-view export, bytes API) | 4 h  **Done 2026-11-25** (uo-bindings.md "Diff on Rust (as built)"; `uo-compare.wasm`; guard: 0 engine modules) |
 | S1 | Sheet: reads, grid geometry, hit tests, comments/links/validation from the session (TS mirror gone); chart sheets in the editor module | 8 h  **Done 2026-11-25** (uo-xlsx.md "Sheet without the TS mirror (as built)"; guard: 0 engine uses) |
 | S2 | Sheet: measurer in the editor module (autofit, wrap fit); calc function/locale tables as data | 2.5 h  **Done 2026-11-25** (same record; `formatNumeric` kept, Rust-backed) |
@@ -93,6 +93,34 @@ does).
 
 Remove `engine`, the fail-closed and fallback paths and the TS mirrors; module readiness explicit (sync `load*` /
 `newPresentation` wait for the module, as the Slides viewer does); clear error without WebAssembly.
+
+- **Sheet: done 2026-11-26** (wave C1; uo-xlsx.md "Sheet Rust-only (as built)"): one engine — every workbook opens once in
+  `uo-sheet-editor.wasm` (`uo-sheet.wasm` no longer shipped; giant-1m 9.9 MiB instead of 19.1); `loadXlsx`/`newWorkbook`
+  return the open's promise (`ready`), editing before it throws, `us-error` + a visible message without WebAssembly; the 21
+  TS engine files of the package deleted (`src/` −9,131 lines), exports only through `uo-sheet-export.wasm`, `formatNumeric`
+  Rust-only; the eight "Left for step 2" items closed (extents, drag preview, late fonts, Write's hyperlink rule; the undo
+  after a waiting fit measured as already correct). Element harnesses vs the frozen TS: 851/851, read 10,968 + 24 declared,
+  keyboard 1,350, Excel 12/12, exports 97/97, Chromium 6/6 + no-WebAssembly; build-pkg and the harnesses: 0 TS engine
+  modules in the bundle (JS 2.28 MB → 675 KB). Nothing in the product imports `sheet-core`/`calc` (C2 deletes them).
+
+- **Write: done 2026-11-26** (wave C1, with W4; uo-bindings.md "Write Rust-only (as built)"): `<universal-write>` and
+  `<universal-document-viewer>` have no TS path, no `engine` attribute, no routing/fail-closed machinery; module readiness
+  explicit (`whenReady()`/`ready`, loads before it queued, other calls throw); `uw-engine-error`/`udv-engine-error` + a visible
+  message without WebAssembly; public types re-homed in `write/packages/editor/src/write-types.ts`; 20 TS-only editor/viewer
+  modules deleted; build-pkg and the harnesses: 0 TS engine modules (JS: `write` 6.04 → 2.95 MB, `document-viewer` 3.29 →
+  1.21 MB). The formatting policy reaches the session (paste conversion and list levels as 0.9; record, Left 1 closed). Nothing in the
+  products imports docx-core/docx-layout (C2 deletes them; `shell-pure.test.ts` and `hf-templates.test.ts` use them as reference).
+
+- **Slides: done 2026-12-01** (wave C1; uo-bindings.md "Slides Rust-only (as built)"): `<universal-slides-viewer>` and
+  `<universal-slides>` have no TS path and no `engine` attribute; module readiness (`rustReady()`) is the only path, the engine code
+  cached per page; `us-engine-error` (`reason` `no-webassembly`/`load`) + a visible message without WebAssembly; exports only
+  through `uo-slides-export.wasm`, `.ppt` only through `uo-slides-ppt.wasm`; `deck-edit`/`xml-edit`/`history`/`blank-deck` deleted
+  (−2,295 lines; public types in `edit-types.ts`). A trap no longer loses the editor's presentation: a journal of the calls since
+  the opened bytes is replayed on a fresh instance (`edit-journal.ts`, `uo_slides_editor_session_id`). The animation gap is closed
+  (cause: `fontsReady()` did not wait for the deck's family resolution; fixed). Harnesses vs the frozen TS: editor 2,460/2,460
+  steps, saves 360/360, reads 2,780/2,780, trap recovery 6/6 + checkpoint; viewer 1,040/1,040 slides, anim 7,221/7,221, links
+  998,400 points 0 different; build-pkg and the harnesses: 0 TS engine modules (JS: `slides-viewer` 1.50 MB → 192 KB, `slides`
+  2.20 MB → 694 KB). Nothing in the products imports slides-core/charts/drawingml (C2 deletes them).
 
 ## Step 3 — delete the TS engines (dependents first)
 

@@ -181,6 +181,21 @@ pub unsafe extern "C" fn uo_slides_editor_set_mirror(ed: *mut UoSlidesEditor, on
     OK
 }
 
+/// The identity of the editor (`Editor::session_id`: the `sourceId` of the clips it copies; a paste whose clip carries it
+/// shares the parts), 0 for a null handle. The element's trap recovery replays its journal on a fresh editor and gives the
+/// clips copied in the lost session this identity (record core/docs/modules/uo-bindings.md "Slides Rust-only (as built)").
+/// An f64: the ids count up from 1 per instance and stay exact far beyond any session count.
+///
+/// # Safety
+/// `ed` must be null or a live handle.
+#[unsafe(no_mangle)]
+#[allow(clippy::cast_precision_loss)] // a per-instance counter from 1: exact below 2^53
+pub unsafe extern "C" fn uo_slides_editor_session_id(ed: *const UoSlidesEditor) -> f64 {
+    // SAFETY: the caller guarantees `ed` is null or a live handle.
+    let Some(e) = (unsafe { ed.as_ref() }) else { return 0.0 };
+    e.editor.session_id() as f64
+}
+
 /// # Safety
 /// `ed` must be null or a live handle, released only once.
 #[unsafe(no_mangle)]

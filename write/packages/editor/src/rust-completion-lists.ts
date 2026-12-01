@@ -65,7 +65,7 @@ export function listsHandlers(ed: RustEditor): Handlers {
     listStylesInDocument: () => ask(c, 'listStyles', (b, s) => b.listStyles(s)) ?? [],
     numberingValueInfo: () => ask(c, 'numberingValue', (b, s) => b.numberingValue(s)),
     listLibrary: ((kind: 'bullet' | 'number' | 'multilevel') => ask(c, 'listLibrary', (b, s) => b.listLibrary(s, kind)) ?? []) as never,
-    markerPreview: ((text: string, font?: string) => { shellFonts(c); return through(c, 'markerPreview', [text, font]); }) as never,
+    markerPreview: ((text: string, font?: string) => { shellFonts(c); return through(c, 'shellMarkerPreview', [text, font]); }) as never,
     applyListLibrary: ((kind: 'bullet' | 'number', index: number | null) =>
       list(c, { t: 'applyListLibrary', bullet: kind === 'bullet', ...(index === null || index === undefined ? {} : { index }) }, 'applyListLibrary')) as never,
     applyMultilevelLibrary: ((index: number | null) =>

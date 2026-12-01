@@ -1,38 +1,44 @@
-// The TS/Rust switch of <universal-slides-viewer> in a real Chromium (headless): `engine="ts"` against `engine="rust"` over the
-// committed samples and the generated `b1a` decks (record core/docs/modules/uo-bindings.md "Slides viewer (B7)").
+// <universal-slides-viewer> of this repository (Rust only since wave C1: no `engine` attribute, no TS engine) against the FROZEN TS
+// viewer in a real Chromium (headless) over the committed samples and the generated decks (records core/docs/modules/uo-bindings.md
+// "Slides viewer (B7)", "Slides Rust-only (as built)").
 //
 //   [UO_TS_ROOT=<frozen checkout: tools only, default the 0.9.2 reference>] [UO_CHROMIUM=<chrome-headless-shell.exe>]
 //   [UO_WASM_PATH=<uo-slides.wasm: the count,slides build>] [UO_PPT_WASM_PATH=<uo-slides-ppt.wasm>]
 //   [UO_SS_DECKS=<n of b1a decks, default 40>] [UO_SS_C1D=<n of c1d chart decks, default 20>] [UO_SS_B6A=<n of b6a animated decks, default 40>]
 //   [UO_SS_B5B=<n of b5b metafile decks, default 40>] [UO_SS_ONLY=<regex over the deck paths: a focused run>] [UO_SS_DEBUG=1: PNGs of differing slides]
-//   [UO_SS_SOAK=200] node crates/uo-wasm/tests/browser/slides_switch.mjs [--mode all|parity|memory|faults|phase0|anim|opencost|serve]
+//   [UO_SS_ANIM_REMEASURE=1: every element measures again after the loads (parity, anim); the control of the two-bundle font
+//   finding in uo-bindings.md "Slides Rust-only (as built)"]
+//   [UO_SS_SOAK=200] node crates/uo-wasm/tests/browser/slides_switch.mjs [--mode all|parity|memory|faults|phase0|anim|opencost|guard|serve]
 //   serve only: [UO_SS_PORT=8767] [UO_SS_STRIDE=<every n-th tracked deck, default 5>] [UO_SS_ANIM=<n of animated decks, default 6>] (UO_SS_SOAK as above)
 //
 // The TS side is the FROZEN viewer (`UO_TS_ROOT`, default ts-ref-092: its `<universal-slides-viewer>` with its own packages, defined as
-// `universal-slides-viewer-ts`; support/slides-frozen.mjs; its link hit-test is `hitTestHyperlink`, read as `{ url }`);
-// `UO_SS_TS=repo` compares with this repository's element on engine="ts" instead (serve mode always does).
+// `universal-slides-viewer-ts`; support/slides-frozen.mjs; its link hit-test is `hitTestHyperlink`, read as `{ url }`), in every mode
+// (serve included: this repository has no TS viewer any more). The repository's element has no `getEngine()`: the page gives it one
+// ("rust" while its deck is open in the module) so the routines read both sides alike.
 // The page is the real thing: the viewer's `src/index.ts` and the Rust engine's JS bundled by the frozen esbuild (splitting, the alias
 // table of tools/build-pkg.mjs, `@universal-office/slides-engine`), served by a node:http server together with `chunks/uo-slides.wasm`
 // and `chunks/uo-slides-ppt.wasm` (the DEFAULT wasm URLs, no `configureEngine`), the open fonts and the decks.
-//   phase0  a viewer without engine="rust" requests neither wasm nor the engine's chunk and its static closure holds none of the engine
+//   phase0  the element's bundle holds no TS engine module (the list of tools/build-pkg.mjs, by the metafile) and its entry's static
+//           closure no engine code; on a page WITHOUT WebAssembly the element shows its error (the `part="error"` box, the
+//           `us-engine-error` event with `reason: 'no-webassembly'`) and loads nothing
 //   parity  per deck, TS element against Rust element: slide count and size, notes, the pixels of `renderSlideToCanvas` of every slide
 //           at 1280 px and of the main canvas (selectSlide), the thumbnails; the a11y text of every slide; the link hit-tests over a
 //           grid of points on every slide; tolerance 0. Wave 4: the Rust element opens WITHOUT the TS model (`pkg` null, no
 //           `ensureTsModel`), so every answer above comes from the Rust read model
 //   memory  200 slide changes with engine="rust" (count build): live bytes of the module and the wasm buffer flat, no handle left
 //   faults  a corrupt deck (both engines throw alike), a forced trap of the instance (the viewer drops the module, tells
-//           `us-engine-error`, builds NO TS model — engine="rust" never does since "Slides without the TS model" — and reopens the
-//           file in a fresh instance by itself; the next load is on a fresh module too), the hyperlink scheme filter
+//           `us-engine-error`, reopens the file in a fresh instance by itself and tells `us-engine-recovered`; the next load is on a
+//           fresh module too), the hyperlink scheme filter
 //   anim    B4b: the animated decks (the playback samples, the b6a decks, the first b1a decks with effects) under a virtual clock:
 //           `play({ media: 'seek' })` sampled across the timeline and `present()` driven by `next()` with the clock stepping
 //           through the animations, the main canvas of the TS element against the Rust element (whose stage frames come from
 //           the wasm: slots evaluated in Rust), tolerance 0, and the media player's requests of every frame (video positions,
 //           play/pause, volume, GIF frames: from the TS `mediaStateAt` against the Rust media states); then 300 frames of one deck
 //           with the module's live bytes sampled
-//   guard    "Slides without the TS model": the page bundle reaches slides-core, shared/charts and shared/drawingml only through
-//           COUNTING SHIMS (support/slides-guard.mjs); the `compare` and `animate` routines run with BOTH elements on engine="rust"
-//           over a deck subset (UO_SS_GUARD=<every n-th deck, default 4>) with the counters on: every use of an engine export by the
-//           Rust path is listed and fails the run; a self-check then shows the shims DO see a TS element's uses.
+//   guard    "Slides without the TS model": the engine packages (slides-core, shared/charts, shared/drawingml) are aliased to
+//           COUNTING SHIMS (support/slides-guard.mjs) and the `compare` and `animate` routines run with BOTH elements being this
+//           repository's over a deck subset (UO_SS_GUARD=<every n-th deck, default 4>) with the counters on. Since the Rust-only step
+//           nothing imports those packages: the pass is 0 engine modules (and 0 shims) in the page bundle AND 0 uses.
 //   opencost wave 4: per deck in a fresh page, the open cost of the TS element (the TS model) against the Rust element without the
 //           TS model (JS heap after gc, the module's live bytes, the time of `loadPptx` and of the first paint)
 //   serve    real Safari (macOS, iOS) on BrowserStack, which cannot reach localhost: expose UO_SS_PORT (8767, 127.0.0.1) with a
@@ -72,7 +78,7 @@ import { join, dirname, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { NOW } from '../support/paint-common.mjs';
-import { guardAliases } from './support/slides-guard.mjs';
+import { guardAliases, engineInputs, guardShims } from './support/slides-guard.mjs';
 import { buildFrozen } from './support/slides-frozen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -128,9 +134,10 @@ const built = await esbuild.build({
   minify: true, legalComments: 'none', alias, absWorkingDir: repo, external: ['pdfjs-dist', 'pdfjs-dist/*'],
   nodePaths: [join(root, 'write/node_modules'), join(root, 'slides/node_modules'), join(root, 'sheet/node_modules')], logLevel: 'warning', metafile: true,
 });
-// the TS side: the frozen viewer (UO_SS_TS=repo, and serve mode: this repository's element on engine="ts")
-const FROZEN_TS = !SERVE && (process.env.UO_SS_TS ?? 'frozen') === 'frozen';
-if (FROZEN_TS) await buildFrozen(esbuild, { root, outDir, out });
+// the TS side: the frozen viewer (this repository has no TS viewer since the Rust-only step; UO_SS_TS=repo is gone)
+if ((process.env.UO_SS_TS ?? 'frozen') !== 'frozen') throw new Error('UO_SS_TS=repo: this repository has no TS viewer any more (Rust-only, wave C1)');
+const FROZEN_TS = true;
+await buildFrozen(esbuild, { root, outDir, out });
 copyFileSync(wasmPath, join(out, 'chunks', 'uo-slides.wasm'));
 if (existsSync(pptPath)) copyFileSync(pptPath, join(out, 'chunks', 'uo-slides-ppt.wasm'));
 // serve `?v8math=1`: the same bundle with `a ** b` lowered to Math.pow (esbuild `supported`), so the page's Math can be replaced by
@@ -147,6 +154,8 @@ if (SERVE) {
   });
   copyFileSync(wasmPath, join(outV8, 'chunks', 'uo-slides.wasm'));
   if (existsSync(pptPath)) copyFileSync(pptPath, join(outV8, 'chunks', 'uo-slides-ppt.wasm'));
+  // the frozen TS side with `**` lowered too (it is the engine whose Math the page replaces)
+  await buildFrozen(esbuild, { root, outDir, out: outV8, supported: { 'exponent-operator': false } });
 }
 
 const outs = built.metafile.outputs;
@@ -162,6 +171,10 @@ console.log(`bundle: entry static closure ${staticSet.size} output(s) ${kb([...s
 let failures = 0;
 const fail = (m) => { failures++; console.log(`FAIL ${m}`); };
 if (leaked.length) fail(`the entry's static closure holds the engine's code: ${leaked.map((f) => f.replace(`${fwd(repo)}/`, '')).join(', ')}`);
+// Rust-only (wave C1): the element's bundle carries no TS engine module (the frozen TS side is a bundle of its own)
+const engineIn = engineInputs(built.metafile, repo);
+console.log(`bundle: ${engineIn.length} TS engine module(s) and ${guardShims(built.metafile).length} guard shim(s) in this repository's element bundle (${Object.keys(built.metafile.inputs).length} inputs)`);
+if (engineIn.length) fail(`the element's bundle carries TS engine modules: ${engineIn.slice(0, 8).join(', ')}`);
 
 // ── the decks ──────────────────────────────────────────────────────────────────────────────────────
 const tracked = execFileSync('git', ['-C', repo, 'ls-files', 'slides/samples'], { encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter((s) => /\.(pptx|ppt)$/i.test(s));
@@ -303,15 +316,14 @@ const names = [...deckByName.keys()];
 const driverFn = () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const El = window.__e.UniversalSlidesViewerElement;
+  // the repository's element has one engine (Rust-only, wave C1): "rust" while its deck is open in the module
+  if (!El.prototype.getEngine) El.prototype.getEngine = function () { const d = this.rust?.document; return d && !d.freed ? 'rust' : 'none'; };
   const fnv = (u8) => { let h = 0x811c9dc5; for (let i = 0; i < u8.length; i++) h = Math.imul(h ^ u8[i], 0x01000193); return (h >>> 0).toString(16); };
-  /** 'ts': the TS side (the frozen viewer, or this repository's on engine="ts"); 'repo': this repository's element without the
-   *  attribute (phase 0, the guard's self-check); 'rust': this repository's element on engine="rust" */
+  /** 'ts': the TS side (the frozen viewer); 'rust' (or 'repo'): this repository's element */
   const mk = (engine) => {
     const Ts = window.__f?.TsViewer;
     const el = engine === 'ts' && Ts && !window.__ssGuard ? new Ts() : new El();
     el.setAttribute('fonts', window.__ssFontBase ?? '/fonts');
-    // guard: both elements of a comparison on the Rust engine (everything the page does is the Rust path)
-    if (engine === 'rust' || window.__ssGuard) el.setAttribute('engine', 'rust');
     // serve ?elw=<css px>: smaller elements (a phone at dpr 3 holds up to four viewers of 3840 x 2160 device px otherwise)
     const w = window.__ssElW ?? 1280;
     el.style.cssText = `display:block;width:${w}px;height:${Math.round((w * 9) / 16)}px;position:absolute;left:0;top:0`;
@@ -320,7 +332,7 @@ const driverFn = () => {
   };
   const settle = async (el) => {
     await el.fontsReady();
-    if (el.getAttribute('engine') === 'rust') await el.rustReady();
+    if (el instanceof El) await el.rustReady();
     const t0 = performance.now();
     // the images decode asynchronously (both engines share the viewer's cache): wait until every one is ready
     while (performance.now() - t0 < 4000 && ([...el.imageCache.values()].some((e) => !e.ready) || (el.rust?.document?.preparing ?? 0) > 0)) await sleep(20);
@@ -341,8 +353,8 @@ const driverFn = () => {
       await sleep(500);
     }
     if (!bytes) throw new Error(`deck ${name}: transfer failed 3 times`);
-    // engine="rust": the module is instantiated before the bytes (as `src` does), so the deck opens only in Rust
-    if (el.getAttribute('engine') === 'rust') await el.preloadRust();
+    // the module is instantiated before the bytes (as `src` does), so the deck opens synchronously
+    if (el instanceof El) await el.preloadRust().catch(() => {});
     el.loadPptx(bytes);
     await settle(el);
     return bytes.length;
@@ -415,6 +427,8 @@ const driverFn = () => {
       await load(ts, name);
       window.__step = `${name} load rust`;
       await load(rs, name);
+      // UO_SS_ANIM_REMEASURE=1: as in `animate` (the investigation of the two-bundle page)
+      if (window.__ssRemeasure) { rs.fontsChanged?.(); ts.fontsChanged?.(); await settle(rs); await settle(ts); }
       r.engine = rs.getEngine();
       // C-6: count what the Rust engine painted and what it left to the TS painter (a status other than 0), chart slides apart
       const eng = rs.rust;
@@ -427,7 +441,7 @@ const driverFn = () => {
       if (rs.getSlideCount() !== r.slides) r.errors.push(`count ${rs.getSlideCount()} != ${r.slides}`);
       for (let i = 0; i < r.slides; i++) {
         window.__step = `${name} slide ${i}`;
-        const hasChart = (ts.slides[i]?.shapes ?? []).some((s) => s.chartXml);
+        const hasChart = (ts.slides?.[i]?.shapes ?? []).some((s) => s.chartXml);
         if (hasChart) r.charts++;
         // serve: a slide's first paint may ask for a face (a bold or italic variant fetched on first use); on a slow network or on
         // Safari (the face reaches canvas text a rendering update later) the next render of the other element would see another font
@@ -496,8 +510,8 @@ const driverFn = () => {
           if (JSON.stringify(a) !== JSON.stringify(b)) r.linksDiff++;
         }
       }
-      r.tsFree = rs.pkg === null;
-      r.tsLoads = rs.tsModelLoads;
+      r.tsFree = rs.pkg == null;
+      r.tsLoads = rs.tsModelLoads ?? 0;
       r.metaDecoded = rs.rust?.document?.prepared ?? [0, 0];
     } catch (e) {
       r.errors.push(`exception ${e?.message ?? e}`);
@@ -523,6 +537,9 @@ const driverFn = () => {
       await load(ts, name);
       await load(rs, name);
       if (tw) { await load(rw, name); await load(tw, name); }
+      // UO_SS_ANIM_REMEASURE=1 (the investigation of the b1a/0039, 0049 gap): every element measures again after the loads, as
+      // if each one had seen every face the OTHER bundle's resolver put in document.fonts
+      if (window.__ssRemeasure) { for (const el of els) el.fontsChanged?.(); await settle(rs); await settle(ts); }
       window.__step = `${name} anim frames`;
       r.engine = rs.getEngine();
       const eng = rs.rust;
@@ -556,7 +573,21 @@ const driverFn = () => {
           }
           if (!r.firstDiff) {
             const cvd = (a, b) => (a && b ? diff(pixels(a), pixels(b)) : 'none');
-            r.firstDiff = { what, d, to: cvd(ts.toCanvas, rs.toCanvas), from: cvd(ts.fromCanvas, rs.fromCanvas), keys: [ts.fromKey, rs.fromKey],
+            // debug: which side's kept state is stale? the TS element told that the fonts changed and painted again at this very
+            // frame (`tsRemeasured`: its new pixels against the Rust ones), then the Rust element (`rustRemeasured`)
+            let tsRemeasured = null, rustRemeasured = null, stacks = null;
+            if (window.__ssDebug) {
+              // the CSS stacks each element gives the canvas now (each bundle has its own resolver), where they differ
+              const fams = ['Calibri', 'Aptos', 'Caladea', 'Carlito', 'Liberation Sans', 'Liberation Serif', 'Liberation Mono', 'Arial', 'Times New Roman', 'Courier New'];
+              stacks = [];
+              for (const f of fams) for (const [b, i] of [[false, false], [true, false], [false, true], [true, true]]) {
+                const a = ts.fontStackFor?.(f, b, i), c = rs.fontStackFor?.(f, b, i);
+                if (a !== c) stacks.push([f, b, i, a, c]);
+              }
+              ts.fontsChanged?.(); ts.paint(); tsRemeasured = diff(pixels(ts.canvas), pb);
+              if (rs.rust) { rs.rust.fontsChanged(); rs.paint(); rustRemeasured = diff(pa, pixels(rs.canvas)); }
+            }
+            r.firstDiff = { what, d, tsRemeasured, rustRemeasured, stacks, to: cvd(ts.toCanvas, rs.toCanvas), from: cvd(ts.fromCanvas, rs.fromCanvas), keys: [ts.fromKey, rs.fromKey],
               ...(window.__ssDebug ? { png: [ts.canvas.toDataURL(), rs.canvas.toDataURL(), ts.fromCanvas?.toDataURL(), rs.fromCanvas?.toDataURL()].filter(Boolean) } : {}) };
           }
         }
@@ -583,7 +614,7 @@ const driverFn = () => {
         for (const el of els) el.next();
       }
       for (const el of els) el.stopPresentation();
-      r.tsFree = rs.pkg === null && rs.tsModelLoads === 0;
+      r.tsFree = rs.pkg == null && (rs.tsModelLoads ?? 0) === 0;
       r.errors = errs;
     } catch (e) {
       r.errors.push(`exception ${e?.message ?? e}`);
@@ -641,6 +672,7 @@ if (v8math) {
 }
 const e = await import(v8math ? '/out-v8/entry.js' : '/out/entry.js');
 window.__e = e;
+window.__f = await import(v8math ? '/out-v8/frozen.js' : '/out/frozen.js');
 const api = (${driverFn.toString()})();
 const qs = new URLSearchParams(location.search);
 // ?decks=k3.pptx,k9.ppt: compare (and animate) only those decks; ?debug=1: the PNGs of the differing slides go to the server
@@ -1014,12 +1046,34 @@ const bytesOf = (n) => readFileSync(deckByName.get(n));
 
 // ── phase 0 ──────────────────────────────────────────────────────────────────────────────────────────
 if (MODE === 'all' || MODE === 'phase0') {
-  await openPage(); await install();
+  // the bundle checks ran above (0 TS engine modules, no engine code in the entry's static closure); here a page WITHOUT WebAssembly
+  const nw = await context.newPage();
+  await nw.addInitScript(() => { delete globalThis.WebAssembly; });
+  await nw.goto(`http://127.0.0.1:${server.address().port}/`);
+  await nw.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
   const before = requests.length;
-  await page.evaluate(async (n) => { const el = window.__d.mk('repo'); await window.__d.load(el, n); el.remove(); }, names[0]);
-  const asked = requests.slice(before).filter((u) => /uo-slides|rust-engine|stats-/.test(u));
-  if (asked.length) fail(`phase 0: a TS viewer requested ${asked.join(', ')}`);
-  else console.log('phase 0: a viewer without engine="rust" requested neither the wasm nor the engine chunk (0 requests)');
+  const r = await nw.evaluate(async (n) => {
+    const El = window.__e.UniversalSlidesViewerElement;
+    const el = new El();
+    const events = [];
+    el.addEventListener('us-engine-error', (e) => events.push(e.detail?.reason));
+    el.setAttribute('lang', 'en');
+    el.style.cssText = 'display:block;width:640px;height:360px';
+    document.body.appendChild(el);
+    const bytes = new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer());
+    let threw = false;
+    try { el.loadPptx(bytes); } catch { threw = true; }
+    await new Promise((r) => setTimeout(r, 200));
+    const box = el.shadowRoot.querySelector('[part="error"]');
+    el.setAttribute('lang', 'pt');
+    const pt = box?.textContent ?? '';
+    el.setAttribute('lang', 'es');
+    return { events, threw, text: box?.textContent ?? '', pt, role: box?.getAttribute('role'), count: el.getSlideCount() };
+  }, names[0]);
+  const asked = requests.slice(before).filter((u) => /uo-slides|rust-engine/.test(u));
+  await nw.close();
+  console.log(`phase 0: no WebAssembly → ${JSON.stringify(r)}; engine requests ${asked.length}`);
+  if (!(r.events.length >= 1 && r.events.every((x) => x === 'no-webassembly') && !r.threw && r.role === 'alert' && /WebAssembly/.test(r.text) && /WebAssembly/.test(r.pt) && r.pt !== r.text && r.count === 0 && !asked.length)) fail('phase 0: the element without WebAssembly did not show its error');
 }
 
 // ── parity ──────────────────────────────────────────────────────────────────────────────────────────
@@ -1031,6 +1085,7 @@ if (MODE === 'all' || MODE === 'parity') {
   for (let k = 0; k < names.length; k++) {
     if (k % BATCH === 0) { await openPage(); await install(); }
     if (process.env.UO_SS_DEBUG) await page.evaluate(() => { window.__ssDebug = true; });
+    if (process.env.UO_SS_ANIM_REMEASURE) await page.evaluate(() => { window.__ssRemeasure = true; });
     const r = await page.evaluate((n) => window.__d.compare(n), names[k]);
     if (r.png) {
       for (const [i, ...urls] of r.png) urls.forEach((u, j) => writeFileSync(join(outDir, `parity-diff-${k}-s${i}-${j ? 'rust' : 'ts'}.png`), Buffer.from(u.split(',')[1], 'base64')));
@@ -1071,7 +1126,7 @@ if (MODE === 'all' || MODE === 'anim') {
   const isAnim = (n) => { const p = fwd(deckByName.get(n)); return /\/samples\/playback\//.test(p) || /\/b6a\//.test(p) || /\/b1a\//.test(p); };
   const only = process.env.UO_SS_ONLY;
   const animNames = names.filter(isAnim).filter((n) => !only || fwd(deckByName.get(n)).includes(only));
-  const flags = () => page.evaluate(({ dbg, tsts }) => { window.__ssDebug = dbg; window.__ssTsTs = tsts; }, { dbg: !!process.env.UO_SS_DEBUG, tsts: !!process.env.UO_SS_TSTS });
+  const flags = () => page.evaluate(({ dbg, tsts, rem }) => { window.__ssDebug = dbg; window.__ssTsTs = tsts; window.__ssRemeasure = rem; }, { dbg: !!process.env.UO_SS_DEBUG, tsts: !!process.env.UO_SS_TSTS, rem: !!process.env.UO_SS_ANIM_REMEASURE });
   const t0 = Date.now();
   const tot = { decks: 0, rust: 0, frames: 0, diff: 0, rustFrames: 0, errors: 0, mediaFrames: 0, mediaReq: 0, mediaDiff: 0, tsFree: 0 };
   const bad = [];
@@ -1190,7 +1245,9 @@ if (MODE === 'all' || MODE === 'faults') {
     await d.load(el, n);
     res.beforeTrap = el.getEngine();
     const errs = [];
+    let recovered = 0;
     el.addEventListener('us-engine-error', (e) => errs.push(String(e.detail?.error?.message ?? e.detail?.error)));
+    el.addEventListener('us-engine-recovered', () => { recovered++; });
     try { st.__trapForTest(); } catch (e) { res.trapThrew = e instanceof WebAssembly.RuntimeError; }
     const cv = document.createElement('canvas');
     el.renderSlideToCanvas(0, cv, 640);
@@ -1198,10 +1255,11 @@ if (MODE === 'all' || MODE === 'faults') {
     res.paintedAfterTrap = px.some((v, i) => i % 4 !== 3 && v !== 0);
     res.afterTrap = el.getEngine();
     res.trapEvents = errs.length;
-    res.tsModelAfterTrap = el.pkg !== null || el.tsModelLoads !== 0;
+    res.tsModelAfterTrap = el.pkg != null || (el.tsModelLoads ?? 0) !== 0;
     await el.rustReady();
     await d.settle(el);
     res.healed = el.getEngine();
+    res.recoveredEvents = recovered;
     const cv2 = document.createElement('canvas');
     el.renderSlideToCanvas(0, cv2, 640);
     res.paintedHealed = d.pixels(cv2).some((v, i) => i % 4 !== 3 && v !== 0);
@@ -1216,7 +1274,7 @@ if (MODE === 'all' || MODE === 'faults') {
   if (JSON.stringify(r.ts.msgs) !== JSON.stringify(r.rust.msgs)) fail('faults: the engines disagree on a corrupt deck');
   if (r.ts.count !== r.ts.afterCount || r.rust.count !== r.rust.afterCount) fail('faults: a corrupt deck replaced the open one');
   if (r.rust.engine !== 'rust') fail('faults: the Rust element lost its engine after a corrupt load');
-  if (!(r.trapThrew && r.trapEvents > 0 && !r.tsModelAfterTrap && r.afterTrap !== 'rust' && r.healed === 'rust' && r.paintedHealed && r.reload === 'rust' && r.loadedAgain)) fail('faults: the trap recovery did not behave');
+  if (!(r.trapThrew && r.trapEvents > 0 && !r.tsModelAfterTrap && r.afterTrap !== 'rust' && r.healed === 'rust' && r.recoveredEvents === 1 && r.paintedHealed && r.reload === 'rust' && r.loadedAgain)) fail('faults: the trap recovery did not behave');
   // the hyperlink scheme filter
   const links = await page.evaluate(async () => {
     const d = window.__d;
@@ -1273,20 +1331,12 @@ if (MODE === 'guard') {
     for (const [name, c] of r.used) used.set(name, (used.get(name) ?? 0) + c);
     if (r.used.length || r.errors.length) console.log(`guard ${relative(deckByName.get(pick[k]))}: ${JSON.stringify(r.used.slice(0, 12))} ${JSON.stringify(r.errors.slice(0, 3)).slice(0, 600)}`);
   }
-  // self-check: the shims see a TS element (the counters work)
-  await openPage(); await install();
-  const self = await page.evaluate(async (n) => {
-    const g = (globalThis.__uoGuard ??= { on: false, calls: new Map() });
-    const el = window.__d.mk('repo');
-    g.calls.clear(); g.on = true;
-    await window.__d.load(el, n);
-    g.on = false;
-    el.remove();
-    return g.calls.size;
-  }, pick[0]);
-  console.log(`guard: ${decks} decks (both elements on engine="rust"), ${slides} slides compared, ${frames} animated frames; engine exports used by the Rust path: ${used.size} (${[...used.keys()].slice(0, 20).join(', ')}); errors ${errors}; self-check: a TS element used ${self} engine exports; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  // Rust-only: nothing in the page bundle imports the engine packages (no shim, no module), so no use is possible — the counters
+  // stay as the dynamic half of the proof
+  const shims = guardShims(built.metafile);
+  console.log(`guard: ${decks} decks (both elements this repository's), ${slides} slides compared, ${frames} animated frames; TS engine modules in the bundle: ${engineIn.length}, guard shims in it: ${shims.length}; engine exports used: ${used.size} (${[...used.keys()].slice(0, 20).join(', ')}); errors ${errors}; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   if (used.size) fail(`guard: the Rust path used ${used.size} engine exports`);
-  if (!self) fail('guard: the shims saw nothing of a TS element (the counters do not work)');
+  if (engineIn.length || shims.length) fail(`guard: the bundle carries ${engineIn.length} engine module(s) and ${shims.length} shim(s)`);
   if (errors) fail(`guard: ${errors} errors`);
 }
 
@@ -1303,7 +1353,7 @@ if (MODE === 'all' || MODE === 'opencost') {
         const st = await window.__e.engineModule();
         const bytes = new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer());
         const el = d.mk(engine);
-        if (engine === 'rust') await el.preloadRust();
+        if (engine === 'rust') await el.preloadRust().catch(() => {});
         const heap = async () => { for (let i = 0; i < 4; i++) { window.gc?.(); await d.sleep(20); } return performance.memory?.usedJSHeapSize ?? 0; };
         const live0 = st.slidesLiveBytes();
         const h0 = await heap();
@@ -1315,7 +1365,7 @@ if (MODE === 'all' || MODE === 'opencost') {
         await d.settle(el);
         const h1 = await heap();
         const res = { heap: h1 - h0, live: engine === 'rust' ? st.slidesLiveBytes() - Math.max(0, live0) : 0, loadMs: t1 - t0, firstPaintMs: t2 - t0,
-          tsFree: el.pkg === null, slides: el.getSlideCount(), bytes: bytes.length };
+          tsFree: el.pkg == null, slides: el.getSlideCount(), bytes: bytes.length };
         el.remove();
         return res;
       }, { n, engine });

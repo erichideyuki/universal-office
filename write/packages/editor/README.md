@@ -123,92 +123,56 @@ Without a `fonts` attribute the viewer looks for the fonts in the sibling
 | `author` | string | Name recorded on tracked changes and new comments. Without it the bars use the host's user name (Electron: the OS user) or ask once and remember the answer; the bare API falls back to "Author"/"Autor". |
 | `manual-init` | boolean | Do not initialize on connect; call `initialize()` yourself (offline use). |
 | `hidden-commands` | ids | Commands, menus, groups, tabs and bar controls to hide (comma- or space-separated), everywhere: bars, menus, context menu and shortcuts — like CKEditor's `toolbar.removeItems`. Also the `hiddenCommands` property. Example: `hidden-commands="file title save print hf comment tracking"`. |
-| `layout` | `legacy` | Use the previous canvas layout instead of the Word-fidelity engine. The editor also falls back to it on its own if the engine fails on a document. |
 | `formatting-policy` | `template-document` | What the user may format, by preset name (see [Formatting policy](#formatting-policy)). The `formattingPolicy` property takes any policy object and, once set, wins over the attribute. |
 | `nofiledrop` | boolean | The editor never opens or inserts dropped files (the cancelable `uw-file-drop` still fires, so the host can run its own flow). Also the `fileDropDisabled` property. See [Dropped files](#dropped-files). |
-| `engine` | `ts` (default) · `rust` | Editing, layout and painting engine. `rust` is the Rust/WebAssembly engine (preview until 0.10, see [The Rust engine](#the-rust-engine-preview)). Read at initialization: changing it later takes effect at the next initialization. Any other value is `ts`. An editor without `engine="rust"` never fetches the `.wasm` nor the engine's code. |
 
-### The Rust engine (preview)
+### The engine (WebAssembly)
 
-With `engine="rust"` the element is a shell over the Rust editing session (WebAssembly): the document model, the
-editing commands, undo, the incremental layout and the page painting come from the engine; the element keeps the
-input (keyboard, IME, mouse), the bars, scrolling and zoom. The default stays `ts`: an editor without
-`engine="rust"` never fetches the `.wasm` nor the engine's code. The attribute is read at initialization.
+Since 0.10 the element runs on the Rust engine only (WebAssembly): the document model, the editing commands, undo,
+the incremental layout and the page painting come from the engine's editing session; the element is the shell around
+it — input, the bars, plugins, the formatting policy, notices, side panels, scrolling and zoom. There is no
+JavaScript engine any more and no `engine` attribute (it is ignored).
 
-**The module.** The package ships the editing build of the engine as `chunks/uo-write-editor.wasm` (the session
-build, about 9.7 MB, 3.2 MB gzip), fetched only with `engine="rust"`; by default the element resolves it next to its
-own code. `UniversalWriteElement.configureEngine({ wasm, js, engine })` (static, before the first
-`<universal-write engine="rust">` initializes) says where it comes from instead: `wasm` is the `.wasm` (bytes, URL,
-`Response`). The `js` (wasm2js) option is not available for the editing build. `UniversalWriteElement.engineStats()`
-reports the engine's memory and live handles (`null` until the first `engine="rust"` element).
+**The module.** The package ships the editing build as `chunks/uo-write-editor.wasm` (about 10 MB, 3.4 MB gzip),
+fetched when the element initializes; by default the element resolves it next to its own code.
+`UniversalWriteElement.configureEngine({ wasm })` (static, before the first element initializes) says where it comes
+from instead: bytes, a URL or a `Response`. `UniversalWriteElement.engineStats()` reports the engine's memory and live
+handles (`null` until the first element started it).
+
+**Ready.** The engine loads asynchronously. `el.whenReady()` resolves when it is ready and the first document is open
+(the moment `uw-ready` fires); `el.ready` says whether it is. A load asked for before that (`load`, `loadDocx`,
+`loadOdt`, `newDocument`) is queued and runs when the engine is (the last one wins, and it replaces the element's
+`src`/`document`); any other method of the document API called before that throws.
+
+**Without WebAssembly** (or when the module cannot be loaded) the element shows a message where the pages would be
+(in the interface language), dispatches `uw-engine-error` (`detail: { reason: 'no-webassembly' | 'load', error }`),
+`whenReady()` and `initialize()` reject with that error (an `EngineStartError`).
 
 **One engine module per page, the first load wins.** The editor's module also serves a
-`<universal-document-viewer engine="rust">` of the same package loaded after it (`viewer.js` shares the code). The
-other way round does not work: a viewer that loaded its own (viewer-only, `chunks/uo-write.wasm`) module first makes
-`engine="rust"` on the editor fail at initialization with an error naming `uo-write-editor.wasm`. So load the editor
-(or at least initialize it) before any rust viewer on the page. The standalone `@universal-office/document-viewer`
-package carries its own copy of the viewer and so its own module and memory.
+`<universal-document-viewer>` of the same package loaded after it (`viewer.js` shares the code). The other way round
+does not work: a viewer that loaded its own (viewer-only, `chunks/uo-write.wasm`) module first makes the editor fail at
+initialization with an error naming `uo-write-editor.wasm`. So load the editor (or at least initialize it) before any
+viewer on the page. The standalone `@universal-office/document-viewer` package carries its own copy of the viewer and so
+its own module and memory.
 
 **CSP.** The module needs `'wasm-unsafe-eval'` in a strict Content Security Policy; Safari 15 only knows
 `'unsafe-eval'` (see [Content Security Policy](../viewer/README.md#content-security-policy) of the viewer).
 
-**What `rust` takes**: every public method and every bar command of the `ts` editor (checked against `ts` over the 74
-fixture documents with scripted real input, and by a harness per family; every remaining difference is declared in the
-repository's engine record). It is not yet 1:1 with `ts` everywhere: what is still open is listed under "Not yet 1:1
-with `ts`" below.
+The editing surface was checked against the 0.9 JavaScript editor (the frozen reference) over the fixture documents
+with scripted real input and by a harness per family; every remaining difference is declared in the repository's
+engine record. Known differences from 0.9:
 
-- File: opening (`.docx`, `.doc`, `.odt`), `newDocument()`, saving (`.docx`, `.docx` with fonts, `.odt`, PDF, HTML,
-  Markdown, XPS), Print, Fonts in the file, Compare, Mail Merge, Word Count, Enable Editing and Font Access; dirty
-  state, undo/redo;
-- typing and IME, Enter, Backspace/Delete (and by word), the arrow keys, Home/End, Page Up/Down, the mouse (click,
-  Shift+click, drag, double and triple click), select all and the Alt key tips;
-- View: the Ruler (with its indent, tab and column drags), Gridlines, Bookmark marks, the Read, Web, Draft and Outline
-  views and zoom;
-- character formatting (the Font dialog, font color and gradient color, underline styles and color, text effects,
-  OpenType features, case, highlight, the Format Painter), paragraph formatting (the Paragraph, Tabs and Borders and
-  Shading dialogs, the Borders button, the horizontal line, manual hyphenation, Select Similar Formatting) and styles
-  (the styles list, the gallery, the Styles pane, creating, modifying, renaming and deleting styles);
-- lists: the bullet, numbering and multilevel libraries, new bullets (picture bullets too), numbers and multilevel
-  lists, list styles, Set Numbering Value, Adjust List Indents, Restart and Continue numbering, Tab / Shift+Tab levels;
-- clipboard: Ctrl+C/X/V (text and HTML), Ctrl+Shift+V, the Cut, Copy and Paste buttons, Paste Special and Paste Link,
-  the Clipboard ring, the Paste Options (Keep Source, Merge, Picture, Text Only) and the paste-cells options;
-- tables (Quick Tables, table styles new and modified, Draw Table, Eraser, Border Painter, an embedded Excel
-  spreadsheet), headers and footers, footnotes and endnotes, and the text of text boxes (top-level, in groups, in table
-  cells, inside another box and in linked chains);
-- pictures, shapes and text boxes as objects (select, Select Objects, move, resize, rotate, wrap and wrap points,
-  transparent color, Change Picture, effects, the text box gallery), page setup, sections and columns, page design
-  (page color, watermark, page borders and the Page Borders dialog), the cover, watermark, header/footer and table of
-  contents galleries with their previews, plugin custom inlines, and the context menu;
-- comments and tracked changes, the Find and Replace pane and `findNext`, `replaceAll`, `countMatches`, navigation,
-  bookmarks, links (insert, edit, follow, `getLinks()`), fields, the table of contents, captions and
-  cross-references;
-- spelling, with the shared Hunspell engine and the `spellcheck-*` attributes above; the `author` and `lang`
-  attributes.
-
-**What stays disabled.** Nothing. All 511 public methods reach the engine or the element's shell (0 disabled mutators,
-0 disabled queries), and all 462 commands the bars declare are routed (0 grayed out), measured by registering the bar
-commands against the routing table. A command or method that a later version adds without a route is shown grayed
-out and does nothing under `engine="rust"` (it never runs on the TS model); the tests check that path with a
-synthetic command.
-
-**Behaviours a host can see** (declared differences from `ts`): the events fire after the mutation, not before; call
-`load*()` after `uw-ready` (a call before it runs on the `ts` engine and its result is discarded); reconnecting the
-element reopens the document without the undo history; XPS is written from the engine's pages and leaves out text
-effects, shape and picture effects, pattern fills and EMF/WMF/SVG pictures; a page that mixes `ts` and `rust` editors
-has one Office Clipboard per engine.
-
-**Not yet 1:1 with `ts`** (open; none is a disabled command):
-
-- the Web, Draft and Outline views are the engine's view of the pages (one sheet per section), not the `ts` editor's
-  single continuous canvas;
-- while a wrap point is dragged, the text does not flow around the new outline until the drop (`ts` reflows it live);
-- while an inline picture is dragged, no caret shows the drop point (`ts` moves the caret with the pointer);
-- the gray shading of fields outside the body (headers, footers, notes) is not painted;
-- the frame of a text box being edited inside another box is not painted;
+- the events fire after the mutation, not before; reconnecting the element reopens the document without the undo
+  history; XPS is written from the engine's pages and leaves out text effects, shape and picture effects, pattern fills
+  and EMF/WMF/SVG pictures;
+- the Web, Draft and Outline views are the engine's view of the pages (one sheet per section), not 0.9's single
+  continuous canvas;
+- while a wrap point is dragged, the text does not flow around the new outline until the drop; while an inline picture
+  is dragged, no caret shows the drop point;
+- the gray shading of fields outside the body (headers, footers, notes) and the frame of a text box being edited inside
+  another box are not painted;
 - the previews of the galleries (cover, watermark, header/footer, table of contents) can show a cross-reference with
-  the page of the previous layout right after an edit;
-- whether saving between inserting a table and undoing it leaves the `Table Grid` style behind in `ts` too has not
-  been compared (`rust` leaves it).
+  the page of the previous layout right after an edit.
 
 ## Built-in bars
 

@@ -141,6 +141,22 @@ fn pdf_digests_of_the_export_module_cases() {
         .filter(|s| s.to_ascii_lowercase().ends_with(".pptx"))
         .map(|s| format!("samples/{}", s.trim_start_matches("slides/samples/")))
         .collect();
+    if samples.is_empty() {
+        // not a git checkout (an exported tree: `git archive` has only the tracked files) — walk the folder
+        fn walk(dir: &Path, rel: &str, out: &mut Vec<String>) {
+            let Ok(entries) = std::fs::read_dir(dir) else { return };
+            for e in entries.filter_map(Result::ok) {
+                let name = e.file_name().to_string_lossy().into_owned();
+                let sub = if rel.is_empty() { name.clone() } else { format!("{rel}/{name}") };
+                if e.path().is_dir() {
+                    walk(&e.path(), &sub, out);
+                } else if name.to_ascii_lowercase().ends_with(".pptx") {
+                    out.push(format!("samples/{sub}"));
+                }
+            }
+        }
+        walk(&root().join("slides/samples"), "", &mut samples);
+    }
     samples.sort();
     keys.extend(samples);
     for (g, n) in [("b1a", 8), ("b5b", 4), ("b6a", 4), ("c1d", 8)] {

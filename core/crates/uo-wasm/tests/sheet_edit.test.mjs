@@ -304,6 +304,71 @@ test('S2: the autofit measures through the shell (whole texts) and the row fit s
   ed.free();
 });
 
+// ---------------------------------------------------------------- step 2 (record uo-xlsx.md "Sheet Rust-only (as built)")
+test('step 2: the extents grown by debugGridEdges / renderRegionToCanvas survive a rebuild of the viewer and a sheet switch', () => {
+  const ed = ue.open(sample('demo.xlsx'), { locale: 'pt-BR' });
+  ed.settleFit(measurer);
+  const base = ed.edges(0, 1, 0, 0, 0, measurer, () => []);
+  const g = ed.edges(0, 1, base.xs.length + 40, base.ys.length + 300, 0, measurer, () => []);
+  assert.equal(g.xs.length, base.xs.length + 42);
+  assert.equal(g.ys.length, base.ys.length + 302);
+  const r = ed.region(0, base.xs.length + 60, 4, measurer, () => []);
+  assert.ok(r.w > 0);
+  // a change of the model rebuilds the editor's viewer: the extents stay (as the TS view keeps maxCol/maxRow)
+  ed.cmd('select', 'A1');
+  ed.cmd('enter', '5');
+  const after = ed.edges(0, 1, 0, 0, 0, measurer, () => []);
+  assert.equal(after.xs.length, base.xs.length + 62);
+  assert.equal(after.ys.length, base.ys.length + 302);
+  // another sheet activated and back
+  ed.cmd('add_sheet', 'Other');
+  ed.edges(1, 1, 0, 0, 0, measurer, () => []);
+  assert.equal(ed.edges(0, 1, 0, 0, 0, measurer, () => []).ys.length, base.ys.length + 302);
+  ed.free();
+});
+
+test('step 2: the drag preview answers the size reads, survives a rebuild and ends with resize_drag', () => {
+  const ed = ue.open(sample('demo.xlsx'), { locale: 'pt-BR' });
+  ed.settleFit(measurer);
+  ed.cmd('select', 'B2');
+  const w0 = ed.cmd('column_width', 2).result;
+  ed.cmd('preview_size', 'col', 2, 150);
+  const previewed = ed.cmd('column_width', 2).result;
+  assert.ok(previewed > w0, `${previewed} > ${w0}`);
+  assert.equal(ed.state().canUndo, false, 'a preview is not an edit');
+  // an edit during the drag rebuilds the viewer: the preview is drawn again
+  ed.cmd('enter', '7');
+  const g = ed.edges(0, 1, 0, 0, 1, measurer, () => []);
+  assert.equal(g.xs[2] - g.xs[1], 150);
+  assert.equal(ed.cmd('column_width', 2).result, previewed);
+  ed.cmd('resize_drag', 'col', 2, 150);
+  assert.equal(ed.cmd('column_width', 2).result, previewed);
+  ed.cmd('undo');
+  assert.equal(ed.cmd('column_width', 2).result, w0, 'undo of the drag: the preview is gone too');
+  ed.free();
+});
+
+test('step 2: late fonts — reset_measures starts the tables over and the fit settles again', () => {
+  const ed = ue.open(x1(17), { locale: 'en-US' });
+  ed.settleFit(measurer);
+  ed.cmd('select', 'C2');
+  ed.cmd('enter', 'a rather long text that wraps over several lines in a narrow column');
+  // a family without Excel's measured widths: the browser measures it (a web font that arrives later changes the widths)
+  ed.cmd('font', 'name=Some Web Font');
+  ed.settleFit(measurer, ed.cmd('align', 'wrap=1').state);
+  const before = [1, 2, 3, 4].map((r) => ed.cmd('row_height_pt', r).result);
+  const st = ed.cmd('reset_measures').state;
+  assert.equal(st.fit, true, 'the session waits for the shell after the reset');
+  const settled = ed.settleFit(measurer, st);
+  assert.equal(settled.fit, false);
+  assert.deepEqual([1, 2, 3, 4].map((r) => ed.cmd('row_height_pt', r).result), before);
+  // a wider canvas (the font that arrived) fits the wrapped row again with the new widths
+  const wide = { advance: (_f, cp) => (cp > 0xffff ? 24 : 12), width: (_f, t) => 12 * t.length, box: () => [9, 3] };
+  ed.settleFit(wide, ed.cmd('reset_measures').state);
+  assert.ok(ed.cmd('row_height_pt', 2).result > before[1], 'wider glyphs → more lines → a taller row');
+  ed.free();
+});
+
 test('S2: the function catalogue of the shell equals the module (sheet/packages/sheet/src/function-names-data.ts)', async () => {
   const { functionNamesData } = await import('../js/sheet-gen-function-names.mjs');
   const committed = readFileSync(join(here, '../../../../sheet/packages/sheet/src/function-names-data.ts'), 'utf8');

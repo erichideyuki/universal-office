@@ -1,8 +1,13 @@
 import { mediaFadeAlpha, gifFrameAt } from './media-math.js';
-import {
-  mediaStateAt,
-  type Slide, type Shape, type PaintImage, type PlaybackSlide, type MediaClock, type SlideMediaInfo, type MediaRef, type MediaPlayState,
-} from '@universal-office/slides-core';
+import type { PaintImage, MediaRefWire as MediaRef, MediaInfoWire as SlideMediaInfo, MediaStateWire as MediaPlayState } from '@universal-office/slides-engine';
+
+/** The media clock of the stage (the emulated export: 2 ticks of latency, 1/30 s per frame). */
+export interface MediaClock {
+  /** delay between the command and the first frame (ms of the timeline). Default 0. */
+  latencyMs?: number;
+  /** ms of media per ms of the timeline. Default 1. */
+  scale?: number;
+}
 
 /** Quadro de mídia com opacidade (esmaecer sobre a capa). */
 export type MediaFrame = PaintImage | { image: PaintImage; alpha: number };
@@ -27,8 +32,8 @@ interface Wanted { time: number; playing: boolean; volume: number; muted: boolea
 
 /**
  * MÍDIA da reprodução automática (`play()`): vídeo/áudio embutidos e GIF
- * animado. O ESTADO desejado vem das funções puras de slides-core/media.ts
- * (comandos playFrom/pause… na árvore de tempo); aqui ficam os elementos.
+ * animado. O ESTADO desejado de cada quadro vem do motor (`SlidesDocument.mediaStates`:
+ * os comandos playFrom/pause… da árvore de tempo); aqui ficam os elementos.
  *
  * Dois modos:
  *  - `realtime`: os elementos tocam sozinhos e só são corrigidos quando
@@ -55,12 +60,7 @@ export class MediaPlayer {
 
   constructor(private readonly repaint: () => void) {}
 
-  /** Elemento (criado sob demanda) da mídia da forma. */
-  element(sh: Shape, bytes: (part: string) => Uint8Array | undefined): HTMLMediaElement | null {
-    return sh.media ? this.elementOf(sh.media, bytes) : null;
-  }
-
-  /** Elemento (criado sob demanda) de uma mídia (a do modelo TS ou a do modelo de leitura do Rust). */
+  /** Elemento (criado sob demanda) de uma mídia (a do modelo de leitura do motor). */
   elementOf(media: MediaRef, bytes: (part: string) => Uint8Array | undefined | null): HTMLMediaElement | null {
     const k = media.part ?? media.url;
     if (!k) return null;
@@ -87,15 +87,7 @@ export class MediaPlayer {
   /** Geração do deck: decodificação que termina depois de `dispose()` é de outro deck. */
   private gen = 0;
 
-  /** Decodifica (uma vez) os GIFs animados do slide; repinta quando prontos. */
-  warmGifs(slide: Slide): void {
-    for (const sh of slide.shapes) {
-      const img = sh.image;
-      if (img && img.mime === 'image/gif') this.warmGif(img.part, () => img.bytes);
-    }
-  }
-
-  /** Decodifica (uma vez) o GIF animado da parte `part` (os bytes do modelo TS ou do pacote no Rust). */
+  /** Decodifica (uma vez) o GIF animado da parte `part` (os bytes do pacote no motor). */
   warmGif(part: string, bytes: () => Uint8Array | null | undefined): void {
     if (this.gifs.has(part) || this.gifJobs.has(part)) return;
     const b = bytes();
@@ -136,19 +128,7 @@ export class MediaPlayer {
   }
 
   /**
-   * Quadro a pintar no lugar da imagem da forma: vídeo em curso (ou parado
-   * no último quadro) / quadro atual do GIF. null = imagem normal (capa).
-   * `animMs` = tempo de animação do slide (Infinity = estado final).
-   */
-  frame(sh: Shape, ps: PlaybackSlide, animMs: number, bytes: (part: string) => Uint8Array | undefined, info?: SlideMediaInfo): MediaFrame | null {
-    if (sh.media) return this.mediaFrame(sh.media, mediaStateAt(ps.effects, sh.id, animMs, this.clock, !!info?.loop), bytes, info);
-    const img = sh.image;
-    if (img?.mime === 'image/gif') return this.gifFrame(img.part, Number.isFinite(animMs) ? animMs : ps.endMs - ps.animStartMs);
-    return null;
-  }
-
-  /**
-   * O quadro de um vídeo/áudio no estado `st` (o `mediaStateAt` do TS ou o do Rust, `SlidesDocument.mediaStates`): pede a
+   * O quadro de um vídeo/áudio no estado `st` (o do motor, `SlidesDocument.mediaStates`): pede a
    * posição ao elemento e devolve o vídeo (com o esmaecer) ou null (a capa).
    */
   mediaFrame(media: MediaRef, st: MediaPlayState, bytes: (part: string) => Uint8Array | undefined | null, info?: SlideMediaInfo | null): MediaFrame | null {
@@ -253,11 +233,6 @@ export class MediaPlayer {
     for (const [el, w] of this.wanted) parts.push(`${el.currentSrc.slice(-12)}@${Math.round(w.time * 1000)}`);
     for (const [k, i] of this.gifShown) parts.push(`${k}#${i}`);
     return parts.join('|');
-  }
-
-  /** A mídia da forma está tocando em `animMs`? */
-  isPlaying(sh: Shape, ps: PlaybackSlide, animMs: number, loop = false): boolean {
-    return mediaStateAt(ps.effects, sh.id, animMs, this.clock, loop).playing;
   }
 
   /**

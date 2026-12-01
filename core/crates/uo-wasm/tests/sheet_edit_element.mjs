@@ -1,6 +1,6 @@
-// The editor harness of `<universal-sheet engine="rust">` (frontier C5b; the B8 style of uo-bindings.md; S1/S2 of
-// core/docs/rust-only-plan.md, record uo-xlsx.md "Sheet without the TS mirror (as built)"): the FROZEN TS element (`UO_TS_ROOT`,
-// default the `clickcompliance-docx` worktree) and THIS repository's element with `engine="rust"` (`uo-sheet-editor.wasm`) run
+// The editor harness of `<universal-sheet>` (frontier C5b; the B8 style of uo-bindings.md; S1/S2 and Step 2 of
+// core/docs/rust-only-plan.md, records uo-xlsx.md "Sheet without the TS mirror (as built)", "Sheet Rust-only (as built)"): the FROZEN
+// TS element (`UO_TS_ROOT`, default the `clickcompliance-docx` worktree) and THIS repository's element (`uo-sheet-editor.wasm`) run
 // headless on one fake DOM; the scripts of `crates/uo-xlsx/js/capture-edit.mjs` (scenarios below, pt-BR and en-US) are driven through
 // the element's PUBLIC API. After every step the two are compared:
 //   - the saved package (every part decompressed: name + bytes), the displays (`debugCellDisplays`), the selection, undo/redo/dirty,
@@ -11,9 +11,9 @@
 //     view facts the hit tests and the hover read (merges, comments, hyperlinks, list validations, panes, extents);
 //   then a read-only pass over workbooks with comments, links, merges, validations, drawings and chart sheets, and a keyboard pass
 //   (Ctrl+arrows, Ctrl+End/Home, Shift, Tab) compared by the selection.
-// The Rust element must edit through the module (no fall back), build no TS model and use NO engine package: in its bundle
-// `sheet-core`, `sheet-calc`, `slides-core`, `charts` and `drawingml` go through counting shims (`sheet_element_support.mjs`) and
-// every count while it runs must be 0 (the guard of S1/S2). The Rust sessions of the comparison open with the frozen TS's rules
+// The Rust element has no TS engine: its bundle carries NO module of the TS engines (the guard: the esbuild metafile,
+// `sheet_element_support.mjs`), no command fails, and an injected failure of a command is reported (`us-error`) with nothing
+// else taking over (the last facet). The Rust sessions of the comparison open with the frozen TS's rules
 // (`configureEditor({ rules: 'ts-strict' })`: the product default is Excel's — record "Excel oracle for the M3/M5 questions"); a last
 // run under Excel's rules checks only what Excel defines (no TS).
 //
@@ -21,7 +21,10 @@
 //   UO_WASM_PATH=<that .wasm> [UO_TS_ROOT=<frozen root>] [UO_ESBUILD=<esbuild bin>] node core/crates/uo-wasm/tests/sheet_edit_element.mjs [--only <substr>]
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { bundleElements, core, diffAt, guard, loadElements, parts, quiet, quietAsync, readWb } from './sheet_element_support.mjs';
+import { bundleElements, core, diffAt, guardHolds, guardLine, loadElements, parts, quiet, quietAsync, readWb } from './sheet_element_support.mjs';
+
+// the counting shims of S1/S2 are gone (the bundle has no engine module to count): the frozen TS side runs as it is
+const guard = { pause: (f) => f(), pauseAsync: (f) => f() };
 
 process.env.TZ = 'UTC';
 const out = join(core, 'target', 'c5b-harness');
@@ -115,18 +118,16 @@ const wasm = new Uint8Array(readFileSync(wasmPath));
 rsMod.UniversalSheetElement.configureEngine({ wasm, calcWasm: wasm });
 rsMod.UniversalSheetElement.configureEditor({ wasm, rules: 'ts-strict' });
 
-const settle = async (el) => {
-  for (let i = 0; i < 400 && !(el.rustEditor && el.views?.length); i++) await new Promise((r) => setTimeout(r, 5));
-  if (!el.rustEditor) throw new Error('the Rust editor did not open');
-};
-
 async function make(engine, bytes, lang) {
   const mod = engine === 'rust' ? rsMod : tsMod;
   const el = new mod.UniversalSheetElement();
   el.setAttribute('formula-locale', lang);
-  if (engine === 'rust') el.setAttribute('engine', 'rust');
   dom.document.body.appendChild(el);
-  if (engine === 'rust') { quiet(() => el.loadXlsx(bytes)); await settle(el); } else guard.pause(() => quiet(() => el.loadXlsx(bytes)));
+  if (engine === 'rust') {
+    // the open's promise (`ready`): the session answers every read and takes the edits once it resolves
+    await quietAsync(() => el.loadXlsx(bytes));
+    if (!el.session) throw new Error('the Rust session did not open');
+  } else quiet(() => el.loadXlsx(bytes));
   return el;
 }
 
@@ -142,7 +143,7 @@ const viewFacts = (el) => {
     frozen: [v.frozenCols, v.frozenRows],
     grid: v.showGridLines,
     extent: [v.maxCol, v.maxRow],
-    chart: !!v.worksheet.chartsheet,
+    chart: !!(v.worksheet ? v.worksheet.chartsheet : v.chartsheet),
   });
 };
 /** The read facets (S1): what the public API and the view facts return; the order is the report's. */
@@ -175,7 +176,7 @@ const BASE = {
 
 const totals = { scripts: 0, steps: 0, compared: 0, equal: 0, fallbacks: 0, reads: 0, readsEqual: 0, nav: 0, navEqual: 0, mismatches: [], declared: new Map() };
 const readTotals = new Map();
-/** Compares `facets` on both elements; the Rust side runs with the guard on. */
+/** Compares `facets` on both elements. */
 function compare(key, facets, ts, rs, count) {
   for (const [name, f] of Object.entries(facets)) {
     const [a] = guard.pause(() => quiet(() => { try { return f(ts); } catch (e) { return `throws ${e?.message ?? e}`; } }));
@@ -197,7 +198,6 @@ const countRead = (n, ok) => {
   readTotals.set(n, r);
 };
 
-guard.start();
 for (const sc of scripts) {
   for (const lang of ['pt-BR', 'en-US']) {
     const key = `${sc.id}/${sc.wb}/${lang}`;
@@ -212,7 +212,7 @@ for (const sc of scripts) {
       totals.steps++;
       guard.pause(() => quiet(() => steps[k](ts)));
       const [, warns] = quiet(() => steps[k](rs));
-      if (!rs.rustEditor || warns.some((w) => w.includes('volta ao TS'))) { totals.fallbacks++; totals.mismatches.push(`${key} e${k}: fell back to TS (${warns.join(' | ').slice(0, 200)})`); break; }
+      if (!rs.session || warns.some((w) => w.startsWith('universal-sheet:'))) { totals.fallbacks++; totals.mismatches.push(`${key} e${k}: a command of the session failed (${warns.join(' | ').slice(0, 200)})`); break; }
       compare(`${key} e${k}`, BASE, ts, rs, countBase);
       compare(`${key} e${k}`, READS, ts, rs, countRead);
       const pa = parts(guard.pause(() => quiet(() => ts.saveXlsx()))[0]), pz = parts(quiet(() => rs.saveXlsx())[0]);
@@ -268,32 +268,30 @@ for (const wb of READ_ONLY) {
     ts.remove(); rs.remove();
   }
 }
-guard.stop();
-const used = guard.report();
 
-let guardLive = null;
-// the fall back: a command of the module fails -> the TS engine edits from the Rust session's last state (the TS runs: not guarded)
+// no fall back (step 2): a command of the module fails -> reported (`us-error`, `command`), nothing changes, nothing else edits; the
+// session keeps working once the failure is gone
 if (!only) {
   const el = await make('rust', readWb('x1/0017'), 'en-US');
   quiet(() => { sel(el, 'A1'); el.setActiveCellText('rust-before'); });
-  el.rustEditor.cmd = () => { throw new Error('injected failure'); };
-  // the guard is live: the TS engine that takes over IS seen by the counting shims
-  guard.start();
-  const [res, warns] = quiet(() => { sel(el, 'B1'); return el.setActiveCellText('ts-after'); });
-  guard.stop();
-  guardLive = guard.report().length > 0;
+  const errors = [];
+  el.addEventListener('us-error', (e) => errors.push(e.detail));
+  el.session.cmd = () => { throw new Error('injected failure'); };
+  const [res, warns] = quiet(() => { sel(el, 'B1'); return el.setActiveCellText('lost'); });
+  delete el.session.cmd;
+  const [after] = quiet(() => { sel(el, 'C1'); return el.setActiveCellText('rust-after'); });
   const saved = parts(quiet(() => el.saveXlsx())[0]);
-  const sheet1 = [...saved].filter(([n]) => n.startsWith('xl/worksheets/')).map(([, d]) => d.toString('utf8')).join('');
-  const ok = res.ok && el.rustEditor === null && warns.some((w) => w.includes('volta ao TS')) && sheet1.includes('rust-before') && sheet1.includes('ts-after');
+  const cells = [...saved].filter(([n]) => n.startsWith('xl/worksheets/') || n === 'xl/sharedStrings.xml').map(([, d]) => d.toString('utf8')).join('');
+  const ok = !res.ok && after.ok && !!el.session && el.workbook === undefined && errors.some((e) => e.code === 'command' && /injected failure/.test(e.message))
+    && warns.some((w) => w.startsWith('universal-sheet:')) && cells.includes('rust-before') && cells.includes('rust-after') && !cells.includes('lost');
   totals.compared++;
-  if (ok) totals.equal++; else totals.mismatches.push(`fall back: ok=${res.ok} editor=${el.rustEditor} rust edit kept=${sheet1.includes('rust-before')} ts edit=${sheet1.includes('ts-after')}`);
-  if (!guardLive) totals.mismatches.push('guard self-check: the TS fall back used no engine export through the shims (the guard is not live)');
+  if (ok) totals.equal++; else totals.mismatches.push(`injected failure: ok=${res.ok} after=${after.ok} session=${!!el.session} errors=${JSON.stringify(errors)} kept=${cells.includes('rust-before')}/${cells.includes('rust-after')} lost=${cells.includes('lost')}`);
   el.remove();
 }
 console.log(`sheet editor element (TS side: ${process.env.UO_TS_ROOT ?? 'clickcompliance-docx'}): ${totals.scripts} scripts, ${totals.steps} steps, ${totals.compared} facets compared, ${totals.equal} equal, ${totals.fallbacks} fall-backs`);
 console.log(`  read facets (S1): ${totals.reads} compared, ${totals.readsEqual} equal over ${READ_ONLY.length} read-only workbooks + the scripts; ${[...readTotals].map(([n, [c, e]]) => `${n} ${e}/${c}`).join(', ')}`);
 console.log(`  keyboard: ${totals.nav} moves, ${totals.navEqual} equal; declared: ${[...totals.declared].map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}`);
-console.log(`  guard: ${guardLive === null ? '' : guardLive ? '(live: the fall back is seen) ' : '(NOT live) '}${used.length === 0 ? 'no engine package (sheet-core, sheet-calc, slides-core, charts, drawingml) used by engine="rust"' : `ENGINE USED: ${used.slice(0, 20).map(([k, n]) => `${k}×${n}`).join(', ')}`}`);
+console.log(`  ${guardLine(b)}`);
 for (const m of totals.mismatches.slice(0, 60)) console.log(`  ${m}`);
 
 // ---------------------------------------------------------------- Excel's rules (the product default): Excel's answers only
@@ -334,10 +332,10 @@ if (!only || 'excel-rules'.includes(only)) {
   check('cycle after recalculate', shown('B1'), '3');
   quiet(() => { sel(el, 'D1'); el.paste('7\r\n'.repeat(10)); });
   check('cycle after a 10-cell paste (one calculation)', shown('B1'), '4');
-  if (!el.rustEditor) excel.fails.push('the Excel-rules element fell back to TS');
+  if (!el.session) excel.fails.push('the Excel-rules element lost its session');
   el.remove();
   console.log(`sheet editor element, Excel rules: ${excel.checks} checks, ${excel.ok} as Excel`);
   for (const m of excel.fails) console.log(`  ${m}`);
 }
 void quietAsync;
-process.exitCode = totals.mismatches.length || excel.fails.length || used.length ? 1 : 0;
+process.exitCode = totals.mismatches.length || excel.fails.length || !guardHolds(b) ? 1 : 0;

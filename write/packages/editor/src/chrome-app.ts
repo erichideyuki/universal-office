@@ -3,7 +3,7 @@
 // não salvas, salvamento automático, recentes, Modo Protegido + documentos
 // confiáveis, exportações e comparação. Um por elemento — sobrevive à troca
 // de barra (compacta ↔ ribbon) e à mudança de idioma.
-import { isOdt } from '@universal-office/docx-core';
+import { kitOf } from './chrome-kit.js';
 import { describeFontEmbedding, openDialog, openFontEmbeddingDialog, showToast, uiLang, type UiLang } from '@universal-office/ui';
 import type { UniversalWriteElement } from './universal-write.js';
 import { hostOf, type UniversalWriteHostFile, type UniversalWriteHostSaved } from './chrome-host.js';
@@ -65,9 +65,9 @@ export class WriteApp {
   /** último sombreamento de célula (cor do tema ou hex) e a cor do chip */
   lastTableShading: string | { themeColor: string; tint?: string; shade?: string } = { themeColor: 'accent1', tint: '33' };
   lastTableShadingCss = '#C1E4F5';
-  lastTableBorder: import('@universal-office/docx-core').BorderKind = 'all';
+  lastTableBorder: import('./write-types.js').BorderKind = 'all';
   /** último item do botão Bordas da Página Inicial (Borda Inferior de início, como o Word) */
-  lastHomeBorder: import('@universal-office/docx-core').BorderKind = 'bottom';
+  lastHomeBorder: import('./write-types.js').BorderKind = 'bottom';
   private fileHandle: FileSystemFileHandle | null = null;
   /** onde o host guarda o documento aberto/salvo por ele (Electron: caminho) */
   private hostPath: string | null = null;
@@ -235,7 +235,8 @@ export class WriteApp {
     const key = sec.trustKey ?? null;
     const isTrusted = key !== null && this.trusted.has(key);
     const prot = sec.motw !== undefined ? sec.motw && !isTrusted : !isTrusted;
-    const odt = isOdt(bytes) || /\.odt$/i.test(name);
+    // the .odt sniff of the engine (the chrome kit); before the engine is ready the queued `load` sniffs it itself
+    const odt = /\.odt$/i.test(name) || (() => { try { return kitOf(this.ed).isOdt(bytes); } catch { return false; } })();
     try {
       if (odt) this.ed.loadOdt(bytes, { protected: prot });
       else this.ed.load(bytes, 'auto', { protected: prot });

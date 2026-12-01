@@ -12,8 +12,6 @@
     "build:pkg": "node ../../../tools/build-pkg.mjs slides-viewer"
   },
   "dependencies": {
-    "@universal-office/slides-core": "*",
-    "@universal-office/drawingml": "file:../../../shared/drawingml",
     "@universal-office/fonts": "file:../../../shared/fonts",
     "@universal-office/ui": "file:../../../shared/ui"
   },

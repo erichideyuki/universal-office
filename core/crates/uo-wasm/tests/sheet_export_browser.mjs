@@ -1,15 +1,17 @@
 // The PUBLISHED `@universal-office/sheet` (tools/build-pkg.mjs → sheet/packages/sheet/publish, gitignored) in headless Chromium
-// (record uo-bindings.md "Sheet export in the browser (as built)"): `<universal-sheet engine="rust">` resolves its wasm chunks by URL
-// relative to its own module (`chunks/uo-sheet*.wasm`, `uo-xls.wasm`, `uo-sheet-export.wasm`), opens a workbook in the Rust viewer and
-// editor, and `exportWithRust` exports through `chunks/uo-sheet-export.wasm` (fetched once, on the first export, as application/wasm):
+// (records uo-bindings.md "Sheet export in the browser (as built)", uo-xlsx.md "Sheet Rust-only (as built)"): `<universal-sheet>`
+// resolves its wasm chunks by URL relative to its own module (`chunks/uo-sheet-editor.wasm`, `uo-xls.wasm`, `uo-sheet-export.wasm`),
+// opens a workbook in the editor module (once), and `exportAs` exports through `chunks/uo-sheet-export.wasm` (fetched once, on the
+// first export, as application/wasm):
 // the CSV/TSV/HTML/Markdown/ODS/SpreadsheetML of an untouched workbook equal the native digests of tests/parity/sheet-export-cases.tsv
 // (the element exports its editor's save; a surgical save of an untouched workbook exports the same), the PDF (Excel's pagination) is a
-// PDF; an edit reaches the export (the live session); `engine="ts"` is not routed (undefined). The TS side is the FROZEN reference
+// PDF; an edit reaches the export (the live session); without WebAssembly the element rejects its load with `no-webassembly` and
+// shows the message (role alert). The TS side is the FROZEN reference
 // (`UO_TS_ROOT`, default the `clickcompliance-docx` worktree, its published package `sheet/packages/sheet/publish`, served under
 // `/frozen/`) on a page of its own: the displays and sheet names of the same workbook equal the Rust element's (S1, read without the
 // TS model).
 //
-//   node tools/build-pkg.mjs sheet   (with UO_SHEET_WASM, UO_SHEET_EDITOR_WASM, UO_XLS_WASM, UO_SHEET_EXPORT_WASM)
+//   node tools/build-pkg.mjs sheet   (with UO_SHEET_EDITOR_WASM, UO_XLS_WASM, UO_SHEET_EXPORT_WASM)
 //   [UO_TS_ROOT=<frozen root>] [UO_CHROMIUM=<chrome.exe>] [UO_PLAYWRIGHT=<playwright dir>] node core/crates/uo-wasm/tests/sheet_export_browser.mjs
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
@@ -57,41 +59,45 @@ const result = await page.evaluate(async ({ wb, chartWb }) => {
   const hex = async (b) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join('');
   const dig = async (d) => { const b = typeof d === 'string' ? new TextEncoder().encode(d) : d; return `${b.length}:${(await hex(b)).slice(0, 32)}`; };
   const bytes = new Uint8Array(await (await fetch(wb)).arrayBuffer());
-  const make = async (engine) => {
+  const make = async () => {
     const el = document.createElement('universal-sheet');
-    el.setAttribute('engine', engine);
     el.style.cssText = 'display:block;width:800px;height:400px';
     document.body.appendChild(el);
-    el.loadXlsx(bytes);
+    await el.loadXlsx(bytes);
     return el;
   };
-  const rs = await make('rust');
-  for (let i = 0; i < 400 && !(rs.getEngine() === 'rust' && rs.rustEditor); i++) await new Promise((r) => setTimeout(r, 25));
-  const out = { engine: rs.getEngine(), editor: !!rs.rustEditor, digests: {}, displays: JSON.stringify(rs.debugCellDisplays().map((d) => `${d.ref}\t${d.display}`).sort()), names: rs.getSheetNames().join('|'), tsModel: rs.workbook !== null };
+  const rs = await make();
+  const out = { session: !!rs.session, digests: {}, displays: JSON.stringify(rs.debugCellDisplays().map((d) => `${d.ref}\t${d.display}`).sort()), names: rs.getSheetNames().join('|'), tsModel: rs.workbook !== undefined };
   const faces = [];
   for (const [v, bold, italic] of [['regular', false, false], ['bold', true, false], ['italic', false, true], ['bolditalic', true, true]]) {
     faces.push({ bytes: new Uint8Array(await (await fetch(`/site/assets/fonts/liberationsans-${v}.ttf`)).arrayBuffer()), bold, italic });
   }
   for (const kind of ['csv', 'tsv', 'ods', 'xml', 'html', 'md']) {
-    const d = await rs.exportWithRust(kind, rs.saveXlsx(), kind === 'html' ? { fullDocument: true } : {});
-    out.digests[kind] = d === undefined ? 'undefined' : await dig(d);
+    const d = await rs.exportAs(kind, rs.saveXlsx(), kind === 'html' ? { fullDocument: true } : {});
+    out.digests[kind] = await dig(d);
   }
-  const pdf = await rs.exportWithRust('pdf', rs.saveXlsx(), { fonts: async () => faces });
+  const pdf = await rs.exportAs('pdf', rs.saveXlsx(), { fonts: async () => faces });
   out.pdf = pdf instanceof Uint8Array ? new TextDecoder('latin1').decode(pdf.subarray(0, 8)) : String(pdf);
   rs.selectRange('A1');
   rs.setActiveCellText('edited-not-saved');
-  const csv = await rs.exportWithRust('csv', rs.saveXlsx());
+  const csv = await rs.exportAs('csv', rs.saveXlsx());
   out.liveEdit = typeof csv === 'string' && csv.includes('edited-not-saved');
-  const ts = await make('ts');
-  out.tsRouted = String(await ts.exportWithRust('csv', ts.saveXlsx()));
+  // no WebAssembly: the load rejects with `no-webassembly`, the message is shown (role alert), nothing else opens the workbook
+  const wasmApi = globalThis.WebAssembly;
+  const nw = document.createElement('universal-sheet');
+  nw.setAttribute('lang', 'en');
+  document.body.appendChild(nw);
+  globalThis.WebAssembly = undefined;
+  let rejected = '';
+  try { await nw.loadXlsx(bytes); } catch (e) { rejected = String(e?.message ?? e); } finally { globalThis.WebAssembly = wasmApi; }
+  const box = nw.shadowRoot.querySelector('.us-error');
+  out.noWasm = { rejected, code: nw.error?.code ?? null, shown: !!box && !box.hidden && box.getAttribute('role') === 'alert' ? box.textContent : '', sheets: nw.getSheetNames().length };
   // a chart sheet painted by the EDITOR module (S1: the editor's viewer has the drawings' protocol): pixels drawn, no TS model
   const cs = document.createElement('universal-sheet');
-  cs.setAttribute('engine', 'rust');
   cs.style.cssText = 'display:block;width:800px;height:500px';
   document.body.appendChild(cs);
-  cs.loadXlsx(new Uint8Array(await (await fetch(chartWb)).arrayBuffer()));
-  for (let i = 0; i < 400 && !(cs.rustEditor && cs.getSheetNames().length); i++) await new Promise((r) => setTimeout(r, 25));
-  out.chart = { editor: !!cs.rustEditor, sheets: cs.getSheetNames().length, painted: [] };
+  await cs.loadXlsx(new Uint8Array(await (await fetch(chartWb)).arrayBuffer()));
+  out.chart = { editor: !!cs.session, sheets: cs.getSheetNames().length, painted: [] };
   for (let s = 0; s < cs.getSheetNames().length; s++) {
     cs.selectSheet(s);
     await cs.drawingsReady();
@@ -100,9 +106,9 @@ const result = await page.evaluate(async ({ wb, chartWb }) => {
     const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
     let ink = 0;
     for (let k = 0; k < d.length; k += 16) if (d[k] < 240 || d[k + 1] < 240 || d[k + 2] < 240) ink++;
-    out.chart.painted.push({ chartsheet: !!cs.views[s]?.worksheet.chartsheet, ink });
+    out.chart.painted.push({ chartsheet: !!cs.views[s]?.chartsheet, ink });
   }
-  out.chart.tsModel = cs.workbook !== null;
+  out.chart.tsModel = cs.workbook !== undefined;
   return out;
 }, { wb: '/sheet/samples/demo.xlsx', chartWb: '/core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0001.xlsx' });
 // the frozen TS element on a page of its own (both packages define `universal-sheet`)
@@ -120,7 +126,7 @@ await browser.close();
 server.close();
 
 const fails = [];
-if (result.engine !== 'rust' || !result.editor) fails.push(`the element did not open in Rust (engine ${result.engine}, editor ${result.editor})`);
+if (!result.session) fails.push('the element did not open its session');
 const FORMAT = { csv: 'csv', tsv: 'tsv', ods: 'ods', xml: 'xml2003', html: 'html', md: 'markdown' };
 let equal = 0;
 for (const [kind, d] of Object.entries(result.digests)) {
@@ -129,17 +135,19 @@ for (const [kind, d] of Object.entries(result.digests)) {
 }
 if (result.pdf !== '%PDF-1.7' && !result.pdf.startsWith('%PDF-')) fails.push(`pdf: ${result.pdf}`);
 if (!result.liveEdit) fails.push('the export did not carry the unsaved edit');
-if (result.tsRouted !== 'undefined') fails.push(`engine="ts" was routed: ${result.tsRouted}`);
+const nw = result.noWasm;
+if (!nw.rejected || nw.code !== 'no-webassembly' || !/WebAssembly/.test(nw.shown) || nw.sheets !== 0) fails.push(`no WebAssembly: ${JSON.stringify(nw)}`);
 const wasm = requests.filter((u) => u.endsWith('.wasm'));
 const exportFetches = wasm.filter((u) => u === '/sheet/packages/sheet/publish/chunks/uo-sheet-export.wasm').length;
 if (exportFetches !== 1) fails.push(`uo-sheet-export.wasm fetched ${exportFetches} times`);
 for (const u of wasm) if (!u.startsWith('/sheet/packages/sheet/publish/chunks/')) fails.push(`a wasm outside the package chunks: ${u}`);
-if (logs.some((l) => l.includes('volta ao TS'))) fails.push(`fell back: ${logs.filter((l) => l.includes('volta ao TS')).join(' | ')}`);
+const failed = logs.filter((l) => l.startsWith('universal-sheet:') && !l.startsWith('universal-sheet: no-webassembly'));
+if (failed.length) fails.push(`a command failed: ${failed.join(' | ')}`);
 if (result.tsModel) fails.push('the Rust element built a TS model (S1)');
 const chartSheets = result.chart.painted.filter((p) => p.chartsheet);
 if (!result.chart.editor || chartSheets.length === 0 || chartSheets.some((p) => p.ink < 500) || result.chart.tsModel) fails.push(`chart sheet through the editor module: ${JSON.stringify(result.chart)}`);
 if (result.displays !== frozen.displays) fails.push(`displays differ from the frozen TS element: ${result.displays.slice(0, 120)} | ${frozen.displays.slice(0, 120)}`);
 if (result.names !== frozen.names) fails.push(`sheet names differ from the frozen TS element: ${result.names} | ${frozen.names}`);
-console.log(`sheet export browser (Chromium, published package): ${equal}/6 formats equal to the native digests, PDF ${result.pdf.trim()}, live edit ${result.liveEdit}, engine="ts" not routed ${result.tsRouted === 'undefined'}, displays and names = the frozen TS element's ${result.displays === frozen.displays && result.names === frozen.names}, chart sheet painted by the editor module ${chartSheets.map((p) => p.ink).join('/')} px; wasm fetched: ${[...new Set(wasm.map((u) => u.replace(/^.*\//, '')))].join(', ')}`);
+console.log(`sheet export browser (Chromium, published package): ${equal}/6 formats equal to the native digests, PDF ${result.pdf.trim()}, live edit ${result.liveEdit}, no WebAssembly → ${nw.code} "${nw.shown}", displays and names = the frozen TS element's ${result.displays === frozen.displays && result.names === frozen.names}, chart sheet painted by the editor module ${chartSheets.map((p) => p.ink).join('/')} px; wasm fetched: ${[...new Set(wasm.map((u) => u.replace(/^.*\//, '')))].join(', ')}`);
 for (const f of fails) console.log(`  ${f}`);
 process.exitCode = fails.length ? 1 : 0;

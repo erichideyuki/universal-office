@@ -123,6 +123,9 @@ export class SheetEditBook {
     try { return this.cmd('info', index).result as SheetFacts; } catch { return null; }
   }
 
+  /** The metric families are sent again at the next frame (fonts arrived: a family the browser lacked may be there now). */
+  resetMetrics(): void { this.#frames.resetMetrics(); }
+
   /** The viewer's `activate`: the metric families once (the editor activates the sheet of each frame itself). */
   activate(_index: number, host: SheetHost): void { this.#frames.ensureMetrics(host); }
 

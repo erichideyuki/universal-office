@@ -1442,10 +1442,14 @@ impl Session {
     #[must_use]
     pub fn column_width(&self, col: u32) -> f64 {
         let Some(v) = self.active_view() else { return 0.0 };
-        if v.grid.hidden_cols.get(col).is_some() {
+        let px = match self.preview.filter(|p| p.cols && p.index == col && p.view == self.sel.sheet) {
+            Some(p) => p.px,
+            None if v.grid.hidden_cols.get(col).is_some() => return 0.0,
+            None => v.grid.col_widths.get(col).unwrap_or(v.grid.default_col_w),
+        };
+        if px == 0.0 {
             return 0.0;
         }
-        let px = v.grid.col_widths.get(col).unwrap_or(v.grid.default_col_w);
         let m = f64::from(self.styles.mdw);
         if px <= m + 5.0 {
             uo_jsnum::math::round((px / (m + 5.0)) * 100.0) / 100.0
@@ -1458,6 +1462,9 @@ impl Session {
     #[must_use]
     pub fn row_height_pt(&self, row: u32) -> f64 {
         let Some(v) = self.active_view() else { return 0.0 };
+        if let Some(p) = self.preview.filter(|p| !p.cols && p.index == row && p.view == self.sel.sheet) {
+            return px_to_row_height_pt(p.px);
+        }
         if v.grid.hidden_rows.get(row).is_some() {
             return 0.0;
         }
@@ -1564,6 +1571,7 @@ impl Session {
 
     /// The header-edge drag (`onResizeDragMove/End`): the new size in px at zoom 1; one undo entry.
     pub fn resize_drag(&mut self, cols: bool, index: u32, px: f64) {
+        self.preview = None;
         let vi = self.sel.sheet;
         if vi >= self.views.len() {
             return;

@@ -1,15 +1,17 @@
 // The TS/Rust switch of <universal-write> in a real Chromium (headless; record core/docs/modules/uo-bindings.md "Milestone 2:
-// the editor switch"): `engine` absent (the TS engine) against `engine="rust"` (the TS shell over the wasm session).
+// the editor switch"): the FROZEN TS element against this repository's element (Rust only since W4, record "Write Rust-only
+// (as built)": the `engine` attribute is gone; 'rust' names this repository's element).
 //
 //   [UO_TS_ROOT=<frozen checkout: tools and the TS side>] UO_WASM_PATH=<.wasm: the session build> [UO_CHROMIUM=<chrome-headless-shell.exe>]
-//   [UO_ES_STRIDE=6] [UO_ES_STEPS=12] [UO_ES_SEED=1] [UO_ES_SOAK=100] [UO_ES_ONLY=<regex>] [UO_ES_GUARD=1] [UO_ES_TS=repo]
+//   [UO_ES_STRIDE=6] [UO_ES_STEPS=12] [UO_ES_SEED=1] [UO_ES_SOAK=100] [UO_ES_ONLY=<regex>] [UO_ES_GUARD=1]
 //   node crates/uo-wasm/tests/browser/editor_switch.mjs --mode phase0|parity|memory|latency|keys|chrome|guard|all
 //
-// Wave B (W3): the TS side is the FROZEN element (editor_switch_lib.mjs); UO_ES_GUARD=1 counts the TS engine exports this
-// repository's element uses (0 = pass), and `guard` (in `all` with the guard on) is its self-check.
+// Wave B (W3): the TS side is the FROZEN element (editor_switch_lib.mjs). W4: the page bundle of this repository's element
+// holds no TS engine module (checked at every run, editor_switch_lib.mjs `engineModules`); `guard` is the check's self-check
+// (the same check over the frozen element's docx-core finds its modules); UO_ES_GUARD=1 adds the counting shims (0 uses).
 //
-// - phase0: an editor without `engine` requests neither the .wasm nor the engine's chunk, and the entry's static closure holds no
-//   code of core/crates/uo-wasm/js nor of either rust-engine.ts.
+// - phase0: the entry's static closure holds no code of core/crates/uo-wasm/js nor of either rust-engine.ts; the element loads the
+//   engine's chunk and the .wasm itself (no attribute).
 // - parity: per fixture, the TS element first, then the Rust one, both loaded with `loadDocx(bytes, { protected: false })` after
 //   `__seed(1)`, in the same container; the TS run draws a script (seeded by the fixture's name) of REAL mouse and keyboard
 //   events (clicks, Shift+clicks, drags, double and triple clicks on body positions; typing; IME composition through CDP;
@@ -28,10 +30,8 @@
 //   report path and memo hits, the wasm memory per phase.
 // - keys: AltGr and Option characters (CDP) type the same in both engines; the browser's default of the keys the shell does not
 //   run survives or not as in the TS (F5, F11, Esc… run; Shift+Tab, Alt+ArrowLeft, F9… are prevented).
-// - chrome: compact and ribbon bars with engine="rust": routed buttons change the session state, the Format Painter and the font
-//   colour are enabled (routed in wave 7), and a synthetic command outside ROUTED_COMMAND_IDS (registered only for the probe)
-//   is shown disabled and does not run, while the TS engine shows it enabled and runs it (wave 7, F3: the fail-closed check);
-//   with the focus in the document Ctrl+S reaches the bar's save, Ctrl+] grows the font, Ctrl+K opens the hyperlink dialog; the
+// - chrome: compact and ribbon bars: the buttons change the session state, the Format Painter and the font colour are enabled
+//   (W4: no command gate any more — every bar command runs on the engine); with the focus in the document Ctrl+S reaches the bar's save, Ctrl+] grows the font, Ctrl+K opens the hyperlink dialog; the
 //   Cut/Copy/Paste buttons are enabled; no page error.
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -61,12 +61,8 @@ if (MODE === 'latency' && !existsSync(pages500) && existsSync(pages50) && !proce
   writeFileSync(pages500, buildDocx({ fflate: await loadFflate(root), seed: 14, paragraphs: 3100 }));
 }
 
-// wave 7 (F3): the chrome mode's fail-closed probe reaches the bars' CommandRegistry (a dynamic import: the entry's static
-// closure of phase 0 does not change; esbuild keeps one module instance, the one chrome.ts uses)
-const registryModule = join(core, '../shared/ui/src/toolbar/commands.ts').replace(/\\/g, '/');
 const env = await setup({
   root, wasmPath, outDir, stride: STRIDE, only: process.env.UO_ES_ONLY,
-  entryExtra: `export const probeCommands = () => import('${registryModule}');`,
   extraDocs: { ...(existsSync(pages50) ? { 'pages50.docx': pages50 } : {}), ...(MODE === 'latency' && existsSync(pages500) && !process.env.UO_ES_NO500 ? { 'pages500.docx': pages500 } : {}) },
 });
 let failures = 0;
@@ -91,17 +87,11 @@ const helpers = () => {
   const api = {
     el: null,
     async make(engine, o = {}) {
-      // 'repo' (phase 0, the chrome probe's control): this repository's element on the TS engine, outside the guard's count
-      if (engine === 'repo' && globalThis.__uoGuard && api.guardWas === undefined) { api.guardWas = globalThis.__uoGuard.on; globalThis.__uoGuard.on = false; }
-      // 'repo-counted' (the guard's self-check): this repository's element on the TS engine WITH the counters on
-      const el = document.createElement(window.__wtag(engine === 'repo-counted' ? 'repo' : engine));
-      if (engine === 'rust') el.setAttribute('engine', 'rust');
+      // 'ts': the frozen element; 'rust': this repository's (Rust only)
+      const el = document.createElement(window.__wtag(engine));
       el.setAttribute('fonts', '/fonts');
       if (o.topbar) el.setAttribute('topbar', '');
       if (o.toolbar) el.setAttribute('toolbar', o.toolbar);
-      // wave 7 (F3): the probe's synthetic command gets a button on both bars (compact trailing, ribbon quick access); the
-      // plugin contributes only the place, not the command (registered with the component's own, see probeUnrouted)
-      if (o.probeButton) el.use({ id: 'es-probe', toolbar: () => ({ compact: { trailing: [o.probeButton] }, ribbon: { qat: [o.probeButton] } }) });
       el.style.cssText = 'display:block;width:1000px;height:800px';
       const ready = new Promise((r) => el.addEventListener('uw-ready', r, { once: true }));
       document.body.appendChild(el);
@@ -304,14 +294,15 @@ if (MODE === 'phase0' || MODE === 'all') {
   const page = await env.openPage();
   await page.evaluate(helpers);
   const before = env.pageRequests.length;
-  await ev(() => window.__es.make('repo'));
+  await ev(() => window.__es.make('rust'));
   await ev((n) => window.__es.load(n), [...env.docsByName.keys()][0]);
   const reqs = env.pageRequests.slice(before);
   const wasm = reqs.filter((u) => /\.wasm(\?|$)/.test(u));
   const engine = reqs.filter((u) => /rust-engine-/.test(u));
-  console.log(`phase0: requests for .wasm ${wasm.length}, rust-engine chunk ${engine.length}; static closure leaks ${b.leaked.length}; engineStats() ${JSON.stringify(await ev(() => window.__es.stats()))}`);
-  if (wasm.length || engine.length) fail(`phase0: an editor without engine requested ${[...wasm, ...engine].join(', ')}`);
+  console.log(`phase0: requests for .wasm ${wasm.length}, rust-engine chunk ${engine.length}; static closure leaks ${b.leaked.length}; TS engine modules ${b.engineModules.length}; engineStats() ${JSON.stringify(await ev(() => window.__es.stats()))}`);
+  if (!wasm.length || !engine.length) fail(`phase0: the element did not load its engine (${[...wasm, ...engine].join(', ') || 'no request'})`);
   if (b.leaked.length) fail(`phase0: the entry's static closure holds the engine: ${b.leaked.join(', ')}`);
+  if (b.engineModules.length) fail(`phase0: the page bundle holds TS engine modules: ${b.engineModules.join(', ')}`);
   await ev(() => window.__es.remove());
 }
 
@@ -694,7 +685,6 @@ const latencyRun = async ({ engine, name, nType, nKey, bm }) => {
   const now = () => performance.now();
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const el = document.createElement(window.__wtag(engine));
-  if (engine === 'rust') el.setAttribute('engine', 'rust');
   el.setAttribute('fonts', '/fonts');
   el.style.cssText = 'display:block;width:1000px;height:800px';
   const ready = new Promise((r) => el.addEventListener('uw-ready', r, { once: true }));
@@ -882,47 +872,19 @@ if (MODE === 'keys' || MODE === 'all') {
 }
 
 // ── chrome ─────────────────────────────────────────────────────────────────────────────────────
-// wave B (W3; record "Write editor chrome without the TS engine (as built)"): the guard's self-check — with UO_ES_GUARD=1,
-// this repository's element on the TS engine, loaded and typed into with the bars mounted, must be SEEN by the counting shims
-// (else a 0 elsewhere would prove nothing); its counts are then cleared, so the final report holds the Rust element's only
-if ((MODE === 'guard' || MODE === 'all') && process.env.UO_ES_GUARD === '1') {
-  await env.guardClear();
-  await env.openPage();
-  await env.page.evaluate(helpers);
-  await ev(() => window.__es.make('repo-counted', { topbar: true, toolbar: 'ribbon' }));
-  await ev((n) => window.__es.load(n), [...env.docsByName.keys()][0]);
-  await env.page.keyboard.type('abc');
-  await env.page.waitForTimeout(300);
-  await ev(() => window.__es.remove());
-  const seen = (await env.guard()) ?? [];
-  console.log(`guard self-check: the TS engine of this repository's element uses ${seen.length} engine export(s) through the shims (${seen.slice(0, 6).map(([k, n]) => `${k.replace('@universal-office/', '')} ×${n}`).join(', ')}…)`);
-  if (seen.length < 5) fail('guard self-check: the counting shims did not see the TS engine');
-  await env.guardClear();
+// W4 (record "Write Rust-only (as built)"): the guard's self-check — the bundle check that finds no TS engine module in this
+// repository's page bundle finds them in a bundle of the frozen root's docx-core (else a 0 would prove nothing)
+if (MODE === 'guard' || MODE === 'all') {
+  const { engineModulesOf } = await import('./support/write-guard.mjs');
+  const esb = createRequire(join(root, 'write/package.json'))('esbuild');
+  const r = await esb.build({ entryPoints: [join(root, 'write/packages/docx-core/src/index.ts')], bundle: true, format: 'esm', platform: 'browser', write: false, metafile: true, outdir: join(outDir, 'self'), absWorkingDir: root, nodePaths: [join(root, 'write/node_modules')], logLevel: 'silent' });
+  const seen = engineModulesOf(r.metafile, root, root);
+  console.log(`guard self-check: the bundle check sees ${seen.length} TS engine module(s) in the frozen docx-core bundle; this repository's page bundle: ${b.engineModules.length}`);
+  if (seen.length < 5) fail('guard self-check: the bundle check did not see the frozen docx-core');
 }
 
 if (MODE === 'chrome' || MODE === 'all') {
   const n = [...env.docsByName.keys()][0];
-  // wave 7 (F3): the fail-closed check of the engine gate (chrome.ts: a bar command outside ROUTED_COMMAND_IDS is visible and
-  // DISABLED under engine="rust"). Every real command is routed since wave 7, so the probe registers a synthetic one with the
-  // component's own commands (in the same registry, right after registerWriteCommands adds them, i.e. before the gate runs),
-  // gives it a button on both bars and expects it disabled and inert with engine="rust", enabled and running with the TS engine.
-  const PROBE = 'es-probe:unrouted';
-  const probeUnrouted = (id) => ev(async (P) => {
-    const { CommandRegistry } = await window.__e.probeCommands();
-    window.__probe = { ran: 0, registries: 0 };
-    if (CommandRegistry.prototype.__esProbe) return;
-    const add = CommandRegistry.prototype.add;
-    CommandRegistry.prototype.add = function (...cmds) {
-      add.apply(this, cmds);
-      const bold = cmds.find((c) => c.id === 'bold');
-      if (bold && !this.get(P)) {
-        window.__probe.registries++;
-        add.call(this, { id: P, label: { en: 'Probe', pt: 'Sonda', es: 'Sonda' }, icon: bold.icon, run: () => { window.__probe.ran++; } });
-      }
-      return this;
-    };
-    CommandRegistry.prototype.__esProbe = true;
-  }, id);
   // wave 7c (S): the clipboard commands on each bar, read BEFORE any dialog is open. The ribbon has cut/copy/paste buttons;
   // the compact bar has them only as items of the Edit menu (chrome-layout.ts; menu trigger [data-menu="edit"]), so the
   // menu is opened and its items read (disabled from the registry's isEnabled), then closed. A missing control fails; the
@@ -974,13 +936,11 @@ if (MODE === 'chrome' || MODE === 'all') {
     }
     for (const id of ['cut', 'copy']) if (!c.collapsed[id] || !c.collapsed[id].disabled) fail(`chrome ${toolbar} ${engine}: ${id} is not disabled with a collapsed selection (${JSON.stringify(c.collapsed[id])}): the clipboard check cannot fail`);
   };
-  const probeState = (id) => ev((P) => { const es = window.__es; const s = es.buttonState(P); const click = s ? es.clickButton(P) : 'missing'; return { ...window.__probe, state: s, click, ranAfterClick: window.__probe.ran }; }, id);
   for (const toolbar of ['compact', 'ribbon']) {
     await env.openPage();
     await env.page.evaluate(helpers);
     const errs0 = env.errors.length;
-    await probeUnrouted(PROBE);
-    await ev(([t, p]) => window.__es.make('rust', { topbar: true, toolbar: t, probeButton: p }), [toolbar, PROBE]);
+    await ev((t) => window.__es.make('rust', { topbar: true, toolbar: t }), toolbar);
     await ev((x) => window.__es.load(x), n);
     await env.page.waitForTimeout(500);
     const r = await ev(async () => {
@@ -1002,17 +962,12 @@ if (MODE === 'chrome' || MODE === 'all') {
       out.boldState = es.buttonState('bold');
       return out;
     });
-    const probe = await probeState(PROBE);
-    console.log(`chrome ${toolbar}: ${JSON.stringify(r)}; probe ${JSON.stringify(probe)}; page errors ${env.errors.length - errs0}`);
+    console.log(`chrome ${toolbar}: ${JSON.stringify(r)}; page errors ${env.errors.length - errs0}`);
     const clipRust = await clipCheck(toolbar);
     console.log(`chrome ${toolbar} clipboard (rust): ${JSON.stringify(clipRust)}`);
     clipFail(toolbar, 'rust', clipRust);
     if (r.boldAfter === r.boldBefore || !r.italicAfter || r.alignAfter !== 'center') fail(`chrome ${toolbar}: the routed buttons did not change the session state`);
     if (!r.formerlyOff.length || r.formerlyOff.some((s) => s.disabled)) fail(`chrome ${toolbar}: the Format Painter / font colour is missing or shown disabled (${JSON.stringify(r.formerlyOff)}): both are routed in wave 7`);
-    // the fail-closed gate (wave 7, F3): the synthetic command outside ROUTED_COMMAND_IDS is on the bar, disabled, and a click
-    // does not run it
-    if (probe.registries < 1 || !probe.state) fail(`chrome ${toolbar}: the unrouted probe command did not reach the bar (${JSON.stringify(probe)})`);
-    else if (!probe.state.disabled || probe.ranAfterClick !== 0) fail(`chrome ${toolbar}: a command outside ROUTED_COMMAND_IDS is not shown disabled or ran (${JSON.stringify(probe)})`);
     // the bars' shortcuts with the focus in the document (real keys on the hidden textarea): a routed command runs, a
     // non-routed one stays disabled; the clipboard buttons are disabled (they need a clipboard event, ED-16)
     await ev(() => {
@@ -1044,17 +999,14 @@ if (MODE === 'chrome' || MODE === 'all') {
     // buttons go through navigator.clipboard, routed): the opposite of wave 4's assertions
     if (sk.dialogs !== 1 || sk.warns.some((w) => /link|Hyperlink/i.test(w))) fail(`chrome ${toolbar}: Ctrl+K did not open the hyperlink dialog (${sk.dialogs} dialog(s), ${sk.warns.join(' | ')})`);
     await ev(() => window.__es.remove());
-    // the control: the same probe with the TS engine (no gate) is enabled and a click runs it, so the check above is real
-    await ev(([t, p]) => window.__es.make('repo', { topbar: true, toolbar: t, probeButton: p }), [toolbar, PROBE]);
+    // the frozen TS element's clipboard controls, the same
+    await ev((t) => window.__es.make('ts', { topbar: true, toolbar: t }), toolbar);
     await ev((x) => window.__es.load(x), n);
     await env.page.waitForTimeout(300);
-    const control = await probeState(PROBE);
-    console.log(`chrome ${toolbar} control (TS engine): probe ${JSON.stringify(control)}`);
     const clipTs = await clipCheck(toolbar);
     console.log(`chrome ${toolbar} clipboard (ts): ${JSON.stringify(clipTs)}`);
     clipFail(toolbar, 'ts', clipTs);
     if (JSON.stringify(clipTs) !== JSON.stringify(clipRust)) fail(`chrome ${toolbar}: the clipboard controls differ (ts ${JSON.stringify(clipTs)}, rust ${JSON.stringify(clipRust)})`);
-    if (!control.state || control.state.disabled || control.ranAfterClick !== 1) fail(`chrome ${toolbar}: the probe command is not enabled and running with the TS engine (${JSON.stringify(control)}): the fail-closed check is not real`);
     await ev(() => window.__es.remove());
     if (env.errors.length !== errs0) fail(`chrome ${toolbar}: ${env.errors.length - errs0} page error(s)`);
   }

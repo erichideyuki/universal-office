@@ -1,5 +1,5 @@
-// The engine side of the Slides EDITOR's TS/Rust switch (`<universal-slides engine="rust">`, B8 routing; record
-// core/docs/modules/uo-bindings.md "Slides editor (B8 routing)"). One wasm module per page, the editor build
+// The engine side of the Slides EDITOR <universal-slides> (the only engine since the Rust-only step; records
+// core/docs/modules/uo-bindings.md "Slides editor (B8 routing)", "Slides Rust-only (as built)"). One wasm module per page, the editor build
 // `uo-slides-editor.wasm` (the viewer's exports + `slides-edit`), loaded through the viewer's loader (`slides-engine.ts`), so
 // a viewer and an editor of the same page share the instance. One `SlidesEditSession` per open document: the viewer's
 // `SlidesDocument` (emission and painting of the slides, stills and stage) and the `SlidesEditor` over THE SAME wasm deck.
@@ -7,8 +7,8 @@
 // `@universal-office/slides-editor-engine` (typed there by `slides/packages/slides/src/slides-editor-engine.d.ts`;
 // `slides-editor-engine.check.ts` fails tsc when the two drift).
 //
-// A call that traps the module (`WebAssembly.RuntimeError`) marks the session dead (every call throws, the element falls
-// back to the TS engine), as the viewer does for its documents.
+// A call that traps the module (`WebAssembly.RuntimeError`) marks the session dead (every call throws); the element recovers
+// from its journal on a fresh instance (record "Slides Rust-only (as built)"), as the viewer reopens its documents.
 //
 // Erasable TypeScript only.
 
@@ -144,6 +144,8 @@ export class SlidesEditSession {
   setTextLang(lang: string): void { this.#call((ed) => ed.setTextLang(lang)); }
   /** false: the answers name the changed parts without their bytes (the element without the TS model keeps no copy) */
   setMirror(on: boolean): void { this.#call((ed) => ed.setMirror(on)); }
+  /** the identity of the editor: the `sourceId` of the clips it copies (a paste of one of them shares the parts) */
+  get id(): number { return this.#call((ed) => ed.sessionId()); }
   /** the clip of a shape of the current slide (bytes that paste in any editor session of the page), or null */
   copyShape(id: string): Uint8Array | null { return this.#call((ed) => ed.copyShape(id)); }
   /** the shape clip inside clip bytes (its `text` is the plain text of the shape) */

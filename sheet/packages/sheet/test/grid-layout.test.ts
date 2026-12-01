@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  bisectLE, frozenExtent, pxToIndex, indexScreenPos, boundaryAt,
-  pxToColWidthChars, pxToRowHeightPt, layoutRichLines, PATTERN_MASKS,
-} from '../src/grid-layout.js';
+import { bisectLE, frozenExtent, pxToIndex, indexScreenPos, boundaryAt, MergeIndex } from '../src/grid-layout.js';
 
 // grade de 5 colunas de 50px: edges[i] = borda esquerda da coluna i+1
 const EDGES = [0, 50, 100, 150, 200, 250];
@@ -54,71 +51,6 @@ describe('indexScreenPos / frozenExtent', () => {
   });
 });
 
-describe('layoutRichLines — wrap por segmentos preservando o run', () => {
-  // medida determinística: run 0 = 5px/char, run 1 = 10px/char
-  const measure = (text: string, run: number): number => text.length * (run === 0 ? 5 : 10);
-
-  it('cabe em uma linha → 1 linha com segmentos por run', () => {
-    const lines = layoutRichLines(['ab', 'cd'], 1000, measure);
-    expect(lines).toEqual([[{ text: 'ab', run: 0 }, { text: 'cd', run: 1 }]]);
-  });
-
-  it('quebra em espaço e descarta o espaço da virada', () => {
-    const lines = layoutRichLines(['aaa bbb'], 15, measure);
-    expect(lines).toEqual([[{ text: 'aaa', run: 0 }], [{ text: 'bbb', run: 0 }]]);
-  });
-
-  it('palavra maior que a linha quebra por caractere', () => {
-    const lines = layoutRichLines(['abcdef'], 15, measure);
-    expect(lines).toEqual([[{ text: 'abc', run: 0 }], [{ text: 'def', run: 0 }]]);
-  });
-
-  it('\\n força quebra', () => {
-    const lines = layoutRichLines(['a\nb'], 1000, measure);
-    expect(lines).toEqual([[{ text: 'a', run: 0 }], [{ text: 'b', run: 0 }]]);
-  });
-
-  it('runs diferentes na mesma linha respeitam a medida de cada um', () => {
-    // "aa" (10) + "bb" (20) = 30 cabe; "cc" (20) não cabe em 40 → 2ª linha
-    const lines = layoutRichLines(['aa ', 'bb cc'], 40, measure);
-    expect(lines).toEqual([
-      [{ text: 'aa ', run: 0 }, { text: 'bb', run: 1 }],
-      [{ text: 'cc', run: 1 }],
-    ]);
-  });
-
-  it('texto vazio → uma linha vazia', () => {
-    expect(layoutRichLines([''], 100, measure)).toEqual([[]]);
-  });
-});
-
-describe('PATTERN_MASKS — densidade dos padrões legados', () => {
-  const density = (mask: number[]): number => {
-    let on = 0;
-    for (const row of mask) for (let b = 0; b < 8; b++) if (row & (1 << b)) on++;
-    return on / (mask.length * 8);
-  };
-
-  it('densidades canônicas (gray125=12,5%, mediumGray=50%, darkGray=75%)', () => {
-    expect(density(PATTERN_MASKS['gray0625']!)).toBeCloseTo(0.0625, 5);
-    expect(density(PATTERN_MASKS['gray125']!)).toBeCloseTo(0.125, 5);
-    expect(density(PATTERN_MASKS['lightGray']!)).toBeCloseTo(0.25, 5);
-    expect(density(PATTERN_MASKS['mediumGray']!)).toBeCloseTo(0.5, 5);
-    expect(density(PATTERN_MASKS['darkGray']!)).toBeCloseTo(0.75, 5);
-  });
-
-  it('todos os padrões da spec existem', () => {
-    for (const name of [
-      'gray125', 'gray0625', 'darkGray', 'mediumGray', 'lightGray',
-      'darkHorizontal', 'darkVertical', 'darkDown', 'darkUp', 'darkGrid', 'darkTrellis',
-      'lightHorizontal', 'lightVertical', 'lightDown', 'lightUp', 'lightGrid', 'lightTrellis',
-    ]) {
-      expect(PATTERN_MASKS[name], name).toBeDefined();
-      expect(PATTERN_MASKS[name]!.length).toBe(8);
-    }
-  });
-});
-
 
 describe('boundaryAt — zona de agarre do resize no cabeçalho', () => {
   // EDGES: colunas de 50px; borda final da coluna k em k*50
@@ -143,25 +75,11 @@ describe('boundaryAt — zona de agarre do resize no cabeçalho', () => {
   });
 });
 
-describe('pxToColWidthChars — inversa da fórmula MDW', () => {
-  it('round-trip com colWidthPx para larguras comuns', () => {
-    const colWidthPx = (w: number): number =>
-      Math.floor(((256 * w + Math.floor(128 / 7)) / 256) * 7);
-    for (const px of [14, 35, 59, 64, 70, 100, 250]) {
-      const w = pxToColWidthChars(px);
-      expect(colWidthPx(w)).toBe(px);
-    }
-  });
-  it('0 e negativos viram 0', () => {
-    expect(pxToColWidthChars(0)).toBe(0);
-    expect(pxToColWidthChars(-5)).toBe(0);
-  });
-});
-
-describe('pxToRowHeightPt', () => {
-  it('px → pontos em quartos exatos', () => {
-    expect(pxToRowHeightPt(20)).toBe(15);
-    expect(pxToRowHeightPt(28)).toBe(21);
-    expect(pxToRowHeightPt(27)).toBe(20.25);
+describe('MergeIndex — mescla que cobre a célula', () => {
+  it('acha a mescla por blocos e as enormes pela lista grande', () => {
+    const ix = new MergeIndex([{ c1: 2, r1: 2, c2: 3, r2: 4 }, { c1: 1, r1: 100, c2: 16384, r2: 200 }]);
+    expect(ix.at(3, 4)).toEqual({ c1: 2, r1: 2, c2: 3, r2: 4 });
+    expect(ix.at(4, 4)).toBeUndefined();
+    expect(ix.at(9000, 150)).toEqual({ c1: 1, r1: 100, c2: 16384, r2: 200 });
   });
 });

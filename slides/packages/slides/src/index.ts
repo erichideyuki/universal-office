@@ -3,12 +3,14 @@ export {
   type TextFormatState, type ShapeInfo, type FindHit, type SlideAnimationInfo,
 } from './universal-slides.js';
 export { UniversalSlidesViewerElement } from '@universal-office/slides-viewer';
-// edição: tipos das operações (transição, formatação, propriedades, área de transferência)
+export type {
+  PlayOptions, PresentOptions, PlaybackOptions, PlaybackTimeline, PlaybackSlide, SlideShowAction,
+} from '@universal-office/slides-viewer';
+// editing: the types of the operations (transition, formatting, properties, clipboard)
 export type {
   Frame, TransitionSpec, RunFormat, ArrangeMode, LayoutInfo, DocProperties, ShowSettingsSpec, ShapeClip,
-} from './deck-edit.js';
-export { TRANSITION_TYPES, INSERTABLE_SHAPES } from './deck-edit.js';
-export { blankDeck, type BlankDeckOptions } from './blank-deck.js';
+} from './edit-types.js';
+export { TRANSITION_TYPES, INSERTABLE_SHAPES } from './edit-types.js';
 // barras (topbar/bottombar/toolbar): plugins e integração opcional com o app hospedeiro
 export type {
   UniversalSlidesPlugin, UniversalSlidesPluginContext, UniversalSlidesToolbarContext, UniversalSlidesBarKit,

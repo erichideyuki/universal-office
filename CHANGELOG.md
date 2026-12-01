@@ -133,6 +133,109 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
   The data is a new pattern set `en-us-word` (593,877 B raw, 220,531 B gzip), fetched
   instead of `en-us`; notices in `core/licenses`.
 
+### Sheet (`@universal-office/sheet`): Rust is the only engine
+
+- `<universal-sheet>` has no TypeScript engine any more: the workbook, the calculation, the editing session with its undo,
+  the save, the display list of the grid and the exports run in the Rust core as WebAssembly. The `engine` attribute is
+  gone (ignored), as are the fallbacks to the TS engine. The package's JavaScript drops from 2.28 MB (752 KB gzip; 1.15 MB
+  in `index.js`) to 675 KB (207 KB gzip; 88 KB in `index.js`); `chunks/` carries `uo-sheet-editor.wasm` (fetched with
+  the first workbook), `uo-xls.wasm` (only for `.xls`) and `uo-sheet-export.wasm` (the first export). `uo-sheet.wasm` is
+  no longer shipped: a workbook opens once, in the editor module (giant-1m: one open instead of two, half the WebAssembly
+  memory).
+- WebAssembly is required. Without it (or when the module cannot be fetched) `loadXlsx` rejects, the element shows a
+  message (`role="alert"`, part `error`, English/Portuguese/Spanish) and fires `us-error` (`detail.code`
+  `no-webassembly` or `open`); new `error` property. `UniversalSheetElement.configureEngine({ wasm, xlsWasm, exportWasm })`
+  serves the modules from elsewhere (`wasm` is now the editor module; `configureEditor` is a deprecated alias).
+- Changed: `loadXlsx(bytes)` and `newWorkbook()` return a promise that resolves when the workbook is open (also the new
+  `ready` property and the `us-ready` event) and rejects on an invalid file instead of throwing. Before it the element
+  has no sheets: reads answer an empty workbook and the editing methods throw. Migration: `el.loadXlsx(b); el.setCellValue(…)`
+  → `await el.loadXlsx(b); el.setCellValue(…)`. `openWorkbook` resolves after the open (false for an invalid file).
+- Changed: `formatNumeric(value, code)` answers only from a sheet module on the page: after any element opened a workbook,
+  or after `await loadFormatNumeric()` (which now loads the editor module); before that it throws (0.9 had a TypeScript
+  formatter).
+- Changed: hyperlinks follow the Write viewer's rule. A click fires the cancelable `us-link-click` (`{ ref, address,
+  location }`); not cancelled, only `http:`, `https:` and `mailto:` addresses open (with `noopener,noreferrer`) — 0.9
+  passed any target to `window.open`; internal locations still select their sheet and cell.
+- Changed: the element's exports are `exportAs(kind, xlsx, opts)` (rejects on an error); `exportWithRust` and the TS
+  exporters are gone. A failed command is reported (`us-error`, `code: 'command'`) and changes nothing.
+- Removed: `getEngine()`, `shouldRecalcOnOpen` (the open recalculates as Excel in automatic mode: SH3), the
+  `FontChange`/`AlignChange` re-exports from the TS calc (they are the element's own types now, with `Border`,
+  `BorderEdge`, `EditResult`); `fileName` no longer feeds `CELL("filename")`.
+- Fixed: the extents grown by `debugGridEdges`/`renderRegionToCanvas` stay after an edit and across sheet switches; the
+  header-drag preview also answers `columnWidth()`/`rowHeightPt()` and survives a redraw of the grid; fonts that arrive
+  after the open (a web font, a family the host resolves) re-measure the cells and the wrapped rows.
+- Same behaviour as the frozen 0.9 TS element on every compared facet (851 editor facets, 10,968 read facets + 24
+  declared, 1,350 keyboard moves, 97 exports).
+
+### Slides (`@universal-office/slides-viewer`, `@universal-office/slides`): Rust is the only engine
+
+- `<universal-slides-viewer>` and `<universal-slides>` have no TypeScript engine any more: the deck, the layout and painting,
+  animations, the slide show and the playback, the editing session with its undo, the save with fonts and the exports run in
+  the Rust core as WebAssembly. The `engine` attribute is gone (ignored), as are the fallbacks to the TS engine. The packages'
+  JavaScript: `slides-viewer` from 1.50 MB (493 KB gzip; 887 KB in `index.js`) to 192 KB (64 KB gzip; 73 KB in `index.js`),
+  `slides` from 2.20 MB (711 KB gzip) to 694 KB (212 KB gzip). `chunks/` carries `uo-slides.wasm` (viewer),
+  `uo-slides-editor.wasm` (editor: the viewer's engine and the editing), `uo-slides-ppt.wasm` (only for `.ppt`) and
+  `uo-slides-export.wasm` (the first File › Download).
+- WebAssembly is required. Without it (or when the module cannot be fetched) the elements show a message (`role="alert"`,
+  part `error`, English/Portuguese/Spanish) and fire `us-engine-error` with `detail.reason` `no-webassembly` or `load`.
+- Module readiness: the module loads when the element connects (`src` waits for it). With it ready, `loadPptx`,
+  `openPresentation` and `newPresentation` are synchronous (an invalid file throws and the open deck stays); before that,
+  or for a `.ppt`, the deck opens when the module arrives — `await el.rustReady()`, or `us-loaded` / `us-engine-error`.
+  Migration: code that read the deck right after an early `loadPptx` awaits `rustReady()` first.
+- A stop of the module (a WebAssembly trap) no longer loses the presentation: the viewer reopens the file in a fresh instance;
+  the editor rebuilds its presentation from the opened bytes and a journal of every change since (package, undo/redo history
+  and unsaved state as before the operation that met the stop; a long session checkpoints the journal), then fires the new
+  `us-engine-recovered` (`{ replayed, dropped }` in the editor). `us-engine-error` carries `recovering: true` meanwhile.
+- Changed: File › Download as PDF writes the Slides PDF with PowerPoint's rules (the engine's slides as drawn on screen,
+  hidden slides left out, hyperlinks and slide jumps as links), not 0.9's simpler converter painter; HTML and Markdown are
+  the Rust port of 0.9's converter (byte-equal on 4,188 cases).
+- Changed: hyperlinks open only `http`, `https` and `mailto` (`noopener,noreferrer`) unless `link-schemes="any"`; shape
+  clicks and slide/show jumps are followed. `play()` returns `{ slides: { index, startMs, endMs, animStartMs, transitionMs,
+  animEndMs }[], durationMs, tickMs, mediaClock }` (0.9: the TS timeline with the placed effects); the types
+  `PlaybackOptions`, `PlaybackTimeline`, `PlaybackSlide`, `SlideShowAction` are now the viewer's own.
+- Fixed: `fontsReady()` also waits for the resolution of the families the deck names (0.9 resolved them in the background: a
+  capture right after `await fontsReady()` could still use the interim font stack for the first frames).
+- Removed: `getEngine()`, the `us-engine` event, `blankDeck`/`BlankDeckOptions` (migration: `el.newPresentation()` then
+  `await el.savePptx()`), and the protected TS-model members of the viewer class (`pkg`, `pres`, `slides`, `rereadDeck`,
+  `rereadSlide`, `slidePartPath`, `warmImage`, `readyImages`, `registerEmbeddedFonts`, `ensureDeckFonts`). A clip's `source`
+  (`copyShape`) is an opaque identity of the presentation, no longer the TS package.
+- Same behaviour as the frozen 0.9 TS elements on every compared facet (see uo-bindings.md "Slides Rust-only (as built)").
+
+### Write (`@universal-office/write`, `@universal-office/document-viewer`): Rust is the only engine
+
+- `<universal-write>` and `<universal-document-viewer>` have no TypeScript engine any more: the document model, editing,
+  undo, layout, painting, the PDF/HTML/Markdown/ODT/XPS exports and `.doc` opening run in the Rust core as WebAssembly. The
+  `engine` attribute is gone (ignored), as are `layout="legacy"` and the element's `engine` getter. The packages' JavaScript
+  (all entries and chunks): `write` from 6.04 MB (`index.js` 660 KB) to 2.95 MB (`index.js` 74 KB, `viewer.js` 64 KB);
+  `document-viewer` from 3.29 MB (`index.js` 870 KB) to 1.21 MB (`index.js` 70 KB). Neither bundles a module of docx-core,
+  docx-layout, charts or drawingml (`build:pkg` now fails if one does). `chunks/` carries `uo-write-editor.wasm` (the editor),
+  `uo-write.wasm` (the viewer), `uo-doc.wasm` (only for `.doc`) and `uo-compare.wasm` (File › Compare).
+- WebAssembly is required. Without it (or when the module cannot be loaded) the element shows a message where the pages would
+  be (`role="alert"`, part `engine-error`, English/Portuguese/Spanish) and fires `uw-engine-error` / `udv-engine-error`
+  (`detail: { reason: 'no-webassembly' | 'load', error }`); `initialize()`, `whenReady()` and the viewer's `loadDocx` reject with
+  an `EngineStartError` (exported by both packages). The viewer's wasm2js option (`configureEngine({ js })`) stays.
+- New (editor): `whenReady()` (resolves when the engine is ready and the first document is open, with `uw-ready`) and `ready`.
+  A load asked for before that (`load`, `loadDocx`, `loadOdt`, `newDocument`) is queued and runs when the engine is ready (the
+  last one wins, over `src`/`document`); any other method of the document API called before it throws. Migration: call the API
+  after `uw-ready` or `await el.whenReady()` (0.9 ran an early call on the TS engine).
+- Changed (editor): the formatting policy (`formattingPolicy`/`formatting-policy`) is applied by the engine as in 0.9: the API
+  and the keyboard shortcuts refuse what it does not allow, pasted content (HTML, plain text, the editor's own clipboard,
+  tables, pictures) is converted to it — fonts, sizes, styles, lists, tables and images it does not allow are dropped or
+  mapped — and Increase Indent/Tab stop at its list level limit.
+- Changed (editor): dropping image files inserts them at the drop point (the engine's hit test).
+- Changed (editor) signatures: `pasteCells(mode)` (the second, TS-clipboard parameter is gone: the engine pastes its own ring);
+  `PasteData.rich` is gone (the engine never read it); `editEmbeddedObject(at?: DocPosition | null)` takes the object's position
+  (0.9 took a TS run); `revisionSpans()` returns `RevisionEntry` `{ span, story, loc }` (the engine's entries; 0.9 returned TS
+  model objects); `UniversalWriteFontAsset.advances` is ignored (the engine measures with the font files). The instance field
+  `engineStats` (0.9's TS layout timings) is gone; the static `UniversalWriteElement.engineStats()` stays.
+- The public types (`RunProps`, `ParaProps`, `SectionInfo`, `TableState`, `PictureFormat`, `ShapeFormat`, `TextEffects`, …) are
+  the packages' own copies (the same shapes as 0.9's docx-core types); `CustomInline`, `DocumentLink` and the inline renderer
+  contract (`InlineRenderer`, `InlineDrawContext`, `InlineMeasureContext`) are exported by both packages without docx-core.
+- Removed (viewer): the TS path (`collectAnnotations`, `levelResolver`, `webDocument`, `ViewerFonts` were internal); a link
+  click's `text` always comes from the engine.
+- Same behaviour as the frozen 0.9 TS elements on every compared facet (the editor harnesses at their recorded counts, the
+  viewer harness over the fixtures; see uo-bindings.md "Write Rust-only (as built)").
+
 ## Unreleased
 
 ### Document viewer: engine switch (`engine="rust"`)

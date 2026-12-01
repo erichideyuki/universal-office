@@ -352,10 +352,10 @@ export function objectsKey(c: CState, e: KeyboardEvent): boolean {
   if (k === 'Escape' && c.picking) { c.picking = false; elOf(c).style.cursor = ''; }
   if ((k === 'Escape' || k === 'Enter') && wrapHandle(c)) { e.preventDefault(); c.wrap = null; c.wrapLive = null; c.api.paint(); (elOf(c) as unknown as { chromeSync?: (() => void) | null }).chromeSync?.(); return true; }
   const sel = selectedHandles(c.o);
-  if (k === 'Escape' && selectMode(c) && !sel.length) { e.preventDefault(); through(c, 'setSelectObjectsMode', [false]); return true; }
+  if (k === 'Escape' && selectMode(c) && !sel.length) { e.preventDefault(); through(c, 'shellSetSelectObjectsMode', [false]); return true; }
   if (k === 'Escape' && sel.length && selectMode(c)) {
     // the TS floatSel branch (10698): the selection goes and the mode ends (front O's Esc deselects next)
-    through(c, 'setSelectObjectsMode', [false]);
+    through(c, 'shellSetSelectObjectsMode', [false]);
     return false;
   }
   if (sel.length < 2) return false;
@@ -405,9 +405,7 @@ export function objectsHandlersA2(ed: RustEditor): Handlers {
     },
     // the TS bodies read the host's storage, the language of the interface, or call routed methods
     // the shell's state (the TS bodies: the mode flag, the cursor, `uw-select-objects`, the bars; its lasso is this module's)
-    setSelectObjectsMode: ((on: boolean) => { c.lasso = null; through(c, 'setSelectObjectsMode', [on]); }) as never,
-    isSelectObjectsMode: () => selectMode(c),
-    textboxTemplates: () => through(c, 'textboxTemplates', []),
+    setSelectObjectsMode: ((on: boolean) => { c.lasso = null; through(c, 'shellSetSelectObjectsMode', [on]); }) as never,
     // `saveSelectionToTextboxGallery(name)` 14636: the session writes the box's drawing with its content (`serializeBlocks`);
     // the item and the host's storage are the TS code's (`userTextboxes`/`storeUserTextboxes`)
     saveSelectionToTextboxGallery: ((name?: string) => {
@@ -418,9 +416,6 @@ export function objectsHandlersA2(ed: RustEditor): Handlers {
       through(c, 'storeUserTextboxes', [items]);
       return true;
     }) as never,
-    removeTextboxGalleryItem: ((id: string) => through(c, 'removeTextboxGalleryItem', [id])) as never,
-    pageFillOptions: () => through(c, 'pageFillOptions', []),
-    shapeGradientVariations: () => through(c, 'shapeGradientVariations', []),
     // wave B (W3): the TS body (`resolveDrawingColor(dmlColorSpec(c).spec, theme)` with the colours of the routed
     // `documentThemeColors()`) as the module's port; nothing of the TS engine runs
     resolveDmlColor: ((col: Parameters<ReturnType<typeof moduleChromeBinding>['resolveDmlColor']>[0]) => {

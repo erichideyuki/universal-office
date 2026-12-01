@@ -16,4 +16,6 @@ export default defineConfig({
       '@universal-office/write-session': fileURLToPath(new URL('../../../core/crates/uo-wasm/js/session.mjs', import.meta.url)),
     },
   },
+  // rust-only (W4): the engine modules for the components' file: URLs (UO_WRITE_EDITOR_WASM, UO_WRITE_WASM, UO_DOC_WASM)
+  test: { setupFiles: [fileURLToPath(new URL('../../test-support/write-engine-setup.ts', import.meta.url))] },
 });

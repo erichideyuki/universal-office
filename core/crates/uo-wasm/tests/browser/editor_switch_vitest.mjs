@@ -38,5 +38,6 @@ export default {
     ],
   },
   // the editor's tests are in src/, the viewer's in test/
-  test: { include: ['src/**/*.test.ts', 'test/**/*.test.ts'], pool: 'forks', poolOptions: { forks: { maxForks: 3, minForks: 1 } } },
+  // rust-only W4: the engine modules for the components' file: URLs (write/test-support/write-engine-setup.ts)
+  test: { setupFiles: [`${W}/write/test-support/write-engine-setup.ts`], include: ['src/**/*.test.ts', 'test/**/*.test.ts'], pool: 'forks', poolOptions: { forks: { maxForks: 3, minForks: 1 } } },
 };

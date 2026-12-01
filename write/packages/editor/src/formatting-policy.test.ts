@@ -1,17 +1,14 @@
 // Política de formatação (modo "como o Quill" para documentos com modelo): o
-// preset se comporta como um editor de texto rico leve; os ids ocultos, a
-// conversão de estilos e a limpeza do colar são funções puras.
+// preset se comporta como um editor de texto rico leve; os ids ocultos e as
+// guardas da API são funções puras. (rust-only W4: a limpeza do colar do motor TS
+// — sanitizeRunProps/sanitizeParaProps/policyList/nearestAllowedStyle — foi com ele.)
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_RUN_PROPS, type ParaProps, type RunProps } from '@universal-office/docx-core';
-import {
-  POLICY_GUARDS, TEMPLATE_DOCUMENT_POLICY, nearestAllowedStyle, policyHiddenIds, policyList, policySplitsToPlain,
-  resolvePolicy, sanitizeParaProps, sanitizeRunProps, styleKey, type StyleResolver,
-} from './formatting-policy.js';
+import { POLICY_GUARDS, TEMPLATE_DOCUMENT_POLICY, policyHiddenIds, policySplitsToPlain, resolvePolicy } from './formatting-policy.js';
+import { styleKey } from './shell-rules.js';
 
 const rp = resolvePolicy(TEMPLATE_DOCUMENT_POLICY)!;
-const styles: StyleResolver = {
-  keyOf: (id) => styleKey(({ Ttulo1: 'heading 1', Ttulo5: 'heading 5', Citao: 'Quote', NormalWeb: 'Normal (Web)' } as Record<string, string>)[id] ?? id),
-  idOf: (key) => ({ heading1: 'Ttulo1', heading2: 'Ttulo2', heading3: 'Ttulo3', title: 'Ttulo', subtitle: 'Subttulo' } as Record<string, string>)[key],
+const styles = {
+  keyOf: (id: string): string => styleKey(({ Ttulo1: 'heading 1', Ttulo5: 'heading 5', Citao: 'Quote', NormalWeb: 'Normal (Web)' } as Record<string, string>)[id] ?? id),
 };
 
 describe('preset TEMPLATE_DOCUMENT_POLICY (documento com modelo, como o Quill)', () => {
@@ -45,8 +42,6 @@ describe('preset TEMPLATE_DOCUMENT_POLICY (documento com modelo, como o Quill)',
   it('sem política: nada muda', () => {
     expect(resolvePolicy(null)).toBeNull();
     expect(policyHiddenIds(null)).toEqual([]);
-    const props = { ...DEFAULT_RUN_PROPS, fontAscii: 'Arial' };
-    expect(sanitizeRunProps(props, null)).toBe(props);
   });
 
   it('política vazia ({}) permite tudo', () => {
@@ -96,90 +91,14 @@ describe('policyHiddenIds: o que some das barras, menus, menu de contexto e atal
   });
 });
 
-describe('estilos: chave e o permitido mais próximo', () => {
+describe('estilos: chave', () => {
   it('chave sem caixa nem espaços: "heading 1" = Heading1', () => {
     expect(styleKey('heading 1')).toBe('heading1');
     expect(styleKey('Heading1')).toBe('heading1');
     expect(styleKey('Normal (Web)')).toBe('normal(web)');
   });
 
-  it('Título 5–9 → o último título permitido; Título 2 sem ele → Título 1; Title → Título 1 sem Title; resto → Normal', () => {
-    expect(nearestAllowedStyle(rp, 'heading5')).toBe('heading3');
-    expect(nearestAllowedStyle(rp, 'heading9')).toBe('heading3');
-    expect(nearestAllowedStyle(rp, 'heading2')).toBe('heading2');
-    expect(nearestAllowedStyle(rp, 'title')).toBe('title');
-    expect(nearestAllowedStyle(rp, 'quote')).toBeNull();
-    expect(nearestAllowedStyle(rp, 'normal')).toBeNull();
-    const p = resolvePolicy({ paragraphStyles: ['Normal', 'Heading1'] });
-    expect(nearestAllowedStyle(p, 'heading2')).toBe('heading1');
-    expect(nearestAllowedStyle(p, 'title')).toBe('heading1');
-    expect(nearestAllowedStyle(p, 'subtitle')).toBeNull();
-    expect(nearestAllowedStyle(resolvePolicy({ paragraphStyles: ['Normal'] }), 'heading4')).toBeNull();
-  });
-});
 
-describe('sanitizeRunProps: o colar só leva a formatação de caractere permitida', () => {
-  const src: RunProps = {
-    ...DEFAULT_RUN_PROPS, bold: true, italic: true, underline: true, underlineStyle: 'double', strike: false, doubleStrike: true,
-    fontAscii: 'Comic Sans MS', szHalfPt: 40, color: 'FF0000', highlight: 'yellow', vertAlign: 'superscript', allCaps: true,
-    charSpacingTwips: 40, link: 'https://example.com', charStyle: 'Strong', hidden: true,
-  };
-  const out = sanitizeRunProps(src, rp);
-
-  it('fica negrito, itálico, sublinhado simples, cor, realce e link', () => {
-    expect(out).toMatchObject({ bold: true, italic: true, underline: true, color: 'FF0000', highlight: 'yellow', link: 'https://example.com' });
-    expect(out.underlineStyle).toBeUndefined();
-  });
-
-  it('fonte, tamanho, sobrescrito, maiúsculas, espaçamento, oculto e estilo de caractere caem; tachado duplo vira simples', () => {
-    expect(out.fontAscii).toBeUndefined();
-    expect(out.szHalfPt).toBeUndefined();
-    expect(out.vertAlign).toBeUndefined();
-    expect(out.allCaps).toBe(false);
-    expect(out.charSpacingTwips).toBeUndefined();
-    expect(out.hidden).toBeUndefined();
-    expect(out.charStyle).toBeUndefined();
-    expect(out.doubleStrike).toBeUndefined();
-    expect(out.strike).toBe(true);
-  });
-
-  it('o estilo Hyperlink acompanha o link; não muda o objeto de origem', () => {
-    expect(sanitizeRunProps({ ...DEFAULT_RUN_PROPS, link: 'x', charStyle: 'Hyperlink' }, rp).charStyle).toBe('Hyperlink');
-    expect(src.fontAscii).toBe('Comic Sans MS');
-  });
-});
-
-describe('sanitizeParaProps: estilos convertidos, espaçamento/bordas/recuos fora', () => {
-  it('Título 5 → Título 3; Citação e Normal (Web) → Normal; Título 1 (id em pt) fica', () => {
-    expect(sanitizeParaProps({ styleId: 'Ttulo5' }, rp, styles).styleId).toBe('Ttulo3');
-    expect(sanitizeParaProps({ styleId: 'Citao' }, rp, styles).styleId).toBeUndefined();
-    expect(sanitizeParaProps({ styleId: 'NormalWeb' }, rp, styles).styleId).toBeUndefined();
-    expect(sanitizeParaProps({ styleId: 'Ttulo1' }, rp, styles).styleId).toBe('Ttulo1');
-  });
-
-  it('cai espaçamento, bordas, sombreamento, tabulações, quebra de seção, nível de tópico; alinhamento e numeração ficam', () => {
-    const m: ParaProps = {
-      alignment: 'center', lineTwentieths: 360, spaceAfterTwips: 240, spaceBeforeAuto: true, keepNext: true, shadingHex: 'FFFF00',
-      borders: { top: { style: 'single', sizeEighthPt: 4, spacePt: 0 } }, tabStops: [{ posTwips: 1000, align: 'left' }] as ParaProps['tabStops'],
-      outlineLvl: 2, numbering: { kind: 'decimal', ilvl: 1, numId: 5 }, indentRightTwips: 200, indentFirstLineTwips: 300,
-    };
-    const out = sanitizeParaProps(m, rp, styles);
-    expect(out).toEqual({ alignment: 'center', numbering: { kind: 'decimal', ilvl: 1, numId: 5 } });
-  });
-
-  it("recuo em passos ('steps'): o esquerdo vira múltiplo de 0,5\" (o indent do Quill); com lista, o da lista", () => {
-    expect(sanitizeParaProps({ indentLeftTwips: 1500 }, rp, styles).indentLeftTwips).toBe(1440);
-    expect(sanitizeParaProps({ indentLeftTwips: 200 }, rp, styles).indentLeftTwips).toBeUndefined();
-    expect(sanitizeParaProps({ indentLeftTwips: 1440, numbering: { kind: 'bullet', ilvl: 0 } }, rp, styles).indentLeftTwips).toBeUndefined();
-  });
-});
-
-describe('policyList: listas coladas', () => {
-  it('tipo permitido e nível dentro do limite; só marcador permitido: numerada vira marcador; nenhum: sem lista', () => {
-    expect(policyList(rp, 'decimal', 12)).toEqual({ kind: 'decimal', level: 8 });
-    expect(policyList(resolvePolicy({ lists: { kinds: ['bullet'], levels: 2 } }), 'decimal', 5)).toEqual({ kind: 'bullet', level: 1 });
-    expect(policyList(resolvePolicy({ lists: { kinds: [] } }), 'bullet', 0)).toBeNull();
-  });
 });
 
 describe('POLICY_GUARDS: a API recusa o que a política não permite', () => {

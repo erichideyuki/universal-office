@@ -5,9 +5,6 @@
 // (compacta ↔ ribbon) e à mudança de idioma.
 import { FontResolver, type FontVariant } from '@universal-office/fonts';
 import { showToast } from '@universal-office/ui';
-import {
-  xlsxToCsv, xlsxToHtml, xlsxToMarkdown, xlsxToOds, xlsxToPdf, xlsxToTsv, xlsxToXml2003,
-} from '@universal-office/sheet-core';
 import { isCompoundBytes } from './refs.js';
 import type { UniversalSheetElement } from './universal-sheet.js';
 import { hostOf, type UniversalSheetExportKind, type UniversalSheetHostFile, type UniversalSheetHostSaved } from './chrome-host.js';
@@ -193,26 +190,28 @@ export class SheetApp {
     this.fileHandle = null;
     this.hostPath = null;
     this.opening = true;
-    try { this.el.fileName = undefined; this.el.newWorkbook(); } finally { this.opening = false; }
+    try { this.el.fileName = undefined; this.el.newWorkbook().catch(() => {}); } finally { this.opening = false; }
     this.setTitle(this.ui?.L.untitled ?? '');
     this.el.focus();
   }
 
-  /** Carrega bytes (.xlsx/.xlsm/.xls); false = não é uma planilha válida. */
-  openBytes(bytes: Uint8Array, name: string, handle: FileSystemFileHandle | null = null, opts: { path?: string } = {}): boolean {
+  /** Carrega bytes (.xlsx/.xlsm/.xls) no motor; resolve false quando não abrem como planilha (o aviso na barra). */
+  async openBytes(bytes: Uint8Array, name: string, handle: FileSystemFileHandle | null = null, opts: { path?: string } = {}): Promise<boolean> {
     this.opening = true;
+    let opened: Promise<void>;
     try {
       this.el.fileName = name.replace(/\.xls$/i, '.xlsx');
-      this.el.loadXlsx(bytes);
-    } catch {
-      this.ui?.flash(this.ui.L.invalidFile(name));
-      return false;
+      opened = this.el.loadXlsx(bytes);
     } finally { this.opening = false; }
     this.fileHandle = handle;
     // .xls é convertido em memória: o "Salvar" grava .xlsx noutro lugar (pergunta)
     this.hostPath = /\.xls$/i.test(name) ? null : opts.path ?? null;
     this.setTitle(name);
     this.el.focus();
+    try { await opened; } catch {
+      this.ui?.flash(this.ui.L.invalidFile(name));
+      return false;
+    }
     return true;
   }
 
@@ -228,7 +227,7 @@ export class SheetApp {
     if (host?.openFile) {
       let r: UniversalSheetHostFile | null = null;
       try { r = await host.openFile(); } catch { this.ui?.flash(`⚠ ${this.ui.L.readFailed}`); return; }
-      if (r) this.openBytes(r.bytes instanceof Uint8Array ? r.bytes : new Uint8Array(r.bytes), r.name, null, r.path ? { path: r.path } : {});
+      if (r) await this.openBytes(r.bytes instanceof Uint8Array ? r.bytes : new Uint8Array(r.bytes), r.name, null, r.path ? { path: r.path } : {});
       return;
     }
     const p = picker();
@@ -296,31 +295,15 @@ export class SheetApp {
   }
 
   // ───── exportar e imprimir ─────
-  /** Bytes/texto de um formato de exportação (da pasta como está agora). */
+  /**
+   * Bytes/texto de um formato de exportação (da pasta como está agora): o módulo de exportação do motor (`exportAs`), com as
+   * fontes do PDF (a Normal da pasta com o arquivo; a Liberation Sans de recuo) e o nome/pasta do arquivo para `&F`/`&Z`.
+   */
   async exportData(kind: UniversalSheetExportKind): Promise<Uint8Array | string> {
     const xlsx = this.el.saveXlsx();
-    // engine="rust": the module first (the PDF inside `pdf()`, which Print shares)
-    const rust = kind === 'pdf' ? undefined : await this.viaRust(kind, xlsx);
-    if (rust !== undefined) return rust;
-    switch (kind) {
-      case 'pdf': return this.pdf(xlsx);
-      case 'ods': return xlsxToOds(xlsx);
-      case 'csv': return xlsxToCsv(xlsx);
-      case 'tsv': return xlsxToTsv(xlsx);
-      case 'md': return xlsxToMarkdown(xlsx);
-      case 'html': return xlsxToHtml(xlsx, { fullDocument: true });
-      case 'xml': return xlsxToXml2003(xlsx);
-    }
-  }
-
-  /**
-   * engine="rust": a exportação pelo módulo wasm (`exportWithRust`), com as MESMAS fontes do PDF do TS (a Normal da pasta com o
-   * arquivo; a Liberation Sans de recuo) e o nome/pasta do arquivo para `&F`/`&Z`. `undefined` = o TS exporta.
-   */
-  private viaRust(kind: UniversalSheetExportKind, xlsx: Uint8Array): Promise<Uint8Array | string | undefined> {
     const family = this.el.defaultFontName;
     const folder = this.hostPath?.replace(/[^\\/]*$/, '');
-    return this.el.exportWithRust(kind, xlsx, {
+    return this.el.exportAs(kind, xlsx, {
       fonts: (fallback) => pdfFonts(family, fallback),
       ...(kind === 'html' ? { fullDocument: true } : {}),
       fileName: `${this.docName}.xlsx`,
@@ -329,13 +312,8 @@ export class SheetApp {
   }
 
   /** PDF da pasta (todas as abas visíveis) com a fonte Normal; sem TrueType dela, a Liberation Sans. */
-  private async pdf(xlsx: Uint8Array): Promise<Uint8Array> {
-    const rust = await this.viaRust('pdf', xlsx);
-    if (rust instanceof Uint8Array) return rust;
-    const family = this.el.defaultFontName;
-    try { return xlsxToPdf(xlsx, { fonts: await pdfFonts(family) }); } catch {
-      return xlsxToPdf(xlsx, { fonts: await pdfFonts(family, true) });
-    }
+  private async pdf(): Promise<Uint8Array> {
+    return await this.exportData('pdf') as Uint8Array;
   }
 
   async export(kind: UniversalSheetExportKind): Promise<void> {
@@ -363,7 +341,7 @@ export class SheetApp {
     const L = this.ui?.L;
     if (L) this.ui?.flash(L.generating('PDF'));
     try {
-      const pdf = await this.pdf(this.el.saveXlsx());
+      const pdf = await this.pdf();
       const host = hostOf(this.el);
       if (host?.print) { await host.print({ pdf, title: this.docName }); return; }
       const url = URL.createObjectURL(new Blob([pdf as BlobPart], { type: 'application/pdf' }));

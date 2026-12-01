@@ -1,5 +1,5 @@
-// The engine side of the Slides viewer's TS/Rust switch (`<universal-slides-viewer engine="rust">`, frontier B7; record
-// core/docs/modules/uo-bindings.md "Slides viewer (B7)"). One wasm module per page (`uo-slides.wasm`), one `SlidesDocument` per
+// The engine side of <universal-slides-viewer> (the only engine since the Rust-only step; records core/docs/modules/uo-bindings.md
+// "Slides viewer (B7)", "Slides Rust-only (as built)"). One wasm module per page (`uo-slides.wasm`), one `SlidesDocument` per
 // open deck (the wasm deck, one generation of the list stream, the decoder tables and the painter of `paint-slides.ts`). No DOM
 // element logic here: that is `slides/packages/viewer/src/rust-engine.ts`, which reaches this module through the alias
 // `@universal-office/slides-engine` (typed there by the ambient `slides/packages/viewer/src/slides-engine.d.ts`;

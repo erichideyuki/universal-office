@@ -1,23 +1,14 @@
-import {
-  DocxPackage, readFullDocument, readEmbeddedFonts, isWordBinary, convertDocToDocx, documentCustomInlines, documentLinks,
-  type CustomInline, type DocumentLink, type FullDocument, type InlineImage, type Paragraph,
-} from '@universal-office/docx-core';
+import type { CustomInline, DocumentLink, InlineRenderer } from '../../editor/src/write-types.js';
 import { FontResolver } from '@universal-office/fonts';
-import { SfntFont, loadHyphenation } from '@universal-office/docx-layout';
-import {
-  layoutDocument, renderPdf, withEmbeddedFonts, documentHyphenationLanguages, paintItems, paintPageBackground, paragraphAtPath,
-  paintCustomInlines, runBoxes, pdfNavigation,
-  type LayoutOptions, type LayoutResult, type EnginePaintEnv, type InlineRenderer, type RunBox,
-} from '@universal-office/docx-layout';
 import { LiveRegion, PluginRegistry, ColorSchemeWatcher, forceColorScheme, themeMode, type ColorScheme, type ProgressStep } from '@universal-office/ui';
 import { onBrowserLangChange, uiLang, type UiLang } from '@universal-office/ui';
-import { ViewerFonts } from './fonts.js';
-import { decodeImage, PX_PER_TWIP } from './image-decode.js';
+import { PX_PER_TWIP } from './image-decode.js';
 import type { RustInlineBox, RustSession } from './rust-engine.js';
 import type { DecodedLayout } from '@universal-office/write-engine';
-import { collectAnnotations, levelResolver, type Annotations } from './annotations.js';
+import type { Annotations } from './annotations.js';
 import { fillTextLayer, TEXT_LAYER_CSS } from './text-layer.js';
-import { webDocument, webPageHeight, readPagesPerView, VIEW_MODES, type ViewMode } from './views.js';
+import { webPageHeight, readPagesPerView, VIEW_MODES, type ViewMode } from './views.js';
+import { EngineStartError, showEngineError } from './engine-error.js';
 import type { UniversalDocumentViewerPlugin, ViewerInlineClickDetail, ViewerLinkClickDetail } from './plugins.js';
 import {
   DocumentControls, CONTROL_ITEMS, CONTROLS_CSS, PROGRESS_COLOR, labelsFor,
@@ -36,15 +27,13 @@ export interface EngineSource {
   doc?: Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
 }
 
-/** A assinatura de um Compound File (`D0 CF 11 E0 A1 B1 1A E1`): o .doc do motor Rust (o TS pergunta ao `isWordBinary`). */
+/** A assinatura de um Compound File (`D0 CF 11 E0 A1 B1 1A E1`): o .doc (aberto pelo `uo-doc.wasm`). */
 const isCompoundFile = (b: Uint8Array): boolean =>
   b.length >= 8 && [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1].every((v, i) => b[i] === v);
 
-/** Caixa de um link/inline na página (twips): a do motor TS traz a execução (`run`); a do motor Rust, o texto dela (links) ou o que o renderer lê (inlines: `RustInlineBox`). */
+/** Caixa de um link/inline na página (twips): o texto dela (links) ou o que o renderer lê (inlines: `RustInlineBox`). */
 interface Box<T> { page: number; x: number; y: number; w: number; h: number; value: T; run?: { text: string } }
 
-/** Mesmas opções de layout do editor (ENGINE_LAYOUT_OPTS em universal-write.ts). */
-const LAYOUT_OPTS: LayoutOptions = { hyphenationLanguages: ['pt-BR', 'en', 'es'] };
 /** Sem o atributo `fonts`: o pacote de fontes (`@universal-office/font-files`) ao
  *  lado deste no mesmo escopo — `node_modules/@universal-office/font-files/`, ou a
  *  pasta irmã quando o host copia cada pacote para `<base>/<pacote>/`. Sem fontes o
@@ -53,11 +42,6 @@ const LAYOUT_OPTS: LayoutOptions = { hyphenationLanguages: ['pt-BR', 'en', 'es']
 const PACKAGE_FONTS = ((): string | null => {
   try { return new URL('../font-files', import.meta.url).href; } catch { return null; }
 })();
-const hyphenationLangs = (full: FullDocument): string[] =>
-  documentHyphenationLanguages(full).filter((l) => {
-    const x = l.toLowerCase();
-    return LAYOUT_OPTS.hyphenationLanguages!.some((y) => { const z = y.toLowerCase(); return x === z || x.startsWith(`${z}-`); });
-  });
 
 /** Altura máxima (px CSS) de cada faixa de pintura: o canvas tem limite de tamanho
  *  e a folha do Layout da Web pode ter dezenas de milhares de px. */
@@ -169,8 +153,9 @@ interface Tile { div: HTMLDivElement; canvas: HTMLCanvasElement; text: HTMLDivEl
 
 /**
  * <universal-document-viewer> — visualização pura de .docx (e .doc), com a
- * MESMA paginação e pintura do editor e do PDF: o motor @universal-office/docx-layout
- * diagrama, `paintItems` pinta cada página em faixas de canvas (só as visíveis).
+ * MESMA paginação e pintura do editor e do PDF: o motor (Rust, `chunks/uo-write.wasm`)
+ * diagrama e pinta cada página em faixas de canvas (só as visíveis). Sem WebAssembly
+ * o viewer mostra a mensagem do erro e despacha `udv-engine-error`.
  *
  * Modos de exibição (atributo `view`, como no Word): `print` (Layout de
  * Impressão, padrão), `read` (Modo de Leitura: páginas lado a lado, ← →) e
@@ -197,7 +182,7 @@ interface Tile { div: HTMLDivElement; canvas: HTMLCanvasElement; text: HTMLDivEl
  * página), `goToHeading(i)`, `getHeadingIndex()`, `getComments()`,
  * `selectComment(id)`.
  * Eventos: `udv-loaded`, `udv-page`, `udv-view`, `udv-heading` (título atual),
- * `udv-zoom`, `udv-comment`, `udv-error`, `udv-download`, `udv-download-pdf` e `udv-print`
+ * `udv-zoom`, `udv-comment`, `udv-error`, `udv-engine-error`, `udv-download`, `udv-download-pdf` e `udv-print`
  * (canceláveis: o host trata).
  */
 export class UniversalDocumentViewerElement extends HTMLElement {
@@ -216,16 +201,13 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   private readonly controls: DocumentControls;
   /** anúncios para leitores de tela (página, modo, zoom, título) */
   private readonly live = new LiveRegion();
-  private levelOf: (p: Paragraph) => number | undefined = () => undefined;
-  private readonly fonts = new ViewerFonts(FontResolver.shared(), () => this.repaintAll());
+  /** o resolvedor de fontes único dos apps: o motor pede, ele responde (rust-engine.ts) */
+  private readonly resolver = FontResolver.shared();
 
   private fileBytes: Uint8Array | null = null;
-  private full: FullDocument | null = null;
-  private pkg: DocxPackage | null = null;
-  private embedded: ReturnType<typeof readEmbeddedFonts> = [];
   /** layout em exibição (o do modo atual) e o de impressão (PDF/impressão em qualquer modo) */
-  private layout: LayoutResult | DecodedLayout | null = null;
-  private printLayoutCache: LayoutResult | DecodedLayout | null = null;
+  private layout: DecodedLayout | null = null;
+  private printLayoutCache: DecodedLayout | null = null;
   /** engine="rust": a sessão do motor (carregada sob demanda) e o módulo que a define */
   private rust: RustSession | null = null;
   private rustMod: Promise<typeof import('./rust-engine.js')> | null = null;
@@ -237,7 +219,6 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   private painted = new Map<string, string>();
   private texted = new Map<string, string>();
   private thumbPainted = new Map<number, string>();
-  private paraCache = new Map<string, Paragraph | null>();
   private view: ViewMode = 'print';
   private zoomSpec: ZoomSpec = 'page-width';
   private zoomFactor = 1;
@@ -257,7 +238,6 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   private loadSeq = 0;
   private srcUrl: string | null = null;
   private rafId = 0;
-  private bitmaps = new WeakMap<object, ImageBitmap | HTMLCanvasElement | 'loading' | null>();
   private resizeObs: ResizeObserver | null = null;
   private unsubscribeFonts: (() => void) | null = null;
   private unsubscribeLang: (() => void) | null = null;
@@ -345,7 +325,7 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   pluginIds(): string[] { return [...this.plugins.keys()]; }
 
   static get observedAttributes(): string[] {
-    return ['src', 'zoom', 'view', 'noselect', 'nocontrols', ...CONTROL_ITEMS.map((it) => `no${it}`), 'lang', 'theme', 'engine'];
+    return ['src', 'zoom', 'view', 'noselect', 'nocontrols', ...CONTROL_ITEMS.map((it) => `no${it}`), 'lang', 'theme'];
   }
 
   constructor() {
@@ -476,7 +456,7 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     this.colorScheme.connect();
     this.resizeObs ??= new ResizeObserver(() => this.onResize());
     this.resizeObs.observe(this.wrap);
-    this.unsubscribeFonts ??= this.fonts.resolver.onChange(() => this.queueRelayout());
+    this.unsubscribeFonts ??= this.resolver.onChange(() => this.queueRelayout());
     this.unsubscribeLang ??= onBrowserLangChange(() => this.configureControls());
     document.addEventListener('fullscreenchange', this.onFullscreenChange);
     this.readZoomAttr();
@@ -486,8 +466,8 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     const src = this.getAttribute('src');
     if (src && src !== this.srcUrl) void this.loadSrc(src);
     else if (!this.layout) this.msg.textContent = '';
-    // engine="rust": a desconexão liberou os handles do módulo; reabre do arquivo guardado
-    if (this.engine() === 'rust' && this.fileBytes && !this.rust) this.reload();
+    // a desconexão liberou os handles do módulo; reabre do arquivo guardado
+    if (this.fileBytes && !this.rust) this.reload();
   }
 
   disconnectedCallback(): void {
@@ -513,7 +493,6 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     if (name === 'src') { if (newV && newV !== oldV && newV !== this.srcUrl) void this.loadSrc(newV); }
     else if (name === 'zoom') { this.readZoomAttr(); this.applyZoom(); }
     else if (name === 'view') this.readViewAttr();
-    else if (name === 'engine') this.switchEngine(oldV, newV);
     else if (name === 'noselect') {
       this.wrap.classList.toggle('udv-noselect', newV !== null);
       this.texted.clear();
@@ -598,21 +577,16 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     }
   }
 
-  /** Carrega um .docx (ou .doc). Arquivo inválido LANÇA e o documento atual fica. */
+  /**
+   * Carrega um .docx (ou .doc). Arquivo inválido LANÇA e o documento atual fica. Sem WebAssembly (ou sem o módulo do motor)
+   * LANÇA um `EngineStartError`, mostra a mensagem no lugar das páginas e despacha `udv-engine-error`.
+   */
   async loadDocx(bytes: Uint8Array): Promise<void> {
-    if (this.engine() === 'rust') return this.loadDocxRust(bytes);
-    this.rust?.dispose();
-    this.rust = null;
-    const docx = isWordBinary(bytes) ? convertDocToDocx(bytes) : bytes;
-    const pkg = DocxPackage.load(docx);
-    const full = readFullDocument(pkg);
+    const rs = await this.session();
+    if (!(await rs.open(bytes)) || this.rust !== rs) return;
     const seq = ++this.loadSeq;
     this.srcUrl = this.getAttribute('src');
     this.fileBytes = bytes;
-    this.pkg = pkg;
-    this.full = full;
-    this.embedded = [];
-    try { this.embedded = readEmbeddedFonts(pkg); } catch { /* fontes embutidas ilegíveis */ }
     this.printLayoutCache = null;
     this.layout = null;
     this.index = 0;
@@ -623,20 +597,31 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     this.dispatchEvent(new CustomEvent('udv-loaded', { detail: { pages: this.getPageCount() } }));
   }
 
-  /** `rust` só quando o atributo `engine` diz `rust`; qualquer outro valor é o motor TS. */
-  private engine(): 'ts' | 'rust' {
-    return (this.getAttribute('engine') ?? '').trim().toLowerCase() === 'rust' ? 'rust' : 'ts';
+  /** A sessão do motor deste elemento (o módulo carregado na 1ª vez); a falha vira a mensagem e `udv-engine-error`. */
+  private async session(): Promise<RustSession> {
+    if (this.rust) return this.rust;
+    let mod: typeof import('./rust-engine.js');
+    try {
+      if (typeof WebAssembly === 'undefined' && UniversalDocumentViewerElement.engineSource?.js === undefined) {
+        throw new EngineStartError('no-webassembly', '<universal-document-viewer>: this browser has no WebAssembly (the document engine needs it)');
+      }
+      mod = await (this.rustMod ??= import('./rust-engine.js'));
+    } catch (error) {
+      this.rustMod = null;
+      const e = error instanceof EngineStartError ? error : new EngineStartError('load', `<universal-document-viewer>: the document engine could not be loaded: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+      this.msg.textContent = '';
+      showEngineError(this.scroller, uiLang(this), e.reason);
+      this.dispatchEvent(new CustomEvent('udv-engine-error', { detail: { reason: e.reason, error: e } }));
+      throw e;
+    }
+    return (this.rust ??= new mod.RustSession(this.rustHost()));
   }
 
-  private isRust(l: unknown): l is DecodedLayout {
-    return !!l && typeof l === 'object' && (l as { engine?: unknown }).engine === 'rust';
-  }
+  private hasDocument(): boolean { return !!this.rust?.hasDocument; }
 
-  private hasDocument(): boolean { return !!this.full || !!this.rust?.hasDocument; }
-
-  /** Libera o layout se for do motor Rust (o do motor TS é só memória do JS). */
-  private releaseLayout(l: LayoutResult | DecodedLayout | null): void {
-    if (l && this.isRust(l)) this.rust?.release(l);
+  /** Libera os handles do layout no motor. */
+  private releaseLayout(l: DecodedLayout | null): void {
+    if (l) this.rust?.release(l);
   }
 
   private reload(): void {
@@ -646,45 +631,19 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     });
   }
 
-  private switchEngine(oldV: string | null, newV: string | null): void {
-    const was = (oldV ?? '').trim().toLowerCase() === 'rust', now = (newV ?? '').trim().toLowerCase() === 'rust';
-    if (was === now) return;
-    if (!now) { this.rust?.dispose(); this.rust = null; }
-    this.reload();
-  }
 
   private rustHost(): import('./rust-engine.js').RustHost {
     return {
       fontsBase: () => this.getAttribute('fonts') ?? PACKAGE_FONTS,
-      resolver: this.fonts.resolver,
+      resolver: this.resolver,
       repaint: () => this.repaintAll(),
       source: () => UniversalDocumentViewerElement.engineSource,
       docSource: () => UniversalDocumentViewerElement.engineSource?.doc,
     };
   }
 
-  /** engine="rust": os mesmos passos de `loadDocx`; o arquivo inválido LANÇA (e o documento atual fica) antes de mudar o estado. */
-  private async loadDocxRust(bytes: Uint8Array): Promise<void> {
-    const mod = await (this.rustMod ??= import('./rust-engine.js'));
-    const rs = (this.rust ??= new mod.RustSession(this.rustHost()));
-    if (!(await rs.open(bytes)) || this.rust !== rs) return;
-    const seq = ++this.loadSeq;
-    this.srcUrl = this.getAttribute('src');
-    this.fileBytes = bytes;
-    this.pkg = null;
-    this.full = null;
-    this.embedded = [];
-    this.printLayoutCache = null;
-    this.layout = null;
-    this.index = 0;
-    this.readFirst = 0;
-    this.scroller.scrollTop = 0;
-    await this.relayout(seq);
-    if (seq !== this.loadSeq) return;
-    this.dispatchEvent(new CustomEvent('udv-loaded', { detail: { pages: this.getPageCount() } }));
-  }
 
-  /** engine="rust": diagrama pelo motor e repete enquanto ele pede fontes que chegam. */
+  /** Diagrama pelo motor e repete enquanto ele pede fontes que chegam. */
   private async relayoutRust(rs: RustSession, seq: number): Promise<void> {
     if (!rs.hasDocument) return;
     const web = this.view === 'web';
@@ -702,12 +661,6 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     });
   }
 
-  /** O documento que o motor diagrama no modo atual. */
-  private docForView(): FullDocument {
-    if (this.view !== 'web') return this.full!;
-    this.webWidthTw = this.webTargetTw();
-    return webDocument(this.full!, this.webWidthTw);
-  }
 
   /** Layout da Web: a largura do texto acompanha a do viewer (no zoom atual). */
   private webTargetTw(): number {
@@ -718,22 +671,6 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   /** Diagrama o documento atual; repete enquanto o motor pede fontes que chegam. */
   private async relayout(seq = this.loadSeq): Promise<void> {
     if (this.rust) return this.relayoutRust(this.rust, seq);
-    const full = this.full;
-    if (!full) return;
-    await this.fonts.loadAssets(this.getAttribute('fonts') ?? PACKAGE_FONTS);
-    try { await loadHyphenation(hyphenationLangs(full)); } catch { /* sem padrões: sem hifenização */ }
-    for (let pass = 0; pass < 4; pass++) {
-      if (seq !== this.loadSeq || this.full !== full) return;
-      const res = layoutDocument(this.docForView(), this.provider(), LAYOUT_OPTS);
-      if (this.view !== 'web') this.printLayoutCache = res;
-      this.setLayout(res);
-      if (!(await this.fonts.loadMissing())) break;
-      this.printLayoutCache = null; // chegaram fontes: o de impressão também muda
-    }
-  }
-
-  private provider(): ReturnType<typeof withEmbeddedFonts> {
-    return withEmbeddedFonts(this.fonts.provider(), this.embedded, (b) => new SfntFont(b));
   }
 
   private queueRelayout(delay = 50): void {
@@ -742,18 +679,13 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   }
 
   /** Layout de impressão (PDF/impressão em qualquer modo de exibição). */
-  private printLayout(): LayoutResult | DecodedLayout | null {
-    if (this.rust) {
-      if (!this.rust.hasDocument) return null;
-      if (this.view !== 'web' && this.layout) return this.layout;
-      return (this.printLayoutCache ??= this.rust.layoutSync());
-    }
-    if (!this.full) return null;
+  private printLayout(): DecodedLayout | null {
+    if (!this.rust?.hasDocument) return null;
     if (this.view !== 'web' && this.layout) return this.layout;
-    return (this.printLayoutCache ??= layoutDocument(this.full, this.provider(), LAYOUT_OPTS));
+    return (this.printLayoutCache ??= this.rust.layoutSync());
   }
 
-  private setLayout(res: LayoutResult | DecodedLayout): void {
+  private setLayout(res: DecodedLayout): void {
     const keepFrac = this.layout && this.view !== 'read' ? this.scrollFraction() : 0;
     const old = this.layout;
     this.layout = res;
@@ -762,7 +694,6 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     this.painted.clear();
     this.texted.clear();
     this.thumbPainted.clear();
-    this.paraCache.clear();
     this.msg.textContent = '';
     const n = res.pages.length;
     while (this.pageEls.length > n) { this.pageEls.pop()!.remove(); this.tiles.pop(); }
@@ -775,25 +706,13 @@ export class UniversalDocumentViewerElement extends HTMLElement {
       this.tiles.push([]);
     }
     this.headingIndex = -2; // anuncia de novo o título atual no documento novo
-    if (this.isRust(res)) {
-      // motor Rust: comentários, títulos, caixas de link e de inlines de plugin (wave B, W2: com o valor do inline) vêm do layout
-      this.notes = res.annotations();
-      this.inlineBoxes = this.rust ? this.rust.inlineBoxes(res) : res.pages.map(() => []);
-      this.linkBoxes = res.pages.map(() => []);
-      // the run of each box carries its text (wave B, W2: `udv-link-click` gives the run text, as the TS; SW-6 closed)
-      const texts = res.linkTexts();
-      res.runBoxes('links').forEach((b, k) => { this.linkBoxes[b.page]?.push({ ...b, run: { text: texts[k] ?? '' } }); });
-      this.levelOf = () => undefined;
-    } else {
-      this.notes = this.full ? collectAnnotations(this.full, res) : { comments: [], headings: [] };
-      this.inlineBoxes = res.pages.map(() => []);
-      this.linkBoxes = res.pages.map(() => []);
-      if (this.full) {
-        for (const b of runBoxes(this.full, res, (r) => r.custom)) this.inlineBoxes[b.page]!.push(b);
-        for (const b of runBoxes(this.full, res, (r) => (r.custom ? undefined : r.props.link))) this.linkBoxes[b.page]!.push(b);
-      }
-      this.levelOf = this.full ? levelResolver(this.full) : () => undefined;
-    }
+    // comentários, títulos, caixas de link e de inlines de plugin (wave B, W2: com o valor do inline) vêm do layout
+    this.notes = res.annotations();
+    this.inlineBoxes = this.rust ? this.rust.inlineBoxes(res) : res.pages.map(() => []);
+    this.linkBoxes = res.pages.map(() => []);
+    // the run of each box carries its text (wave B, W2: `udv-link-click` gives the run text; SW-6 closed)
+    const texts = res.linkTexts();
+    res.runBoxes('links').forEach((b, k) => { this.linkBoxes[b.page]?.push({ ...b, run: { text: texts[k] ?? '' } }); });
     this.nameRegion();
     if (this.activeComment !== null && !this.notes.comments.some((c) => c.id === this.activeComment)) this.activeComment = null;
     this.buildThumbs();
@@ -971,22 +890,6 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     this.schedule();
   }
 
-  private paintEnv(): EnginePaintEnv {
-    return {
-      fontOf: (face) => this.fonts.cssOf(face),
-      image: (img) => this.bitmapFor(img),
-      color: (hex) => `#${hex}`,
-    };
-  }
-
-  private para = (ref: string): Paragraph | null => {
-    let p = this.paraCache.get(ref);
-    if (p === undefined) {
-      p = this.full && /^b\d/.test(ref) ? paragraphAtPath(this.full.blocks, ref.split('/')) : null;
-      this.paraCache.set(ref, p);
-    }
-    return p;
-  };
 
   private update(): void {
     const res = this.layout;
@@ -1066,28 +969,16 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     ctx.fillRect(0, 0, w, h);
     ctx.setTransform(sc, 0, 0, sc, 0, -topTw * sc);
     // Cor da Página: na tela só com w:displayBackgroundShape; efeitos em ladrilhos de px de tela
-    if (this.isRust(lay)) {
-      const rs = this.rust;
-      if (rs) {
-        const env = rs.paintEnv(lay);
-        try { lay.paintBackground(ctx, i, env, { devicePxTw: (window.devicePixelRatio || 1) / sc, screen: true, paper: '#ffffff' }); } catch { /* fundo que não pinta: a página fica branca */ }
-        try { lay.paintItems(ctx, i, env); } catch { /* item que o pintor não conhece: o resto fica */ }
-        // inlines de plugin (wave B, W2): o renderer desenha por cima do texto de reserva, como no motor TS
-        const inlines = this.inlineBoxes[i];
-        if (inlines?.length && this.inlineRenderers.size) {
-          const renderers = new Map([...this.inlineRenderers].map(([type, e]) => [type, e.renderer]));
-          rs.paintInlines(ctx, lay, inlines as RustInlineBox[], renderers);
-        }
-      }
-    } else {
-      const p = lay.pages[i]!;
-      try { paintPageBackground(ctx, p, this.paintEnv(), { devicePxTw: (window.devicePixelRatio || 1) / sc, screen: true, paper: '#ffffff' }); } catch { /* fundo que não pinta: a página fica branca */ }
-      try { paintItems(ctx, p.items, this.paintEnv()); } catch { /* item que o pintor não conhece: o resto fica */ }
-      // inlines de plugin: o renderer desenha por cima do texto de reserva (como no editor)
+    const rs = this.rust;
+    if (rs) {
+      const env = rs.paintEnv(lay);
+      try { lay.paintBackground(ctx, i, env, { devicePxTw: (window.devicePixelRatio || 1) / sc, screen: true, paper: '#ffffff' }); } catch { /* fundo que não pinta: a página fica branca */ }
+      try { lay.paintItems(ctx, i, env); } catch { /* item que o pintor não conhece: o resto fica */ }
+      // inlines de plugin (wave B, W2): o renderer desenha por cima do texto de reserva
       const inlines = this.inlineBoxes[i];
       if (inlines?.length && this.inlineRenderers.size) {
         const renderers = new Map([...this.inlineRenderers].map(([type, e]) => [type, e.renderer]));
-        paintCustomInlines(ctx, p, inlines as RunBox<CustomInline>[], renderers, this.paintEnv());
+        rs.paintInlines(ctx, lay, inlines as RustInlineBox[], renderers);
       }
     }
     // trechos comentados (só com o painel de comentários aberto — a página impressa não os tem)
@@ -1104,29 +995,12 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     const lay = this.layout!;
     const k = this.pxPerTw(i);
     const top = t.top / k, bottom = (t.top + t.h) / k;
-    if (this.isRust(lay)) {
-      const rs = this.rust;
-      if (!rs) return;
-      const tx = rs.textOf(lay, i);
-      fillTextLayer(t.text, tx.lines.filter((l) => l.y >= top && l.y < bottom), tx.para, (para) => para.level, k, top, detailed);
-      return;
-    }
-    fillTextLayer(t.text, lay.pages[i]!.lines.filter((l) => l.y >= top && l.y < bottom), this.para, this.levelOf, k, top, detailed);
+    const rs = this.rust;
+    if (!rs) return;
+    const tx = rs.textOf(lay, i);
+    fillTextLayer(t.text, tx.lines.filter((l) => l.y >= top && l.y < bottom), tx.para, (para) => para.level, k, top, detailed);
   }
 
-  /** Imagem decodificada (o vetor SVG, como o Word, quando houver). */
-  private bitmapFor(img: InlineImage): CanvasImageSource | null {
-    const c = this.bitmaps.get(img);
-    if (c === 'loading' || c === null) return null;
-    if (c) return c;
-    this.bitmaps.set(img, 'loading');
-    const done = (b: ImageBitmap | HTMLCanvasElement | null): void => { this.bitmaps.set(img, b); if (b) this.repaintAll(); };
-    decodeImage({
-      data: img.data, ext: img.ext, svg: (img as { svg?: Uint8Array }).svg,
-      widthTwips: (img as { widthTwips?: number }).widthTwips, heightTwips: (img as { heightTwips?: number }).heightTwips,
-    }, done);
-    return null;
-  }
 
   // ───────────────────────── miniaturas ─────────────────────────
 
@@ -1397,8 +1271,7 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     const link = UniversalDocumentViewerElement.hit(this.linkBoxes[pt.page], pt.x, pt.y);
     if (!link) return false;
     const target = link.value;
-    const cur = this.layout;
-    const text = link.run ? link.run.text : this.rust && this.isRust(cur) ? this.rust.boxText(cur, link) : '';
+    const text = link.run?.text ?? '';
     const detail: ViewerLinkClickDetail = target.startsWith('#')
       ? { anchor: target.slice(1), text, page: pt.page }
       : { address: target, text, page: pt.page };
@@ -1412,22 +1285,13 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   /** Vai ao indicador (âncora de link interno). */
   goToBookmark(name: string): boolean {
     const cur = this.layout;
-    if (cur && this.isRust(cur)) {
-      // motor Rust (wave B, W2): o bloco do indicador e a linha do layout vêm do motor
-      const b = this.rust?.bookmarkBlock(name) ?? null;
-      const at = b === null ? null : cur.blockLine(b);
-      if (!at) return false;
-      this.reveal(at.page, at.y, 24);
-      return true;
-    }
-    const block = this.full?.bookmarks.get(name);
-    const layout = this.layout;
-    if (block === undefined || !layout || this.isRust(layout)) return false;
-    for (let pi = 0; pi < layout.pages.length; pi++) {
-      const line = layout.pages[pi]!.lines.find((l) => l.ref === `b${block}` || l.ref.startsWith(`b${block}/`));
-      if (line) { this.reveal(pi, line.y, 24); return true; }
-    }
-    return false;
+    if (!cur) return false;
+    // o bloco do indicador e a linha do layout vêm do motor (wave B, W2)
+    const b = this.rust?.bookmarkBlock(name) ?? null;
+    const at = b === null ? null : cur.blockLine(b);
+    if (!at) return false;
+    this.reveal(at.page, at.y, 24);
+    return true;
   }
 
   private onPageClick = (e: MouseEvent): void => {
@@ -1447,14 +1311,12 @@ export class UniversalDocumentViewerElement extends HTMLElement {
 
   /** Links do corpo (externos e indicadores), na ordem do documento. */
   getLinks(): DocumentLink[] {
-    if (this.full) return documentLinks(this.full.blocks);
-    return this.rust?.links() ?? []; // motor Rust (wave B, W2)
+    return this.rust?.links() ?? [];
   }
 
   /** Inlines de plugin do corpo (todos ou de um tipo), na ordem do documento. */
   getCustomInlines(type?: string): CustomInline[] {
-    if (this.full) return documentCustomInlines(this.full.blocks, type);
-    return this.rust?.customInlines(type) ?? []; // motor Rust (wave B, W2)
+    return this.rust?.customInlines(type) ?? [];
   }
 
   /** Repinta as páginas (o estado que os renderers de inline consultam mudou). */
@@ -1501,9 +1363,8 @@ export class UniversalDocumentViewerElement extends HTMLElement {
   /** PDF do layout de IMPRESSÃO (o pintor de referência do motor), em qualquer modo de exibição. */
   exportPdf(): Uint8Array {
     const lay = this.printLayout();
-    if (lay && this.isRust(lay)) return lay.pdf();
-    if (!lay || !this.full) throw new Error('document not loaded');
-    return renderPdf(lay, { navigation: pdfNavigation(this.full, lay) });
+    if (!lay) throw new Error('document not loaded');
+    return lay.pdf();
   }
 
   /** Imprime pelo PDF do motor (não pelo que está na tela): `udv-print` cancelável. */
@@ -1540,9 +1401,9 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  /** O arquivo é um .doc? O motor TS pergunta ao `isWordBinary`; o Rust (que já o abriu pelo `uo-doc.wasm`), à assinatura. */
+  /** O arquivo é um .doc? (a assinatura do Compound File: o motor o abriu pelo `uo-doc.wasm`) */
   private isLegacy(bytes: Uint8Array): boolean {
-    return this.rust ? isCompoundFile(bytes) : isWordBinary(bytes);
+    return isCompoundFile(bytes);
   }
 
   /** Baixa o arquivo ORIGINAL (.docx/.doc): `udv-download` cancelável. */

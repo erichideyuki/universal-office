@@ -7817,6 +7817,170 @@ this repository's element without the attribute (`mk('repo')`).
 4. The viewer harness's serve mode (real Safari) keeps this repository's TS element as its TS side.
 5. `insertImage` still measures the picture's natural size in the browser (B8 decision 9; not a TS engine use).
 
+Items 1–4 are closed by "Slides Rust-only (as built)" below; 5 stays (a browser measure, not an engine use).
+
+## Slides Rust-only (as built) (2026-11-26, Opus 5.5 — wave C1, Step 2 for Slides)
+
+Rust-only plan Step 2 for `<universal-slides-viewer>` and `<universal-slides>` (`core/docs/rust-only-plan.md`): the `engine` attribute,
+every TS-model branch, the TS painters and state machines, the static imports of the engine packages and the editor's TS-only files
+are gone. The elements have one engine, the Rust module; nothing in either product bundles a module of `slides-core`, `shared/charts`,
+`shared/drawingml`, the engine parts of `shared/fonts`, `converter/` or `write/packages/docx-*` (checked by esbuild's metafile in
+`tools/build-pkg.mjs`). `slides-core` itself is not deleted here (wave C2).
+
+### What was removed
+
+| Where | Removed | Lines |
+|---|---|---|
+| `viewer/src/universal-slides-viewer.ts` | `engine` attribute and `engineAttr`/`rustMode`/`getEngine`, the TS model (`pkg`, `pres`, `slides`, `readAllSlides`, `ensureTsModel`, `dropTsModel`, `rereadDeck`, `rereadSlide`, `slidePartPath`), the TS painter (`paintSlideTo`, `readyImages`, `warmImage`, `picDisplaySize`, `chartCache`), the TS show/playback (`SlideShow`, `buildPlaybackTimeline`, `playbackStateAt`, `shapeAnimHooks`, the mirrored show/timeline, `paintStageRust` for a TS slide), slides-core's `paintTransition`, `readEmbeddedFonts`/`collectDeckTypefaces`/`readSlideNotes`, the TS link loop, `tsModelLoads`, `us-engine` | 1,941 → 1,583 |
+| `viewer/src/media-player.ts`, `a11y.ts` | the TS-model entry points (`element(shape)`, `warmGifs(slide)`, `frame(shape, …)`, `isPlaying(shape, …)`, `mediaStateAt`; `a11yShapesOf`) | −80 |
+| `slides/src/universal-slides.ts` | the TS editing path (`edit()`, `EditHistory`, every `deck.*` call, `slidePath`, the engine switch that moved the package between engines, `planFontEmbedding`/`writePptxEmbedding`/`readPptxEmbedding`, `deckFontUsage`) | 1,905 → 1,782 (with the journal recovery added) |
+| `slides/src/` | `deck-edit.ts` (1,304), `xml-edit.ts` (192), `history.ts` (86), `blank-deck.ts` (231), `deck-edit.test.ts` (482) — `git rm` | −2,295 |
+| `slides/src/chrome-app.ts` | the TS converter exports (`pptxToPdf/Html/Markdown`, its font list) | −25 |
+
+New: `slides/src/edit-types.ts` (the public editing types and the `TRANSITION_TYPES`/`INSERTABLE_SHAPES` lists, moved from
+`deck-edit.ts`; `ShapeClip.source` is now `object`), `slides/src/edit-journal.ts` (+ its vitest), `slides/demo/build.mjs`, and the
+export `uo_slides_editor_session_id` (`src/slides_edit.rs`; JS `SlidesEditor.sessionId()`, `SlidesEditSession.id`).
+
+### The elements now
+
+- **Module readiness** (the only path): the module loads when the element connects (`preloadRust`; the editor's is its own module) and
+  `src` waits for it. With the module ready, `loadPptx` (and the editor's `openPresentation`/`newPresentation`) open synchronously and
+  an invalid file throws; before that, or for a `.ppt`, the open completes later (`rustReady()`, `us-loaded`, a refusal is
+  `us-engine-error`). The engine code is cached PER PAGE now (`UniversalSlidesViewerElement.rustMod`, `UniversalSlidesElement.rxMod`,
+  static): a second element of the page opens synchronously as soon as any element loaded the module (before: per element).
+- **No WebAssembly** (`typeof WebAssembly.instantiate !== 'function'`): on connect and on every open the element shows a box
+  (`role="alert"`, `part="error"`, the `TEXT` table en/pt/es through `pickLabels`, relabelled on `lang` changes) and fires
+  `us-engine-error` with `reason: 'no-webassembly'`; a module that cannot be fetched/compiled is `reason: 'load'` with the same box.
+- **Exceptions vs traps** (viewer): an exception of an engine call with the document still alive is a bug of that call, not a trap —
+  `us-engine-error` with `fatal: false`, once per deck, and the deck goes on (before, any paint exception dropped the Rust document).
+  A stopped module (status 11, or the document freed with the instance) is the trap path.
+- **Viewer after a trap**: the show/playback stops (outside the paint that met it), `us-engine-error`, the file reopens in a fresh
+  instance by itself (once per deck), then `us-engine-recovered`. A session adopted from the editor goes to the editor's recovery
+  (`rustStopped` hook).
+- **Exports**: File › Download PDF/HTML/Markdown only through `uo-slides-export.wasm` (`rust-export.ts`, `pdfFonts()` exported for the
+  bar's "no open fonts" message); `.ppt` only through `uo-slides-ppt.wasm`.
+- **Links**: the `http`/`https`/`mailto` rule (and `link-schemes="any"`) is the only rule.
+
+### Trap recovery of the editor (the design)
+
+A trap kills every handle of the page's one instance — the editing session, its package and undo history included. There is no other
+engine to fall back to, so the element keeps what rebuilds the session (`edit-journal.ts`):
+
+- the **base**: the bytes the session was opened from (the file, the blank deck), the **seed** given to the session's RNG and the
+  **text language**;
+- the **journal**: every call that changed the session's state since, recorded AFTER it completed: editing commands whose outcome
+  was `ok` (an `err` outcome leaves the package as it was), `undo`/`redo`, the UI state each command records in its undo step
+  (`setUi`; consecutive ones folded), `markClean`, `setFontEmbedding`. A paste records whether its clip came from this presentation
+  (`same`).
+
+The session is deterministic (no clock, no imports; copy ids from the seed), so replaying the journal on the base in a fresh session
+gives the same package, the same undo/redo stack (labels and UI states), the same dirty flag. The call that met the dead module never
+completed and is not in the journal: the state is the one BEFORE the failing operation, which is dropped (an edit method returns as
+if there were no presentation; `savePptx` rejects while recovering).
+
+Flow (`rxStopped`): detected by any call (`rxLive`, `rxCall` wrapping every session call, the slide reads) or by the viewer's paint
+(the `rustStopped` hook) → the session and its document are dropped, the stage stops, `us-engine-error` with `recovering: true` →
+`loadSlidesModule` instantiates a fresh module, the base reopens, seed and language are set, the journal replays → `installRx` with
+the journal (quiet: no `us-loaded`, the slide and the selection from the replayed state, the font option kept) →
+`us-engine-recovered` `{ replayed, dropped }`; `rustReady()` resolves then. A replay call that fails keeps the calls before it and
+tries again on a fresh instance (3 attempts); a base that cannot open at all ends with `us-engine-error` `recovering: false` (the
+presentation is gone, as before).
+
+- **Clip identity**: a clip copied before the trap belongs to the same presentation. The element keeps the sessions recoveries
+  replaced (`pastSessions`); `clipToWire(clip, s, same)` gives a clip of this presentation the CURRENT session's id
+  (`uo_slides_editor_session_id`) and any other clip id 0, and the journal's replay rewrites a recorded paste the same way (ids count
+  from 1 per instance, so the old id is meaningless after a trap).
+- **Bounded**: past 64 MiB of recorded payload (inserted pictures and pasted clips keep their bytes) or 4,096 calls the journal folds
+  into a checkpoint — the base becomes `save()` of the session, the dirty flag is kept (`baseDirty`, cleared by a later
+  `markClean`). A recovery past a checkpoint restores the package and the dirty flag, and the undo history from the checkpoint on.
+
+### The animation gap (`b1a/0039`, `b1a/0049`): found and fixed
+
+The 15/7,221 frames reproduced with only one engine per element (`--mode anim`, `UO_SS_DECKS=100`: 0039 ×7, 0049 ×8, twice). Steps:
+
+1. The differing frames are text laid out differently (0039: the line holding Arabic text wraps at another word; 0049: a transition's
+   destination) — not the engine's geometry: at the first differing frame the Rust element told that its fonts changed and painted
+   again gives the SAME pixels (its measurements are current), so the two sides used different fonts, not stale widths.
+2. With every element measuring again and settling after the loads (`UO_SS_ANIM_REMEASURE=1`, harness control): 7,221/7,221.
+3. Cause: `fontsReady()` (the harness's settle, and the contract hosts use before a capture) waited for the embedded fonts and
+   `document.fonts.ready` but NOT for the resolution of the families the deck names (`ensureFamilies` ran fire-and-forget). Until a
+   resolver answers, `fontStackFor` returns the interim stack (the family, PowerPoint's missing-font fallbacks, Liberation Sans)
+   and the variant faces are not requested. On the A/B page each bundle has its own `FontResolver` singleton (they share only
+   `document.fonts`), so the frozen element's resolver and this repository's finish at different moments; which deck meets that
+   window depends on the deck order and the page's state — hence "only in the full run", and equal against the in-repo TS of the
+   same bundle (one resolver for both elements).
+4. Fix (product): `fontsReady()` also awaits the deck's family resolution (`deckFontsTask`). With it: 7,221/7,221 in two full anim runs
+   (with and without the debug readout) and in the final `--mode all` below. A `document.fonts` watch (remeasure when the set changes)
+   was tried first and dropped: it did not explain the frames (step 1) and cost a walk of the set per paint.
+
+The same race explains the slide-parity flakes of earlier runs (`b1a/0031` in the wave-A record; 0031/0043/0091 and 0007/0067/0091
+in the two runs of this step before the fix): the final run is below.
+
+### Harnesses (TS side = the FROZEN elements of `ts-ref-092`, always; Chromium headless; tolerance 0)
+
+The harnesses build this repository's elements (Rust only; the page gives them a `getEngine()` that says "rust" while a deck is open)
+and the frozen ones (`support/slides-frozen.mjs`; also in serve mode now, `UO_SS_TS`/`UO_SE_TS=repo` refused, the serve `?v8math`
+bundle has a lowered frozen twin). Both bundle checks run in every mode: 0 TS engine modules (`engineInputs`: the build-pkg list by
+the metafile) and no engine code in the entry's static closure. The editor page reads packages with the FROZEN `PptxPackage`
+(this repository's slides-core is no longer in the page bundle).
+
+| Check | Result |
+|---|---|
+| Editor `slides_edit_switch.mjs --mode all` (60 decks × 40 steps, count build) | phase 0: no-WebAssembly page → error box (es), `us-engine-error` `no-webassembly` ×4 (connect, load, new, insert), 0 engine requests; parity: package **2,460/2,460**, state 2,460/2,460, slide pixels 2,460/2,460, main canvas 2,460/2,460, saves **360/360**, read model **2,780/2,780**, TS model 0 (twice: before and after the `fontsReady` fix); memory: 300 edit/undo cycles live bytes spread 0 / 498 B after warm-up (two runs), wasm buffer flat, 0 sessions/handles after the release; faults: DOM move keeps session + history, `engine` attribute ignored, **recovery past a checkpoint** (limits 5 calls: package and dirty equal, `recovered:4:0`), next load on a fresh module, **trap recovery in 6 parity scripts** (24 steps, trap at step 12, the failing edit is `addSlide` on the Rust element only): 6/6 recovered with package and UI state (undo/redo flags, dirty) equal, and the parity of the 12 steps after it (undo/redo across the trap included) 6/6 decks equal to the frozen editor |
+| Editor `--mode guard` | 20 decks × 24 steps with the bars mounted, + newPresentation, find/replace, both previews, the save with fonts, both elements this repository's: **0 engine modules, 0 shims, 0 engine exports used**, 0 errors |
+| Viewer `slides_switch.mjs --mode all` (`UO_SS_DECKS=100`, count build) | phase 0: no-WebAssembly page → error box (en/pt relabelled on `lang`), `us-engine-error` `no-webassembly`, 0 engine requests; parity **1,040/1,040** slides (253 decks, 48 slides with charts), main canvas 698/698, thumbnails/notes 0 different, a11y 1,040/1,040, link hit-tests **998,400 points 0 different**; anim **7,221/7,221** (181 decks, 7,246 stage paints), media 89 frames 0 different; anim memory spread 0; memory 200 changes + exports spread 1,064 B, 0 handles; faults: corrupt decks throw alike, trap → `us-engine-error`, reopened by itself, `us-engine-recovered` ×1, painted; links: http/https/mailto only; opencost (12 decks): JS heap TS 31.10 MB vs Rust 13.73 MB + module 12.40 MB, `loadPptx` 848 → 553 ms |
+| Viewer `--mode guard` | 59 decks, 320 slides, 449 animated frames, both elements this repository's: **0 engine modules, 0 shims in the bundle, 0 engine exports used** |
+| Node | `slides_api` 9/9, `slides_edit_api` 6/6 (M2 live-bytes spread 4, M4 10,000 editors), `slides_edit_reads` 273 decks + 273 edited, 0 differences, `slides_export` 6/6 (MD/HTML 4,188/4,188, PDF 104/104) |
+| vitest (`slides_switch_vitest.mjs`, the editor's wasm via `UO_SLIDES_EDITOR_WASM`) | editor **32/32** (chrome 24, i18n-es 2, edit-journal 6; was 54 with the 28 deleted TS-path unit tests of deck-edit/xml-edit/history/blank-deck), viewer 1/1 |
+| tsc | `slides_switch_tsc.mjs` (no engine package mapped) exit 0 for both; the core's strict tsc line over the slides engine JS exit 0 |
+| Native | `slides_edit_native` (`UO_EDIT_ALL=1`) 6/6 incl. the new `session_id_is_the_identity_of_the_clips`; `cargo test -p uo-pptx --all-features` and `cargo test -p uo-ffi`: 43 binaries, all ok (no digest re-blessed); clippy `-D warnings --no-deps` uo-wasm wasm32 `slides`, `slides-edit`, `slides-ppt`, `slides-export`, `slides,slides-edit,count` and native lib + `slides_edit_native`: clean; float-casts (uo-wasm, uo-pptx), grep-bans, rustfmt: clean |
+| build-pkg (`rustOnly`) | `slides-viewer` 0 engine modules (26 inputs), `slides` 0 (71 inputs); `index.d.ts` of both build |
+| Demos | both build into a temporary folder with the engine modules copied (0 engine sources in the bundles) |
+
+### Bundles (`tools/build-pkg.mjs`, UO_TOOLS_ROOT = a checkout with node_modules; gzip = Node zlib level 9)
+
+`assertNoEngineModules(id, metafile, pkgDir, modules)` (exported, generic, shared with the Write and Sheet steps: PRODUCTS entries with
+`rustOnly: true` call it with `ENGINE_MODULES` + their own `engineModules`; the Slides products use the base list): every input with bytes
+in any output, against `ENGINE_MODULES` (`slides-core`,
+`shared/charts`, `shared/drawingml`, `shared/fonts/src/{subset,eot,ooxml}.ts`, `converter/`, `write/packages/docx-core`,
+`write/packages/docx-layout`). Both products: **0 engine modules** (slides-viewer 26 inputs, slides 71). `writeTypes` takes the
+PRODUCTS field `ambient` (the slides product reaches the viewer's `slides-engine.d.ts`): its `index.d.ts` builds now (it failed before
+this step, TS2307).
+
+| Product JS (index.js + chunks) | Before (HEAD) raw / gzip | After raw / gzip |
+|---|---|---|
+| `slides-viewer` | 1,496,607 / 493,411 (index.js 887,166) | **191,934 / 64,179** (index.js 73,017; rust-engine chunk 118,917) |
+| `slides` | 2,199,896 / 710,649 | **693,580 / 211,560** (index.js 103,449) |
+
+| Module (`--profile wasm`, no `count`) | Raw / gzip |
+|---|---|
+| `uo-slides.wasm` | 2,995,885 / 1,080,219 (unchanged) |
+| `uo-slides-editor.wasm` | 3,515,634 / 1,261,139 (+59 / +68 B: `uo_slides_editor_session_id`) |
+| `uo-slides-export.wasm` | 3,720,264 / 1,342,897 (unchanged) |
+| `uo-slides-ppt.wasm` | 889,587 / 334,028 (unchanged) |
+
+Demos: `slides/packages/viewer/demo/build.mjs` and the new `slides/packages/slides/demo/build.mjs` (`npm run build:demo`) alias the
+engine JS, take esbuild from `UO_TOOLS_ROOT` when set, copy the engine modules next to the bundle/chunks (`UO_SLIDES_*_WASM`, else
+`core/target/pkg-wasm`; `*.wasm` ignored in both demo folders) and accept `DEMO_OUT`; both build (checked into a temporary folder:
+the committed demo bundles are left for the coordinator). The viewer demo awaits `rustReady()` and reports `us-engine-error`.
+
+### Left (for C2/D)
+
+1. C2: delete `slides/packages/slides-core` (and `shared/charts`, the engine parts of `shared/drawingml`/`shared/fonts`). Users left
+   in the repository are tooling that names the frozen sources in comments, the capture scripts of `uo-pptx/js` and `uo-opc` (they
+   read the FROZEN root), the harness alias tables (unused: nothing imports the packages) and the Sheet product's drawings (not
+   Slides').
+2. D: the committed demo bundles (`slides/packages/{viewer,slides}/demo/bundle*.js`, `chunks/`) are stale (built with the TS
+   engine); rebuild with `npm run build:demo` and ship the copied `.wasm` (ignored by git) to the desktop app; `build:site-live`
+   and the site's live page need the engine modules next to the bundle; the CI line of the editor's vitest needs
+   `UO_SLIDES_EDITOR_WASM` (the suites skip without it); `npm run docs:site` regenerates the product pages from the READMEs.
+3. Not run here: the viewer harness's serve mode (BrowserStack Safari), the desktop smoke tests, the .NET suites (no .NET code
+   changed).
+4. `insertImage` still measures the picture's natural size in the browser (B8 decision 9).
+5. The slides product ships `chunks/uo-slides.wasm` too (the viewer's engine code is in its bundle: a
+   `<universal-slides-viewer>` imported from `@universal-office/slides` needs it); every Slides module's notices go to
+   `licenses/uo-slides-wasm/` (as before).
+
 ## Write viewer and .doc without the TS engine (as built) (2026-11-25, Opus 5.5 — wave B, W1 + W2)
 
 Rust-only plan wave B, frontier W1 + W2 (`core/docs/rust-only-plan.md`). `<universal-document-viewer engine="rust">` now opens `.doc`,
@@ -8155,3 +8319,204 @@ attributed to this wave, not declared.
 4. `chrome-kit-ts.ts` and the `engine` branch of `prepareChromeKit`/`layoutFont` go with the TS engine; `kitOf` then answers the
    Rust kit only.
 5. Gate items of this wave: W3-1 (the table-style port into uo-docx), the `uo-docx/compare` feature of `session` (unused now).
+
+## Write Rust-only (as built) (2026-11-26, Opus 5.5 — wave C1, W4 + Step 2 for Write)
+
+Rust-only plan wave C1 (`core/docs/rust-only-plan.md`, W4 and Step 2 of Write). `<universal-write>` and
+`<universal-document-viewer>` have no TS engine path any more: no `engine` attribute (ignored), no routing/shadowing, no
+fail-closed machinery, no static or dynamic import of docx-core, docx-layout, compare's TS, charts or drawingml. The packages
+`write` and `document-viewer` bundle 0 modules of the TS engines (checked by `tools/build-pkg.mjs` on every build). The TS
+packages themselves are still in the tree (wave C2 deletes them); only tests that use them as a reference import them.
+
+### The element: shell + the engine's implementation
+
+| Before | Now |
+|---|---|
+| `universal-write.ts` 23,526 lines: the TS engine's methods, `installRoutes` shadowing 489 public + 27 private names on the instance (`Object.defineProperty`), the rest fail-closed (`engine-routes*.ts`, `engine-public.ts`) | 4,401 lines: every public method of the document API keeps its signature and JSDoc and calls `this.ex('name', arguments)` (471 public), the shell's own calls into the engine `this.exq(...)` (27 private: paint, caret, hit tests…); `ex` asks `engineImpl(editor)(name)` |
+| `rust-engine.ts` `installRoutes(el, editor, proto)` + `publicMethods`; `formatHandlers(…, proto)` | `engineImpl(editor): (name) => fn`: the fronts' handlers first (stories, objects, review, completion, then format over them, as before), else the bound `RustEditor` method; resolved once per name. No route table: a missing implementation throws (and `engine-impl.test.ts` checks every delegated name has one) |
+| 18 handlers that only ran the element's own TS body under the same name through `proto[name]` (`through`, `shellThrough`, `c.ts`: `getBorderPen`, `setBorderPen`, `tableGridlinesShown`, `showTableGridlines`, `headerFooterTemplates`, `textboxTemplates`, `removeTextboxGalleryItem`, `pageFillOptions`, `shapeGradientVariations`, `changeImageFromClipboard`, `setTableTool`, `quickTables`, `canEmbedSpreadsheet`, `getTableTool`, `isSelectObjectsMode`, `print`, `printPages`, `hasAuthor`) | those handlers are gone: the element's method IS the shell body (not delegated) |
+| 3 handlers wrapping the TS body (`setSelectObjectsMode`, `markerPreview`, `knownFontFamilies`) | the method delegates; the shell body is `/** @internal */ shellSetSelectObjectsMode` / `shellMarkerPreview` / `shellKnownFontFamilies`, which the handler calls by name |
+| the element's own listeners (`bindEvents`, 753 lines: TS mouse, dblclick, keys, IME, paste, hover cursors, touch selection) under the engine's capture listeners | `bindEvents` 150 lines: wheel zoom and Reading mode, touch long press (no system menu; the drag does not scroll), file drop (images now insert at the engine's hit point), the virtualized repaint, a click outside the pages (TOC tab, ends Edit Wrap Points/Crop), the Ctrl-alone paste options. Every TS branch folded with the TS state at its Rust value (`model`, `eng`, `tbEdit`… always null under `engine="rust"`), so the Rust behaviour is unchanged |
+| the shell font registry over docx-layout's `FontRegistry`/`EngineFontProvider`/`SfntFont` | `Registry` of `ShellFont`s and `faceOf(family, bold, italic)`: the same face rule (the font file, else the metric-compatible substitute) for `canvasFont`/`markerPreview`; the advance tables (`*-advances.json`) are no longer fetched (only `SfntFont` used them; the engine fetches its own) |
+| `chrome-kit-ts.ts`, `prepareChromeKit`/`kitOf` by engine, the `engine` getter, `chrome.ts`'s `ROUTED_COMMAND_IDS` gate | deleted; `kitOf(ed)` is the Rust kit; every bar command runs (0 were unrouted since wave 7) |
+| `chrome-app` `openBytes` used docx-core `isOdt` (a runtime import missed by W3's guard: the harness never opens through the app) | the chrome kit's `isOdt` (`uo_shell_is_odt`, equal to docx-core's), else the queued `load`'s own sniff |
+| formatting-policy guards (`installPolicyGuards`) wrapped the PROTOTYPE methods, which the instance shadowing bypassed under `engine="rust"` | the guards wrap the delegating methods: the API holds the policy on the engine; the formatting shortcuts (`rust-engine.ts` Ctrl+B/I/U/E/L/R/J, Ctrl+Shift+D/W/H/K/A) now call the element's methods, so they go through the guards as the TS keys did |
+
+Process (scripts in `core/target/tmp/w4`, not committed): the routed bodies replaced by delegations from the routing tables;
+reachability from the roots (non-private members, the constructor, the names the engine's modules reach dynamically: casts,
+`through`, `proto[...]`) and TypeScript's `noUnusedLocals` removed 2,600+ private members; the TS state fields deleted and
+their remaining uses folded by hand; the editor modules' unused exports pruned (source-level tree shaking). Members the
+engine's modules reach BY NAME stay on the element (a reachability pass missed some; the completion and review harnesses
+caught it and all 27 routed private names of 0.9 are on the element again, delegating): `paintEngineMarks`,
+`paintBookmarkMarks`, `paintSearchHits` (`OVERLAY_METHODS` of rust-engine-review.ts), `moveCaret`, `moveWord`, `deleteWord`,
+`pressEnter`… (rust-review-clipboard.ts `call`: the Alt key tips, Ctrl+Alt, PageUp/Down), `applyResolvedFont` (the list
+previews' `shellFonts`), `contMarginTwips`/`contGutterPx`,
+`paintTocControl`/`paintDocGrid`, `imageAlignTo`, `spellOff`, `fontBytes`, the `RustHostElement` fields, and the shell bodies
+above.
+
+Deleted editor modules (the TS engine's helpers, no importer left): `engine-doc`, `numbering-store`, `list-library`,
+`edit-guard`, `xps`, `cover-templates`, `text-case`, `find-engine`, `notes`, `navigation`, `styles` (its types are in
+`style-types.ts`/`write-types.ts`), `engine-routes*.ts` (6), `engine-public.ts`, `chrome-kit-ts.ts`; trimmed to their data and
+types: `page-design`, `picture-ops`, `shape-ops`, `references`, `toc`, `text-layout`, `spell` (the Rust path's `misspellingAt`,
+`wavePath`), `paste-html` (`fragmentOf`), `formatting-policy` (the TS paste conversion `sanitizeRunProps`/`sanitizeParaProps`/
+`policyList`/`nearestAllowedStyle` is gone), `text-effects-presets`. Viewer: `fonts.ts` (`ViewerFonts`) deleted,
+`annotations.ts` types only, `views.ts` without `webDocument`. 93 source files changed in the two packages, 28,494 lines
+deleted, 2,288 added (tests and the types module included).
+
+### Types: `write-types.ts`
+
+`public-types.ts` became `write/packages/editor/src/write-types.ts`: the types of the public surface and of what the bars, the
+engine's handlers and the plugins exchange — COPIED from the frozen TS (docx-core `document.ts`, `table-ops.ts`, `picture.ts`,
+`shape.ts`, `text-effects.ts`, `watermark.ts`…, docx-layout's inline renderer contract, the old editor find/notes/navigation/
+styles types), 77 declarations added (extracted with their transitive references), re-exporting `FontVariant` (shared/fonts),
+`StyleKind`… (`style-types.ts`) and `TabStopInfo` (`shell-rules.ts`). Every type import of docx-core/docx-layout in the editor and
+the viewer (chrome-*, `spell.ts`, `formatting-policy.ts`, `plugins.ts`, the viewer's `plugins.ts`, `rust-engine.ts`, `index.ts`)
+points there; the viewer imports it from the editor package. Signatures retyped to what the engine takes/returns:
+`revisionSpans(): RevisionEntry[]` (`{ span, story, loc }`), `editEmbeddedObject(at?: DocPosition | null)`, `pasteCells(mode?)`,
+`PasteData` without `rich`, `insertImage`'s `obj.ole` explicit; default parameters that read TS state became optional.
+
+### Readiness (design)
+
+- The engine starts in `initialize()` (the editor's module, `startRustEditor`, then `engineImpl`); `uw-ready` fires when it is
+  ready and the first document is open. New `whenReady(): Promise<void>` (resolves then; rejects with the start failure) and the
+  `ready` getter.
+- Before that, `ex`: a load (`load`, `loadDocx`, `loadOdt`, `newDocument`) is QUEUED (the last one wins) and runs in
+  `initialize()` instead of the element's `document`/`src`/blank; any other method of the document API throws
+  (`<universal-write>: X() was called before the editing engine is ready (await element.whenReady())`). `exq` (the shell's own
+  calls) does nothing before it. The editor's asynchronous `.doc` load (W12-1) is unchanged: `load` of a Compound File converts
+  in `uo-doc.wasm` and adopts the document when it answers; `idle()` waits for it. Recorded as the plan's "module readiness".
+- No WebAssembly (and no `js` source configured), or the module does not load: `EngineStartError` (`reason` `no-webassembly` |
+  `load`, the cause attached), the message in the pages' container (`write/packages/viewer/src/engine-error.ts`
+  `showEngineError`: `role="alert"`, `part="engine-error"`, `Record<UiLang, …>` en/pt/es through `pickLabels`),
+  `uw-engine-error` `{ reason, error }`, the waiters of `whenReady()` rejected; `initialize()` rejects for its caller (the
+  connected callback swallows only that reported failure).
+- Viewer: `loadDocx` awaits `session()` (the module, once); the same error path with `udv-engine-error`; the wasm2js option
+  (`configureEngine({ js })`) stays as it was.
+
+### Viewer
+
+`universal-document-viewer.ts` 1,695 → 1,556 lines: no TS branch (`full`, `pkg`, `embedded`, `ViewerFonts` → the shared
+`FontResolver`, `isRust`, `engine()`, `switchEngine`, `provider`, `docForView`, `paintEnv`, `para`, `bitmapFor`, the TS
+`setLayout`/`drawPage`/`fillText`/`goToBookmark`/`getLinks`/`getCustomInlines`/`exportPdf`/`isLegacy` branches);
+`boxText` (the SW-6 fallback) deleted: every link box carries its text. `EngineDocument.links/customInlines/bookmarkBlock` are
+required; the editor's adapter answers `[]`/`null` (the element answers those queries through its own routes).
+
+### The bundle check (the guard now)
+
+- `tools/build-pkg.mjs`: `write` and `document-viewer` are `rustOnly` with `engineModules: ['sheet/packages/calc/',
+  'sheet/packages/sheet-core/']` over the shared `ENGINE_MODULES` (`assertNoEngineModules`, the Sheet/Slides frontiers' generic
+  check): every input with bytes in any output. `build:pkg write`: **0 TS engine modules (200 inputs)**; `document-viewer`:
+  **0 (36 inputs)**.
+- Harnesses: `support/write-guard.mjs` `engineModulesOf(metafile, root, repo)` (`ENGINE_MODULE_PATHS`); `editor_switch_lib.mjs`
+  checks this repository's page bundle at every run (`bundle.engineModules`, printed; any module fails `guardReport()` in every
+  editor harness); `editor_switch.mjs --mode guard` (in `all`) is the check's self-check (it sees 116 modules in a bundle of the
+  frozen docx-core); `viewer_switch.mjs` checks its page bundle at every run and its guard mode's self-check is the same.
+  `UO_ES_GUARD=1` still adds the counting shims (0 uses; packages that no longer exist are skipped). `UO_ES_TS=repo` is gone
+  (refused); the TS side is the frozen element always; phase 0 now asserts that the element loads its engine and that the
+  entry's static closure holds none of it; the chrome mode's fail-closed probe (F3) is gone with the gate, its clipboard
+  control runs on the frozen element.
+
+### Numbers
+
+| Check | Result |
+|---|---|
+| `editor_switch --mode all` (stride 6; run before and after the final fixes) | ok: selection 149+7, caret 85+71, state run 149+7, para 153+3, thumbnails 76+140, screen 12+17, saved part bytes 132+1 (all declared, 0 undeclared; the recorded counts); phase 0 (1 wasm + 1 engine chunk request, 0 leaks, 0 engine modules); memory 100 cycles; keys; chrome (compact/ribbon; Ctrl+S/]/K); guard self-check 116 |
+| `editor_switch --mode parity` stride 1 | ok: 74 fixtures × 12 steps, 0 undeclared |
+| family harnesses `--mode all` (final code) | completion: lists 1,459+4, paste 1,069, tables 1,000+4, objects 2,460+141, inline 391+4, page 132+2, previews 191+9, memory flat, gallery 319/320 + 1 declared (run alone: the final `all` run hit its 1 h timeout in the gallery phase with four harnesses running at once; the first `all` run, 617 s, had it at 319 + 1 too); objects: page 3,710+94, objects 5,392+239, pictures 855, menu 215+4, keys 171, views 360+2, memory flat (the three F-1 proxy declarations marked `intermittent`: the frozen TS's stale proxy is timing-dependent and one of them came out equal in two of three runs); format: font 942+7, para 1,050+28, ruler 652+59, text 708+7, view 2,924+438, bar 587+44; review: revisions 810+27, styles 405+36, fields 904+5, find 502, comments 187, clipboard 155, keys 243; stories: 21 scenarios (selection 379+7, caret 305+81, thumbnails 76+96, saved parts 162+4); fidelity ok — all at the recorded counts, 0 undeclared, 0 TS engine modules in every page bundle |
+| `viewer_switch --mode all` stride 1 | ok: 78 documents, 592 pages — pages, headings (153), link boxes (838), text layer (693,538 chars), find (425 queries, 22,164 hits), pixels (1,180 renders, tolerance 0), PDF (54,195,401 B): 0 differ; links/inlines/bookmarks 0 differ; clicks 0; extra 12 documents (11 .doc + the plugin document) 0 differ; memory 200 cycles flat; phase 0 (the element loads its module; 0 leaks); `--mode guard`: 25 documents, 0 engine exports, 0 TS engine modules, self-check 116 |
+| editor vitest (frozen toolchain, `editor_switch_vitest.mjs`, `UO_WRITE_EDITOR_WASM` = session,count build) | 19 files, 164 passed, 0 skipped (after Left 1: the 9 policy paste cases back, plus the wire-form case) |
+| viewer vitest (`UO_ES_PKG=viewer`, `UO_WRITE_WASM` = count,write, `UO_DOC_WASM`) | 7 files, 25 passed (incl. the no-WebAssembly path) |
+| editor + viewer tsc (`editor_switch_tsc.mjs`) | exit 0, no output, both |
+| `build:pkg write`, `document-viewer` (`UO_TOOLS_ROOT` = the frozen root; the five fresh wasm builds) | built, types written; 0 TS engine modules |
+| demo (`build:demo`'s esbuild line into a temp dir) | builds (33 outputs); not written over the versioned `demo/bundle.js` |
+
+Sizes (esbuild with build-pkg's settings: splitting, minify; bytes of JS):
+
+| Package | Before (HEAD `b0d71843`) | After |
+|---|---|---|
+| `write` total JS | 6,044,056 (54 chunks) | **2,951,406** (37 chunks; 965,489 gzip -9) |
+| `write/index.js` | 659,951 | **74,475** |
+| `write/viewer.js` | 72,281 | **64,448** |
+| `document-viewer` total JS | 3,287,448 (19 chunks) | **1,215,014** (10 chunks; 469,688 gzip -9) |
+| `document-viewer/index.js` | 870,399 | **70,332** |
+
+No Rust source changed (the wasm builds are those of `b0d71843`'s sources: `session` 10,764,283 B, `write` 4,455,549 B,
+`write-doc` 604,225 B).
+
+### Tests
+
+- New `engine-impl.test.ts`: every delegated name (471 + 27) has an implementation; no TS body of a delegated method under the
+  same name; without a session the handlers do not throw and the queries answer their neutral values; every `ed.X(` of the chrome
+  and every bar command's run reach a method of the element (`supports: has(...)` commands excepted); the SessionSpell/authorSync
+  lifetimes and the wire conversions (moved from the deleted route tests).
+- `write/test-support/write-engine.ts` + `write-engine-setup.ts` (a vitest `setupFiles` of both packages and of
+  `editor_switch_vitest.mjs`): the components' `file:` wasm URLs answered with the builds (`UO_WRITE_EDITOR_WASM`,
+  `UO_WRITE_WASM`, `UO_DOC_WASM`; default `core/target/pkg-wasm/`). The element tests (toolbar title, side slots, notice, theme,
+  i18n, register, spellcheck sources, dirty state, policy bar/guards/element) run on the engine in the fake DOM.
+- `write/test-support/docx-fixture.ts` (`docxOf`, `blankPackage`): the tests' documents without docx-core.
+- Deleted (they tested the TS engine's functions): engine-doc, find-engine, navigation, notes, numbering-store, xps, home-case,
+  references, toc, text-layout, spell, picture-ops, paste-html, the five route-table tests, the viewer's engine-switch and
+  annotations; trimmed: formatting-policy (no TS paste conversion), formatting-policy-element (read through the public API; its
+  paste cases run on the engine since Left 1 closed, below).
+
+### Left
+
+1. ~~**Formatting policy on the engine**~~ — closed (below, "Left 1 closed: the formatting policy in the session").
+2. Tests that use the TS packages as their REFERENCE (deleted with them in C2): `shell-pure.test.ts`, `hf-templates.test.ts`.
+3. `viewer_switch --mode serve` (real Safari) has no frozen bundle: its "TS" side is this repository's element now (Rust
+   against Rust). `editor_switch_completion`'s pasted-from-another-editor scenario copies no `engine` attribute any more.
+4. Demos and site (wave D): `write/packages/editor/demo` builds, but its page needs `demo/chunks/uo-write-editor.wasm` (and
+   `uo-doc.wasm`, `uo-compare.wasm`) next to the engine chunk at run time; the versioned `demo/bundle.js`/`chunks` are not
+   rebuilt here; `demo/site-live.ts` no longer exposes `DocxPackage`/`readFullDocument` (the site's code samples in
+   `site/docs/write/examples.html` and `site/docs/universal-write-diff/` still show 0.9's `diffDocuments`); `npm run docs:site`
+   regenerates `site/docs/write/`, `site/docs/document-viewer/` (the `engine` rows, "The engine", CSP).
+5. Messages: the engine's warnings still say `[universal-write] engine="rust": …` (cosmetic).
+6. Desktop (wave D): `desktop/` loads the editor demo pages; nothing there was touched.
+
+### Left 1 closed: the formatting policy in the session (2026-12-01)
+
+The session already held 0.9's policy rules (D2b-F8, `session/policy.rs`: `sanitize_run_props`/`sanitize_para_props`,
+`policy_list`, the nearest allowed style, `ops/clipboard/sanitize.rs` for the internal clipboard, tables and pictures, and the
+list-level limit in `change_list_level`), compared with the frozen TS by `parity_d2b_f8_session` (its `fp` step: no policy,
+`template-document`, a custom policy, then HTML/plain/internal pastes). What was missing was the element handing its policy to
+the session: under the TS shell's paste it never reached the engine.
+
+- `rust-engine.ts` `wirePolicy(policy)`: the host's `FormattingPolicy` in the session's wire form (`schema/session.uos`
+  `FormattingPolicy`: the `false` flags as `denied`, the style lists, `lists` as `{ f0: kinds, f1: levels }`, `indentation`
+  true/'steps'/false as all/steps/none; unknown values dropped, as the TS ignores them). `RustEditor.syncFormattingPolicy()`
+  sends `SettingsCmd::SetPolicy` at every new session (`adopt`) and whenever the element's policy changes (`policyChanged` →
+  `exq('syncFormattingPolicy')`); a key per session skips repeats. The session's own `uw-formatting-policy-change` is not
+  re-dispatched (the element dispatches it).
+- Tab at the start of a list item at the policy's last level: the session answers "no change" and the shell typed a tab; the
+  TS `changeListLevel` answers true there, so the Tab types nothing — the shell now stops too when the policy limits lists and
+  the caret is in a list item (`tab()`).
+- Equality with the frozen TS over the paste inputs: new `policy` family in `editor_switch_completion.mjs` (`f2-3-0`, `blank`;
+  `formatting-policy="template-document"`, Word's HTML with Title/h5, mso-list bullets and roman numbers, a font, sizes,
+  spacing, a border and a superscript; plain text; rich HTML; the internal clipboard by Ctrl+C/Ctrl+V and Keep Source
+  Formatting; a table with `tables: false`; `lists.levels: 2` with `changeListLevel` ×2, Tab and the refused library, Ctrl+Z):
+  398 facets equal, all saved parts equal; the end pixels declared as ED-W4-1 — a LAYOUT difference of the resulting
+  document, not of the paste: the frozen TS's saved end document loaded alone (`--mode probe`) reproduces it, and a
+  five-paragraph probe narrows it to a list item that keeps the Normal style (numPr without List Paragraph, which
+  template-document does not allow) laid 1 px lower after a non-list paragraph by the Rust layout. Not measured in Word here
+  (no Office in this frontier): open for a layout frontier (Word decides).
+- vitest: the 9 skipped cases of `formatting-policy-element.test.ts` run on the engine (copy/paste through the proxy's
+  `copy`/`paste` events with a stub `clipboardData`, results read from the saved `word/document.xml`/`numbering.xml` and the
+  public API), the list test checks the level limit again (`changeListLevel` stops at ilvl 1 with `levels: 2`), and a wire-form
+  case checks `wirePolicy(TEMPLATE_DOCUMENT_POLICY)` against `FormattingPolicy::template_document()`.
+  `write/test-support/mini-html.ts` gained the DOM the paste encoder (`paste-tree.mjs`) reads.
+- Runs after the change: `editor_switch_completion --mode all`: lists 1,459+4, paste 1,067+2 under load (the system
+  clipboard's PNG of Change Picture › From Clipboard, `naturalPt` 90×60 vs 225×150, with other processes on the machine's
+  clipboard; `--mode paste` alone: 1,069 equal, 0 different), policy 398+4 (ED-W4-1), tables 1,000+4, objects 2,460+141,
+  inline 391+4, page 132+2; previews 191+9, memory 30 cycles flat, gallery 319/320 + 1 declared (run per mode after the
+  `all` run's page open timed out at previews under a concurrent cargo build); `editor_switch_review` clipboard 155 and keys
+  243 equal; editor vitest 19 files, 164 passed; viewer vitest 7 files, 25 passed; `editor_switch_tsc` exit 0 for both.
+  `parity_d2b_f8_session` (`--features session`): 46,381 equal, 137 accepted, 84 mismatches — all `cbw` (the copy's HTML
+  hash, `-` on the native side: the HTML is the JS encoder's), the known pre-existing set; none in the policy steps.
+- `rust-engine.ts` was zeroed by a process crash and rebuilt from HEAD plus the session's recorded edits (25 bytes short of the
+  lost file). Checked: build-pkg's esbuild of the rebuilt pre-policy state gives both `rust-engine-*.js` chunks byte-identical
+  to the `publish/` built from the original file (`ZKMNPFRZ`, `PORCNL6T`), so the missing bytes are comments or types; the
+  harnesses last run on the original file, re-run on the rebuilt one, are at the recorded counts — `editor_switch --mode
+  parity` stride 1 ok (only the informative ED-8 overlay line moves: 57 equal vs 35), `--mode all` ok (same summary),
+  objects, format (view 2,924+438 on reruns; one run 2,923+439, all declared), review, stories, fidelity identical,
+  `viewer_switch --mode all` stride 1 ok (memory flat at the same live bytes).
+- No Rust source changed.

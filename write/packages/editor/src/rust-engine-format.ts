@@ -2,8 +2,7 @@
 // ROUTES_FORMAT.public/private (engine-routes-format.ts). Carregado só com o motor Rust (import estático de rust-engine.ts).
 // Registro: core/docs/modules/uo-bindings.md "Wave 7 — A1". Os módulos rust-format-*.ts fazem o trabalho; aqui eles são
 // juntados e os ganchos do motor (tecla, ponteiro, pintura da base, do conteúdo e por cima, documento novo) registrados uma
-// vez. `prev` são os handlers das outras frentes (o setView da frente O para Imprimir e Leitura); `proto` o protótipo do
-// elemento (o código TS de imprimir e das consultas da casca).
+// vez. `prev` são os handlers das outras frentes (o setView da frente O para Imprimir e Leitura).
 import type { RustEditor } from './rust-engine.js';
 import { FormatCtx, type Handlers } from './rust-format-core.js';
 import { fileHandlers } from './rust-format-file.js';
@@ -20,8 +19,8 @@ export function paintFormattingMarks(ed: object, ctx: CanvasRenderingContext2D, 
   marksOf.get(ed)?.(ctx, page);
 }
 
-export function formatHandlers(ed: RustEditor, prev: Record<string, unknown>, proto: object): Handlers {
-  const c = new FormatCtx(ed, proto);
+export function formatHandlers(ed: RustEditor, prev: Record<string, unknown>): Handlers {
+  const c = new FormatCtx(ed);
   const view = viewHandlers(c, prev);
   const out: Handlers = {
     ...textHandlers(c),

@@ -27,7 +27,7 @@ mod syntax;
 pub use cell::{BarText, EditResult};
 pub use history::{CellSnap, HistoryLimits, SheetSnap, StructSnap, UndoEntry};
 pub use ops::{AutoSum, BorderKind, ClearKind, FindOptions, MergeKind, NumFmtArg};
-pub use read::{CellFormat, LinkFact, SelectionStats, SheetFacts, TextWidths, normal_font, text_width_key};
+pub use read::{CellFormat, LinkFact, ResizePreview, SelectionStats, SheetFacts, TextWidths, normal_font, text_width_key};
 
 use std::collections::BTreeSet;
 
@@ -255,6 +255,8 @@ pub struct Session {
     pub(crate) fit_pending: BTreeSet<usize>,
     /// The shell's whole-text widths of the autofit (no native measurer; [`Session::autofit_needs`]).
     pub(crate) text_widths: TextWidths,
+    /// The header-edge drag in progress ([`Session::preview_size`]).
+    pub(crate) preview: Option<ResizePreview>,
     pub(crate) undo: std::collections::VecDeque<UndoEntry>,
     pub(crate) redo: Vec<UndoEntry>,
     pub(crate) history_bytes: usize,
@@ -313,6 +315,7 @@ impl Session {
             measurer,
             fit_pending: BTreeSet::new(),
             text_widths: TextWidths::default(),
+            preview: None,
             undo: std::collections::VecDeque::new(),
             redo: Vec::new(),
             history_bytes: 0,
@@ -390,6 +393,7 @@ impl Session {
         self.pool = XfPool::new(&self.book.styles);
         self.views.clear();
         self.fit_pending.clear();
+        self.preview = None;
         for si in 0..self.book.workbook.sheets.len() {
             if self.book.workbook.sheets[si].target.is_none() {
                 continue;

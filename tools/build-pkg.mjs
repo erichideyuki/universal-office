@@ -108,17 +108,24 @@ export declare const dic: string;
  * `dependencies` = pacotes de dados daqui que o manifesto exige (versão exata).
  * Dados: `entry` = o módulo publicado; `types` = o index.d.ts.
  */
+/** The Write products may not carry the Sheet engine either (rust-only: the TS editor took the Sort collation from sheet-calc). */
+const WRITE_ENGINE_EXTRA = ['sheet/packages/calc/', 'sheet/packages/sheet-core/'];
+
 export const PRODUCTS = {
   write: {
     dir: 'write/packages/editor', project: 'write',
     entries: { viewer: 'write/packages/viewer/src/index.ts' },
     dependencies: ['font-files'],
+    // rust-only (W4/Step 2): also no Sheet engine (the old Sort collation came from sheet-calc)
+    rustOnly: true, engineModules: WRITE_ENGINE_EXTRA,
   },
-  'document-viewer': { dir: 'write/packages/viewer', project: 'write', dependencies: ['font-files'] },
+  'document-viewer': { dir: 'write/packages/viewer', project: 'write', dependencies: ['font-files'], rustOnly: true, engineModules: WRITE_ENGINE_EXTRA },
   compare: { dir: 'write/packages/compare', project: 'write' },
-  sheet: { dir: 'sheet/packages/sheet', project: 'sheet', dependencies: ['font-files'] },
-  'slides-viewer': { dir: 'slides/packages/viewer', project: 'slides', dependencies: ['font-files'] },
-  slides: { dir: 'slides/packages/slides', project: 'slides', dependencies: ['font-files'] },
+  // `engineModules`: the TS engine modules this product may not carry (default ENGINE_MODULES)
+  sheet: { dir: 'sheet/packages/sheet', project: 'sheet', dependencies: ['font-files'], rustOnly: true, engineModules: ['sheet/packages/sheet-core/', 'sheet/packages/calc/'] },
+  'slides-viewer': { dir: 'slides/packages/viewer', project: 'slides', dependencies: ['font-files'], rustOnly: true },
+  // `ambient`: module declarations of an internal package the types of this one reach (the viewer's engine surface)
+  slides: { dir: 'slides/packages/slides', project: 'slides', dependencies: ['font-files'], rustOnly: true, ambient: ['slides/packages/viewer/src/slides-engine.d.ts'] },
   'font-files': { dir: 'shared/fonts/packages/font-files', kind: 'fonts' },
   spellcheck: { dir: 'shared/spell/packages/spellcheck', project: 'write', kind: 'data', entry: 'shared/spell/src/hunspell/wasm.ts', types: SPELLCHECK_DTS },
   'dictionary-pt-br': { dir: 'shared/spell/packages/dictionary-pt-br', project: 'write', kind: 'data', entry: 'shared/spell/src/dicts/pt-BR.ts', types: dictionaryDts('pt-BR') },
@@ -279,6 +286,48 @@ function copyLicenseFiles(fromDir, files, to) {
   return files.length > 0;
 }
 
+/**
+ * The modules of the TS engines (rust-only plan, core/docs/rust-only-plan.md Step 2): a product marked `rustOnly` in PRODUCTS may
+ * bundle none of them (`assertNoEngineModules`). Paths relative to the repository root, `/`-separated; a directory ends in `/`.
+ * The engine parts of shared/fonts are the embedding writer and the font subsetting/conversion (the resolver, the catalog and the
+ * embedding dialog's data stay in the products).
+ */
+export const ENGINE_MODULES = [
+  'slides/packages/slides-core/',
+  'shared/charts/',
+  'shared/drawingml/',
+  'shared/fonts/src/subset.ts',
+  'shared/fonts/src/eot.ts',
+  'shared/fonts/src/ooxml.ts',
+  'converter/',
+  'write/packages/docx-core/',
+  'write/packages/docx-layout/',
+];
+
+/**
+ * Fails when the bundle of product `id` carries code of an engine module (ENGINE_MODULES, or `modules`): every input of every
+ * output with bytes in the output, by the esbuild metafile. Returns the number of inputs checked.
+ */
+export function assertNoEngineModules(id, metafile, pkgDir, modules = ENGINE_MODULES) {
+  const rel = (f) => path.relative(ROOT, path.resolve(pkgDir, f)).replace(/\\/g, '/');
+  const seen = new Set();
+  const hits = new Set();
+  for (const o of Object.values(metafile.outputs)) {
+    for (const [f, v] of Object.entries(o.inputs)) {
+      if (!v.bytesInOutput) continue;
+      const r = rel(f);
+      seen.add(r);
+      if (modules.some((m) => (m.endsWith('/') ? r.startsWith(m) : r === m))) hits.add(r);
+    }
+  }
+  if (hits.size) {
+    const list = [...hits].sort();
+    throw new Error(`build-pkg: ${id} carries ${list.length} TS engine module(s) (rust-only): ${list.slice(0, 12).join(', ')}${list.length > 12 ? ', …' : ''}`);
+  }
+  console.log(`build-pkg: ${id}: 0 TS engine modules in the bundle (${seen.size} inputs checked)`);
+  return seen.size;
+}
+
 /** Saídas que um arquivo do bundle carrega ESTATICAMENTE (ele incluso), pelo metafile. */
 function staticClosure(metafile, out) {
   const seen = new Set();
@@ -297,12 +346,13 @@ function staticClosure(metafile, out) {
  * `'@universal-office/write-session'`: `src/*.d.ts`) não entram e o build falha (TS2307). Cada entrada vira um arquivo
  * de apoio com `/// <reference path>` para esses .d.ts + `export *` da entrada real (as entradas não têm export default).
  */
-function writeTypes(pkgDir, dist, entryPoints, entries = {}) {
+function writeTypes(pkgDir, dist, entryPoints, entries = {}, extraAmbient = []) {
   const tsconfig = path.join(pkgDir, '.tsconfig.pkg.json');
   const rel = (f) => path.relative(pkgDir, p(f)).replace(/\\/g, '/');
   const fwd = (f) => f.replace(/\\/g, '/');
   const srcDirs = [path.join(pkgDir, 'src'), ...Object.values(entries).map((f) => path.dirname(p(f)))];
-  const ambient = srcDirs.flatMap((d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.d.ts')).sort().map((f) => path.join(d, f)) : []));
+  const ambient = srcDirs.flatMap((d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.d.ts')).sort().map((f) => path.join(d, f)) : []))
+    .concat(extraAmbient.map((f) => p(f)));
   const compilerOptions = { noEmit: false, rootDir: path.relative(pkgDir, ROOT).replace(/\\/g, '/') || '.', baseUrl: '.', paths: Object.fromEntries(Object.entries(INTERNAL).map(([n, f]) => [n, [rel(f)]])) };
   if (TOOLS_ROOT) { // checkout sem node_modules: tipos e dependências vêm de UO_TOOLS_ROOT
     compilerOptions.typeRoots = [fwd(path.join(TOOLS_ROOT, 'write', 'node_modules', '@types'))];
@@ -501,16 +551,15 @@ export function shipSlidesWasm(id, dist, kind = 'viewer') {
 }
 
 /**
- * Os .wasm do Sheet (`engine="rust"`, build `--profile wasm`, SEM `count`), ao lado do chunk do `rust-engine.ts` do Sheet:
- * `--features sheet` → `chunks/uo-sheet.wasm` (o visualizador), `--features sheet,sheet-edit` → `chunks/uo-sheet-editor.wasm` (o editor,
- * que também abre as pastas cuja abertura recalcula: SH3) e `--features sheet-xls` → `chunks/uo-xls.wasm` (o conversor de .xls, só ao
- * abrir um .xls: SH6). Por padrão em `core/target/pkg-wasm/` (UO_SHEET_WASM, UO_SHEET_EDITOR_WASM, UO_XLS_WASM); com os avisos de
- * licença das caixas Rust de terceiros (`licenses/uo-sheet-wasm/`, a união dos três). Sem o .wasm só avisa; com ele e sem avisos
+ * Os .wasm do Sheet (build `--profile wasm`, SEM `count`), ao lado do chunk do `rust-engine.ts` do Sheet: `--features sheet,sheet-edit`
+ * → `chunks/uo-sheet-editor.wasm` (o único módulo do elemento: a pasta, o cálculo, a sessão e a lista da viewport), `--features sheet-xls`
+ * → `chunks/uo-xls.wasm` (o conversor de .xls, só ao abrir um .xls: SH6) e `--features sheet-export` → `chunks/uo-sheet-export.wasm` (as
+ * exportações). Por padrão em `core/target/pkg-wasm/` (UO_SHEET_EDITOR_WASM, UO_XLS_WASM, UO_SHEET_EXPORT_WASM); com os avisos de
+ * licença das caixas Rust de terceiros (`licenses/uo-sheet-wasm/`, a união deles). Sem o .wasm só avisa; com ele e sem avisos
  * atuais o build FALHA (como o Slides).
  */
 export function shipSheetWasm(id, dist) {
   const MODULES = [
-    { name: 'uo-sheet.wasm', env: 'UO_SHEET_WASM', feature: 'sheet', artifact: 'wasm-sheet', needs: 'uo_sheet_open', never: 'uo_sheet_edit_open' },
     { name: 'uo-sheet-editor.wasm', env: 'UO_SHEET_EDITOR_WASM', feature: 'sheet,sheet-edit', artifact: 'wasm-sheet-editor', needs: 'uo_sheet_edit_open', never: 'uo_xls_convert' },
     { name: 'uo-xls.wasm', env: 'UO_XLS_WASM', feature: 'sheet-xls', artifact: 'wasm-xls', needs: 'uo_xls_convert', never: 'uo_sheet_open' },
     { name: 'uo-sheet-export.wasm', env: 'UO_SHEET_EXPORT_WASM', feature: 'sheet-export', artifact: 'wasm-sheet-export', needs: 'uo_sheet_export_open', never: 'uo_sheet_open' },
@@ -613,6 +662,7 @@ async function buildProduct(id) {
     alias, absWorkingDir: pkgDir, nodePaths: toolsNodePaths(project), logLevel: 'warning',
   });
   const inputs = Object.keys(built.metafile.inputs).map((f) => path.resolve(pkgDir, f));
+  if (PRODUCTS[id].rustOnly) assertNoEngineModules(id, built.metafile, pkgDir, [...ENGINE_MODULES, ...(PRODUCTS[id].engineModules ?? [])]);
   const spellData = inputs.filter((f) => SPELL_DATA.test(f));
   if (spellData.length) throw new Error(`build-pkg: ${id} embute dados da revisão (devem ficar nos pacotes spellcheck/dictionary-*): ${spellData.map((f) => path.relative(ROOT, f)).join(', ')}`);
 
@@ -647,7 +697,7 @@ async function buildProduct(id) {
   if (phase0.length) throw new Error(`build-pkg: ${id}/index.js carrega o motor Rust estaticamente (fase 0): ${phase0.map((f) => path.relative(ROOT, f)).join(', ')}`);
 
   // 2. Tipos num arquivo só por entrada
-  writeTypes(pkgDir, dist, entryPoints, entries);
+  writeTypes(pkgDir, dist, entryPoints, entries, PRODUCTS[id].ambient);
 
   // 3. Licenças de terceiros dos pacotes internos que entraram no bundle: cada
   //    um declara os textos em `licenseFiles` (package.json) → licenses/<nome>/

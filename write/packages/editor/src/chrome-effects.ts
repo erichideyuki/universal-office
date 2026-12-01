@@ -7,7 +7,7 @@ import {
   colorGrid, openPane, paneOpen, pickLabels, themePaletteColors, parseThemePick, STANDARD_COLORS, tileGrid,
   type BarContext, type CommandRegistry, type Command, type MenuEntry, type UiLang,
 } from '@universal-office/ui';
-import type { FxColor, FxFill, TextEffects } from '@universal-office/docx-core';
+import type { FxColor, FxFill, TextEffects } from './write-types.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
 import type { ChromeCtl } from './chrome-commands.js';

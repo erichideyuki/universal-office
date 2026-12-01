@@ -24,14 +24,24 @@ function setStatus(msg: string, error = false): void {
 
 // ───────────── abrir ─────────────
 
-function openBytes(bytes: Uint8Array, name: string): void {
+async function openBytes(bytes: Uint8Array, name: string): Promise<void> {
   const t0 = performance.now();
   const legacy = bytes[0] === 0xd0 && bytes[1] === 0xcf; // CFB: .ppt 97-2003 (convertido na carga)
+  // the open is synchronous with the engine ready; before that (or a .ppt) it completes later and a failure is an event
+  let failure: unknown = null;
+  const onError = (e: Event): void => { failure ??= (e as CustomEvent).detail?.error ?? 'engine error'; };
+  pv.addEventListener('us-engine-error', onError);
   try {
     pv.loadPptx(bytes);
+    await pv.rustReady();
   } catch (e) {
-    setStatus(`"${name}" não abriu: ${e instanceof Error ? e.message : String(e)}`, true);
-    console.error(e);
+    failure = e;
+  } finally {
+    pv.removeEventListener('us-engine-error', onError);
+  }
+  if (failure) {
+    setStatus(`"${name}" não abriu: ${failure instanceof Error ? failure.message : String(failure)}`, true);
+    console.error(failure);
     return;
   }
   fileName = name;
@@ -58,7 +68,7 @@ async function openFile(file: File): Promise<void> {
     if (seq === openSeq) setStatus(`"${file.name}" não pôde ser lido: ${e instanceof Error ? e.message : String(e)}`, true);
     return;
   }
-  if (seq === openSeq) openBytes(bytes, file.name);
+  if (seq === openSeq) void openBytes(bytes, file.name);
 }
 
 $('open').addEventListener('click', () => fileInput.click());
@@ -96,7 +106,7 @@ samples.addEventListener('change', async () => {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const bytes = new Uint8Array(await res.arrayBuffer());
-    if (seq === openSeq) openBytes(bytes, name.split('/').pop()!);
+    if (seq === openSeq) void openBytes(bytes, name.split('/').pop()!);
   } catch (e) {
     if (seq === openSeq) setStatus(`"${name}" não baixou: ${e instanceof Error ? e.message : String(e)}`, true);
   }

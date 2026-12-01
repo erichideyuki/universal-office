@@ -137,7 +137,7 @@ const LOOK: [string, LookKey, string, string, string][] = [
   ['total', 'totalRow', 'Total Row', 'Linha de Total', 'Fila de totales'], ['last', 'lastColumn', 'Last Column', 'Última Coluna', 'Última columna'],
   ['bandedRows', 'bandedRows', 'Banded Rows', 'Linhas em Tiras', 'Filas con bandas'], ['bandedCols', 'bandedColumns', 'Banded Columns', 'Colunas em Tiras', 'Columnas con bandas'],
 ];
-const lookOn = (look: import('@universal-office/docx-core').TblLook | undefined, k: LookKey): boolean => {
+const lookOn = (look: import('./write-types.js').TblLook | undefined, k: LookKey): boolean => {
   if (!look) return false;
   switch (k) {
     case 'headerRow': return !!look.firstRow;
@@ -149,7 +149,7 @@ const lookOn = (look: import('@universal-office/docx-core').TblLook | undefined,
   }
 };
 
-type BorderKind = import('@universal-office/docx-core').BorderKind;
+type BorderKind = import('./write-types.js').BorderKind;
 export const BORDERS: [BorderKind, string, string, string, string][] = [
   ['bottom', 'Bottom Border', 'Borda Inferior', 'Borde inferior', 'border_bottom'], ['top', 'Top Border', 'Borda Superior', 'Borde superior', 'border_top'],
   ['left', 'Left Border', 'Borda Esquerda', 'Borde izquierdo', 'border_left'], ['right', 'Right Border', 'Borda Direita', 'Borde derecho', 'border_right'],

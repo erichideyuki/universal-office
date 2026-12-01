@@ -99,6 +99,10 @@ pub struct Viewer {
     cells: region::RegionScratch,
     dr: drawing::Drawings,
     spans: Vec<(u32, u32)>,
+    /// The minimum extents asked of each sheet (workbook sheet index → columns, rows) through [`Viewer::edges`] and
+    /// [`Viewer::emit_region`] (`debugGridEdges`, `renderRegionToCanvas`): kept for the life of the view, as the TS view keeps
+    /// `maxCol`/`maxRow`, also when another sheet is activated; the editor carries them over its rebuilds.
+    pub extents: FxHashMap<usize, (u32, u32)>,
 }
 
 impl Viewer {
@@ -124,6 +128,7 @@ impl Viewer {
             cells: region::RegionScratch::default(),
             dr: drawing::Drawings::default(),
             spans: Vec::new(),
+            extents: FxHashMap::default(),
         }
     }
 
@@ -220,6 +225,10 @@ impl Viewer {
             return Err(ViewError::NeedMeasures);
         }
         grid.set_row_fit(fit);
+        if let Some(&(c, r)) = self.extents.get(&si) {
+            grid.max_col = grid.max_col.max(c);
+            grid.max_row = grid.max_row.max(r);
+        }
         let eng = CfEngine::for_book(book, si, self.clock, CfLimits::default());
         if let Some(e) = &eng {
             let _ = prepare_book(book, e);
@@ -258,6 +267,8 @@ impl Viewer {
             a.grid.max_row = a.grid.max_row.max(min_rows.min(1_048_576));
             a.xs = a.grid.col_geometry(a.zoom);
             a.ys = a.grid.row_geometry(a.zoom);
+            let e = self.extents.entry(a.si).or_default();
+            *e = (e.0.max(min_cols.min(crate::grid::geometry::MAX_COLS)), e.1.max(min_rows.min(1_048_576)));
         }
         let (xs, ys) = if zoom.to_bits() == a.zoom.to_bits() {
             (None, None)
@@ -360,6 +371,8 @@ impl Viewer {
         // `v.maxCol = Math.max(v.maxCol, nCols)` (kept: the TS view keeps it), then `recalcGrid` at zoom 1
         act.grid.max_col = act.grid.max_col.max(n_cols);
         act.grid.max_row = act.grid.max_row.max(n_rows);
+        let e = self.extents.entry(si).or_default();
+        *e = (e.0.max(n_cols), e.1.max(n_rows));
         let (xs, ys) = (act.grid.col_geometry(1.0), act.grid.row_geometry(1.0));
         let w = uo_jsnum::math::max(1.0, uo_jsnum::math::round(xs.edge(n_cols).unwrap_or(0.0)));
         let h = uo_jsnum::math::max(1.0, uo_jsnum::math::round(ys.edge(n_rows).unwrap_or(0.0)));

@@ -96,6 +96,8 @@ export function bindSlidesEditor(w, uo) {
     setTextLang(lang) { w.uo_slides_editor_set_text_lang(this.#live(), ...text(lang)); }
     /** false: the answers name the changed parts without their bytes (an empty `bytes`; absent = removed) */
     setMirror(on) { w.uo_slides_editor_set_mirror(this.#live(), on ? 1 : 0); }
+    /** the identity of the editor (the `sourceId` of the clips it copies; ids count from 1 per instance) */
+    sessionId() { return w.uo_slides_editor_session_id(this.#live()); }
     /** the clip bytes of a shape of the current slide (a `Clip` message), or null when it cannot be copied */
     copyShape(id) {
       const { status, data } = take(w.uo_slides_editor_copy_shape(this.#live(), this.#deck, ...text(id)));

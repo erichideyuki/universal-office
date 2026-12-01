@@ -756,10 +756,22 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             (format!("[{}]", items.join(",")), false)
         }
         "preview_size" => {
-            // preview_size col|row index px: the live preview of a header-edge drag in the viewer (no model change)
+            // preview_size col|row index px: the live preview of a header-edge drag (no model change): the session answers the
+            // width/height reads with it and the viewer draws it, also across a rebuild, until `resize_drag` commits the drag
             let (i, px) = (u(args.get(1)).ok_or("bad index")?, n(args.get(2)).ok_or("bad px")?);
-            e.viewer.preview_size(a0 == "col", i, px);
+            s.preview_size(a0 == "col", i, px);
+            let vi = s.selection().sheet;
+            if sync_viewer(e, vi).is_ok() {
+                e.viewer.preview_size(a0 == "col", i, px);
+            }
             (dash, false)
+        }
+        "reset_measures" => {
+            // fonts arrived after the measurements (`onFontsChanged`): the session's tables and the viewer's start over (the
+            // rebuilt viewer fits its rows again); the session's fits wait for the shell (`state.fit`)
+            s.reset_measures();
+            e.viewer.measure = MeasureTable::new();
+            (dash, true)
         }
         "bar_text" => {
             let sel = s.selection();
@@ -827,15 +839,19 @@ pub unsafe extern "C" fn uo_sheet_edit_set_accent(h: *mut UoSheetEditor, ptr: *m
     }
 }
 
-/// The viewer shows the current model: rebuilt after a change (the cell measurement table is kept; a new stream generation, so
-/// the shell's decoder starts its tables over; the drawings' rules re-applied), the sheet activated with the shell's metric
-/// families.
+/// The viewer shows the current model: rebuilt after a change (the cell measurement table and the grown extents are kept; a new
+/// stream generation, so the shell's decoder starts its tables over; the drawings' rules re-applied; a drag preview re-applied),
+/// the sheet activated with the shell's metric families.
 fn sync_viewer(e: &mut UoSheetEditor, vi: usize) -> Result<usize, i32> {
-    if e.viewer_gen != e.model_gen {
+    let rebuilt = e.viewer_gen != e.model_gen;
+    if rebuilt {
         let measure = std::mem::replace(&mut e.viewer.measure, MeasureTable::new());
+        let extents = std::mem::take(&mut e.viewer.extents);
         e.stream_gen = e.stream_gen.wrapping_add(1).max(1);
         e.viewer = Viewer::new(&e.session.book, e.stream_gen, e.clock);
         e.viewer.measure = measure;
+        // the extents grown by `debugGridEdges`/`renderRegionToCanvas` stay for the life of the view (the TS view keeps them)
+        e.viewer.extents = extents;
         if e.rules != 0 {
             e.viewer.set_rules(rules_of(e.rules));
         }
@@ -844,7 +860,13 @@ fn sync_viewer(e: &mut UoSheetEditor, vi: usize) -> Result<usize, i32> {
     }
     let si = e.session.views.get(vi).map(|v| v.sheet).ok_or(NO_SHEET)?;
     match e.viewer.activate(&mut e.session.book, si, &e.metrics) {
-        Ok(()) => Ok(si),
+        Ok(()) => {
+            // a header-edge drag in progress survives a rebuild of the viewer
+            if let Some(p) = e.session.preview().filter(|p| rebuilt && p.view == vi) {
+                e.viewer.preview_size(p.cols, p.index, p.px);
+            }
+            Ok(si)
+        }
         Err(ViewError::NeedMeasures) => Err(NEED),
         Err(_) => Err(NO_SHEET),
     }

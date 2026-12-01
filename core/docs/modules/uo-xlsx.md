@@ -3858,3 +3858,125 @@ the element fell back); the read-only list first held workbooks with RAND/NOW (o
 SH1 workbook (C5b-5); the export harness needed EX-1's alias on both sides. Environment: D: filled up during the lint run
 (the shared target `sheet-perf` at 31 GB with three frontiers): 7 GB of incremental caches older than 30 minutes removed
 (no links inside, checked); the later cargo runs with `CARGO_INCREMENTAL=0`.
+
+## Sheet Rust-only (as built) (2026-11-26, Opus 5.5; Step 2 of `rust-only-plan.md` for `<universal-sheet>`, wave C1)
+
+`<universal-sheet>` has one engine: the editor module. Every workbook opens once, in `uo-sheet-editor.wasm` (the viewer's
+display list, the calc and the editing session in one instance per page); `.xls` is converted first by `uo-xls.wasm`; the
+exports go only through `uo-sheet-export.wasm`. The `engine` attribute, the TS fall-backs (`rustToTs`, `rustFallback`,
+`syncTsFromRust`, the TS exporters of `chrome-app.ts`, `formatNumeric`'s TS answer), the `rustMode` branches, the TS fields of
+`SheetView` and the TS painters are gone; nothing in the product imports `sheet-core`, `calc`, `slides-core`, `charts`,
+`drawingml` or the engine parts of `fonts` (the packages themselves stay until wave C2).
+
+### What was deleted (`sheet/packages/sheet`)
+
+| | |
+|---|---|
+| `src/` (21 files) | `cell-paint`, `cell-text`, `borders`, `fills`, `table-styles`, `table-styles-data`, `pivot-styles`, `cf-icons`, `cf-formula`, `cond-format`, `spill-border`, `text-metrics`, `row-descent-data`, `sheet-calc`, `calc-io`, `entry`, `entry-format`, `edit-text`, `drawings`, `cell-format`, `formula-locale` |
+| reduced | `universal-sheet.ts` 5,381 → 2,451 lines (the shell only); `number-formats.ts` → the `NumberFormatKind` type (the codes and Increase/Decrease Decimal are the session's); `grid-layout.ts` → the hit tests and `MergeIndex`; `rust-engine.ts`, `format-numeric.ts`, `sheet-engine.d.ts` (the viewer-workbook surface the element no longer uses) |
+| `test/` | `cell-styles`, `cell-text`, `cond-format`, `drawings`, `entry` (+ `fixtures/entry-ptbr.json`), `sheet-calc`, `style-pool`, `text-metrics` (TS-path only); the parts of `grid-layout.test.ts` for the deleted helpers |
+| lines | `src/` +974 −9,131; `test/` +75 −1,398 |
+
+Kept and converted to the Rust element (vitest over the fake DOM, `uo-sheet-editor.wasm` from `UO_SHEET_EDITOR_WASM` or
+`core/target/pkg-wasm/`, skipped without it): `editing.test.ts` (+3 tests: readiness, an unreadable file, `formatNumeric`), `chrome.test.ts`,
+`i18n-es.test.ts`, `grid-layout.test.ts` (+`MergeIndex`), `formula-autocomplete.test.ts` — 48/48 (35 skipped without the module).
+
+### Readiness (item 1) and errors
+
+| | |
+|---|---|
+| `loadXlsx(bytes)` / `newWorkbook()` | return the promise of the open (also `el.ready`): resolved when the session answers, rejected when the workbook cannot be opened; `us-load` fires at once (the bars rename the title on it, also for `newWorkbook` on an open session), `us-ready` when open; a later load supersedes an earlier one (whose promise then resolves without opening) |
+| before `ready` | the element has no sheets: reads answer an empty workbook (`getSheetNames()` `[]`, `getCellFormat()` defaults, `isDirty()`/`canUndo()` false, `undo()` false); the editing methods throw (`… no workbook is open (await loadXlsx() or the ready promise)`); `setDirty`, selection, zoom and sheet switches are harmless no-ops. The bars' commands are disabled meanwhile (`loaded` = sheet names) |
+| no WebAssembly | `typeof WebAssembly === 'undefined'`: the load rejects, `error` = `{ code: 'no-webassembly' }`, `us-error`, a message box over the grid (`role="alert"`, part `error`, `UI_TEXT` en/pt/es through `pickLabels`) |
+| the module or the file fails | `open` (same path); a trap (`WebAssembly.RuntimeError`) in any command: `engine` — the session is dropped, the views cleared (the bars disable), the message asks to open the workbook again |
+| a refused command | `us-error` `{ code: 'command', op, message }` + a console warning; nothing changes; the API answers its "nothing happened" value (`{ ok: false }`, `null`, `0`); `addSheet` throws |
+| decided | queued operations were rejected: a queued edit cannot give its synchronous answer (`setCellValue` → `EditResult`, `addSheet` → the name) before the open, so editing before `ready` throws instead |
+
+### The eight items of "Left for step 2"
+
+| # | Item | Fix |
+|---|---|---|
+| 1 | readiness | above |
+| 2 | TS fall-backs, `rustMode`, TS painters, bridge, exporters | deleted (table above); exports: `exportAs(kind, xlsx, opts)` (rejects on an error) — `chrome-app.ts` has no TS exporter; `formatNumeric` (S2-1 → step 2): synchronous, answers from a sheet module on the page (any element that opened a workbook, or `await loadFormatNumeric()`, which now loads the EDITOR module), throws before one |
+| 3 | double open | decided: **the editor module only**, numbers below. The viewer-first path (`openSheetWorkbook`, the probe, `moveRustToCalc`) is gone from the element; `uo-sheet.wasm` is no longer shipped (build-pkg) — the module and its JS stay for `sheet_api`/`sheet_route` and C2 |
+| 4 | extents lost at a rebuild | `Viewer::extents` (`uo-xlsx/src/view/mod.rs`): the minimum extents asked per workbook sheet (`edges` min cols/rows, `emit_region`), applied in `activate` — kept across sheet switches; the editor carries them over its rebuilds (`sync_viewer`) as it carries the measurement table |
+| 5 | drag preview only in the editor's viewer | `Session::preview_size` / `ResizePreview` (`session/read.rs`): the session's `column_width`/`row_height_pt` answer the dragged size (as the TS `colWidths` map did), the viewer draws it and `sync_viewer` re-applies it after a rebuild (an edit during a drag); `resize_drag` ends it (also through its undo) |
+| 6 | undo after a waiting fit | measured, no change needed: `restore_step` fits every restored view again, so an entry whose "after" side was taken while the fit waited restores measured heights at once (`tests/edit_shell.rs`: a shell-driven session — no native measurer — equals a native one over format/undo/redo; the only waits after undo/redo are characters never measured, answered by the shell's settle in the same command) |
+| 7 | late fonts | `reset_measures` (wasm command; `Session::reset_measures`): the session's measurement table and autofit widths start over and every view is fitted again (waits for the shell: `state.fit`), the viewer's table too (its rebuild re-fits); `SheetFrames.resetMetrics` re-sends the metric families (a family the browser lacked may be there now). The element calls it from `onFontsChanged` only when the workbook's fonts measure differently (a signature: the metric family and a probe width, regular and bold, per font name) — the fake DOM never changes, so the harnesses are untouched |
+| 8 | hyperlinks without a scheme filter | Write's rule (`SAFE_LINK = /^(https?:\|mailto:)/i` of `universal-document-viewer.ts`, opened with `noopener,noreferrer`, other schemes only through the host on a cancelable event): `us-link-click` `{ ref, address, location }` first; not cancelled → `http(s):`/`mailto:` opens, other targets do not, an internal location selects its sheet and cell. (`uo_sheet_link_at` of the viewer module also hands out `tel:`; the element follows Write's list.) |
+
+### Double open: the numbers (giant-1m; Node 24, i5-14600KF shared with the two other C1 frontiers' builds, so absolute times are high)
+
+| | Before (`b0d71843` element: viewer, then the editor) | Now (the editor module only) |
+|---|---|---|
+| `tests/sheet_open_bench.mjs` (fake DOM, 3 runs, medians): `loadXlsx` blocks / editor ready | 0.1 / 3,973.8 ms | 0.1 / **1,893.6 ms** |
+| wasm linear memory after the open | 19.1 MiB in 2 instances | **9.9 MiB in 1** |
+| first frame, the modules alone (median of 5): open + activate/settleFit + one 1080p viewport | viewer module 1,951 ms (giant-1m needs the full plan) | editor module **1,492 ms** (open 1,460) |
+| downloads before the first frame | `uo-sheet.wasm` 1.39 MB gzip, then `uo-sheet-editor.wasm` 2.37 MB | `uo-sheet-editor.wasm` 2.37 MB |
+
+The viewer-first path did not show the first frame earlier on giant-1m (its open is not cheaper), held two copies of the
+workbook, and downloaded 1.39 MB more in total; a small workbook's first frame now waits for the larger module (≈ 1 MB more
+before it on a cold cache). Chosen by memory and total time.
+
+### Verification
+
+| Run | Result |
+|---|---|
+| `uo-wasm/tests/sheet_edit_element.mjs` (TS side = the FROZEN element, `ts-strict`; `uo-sheet-editor` count build) | **851/851** (the fall-back facet is now the injected-failure facet: `us-error` `command`, nothing changed, the session keeps editing), 0 failed commands; read facets **10,968/10,992 + 24 declared** (S1-D1); keyboard **1,350/1,350**; Excel rules **12/12** |
+| `uo-wasm/tests/sheet_export_element.mjs` | **97/97** (the fall-back facet → an injected failure of the export module rejects the export; the next export works), 12 Excel-paginated PDFs from the module |
+| guard (both harnesses, `sheet_element_support.mjs`) | the counting shims are replaced by the bundle itself: **0 TS engine modules in the Rust bundle** (133 inputs with code; `ENGINE_MODULES` of `tools/build-pkg.mjs` + `sheet-core` + `calc`); self-check: the frozen TS bundle has 194 (export harness 186) |
+| `uo-wasm/tests/sheet_export_browser.mjs` (Chromium, the published package) | 6/6 formats = native digests, PDF, live edit, **no WebAssembly → `no-webassembly` and the message shown**, displays and names = the frozen element's, a chart sheet painted (39,411 px); wasm fetched: only `uo-sheet-editor.wasm`, `uo-sheet-export.wasm` |
+| `tools/build-pkg.mjs sheet` | `rustOnly` + `engineModules: ['sheet/packages/sheet-core/', 'sheet/packages/calc/']` on the generic `assertNoEngineModules` (added by the Slides frontier): **0 TS engine modules (93 inputs checked)** |
+| `uo-wasm/tests/sheet_edit.test.mjs` | 15/15 (+3: extents across a rebuild and a sheet switch, the drag preview, `reset_measures`) |
+| `sheet_api` / `sheet_route` / `sheet_xls` / `sheet_export.test` | 5 + 1 skipped / 5/5 / 4/4 / 8 + 1 skipped |
+| `cargo test -p uo-xlsx --features edit,facet --test edit_shell` (new) | 3/3 (items 5, 6, 7) |
+| `cargo test -p uo-xlsx --all-features --lib --tests` | 35 test binaries green; `edit_parity` 16,064 facets, 16,009 equal, 55 declared (C5b-5), 0 unexplained; 800/800 results |
+| `cargo test -p uo-ffi` | 16 binaries green (digests untouched) |
+| clippy `-D warnings --no-deps` | clean: uo-xlsx native all-targets all-features; uo-wasm native (`sheet,sheet-edit`) and wasm32 (`sheet`, `sheet,sheet-edit`, `sheet-xls`, `sheet-export`); uo-xlsx wasm32 `view`, `edit`. `float-casts.sh` (uo-xlsx, uo-wasm) and the float-cast lints with `view,edit`: none; `grep-bans.sh` clean; rustfmt clean |
+| viewport budgets (`examples/view_bench.rs`, native release; `js/bench-wasm.mjs` and the editor module's viewport, wasm; CPU shared) | native giant-1m **0.589 ms**, giant-200k 0.668 ms (≤ 1 ms); wasm viewer giant-1m 1.595 ms, editor module (the element's path) giant-1m **1.659 ms**, giant-200k 2.033 ms (≤ 2.5 ms); messages unchanged (42,963 / 48,529 B) |
+| sheet vitest, `tsc` of the package (path-mapped over the main checkout's tools) | 48/48; `tsc` clean (the 6 unresolved converter imports went with the TS exporters) |
+| the demo (`npm run build:demo` → `demo/build.mjs`: splitting, the engine aliases, the modules copied to `demo/chunks/`) | builds; in Chromium the showcase opens, edits and paints through the engine with the bars |
+
+### Sizes
+
+| | Before | After |
+|---|---|---|
+| the product's JS (as `build-pkg`: minified, split; pdfjs external) | 13 files, 2,275,089 B (751,750 B gzip); `index.js` 1,147,795 B; 190 engine inputs | 12 files, **674,802 B (206,601 B gzip)**; `index.js` **87,591 B**; 0 |
+| `uo-sheet-editor.wasm` (`--profile wasm`, gzip -9) | 6,897,037 B / 2,365,385 B | 6,901,206 B / 2,366,365 B (+1 KB: preview, reset, extents) |
+| `uo-sheet.wasm` | 3,892,293 B / 1,389,358 B (shipped) | 3,894,895 B / 1,390,845 B (not shipped) |
+| `uo-xls.wasm`, `uo-sheet-export.wasm` | 314,383 B, 1,592,032 B gzip | unchanged |
+
+### API changes (CHANGELOG 0.10, "Sheet (`@universal-office/sheet`): Rust is the only engine")
+
+`loadXlsx`/`newWorkbook` → `Promise<void>`; new `ready`, `error`, `us-ready`, `us-error`, `us-link-click`; `formatNumeric` throws
+before a module is loaded; `exportWithRust` → `exportAs` (rejects); `configureEngine({ wasm, xlsWasm, exportWasm, rules })` with
+`wasm` = the editor module (`configureEditor` a deprecated alias); removed `getEngine()`, `shouldRecalcOnOpen`, the `engine`
+attribute; `FontChange`/`AlignChange` (and new `Border`, `BorderEdge`, `EditResult`, `SheetErrorCode`) are the element's own
+types; `fileName` no longer reaches `CELL("filename")` (the session has no command for it; the exports' `&F` still use it);
+`us-edit` now fires for the single-cell writes (`setCellValue`, `setActiveCellText`, the editor's commit), as the TS did.
+
+### Files
+
+Rust: `uo-xlsx/src/view/mod.rs` (`Viewer::extents`), `session/{read.rs (ResizePreview, preview_size, reset_measures), mod.rs,
+ops.rs (column_width/row_height_pt read the preview; resize_drag ends it)}`, `tests/edit_shell.rs` (new); `uo-wasm/src/sheet_edit.rs`
+(`preview_size` through the session, `reset_measures`, `sync_viewer` carries extents and the preview). JS glue:
+`uo-wasm/js/{sheet-engine.ts (SheetFrames.resetMetrics), sheet-editor-engine.ts (resetMetrics)}`. Element:
+`sheet/packages/sheet/{src/{universal-sheet.ts, rust-engine.ts, format-numeric.ts, number-formats.ts, grid-layout.ts, index.ts,
+chrome-app.ts, chrome.ts, sheet-engine.d.ts}, test/*, demo/{build.mjs (new), .gitignore (new)}, package.json, tsconfig.json,
+vitest.config.ts, README.md}`. Harnesses: `uo-wasm/tests/{sheet_element_support.mjs, sheet_edit_element.mjs,
+sheet_export_element.mjs, sheet_export_browser.mjs, sheet_open_bench.mjs, sheet_edit.test.mjs}`. Shared: `tools/build-pkg.mjs`
+(`sheet`: `rustOnly`, `engineModules`; `shipSheetWasm` without `uo-sheet.wasm`; the call passes the product's extra modules),
+`CHANGELOG.md`.
+
+### Left for C2/D
+
+- C2: delete `sheet/packages/sheet-core` and `sheet/packages/calc` (nothing in the product imports them); `sheet/package.json`'s
+  `build` still builds them first; the viewer-workbook JS of `uo-wasm/js/sheet-engine.ts` (`openSheetWorkbook`, the probe,
+  `SheetBook`) and `uo-sheet.wasm` serve only `sheet_api`/`sheet_route` now — keep or drop with them.
+- D (Step 6): the tracked `demo/bundle.js` is the 0.9 TS bundle (not rebuilt here: the coordinator rebuilds versioned bundles);
+  `build:demo` now writes `demo/bundle.js` + `demo/chunks/*.js` and copies the three modules (ignored) — the desktop app must
+  ship them; `build:site-live` (single file) needs the modules next to `site/assets/universal-sheet.js`; Write's
+  `build:demo-sheet` (`write/packages/editor/package.json`) has no `sheet-engine` aliases (it did not build the engine before
+  either); `publish-packages.yml` no longer needs `uo-sheet.wasm` for the sheet.
+- `fileName` → `CELL("filename")`: a session command to set the file name (the TS had it through `SheetCalc.fileName`).
+- The bars' commands run before `ready` are disabled, but a host calling an editing method then gets an exception (decided above).

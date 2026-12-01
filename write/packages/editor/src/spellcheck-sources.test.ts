@@ -5,7 +5,8 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { blankDocxPackage, DocxPackage } from '@universal-office/docx-core';
+import { strFromU8, unzipSync } from 'fflate';
+import { docxOf } from '../../../test-support/docx-fixture.js';
 import { installFakeDom, type FakeDom, type FakeNode } from '../../../test-support/fake-dom.js';
 import { installColorSchemeEnv } from '../../../test-support/color-scheme-env.js';
 import { clearSpellSources, registerDictionary, registerSpellcheck, registeredDictionaries, spellcheckAvailable } from '@universal-office/spell-sources';
@@ -23,21 +24,16 @@ const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main
 
 /** .docx com um parágrafo no idioma dado (w:lang do run). */
 function docxInLang(text: string, lang: string): Uint8Array {
-  const pkg = blankDocxPackage();
-  pkg.setPartText('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>`
-    + `<w:p><w:r><w:rPr><w:lang w:val="${lang}"/></w:rPr><w:t xml:space="preserve">${text}</w:t></w:r></w:p>`
-    + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>');
-  return pkg.save();
+  return docxOf(`<w:p><w:r><w:rPr><w:lang w:val="${lang}"/></w:rPr><w:t xml:space="preserve">${text}</w:t></w:r></w:p>`);
 }
+/** a part of a saved .docx */
+const partOf = (bytes: Uint8Array, name: string): string => strFromU8(unzipSync(bytes)[name]!);
 
 /** .docx sem idioma em lugar nenhum (nem run, nem estilos, nem padrões). */
 function docxWithoutLang(text: string): Uint8Array {
-  const pkg = blankDocxPackage();
-  pkg.setPartText('word/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`);
-  pkg.setPartText('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>`
-    + `<w:p><w:r><w:t xml:space="preserve">${text}</w:t></w:r></w:p>`
-    + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>');
-  return pkg.save();
+  return docxOf(`<w:p><w:r><w:t xml:space="preserve">${text}</w:t></w:r></w:p>`, {
+    styles: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`,
+  });
 }
 
 let dom: FakeDom;
@@ -147,9 +143,9 @@ describe('loaders registrados', () => {
     ed.pasteText('El ordenadr llegó tarde.');
     ed.setSelection({ para: 0, offset: 0 });
     expect((await ed.nextMisspelling())?.lang).toBe('es');
-    const saved = DocxPackage.load(await ed.save('docx') as Uint8Array);
-    expect(saved.getPartText('word/styles.xml')).toContain('<w:lang w:val="es-ES"');
-    expect(saved.getPartText('word/settings.xml')).toContain('<w:themeFontLang w:val="es-ES"');
+    const saved = await ed.save('docx') as Uint8Array;
+    expect(partOf(saved, 'word/styles.xml')).toContain('<w:lang w:val="es-ES"');
+    expect(partOf(saved, 'word/settings.xml')).toContain('<w:themeFontLang w:val="es-ES"');
   }, 120_000);
   it('spellcheck-default-lang inválido vale como ausente, na revisão e no documento novo', async () => {
     registerSpellcheck(() => import('../../../../shared/spell/src/hunspell/wasm.js'));
@@ -159,8 +155,8 @@ describe('loaders registrados', () => {
     ed.setSelection({ para: 0, offset: 0 });
     expect((await ed.nextMisspelling())?.lang).toBe('pt-BR');
     ed.newDocument();
-    const saved = DocxPackage.load(await ed.save('docx') as Uint8Array);
-    expect(saved.getPartText('word/styles.xml')).toContain('<w:lang w:val="pt-BR"');
+    const saved = await ed.save('docx') as Uint8Array;
+    expect(partOf(saved, 'word/styles.xml')).toContain('<w:lang w:val="pt-BR"');
   }, 120_000);
   it('o dicionário do usuário fica onde o app hospedeiro guarda (host.userDictionary)', async () => {
     registerSpellcheck(() => import('../../../../shared/spell/src/hunspell/wasm.js'));

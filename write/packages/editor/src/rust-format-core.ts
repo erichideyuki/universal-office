@@ -54,14 +54,7 @@ export class FormatCtx extends Ctx {
     return o;
   }
 
-  /** the element's own (TS) method, run on the element (`proto[name].apply(el, args)`) */
-  ts(name: string, args: unknown[]): unknown {
-    const el = this.el;
-    const f = (this.proto as Record<string, unknown>)[name];
-    return el && typeof f === 'function' ? (f as (...a: unknown[]) => unknown).apply(el, args) : undefined;
-  }
-
-  constructor(ed: RustEditor, readonly proto: object) {
+  constructor(ed: RustEditor) {
     super(ed, apiOf(ed));
   }
 }

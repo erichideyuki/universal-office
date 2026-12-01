@@ -3,11 +3,17 @@
 // de status) e TODO comando do registro tem o texto em espanhol. As fórmulas
 // continuam no idioma de `formula-locale` (não há tabela de nomes em espanhol).
 // Elemento de verdade sobre o DOM falso.
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe as suite, expect, it, vi } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { installFakeDom, type FakeDom, type FakeNode } from '../../../../write/test-support/fake-dom.js';
 import type { CommandRegistry, Lbl } from '@universal-office/ui';
 import type { UniversalSheetElement as Sheet } from '../src/universal-sheet.js';
 import type { UniversalSheetPlugin } from '../src/plugins.js';
+
+const WASM = process.env.UO_SHEET_EDITOR_WASM ?? fileURLToPath(new URL('../../../../core/target/pkg-wasm/uo-sheet-editor.wasm', import.meta.url));
+/** the element needs its engine (`uo-sheet-editor.wasm`); without the module the suites are skipped */
+const describe = existsSync(WASM) ? suite : suite.skip;
 
 let dom: FakeDom;
 let Ctor: typeof Sheet;
@@ -27,6 +33,7 @@ beforeAll(async () => {
     set(v: number) { d.set!.call(this, v); },
   });
   Ctor = (await import('../src/universal-sheet.js')).UniversalSheetElement;
+  if (existsSync(WASM)) Ctor.configureEngine({ wasm: new Uint8Array(readFileSync(WASM)) });
   await import('../src/chrome.js');
 }, 60_000);
 afterAll(() => {
@@ -35,12 +42,12 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   el = new Ctor();
   el.setAttribute('lang', 'es-MX');
   el.setAttribute('formula-locale', 'en-US');
   dom.document.body.appendChild(el as unknown as FakeNode);
-  el.newWorkbook();
+  if (existsSync(WASM)) await el.newWorkbook();
 });
 afterEach(() => {
   (el as unknown as FakeNode).remove();

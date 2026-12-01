@@ -4,10 +4,11 @@
 // every runtime export re-exported through a Proxy that counts calls, constructions and property reads (static members of classes
 // included) while `globalThis.__uoGuard.on` — so a harness can prove that `engine="rust"` uses none of them (the method of the Sheet
 // frontier's `sheet_element_support.mjs`, adapted to the browser bundles). The export lists come from esbuild's metafile of each real
-// entry. The packages' module bodies are still EVALUATED when the page loads (the elements import them statically for their TS path,
-// which stays behind the `engine` switch until Step 2): the guard counts uses, not loads.
+// entry. Since the Rust-only step (wave C1, "Slides Rust-only (as built)") the elements import none of those packages: the page bundle
+// holds no engine module and no shim (`engineInputs`, `guardShims` over the metafile), so the guard's pass is "0 modules + 0 uses".
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { ENGINE_MODULES } from '../../../../../../tools/build-pkg.mjs';
 
 /** The engine packages the Rust path must not use, and their sources (relative to the repository). */
 export const GUARDED = {
@@ -55,6 +56,27 @@ export async function guardAliases(esbuild, { repo, outDir, alias, nodePaths }) 
     over[pkg] = file;
   }
   return over;
+}
+
+/**
+ * The inputs of a bundle (esbuild metafile, paths relative to `absWorkingDir` = `repo`) that are TS engine modules with bytes in an
+ * output (the list of tools/build-pkg.mjs `ENGINE_MODULES`, the products' own check), repository-relative.
+ */
+export function engineInputs(metafile, repo) {
+  const hits = new Set();
+  for (const o of Object.values(metafile.outputs)) {
+    for (const [f, v] of Object.entries(o.inputs)) {
+      if (!v.bytesInOutput) continue;
+      const r = slash(resolve(repo, f)).replace(`${slash(repo)}/`, '');
+      if (ENGINE_MODULES.some((m) => (m.endsWith('/') ? r.startsWith(m) : r === m))) hits.add(r);
+    }
+  }
+  return [...hits].sort();
+}
+
+/** The counting shims (`guardAliases`) a bundle carries: none when nothing imports the engine packages. */
+export function guardShims(metafile) {
+  return Object.keys(metafile.inputs).filter((f) => /guard-shims[\\/]shim-/.test(f));
 }
 
 /** Page side: turns the counters on (cleared) or off, and reads them as `[name, count]`, most used first. */

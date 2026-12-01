@@ -496,7 +496,7 @@ class SheetChrome {
       void (async () => {
         const bytes = new Uint8Array(await f.arrayBuffer());
         if (!looksLikeWorkbook(f.name, bytes)) { this.flash(this.L.notWorkbook(f.name)); return; }
-        this.app.openBytes(bytes, f.name);
+        await this.app.openBytes(bytes, f.name);
         this.sync();
       })();
     }, { signal });

@@ -1,0 +1,3 @@
+# the engine modules the demo build copies next to the bundle (build outputs, not sources)
+*.wasm
+chunks/*.wasm
