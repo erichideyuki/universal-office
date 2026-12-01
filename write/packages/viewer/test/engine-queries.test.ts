@@ -9,7 +9,8 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { blankDocxPackage, type CustomInline } from '@universal-office/docx-core';
+import { type CustomInline } from '../../editor/src/write-types.js';
+import { blankPackage as blankDocxPackage } from '../../../test-support/docx-fixture.js';
 import { installFakeDom, type FakeDom, type FakeNode } from '../../../test-support/fake-dom.js';
 import type { UniversalDocumentViewerElement as Viewer } from '../src/universal-document-viewer.js';
 import type { ViewerInlineClickDetail, ViewerLinkClickDetail } from '../src/plugins.js';

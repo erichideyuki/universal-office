@@ -1,12 +1,5 @@
-/**
- * Plano de Fundo da Página (guia Design): os efeitos de preenchimento da Cor da
- * Página como o Word os grava (oráculo write/tools/page-lab, page-oracle2: cada
- * estilo/variante do diálogo Efeitos de Preenchimento → atributos do v:fill) e as
- * predefinições de gradiente PRÓPRIAS (as do Word são dele; como o LibreOffice,
- * um conjunto nosso, com nomes nossos).
- */
-import type { UiLang } from '@universal-office/ui';
-import { oneColorGradientColor2, WORD_PATTERNS, type PageBackground, type PageFill } from '@universal-office/docx-core';
+
+import type { PageFill } from './write-types.js';
 
 export type GradientStyle = 'horizontal' | 'vertical' | 'diagonalUp' | 'diagonalDown' | 'fromCorner' | 'fromCenter';
 
@@ -72,35 +65,6 @@ export const GRADIENT_PRESETS: readonly { id: string; name: { en: string; pt: st
   { id: 'citrus', name: { en: 'Citrus', pt: 'Cítrico', es: 'Cítrico' }, stops: [{ pos: 0, color: 'FFF9C4' }, { pos: 0.5, color: 'FFD54F' }, { pos: 1, color: 'FF9F43' }] },
 ];
 
-/** O v:fill (e a cor da página) de um efeito pedido. `patternGif`/`title` vêm do chamador. */
-export function pageFillFrom(input: PageFillInput, lang: UiLang, patternGif: (prst: string) => Uint8Array | null): PageBackground | null {
-  if (input.type === 'pattern') {
-    const p = WORD_PATTERNS.find((x) => x.prst === input.pattern);
-    const gif = patternGif(input.pattern);
-    if (!p || !gif) return null;
-    return { color: input.color, fill: { type: 'pattern', color: input.color, color2: `#${input.background.toLowerCase()}`, title: p.title[lang], image: { data: gif, ext: 'gif' } } };
-  }
-  if (input.type === 'picture' || input.type === 'texture') {
-    const ext = input.ext.toLowerCase() === 'jpg' ? 'jpeg' : input.ext.toLowerCase();
-    return { fill: { type: input.type === 'picture' ? 'frame' : 'tile', title: input.name.replace(/\.[^.]+$/, ''), image: { data: input.data, ext } } };
-  }
-  if (input.type !== 'gradient') return null;
-  const geo = gradientGeometry(input.style, input.variant);
-  if (input.colors === 'one') {
-    return { color: input.color, fill: { ...geo, color: input.color, color2: oneColorGradientColor2(input.degree), method: 'linear sigma' } };
-  }
-  if (input.colors === 'two') {
-    return { color: input.color, fill: { ...geo, color: input.color, color2: `#${input.color2.toLowerCase()}` } };
-  }
-  const pre = GRADIENT_PRESETS.find((p) => p.id === input.preset) ?? GRADIENT_PRESETS[0]!;
-  const first = pre.stops[0]!.color, last = pre.stops[pre.stops.length - 1]!.color;
-  return { color: first, fill: { ...geo, color: first, color2: `#${last.toLowerCase()}`, colors: pre.stops, method: 'none' } };
-}
 
-/** Tom/sombra da paleta (−1..1) → w:themeTint / w:themeShade (hex de 2 dígitos, como o Word: 0,8 → 33; −0,25 → BF). */
-export function themeTintShade(ref: ThemeColorRef): { themeTint?: string; themeShade?: string } {
-  const hex = (v: number): string => Math.round(Math.max(0, Math.min(255, v))).toString(16).toUpperCase().padStart(2, '0');
-  if (ref.tint && ref.tint > 0) return { themeTint: hex(255 * (1 - ref.tint)) };
-  if (ref.shade && ref.shade > 0) return { themeShade: hex(255 * (1 - ref.shade)) };
-  return {};
-}
+
+

@@ -284,7 +284,6 @@ export function textHandlers(c: FormatCtx): Handlers {
     currentPage: (() => (continuousView(c) ? 1 : (c.ed as unknown as { currentPage(): number }).currentPage())) as never,
 
     // ── consultas que o TS responde do estado da casca (o código TS no elemento) ──
-    hasAuthor: (() => !!c.ts('hasAuthor', [])) as never,
     validBookmarkName: ((name: string) => validBookmarkName(name)) as never,
     tocEntrySuggestion: (() => {
       const el = c.el as unknown as { selectedText?: () => string } | null;

@@ -5,7 +5,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { blankDocxPackage } from '@universal-office/docx-core';
+import { docxOf } from '../../../test-support/docx-fixture.js';
 import { installFakeDom, type FakeDom, type FakeNode } from '../../../test-support/fake-dom.js';
 import type { UniversalWriteElement as Editor } from './universal-write.js';
 import type { UniversalWriteFontAsset } from './plugins.js';
@@ -25,14 +25,8 @@ const begin = (instr: string): string =>
   `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>`;
 const end = '<w:r><w:fldChar w:fldCharType="end"/></w:r>';
 
-/** .docx em branco (estilos do Word, ou só os dados) com o corpo dado. */
-function docx(body: string, styles?: string): Uint8Array {
-  const pkg = blankDocxPackage();
-  if (styles) pkg.setPartText('word/styles.xml', styles);
-  pkg.setPartText('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}`
-    + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>');
-  return pkg.save();
-}
+/** .docx mínimo (test-support/docx-fixture.ts) com o corpo dado e, se dados, os estilos. */
+const docx = (body: string, styles?: string): Uint8Array => docxOf(body, styles ? { styles } : {});
 
 const PLAIN = docx(p(r('Olá mundo')));
 /** tabela com fórmula de soma desatualizada (cache "0") */
@@ -52,7 +46,12 @@ let dom: FakeDom;
 let Ctor: typeof Editor;
 let ed: Editor;
 let events: boolean[];
-const type = (text: string): void => (ed as unknown as { type(t: string): void }).type(text);
+/** the proxy textarea the engine reads the typing and the keys from (rust-engine.ts `listen`) */
+const proxy = (): EventTarget & { value: string } => (ed as unknown as { input: EventTarget & { value: string } }).input;
+/** typed text: the `input` event of the proxy, as the browser sends it */
+const type = (text: string): void => { const i = proxy(); i.value = text; i.dispatchEvent(new Event('input', { bubbles: true })); };
+/** a key on the proxy (`keydown`, no modifier) */
+const key = (k: string): void => { proxy().dispatchEvent(Object.assign(new Event('keydown', { bubbles: true, cancelable: true }), { key: k, code: k })); };
 
 beforeAll(async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
@@ -145,14 +144,14 @@ describe('isDirty / setDirty / uw-dirty-change', () => {
   it('passo descartado sem mudança (Backspace no início do documento) não suja', () => {
     ed.load(PLAIN);
     ed.setSelection({ para: 0, offset: 0 });
-    (ed as unknown as { pressBackspace(): void }).pressBackspace();
+    key('Backspace');
     expect(ed.isDirty()).toBe(false);
     expect(events.at(-1) ?? false).toBe(false);
 
     // já sujo antes: descartar o passo não limpa
     type('a');
     ed.setSelection({ para: 0, offset: 0 });
-    (ed as unknown as { pressBackspace(): void }).pressBackspace();
+    key('Backspace');
     expect(ed.isDirty()).toBe(true);
   });
 

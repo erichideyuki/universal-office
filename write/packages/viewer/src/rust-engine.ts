@@ -1,5 +1,4 @@
-import type { CustomInline, DocumentLink } from '@universal-office/docx-core';
-import type { InlineRenderer } from '@universal-office/docx-layout';
+import type { CustomInline, DocumentLink, InlineRenderer } from '../../editor/src/write-types.js';
 import { isFontFile, type FontResolver, type FontVariant } from '@universal-office/fonts';
 import {
   WriteError, convertDoc, isCompoundFile, loadViewerModule,
@@ -70,10 +69,10 @@ export interface EngineDocument {
   layout(env: ViewerEnv, opts?: LayoutOptions): DecodedLayout;
   hyphenationPatterns(env: ViewerEnv, langs?: string[]): string[];
   free(): void;
-  /** wave B (W2): the document queries of the viewer's module (the editor's session answers them itself) */
-  links?(): DocumentLink[];
-  customInlines?(type?: string): CustomInline[];
-  bookmarkBlock?(name: string): number | null;
+  /** wave B (W2): the document queries (`getLinks`, `getCustomInlines`, `goToBookmark` of the viewer) */
+  links(): DocumentLink[];
+  customInlines(type?: string): CustomInline[];
+  bookmarkBlock(name: string): number | null;
 }
 
 /** wave B (W2): a plugin inline's box of the Rust path: the TS `RunBox<CustomInline>` plus what the renderer reads of the page. */
@@ -224,17 +223,17 @@ export class RustSession {
 
   /** wave B (W2): `getLinks()` from the engine (`documentLinks(full.blocks)` of the TS); [] without a document */
   links(): DocumentLink[] {
-    return this.doc?.links?.() ?? [];
+    return this.doc?.links() ?? [];
   }
 
   /** wave B (W2): `getCustomInlines(type?)` from the engine (`documentCustomInlines(full.blocks, type)` of the TS) */
   customInlines(type?: string): CustomInline[] {
-    return this.doc?.customInlines?.(type) ?? [];
+    return this.doc?.customInlines(type) ?? [];
   }
 
   /** wave B (W2): the body block a bookmark starts in (`full.bookmarks.get(name)` of the TS), or null */
   bookmarkBlock(name: string): number | null {
-    return this.doc?.bookmarkBlock?.(name) ?? null;
+    return this.doc?.bookmarkBlock(name) ?? null;
   }
 
   /** Libera um layout (idempotente). */
@@ -587,19 +586,4 @@ export class RustSession {
     return { lines: page.lines, para: t.para };
   }
 
-  /** O texto sob a caixa de um link: os caracteres das linhas da página que caem nela (o texto da execução inteira, no motor TS). */
-  boxText(dl: DecodedLayout, box: { page: number; x: number; y: number; w: number; h: number }): string {
-    const page = dl.pages[box.page];
-    if (!page) return '';
-    let out = '';
-    for (const l of page.lines) {
-      if (l.para === undefined || !l.chars || !(l.y < box.y + box.h && l.y + l.height > box.y)) continue;
-      const text = page.paras[l.para]?.text;
-      if (text === undefined) continue;
-      for (const c of l.chars) {
-        if (c.x >= box.x - 0.5 && c.x + c.w <= box.x + box.w + 0.5) out += text[c.o] ?? '';
-      }
-    }
-    return out;
-  }
 }

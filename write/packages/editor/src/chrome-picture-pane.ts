@@ -4,7 +4,7 @@
 // chama a API pública do <universal-write> (setImageFormat/setShapeFormat,
 // setShapeFill, setTextboxOptions, setImageAdjust, setImageCrop, *AltText…).
 import { colorGrid, openMenu, openPane, paneOpen, pickLabels, symbol, themePaletteColors, STANDARD_COLORS, type UiLang } from '@universal-office/ui';
-import type { DmlColor, PicLine, PicShadow, PicReflection, Pic3D, PictureFormat, ShapeFormat, ShapeFill } from '@universal-office/docx-core';
+import type { DmlColor, PicLine, PicShadow, PicReflection, Pic3D, PictureFormat, ShapeFormat, ShapeFill } from './write-types.js';
 import { kitOf } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import { dmlFromPick } from './chrome-picture.js';

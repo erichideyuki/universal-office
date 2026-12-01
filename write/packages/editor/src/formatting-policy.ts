@@ -1,13 +1,4 @@
-// Política de formatação do <universal-write>: o hospedeiro diz o que o usuário
-// pode formatar e o editor esconde o resto (barras, menus, galerias, diálogos e
-// atalhos), recusa o resto na API e converte o resto ao colar. É o modo "como o
-// Quill" de editores de documento com MODELO: estilos de parágrafo, fonte,
-// espaçamentos, bordas, margens etc. são do modelo (template), não do texto.
-// Nada disso toca o que já está no documento: carregar e salvar não filtram.
-//
-// Este módulo é PURO (sem DOM nem o elemento): tipos, preset, ids a ocultar,
-// conversão de estilos e a limpeza de props de run/parágrafo usada no colar.
-import type { ParaProps, RunProps } from '@universal-office/docx-core';
+
 
 /** Formatação de caractere que a política controla. */
 export type CharacterFormat =
@@ -174,34 +165,13 @@ export function resolvePolicy(p: FormattingPolicy | null | undefined): ResolvedP
 }
 
 /** O estilo (pela chave) é permitido? Normal sempre conta como o padrão do documento. */
-export function styleAllowed(rp: ResolvedPolicy | null, key: string): boolean {
+function styleAllowed(rp: ResolvedPolicy | null, key: string): boolean {
   return !rp?.styles || rp.styles.has(key);
 }
 
-/**
- * Estilo permitido mais próximo de um estilo de origem (chave normalizada), para
- * colar: Título N não permitido → o maior título permitido abaixo dele (Título 5–9
- * → o último título permitido); Título (Title) → Título 1; o resto → Normal.
- * Devolve a chave permitida ou null (= Normal, o padrão do documento).
- */
-export function nearestAllowedStyle(rp: ResolvedPolicy | null, key: string): string | null {
-  if (styleAllowed(rp, key)) return key === 'normal' ? null : key;
-  const styles = rp!.styles!;
-  const h = /^heading([1-9])$/.exec(key);
-  if (h) {
-    for (let n = Number(h[1]) - 1; n >= 1; n--) if (styles.has(`heading${n}`)) return `heading${n}`;
-    return null;
-  }
-  if (key === 'title' && styles.has('heading1')) return 'heading1';
-  return null;
-}
 
-/** Nome interno (w:name em inglês) de uma chave de estilo, para criar o estilo latente. */
-export function builtinNameOfKey(key: string): string | null {
-  const h = /^heading([1-9])$/.exec(key);
-  if (h) return `heading ${h[1]}`;
-  return ({ title: 'Title', subtitle: 'Subtitle', normal: 'Normal' } as Record<string, string>)[key] ?? null;
-}
+
+
 
 // ─────────────────────── ids das barras ───────────────────────
 
@@ -295,118 +265,24 @@ export function policySplitsToPlain(rp: ResolvedPolicy | null): Set<string> {
 
 // ─────────────────────── colar ───────────────────────
 
-const FONT_KEYS = ['fontAscii'] as const;
-const SIZE_KEYS = ['szHalfPt'] as const;
-const SPACING_KEYS = ['charSpacingTwips', 'scalePct', 'positionHalfPt', 'kernHalfPt'] as const;
 
-/**
- * Formatação de caractere de um trecho colado, só com o que a política permite
- * (o resto cai e o trecho herda o estilo do parágrafo). Não muda o objeto dado.
- */
-export function sanitizeRunProps<T extends Partial<RunProps>>(props: T, rp: ResolvedPolicy | null): T {
-  if (!rp) return props;
-  const p = { ...props } as Partial<RunProps> & Record<string, unknown>;
-  const off = (k: keyof RunProps): void => {
-    if (k === 'bold' || k === 'italic' || k === 'underline' || k === 'strike' || k === 'allCaps' || k === 'smallCaps') {
-      if (k in p) (p as Record<string, unknown>)[k] = false;
-    } else delete p[k];
-  };
-  if (!rp.allows('font')) for (const k of FONT_KEYS) off(k);
-  if (!rp.allows('fontSize')) for (const k of SIZE_KEYS) off(k);
-  if (!rp.char('bold')) off('bold');
-  if (!rp.char('italic')) off('italic');
-  if (!rp.char('underline')) { off('underline'); off('underlineStyle'); off('underlineColor'); off('underlineTheme'); }
-  if (!rp.char('underlineStyles')) { off('underlineStyle'); off('underlineColor'); off('underlineTheme'); }
-  if (p.doubleStrike && !rp.char('doubleStrike')) {
-    // tachado duplo vira o simples, se ele puder
-    if (rp.char('strike')) p.strike = true;
-    off('doubleStrike');
-  }
-  if (!rp.char('strike')) off('strike');
-  if ((p.vertAlign === 'superscript' && !rp.char('superscript')) || (p.vertAlign === 'subscript' && !rp.char('subscript'))) off('vertAlign');
-  if (!rp.char('color')) { off('color'); off('colorTheme'); }
-  if (!rp.char('highlight')) off('highlight');
-  if (!rp.char('link')) { off('link'); off('linkTip'); }
-  if (!rp.char('caps')) { off('allCaps'); off('smallCaps'); }
-  if (!rp.char('hidden')) { off('hidden'); off('webHidden'); }
-  if (!rp.char('charSpacing')) for (const k of SPACING_KEYS) off(k);
-  if (!rp.char('textEffects')) { off('textFx'); off('openType'); }
-  if (p.charStyle && rp.charStyles && !rp.charStyles.has(styleKey(p.charStyle))) {
-    // o estilo Hyperlink acompanha o link (é o que dá a cor dele)
-    if (!(p.link && styleKey(p.charStyle) === 'hyperlink')) off('charStyle');
-  }
-  return p as T;
-}
 
-/** Como o colar resolve estilos: chave de um id (pelo nome) e id de uma chave no destino. */
-export interface StyleResolver {
-  keyOf(id: string): string;
-  idOf(key: string): string | undefined;
-}
 
-/**
- * Formatação de parágrafo de uma marca colada, só com o que a política permite:
- * estilo convertido para o permitido mais próximo; alinhamento, recuos,
- * espaçamento, paginação, bordas, sombreamento, tabulações, quebras de página e
- * de seção, nível de tópico e capitular caem. A numeração fica (o editor a
- * converte para marcador/numerada). Não muda o objeto dado.
- */
-export function sanitizeParaProps(mark: ParaProps, rp: ResolvedPolicy | null, styles: StyleResolver): ParaProps {
-  if (!rp) return mark;
-  const m: ParaProps & Record<string, unknown> = { ...mark };
-  if (rp.styles) {
-    if (m.styleId) {
-      const key = nearestAllowedStyle(rp, styles.keyOf(m.styleId));
-      const id = key ? styles.idOf(key) : undefined;
-      if (id) m.styleId = id; else delete m.styleId;
-    }
-    // nível de tópico fora do estilo: os títulos são os estilos
-    delete m.outlineLvl;
-  }
-  if (!rp.allows('alignment')) delete m.alignment;
-  if (rp.indentation !== true) {
-    const left = m.indentLeftTwips;
-    delete m.indentLeftTwips; delete m.indentRightTwips; delete m.indentFirstLineTwips;
-    // 'steps': fica o recuo em passos de 0,5" (o indent do Quill), arredondado
-    if (rp.indentation === 'steps' && left && left > 0 && !m.numbering) {
-      const steps = Math.round(left / 720);
-      if (steps > 0) m.indentLeftTwips = steps * 720;
-    }
-  }
-  if (!rp.allows('spacing')) {
-    for (const k of ['lineTwentieths', 'spaceBeforeTwips', 'spaceAfterTwips', 'spaceBeforeAuto', 'spaceAfterAuto',
-      'keepNext', 'keepLines', 'widowControl', 'suppressAutoHyphens', 'textboxTightWrap'] as const) delete m[k];
-  }
-  if (!rp.allows('borders')) { delete m.borders; delete m.boxBorder; }
-  if (!rp.allows('shading')) delete m.shadingHex;
-  if (!rp.allows('tabs')) delete m.tabStops;
-  if (!rp.allows('pageBreaks')) delete m.pageBreakBefore;
-  if (!rp.allows('sectionBreaks') || !rp.allows('pageSetup')) delete m.sectionBreak;
-  if (!rp.allows('pageSetup')) delete m.suppressLineNumbers;
-  if (!rp.char('textEffects')) delete m.dropCap;
-  return m;
-}
 
-/** Tipo de lista de um formato de número (w:numFmt): marcador ou numerada. */
-export function listKindOfFormat(numFmt: string | undefined): ListKind {
-  return numFmt === 'bullet' ? 'bullet' : 'decimal';
-}
 
-/**
- * Lista colada sob a política: o tipo permitido (o outro, se só um é permitido)
- * e o nível dentro do limite. null = a política não permite lista: vira parágrafo.
- */
-export function policyList(rp: ResolvedPolicy | null, kind: ListKind, level: number): { kind: ListKind; level: number } | null {
-  if (!rp?.lists) return { kind, level };
-  const l = rp.lists;
-  const k: ListKind | null = (kind === 'bullet' ? l.bullet : l.decimal) ? kind : l.bullet ? 'bullet' : l.decimal ? 'decimal' : null;
-  return k ? { kind: k, level: Math.max(0, Math.min(l.levels - 1, level)) } : null;
-}
+
+
+
+
+
+
+
+
 
 // ─────────────────────── API (métodos do elemento) ───────────────────────
 
 /** O que a guarda precisa do elemento (a chave do estilo de um id). */
-export interface PolicyGuardHost {
+interface PolicyGuardHost {
   styleKeyOf(id: string): string;
 }
 

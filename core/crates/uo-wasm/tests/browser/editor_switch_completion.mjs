@@ -85,7 +85,6 @@ const helpers = () => {
       // decision 6: a deterministic <universal-sheet> (the same answers for both engines): Insert/Edit Excel Spreadsheet
       defineSheetStub();
       const el = document.createElement(window.__wtag(engine));
-      if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       el.setAttribute('author', 'Ana');
       el.setAttribute('lang', 'pt');
@@ -521,13 +520,47 @@ const SCRIPTS = {
       { key: 'Control+c' },
       { key: 'End' },
       { js: `const f = await el.pasteSpecialFormats(); await el.pasteSpecial('rtf', { link: f.link }); return [f.link, f.formats, el.getBookmarks({ hidden: true }).map((b) => b.name)];` },
-      { js: `const el2 = document.createElement(el.localName); if (el.getAttribute('engine')) el2.setAttribute('engine', el.getAttribute('engine')); el2.setAttribute('fonts', '/fonts'); el2.style.cssText = 'display:block;width:600px;height:300px'; const ready = new Promise((r) => el2.addEventListener('uw-ready', r, { once: true })); document.body.appendChild(el2); await ready; el2.newDocument(); await new Promise((r) => setTimeout(r, 300)); el2.documentPath = 'C:\\\\docs\\\\outro.docx'; el2.pasteData({ text: 'Texto da origem' }, 'text'); el2.setSelection({ para: 0, offset: 0 }, { para: 0, offset: 15 }); await el2.copy(); await new Promise((r) => setTimeout(r, 200)); el.setSelection(${P(0, 0)}); el.focusEditor(); const f = await el.pasteSpecialFormats(); await el.pasteSpecial('text', { link: f.link }); const marks = el2.getBookmarks({ hidden: true }).map((b) => b.name); el2.remove(); return [f.link, f.source, marks];` },
+      { js: `const el2 = document.createElement(el.localName); el2.setAttribute('fonts', '/fonts'); el2.style.cssText = 'display:block;width:600px;height:300px'; const ready = new Promise((r) => el2.addEventListener('uw-ready', r, { once: true })); document.body.appendChild(el2); await ready; el2.newDocument(); await new Promise((r) => setTimeout(r, 300)); el2.documentPath = 'C:\\\\docs\\\\outro.docx'; el2.pasteData({ text: 'Texto da origem' }, 'text'); el2.setSelection({ para: 0, offset: 0 }, { para: 0, offset: 15 }); await el2.copy(); await new Promise((r) => setTimeout(r, 200)); el.setSelection(${P(0, 0)}); el.focusEditor(); const f = await el.pasteSpecialFormats(); await el.pasteSpecial('text', { link: f.link }); const marks = el2.getBookmarks({ hidden: true }).map((b) => b.name); el2.remove(); return [f.link, f.source, marks];` },
       { key: 'Control+z' },
       // wave 7 (A2, fix round): the Paste Options re-paste (repaste after a paste: Text Only, Merge, Keep Source)
       { js: `el.setSelection(${P(0, 0)}); el.pasteData({ text: 'opcoes R', html: '<p><b>opcoes</b> <i>R</i></p>' }); return el.pasteOptions();` },
       { js: `el.repaste('text'); return el.pasteOptions();` },
       { js: `el.repaste('merge'); return el.pasteOptions();` },
       { js: `el.repaste('keep'); return el.pasteOptions();` },
+    ],
+  },
+  // W4 (record "Write Rust-only (as built)", Left 1 closed): the paste family's inputs (HTML, plain text, the internal clipboard
+  // by Ctrl+C/Ctrl+V, a table) under the host's formatting policy, and Increase Indent at the policy's list-level limit — the
+  // frozen 0.9 element converts through its TS `formatting-policy.ts`, this one through the session's (session/policy.rs)
+  policy: {
+    docs: ['f2-3-0.docx', 'blank'],
+    steps: [
+      { js: `el.setAttribute('formatting-policy', 'template-document'); return !!el.formattingPolicy;` },
+      // Word's HTML: Title/h5 styles, a bulleted and a roman list (mso-list), a font, sizes, spacing, a border, a superscript
+      { js: `el.setSelection(${P(0, 0)}); el.pasteData({ text: 'Politica Cinco Item A Item B Corpo 2', html: ${JSON.stringify(
+        '<style>@list l0:level1 {mso-level-number-format:bullet;} @list l1:level1 {mso-level-number-format:roman-lower;}</style><!--StartFragment-->'
+        + '<p class=MsoTitle>Politica</p><h5>Cinco</h5>'
+        + "<p style='mso-list:l0 level1 lfo1'><![if !supportLists]><span style='mso-list:Ignore'>·<span> </span></span><![endif]><span style='font-family:\"Comic Sans MS\";font-size:20pt'>Item A</span></p>"
+        + "<p style='mso-list:l1 level1 lfo2'><![if !supportLists]><span style='mso-list:Ignore'>i.<span> </span></span><![endif]>Item B</p>"
+        + '<p style="margin-top:30pt;line-height:200%;border:1px solid">Corpo <sup>2</sup></p><!--EndFragment-->')} }); return null;` },
+      { js: `el.pasteData({ text: 'texto simples\\nsegunda linha' }); return null;` },
+      { js: `el.pasteData({ text: 'rico', html: '<p style="font-family:Arial;font-size:24pt;text-align:center"><b>rico</b> <span style="background:yellow;letter-spacing:3pt">fundo</span></p>' }); return null;` },
+      // the internal clipboard: the start of the document (the fixture's own styles, fonts and lists) copied and pasted back
+      { js: `el.setSelection(${P(0, 0)}, ${P(3, 0)}); el.focusEditor(); return null;` },
+      { key: 'Control+c' },
+      { js: `el.setSelection(${P(1, 0)}); el.focusEditor(); return null;` },
+      { key: 'Control+v' },
+      { button: 'paste:keep' },
+      // a table with tables not allowed: the cells on one line, by tab
+      { js: `el.formattingPolicy = { ...el.formattingPolicy, tables: false }; el.setSelection(${P(0, 0)}); el.pasteData({ text: '1\\t2', html: '<table><tr><td><span style="font-family:Arial">1</span></td><td>2</td></tr></table>' }); return null;` },
+      // Increase Indent stops at the policy's last list level (levels: 2)
+      { js: `el.formattingPolicy = { ...el.formattingPolicy, lists: { kinds: ['bullet', 'decimal'], levels: 2 } }; el.setSelection(${P(0, 0)}); el.toggleList('decimal'); return el.listInfo();` },
+      { js: 'return [el.changeListLevel(1), el.listInfo()?.ilvl ?? null];' },
+      { js: 'return [el.changeListLevel(1), el.listInfo()?.ilvl ?? null];' },
+      { js: `el.setSelection(${P(0, 0)}); el.focusEditor(); return null;` },
+      { key: 'Tab' },
+      { js: `el.applyListLibrary('number', 2); return el.listInfo();` },
+      { key: 'Control+z' },
     ],
   },
   tables: {
@@ -717,7 +750,15 @@ const parts = (b64) => {
 // below) and blank|objects (the end thumbnail: equal in the re-verification runs with A2's later tree).
 // wave 7c (V): ED-304 closed — the shell's field shading, comment highlight, bookmark brackets, squiggles and search hits
 // read the lines of every story (uo_shell_story_lines, the TS `eng.lines`); FIELD_SHADING and its seven entries removed
+// W4 (record "Write Rust-only (as built)", Left 1): the policy family's step facets and saved parts are all equal; its end
+// pixels are a LAYOUT difference of the resulting document, not of the paste: loading the frozen TS's saved end document
+// alone (`--mode probe`, no paste, no policy) gives the same pixels, and a 5-paragraph probe narrows it to a list item that
+// keeps the Normal style (numPr without List Paragraph: what template-document leaves, as it does not allow List Paragraph)
+// laid 1 px lower after a non-list paragraph by the Rust layout. Not measured in Word in this frontier (no Office).
+const W4_POLICY_LAYOUT = { end: ['thumbnail pixels', 'screen pixels'], id: 'ED-W4-1 (layout: Normal-style list item after a non-list paragraph)', why: 'the Rust layout lays a list item without List Paragraph 1 px lower after a non-list paragraph than the frozen TS (the saved document alone reproduces it)' };
 const DECLARED_C = {
+  'blank|policy': W4_POLICY_LAYOUT,
+  'f2-3-0|policy': W4_POLICY_LAYOUT,
   // wave 7 (B, re-verification): MARKER_CSS (ED-C1) retired — equal on the four documents since A2's shellFonts
   // (rust-completion-lists.ts: the shell's font registry gets the page environment's families)
   // wave 7c (W): Word's layout rules over the frozen TS, each document attributed natively to ONE rule (uo-docx-layout

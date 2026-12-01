@@ -204,7 +204,7 @@ export function styleHandlers(c: Ctx): Handlers {
     /** the shell's families (the installed fonts) and the document's embedded ones (gate item 14) */
     knownFontFamilies: (() => {
       const el = c.el;
-      const base = el ? (Object.getPrototypeOf(el) as { knownFontFamilies?: () => string[] }).knownFontFamilies?.call(el) ?? [] : [];
+      const base = el ? (Object.getPrototypeOf(el) as { shellKnownFontFamilies?: () => string[] }).shellKnownFontFamilies?.call(el) ?? [] : [];
       let emb: string[] = [];
       try { emb = c.s?.embeddedFamilies() ?? []; } catch { /* an old module without the export */ }
       return [...new Set([...base, ...emb])].sort((a, b) => a.localeCompare(b));

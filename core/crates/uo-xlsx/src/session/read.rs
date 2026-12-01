@@ -19,6 +19,19 @@ use crate::grid::{
 };
 pub use crate::read::facts::{LinkFact, SheetFacts, normal_font};
 
+/// A header-edge drag in progress (`applyResizePreview`): line `index` of view `view` (columns or rows) drawn `px` wide.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResizePreview {
+    /// The view (sheet tab) of the drag.
+    pub view: usize,
+    /// Columns (else rows).
+    pub cols: bool,
+    /// The column or row, 1-based.
+    pub index: u32,
+    /// The size, px at zoom 1 (0 hides).
+    pub px: f64,
+}
+
 /// `getCellFormat()`: the format of the active cell as the bars show it.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CellFormat {
@@ -424,6 +437,31 @@ impl Session {
             out.push((desc, txt));
         }
         out
+    }
+
+    /// Fonts arrived after the measurements (`onFontsChanged`: a web font finished loading, the host resolved a family): the
+    /// measurement tables of the row fit and the autofit start over and every view is fitted again — without a native measurer
+    /// the fits wait for the shell (`fit_pending`, then [`Session::refit`]), as after the open.
+    pub fn reset_measures(&mut self) {
+        self.measure = MeasureTable::new();
+        self.text_widths = TextWidths::default();
+        for vi in 0..self.views.len() {
+            self.fit_rows(vi);
+        }
+    }
+
+    /// The live preview of a header-edge drag (`applyResizePreview`): column (or row) `index` of the active view shown `px` wide
+    /// (px at zoom 1, rounded; 0 hides) until [`Session::resize_drag`] commits the drag. Nothing of the model changes; the
+    /// width/height reads (`columnWidth`, `rowHeightPt`) answer the preview meanwhile, as the TS view did during a drag.
+    pub fn preview_size(&mut self, cols: bool, index: u32, px: f64) {
+        let px = uo_jsnum::math::max(0.0, uo_jsnum::math::round(px));
+        self.preview = (index > 0 && self.sel.sheet < self.views.len()).then_some(ResizePreview { view: self.sel.sheet, cols, index, px });
+    }
+
+    /// The header-edge drag in progress ([`Session::preview_size`]), if any.
+    #[must_use]
+    pub fn preview(&self) -> Option<ResizePreview> {
+        self.preview
     }
 
     /// The shell measured whole texts for the autofit (`Math.round(measureText(text).width)`).

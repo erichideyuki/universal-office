@@ -1,32 +1,38 @@
-// The TS/Rust switch of the Slides EDITOR <universal-slides> in a real Chromium (headless): `engine="ts"` against `engine="rust"`
-// driven through the element's public API by the same seeded scripts (record core/docs/modules/uo-bindings.md "Slides editor (B8
-// routing)").
+// The Slides EDITOR <universal-slides> of this repository (Rust only since wave C1: no `engine` attribute, no TS engine) against the
+// FROZEN TS editor in a real Chromium (headless), driven through the element's public API by the same seeded scripts (records
+// core/docs/modules/uo-bindings.md "Slides editor (B8 routing)", "Slides Rust-only (as built)").
 //
 //   [UO_TS_ROOT=<frozen checkout: tools only, default the 0.9.2 reference>] [UO_CHROMIUM=<chrome-headless-shell.exe>]
 //   [UO_WASM_PATH=<uo-slides-editor.wasm: the slides-edit,count build>] [UO_PPT_WASM_PATH=<uo-slides-ppt.wasm>]
 //   [UO_SE_DECKS=<n of b1a decks, default 24>] [UO_SE_B6A=<n of b6a decks, default 8>] [UO_SE_STEPS=<steps per script, default 40>]
-//   [UO_SE_LIMIT=<first n decks only>] [UO_SE_SOAK=300] node crates/uo-wasm/tests/browser/slides_edit_switch.mjs [--mode all|phase0|parity|memory|faults]
+//   [UO_SE_LIMIT=<first n decks only>] [UO_SE_SOAK=300] [UO_SE_FAULT_DECKS=6]
+//   node crates/uo-wasm/tests/browser/slides_edit_switch.mjs [--mode all|phase0|parity|memory|faults|guard]
 //
 // The TS side is the FROZEN editor (`UO_TS_ROOT`, default ts-ref-092: its `<universal-slides>` with its own packages, defined as
-// `universal-slides-ts`; support/slides-frozen.mjs); `UO_SE_TS=repo` compares with this repository's element on engine="ts" instead.
+// `universal-slides-ts`; support/slides-frozen.mjs), always: this repository has no TS editor any more. The frozen `PptxPackage`
+// reads the packages of both sides. The repository's element has no `getEngine()`: the page gives it one ("rust" while its
+// presentation is open in the module).
 // The page is the real thing: the editor's `src/index.ts`, the viewer's source and both engine JS sides bundled by the frozen esbuild
 // (splitting, the alias table of tools/build-pkg.mjs: `@universal-office/slides-engine`, `@universal-office/slides-editor-engine`),
 // served with `chunks/uo-slides-editor.wasm` and `chunks/uo-slides-ppt.wasm` at the DEFAULT URLs, the open fonts and the decks.
-//   phase0  an editor without engine="rust" requests neither the wasm nor the engine chunks
+//   phase0  the element's bundle holds no TS engine module (tools/build-pkg.mjs's list, by the metafile) and its entry's static closure
+//           no engine code; on a page WITHOUT WebAssembly the element shows its error (`part="error"`, `us-engine-error` with
+//           `reason: 'no-webassembly'`), `newPresentation` included
 //   parity  per deck, a TS element and a Rust element run the same script (every editing method of the element, the inline text
 //           overlay, clip copy/paste, undo/redo, notes, properties, replace, font option); after EVERY step: the package (part names,
 //           order and bytes of the element's package), the UI state (slide, selection, undo/redo flags, dirty, the shape info and text
 //           format of the selection, notes, the font option), the pixels of the current slide (`renderSlideToCanvas`, 960 px) and of
 //           the main canvas; every 8 steps and at the end the bytes `savePptx()` writes (read back part by part); tolerance 0
 //   memory  300 edit/undo steps on the Rust element: the module's live bytes and the wasm buffer flat; handles and sessions 0 after removal
-//   faults  a trap of the instance mid-session (since "Slides without the TS model": `us-engine-error`, no TS model is built and the
-//           presentation is gone; the next load opens on a fresh module), a DOM move then undo (the session and its history survive),
-//           the engine attribute switched with the document open (the package moves to the other engine)
-//   guard   "Slides without the TS model": the page bundle reaches slides-core, shared/charts and shared/drawingml only through
-//           COUNTING SHIMS (support/slides-guard.mjs); the parity scripts run with BOTH elements on engine="rust" (with the bars,
-//           `topbar bottombar`, mounted) over every UO_SE_GUARD-th deck (default 3), plus newPresentation, findText, previewSlide and
-//           the save with fonts, with the counters on: any use of an engine export by the Rust path fails the run; a self-check shows
-//           the shims see a TS element's uses.
+//   faults  a DOM move then undo (the session and its history survive); the `engine` attribute is ignored; a trap of the instance in
+//           the middle of a parity script (UO_SE_FAULT_DECKS decks, default 6): the Rust element recovers from its journal on a fresh
+//           instance (`us-engine-error` with `recovering`, then `us-engine-recovered`), the package and the UI state (undo/redo
+//           flags, dirty) equal those before the trap and the parity with the frozen editor goes on after it (undo/redo across the
+//           trap included); the same with a journal folded into a checkpoint; the next load opens on a fresh module
+//   guard   "Slides without the TS model": the engine packages are aliased to COUNTING SHIMS (support/slides-guard.mjs) and the
+//           parity scripts run with BOTH elements being this repository's (bars `topbar bottombar` mounted) over every UO_SE_GUARD-th
+//           deck (default 3), plus newPresentation, findText, previewSlide and the save with fonts, with the counters on. Since the
+//           Rust-only step nothing imports those packages: the pass is 0 engine modules (and 0 shims) in the bundle AND 0 uses.
 // The Rust element keeps NO copy of the package (the answers carry only the names of the changed parts): its package facet is read
 // from the session's own save (`rx.save()`, read back part by part; the zip keeps the store order).
 import { createRequire } from 'node:module';
@@ -35,7 +41,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync
 import { join, dirname, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { guardAliases } from './support/slides-guard.mjs';
+import { guardAliases, engineInputs, guardShims } from './support/slides-guard.mjs';
 import { buildFrozen } from './support/slides-frozen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -63,7 +69,6 @@ import { UniversalSlidesElement } from '${W('slides/packages/slides/src/index.ts
 export { UniversalSlidesElement };
 // Slides wave 5: TS against Rust runs every TS switch (SlidesRules::ts_strict); the product default is PowerPoint's rules
 UniversalSlidesElement.configureEngine({ tsStrict: true });
-export { PptxPackage } from '${W('slides/packages/slides-core/src/index.ts')}';
 const statsUrl = new URL('./stats.js', import.meta.url).href;
 export const engineModule = () => import(statsUrl);
 `);
@@ -95,9 +100,10 @@ const built = await esbuild.build({
   minify: true, legalComments: 'none', alias, absWorkingDir: repo, external: ['pdfjs-dist', 'pdfjs-dist/*'],
   nodePaths: [join(root, 'write/node_modules'), join(root, 'slides/node_modules'), join(root, 'sheet/node_modules')], logLevel: 'warning', metafile: true,
 });
-// the TS side: the frozen editor (UO_SE_TS=repo: this repository's element on engine="ts")
-const FROZEN_TS = (process.env.UO_SE_TS ?? 'frozen') === 'frozen';
-if (FROZEN_TS) await buildFrozen(esbuild, { root, outDir, out });
+// the TS side: the frozen editor (this repository has no TS editor since the Rust-only step; UO_SE_TS=repo is gone)
+if ((process.env.UO_SE_TS ?? 'frozen') !== 'frozen') throw new Error('UO_SE_TS=repo: this repository has no TS editor any more (Rust-only, wave C1)');
+const FROZEN_TS = true;
+await buildFrozen(esbuild, { root, outDir, out });
 copyFileSync(wasmPath, join(out, 'chunks', 'uo-slides-editor.wasm'));
 if (existsSync(pptPath)) copyFileSync(pptPath, join(out, 'chunks', 'uo-slides-ppt.wasm'));
 
@@ -112,6 +118,10 @@ console.log(`bundle: entry static closure ${staticSet.size} output(s) ${kb([...s
 let failures = 0;
 const fail = (m) => { failures++; console.log(`FAIL ${m}`); };
 if (leaked.length) fail(`the entry's static closure holds the engines' code: ${leaked.map((f) => f.replace(`${fwd(repo)}/`, '')).join(', ')}`);
+// Rust-only (wave C1): the element's bundle carries no TS engine module (the frozen TS side is a bundle of its own)
+const engineIn = engineInputs(built.metafile, repo);
+console.log(`bundle: ${engineIn.length} TS engine module(s) and ${guardShims(built.metafile).length} guard shim(s) in this repository's element bundle (${Object.keys(built.metafile.inputs).length} inputs)`);
+if (engineIn.length) fail(`the element's bundle carries TS engine modules: ${engineIn.slice(0, 8).join(', ')}`);
 
 // ── the decks ──────────────────────────────────────────────────────────────────────────────────────
 const tracked = execFileSync('git', ['-C', repo, 'ls-files', 'slides/samples'], { encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter((s) => /\.pptx$/i.test(s));
@@ -166,16 +176,17 @@ async function openPage() {
 const driverFn = () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const El = window.__e.UniversalSlidesElement;
-  const Pkg = window.__e.PptxPackage;
+  // the zip reader of the facets: the frozen PptxPackage (this repository has no TS package model any more)
+  const Pkg = window.__f.TsPptxPackage;
+  // the repository's element has one engine (Rust-only, wave C1): "rust" while its presentation is open in the module
+  if (!El.prototype.getEngine) El.prototype.getEngine = function () { const d = this.rust?.document; return d && !d.freed ? 'rust' : 'none'; };
   const fnv = (u8) => { let h = 0x811c9dc5; for (let i = 0; i < u8.length; i++) h = Math.imul(h ^ u8[i], 0x01000193); return (h >>> 0).toString(16); };
-  /** 'ts': the TS side (the frozen editor, or this repository's on engine="ts" with UO_SE_TS=repo); 'repo': this repository's
-   *  element without the attribute (phase 0, the guard's self-check); 'rust': this repository's element on engine="rust" */
+  /** 'ts': the TS side (the frozen editor); 'rust' (or 'repo'): this repository's element */
   const mk = (engine) => {
     const Ts = window.__f?.TsSlides;
     const el = engine === 'ts' && Ts && !window.__seGuard ? new Ts() : new El();
     el.setAttribute('fonts', '/fonts');
-    // guard: both elements of a session on the Rust engine, with the bars (everything the page does is the Rust path)
-    if (engine === 'rust' || window.__seGuard) el.setAttribute('engine', 'rust');
+    // guard: both elements of a session this repository's, with the bars
     if (window.__seGuard) { el.setAttribute('topbar', ''); el.setAttribute('bottombar', ''); }
     el.style.cssText = 'display:block;width:960px;height:600px;position:absolute;left:0;top:0';
     document.body.appendChild(el);
@@ -320,10 +331,14 @@ const driverFn = () => {
     return { d: 'undo' };
   };
 
-  /** one deck: both elements, `steps` scripted steps, everything compared after each */
-  const session = async (name, seed, steps) => {
+  /**
+   * one deck: both elements, `steps` scripted steps, everything compared after each. `opts.trapAt` (faults): before that step the
+   * module traps and the Rust element meets it in an edit of its own (`addSlide`, which never completes); the element recovers from
+   * its journal and the script goes on (`res.recovery`: the events, and whether package and UI state equal those before the trap)
+   */
+  const session = async (name, seed, steps, opts = {}) => {
     const ts = mk('ts'), rs = mk('rust');
-    const res = { name, engine: 'ts', steps: 0, throwDiff: 0, pkgDiff: 0, stateDiff: 0, pixelDiff: 0, mainDiff: 0, saveDiff: 0, saves: 0, reads: 0, readDiff: 0, tsModel: 0, errors: [], first: null };
+    const res = { name, engine: 'ts', steps: 0, throwDiff: 0, pkgDiff: 0, stateDiff: 0, pixelDiff: 0, mainDiff: 0, saveDiff: 0, saves: 0, reads: 0, readDiff: 0, tsModel: 0, errors: [], first: null, recovery: null };
     const errs = [];
     rs.addEventListener('us-engine-error', (e) => errs.push(String(e.detail?.error?.message ?? e.detail?.error)));
     try {
@@ -337,6 +352,8 @@ const driverFn = () => {
       let xs = 1;
       Math.random = () => { xs ^= xs << 13; xs >>>= 0; xs ^= xs >>> 17; xs ^= xs << 5; xs >>>= 0; return xs / 4294967296; };
       rs.rx.setRandomSeed(1);
+      // the recovery journal replays on the seed the session runs with
+      if (rs.journal) rs.journal.seed = 1;
       ts.rx?.setRandomSeed(1);
       const r = rng(seed);
       const clip = { ts: null, rs: null };
@@ -369,7 +386,7 @@ const driverFn = () => {
           const va = edView(ts, i), vb = edView(rs, i);
           if (va !== vb) { res.readDiff++; res.first ??= { k, d, what: `read model of slide ${i}`, va: va?.slice(0, 1500), vb: vb?.slice(0, 1500) }; }
         }
-        if (rs.pkg !== null || rs.tsModelLoads !== 0) { res.tsModel++; res.first ??= { k, d, what: 'the Rust element built a TS model' }; }
+        if (rs.pkg != null || (rs.tsModelLoads ?? 0) !== 0) { res.tsModel++; res.first ??= { k, d, what: 'the Rust element built a TS model' }; }
         await settle(ts, 800); await settle(rs, 800);
         const n = ts.getSlideCount();
         if (n) {
@@ -388,6 +405,24 @@ const driverFn = () => {
       };
       await check(0, 'load');
       for (let k = 1; k <= steps; k++) {
+        if (k === opts.trapAt) {
+          const st = await window.__e.engineModule();
+          const ev = [];
+          const onErr = (e) => ev.push(`error:${!!e.detail?.recovering}`);
+          const onRec = (e) => ev.push(`recovered:${e.detail?.replayed}:${e.detail?.dropped}`);
+          rs.addEventListener('us-engine-error', onErr);
+          rs.addEventListener('us-engine-recovered', onRec);
+          const pkgBefore = pkgFacet(rs), stateBefore = state(rs), errsBefore = errs.length, journal = rs.journal?.entries.length ?? -1;
+          try { st.__trapForTest(); } catch { /* the trap */ }
+          rs.addSlide(); // meets the dead module: never completes
+          await rs.rustReady();
+          await settle(rs);
+          rs.removeEventListener('us-engine-error', onErr);
+          rs.removeEventListener('us-engine-recovered', onRec);
+          errs.splice(errsBefore); // the trap's own events are the expected ones
+          const pkgAfter = pkgFacet(rs), stateAfter = state(rs);
+          res.recovery = { at: k, journal, events: ev, pkg: pkgAfter === pkgBefore, state: stateAfter === stateBefore, engine: rs.getEngine(), ...(stateAfter === stateBefore ? {} : { stateBefore, stateAfter }) };
+        }
         const s = await step(ts, rs, r, clip);
         res.steps++;
         if (s.d === 'error') { res.errors.push(`step ${k}: ${s.errA}`); if (s.errB) { res.throwDiff++; res.first ??= { k, what: 'only one engine threw', e: s.errA }; } }
@@ -411,18 +446,31 @@ const names = [...deckByName.keys()].slice(0, Number(process.env.UO_SE_LIMIT ?? 
 
 // ── phase 0 ──────────────────────────────────────────────────────────────────────────────────────────
 if (MODE === 'all' || MODE === 'phase0') {
-  await openPage(); await install();
+  // the bundle checks ran above (0 TS engine modules, no engine code in the entry's static closure); here a page WITHOUT WebAssembly
+  const nw = await context.newPage();
+  await nw.addInitScript(() => { delete globalThis.WebAssembly; });
+  await nw.goto(`http://127.0.0.1:${server.address().port}/`);
+  await nw.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
   const before = requests.length;
-  await page.evaluate(async (n) => {
-    const el = window.__d.mk('repo');
-    el.loadPptx(new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer()));
-    await window.__d.settle(el);
-    el.insertTextBox('x'); el.undo();
-    el.remove();
+  const r = await nw.evaluate(async (n) => {
+    const El = window.__e.UniversalSlidesElement;
+    const el = new El();
+    const events = [];
+    el.addEventListener('us-engine-error', (e) => events.push(e.detail?.reason));
+    el.setAttribute('lang', 'es');
+    el.setAttribute('topbar', '');
+    el.style.cssText = 'display:block;width:800px;height:500px';
+    document.body.appendChild(el);
+    let threw = false;
+    try { el.loadPptx(new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer())); el.newPresentation(); el.insertTextBox('x'); } catch { threw = true; }
+    await new Promise((r) => setTimeout(r, 300));
+    const box = el.shadowRoot.querySelector('[part="error"]');
+    return { events, threw, text: box?.textContent ?? '', role: box?.getAttribute('role'), count: el.getSlideCount(), dirty: el.isDirty() };
   }, names[0]);
-  const asked = requests.slice(before).filter((u) => /uo-slides|rust-engine|rust-editor|stats-/.test(u));
-  if (asked.length) fail(`phase 0: a TS editor requested ${asked.join(', ')}`);
-  else console.log('phase 0: an editor without engine="rust" requested neither the wasm nor the engine chunks (0 requests)');
+  const asked = requests.slice(before).filter((u) => /uo-slides|rust-engine|rust-editor/.test(u));
+  await nw.close();
+  console.log(`phase 0: no WebAssembly → ${JSON.stringify(r)}; engine requests ${asked.length}`);
+  if (!(r.events.length >= 1 && r.events.every((x) => x === 'no-webassembly') && !r.threw && r.role === 'alert' && /WebAssembly/.test(r.text) && r.count === 0 && !r.dirty && !asked.length)) fail('phase 0: the editor without WebAssembly did not show its error');
 }
 
 // ── parity ──────────────────────────────────────────────────────────────────────────────────────────
@@ -469,7 +517,9 @@ if (MODE === 'all' || MODE === 'memory') {
     document.body.appendChild(el);
     el.loadPptx(new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer()));
     await d.settle(el);
-    el.setAttribute('engine', 'ts');
+    // the element releases its session (what loading another presentation or the finalizer do)
+    el.disposeRx();
+    el.remove();
     await d.sleep(20);
     return { live, mem, keep, sessions: stats.editSessions(), handles: stats.slidesHandles() };
   }, [names[names.length - NB6A - 1] ?? names[0], SOAK]);
@@ -477,7 +527,7 @@ if (MODE === 'all' || MODE === 'memory') {
   else {
     const tail = r.live.slice(2);
     const spread = Math.max(...tail) - Math.min(...tail);
-    console.log(`memory: ${SOAK} edit/undo cycles: live bytes ${r.live.join(', ')} (spread after warm-up ${spread}); wasm buffer ${r.mem.join(', ')}; sessions while detached ${r.keep}, after switching to ts ${r.sessions}, handles ${r.handles}`);
+    console.log(`memory: ${SOAK} edit/undo cycles: live bytes ${r.live.join(', ')} (spread after warm-up ${spread}); wasm buffer ${r.mem.join(', ')}; sessions while detached ${r.keep}, after the release ${r.sessions}, handles ${r.handles}`);
     if (spread > 256 * 1024) fail(`memory: live bytes spread ${spread}`);
     if (r.mem[r.mem.length - 1] !== r.mem[2]) fail('memory: the wasm buffer keeps growing');
     if (r.sessions !== 0 || r.handles !== 0) fail(`memory: ${r.sessions} sessions, ${r.handles} handles left`);
@@ -518,20 +568,12 @@ if (MODE === 'guard') {
     for (const [name, c] of r.used) used.set(name, (used.get(name) ?? 0) + c);
     if (r.used.length || r.errors.length) console.log(`guard ${basename(deckByName.get(pick[k]))}: ${JSON.stringify(r.used.slice(0, 12))} ${JSON.stringify(r.errors.slice(0, 3)).slice(0, 600)}`);
   }
-  await openPage(); await install();
-  const self = await page.evaluate(async (n) => {
-    const g = (globalThis.__uoGuard ??= { on: false, calls: new Map() });
-    const el = window.__d.mk('repo');
-    g.calls.clear(); g.on = true;
-    el.loadPptx(new Uint8Array(await (await fetch(`/decks/${n}`)).arrayBuffer()));
-    el.insertTextBox('ts');
-    g.on = false;
-    el.remove();
-    return g.calls.size;
-  }, pick[0]);
-  console.log(`guard: ${decks} decks (both elements on engine="rust", bars mounted), ${steps} scripted steps; engine exports used by the Rust path: ${used.size} (${[...used.keys()].slice(0, 20).join(', ')}); errors ${errors}; self-check: a TS element used ${self} engine exports; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  // Rust-only: nothing in the page bundle imports the engine packages (no shim, no module), so no use is possible — the counters
+  // stay as the dynamic half of the proof
+  const shims = guardShims(built.metafile);
+  console.log(`guard: ${decks} decks (both elements this repository's, bars mounted), ${steps} scripted steps; TS engine modules in the bundle: ${engineIn.length}, guard shims in it: ${shims.length}; engine exports used: ${used.size} (${[...used.keys()].slice(0, 20).join(', ')}); errors ${errors}; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   if (used.size) fail(`guard: the Rust path used ${used.size} engine exports`);
-  if (!self) fail('guard: the shims saw nothing of a TS element (the counters do not work)');
+  if (engineIn.length || shims.length) fail(`guard: the bundle carries ${engineIn.length} engine module(s) and ${shims.length} shim(s)`);
   if (errors) fail(`guard: ${errors} errors`);
 }
 
@@ -557,31 +599,58 @@ if (MODE === 'all' || MODE === 'faults') {
     out.moveCanUndo = el.canUndo();
     el.undo();
     out.moveUndone = d.pkgFacet(el) !== before && !el.canUndo();
-    // 2. the engine attribute switched with the document open: the package moves to the other engine
+    // 2. the `engine` attribute is gone: setting it changes nothing
     el.insertShape('rect');
     const pkgA = d.pkgFacet(el);
     el.setAttribute('engine', 'ts');
-    out.toTs = el.getEngine() === 'ts' && d.pkgFacet(el) === pkgA;
-    el.setAttribute('engine', 'rust');
     await d.settle(el);
-    out.toRust = el.getEngine() === 'rust' && d.pkgFacet(el) === pkgA;
-    // 3. a trap mid-session: the element drops the session (`us-engine-error`) and builds no TS model; the next load opens on a
-    // fresh module
-    const errs = [];
-    el.addEventListener('us-engine-error', (e) => errs.push(String(e.detail?.error?.message ?? e.detail?.error)));
+    out.attrIgnored = el.getEngine() === 'rust' && d.pkgFacet(el) === pkgA;
+    // 3. a journal folded into checkpoints (limits of 5 calls): after a trap the package and the dirty flag come back; the undo
+    // history from the last checkpoint on
+    el.journal.limits = { maxBytes: 1 << 30, maxEntries: 5 };
+    for (let i = 0; i < 9; i++) { el.insertTextBox(`cp ${i}`); if (i === 4) el.markClean(); el.formatText({ bold: i % 2 === 0 }); }
+    // calls after the last checkpoint: the recovery replays them on the checkpoint's base
+    while (el.journal.entries.length < 3) el.insertShape('ellipse');
+    const cpPkg = d.pkgFacet(el), cpDirty = el.isDirty(), cpEntries = el.journal.entries.length, cpBase = el.journal.base.length;
+    const ev = [];
+    el.addEventListener('us-engine-error', (e) => ev.push(`error:${!!e.detail?.recovering}`));
+    el.addEventListener('us-engine-recovered', (e) => ev.push(`recovered:${e.detail?.replayed}:${e.detail?.dropped}`));
     try { stats.__trapForTest(); } catch { /* the trap */ }
-    try { el.isDirty(); el.canUndo(); el.getShapeInfo(); el.paint(); out.afterTrap = el.getEngine() !== 'rust' && el.pkg === null && el.tsModelLoads === 0; } catch (e) { out.afterTrap = `threw ${e.message}`; }
+    el.setShapeFill('#123456'); // meets the dead module
+    await el.rustReady();
+    await d.settle(el);
+    out.checkpoint = { events: ev, pkg: d.pkgFacet(el) === cpPkg, dirty: el.isDirty() === cpDirty, entries: cpEntries, base: cpBase !== bytes.length, engine: el.getEngine() };
+    // 4. the next load opens on a fresh module
     el.loadPptx(bytes);
     await d.settle(el);
     out.reopened = el.getEngine() === 'rust' && el.getSlideCount() > 0;
-    out.trapEvent = errs.length > 0;
     el.remove();
     return out;
   }, names[0]);
   console.log(`faults: ${JSON.stringify(r)}`);
   if (r.moveEngine !== 'rust' || !r.moveCanUndo || !r.moveUndone) fail('faults: the session or its history did not survive a DOM move');
-  if (!r.toTs || !r.toRust) fail('faults: the engine switch lost the package');
-  if (r.afterTrap !== true || !r.trapEvent || !r.reopened) fail(`faults: after a trap ${r.afterTrap} (event ${r.trapEvent}, reopened ${r.reopened})`);
+  if (!r.attrIgnored) fail('faults: the engine attribute changed something');
+  const cp = r.checkpoint;
+  if (!(cp.pkg && cp.dirty && cp.base && cp.engine === 'rust' && cp.events.length === 2 && cp.events[0] === 'error:true' && cp.entries >= 3 && cp.events[1] === `recovered:${cp.entries}:0`)) fail(`faults: the recovery past a checkpoint ${JSON.stringify(cp)}`);
+  if (!r.reopened) fail('faults: the next load after a trap');
+  // 5. a trap in the middle of parity scripts: the recovery restores package and UI state, and the parity goes on after it
+  const fdecks = names.slice(0, Number(process.env.UO_SE_FAULT_DECKS ?? 6));
+  const tot = { decks: 0, steps: 0, recovered: 0, bad: 0 };
+  for (let k = 0; k < fdecks.length; k++) {
+    await openPage(); await install();
+    const steps = Math.min(STEPS, 24);
+    const s = await page.evaluate(([n, seed, steps, trapAt]) => window.__d.session(n, seed, steps, { trapAt }), [fdecks[k], 3000 + k, steps, Math.ceil(steps / 2)]);
+    tot.decks++; tot.steps += s.steps;
+    const rec = s.recovery;
+    const ok = rec && rec.pkg && rec.state && rec.engine === 'rust' && rec.events.length === 2 && rec.events[0] === 'error:true' && rec.events[1] === `recovered:${rec.journal}:0`;
+    if (ok) tot.recovered++;
+    const bad = s.throwDiff + s.pkgDiff + s.stateDiff + s.pixelDiff + s.mainDiff + s.saveDiff + (s.readDiff ?? 0) + (s.tsModel ?? 0);
+    if (!ok || bad || s.errors.some((x) => !/^step \d+:/.test(x))) {
+      tot.bad++;
+      fail(`faults: ${basename(deckByName.get(fdecks[k]))}: recovery ${JSON.stringify(rec)}; after it package ${s.pkgDiff}, state ${s.stateDiff}, pixels ${s.pixelDiff}, main ${s.mainDiff}, saves ${s.saveDiff}, throws ${s.throwDiff}; first ${JSON.stringify(s.first)}; errors ${s.errors.slice(0, 3).join(' | ')}`);
+    }
+  }
+  console.log(`faults: trap recovery in ${tot.decks} parity scripts (${tot.steps} steps, the trap at the middle): ${tot.recovered}/${tot.decks} recovered with package and UI state equal, parity after it ${tot.decks - tot.bad}/${tot.decks} decks equal to the frozen editor`);
 }
 
 await browser.close();

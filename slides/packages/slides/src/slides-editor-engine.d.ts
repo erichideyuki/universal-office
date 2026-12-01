@@ -107,6 +107,8 @@ declare module '@universal-office/slides-editor-engine' {
     setRandomSeed(seed: number): void;
     setTextLang(lang: string): void;
     setMirror(on: boolean): void;
+    /** the identity of the editor: the `sourceId` of the clips it copies (a paste of one of them shares the parts) */
+    readonly id: number;
     copyShape(id: string): Uint8Array | null;
     decodeClip(bytes: Uint8Array): ShapeClip;
     query(q: QueryOp): QueryAnswer;

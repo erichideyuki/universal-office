@@ -1,4 +1,4 @@
-// The surface of the Rust engine's JS side (core/crates/uo-wasm/js/sheet-engine.ts) that the component's `rust-engine.ts` uses,
+// The surface of the engine's JS side (core/crates/uo-wasm/js/sheet-engine.ts) that the component's `rust-engine.ts` uses,
 // declared here so the package's own `tsc` build (rootDir `src`) does not compile the core. The real module is reached through the
 // alias `@universal-office/sheet-engine` (`build:demo`, tools/build-pkg.mjs `ENGINE`).
 declare module '@universal-office/sheet-engine' {
@@ -89,46 +89,9 @@ declare module '@universal-office/sheet-engine' {
     normal: [string, number];
   }
 
-  /** The formatter of a sheet module on the page (`formatNumeric`, S2), or null. */
+  /** The formatter of a sheet module on the page (`formatNumeric`), or null. */
   export function currentFormatter(): { formatNumeric(value: number, code: string): string } | null;
-  /** Loads the viewer module when no sheet module is on the page. */
-  export function loadFormatter(opts?: LoadSheetOptions): Promise<void>;
 
-  export class SheetBook {
-    readonly freed: boolean;
-    /** opened in a module with the calc (its open applied the open-recalc) */
-    readonly calc: boolean;
-    needsCalc(): boolean;
-    /** sheet `index` shows its final values without the calc (reads only that sheet) */
-    sheetFinal(index: number): boolean;
-    free(): void;
-    sheets(): { name: string; kind: 'sheet' | 'chart' | 'none'; state: number; active: boolean }[];
-    recalcPlan(): 'none' | 'partial' | 'full';
-    extent(): { width: number; height: number } | null;
-    linkAt(sheet: number, col: number, row: number): string | null;
-    setAccent(css: string): void;
-    setSpill(c1: number, r1: number, c2: number, r2: number): void;
-    activate(index: number, host: SheetHost): void;
-    paint(ctx: CanvasRenderingContext2D, q: SheetViewportQuery, host: SheetHost): void;
-    /** The facts of workbook sheet `index` (S1). */
-    info(index: number): SheetFacts | null;
-    /** The font names of the styles. */
-    fontNames(): string[];
-    /** The column and row edges of sheet `index` at `zoom` (`which` 1 = columns, 2 = rows, 0 = both). */
-    edges(index: number, zoom: number, minCols: number, minRows: number, which: number, host: SheetHost): { xs: Float64Array | null; ys: Float64Array | null } | null;
-    /** `renderRegionToCanvas` of sheet `index` (the canvas is resized to the region). */
-    region(canvas: HTMLCanvasElement, index: number, nCols: number, nRows: number, host: SheetHost): { w: number; h: number };
-    /** Resolves when the pictures asked so far are decoded. */
-    settled(): Promise<void>;
-    setTsRules(on: boolean): void;
-  }
-
-  export class SheetModule { open(bytes: Uint8Array): SheetBook }
-  export function loadSheetModule(opts: LoadSheetOptions): Promise<SheetModule>;
-  export function currentSheetModule(): SheetModule | null;
-  /** Opens a workbook (`.xlsx` or `.xls`) in the module whose first frame is correct (never the file's values when the open
-   * recalculates, SH3); rejects when it cannot (the component's TS engine takes over). */
-  export function openSheetWorkbook(bytes: Uint8Array, opts?: LoadSheetOptions): Promise<SheetBook>;
   /** `.xls` → `.xlsx` bytes through `uo-xls.wasm` (SH6). */
   export function convertXls(bytes: Uint8Array, opts?: LoadSheetOptions): Promise<Uint8Array>;
   /** A Compound File (`.xls`). */
@@ -136,7 +99,7 @@ declare module '@universal-office/sheet-engine' {
 }
 
 // The EDITOR side (frontier C5b: core/crates/uo-wasm/js/sheet-editor-engine.ts, alias `@universal-office/sheet-editor-engine`):
-// the editing session of `uo-sheet-editor.wasm` that `rust-engine.ts` opens when the component edits with `engine="rust"`.
+// the editing session of `uo-sheet-editor.wasm` that `rust-engine.ts` opens for every workbook of the component.
 declare module '@universal-office/sheet-editor-engine' {
   import type { SheetHost, SheetFacts } from '@universal-office/sheet-engine';
   type Bytes = Uint8Array | ArrayBuffer | string | URL | Response | Promise<Uint8Array | ArrayBuffer | Response>;
@@ -181,6 +144,8 @@ declare module '@universal-office/sheet-editor-engine' {
     save(): Uint8Array;
     setAccent(css: string): void;
     activate(index: number, host: SheetHost): void;
+    /** The metric families are sent again at the next frame (fonts arrived). */
+    resetMetrics(): void;
     extent(sheet: number, host: SheetHost): { width: number; height: number } | null;
     paint(ctx: CanvasRenderingContext2D, q: {
       sheet: number; width: number; height: number; dpr?: number; scrollX: number; scrollY: number; zoom: number;

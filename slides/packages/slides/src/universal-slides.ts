@@ -1,31 +1,24 @@
 import { UniversalSlidesViewerElement } from '@universal-office/slides-viewer';
 import type { RustSlides } from '@universal-office/slides-viewer';
-import { PptxPackage, collectDeckTypefaces } from '@universal-office/slides-core';
-import {
-  DEFAULT_EMBEDDING, planFontEmbedding, readPptxEmbedding, writePptxEmbedding,
-  type EmbeddingPlan, type FontEmbeddingSettings, type FontUsage,
-} from '@universal-office/fonts';
+import { DEFAULT_EMBEDDING, type FontEmbeddingSettings } from '@universal-office/fonts';
 import {
   uiLocale, ColorSchemeWatcher, PluginRegistry, forceColorScheme, onBrowserLangChange, pickLabels, themeMode, uiLang,
   type BarContribution, type ColorScheme, type UiLang,
 } from '@universal-office/ui';
-import * as deck from './deck-edit.js';
-import { EditHistory, changedSince, restore, snapshot, type EditState } from './history.js';
 import {
   HANDLE_CURSOR, drawPrompts, drawSelection, hitHandle, hitShape, resizeFrame, selectable, shapeRect, type Handle,
 } from './edit-surface.js';
-import { blankDeck } from './blank-deck.js';
 import type { UniversalSlidesBarKit, UniversalSlidesHost, UniversalSlidesPlugin } from './plugins.js';
 import type { EditResult, LoadSlidesOptions, Op, SlidesEditSession } from './rust-editor.js';
 import { slideFromWire, type EdParagraph as Paragraph, type EdRun as Run, type EdShape as Shape, type EdSlide } from './ed-model.js';
+import { EditJournal, JournalReplayError, type JournalEntry } from './edit-journal.js';
+import type { ArrangeMode, DocProperties, Frame, LayoutInfo, RunFormat, ShapeClip, ShowSettingsSpec, TransitionSpec } from './edit-types.js';
+
+/** The slide and the selected shape before a command (the session records them in the undo step). */
+interface EditState { index: number; shapeId: string | null }
 
 /** EMU por px a 96 dpi (`EMU_PER_PX` do modelo). */
 const EMU_PER_PX = 9525;
-
-const XML_ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-const unescXml = (s: string): string =>
-  s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, e: string) =>
-    e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : XML_ENTITIES[e.toLowerCase()]!);
 
 /** Textos da superfície de edição (avisos dos placeholders vazios, como no app). */
 const PROMPTS = {
@@ -59,7 +52,7 @@ export interface ShapeInfo {
   kind: 'text' | 'shape' | 'picture' | 'table' | 'chart' | 'media' | 'line' | 'other';
   placeholder?: string;
   /** EMU */
-  frame?: deck.Frame;
+  frame?: Frame;
   /** dá para editar o texto (duplo clique / F2) */
   text: boolean;
   /** dá para mover/redimensionar (não está num grupo) */
@@ -94,8 +87,11 @@ export interface SlideAnimationInfo {
  * layout, fundo, transição), formas (inserir caixa de texto, forma, imagem;
  * mover, redimensionar, preencher, contorno, ordem, excluir, hiperlink),
  * formatação do texto da forma, anotações, propriedades e desfazer/refazer.
- * Toda edição vai para o PACOTE (só o trecho editado de cada parte) e o
- * modelo é relido dele: o que se desenha é o que `savePptx()` grava.
+ * The package, every edit, undo/redo and the save (with fonts) belong to the engine's editing session (uo-slides-editor.wasm,
+ * `SlidesEditSession`) over the SAME deck the viewer paints; everything the element reads (selection, handles, hit tests, the
+ * bars, layouts, properties, find) is a query of that session. A trap of the module is recovered from the journal
+ * (`edit-journal.ts`: the base bytes + every call since, replayed on a fresh instance; `us-engine-error` then
+ * `us-engine-recovered`). Record: core/docs/modules/uo-bindings.md "Slides Rust-only (as built)".
  *
  * Interface embutida OPCIONAL, como a do <universal-write>: `topbar`
  * (barra compacta estilo Google Slides ou `toolbar="ribbon"` estilo
@@ -111,10 +107,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   /** Opção "incorporar fontes no arquivo" desta apresentação (lida do
    *  presentation.xml ao abrir; padrões do PowerPoint num deck sem a opção). */
   private fontEmbedding: FontEmbeddingSettings = { ...DEFAULT_EMBEDDING.slides };
-  private fontEmbeddingTouched = false;
 
-  /** Desfazer/refazer por instantâneo do pacote. */
-  private history = new EditHistory(100);
   /** Forma selecionada (índice no slide atual) — só com a interface embutida. */
   private selected: number | null = null;
   /** Interface embutida ligada: seleção por clique, arrastar, alças, teclas. */
@@ -130,78 +123,94 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   /** Integração opcional com o app hospedeiro (Electron/PWA) — ver UniversalSlidesHost. */
   appHost: UniversalSlidesHost | null = null;
 
-  // ───────────────────────── motor Rust (engine="rust") ─────────────────────────
-  // Com `engine="rust"` o PACOTE é do Rust: cada edição, o desfazer/refazer e o salvar (com as fontes) passam pela sessão de
-  // edição do módulo wasm (`uo-slides-editor.wasm`), sobre o MESMO deck que o viewer pinta (miniaturas, slide parado,
-  // apresentação). O `pkg` do TS vira uma cópia mantida pelas partes que cada resposta diz que mudaram, e o modelo TS relido
-  // dela segue servindo à seleção, às alças, aos testes de clique e à barra. Sem o atributo (padrão), nada disto carrega.
-  // Registro: core/docs/modules/uo-bindings.md "Slides editor (B8 routing)".
-  /** a sessão de edição do motor Rust (null no motor TS, enquanto abre ou depois de uma falha) */
+  // ───────────────────────── the engine session ─────────────────────────
+  // The PACKAGE is the engine's: every edit, undo/redo and the save (with fonts) go through the editing session of the wasm module
+  // (`uo-slides-editor.wasm`) over the SAME deck the viewer paints (thumbnails, still slide, presentation). The answers name the
+  // parts that changed (no copy of the package here); every read is a query of the session. Record: core/docs/modules/
+  // uo-bindings.md "Slides Rust-only (as built)".
+  /** the editing session (null while opening, recovering, or after a failure the journal could not repair) */
   private rx: SlidesEditSession | null = null;
-  private rxMod: Promise<typeof import('./rust-editor.js')> | null = null;
-  private rxLib: typeof import('./rust-editor.js') | null = null;
+  /** the editor's engine code (one per page, shared by every editor element): the load in progress and the loaded module */
+  private static rxMod: Promise<typeof import('./rust-editor.js')> | null = null;
+  private static rxLibShared: typeof import('./rust-editor.js') | null = null;
+  private static rxVmShared: Awaited<ReturnType<UniversalSlidesViewerElement['loadRustEngine']>> | null = null;
+  private get rxLib(): typeof import('./rust-editor.js') | null { return UniversalSlidesElement.rxLibShared; }
   private rxSeq = 0;
   private rxOpening: Promise<void> = Promise.resolve();
-  /** o estado que a última resposta do Rust deu (desfazer/refazer, sujo, opção de fontes) */
+  /** the state the last answer gave (undo/redo, dirty, font option) */
   private rxState: EditResult['state'] | null = null;
   private static editorSource: LoadSlidesOptions | undefined;
+  /** the recovery journal of the open session (`edit-journal.ts`) */
+  private journal: EditJournal | null = null;
+  /** a recovery in progress (the session died: the journal replays on a fresh instance) */
+  private recovering: Promise<void> | null = null;
+  /** the sessions recoveries replaced for the open presentation: a clip copied in one of them is a clip of this presentation */
+  private pastSessions = new WeakSet<object>();
 
   /**
-   * De onde vem o motor Rust: com o editor na página, o .wasm configurado deve ser o do EDITOR (`uo-slides-editor.wasm`,
-   * que também tem tudo do viewer — há UM módulo por página, vale o primeiro carregamento). Sem isto, os do pacote.
+   * Where the engine comes from: with the editor on the page the configured .wasm must be the EDITOR's (`uo-slides-editor.wasm`,
+   * which has everything of the viewer too — ONE module per page, the first load wins). Without it, the package's.
    */
   static override configureEngine(source: LoadSlidesOptions): void {
     super.configureEngine(source);
     UniversalSlidesElement.editorSource = source;
   }
 
-  /** `engine="rust"` pedido no próprio elemento. */
-  private editorEngine(): boolean {
-    return (this.getAttribute('engine') ?? '').trim().toLowerCase() === 'rust';
-  }
-
-  /** Resolve quando a abertura da apresentação no motor Rust terminou (com ou sem sucesso; `getEngine()` diz qual). */
+  /**
+   * Resolves when the open of the presentation in the engine finished (with or without success: `us-loaded` /
+   * `us-engine-error`), or a recovery after a trap (`us-engine-recovered`).
+   */
   override rustReady(): Promise<void> { return this.rxOpening; }
 
-  /** A sessão Rust em uso, ou null (motor TS); uma sessão que parou (trap) cai no TS com o pacote como está. */
+  /** The session in use, or null. A session the module took down with it (a trap) starts the recovery and answers null. */
   private rxLive(): SlidesEditSession | null {
     const s = this.rx;
     if (!s) return null;
     if (!s.freed) return s;
-    this.disposeRx();
-    this.dispatchEvent(new CustomEvent('us-engine-error', { detail: { engine: 'rust', error: new Error('uo-slides: the editor instance stopped') } }));
+    this.rxStopped(new Error('uo-slides: the editor instance stopped'));
     return null;
   }
 
-  /** o lado do viewer do motor (rust-engine.ts), carregado junto com o do editor; null até carregar */
-  private rxVm: Awaited<ReturnType<UniversalSlidesViewerElement['loadRustEngine']>> | null = null;
-  /** os slides lidos do Rust (`slideAt`), por índice; esvaziado a cada resposta que mudou o pacote */
-  private rxSlides: (EdSlide | null | undefined)[] = [];
-
-  /** O código do motor Rust do editor e o do viewer (import dinâmico; uma vez). */
-  private rxLoad(): Promise<typeof import('./rust-editor.js')> {
-    return (this.rxMod ??= import('./rust-editor.js').then(async (lib) => {
-      this.rxVm = await this.loadRustEngine();
-      this.rxLib = lib;
-      return lib;
-    }));
+  /** A call into the session: a trap (or a module already dead) starts the recovery, then the error propagates. */
+  private rxCall<T>(s: SlidesEditSession, f: () => T): T {
+    try {
+      return f();
+    } catch (error) {
+      if (s.freed && this.rx === s) this.rxStopped(error);
+      throw error;
+    }
   }
 
-  /** engine="rust": o código e o .wasm do editor carregam já (a abertura de `loadPptx`/`newPresentation` fica síncrona). */
+  /** the viewer's engine side (rust-engine.ts), loaded with the editor's; null until loaded */
+  private get rxVm(): Awaited<ReturnType<UniversalSlidesViewerElement['loadRustEngine']>> | null { return UniversalSlidesElement.rxVmShared; }
+  /** the slides read from the session (`slideAt`), by index; emptied at every answer that changed the package */
+  private rxSlides: (EdSlide | null | undefined)[] = [];
+
+  /** The editor's and the viewer's engine code (dynamic import; once). */
+  private rxLoad(): Promise<typeof import('./rust-editor.js')> {
+    const E = UniversalSlidesElement;
+    return (E.rxMod ??= import('./rust-editor.js').then(async (lib) => {
+      E.rxVmShared = await this.loadRustEngine();
+      E.rxLibShared = lib;
+      return lib;
+    }).catch((e: unknown) => { E.rxMod = null; throw e; }));
+  }
+
+  /** The editor's code and .wasm load now (`loadPptx`/`newPresentation` then open synchronously). */
   private rxPreload(): Promise<void> {
-    if (!this.editorEngine()) return Promise.resolve();
+    if (!this.wasmAvailable()) return Promise.resolve();
     return this.rxLoad().then((lib) => lib.preload(UniversalSlidesElement.editorSource)).catch(() => {});
   }
 
-  /** O módulo está pronto: abrir e criar apresentações é síncrono. */
+  /** The module is ready: opening and creating presentations is synchronous. */
   private rxReadyNow(): boolean {
     return !!this.rxLib && !!this.rxVm && this.rxLib.ready(UniversalSlidesElement.editorSource);
   }
 
   /**
-   * engine="rust": abre a apresentação SÓ no Rust (sem modelo TS). Com o módulo pronto é síncrono (lança para um arquivo
-   * inválido, e a apresentação atual fica); antes disso (ou um .ppt, cujo conversor é assíncrono) a abertura termina depois:
-   * `rustReady()` resolve, `us-loaded` sai, e uma falha vai no evento `us-engine-error` — a apresentação atual fica até lá.
+   * Opens the presentation in the session. With the module ready, synchronously (throws for an invalid file, the current
+   * presentation stays); before that (or a .ppt, whose converter is asynchronous) the open completes later: `rustReady()`
+   * resolves, `us-loaded` goes out, a failure is `us-engine-error` (a module that cannot load shows the error box too).
    */
   private loadRx(bytes: Uint8Array): void {
     if (this.rxReadyNow()) {
@@ -210,8 +219,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     }
     const seq = ++this.rxSeq;
     this.rxOpening = (async () => {
+      let lib: typeof import('./rust-editor.js');
       try {
-        const lib = await this.rxLoad();
+        lib = await this.rxLoad();
+        await lib.preload(UniversalSlidesElement.editorSource);
+      } catch (error) {
+        if (seq === this.rxSeq) this.engineUnavailable('loadFailed', error);
+        return;
+      }
+      try {
         const s = await lib.openSession(bytes, UniversalSlidesElement.editorSource);
         if (seq !== this.rxSeq) { s.free(); return; }
         this.installRx(s, bytes);
@@ -222,12 +238,19 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     })();
   }
 
-  /** A sessão aberta passa a ser a apresentação do elemento (o viewer pinta por ela; nada do TS é montado). */
-  private installRx(s: SlidesEditSession, bytes: Uint8Array): void {
+  /**
+   * The open session becomes the element's presentation (the viewer paints through it). `journal`: a recovery (the session was
+   * rebuilt from it): the slide, the selection and the font option stay, no `us-loaded`.
+   */
+  private installRx(s: SlidesEditSession, bytes: Uint8Array, journal?: EditJournal): void {
     const vm = this.rxVm!;
     s.setMirror(false);
-    s.setTextLang(this.textLang());
-    s.setRandomSeed(crypto.getRandomValues(new Uint32Array(1))[0]!);
+    const lang = journal?.lang ?? this.textLang();
+    const seed = journal?.seed ?? crypto.getRandomValues(new Uint32Array(1))[0]!;
+    if (!journal) {
+      s.setTextLang(lang);
+      s.setRandomSeed(seed);
+    }
     const rs = new vm.RustSlides({
       fontStack: this.fontStackFor,
       image: (part) => { const e = this.imageCache.get(part); return e?.ready ? e.img : null; },
@@ -240,34 +263,99 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     this.rx = s;
     this.rxState = s.state().state;
     this.rxSlides = [];
-    this.fontEmbedding = { ...DEFAULT_EMBEDDING.slides };
-    this.fontEmbeddingTouched = false;
-    this.history.clear();
-    this.selected = null;
-    this.pan = { x: 0, y: 0 };
-    // o viewer solta o documento da sessão anterior; o editor dela sai aqui
-    this.installRustDeck(bytes, rs);
+    this.journal = journal ?? new EditJournal(bytes, seed, lang);
+    if (!journal) {
+      this.fontEmbedding = { ...DEFAULT_EMBEDDING.slides };
+      this.selected = null;
+      this.pan = { x: 0, y: 0 };
+      this.pastSessions = new WeakSet();
+    }
+    // the viewer drops the previous session's document; that session's editor goes here
+    this.installRustDeck(bytes, rs, !!journal, this.rxState.index);
+    if (journal) this.selectById(this.rxState.selected ?? null);
     prev?.free();
     this.notifyDirty();
   }
 
-  /** Solta a sessão Rust (o viewer solta o documento; a sessão solta o editor). */
+  /** Records a completed call in the journal; past its limits the journal folds into a new base (the session's package now). */
+  private journalRecord(e: JournalEntry): void {
+    const j = this.journal, s = this.rx;
+    if (!j || !s) return;
+    j.record(e);
+    if (!j.full) return;
+    try { j.checkpoint(s.save(), !!this.rxState?.dirty); } catch { /* a dead session: the recovery replays what was recorded */ }
+  }
+
+  /**
+   * The module stopped under the session (a trap here, or in another element of the page: one module per page). The presentation
+   * is rebuilt on a fresh instance from the journal: the base bytes reopened, the recorded calls replayed (the call that met the
+   * dead module never completed, so the state is the one before it). `us-engine-error` (`recovering: true`) now,
+   * `us-engine-recovered` (`replayed`, `dropped`) when it is back; `rustReady()` resolves then. A replay that fails again
+   * keeps the calls before the failing one; without a journal (or when even the base cannot open) the presentation is gone.
+   */
+  private rxStopped(error: unknown): void {
+    if (this.recovering || !this.rx) return;
+    const journal = this.journal;
+    this.pastSessions.add(this.rx);
+    if (this.editor) this.cancelEditShape();
+    this.stopStageLater();
+    this.disposeRx();
+    this.dispatchEvent(new CustomEvent('us-engine-error', { detail: { engine: 'rust', error, recovering: !!journal } }));
+    if (!journal) return;
+    const seq = this.rxSeq;
+    const run = this.recovering = (async () => {
+      const total = journal.entries.length;
+      try {
+        const lib = await this.rxLoad();
+        for (let attempt = 0; attempt < 3; attempt++) {
+          await lib.preload(UniversalSlidesElement.editorSource);
+          const s = await lib.openSession(journal.base, UniversalSlidesElement.editorSource);
+          if (seq !== this.rxSeq) { s.free(); return; }
+          s.setMirror(false);
+          s.setTextLang(journal.lang);
+          s.setRandomSeed(journal.seed);
+          try {
+            journal.replay(s);
+          } catch (e) {
+            s.free();
+            // the calls before the one that failed are good: keep them and try again on a fresh instance
+            if (!(e instanceof JournalReplayError) || attempt === 2) throw e;
+            journal.truncate(e.at);
+            continue;
+          }
+          this.installRx(s, journal.base, journal);
+          this.dispatchEvent(new CustomEvent('us-engine-recovered', {
+            detail: { engine: 'rust', replayed: journal.entries.length, dropped: total - journal.entries.length },
+          }));
+          return;
+        }
+      } catch (e) {
+        if (seq !== this.rxSeq) return;
+        this.dispatchEvent(new CustomEvent('us-engine-error', { detail: { engine: 'rust', error: e, recovering: false } }));
+      }
+    })().finally(() => { if (this.recovering === run) this.recovering = null; });
+    this.rxOpening = run;
+  }
+
+  /** Drops the session (the viewer drops the document; the session drops the editor). */
   private disposeRx(): void {
     this.rxSeq++;
     const s = this.rx;
     this.rx = null;
     this.rxState = null;
     this.rxSlides = [];
+    this.journal = null;
     if (s) {
       this.adoptRust(null);
       s.free();
     }
   }
 
-  /** O slide `i` lido da sessão Rust (guardado até a próxima mudança do pacote), ou undefined. */
+  /** Slide `i` read from the session (kept until the next change of the package), or undefined. */
   private rxSlide(i: number): EdSlide | undefined {
-    const s = this.rx;
-    if (!s || s.freed || i < 0) return undefined;
+    // a session the module took down: the read starts the recovery (as any call does) and answers nothing
+    const s = this.rxLive();
+    if (!s || i < 0) return undefined;
     let v = this.rxSlides[i];
     if (v === undefined) {
       try {
@@ -279,33 +367,32 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     return v ?? undefined;
   }
 
-  /** O slide `i` como o editor o lê: do modelo TS ou da sessão Rust. */
-  private slideAt(i: number): EdSlide | undefined { return this.rx ? this.rxSlide(i) : this.slides[i]; }
+  /** Slide `i` as the editor reads it. */
+  private slideAt(i: number): EdSlide | undefined { return this.rxSlide(i); }
 
-  /** Número de slides da apresentação aberta. */
-  private slideTotal(): number { return this.rx ? this.slideCount() : this.slides.length; }
+  /** Number of slides of the open presentation. */
+  private slideTotal(): number { return this.rx ? this.slideCount() : 0; }
 
-  /** Há o slide `i` (com parte). */
-  private hasSlide(i: number): boolean { return this.rx ? i >= 0 && i < this.slideTotal() : !!this.slidePartPath(i); }
+  /** Slide `i` exists. */
+  private hasSlide(i: number): boolean { return !!this.rx && i >= 0 && i < this.slideTotal(); }
 
-  /** Há uma apresentação aberta. */
-  private hasDoc(): boolean { return this.rx !== null || this.pkg !== null; }
+  /** A presentation is open. */
+  private hasDoc(): boolean { return this.rx !== null; }
 
-  /** Largura e altura do slide em EMU (16:9 padrão sem apresentação). */
+  /** Width and height of the slide in EMU (16:9 without a presentation). */
   private slideEmu(): { w: number; h: number } {
-    if (!this.rx) return { w: this.pres?.slideW ?? 12192000, h: this.pres?.slideH ?? 6858000 };
-    return this.slideSize() ?? { w: 12192000, h: 6858000 };
+    return (this.rx ? this.slideSize() : null) ?? { w: 12192000, h: 6858000 };
   }
 
   /**
-   * Uma resposta do Rust: o que mudou no pacote (só os nomes) invalida os slides lidos, as imagens das partes de mídia e as
-   * anotações; o slide atual e a seleção vêm da sessão; um comando que falhou LANÇA depois disso (o pacote ficou como estava).
+   * An answer: what changed in the package (names only) drops the slides read, the pictures of media parts and the notes; the
+   * current slide and the selection come from the session; a command that failed THROWS after that (the package stayed).
    */
   private rxSync(r: EditResult, label: string | null): boolean {
     const changed = r.changes.length > 0;
     this.rxState = r.state;
     if (changed) {
-      // parte de mídia nova com um nome que já pode ter sido usado (desfazer): decodifica de novo
+      // a new media part with a name that may have been used before (undo): decode it again
       for (const c of r.changes) if (c.name.startsWith('ppt/media/')) this.imageCache.delete(c.name);
       this.rxSlides = [];
       this.rustDeckChanged(r.state.index);
@@ -318,17 +405,21 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     return changed;
   }
 
-  /** O estado da interface antes de um comando (slide atual, forma selecionada): a sessão o guarda no passo de desfazer. */
+  /** The UI state before a command (current slide, selected shape): the session keeps it in the undo step. */
   private rxUi(s: SlidesEditSession): void {
-    const r = s.setUi(this.index, this.editState().shapeId);
+    const ui = this.editState();
+    const r = this.rxCall(s, () => s.setUi(this.index, ui.shapeId));
     this.rxState = r.state;
+    this.journalRecord({ k: 'ui', index: this.index, shape: ui.shapeId });
   }
 
-  /** Um comando de edição pelo motor Rust (o `edit()` do TS): a resposta, já espelhada; lança se o comando falhou. */
-  private rxRun(s: SlidesEditSession, op: Op, label: string): EditResult {
+  /** An editing command: the answer, already applied; throws when the command failed. */
+  private rxRun(s: SlidesEditSession, op: Op, label: string, record?: Partial<Extract<JournalEntry, { k: 'op' }>>): EditResult {
     if (this.editor && label !== 'typing') this.commitEditShape();
     this.rxUi(s);
-    const r = s.apply(op);
+    const r = this.rxCall(s, () => s.apply(op));
+    // a command that failed left the package as it was: nothing to replay
+    if (r.outcome.t === 'ok') this.journalRecord({ ...record, k: 'op', op });
     this.rxSync(r, label);
     return r;
   }
@@ -363,38 +454,9 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
 
   override attributeChangedCallback(name: string, oldV: string | null, newV: string | null): void {
     if (name === 'theme') { this.applyColorScheme(); return; }
-    // o mesmo valor de novo não troca o motor (o viewer soltaria a sessão Rust adotada)
-    if (name === 'engine' && oldV === newV) return;
     if (CHROME_ATTRS.has(name)) { if (this.isConnected) void this.updateChrome(); return; }
-    // o motor do editor é dele (o viewer não abre nem monta nada por este atributo no editor)
-    if (name !== 'engine') super.attributeChangedCallback(name, oldV, newV);
+    super.attributeChangedCallback(name, oldV, newV);
     if (name === 'lang' && this.isConnected && this.chromeActive()) void this.updateChrome();
-    if (name === 'engine') {
-      // troca de motor com a apresentação aberta: o pacote ATUAL passa para o outro motor; o histórico de desfazer recomeça
-      if (this.editorEngine()) void this.rxPreload();
-      if (this.editorEngine() && this.pkg && !this.rx) {
-        if (this.editor) this.commitEditShape();
-        const at = this.index;
-        const bytes = this.pkg.save();
-        this.loadRx(bytes);
-        const done = (): void => { if (this.rx && at < this.slideTotal()) { this.index = at; this.paint(); } };
-        if (this.rx) done(); else void this.rxOpening.then(done);
-      } else if (!this.editorEngine() && this.rx) {
-        if (this.editor) this.commitEditShape();
-        const at = this.index;
-        let bytes: Uint8Array | null = null;
-        try { bytes = this.rx.save(); } catch { bytes = null; }
-        this.disposeRx();
-        if (bytes) {
-          super.loadPptx(bytes);
-          this.fontEmbedding = { ...DEFAULT_EMBEDDING.slides, ...(this.pkg ? readPptxEmbedding(this.pkg).settings : {}) };
-          if (at < this.slides.length) { this.index = at; this.paint(); }
-        }
-        this.history.clear();
-        this.fontEmbeddingTouched = false;
-        this.notifyDirty();
-      }
-    }
   }
 
   override connectedCallback(): void {
@@ -403,16 +465,16 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     this.applyColorScheme();
     this.unsubscribeChromeLang ??= onBrowserLangChange(() => { if (!this.hasAttribute('lang') && this.chromeActive()) void this.updateChrome(); });
     if (this.chromeActive()) void this.updateChrome();
-    void this.rxPreload();
   }
 
-  /** engine="rust": o `src` espera o módulo do editor (a abertura fica síncrona, só no Rust). */
-  protected override preloadRust(): Promise<void> {
-    return this.editorEngine() ? this.rxPreload() : super.preloadRust();
-  }
+  /** The editor's module (`uo-slides-editor.wasm`) loads when the element connects; `src` waits for it. */
+  protected override preloadRust(): Promise<void> { return this.rxPreload(); }
 
-  /** O motor pedido pelo atributo (o editor abre a apresentação na própria sessão Rust). */
-  protected override rustMode(): boolean { return this.editorEngine(); }
+  /** The editor opens presentations in its own session (the viewer's loader stays out of it). */
+  protected override opensOwnDecks(): boolean { return false; }
+
+  /** The module stopped under the session (seen by a paint or a count): the journal recovery. */
+  protected override rustStopped(error: unknown): void { this.rxStopped(error); }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
@@ -610,20 +672,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
 
   // ───────────────────────── documento ─────────────────────────
 
+  /**
+   * Opens a presentation in the editing session. With the module ready it opens at once (a file the engine refuses THROWS and the
+   * current presentation stays); before that, or for a `.ppt`, it opens when the module arrives (`rustReady()`, `us-loaded` or
+   * `us-engine-error`).
+   */
   override loadPptx(bytes: Uint8Array): void {
     if (this.editor) this.cancelEditShape();
-    // engine="rust": a apresentação abre SÓ na sessão Rust (registro uo-bindings.md "Slides without the TS model")
-    if (this.editorEngine()) { this.loadRx(bytes); return; }
-    const prev = this.pkg;
-    super.loadPptx(bytes);
-    // o deck novo foi lido (um arquivo inválido lança acima e deixa a sessão anterior como estava)
-    if (this.pkg !== prev) this.disposeRx();
-    if (this.pkg) this.fontEmbedding = { ...DEFAULT_EMBEDDING.slides, ...readPptxEmbedding(this.pkg).settings };
-    this.fontEmbeddingTouched = false;
-    this.history.clear();
-    this.selected = null;
-    this.pan = { x: 0, y: 0 };
-    this.notifyDirty();
+    if (!this.wasmAvailable()) { super.loadPptx(bytes); return; }
+    this.loadRx(bytes);
   }
 
   /**
@@ -637,33 +694,38 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     this.documentName = (opts.name ?? '').replace(/\.(pptx|pptm|ppsx|ppsm|potx|ppt|pps)$/i, '');
   }
 
-  /** Apresentação nova em branco (um slide de título vazio). */
+  /**
+   * A new blank presentation (one empty title slide): the engine's blank deck (`uo_slides_editor_blank`), at once with the module
+   * ready, else when it arrives (`rustReady()`).
+   */
   newPresentation(opts: { aspect?: '16:9' | '4:3' } = {}): void {
     this.documentPath = null;
     this.documentName = '';
-    if (this.editorEngine()) {
-      // o deck em branco do Rust (`uo_slides_editor_blank`, igual byte a byte ao `blankDeck` do TS); com o módulo ainda
-      // carregando, a apresentação nova abre quando ele chega (`rustReady()`)
-      const o = { wide: (opts.aspect ?? '16:9') === '16:9', lang: this.textLang(), now: new Date().toISOString().replace(/\.\d+Z$/, 'Z') };
-      if (this.rxReadyNow()) { this.loadRx(this.rxLib!.blankBytesSync(o, UniversalSlidesElement.editorSource)); return; }
-      const seq = ++this.rxSeq;
-      this.rxOpening = (async () => {
-        try {
-          const lib = await this.rxLoad();
-          const bytes = await lib.blankBytes(o, UniversalSlidesElement.editorSource);
-          if (seq !== this.rxSeq) return;
-          const outer = this.rxOpening;
-          this.loadRx(bytes);
-          // the open went asynchronous after all (the module died meanwhile): this one resolves with it
-          if (this.rxOpening !== outer) await this.rxOpening;
-        } catch (error) {
-          if (seq !== this.rxSeq) return;
-          this.dispatchEvent(new CustomEvent('us-engine-error', { detail: { engine: 'rust', error } }));
-        }
-      })();
-      return;
-    }
-    this.loadPptx(blankDeck({ aspect: opts.aspect, lang: this.textLang() }));
+    if (!this.wasmAvailable()) { this.engineUnavailable('noWasm', new Error('WebAssembly is not available')); return; }
+    const o = { wide: (opts.aspect ?? '16:9') === '16:9', lang: this.textLang(), now: new Date().toISOString().replace(/\.\d+Z$/, 'Z') };
+    if (this.rxReadyNow()) { this.loadRx(this.rxLib!.blankBytesSync(o, UniversalSlidesElement.editorSource)); return; }
+    const seq = ++this.rxSeq;
+    this.rxOpening = (async () => {
+      let lib: typeof import('./rust-editor.js');
+      try {
+        lib = await this.rxLoad();
+        await lib.preload(UniversalSlidesElement.editorSource);
+      } catch (error) {
+        if (seq === this.rxSeq) this.engineUnavailable('loadFailed', error);
+        return;
+      }
+      try {
+        const bytes = await lib.blankBytes(o, UniversalSlidesElement.editorSource);
+        if (seq !== this.rxSeq) return;
+        const outer = this.rxOpening;
+        this.loadRx(bytes);
+        // the open went asynchronous after all (the module died meanwhile): this one resolves with it
+        if (this.rxOpening !== outer) await this.rxOpening;
+      } catch (error) {
+        if (seq !== this.rxSeq) return;
+        this.dispatchEvent(new CustomEvent('us-engine-error', { detail: { engine: 'rust', error } }));
+      }
+    })();
   }
 
   /** Nome da apresentação (sem extensão) — o título das barras e o nome sugerido ao salvar. */
@@ -676,16 +738,17 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
 
   /** Há alterações não salvas (desde a abertura ou o último `markClean()`). */
   isDirty(): boolean {
-    if (this.rxLive() && this.rxState) return !!this.rxState.dirty;
-    return this.history.dirty || this.fontEmbeddingTouched;
+    if (!this.rxLive() || !this.rxState) return false;
+    return !!this.rxState.dirty || !!this.journal?.baseDirty;
   }
 
   /** O documento foi salvo pelo hospedeiro: o estado atual passa a ser o "limpo". */
   markClean(): void {
     const s = this.rxLive();
-    if (s) this.rxState = s.markClean().state;
-    this.history.markSaved();
-    this.fontEmbeddingTouched = false;
+    if (s) {
+      this.rxState = this.rxCall(s, () => s.markClean()).state;
+      this.journalRecord({ k: 'clean' });
+    }
     this.notifyDirty();
   }
 
@@ -711,59 +774,39 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   /** Muda a opção (vale no próximo `savePptx`). */
   setFontEmbedding(settings: Partial<FontEmbeddingSettings>): void {
     this.fontEmbedding = { ...this.fontEmbedding, ...settings };
-    this.fontEmbeddingTouched = true;
     const s = this.rxLive();
     if (s) {
       const o: { embed?: boolean; subset?: boolean } = {};
       if (settings.embed !== undefined) o.embed = settings.embed;
       if (settings.subset !== undefined) o.subset = settings.subset;
-      this.rxState = s.setFontEmbedding(o).state;
+      this.rxState = this.rxCall(s, () => s.setFontEmbedding(o)).state;
+      this.journalRecord({ k: 'fonts', o });
     }
     this.notifyDirty();
   }
 
   /**
-   * Bytes do .pptx com a opção de fontes aplicada (resolvedor único + gravação
-   * em shared/fonts), sobre uma CÓPIA do pacote — o resto segue byte a byte.
-   * Ligada: acrescenta as famílias usadas que ainda não estão no arquivo (as 4
-   * variantes, como o PowerPoint); desligada: tira as incorporadas. O que
-   * ficou de fora vai no evento `us-font-embedding`.
+   * The .pptx bytes with the font option applied: the engine plans and writes the embedded faces (the files come from the one
+   * resolver, the rule of `planFontEmbedding`); the rest of the package byte for byte. On: adds the used families not yet in the
+   * file (the 4 variants, as PowerPoint); off: removes the embedded ones. What was left out goes in `us-font-embedding`.
    */
   async savePptx(): Promise<Uint8Array> {
     if (!this.hasDoc()) throw new Error('No presentation loaded');
     if (this.editor) this.commitEditShape();
     const s = this.rxLive();
-    if (s) {
-      // motor Rust: o plano e a gravação das fontes são do Rust; o arquivo de cada face vem do resolvedor (a regra do TS)
-      const req = s.fontRequests();
-      const faces = await this.rxLib!.answerFontRequests(this.fontResolver, req.requests);
-      if (this.rx !== s || s.freed) throw new Error('uo-slides: the presentation changed during the save');
-      const out = s.saveWithFonts(faces);
-      this.dispatchEvent(new CustomEvent('us-font-embedding', {
-        detail: {
-          embedded: out.embedded,
-          skipped: out.skipped.map((k) => ({ family: k.family, reason: k.reason === 'alreadyEmbedded' ? 'already-embedded' : k.reason })),
-        },
-      }));
-      return out.bytes;
-    }
-    if (!this.pkg) throw new Error('No presentation loaded');
-    const pkg = PptxPackage.load(this.pkg.save());
-    const settings = this.fontEmbedding;
-    let plan: EmbeddingPlan = { faces: [], skipped: [] };
-    if (settings.embed) {
-      plan = await planFontEmbedding(this.fontResolver, deckFontUsage(pkg), settings, 'slides', {
-        alreadyEmbedded: readPptxEmbedding(pkg).embedded,
-      });
-    }
-    writePptxEmbedding(pkg, plan, settings);
+    if (!s) throw new Error(this.recovering ? 'uo-slides: the presentation is being recovered after an engine failure' : 'No presentation loaded');
+    // phase 1 (the faces the plan needs), the files from the resolver, phase 2 (the package with them)
+    const req = this.rxCall(s, () => s.fontRequests());
+    const faces = await this.rxLib!.answerFontRequests(this.fontResolver, req.requests);
+    if (this.rx !== s || s.freed) throw new Error('uo-slides: the presentation changed during the save');
+    const out = this.rxCall(s, () => s.saveWithFonts(faces));
     this.dispatchEvent(new CustomEvent('us-font-embedding', {
       detail: {
-        embedded: [...new Set(plan.faces.map((f) => f.family))],
-        skipped: plan.skipped.filter((s) => s.reason !== 'already-embedded'),
+        embedded: out.embedded,
+        skipped: out.skipped.map((k) => ({ family: k.family, reason: k.reason === 'alreadyEmbedded' ? 'already-embedded' : k.reason })),
       },
     }));
-    return pkg.save();
+    return out.bytes;
   }
 
   /** O editor tem a própria interface: sem a barra de controles do viewer. */
@@ -797,45 +840,23 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     this.selected = i >= 0 ? i : null;
   }
 
-  /**
-   * Executa uma edição do pacote como UM passo de desfazer e relê o modelo:
-   * só o slide atual (`reread: 'slide'`), um slide (`number`) ou a
-   * apresentação inteira (`'deck'`). `then` = slide atual e forma selecionada depois.
-   */
-  private edit<T>(label: string, fn: (pkg: PptxPackage) => T, reread: 'slide' | 'deck' | number = 'slide', then: { index?: number; select?: string | null } = {}): T | undefined {
-    const pkg = this.pkg;
-    if (!pkg) return undefined;
-    if (this.editor && label !== 'typing') this.commitEditShape();
-    const before = snapshot(pkg);
-    const stateBefore = this.editState();
-    const result = fn(pkg);
-    if (!changedSince(pkg, before)) return result;
-    const keep = then.select !== undefined ? then.select : stateBefore.shapeId;
-    if (reread === 'deck') this.rereadDeck(then.index ?? this.index);
-    else this.rereadSlide(typeof reread === 'number' ? reread : this.index);
-    if (then.index !== undefined && reread !== 'deck') this.index = then.index;
-    this.selectById(keep);
-    this.history.push(label, before, snapshot(pkg), stateBefore, this.editState());
-    this.afterEdit(label);
-    return result;
-  }
-
   private afterEdit(kind: string): void {
     this.paint();
     this.dispatchEvent(new CustomEvent('us-change', { detail: { kind, index: this.index } }));
     this.notifyDirty();
   }
 
-  canUndo(): boolean { return this.rxLive() && this.rxState ? !!this.rxState.canUndo : this.history.canUndo(); }
-  canRedo(): boolean { return this.rxLive() && this.rxState ? !!this.rxState.canRedo : this.history.canRedo(); }
+  canUndo(): boolean { return this.rxLive() && this.rxState ? !!this.rxState.canUndo : false; }
+  canRedo(): boolean { return this.rxLive() && this.rxState ? !!this.rxState.canRedo : false; }
 
   /** motor Rust: desfazer/refazer na sessão; a resposta traz as partes de volta e o slide/seleção do passo. */
   private rxHistory(s: SlidesEditSession, redo: boolean): void {
     if (this.editor) this.commitEditShape();
     this.rxUi(s);
-    const r = redo ? s.redo() : s.undo();
+    const r = this.rxCall(s, () => (redo ? s.redo() : s.undo()));
+    this.journalRecord({ k: redo ? 'redo' : 'undo' });
     if (r.outcome.t === 'ok' && r.outcome.v.t === 'bool' && !r.outcome.v.v) { this.rxSync(r, null); return; }
-    // o TS relê a apresentação inteira ao desfazer
+    // the whole presentation is read again
     for (const c of r.changes) if (c.name.startsWith('ppt/media/')) this.imageCache.delete(c.name);
     this.rxState = r.state;
     this.rxSlides = [];
@@ -848,59 +869,31 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   /** Desfaz a última edição. */
   undo(): void {
     const s = this.rxLive();
-    if (s) { this.rxHistory(s, false); return; }
-    if (this.editor) { this.commitEditShape(); }
-    const u = this.history.undo();
-    if (!u || !this.pkg) return;
-    restore(this.pkg, u.snap);
-    this.rereadDeck(u.state.index);
-    this.selectById(u.state.shapeId);
-    this.afterEdit('undo');
-    this.dispatchEvent(new CustomEvent('us-slide', { detail: { index: this.index } }));
+    if (s) this.rxHistory(s, false);
   }
 
   /** Refaz a edição desfeita. */
   redo(): void {
     const s = this.rxLive();
-    if (s) { this.rxHistory(s, true); return; }
-    if (this.editor) this.commitEditShape();
-    const r = this.history.redo();
-    if (!r || !this.pkg) return;
-    restore(this.pkg, r.snap);
-    this.rereadDeck(r.state.index);
-    this.selectById(r.state.shapeId);
-    this.afterEdit('redo');
-    this.dispatchEvent(new CustomEvent('us-slide', { detail: { index: this.index } }));
-  }
-
-  /** Caminho do slide `i` (lança se não existe). */
-  private slidePath(i = this.index): string {
-    const p = this.slidePartPath(i);
-    if (!p) throw new Error(`slide ${i} inexistente`);
-    return p;
+    if (s) this.rxHistory(s, true);
   }
 
   // ───────────────────────── slides ─────────────────────────
 
   /** Layouts da apresentação (de todos os masters). */
-  getLayouts(): deck.LayoutInfo[] {
+  getLayouts(): LayoutInfo[] {
     const rs = this.rxLive();
-    if (rs) {
-      const a = rs.query({ t: 'layouts' });
-      return a.t === 'layouts' ? a.v.map((l) => ({ path: l.path, master: l.master, name: l.name, type: l.type })) : [];
-    }
-    return this.pkg ? deck.listLayouts(this.pkg) : [];
+    if (!rs) return [];
+    const a = this.rxCall(rs, () => rs.query({ t: 'layouts' }));
+    return a.t === 'layouts' ? a.v.map((l) => ({ path: l.path, master: l.master, name: l.name, type: l.type })) : [];
   }
 
   /** Layout (caminho da parte) do slide `i`. */
   getSlideLayout(i = this.index): string | undefined {
     const rs = this.rxLive();
-    if (rs) {
-      const a = rs.query({ t: 'slideLayout', i });
-      return a.t === 'layout' ? a.value : undefined;
-    }
-    const p = this.slidePartPath(i);
-    return this.pkg && p ? deck.layoutOf(this.pkg, p) : undefined;
+    if (!rs) return undefined;
+    const a = this.rxCall(rs, () => rs.query({ t: 'slideLayout', i }));
+    return a.t === 'layout' ? a.value : undefined;
   }
 
   /**
@@ -914,12 +907,8 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const path = layout ?? this.defaultNewLayout();
     if (!path) return -1;
     const rs = this.rxLive();
-    if (rs) {
-      this.rxRun(rs, { t: 'addSlide', layout: path }, 'newSlide');
-      this.dispatchEvent(new CustomEvent('us-slide', { detail: { index: this.index } }));
-      return at;
-    }
-    this.edit('newSlide', (pkg) => deck.addSlide(pkg, at, path, this.textLang()), 'deck', { index: at, select: null });
+    if (!rs) return -1;
+    this.rxRun(rs, { t: 'addSlide', layout: path }, 'newSlide');
     this.dispatchEvent(new CustomEvent('us-slide', { detail: { index: this.index } }));
     return at;
   }
@@ -940,7 +929,6 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     if (!this.hasSlide(i)) return -1;
     const rs = this.rxLive();
     if (rs) this.rxRun(rs, { t: 'duplicateSlide', i }, 'duplicateSlide');
-    else this.edit('duplicateSlide', (pkg) => deck.duplicateSlide(pkg, i), 'deck', { index: i + 1, select: null });
     this.dispatchEvent(new CustomEvent('us-slide', { detail: { index: this.index } }));
     return i + 1;
   }
@@ -948,20 +936,16 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   /** Exclui o slide `i`. */
   deleteSlide(i = this.index): void {
     if (!this.hasSlide(i)) return;
-    const next = Math.max(0, Math.min(i, this.slideTotal() - 2));
     const rs = this.rxLive();
     if (rs) this.rxRun(rs, { t: 'deleteSlide', i }, 'deleteSlide');
-    else this.edit('deleteSlide', (pkg) => deck.deleteSlide(pkg, i), 'deck', { index: next, select: null });
     this.dispatchEvent(new CustomEvent('us-slide', { detail: { index: this.index } }));
   }
 
   /** Move o slide de `from` para `to`. */
   moveSlide(from: number, to: number): void {
     if (from === to || !this.hasSlide(from) || to < 0 || to >= this.slideTotal()) return;
-    const index = this.index === from ? to : this.index;
     const rs = this.rxLive();
     if (rs) this.rxRun(rs, { t: 'moveSlide', from, to }, 'moveSlide');
-    else this.edit('moveSlide', (pkg) => deck.moveSlide(pkg, from, to), 'deck', { index });
     this.dispatchEvent(new CustomEvent('us-slide', { detail: { index: this.index } }));
   }
 
@@ -972,16 +956,14 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   setSlideHidden(hidden: boolean, i = this.index): void {
     if (!this.hasSlide(i)) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setSlideHidden', i, hidden }, 'hideSlide'); return; }
-    this.edit('hideSlide', (pkg) => deck.setSlideHidden(pkg, this.slidePath(i), hidden), i);
+    if (rs) this.rxRun(rs, { t: 'setSlideHidden', i, hidden }, 'hideSlide');
   }
 
   /** Troca o layout do slide. */
   setSlideLayout(layout: string, i = this.index): void {
     if (!this.hasSlide(i)) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setSlideLayout', i, layout }, 'layout'); return; }
-    this.edit('layout', (pkg) => deck.setSlideLayout(pkg, this.slidePath(i), layout), i);
+    if (rs) this.rxRun(rs, { t: 'setSlideLayout', i, layout }, 'layout');
   }
 
   /** Fundo sólido do slide (`null` volta a herdar). `'all'` aplica a todos. */
@@ -989,17 +971,14 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const rs = this.rxLive();
     if (rs) {
       this.rxRun(rs, { t: 'setSlideBackground', target: i === 'all' ? { t: 'all' } : { t: 'slide', v: i }, ...(color !== null ? { color } : {}) }, 'background');
-      return;
     }
-    const targets = i === 'all' ? Array.from({ length: this.slideTotal() }, (_, k) => k) : [i];
-    this.edit('background', (pkg) => { for (const k of targets) deck.setSlideBackground(pkg, this.slidePath(k), color); }, i === 'all' ? 'deck' : i);
   }
 
   /** Transição de entrada do slide `i` (null se não houver). */
-  getSlideTransition(i = this.index): deck.TransitionSpec | null {
+  getSlideTransition(i = this.index): TransitionSpec | null {
     const t = this.slideAt(i)?.timing?.transition;
     if (!t || t.type === 'none' && t.advTmMs === undefined && t.advClick) return null;
-    const spec: deck.TransitionSpec = { type: t.type, advanceOnClick: t.advClick };
+    const spec: TransitionSpec = { type: t.type, advanceOnClick: t.advClick };
     const dir = t.attrs['dir'];
     if (dir) spec.dir = dir;
     if (t.advTmMs !== undefined) spec.advanceAfterMs = t.advTmMs;
@@ -1008,14 +987,11 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   }
 
   /** Grava a transição (`null` tira) no slide `i` ou em todos (`'all'`). */
-  setSlideTransition(t: deck.TransitionSpec | null, i: number | 'all' = this.index): void {
+  setSlideTransition(t: TransitionSpec | null, i: number | 'all' = this.index): void {
     const rs = this.rxLive();
     if (rs) {
       this.rxRun(rs, { t: 'setSlideTransition', target: i === 'all' ? { t: 'all' } : { t: 'slide', v: i }, ...(t ? { spec: t } : {}) }, 'transition');
-      return;
     }
-    const targets = i === 'all' ? Array.from({ length: this.slideTotal() }, (_, k) => k) : [i];
-    this.edit('transition', (pkg) => { for (const k of targets) deck.setSlideTransition(pkg, this.slidePath(k), t); }, i === 'all' ? 'deck' : i);
   }
 
   /** Tamanho do slide em EMU (16:9 padrão sem apresentação). */
@@ -1058,15 +1034,14 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   }
 
   /** "Configurar apresentação" gravado no arquivo. */
-  getShowSettings(): Required<deck.ShowSettingsSpec> {
-    const s = (this.rx ? this.rustSession()?.document?.showSettings() : this.pres?.show) ?? {};
+  getShowSettings(): Required<ShowSettingsSpec> {
+    const s = (this.rx ? this.rustSession()?.document?.showSettings() : null) ?? {};
     return { loop: !!s.loop, useTimings: s.useTimings ?? true, showAnimation: s.showAnimation ?? true, kiosk: !!s.kiosk };
   }
 
-  setShowSettings(s: deck.ShowSettingsSpec): void {
+  setShowSettings(s: ShowSettingsSpec): void {
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setShowSettings', ...s }, 'showSettings'); return; }
-    this.edit('showSettings', (pkg) => deck.writeShowSettings(pkg, s), 'deck');
+    if (rs) this.rxRun(rs, { t: 'setShowSettings', ...s }, 'showSettings');
   }
 
   // ───────────────────────── seleção ─────────────────────────
@@ -1133,17 +1108,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setShapeText', shape: t.shape.id, text }, 'text'); return; }
-    this.edit('text', (pkg) => deck.setShapeText(pkg, this.slidePath(), t.shape.id, text, this.textLang()));
+    if (rs) this.rxRun(rs, { t: 'setShapeText', shape: t.shape.id, text }, 'text');
   }
 
   /** Formatação de caractere em TODO o texto da forma (negrito, itálico, tamanho, fonte, cor…). */
-  formatText(f: deck.RunFormat, i?: number): void {
+  formatText(f: RunFormat, i?: number): void {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'formatText', shape: t.shape.id, f }, 'format'); return; }
-    this.edit('format', (pkg) => deck.formatShapeText(pkg, this.slidePath(), t.shape.id, f, this.textLang()));
+    if (rs) this.rxRun(rs, { t: 'formatText', shape: t.shape.id, f }, 'format');
   }
 
   /** Alterna negrito/itálico/sublinhado/tachado (pelo estado do 1º run, como o app). */
@@ -1153,22 +1126,13 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     this.formatText({ [k]: !cur[k] }, i);
   }
 
-  private static readonly FONT_STEPS = [8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 54, 60, 66, 72, 80, 88, 96];
-
   /** Aumentar/Diminuir Tamanho da Fonte (os degraus do app), em cada run. */
   growFont(dir: 1 | -1 = 1, i?: number): void {
     const t = this.target(i);
     if (!t) return;
-    const steps = UniversalSlidesElement.FONT_STEPS;
     const base = this.getTextFormat(i)?.size ?? 18;
-    const step = (pt: number | undefined): number => {
-      const v = pt ?? base;
-      if (dir > 0) return steps.find((s) => s > v + 0.01) ?? Math.round(v + 10);
-      return [...steps].reverse().find((s) => s < v - 0.01) ?? Math.max(1, v - 1);
-    };
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'growFont', shape: t.shape.id, dir, base }, 'fontSize'); return; }
-    this.edit('fontSize', (pkg) => deck.scaleShapeText(pkg, this.slidePath(), t.shape.id, step, this.textLang()));
+    if (rs) this.rxRun(rs, { t: 'growFont', shape: t.shape.id, dir, base }, 'fontSize');
   }
 
   /** Alinhamento dos parágrafos da forma. */
@@ -1176,8 +1140,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'alignText', shape: t.shape.id, algn }, 'align'); return; }
-    this.edit('align', (pkg) => deck.alignShapeText(pkg, this.slidePath(), t.shape.id, algn));
+    if (rs) this.rxRun(rs, { t: 'alignText', shape: t.shape.id, algn }, 'align');
   }
 
   /** Marcadores/numeração dos parágrafos da forma. */
@@ -1185,8 +1148,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setBullets', shape: t.shape.id, kind }, 'bullets'); return; }
-    this.edit('bullets', (pkg) => deck.setShapeBullets(pkg, this.slidePath(), t.shape.id, kind));
+    if (rs) this.rxRun(rs, { t: 'setBullets', shape: t.shape.id, kind }, 'bullets');
   }
 
   /** Limpar toda a formatação de caractere do texto da forma. */
@@ -1194,8 +1156,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'clearFormatting', shape: t.shape.id }, 'clearFormat'); return; }
-    this.edit('clearFormat', (pkg) => deck.clearShapeFormatting(pkg, this.slidePath(), t.shape.id, this.textLang()));
+    if (rs) this.rxRun(rs, { t: 'clearFormatting', shape: t.shape.id }, 'clearFormat');
   }
 
   /** Hiperlink em todo o texto da forma (`null` tira). */
@@ -1203,8 +1164,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setLink', shape: t.shape.id, ...(url !== null ? { url } : {}) }, 'link'); return; }
-    this.edit('link', (pkg) => deck.setShapeLink(pkg, this.slidePath(), t.shape.id, url, this.textLang()));
+    if (rs) this.rxRun(rs, { t: 'setLink', shape: t.shape.id, ...(url !== null ? { url } : {}) }, 'link');
   }
 
   /** Hiperlink do texto da forma (o 1º run com link), ou null. */
@@ -1217,48 +1177,41 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   // ───────────────────────── formas ─────────────────────────
 
   /** Retângulo padrão de uma forma nova: centralizado, `w`×`h` EMU (limitados ao slide). */
-  private centered(w: number, h: number): deck.Frame {
+  private centered(w: number, h: number): Frame {
     const { w: W, h: H } = this.slideEmu();
     const cx = Math.min(w, W * 0.9), cy = Math.min(h, H * 0.9);
     return { x: (W - cx) / 2, y: (H - cy) / 2, cx, cy };
   }
 
-  private insertWith(label: string, fn: (pkg: PptxPackage, path: string) => string, op?: Op): number {
+  private insertWith(label: string, op: Op, record?: Partial<Extract<JournalEntry, { k: 'op' }>>): number {
     if (!this.slideTotal()) this.addSlide();
-    const rs = op ? this.rxLive() : null;
-    if (rs && op) {
-      const r = this.rxRun(rs, op, label);
-      const v = r.outcome.t === 'ok' ? r.outcome.v : null;
-      if (!v || v.t !== 'shape' || v.value === undefined) return -1;
-      this.selectById(v.value);
-      this.paint();
-      this.dispatchEvent(new CustomEvent('us-selection', { detail: { index: this.index, shape: this.selected } }));
-      return this.selected ?? -1;
-    }
-    const id = this.edit(label, (pkg) => fn(pkg, this.slidePath()), 'slide', { select: null });
-    if (id === undefined) return -1;
-    this.selectById(id);
+    const rs = this.rxLive();
+    if (!rs) return -1;
+    const r = this.rxRun(rs, op, label, record);
+    const v = r.outcome.t === 'ok' ? r.outcome.v : null;
+    if (!v || v.t !== 'shape' || v.value === undefined) return -1;
+    this.selectById(v.value);
     this.paint();
     this.dispatchEvent(new CustomEvent('us-selection', { detail: { index: this.index, shape: this.selected } }));
     return this.selected ?? -1;
   }
 
   /** Caixa de texto nova (selecionada). Devolve o índice da forma. */
-  insertTextBox(text = '', frame?: deck.Frame): number {
+  insertTextBox(text = '', frame?: Frame): number {
     const W = this.slideEmu().w;
     const f = frame ?? this.centered(W * 0.4, 12700 * 40);
-    return this.insertWith('textBox', (pkg, path) => deck.insertTextBox(pkg, path, f, text, this.textLang()), { t: 'insertTextBox', text, frame: f });
+    return this.insertWith('textBox', { t: 'insertTextBox', text, frame: f });
   }
 
   /** Forma predefinida nova (geometria do Office, ex. 'rect', 'ellipse', 'rightArrow'). */
-  insertShape(prst: string, frame?: deck.Frame): number {
+  insertShape(prst: string, frame?: Frame): number {
     const side = Math.round(this.slideEmu().h * 0.3);
     const f = frame ?? (prst === 'line' ? { ...this.centered(side * 1.5, 0), cy: 0 } : this.centered(prst === 'rect' || prst === 'roundRect' ? side * 1.5 : side, side));
-    return this.insertWith('shape', (pkg, path) => deck.insertShape(pkg, path, prst, f, this.textLang()), { t: 'insertShape', prst, frame: f });
+    return this.insertWith('shape', { t: 'insertShape', prst, frame: f });
   }
 
   /** Imagem nova (PNG/JPEG/GIF/BMP/WebP/SVG), no tamanho natural limitado ao slide. */
-  async insertImage(bytes: Uint8Array, mime: string, frame?: deck.Frame): Promise<number> {
+  async insertImage(bytes: Uint8Array, mime: string, frame?: Frame): Promise<number> {
     let f = frame;
     if (!f) {
       const size = await imageSize(bytes, mime);
@@ -1268,21 +1221,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
       w *= k; h *= k;
       f = { x: (W - w) / 2, y: (H - h) / 2, cx: w, cy: h };
     }
-    const target = f;
-    return this.insertWith('image', (pkg, path) => {
-      const r = deck.insertImage(pkg, path, bytes, mime, target);
-      this.imageCache.delete(r.part); // parte nova com um nome que já pode ter sido usado (desfazer)
-      return r.id;
-    }, { t: 'insertImage', bytes, mime, frame: target });
+    return this.insertWith('image', { t: 'insertImage', bytes, mime, frame: f });
   }
 
   /** Posição/tamanho da forma (EMU). */
-  setShapeFrame(frame: deck.Frame, i?: number): void {
+  setShapeFrame(frame: Frame, i?: number): void {
     const t = this.target(i);
     if (!t || t.shape.groupIds?.length) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setShapeFrame', shape: t.shape.id, frame }, 'frame'); return; }
-    this.edit('frame', (pkg) => deck.setShapeFrame(pkg, this.slidePath(), t.shape.id, frame));
+    if (rs) this.rxRun(rs, { t: 'setShapeFrame', shape: t.shape.id, frame }, 'frame');
   }
 
   /** Preenchimento da forma (`null` = sem preenchimento). */
@@ -1290,8 +1237,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setShapeFill', shape: t.shape.id, ...(color !== null ? { color } : {}) }, 'fill'); return; }
-    this.edit('fill', (pkg) => deck.setShapeFill(pkg, this.slidePath(), t.shape.id, color));
+    if (rs) this.rxRun(rs, { t: 'setShapeFill', shape: t.shape.id, ...(color !== null ? { color } : {}) }, 'fill');
   }
 
   /** Contorno da forma (`null` = sem contorno). */
@@ -1299,17 +1245,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setShapeOutline', shape: t.shape.id, ...(color !== null ? { color } : {}) }, 'outline'); return; }
-    this.edit('outline', (pkg) => deck.setShapeOutline(pkg, this.slidePath(), t.shape.id, color));
+    if (rs) this.rxRun(rs, { t: 'setShapeOutline', shape: t.shape.id, ...(color !== null ? { color } : {}) }, 'outline');
   }
 
   /** Trazer para a frente / Enviar para trás (um nível ou tudo). */
-  arrangeShape(mode: deck.ArrangeMode, i?: number): void {
+  arrangeShape(mode: ArrangeMode, i?: number): void {
     const t = this.target(i);
     if (!t) return;
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'arrangeShape', shape: t.shape.id, mode }, 'arrange'); return; }
-    this.edit('arrange', (pkg) => deck.arrangeShape(pkg, this.slidePath(), t.shape.id, mode));
+    if (rs) this.rxRun(rs, { t: 'arrangeShape', shape: t.shape.id, mode }, 'arrange');
   }
 
   /** Exclui a forma (e as animações dela). */
@@ -1319,7 +1263,6 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     if (this.editor) this.cancelEditShape();
     const rs = this.rxLive();
     if (rs) this.rxRun(rs, { t: 'deleteShape', shape: t.shape.id }, 'deleteShape');
-    else this.edit('deleteShape', (pkg) => deck.deleteShape(pkg, this.slidePath(), t.shape.id), 'slide', { select: null });
     this.dispatchEvent(new CustomEvent('us-selection', { detail: { index: this.index, shape: null } }));
   }
 
@@ -1328,17 +1271,14 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
    * cola neste ou em outro `<universal-slides>`. null = não dá para copiar
    * (forma dentro de grupo, decoração do layout).
    */
-  copyShape(i?: number): deck.ShapeClip | null {
+  copyShape(i?: number): ShapeClip | null {
     const t = this.target(i);
     if (!t || !this.hasDoc() || t.shape.groupIds?.length) return null;
     const rs = this.rxLive();
-    if (rs) {
-      this.rxUi(rs);
-      const bytes = rs.copyShape(t.shape.id);
-      return bytes ? this.rxLib!.clipFromRust(bytes, rs, rs) : null;
-    }
-    if (!this.pkg) return null;
-    return deck.extractShape(this.pkg, this.slidePath(), t.shape.id);
+    if (!rs) return null;
+    this.rxUi(rs);
+    const bytes = this.rxCall(rs, () => rs.copyShape(t.shape.id));
+    return bytes ? this.rxLib!.clipFromRust(bytes, rs, rs) : null;
   }
 
   /**
@@ -1346,18 +1286,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
    * slide de onde veio, desloca um pouco (não fica por cima da original).
    * Devolve o índice, ou -1 (forma que depende de partes que não dá para levar).
    */
-  pasteShape(clip: deck.ShapeClip): number {
+  pasteShape(clip: ShapeClip): number {
     if (!this.slideTotal()) this.addSlide();
     const rs = this.rxLive();
-    if (rs) return this.insertWith('paste', () => '', { t: 'pasteShape', clip: this.rxLib!.clipToWire(clip, rs) });
-    const sameSlide = clip.source === this.pkg && clip.slidePath === this.slidePartPath(this.index);
-    const d = sameSlide ? 12700 * 12 : 0;
-    const id = this.edit('paste', (pkg) => deck.pasteShape(pkg, this.slidePath(), clip, d, d) ?? '', 'slide', { select: null });
-    if (!id) return -1;
-    this.selectById(id);
-    this.paint();
-    this.dispatchEvent(new CustomEvent('us-selection', { detail: { index: this.index, shape: this.selected } }));
-    return this.selected ?? -1;
+    if (!rs) return -1;
+    // a clip copied in this presentation (this session, or one a trap recovery replaced) shares its parts; the journal replays it
+    // with the identity of the session it rebuilds
+    const same = clip.source === rs || this.pastSessions.has(clip.source);
+    const wire = this.rxCall(rs, () => this.rxLib!.clipToWire(clip, rs, same));
+    return this.insertWith('paste', { t: 'pasteShape', clip: wire }, { same });
   }
 
   /** Duplica a forma no mesmo slide (Ctrl+D). Devolve o índice da cópia. */
@@ -1377,34 +1314,29 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   setSlideNotes(text: string, i = this.index): boolean {
     if (!this.canEditNotes(i) || this.getSlideNotes(i) === text) return false;
     const rs = this.rxLive();
-    if (rs) {
-      const r = this.rxRun(rs, { t: 'setSlideNotes', i, text }, 'notes');
-      return r.outcome.t === 'ok' && r.outcome.v.t === 'bool' && r.outcome.v.v;
-    }
-    return !!this.edit('notes', (pkg) => deck.setSlideNotes(pkg, this.slidePath(i), text, this.textLang()), i);
+    if (!rs) return false;
+    const r = this.rxRun(rs, { t: 'setSlideNotes', i, text }, 'notes');
+    return r.outcome.t === 'ok' && r.outcome.v.t === 'bool' && r.outcome.v.v;
   }
 
   // ───────────────────────── propriedades ─────────────────────────
 
-  getProperties(): deck.DocProperties {
+  getProperties(): DocProperties {
     const rs = this.rxLive();
-    if (rs) {
-      const a = rs.query({ t: 'properties' });
-      if (a.t !== 'properties') return {};
-      const out: deck.DocProperties = {};
-      for (const k of ['title', 'subject', 'author', 'keywords', 'description', 'lastModifiedBy', 'created', 'modified'] as const) {
-        const v = a[k];
-        if (v !== undefined) out[k] = v;
-      }
-      return out;
+    if (!rs) return {};
+    const a = this.rxCall(rs, () => rs.query({ t: 'properties' }));
+    if (a.t !== 'properties') return {};
+    const out: DocProperties = {};
+    for (const k of ['title', 'subject', 'author', 'keywords', 'description', 'lastModifiedBy', 'created', 'modified'] as const) {
+      const v = a[k];
+      if (v !== undefined) out[k] = v;
     }
-    return this.pkg ? deck.readProperties(this.pkg) : {};
+    return out;
   }
 
-  setProperties(p: deck.DocProperties): void {
+  setProperties(p: DocProperties): void {
     const rs = this.rxLive();
-    if (rs) { this.rxRun(rs, { t: 'setProperties', ...p }, 'properties'); return; }
-    this.edit('properties', (pkg) => deck.writeProperties(pkg, p), 'deck');
+    if (rs) this.rxRun(rs, { t: 'setProperties', ...p }, 'properties');
   }
 
   // ───────────────────────── localizar e substituir ─────────────────────────
@@ -1413,18 +1345,9 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   findText(query: string, opts: { matchCase?: boolean } = {}): FindHit[] {
     if (!query) return [];
     const rs = this.rxLive();
-    if (rs) {
-      const a = rs.query({ t: 'findShapes', query, matchCase: !!opts.matchCase });
-      return a.t === 'found' ? a.v.map((h) => ({ slide: h.slide, shape: h.shape })) : [];
-    }
-    const q = opts.matchCase ? query : query.toLowerCase();
-    const out: FindHit[] = [];
-    this.slides.forEach((s, si) => s.shapes.forEach((sh, i) => {
-      if (sh.inherited || !sh.txBody) return;
-      const text = sh.txBody.paragraphs.map((p) => p.runs.map((r) => r.text).join('')).join('\n');
-      if ((opts.matchCase ? text : text.toLowerCase()).includes(q)) out.push({ slide: si, shape: i });
-    }));
-    return out;
+    if (!rs) return [];
+    const a = this.rxCall(rs, () => rs.query({ t: 'findShapes', query, matchCase: !!opts.matchCase }));
+    return a.t === 'found' ? a.v.map((h) => ({ slide: h.slide, shape: h.shape })) : [];
   }
 
   /**
@@ -1435,24 +1358,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const hits = opts.hit ? [opts.hit] : this.findText(query, opts);
     if (!hits.length) return 0;
     const rs = this.rxLive();
-    if (rs) {
-      // a forma do acerto vai pelo id (o índice é do modelo TS, o mesmo do Rust)
-      const id = opts.hit ? this.slideAt(opts.hit.slide)?.shapes[opts.hit.shape]?.id : undefined;
-      if (opts.hit && id === undefined) return 0;
-      const r = this.rxRun(rs, {
-        t: 'replaceText', query, replacement, matchCase: !!opts.matchCase,
-        ...(opts.hit && id !== undefined ? { hit: { f0: opts.hit.slide, f1: id } } : {}),
-      }, 'replace');
-      return r.outcome.t === 'ok' && r.outcome.v.t === 'count' ? r.outcome.v.v : 0;
-    }
-    let count = 0;
-    this.edit('replace', (pkg) => {
-      for (const h of hits) {
-        const sh = this.slideAt(h.slide)?.shapes[h.shape];
-        if (sh) count += deck.replaceInShape(pkg, this.slidePath(h.slide), sh.id, query, replacement, opts.matchCase);
-      }
-    }, 'deck');
-    return count;
+    if (!rs) return 0;
+    // the hit's shape goes by id
+    const id = opts.hit ? this.slideAt(opts.hit.slide)?.shapes[opts.hit.shape]?.id : undefined;
+    if (opts.hit && id === undefined) return 0;
+    const r = this.rxRun(rs, {
+      t: 'replaceText', query, replacement, matchCase: !!opts.matchCase,
+      ...(opts.hit && id !== undefined ? { hit: { f0: opts.hit.slide, f1: id } } : {}),
+    }, 'replace');
+    return r.outcome.t === 'ok' && r.outcome.v.t === 'count' ? r.outcome.v.v : 0;
   }
 
   // ───────────────────────── visualizar ─────────────────────────
@@ -1468,17 +1382,8 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const tl = this.play({ from: i, defaultSlideMs: 600000 });
     const ps = tl.slides.find((s) => s.index === i);
     if (!ps) { this.stopPlayback(); return; }
-    let end = ps.animStartMs;
-    // a linha do tempo do Rust (deck sem modelo TS) dá o fim dos efeitos de cada slide (`animEndMs`), não os efeitos
-    const rustEnd = (ps as { animEndMs?: number }).animEndMs;
-    if (kind === 'animations' && rustEnd !== undefined) end = Math.max(end, rustEnd);
-    else if (kind === 'animations') {
-      for (const e of ps.effects) {
-        if (e.step < 0) continue;
-        const dur = Number.isFinite(e.durMs) ? e.durMs : e.blockMs;
-        end = Math.max(end, ps.animStartMs + e.t0 + dur);
-      }
-    }
+    // the timeline gives the end of each slide's effects (`animEndMs`)
+    const end = kind === 'animations' ? Math.max(ps.animStartMs, ps.animEndMs) : ps.animStartMs;
     const ms = Math.max(0, end - ps.startMs) + 400;
     const run = this.auto;
     window.setTimeout(() => { if (this.auto === run) { this.stopPlayback(); this.selectSlide(i); } }, ms);
@@ -1544,7 +1449,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   // ───────────────────────── superfície: mouse e teclado ─────────────────────────
 
   private drag: {
-    kind: 'move' | Handle; id: number; startX: number; startY: number; orig: deck.Frame; moved: boolean; pointer: number;
+    kind: 'move' | Handle; id: number; startX: number; startY: number; orig: Frame; moved: boolean; pointer: number;
   } | null = null;
 
   private surfaceActive(e: Event): boolean {
@@ -1824,14 +1729,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const before = sh ? (sh.txBody?.paragraphs ?? []).map((p) => p.runs.map((r) => r.text).join('')).join('\n') : '';
     if (!sh || !this.hasSlide(slideIdx) || !this.hasDoc() || text === before) { this.paint(); return; }
     const rs = this.rxLive();
-    const path = this.slidePartPath(slideIdx);
     if (rs) this.rxRun(rs, { t: 'typing', slide: slideIdx, shape: sh.id, text }, 'typing');
-    else if (path) {
-      const prevIndex = this.index;
-      this.index = slideIdx;
-      this.edit('typing', (pkg) => deck.setShapeText(pkg, path, sh.id, text, this.textLang()), slideIdx);
-      this.index = prevIndex;
-    }
     this.dispatchEvent(new CustomEvent('us-shape-edit', {
       detail: { slide: slideIdx, shapeIdx, text },
     }));
@@ -1879,27 +1777,6 @@ async function imageSize(bytes: Uint8Array, mime: string): Promise<{ w: number; 
     } catch { /* formato que o navegador não abre */ }
   }
   return null;
-}
-
-/**
- * Fontes que o deck usa: as nomeadas nos slides/layouts/masters e as do tema
- * (texto `+mn-lt`/`+mj-lt` usa a fonte do tema). O PowerPoint recorta cada
- * família com o texto do deck — aqui, o texto de todos os slides/layouts/
- * masters vale para todas (um pouco maior, nunca falta caractere).
- */
-function deckFontUsage(pkg: PptxPackage): FontUsage[] {
-  const families = new Set(collectDeckTypefaces(pkg));
-  let text = '';
-  for (const part of pkg.partNames()) {
-    const xml = /^ppt\/(slides|slideLayouts|slideMasters|theme)\/[^/]+\.xml$/.test(part) ? pkg.getPartText(part) : undefined;
-    if (!xml) continue;
-    if (part.startsWith('ppt/theme/')) {
-      for (const m of xml.matchAll(/<a:(?:major|minor)Font>\s*<a:latin\b[^>]*typeface="([^"]+)"/g)) families.add(unescXml(m[1]!));
-      continue;
-    }
-    for (const m of xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)) text += unescXml(m[1]!);
-  }
-  return [...families].filter((f) => f && !f.startsWith('+')).map((family) => ({ family, variants: ['regular'], text }));
 }
 
 customElements.define('universal-slides', UniversalSlidesElement);

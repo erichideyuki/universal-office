@@ -5,7 +5,7 @@
 import type { Command, CommandRegistry } from '@universal-office/ui';
 import type { UniversalSlidesElement } from './universal-slides.js';
 import type { SlidesApp } from './chrome-app.js';
-import { TRANSITION_TYPES, type TransitionSpec } from './deck-edit.js';
+import { TRANSITION_TYPES, type TransitionSpec } from './edit-types.js';
 import { ICONS } from './chrome-icons.js';
 
 /** Ícone: o comum (shared/ui) pelo nome, ou o SVG cru dos que só o Slides usa. */

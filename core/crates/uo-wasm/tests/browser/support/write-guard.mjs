@@ -8,7 +8,7 @@
 // can only come from this repository's element. The packages' module BODIES are still evaluated when the page loads (the element
 // imports them statically for its TS path, which stays behind the `engine` switch until Step 2): the guard counts uses, not loads,
 // and starts after the page's entry has run.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** The engine packages the Rust path must not use, and their sources (relative to the repository). */
@@ -32,6 +32,8 @@ export async function guardAliases(esbuild, { repo, outDir, alias, nodePaths }) 
   const over = {};
   for (const [pkg, rel] of Object.entries(GUARDED)) {
     const real = join(repo, rel);
+    // a package deleted (rust-only Step 3): nothing can reach it
+    if (!existsSync(real)) continue;
     const r = await esbuild.build({
       entryPoints: [real], bundle: true, format: 'esm', platform: 'browser', write: false, metafile: true, outdir: join(dir, 'list'),
       alias: { ...alias, [pkg]: real }, absWorkingDir: repo, nodePaths, logLevel: 'silent',
@@ -60,6 +62,29 @@ export async function guardAliases(esbuild, { repo, outDir, alias, nodePaths }) 
     over[pkg] = file;
   }
   return over;
+}
+
+/**
+ * The TS engine modules in a bundle (rust-only W4/Step 2, record uo-bindings.md "Write Rust-only (as built)"): every input of
+ * every output with bytes in it, under the engine packages (the list of `tools/build-pkg.mjs` ENGINE_MODULES plus the Sheet
+ * engine), relative to the repository. The Write element must bundle none: this is the guard now that it imports no engine
+ * package (the counting shims below can only count 0). `root`: the directory the metafile's paths are relative to.
+ */
+export const ENGINE_MODULE_PATHS = [
+  'write/packages/docx-core/', 'write/packages/docx-layout/', 'shared/charts/', 'shared/drawingml/', 'converter/',
+  'shared/fonts/src/subset.ts', 'shared/fonts/src/eot.ts', 'shared/fonts/src/ooxml.ts',
+  'sheet/packages/calc/', 'sheet/packages/sheet-core/', 'slides/packages/slides-core/',
+];
+export function engineModulesOf(metafile, root, repo, outputs = Object.keys(metafile.outputs)) {
+  const hits = new Set();
+  for (const o of outputs) {
+    for (const [f, v] of Object.entries(metafile.outputs[o]?.inputs ?? {})) {
+      if (!v.bytesInOutput) continue;
+      const r = slash(join(root, f)).replace(`${slash(repo)}/`, '');
+      if (ENGINE_MODULE_PATHS.some((m) => (m.endsWith('/') ? r.startsWith(m) : r === m))) hits.add(r);
+    }
+  }
+  return [...hits].sort();
 }
 
 /** Page side: turns the counters on (cleared) or off, and reads them as `[name, count, first stack]`, most used first. */

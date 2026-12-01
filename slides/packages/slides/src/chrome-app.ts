@@ -4,9 +4,7 @@
 // imprimir (um slide por folha, pintado pelo mesmo motor da tela), alterações
 // não salvas e as preferências da interface POR INSTÂNCIA (storage-key/id).
 // Um por elemento — sobrevive à troca de barra (compacta ↔ ribbon) e de idioma.
-import { FontResolver } from '@universal-office/fonts';
 import { describeFontEmbedding, pickLabels, showToast } from '@universal-office/ui';
-import { pptxToHtml, pptxToMarkdown, pptxToPdf, type PdfFontSource } from '@universal-office/slides-core';
 import type { UniversalSlidesElement } from './universal-slides.js';
 import type { UniversalSlidesHostFile } from './plugins.js';
 import { LABELS, type ChromeLabels } from './chrome-labels.js';
@@ -234,13 +232,12 @@ export class SlidesApp {
   private async exportData(kind: ExportKind): Promise<Uint8Array | string> {
     if (kind === 'png') return this.slidePng(this.el.getSlideIndex());
     const pptx = await this.el.savePptx();
-    // engine="rust": the Rust exporters (uo-slides-export.wasm, loaded on the first export); the TS converter stays for engine="ts"
-    if (this.el.getEngine() === 'rust') return (await import('./rust-export.js')).exportWithRust(pptx, kind);
-    if (kind === 'html') return pptxToHtml(pptx, { images: 'data', fullDocument: true } as Parameters<typeof pptxToHtml>[1]);
-    if (kind === 'md') return pptxToMarkdown(pptx, { images: 'data' } as Parameters<typeof pptxToMarkdown>[1]);
-    const fonts = await pdfFonts();
+    // the exporters' module (uo-slides-export.wasm), loaded on the first export
+    const rx = await import('./rust-export.js');
+    if (kind !== 'pdf') return rx.exportWithRust(pptx, kind);
+    const fonts = await rx.pdfFonts();
     if (!fonts.length) throw new Error(this.L.pdfFonts);
-    return pptxToPdf(pptx, { fonts });
+    return rx.exportWithRust(pptx, kind, fonts);
   }
 
   /** PNG do slide `i` (o mesmo motor da tela, 1920 px de largura). */
@@ -333,15 +330,3 @@ async function writeHandle(h: FileSystemFileHandle, bytes: Uint8Array): Promise<
 }
 
 const escapeHtml = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] ?? c));
-
-/** Fontes do PDF: a padrão aberta (Liberation Sans) nas 4 variantes, pelo resolvedor único. */
-async function pdfFonts(): Promise<PdfFontSource[]> {
-  const faces = await FontResolver.shared().bundledFaces('Liberation Sans', ['regular', 'bold', 'italic', 'boldItalic']);
-  const out: PdfFontSource[] = [];
-  const add = (v: 'regular' | 'bold' | 'italic' | 'boldItalic', bold: boolean, italic: boolean): void => {
-    const b = faces[v];
-    if (b) out.push({ bytes: b, bold, italic, name: `LiberationSans${v === 'regular' ? '' : v[0]!.toUpperCase() + v.slice(1)}` } as PdfFontSource);
-  };
-  add('regular', false, false); add('bold', true, false); add('italic', false, true); add('boldItalic', true, true);
-  return out;
-}

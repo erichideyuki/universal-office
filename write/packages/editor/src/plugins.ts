@@ -1,4 +1,4 @@
-import type { FontVariant, InlineDrawContext, InlineMeasureContext, InlineRenderer } from '@universal-office/docx-layout';
+import type { FontVariant, InlineDrawContext, InlineMeasureContext, InlineRenderer } from './write-types.js';
 import type { BarButtonOptions, BarContribution, BarRowOptions, ColorScheme, UiLang } from '@universal-office/ui';
 
 export interface UniversalWriteFontAsset {

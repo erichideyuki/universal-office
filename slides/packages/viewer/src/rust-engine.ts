@@ -4,21 +4,19 @@ import {
   type SlidesShowHandle, type SlidesTimelineHandle, type StagePaintOptions,
 } from '@universal-office/slides-engine';
 
-/** The slide-show transitions of the Rust path (the viewer's TS path keeps the slides-core painter until the TS goes). */
+/** The slide-show transition painter (engine-side shell code, core/crates/uo-wasm/js/slides-transition.ts). */
 export { paintTransition };
 
 /**
- * `engine="rust"` do <universal-slides-viewer>: o lado do viewer da troca TS/Rust (registro em core/docs/modules/uo-bindings.md
- * "Slides viewer (B7)"). Carregado SÓ por `import()` dinâmico quando o atributo pede o motor Rust — um viewer sem `engine="rust"`
- * nunca baixa este módulo nem o .wasm.
+ * The engine side of <universal-slides-viewer> (record core/docs/modules/uo-bindings.md "Slides Rust-only (as built)"), loaded ONLY
+ * through a dynamic `import()`: the element's main entry imports no engine code; it loads this module (and the .wasm) when it
+ * connects.
  *
- * Um `RustSlides` por elemento: o deck aberto no módulo (uo-slides.wasm). O layout e a lista de desenho do slide são do Rust; as
- * medidas de texto (`measureText`), a decodificação de imagens, as fontes e o canvas continuam no navegador — o mesmo resolvedor
- * de fontes e o mesmo cache de imagens do motor TS. Animações, apresentação e reprodução (B4b): a lista do slide em cena tem
- * slots, o Rust avalia os ganchos de animação a cada quadro (`paintStage`) e o pintor aplica os valores. Desde a onda 4 o deck
- * abre só no Rust quando o módulo já está instanciado (`preloadSlidesEngine` + `openSync`): o modelo de leitura do documento
- * (`outline`, `links`, `assets`, `mediaStates`, `fonts`, `typefaces`, `showSettings`) substitui o modelo TS, e as máquinas de
- * estado do Rust dão os eventos (registro, "Wave 4").
+ * One `RustSlides` per element: the deck open in the module (uo-slides.wasm). Layout and the slide's display list are the engine's;
+ * text measurement (`measureText`), picture decoding, fonts and the canvas stay in the browser. Animations, presentation and
+ * playback: the stage slide's list has slots, the engine evaluates the animation hooks every frame (`paintStage`) and the painter
+ * applies the values. The read model of the document (`outline`, `links`, `assets`, `mediaStates`, `fonts`, `typefaces`,
+ * `showSettings`) answers every question of the element, and the engine's state machines give the events.
  */
 
 /** O .wasm do motor e o conversor de .ppt (carregado só ao abrir um .ppt): ao lado deste módulo no pacote publicado. */
@@ -42,7 +40,7 @@ function withDefaults(s: LoadSlidesOptions | undefined): LoadSlidesOptions {
   return { ...s, wasm: s?.wasm ?? new URL(WASM_FILE, import.meta.url), ppt: s?.ppt ?? new URL(PPT_FILE, import.meta.url) };
 }
 
-/** Instancia o módulo antes de haver um deck (o viewer com `engine="rust"` chama ao conectar): a abertura fica síncrona. */
+/** Instancia o módulo antes de haver um deck (o viewer chama ao conectar): a abertura fica síncrona. */
 export async function preloadSlidesEngine(source: LoadSlidesOptions | undefined): Promise<void> {
   await loadSlidesModule(withDefaults(source));
 }
@@ -174,10 +172,10 @@ export class RustSlides {
 
   notes(i: number): string { return this.doc?.notes(i) ?? ''; }
 
-  /** Pinta o slide `i` (índice do viewer); `status` 0 = pintou, outro = o chamador cai no motor TS. */
+  /** Pinta o slide `i` (índice do viewer); `status` 0 = pintou, 11 = o módulo parou (um trap), 13 = uma imagem ainda decodifica. */
   paint(ctx: CanvasRenderingContext2D, i: number, scale: number, ox: number, oy: number, suppress?: number): SlidePaintResult {
     if (!this.doc || this.doc.freed) return { status: 11, charts: 0, rounds: 0 };
-    // gráficos: a lista do Rust os pinta (uo-charts, C-6): nenhum slide fica com o motor TS por causa deles;
+    // gráficos: a lista do Rust os pinta (uo-charts, C-6): nada fica de fora por causa deles;
     // `suppress` = a forma cujo texto a edição inline cobre (fica fora da lista)
     this.settleFonts();
     this.paintCtx = ctx;
@@ -186,14 +184,14 @@ export class RustSlides {
     } finally { this.paintCtx = null; }
   }
 
-  /** A apresentação espelhada no Rust (mesmas opções e mesmos comandos da `SlideShow` do TS); null sem deck aberto. */
+  /** A apresentação do motor (a máquina de estados do F5); null sem deck aberto. */
   newShow(o: { from: number; now: number; useTimings: boolean; loop: boolean; animations: boolean; range: [number, number] | null }): SlidesShowHandle | null {
     if (!this.doc || this.doc.freed) return null;
     const b = (v: boolean): number => (v ? 1 : 0);
     return this.doc.newShow({ from: o.from, now: o.now, useTimings: b(o.useTimings), loop: b(o.loop), animations: b(o.animations), range: o.range });
   }
 
-  /** A linha do tempo da reprodução espelhada no Rust (as opções de `buildPlaybackTimeline`); null sem deck aberto. */
+  /** A linha do tempo da reprodução (`play()`); null sem deck aberto. */
   newTimeline(o: { useTimings?: boolean; defaultSlideMs?: number; tickMs?: number; transitionFps?: number }): SlidesTimelineHandle | null {
     if (!this.doc || this.doc.freed) return null;
     return this.doc.newTimeline({
@@ -202,7 +200,7 @@ export class RustSlides {
     });
   }
 
-  /** Pinta um quadro do palco (`which` 0 = slide em cena, 1 = origem da transição); `status` 0 = pintou, outro = cair no TS. */
+  /** Pinta um quadro do palco (`which` 0 = slide em cena, 1 = origem da transição); `status` 0 = pintou, 11 = o módulo parou. */
   paintStage(ctx: CanvasRenderingContext2D, src: SlidesShowHandle | SlidesTimelineHandle, at: number, which: 0 | 1, scale: number, ox: number, oy: number, o: StagePaintOptions): SlidePaintResult {
     if (!this.doc || this.doc.freed) return { status: 11, charts: 0, rounds: 0 };
     if (which === 0) this.settleFonts();

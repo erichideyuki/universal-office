@@ -519,6 +519,9 @@ export class SheetFrames {
     this.#src.setMetrics(this.#src.fontNames().map((n: string) => [n, host.metricFamily!(n)] as [string, string]));
   }
 
+  /** The metric families are sent again by the next `ensureMetrics` (fonts arrived after the first frame). */
+  resetMetrics(): void { this.#metricsSet = false; }
+
   /** Resolves when the pictures asked so far are decoded (or failed). */
   async settled(): Promise<void> {
     while (this.#decoding.size) await Promise.all([...this.#decoding.values()]);

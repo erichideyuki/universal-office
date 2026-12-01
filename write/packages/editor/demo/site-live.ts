@@ -6,7 +6,6 @@
 import '../src/index.js'; // side effect: registers <universal-write>
 import { createMentionPlugin } from '../src/index.js';
 import { diffDocx } from '@universal-office/compare'; // side effect: registers <universal-write-diff> (0.10: the Rust diff, W5)
-import { DocxPackage, readFullDocument } from '@universal-office/docx-core';
 
 // Material buttons (@universal-material/web) used in the live examples.
 import '@universal-material/web/button/button.js';
@@ -30,6 +29,4 @@ if (!document.documentElement.style.colorScheme) {
 (globalThis as unknown as { UniversalOffice: unknown }).UniversalOffice = {
   createMentionPlugin,
   diffDocx,
-  DocxPackage,
-  readFullDocument,
 };

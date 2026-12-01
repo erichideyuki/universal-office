@@ -53,13 +53,30 @@ is letterbox.
 | `nocontrols` | Removes the whole control bar. |
 | `no<item>` | Removes one control: `nonav`, `nocounter`, `noplay`, `nomute`, `nothumbnails`, `nonotes`, `nodownload`, `nopresent`, `nofullscreen`, `noprogress`. Items that do not apply hide themselves (mute without media, notes without notes). |
 | `lang` | UI language (`en` · `pt` · `es`; any region: `es-MX`, `es-419`… → Spanish). Without it: the first of Spanish/Portuguese/English the browser prefers (`es-*` → Spanish, `pt-*` → Portuguese), otherwise English. |
-| `engine` | `ts` (default) or `rust`: the layout and painting engine of still slides (navigation, thumbnails, `renderSlideToCanvas`). `rust` is the Rust/WebAssembly engine (preview until 0.10: same pixels as `ts`, checked slide by slide); it loads `chunks/uo-slides.wasm` on first use (and `chunks/uo-slides-ppt.wasm` only for a legacy `.ppt`) and needs `'wasm-unsafe-eval'` in a strict CSP. Any other value is `ts`. Not yet in `rust`: animations, slide show and automatic playback, slides with charts (these stay on the `ts` engine). Links open only `http`, `https` and `mailto` with `engine="rust"`; `link-schemes="any"` restores the `ts` rule. A viewer without `engine="rust"` never fetches a `.wasm`. |
+| `link-schemes` | Hyperlinks open only `http`, `https` and `mailto` (in a new tab, `noopener,noreferrer`); `link-schemes="any"` opens any address of the file. |
+
+## The engine (WebAssembly required)
+
+The presentation runs in the Rust core compiled to WebAssembly: layout, painting, animations, the slide show and the playback
+all come from `chunks/uo-slides.wasm` (`chunks/uo-slides-ppt.wasm` is loaded only for a legacy `.ppt`). Serve both next to the
+other files of `chunks/` with the `application/wasm` type; a strict CSP needs `'wasm-unsafe-eval'`. There is no other engine:
+in a browser without WebAssembly (or when the module cannot be loaded) the element shows an error message in place of the
+slide and dispatches `us-engine-error` with `reason: 'no-webassembly'` or `'load'`.
+
+- The module is loaded when the element connects (`src` waits for it). With the module ready `loadPptx` opens the file at
+  once; called before that (or for a `.ppt`), the file opens when the module arrives: `await viewer.rustReady()`, or listen
+  for `us-loaded` / `us-engine-error`.
+- One module per page: `UniversalSlidesViewerElement.configureEngine({ wasm, ppt })` gives other locations (a URL, bytes or a
+  `Response`) before the first element connects.
+- If the module stops (a WebAssembly trap), the viewer dispatches `us-engine-error`, reopens the file in a fresh instance by
+  itself and dispatches `us-engine-recovered`.
 
 ## Methods
 
 | Method | Description |
 |---|---|
-| `loadPptx(bytes: Uint8Array)` | Opens .pptx or .ppt. Throws on an invalid file and keeps the current one. |
+| `loadPptx(bytes: Uint8Array)` | Opens .pptx or .ppt. With the engine ready, throws on an invalid file and keeps the current one; before that, the file opens when the engine arrives (`rustReady()`). |
+| `rustReady()` | Resolves when the last open (or a recovery) finished — `us-loaded` or `us-engine-error` tell which. |
 | `getSlideCount()` · `getSlideIndex()` · `selectSlide(i)` · `next()` · `prev()` | Navigation (0-based). |
 | `present(from?, opts?)` · `stopPresentation()` · `isPresenting()` | Slide show. `from = 'start'` begins at the first visible slide. Call from a user gesture (full screen needs one). |
 | `play(opts?)` · `stopPlayback()` · `isPlaying()` | Automatic playback with the file's timings. |
@@ -70,7 +87,8 @@ is letterbox.
 
 `present()` options (defaults come from the file's slide-show settings):
 `{ useTimings, loop, fullscreen, animations, kiosk }`. `play()` options:
-`{ from, loop, useTimings, defaultSlideMs, media: 'realtime' | 'seek' }`.
+`{ from, loop, useTimings, defaultSlideMs, media: 'realtime' | 'seek' }`; it returns the timeline
+`{ slides: { index, startMs, endMs, animStartMs, transitionMs, animEndMs }[], durationMs, tickMs, mediaClock }`.
 
 ## Events
 
@@ -84,6 +102,8 @@ is letterbox.
 | `us-playback-end` | — | Automatic playback ended. |
 | `us-image` | `{ part }` | An image finished decoding (redraw your own thumbnails). |
 | `us-download` | `{ bytes, filename }` | Download button. **Cancelable** — `preventDefault()` to handle the file yourself. |
+| `us-engine-error` | `{ engine: 'rust', error, reason? }` | The engine could not run (`reason: 'no-webassembly'` or `'load'`: the element shows an error), a file opened asynchronously was refused, or the module stopped. |
+| `us-engine-recovered` | `{ engine: 'rust' }` | After a stop of the module, the file was reopened in a fresh instance. |
 
 ## Styling
 
@@ -101,8 +121,8 @@ Each property first reads `--upv-<name>`, then the shared `--uo-<name>`
 Parts for `::part()`: `controls`, `progress`, `progress-value`, `counter`,
 `thumbnails`, `thumbnail`, `notes`, `slide-text`, `button` and
 `button-<name>` (`prev`, `play`, `next`, `mute`, `thumbnails`, `notes`,
-`download`, `present`, `fullscreen`). The bar hides itself after 2.5 s
-without movement.
+`download`, `present`, `fullscreen`), and `error` (the engine's error
+message, `role="alert"`). The bar hides itself after 2.5 s without movement.
 
 ```css
 universal-slides-viewer {

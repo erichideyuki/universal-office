@@ -3,7 +3,7 @@
 // openPane de @universal-office/ui; textos { en, pt, es } (inglês por padrão);
 // medidas em cm, como o Word pt-BR.
 import { dialogTabs, openDialog, openPane, paneOpen, pickLabels, symbol, type UiLang } from '@universal-office/ui';
-import type { PicWrapKind } from '@universal-office/docx-core';
+import type { PicWrapKind } from './write-types.js';
 import type { ImageLayoutInput, UniversalWriteElement } from './universal-write.js';
 import type { DialogEnv } from './chrome-dialogs.js';
 import { toggleFormatPane, type FormatTab } from './chrome-picture-pane.js';

@@ -1,5 +1,7 @@
-export { UniversalSheetElement, formatNumeric, loadFormatNumeric, type SheetFormatChange, type FindOptions } from './universal-sheet.js';
-export type { FontChange, AlignChange } from './sheet-calc.js';
+export {
+  UniversalSheetElement, formatNumeric, loadFormatNumeric,
+  type SheetFormatChange, type FindOptions, type FontChange, type AlignChange, type Border, type BorderEdge, type EditResult, type SheetErrorCode,
+} from './universal-sheet.js';
 export type { NumberFormatKind } from './number-formats.js';
 // plugins (o mesmo modelo do <universal-write>: use/unuse, register, toolbar)
 export type {
@@ -16,7 +18,8 @@ import type { UniversalSheetBarKit } from './plugins.js';
 /**
  * Abre uma planilha como o menu Arquivo › Abrir das barras: título, nome do
  * arquivo e (com `path`, vindo do host) o destino do "Salvar". Carrega o módulo
- * das barras sob demanda. Devolve false se os bytes não são uma planilha.
+ * das barras sob demanda. Resolve quando a pasta está aberta no motor; false se
+ * os bytes não abrem como planilha.
  */
 export async function openWorkbook(el: UniversalSheetElement, bytes: Uint8Array, name: string, opts: { path?: string } = {}): Promise<boolean> {
   const { appFor } = await import('./chrome-app.js');

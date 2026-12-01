@@ -6,7 +6,7 @@ import {
   matchUiLang, uiLocale, colorGrid, dialogTabs, openDialog, pickLabels, parseThemePick, STANDARD_COLORS, themePaletteColors,
   type BarContext, type Command, type CommandRegistry, type MenuEntry, type MenuItem, type UiLang,
 } from '@universal-office/ui';
-import type { WatermarkSpec } from './public-types.js';
+import type { WatermarkSpec } from './write-types.js';
 import { WATERMARK_TEXTS } from './shell-pure.js';
 import { kitOf, type KitFillPaint } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';

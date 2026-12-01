@@ -1,8 +1,8 @@
-// The export harness of `<universal-sheet engine="rust">` (record uo-bindings.md "Sheet export in the browser (as built)"): the
-// FROZEN TS element (`UO_TS_ROOT`, default the `clickcompliance-docx` worktree) and THIS repository's element with `engine="rust"`
-// (the editor module edits, `uo-sheet-export.wasm` exports), each with its bar app (`chrome-app.ts`, File > Download), run headless on
-// one fake DOM (`sheet_element_support.mjs`; the Rust bundle's engine packages behind the counting shims: no engine package may be used
-// while the Rust element exports — S1/S2), twice per script, and after loading and after
+// The export harness of `<universal-sheet>` (records uo-bindings.md "Sheet export in the browser (as built)", uo-xlsx.md "Sheet
+// Rust-only (as built)"): the FROZEN TS element (`UO_TS_ROOT`, default the `clickcompliance-docx` worktree) and THIS repository's
+// element (the editor module edits, `uo-sheet-export.wasm` exports), each with its bar app (`chrome-app.ts`, File > Download), run
+// headless on one fake DOM (`sheet_element_support.mjs`; the guard: no TS engine module in the Rust bundle), twice per script, and
+// after loading and after
 // the script's edits (never saved: the export reads the live session, as the TS reads its in-memory model) every export kind of the
 // bar is compared through the app's own `exportData`: CSV, TSV, HTML, Markdown and SpreadsheetML byte for byte, ODS entry by entry
 // (names, order, decompressed bytes: another deflater, EX-8), the PDF in the canonical form of `export_parity` (`pdfCanon`) with the
@@ -19,7 +19,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { inflateRawSync, inflateSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { bundleElements, core, guard, loadElements, readWb, root } from './sheet_element_support.mjs';
+import { bundleElements, core, guardHolds, guardLine, loadElements, readWb, root } from './sheet_element_support.mjs';
 
 process.env.TZ = 'UTC';
 const out = join(core, 'target', 'sheet-export', 'harness');
@@ -170,18 +170,18 @@ const exportWasm = new Uint8Array(readFileSync(exportPath));
 mod.UniversalSheetElement.configureEngine({ wasm, calcWasm: wasm, exportWasm });
 mod.UniversalSheetElement.configureEditor({ wasm, rules: 'ts-strict' });
 const quiet = async (f) => { const w = console.warn, e = console.error; const msgs = []; console.warn = console.error = (...a) => msgs.push(a.map(String).join(' ')); try { return [await f(), msgs]; } finally { console.warn = w; console.error = e; } };
-/** The frozen TS element runs with the guard paused (only the Rust bundle is counted anyway). */
-const onTs = (f) => guard.pauseAsync(() => quiet(f));
+/** The frozen TS element. */
+const onTs = (f) => quiet(f);
+/** An export of the Rust element: its value, or `{ error }` when the module rejected (there is no other exporter). */
+const onRs = (f) => quiet(() => Promise.resolve().then(f).catch((error) => ({ error })));
 
 async function make(engine, bytes, lang) {
   const el = new (engine === 'rust' ? mod : tsMod).UniversalSheetElement();
   el.setAttribute('formula-locale', lang);
-  if (engine === 'rust') el.setAttribute('engine', 'rust');
   dom.document.body.appendChild(el);
   if (engine === 'rust') {
     await quiet(() => el.loadXlsx(bytes));
-    for (let i = 0; i < 400 && !(el.rustEditor && el.views?.length); i++) await new Promise((r) => setTimeout(r, 5));
-    if (!el.rustEditor) throw new Error('the Rust editor did not open');
+    if (!el.session) throw new Error('the Rust session did not open');
   } else await onTs(() => el.loadXlsx(bytes));
   return el;
 }
@@ -193,9 +193,9 @@ async function compareExports(key, point, ts, rs) {
   for (const kind of KINDS) {
     mod.UniversalSheetElement.configureExport({ pagination: 'converter', rules: 'ts-strict' });
     const [a, wa] = await onTs(() => appOf(ts).exportData(kind));
-    const [z, wz] = await quiet(() => appOf(rs).exportData(kind));
+    const [z, wz] = await onRs(() => appOf(rs).exportData(kind));
     totals.compared++;
-    if (wz.some((m) => m.includes('volta ao TS'))) { totals.fallbacks++; totals.mismatches.push(`${key} ${point} ${kind}: the Rust element fell back (${wz.join(' | ').slice(0, 200)})`); continue; }
+    if (z?.error) { totals.fallbacks++; totals.mismatches.push(`${key} ${point} ${kind}: the export module failed (${z.error?.message ?? z.error}; ${wz.join(' | ').slice(0, 160)})`); continue; }
     if (wa.some((m) => m.includes('motor Rust'))) totals.mismatches.push(`${key} ${point} ${kind}: the TS element went to Rust`);
     const fa = form(kind, a), fz = form(kind, z);
     if (fa === fz) totals.equal++;
@@ -207,14 +207,13 @@ async function compareExports(key, point, ts, rs) {
   }
   // the default PDF: Excel's print layout, from the module, a valid PDF, different from the TS converter's grid (declared)
   mod.UniversalSheetElement.configureExport({ pagination: 'excel' });
-  const [pdf, w] = await quiet(() => appOf(rs).exportData('pdf'));
+  const [pdf, w] = await onRs(() => appOf(rs).exportData('pdf'));
   const [tsPdf] = await onTs(() => appOf(ts).exportData('pdf'));
   totals.compared++;
-  const head = Buffer.from(pdf.subarray(0, 5)).toString('latin1');
-  if (!w.some((m) => m.includes('volta ao TS')) && head === '%PDF-' && pdfCanon(pdf) !== pdfCanon(tsPdf)) { totals.equal++; totals.excelPdf++; } else totals.mismatches.push(`${key} ${point} pdf (Excel pagination): fell back or equal to the TS converter's (${w.join(' | ').slice(0, 160)})`);
+  const head = pdf?.error ? '' : Buffer.from(pdf.subarray(0, 5)).toString('latin1');
+  if (head === '%PDF-' && pdfCanon(pdf) !== pdfCanon(tsPdf)) { totals.equal++; totals.excelPdf++; } else totals.mismatches.push(`${key} ${point} pdf (Excel pagination): failed or equal to the TS converter's (${pdf?.error?.message ?? ''} ${w.join(' | ').slice(0, 160)})`);
 }
 
-guard.start();
 for (const sc of scripts) {
   for (const lang of ['pt-BR', 'en-US']) {
     const key = `${sc.id}/${sc.wb}/${lang}`;
@@ -224,28 +223,27 @@ for (const sc of scripts) {
     const rs = await make('rust', bytes, lang);
     await compareExports(key, 'loaded', ts, rs);
     for (const step of sc.steps(T[lang])) { await onTs(() => step(ts)); await quiet(() => step(rs)); }
-    if (!rs.rustEditor) totals.mismatches.push(`${key}: the Rust editor fell back while editing`);
+    if (!rs.session) totals.mismatches.push(`${key}: the Rust session was lost while editing`);
     await compareExports(key, 'edited', ts, rs);
     ts.remove(); rs.remove();
   }
 }
-guard.stop();
-const used = guard.report();
-// the fall back: the module cannot be instantiated -> the TS exporters answer (and the bytes equal the TS element's)
+// no fall back (step 2): the export module cannot be instantiated -> the export rejects with that error (the bars flash it);
+// nothing else exports
 {
-  const ts = await make('ts', readWb('samples/demo.xlsx'), 'pt-BR');
   const rs = await make('rust', readWb('samples/demo.xlsx'), 'pt-BR');
   mod.UniversalSheetElement.configureExport({ pagination: 'converter', rules: 'ts-strict' });
   const real = WebAssembly.instantiate;
   WebAssembly.instantiate = async (m, i) => { if (m instanceof WebAssembly.Module && WebAssembly.Module.exports(m).some((e) => e.name === 'uo_sheet_export_open')) throw new Error('injected failure'); return real(m, i); };
-  const [z, wz] = await quiet(() => appOf(rs).exportData('csv'));
+  const [z] = await onRs(() => appOf(rs).exportData('csv'));
   WebAssembly.instantiate = real;
-  const [a] = await onTs(() => appOf(ts).exportData('csv'));
+  const [again] = await onRs(() => appOf(rs).exportData('csv'));
   totals.compared++;
-  if (wz.some((m) => m.includes('volta ao TS')) && a === z) totals.equal++; else totals.mismatches.push(`fall back: warned=${wz.some((m) => m.includes('volta ao TS'))} equal=${a === z}`);
-  ts.remove(); rs.remove();
+  if (z?.error && /injected failure/.test(z.error.message) && typeof again === 'string' && again.length > 0) totals.equal++;
+  else totals.mismatches.push(`injected failure: rejected=${!!z?.error} (${z?.error?.message ?? typeof z}) then ${typeof again}`);
+  rs.remove();
 }
 console.log(`sheet export element: ${totals.scripts} scripts × 2 points × ${KINDS.length} kinds (+ the Excel-paginated PDF), ${totals.compared} compared, ${totals.equal} equal, ${totals.excelPdf} Excel-paginated PDFs from the module, ${totals.fallbacks} fall-backs; fonts fetched: ${[...new Set(fetched)].join(', ') || 'none'}`);
-console.log(`  guard: ${used.length === 0 ? 'no engine package (sheet-core, sheet-calc, slides-core, charts, drawingml) used by engine="rust"' : `ENGINE USED: ${used.slice(0, 20).map(([k, n]) => `${k}×${n}`).join(', ')}`}`);
+console.log(`  ${guardLine(b)}`);
 for (const m of totals.mismatches.slice(0, 40)) console.log(`  ${m}`);
-process.exitCode = totals.mismatches.length || used.length ? 1 : 0;
+process.exitCode = totals.mismatches.length || !guardHolds(b) ? 1 : 0;

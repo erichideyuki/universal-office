@@ -14,7 +14,7 @@ import {
 } from '@universal-office/ui';
 import { FontResolver } from '@universal-office/fonts';
 import type { UniversalSlidesElement } from './universal-slides.js';
-import type { ShapeClip } from './deck-edit.js';
+import type { ShapeClip } from './edit-types.js';
 import { appFor, type SlidesApp } from './chrome-app.js';
 import { registerSlidesCommands, type ChromeCtl, type ViewMode } from './chrome-commands.js';
 import { compactLayout, ribbonLayout } from './chrome-layout.js';

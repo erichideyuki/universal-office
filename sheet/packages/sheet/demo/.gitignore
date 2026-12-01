@@ -1,0 +1,2 @@
+# the engine modules are build outputs (core/target/pkg-wasm), copied by demo/build.mjs
+chunks/*.wasm

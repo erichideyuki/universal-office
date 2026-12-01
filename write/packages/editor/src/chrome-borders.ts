@@ -3,7 +3,7 @@
 // Bordas, Borda da Página e Sombreamento) e os padrões de sombreamento.
 // Textos { en, pt, es } (inglês por padrão); medidas em pt, como o Word.
 import { colorGrid, dialogTabs, openDialog, openMenu, pickLabels, symbol, themePaletteColors, parseThemePick, STANDARD_COLORS, type UiLang } from '@universal-office/ui';
-import type { BorderSpec, PageBorders } from '@universal-office/docx-core';
+import type { BorderSpec, PageBorders } from './write-types.js';
 import type { DialogEnv } from './chrome-dialogs.js';
 
 const tr = (lang: UiLang, en: string, pt: string, es: string): string => pickLabels(lang, { en, pt, es });

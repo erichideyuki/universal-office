@@ -3,8 +3,6 @@ import { uiLang } from '@universal-office/ui';
 import { isCompoundFile, loadViewerModule, type BandSnap, type DocSource, type DecodedLayout, type EngineLayout, type LoadWriteOptions, type ViewerEnv, type ViewerModule } from '@universal-office/write-engine';
 import { bindSession, encodePaste, type Caret, type ExecOutcome, type RelayoutReport, type SessionBinding, type SessionCommand, type SessionEvent, type ShellEngine, type WriteSession } from '@universal-office/write-session';
 import { RustSession, docxOf, type EngineDocument } from '../../viewer/src/rust-engine.js';
-import { NEUTRAL_QUERIES, ROUTED_PRIVATE, ROUTED_PUBLIC, SHELL, isMutator, neutralOf } from './engine-routes.js';
-import { PUBLIC_METHODS } from './engine-public.js';
 import { objectsAfterCanvases, objectsHandlers, objectsJobs, objectsPasteImage, objectsPointerFirst } from './rust-engine-objects.js'; // wave 5 (O): hooks
 import { reviewHandlers } from './rust-engine-review.js';
 import { storiesHandlers } from './rust-engine-stories.js';
@@ -13,9 +11,9 @@ import { completionHandlers } from './rust-engine-completion.js'; // wave 7 (A2)
 import { fragmentOf } from './paste-html.js';
 
 /**
- * `engine="rust"` do <universal-write>: o editor como CASCA TS sobre a sessão wasm (registro
- * core/docs/modules/uo-bindings.md "Milestone 2: the editor switch"). Carregado SÓ por import() dinâmico quando o
- * atributo pede o motor Rust — sem ele o editor nunca baixa este módulo nem o .wasm.
+ * O motor do <universal-write>: o editor como CASCA TS sobre a sessão wasm (registros core/docs/modules/uo-bindings.md
+ * "Milestone 2: the editor switch" e "Write Rust-only (as built)": desde a 0.10 o único motor). Carregado por import()
+ * dinâmico quando o elemento inicializa (o import estático da entrada não o traz).
  *
  * O modelo, a edição, o layout (incremental, LA7) e a pintura das páginas vêm da sessão (`WriteSession` +
  * `ShellEngine` de core/crates/uo-wasm/js/session.mjs); fica no TS só o que o registro lista em "Stays in the TS
@@ -23,8 +21,8 @@ import { fragmentOf } from './paste-html.js';
  * as barras, a pintura em canvas das páginas decodificadas (pelo `RustSession` do viewer: o mesmo laço de fontes, o
  * mesmo ambiente da página, o mesmo pintor), rolagem e zoom.
  *
- * As rotas: `installRoutes` sombreia na INSTÂNCIA os métodos de `engine-routes.ts` (ROUTED → este módulo; SHELL → o
- * TS de sempre; o resto fechado por padrão). O TS do elemento não muda: sem `engine="rust"`, nada daqui roda.
+ * A API do documento: cada método do elemento chama `engineImpl` pelo nome (o handler de uma frente, rust-engine-<frente>.ts,
+ * ou o método do `RustEditor`); o elemento guarda só a casca (DOM, barras, plugins, política, fontes da tela).
  */
 
 /** O .wasm do editor (a sessão: o build `--features session`), ao lado deste módulo (`chunks/uo-write-editor.wasm`). */
@@ -127,6 +125,37 @@ const parkedGone = new FinalizationRegistry<{ sessions: number; shellEngines: nu
 /** the session binding of each module (its registry must outlive the editors: `startRustEditor`) */
 const sessionBindings = new WeakMap<ViewerModule, SessionBinding>();
 
+/** The policy's flags (formatting-policy.ts `Flag`): `false` = denied (session/policy.rs `Flag`). */
+const POLICY_FLAGS = ['font', 'fontSize', 'alignment', 'spacing', 'borders', 'shading', 'tabs', 'styleEditing', 'formatPainter', 'pageSetup',
+  'pageBackground', 'headersFooters', 'columns', 'pageBreaks', 'sectionBreaks', 'tables', 'images', 'imageFormatting', 'shapes'] as const;
+const POLICY_CHARS = new Set(['bold', 'italic', 'underline', 'underlineStyles', 'strike', 'doubleStrike', 'superscript', 'subscript', 'color',
+  'highlight', 'link', 'caps', 'hidden', 'charSpacing', 'textEffects']);
+
+/**
+ * A host's `FormattingPolicy` (formatting-policy.ts) in the session's wire form (`FormattingPolicy` of schema/session.uos):
+ * the denied flags, the style lists, `lists` as `{ f0: kinds, f1: levels }`, `indentation` true/'steps'/false as
+ * all/steps/none; values the policy does not know are left out (the TS ignores them too). null/undefined = no policy.
+ */
+export function wirePolicy(p: unknown): Record<string, unknown> | undefined {
+  if (!p || typeof p !== 'object') return undefined;
+  const q = p as Record<string, unknown>;
+  const strs = (v: unknown): string[] | undefined => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : undefined);
+  const out: Record<string, unknown> = { denied: POLICY_FLAGS.filter((f) => q[f] === false) };
+  const ps = strs(q['paragraphStyles']), cs = strs(q['characterStyles']);
+  if (ps) out['paragraphStyles'] = ps;
+  if (cs) out['characterStyles'] = cs;
+  const l = q['lists'] as { kinds?: unknown; levels?: unknown } | undefined;
+  if (l && typeof l === 'object') {
+    const kinds = (strs(l.kinds) ?? []).filter((k) => k === 'bullet' || k === 'decimal');
+    out['lists'] = { f0: kinds, ...(typeof l.levels === 'number' ? { f1: l.levels } : {}) };
+  }
+  const ch = strs(q['character']);
+  if (ch) out['character'] = ch.filter((c) => POLICY_CHARS.has(c));
+  const ind = q['indentation'];
+  if (ind !== undefined) out['indentation'] = ind === true ? 'all' : ind === 'steps' ? 'steps' : 'none';
+  return out;
+}
+
 /** [a, b) */
 const range = (a: number, b: number): number[] => Array.from({ length: Math.max(0, b - a) }, (_, k) => a + k);
 const samePos = (a: Pos, b: Pos): boolean => a.para === b.para && a.offset === b.offset;
@@ -223,6 +252,11 @@ export class RustEditor {
         return this.adoptAfter(shell.relayout(session, env.inner, { hyphenationLanguages: LANGS, now: this.clock, prev: prev?.inner ?? null }), prev);
       },
       hyphenationPatterns: (env, langs) => session.hyphenationPatterns(env.inner, langs),
+      // the element answers getLinks/getCustomInlines/goToBookmark through its own routes (the format and find fronts): the
+      // viewer side's queries are not asked of an editor's document
+      links: () => [],
+      customInlines: () => [],
+      bookmarkBlock: () => null,
       free: () => {
         session.free();
         live.sessions--;
@@ -286,8 +320,33 @@ export class RustEditor {
     }
     this.runFontLoop();
     el.dispatchEvent(new CustomEvent('uw-protected', { detail: { active: prot, hasFields: this.hasFields() } })); // wave 7 (A1): was false
+    this.syncFormattingPolicy();
     for (const f of this.hooks.adopt) f(); // wave 5 fronts: hooks
   }
+
+  /**
+   * W4 (record uo-bindings.md "Write Rust-only (as built)"): the element's formatting policy in the session
+   * (`SettingsCmd::SetPolicy`): the session's paste converts what is pasted to it, Increase Indent stops at its list levels,
+   * the lists take the library's format, and its own guards refuse what it does not allow (session/policy.rs, D2b-F8: the
+   * port of 0.9's paste conversion, compared with the frozen TS in `parity_d2b_f8_session`). Pushed at every new document
+   * and when the policy changes (the element's `policyChanged`); the element dispatches `uw-formatting-policy-change`, so
+   * the session's own event of the change is not re-dispatched.
+   */
+  syncFormattingPolicy(): void {
+    const s = this.session;
+    if (!s) return;
+    const wire = wirePolicy((this.el as unknown as { formattingPolicy?: unknown }).formattingPolicy ?? null);
+    const key = JSON.stringify(wire ?? null);
+    if (this.policyPushed?.s === s && this.policyPushed.key === key) return;
+    this.policyPushed = { s, key };
+    try {
+      s.command({ t: 'settings', v: { t: 'setPolicy', ...(wire ? { policy: wire } : {}) } } as unknown as SessionCommand);
+    } catch (err) {
+      this.warnOnce('policy', '[universal-write] the formatting policy could not be applied to the engine', err);
+    }
+    this.gen++;
+  }
+  private policyPushed: { s: WriteSession; key: string } | null = null;
 
   /** O laço de fontes do viewer (passadas até as fontes pedidas chegarem). */
   private runFontLoop(): void {
@@ -923,6 +982,12 @@ export class RustEditor {
     if (anchor.para !== focus.para || start.offset === 0) {
       const o = s.command({ t: 'list', v: { t: 'changeListLevel', delta: shift ? -1 : 1 } });
       if (o?.t === 'done' && (o.stories.length > 0 || o.events.length > 0 || o.formatting)) { this.apply(o, 'changeListLevel'); return; }
+      // the formatting policy's list levels (the TS `changeListLevel` answers true at the limit, so the Tab types nothing):
+      // with a policy that limits lists, a list item the session did not move was at the limit
+      if (!shift) {
+        const el = this.el as unknown as { resolvedFormattingPolicy(): { lists?: unknown } | null; listInfo(): unknown };
+        if (el.resolvedFormattingPolicy()?.lists && el.listInfo()) return;
+      }
     }
     if (!shift) this.type('\t');
   }
@@ -1444,14 +1509,16 @@ export class RustEditor {
         return;
       }
       if (e.code === 'KeyV') { e.stopImmediatePropagation(); return; }
+      // the formatting shortcuts go through the element's methods (W4: the formatting policy's guards wrap them, as the TS keys)
+      const fmt = this.el as unknown as { toggleRunProp(k: string): void; toggleUnderline(s?: string): void; setAlignment(a: string): void };
       const shiftMap: Record<string, () => void> = {
-        KeyD: () => this.toggleUnderline('double'), KeyW: () => this.toggleUnderline('words'),
-        KeyH: () => this.toggleRunProp('hidden'), KeyK: () => this.toggleRunProp('smallCaps'), KeyA: () => this.toggleRunProp('allCaps'),
+        KeyD: () => fmt.toggleUnderline('double'), KeyW: () => fmt.toggleUnderline('words'),
+        KeyH: () => fmt.toggleRunProp('hidden'), KeyK: () => fmt.toggleRunProp('smallCaps'), KeyA: () => fmt.toggleRunProp('allCaps'),
         KeyZ: () => this.redo(),
       };
       const map: Record<string, () => void> = {
-        KeyB: () => this.toggleRunProp('bold'), KeyI: () => this.toggleRunProp('italic'), KeyU: () => this.toggleUnderline(),
-        KeyE: () => this.setAlignment('center'), KeyL: () => this.setAlignment('left'), KeyR: () => this.setAlignment('right'), KeyJ: () => this.setAlignment('both'),
+        KeyB: () => fmt.toggleRunProp('bold'), KeyI: () => fmt.toggleRunProp('italic'), KeyU: () => fmt.toggleUnderline(),
+        KeyE: () => fmt.setAlignment('center'), KeyL: () => fmt.setAlignment('left'), KeyR: () => fmt.setAlignment('right'), KeyJ: () => fmt.setAlignment('both'),
         KeyZ: () => this.undo(), KeyY: () => this.redo(), KeyA: () => this.selectAll(),
       };
       const fn = (e.shiftKey ? shiftMap : map)[e.code];
@@ -1568,68 +1635,40 @@ export function engineStats(): { buffer: number; live: number | null; handles: n
   return m ? { ...m, ...live } : null;
 }
 
+/** A method of the element's document API, as the engine implements it. */
+export type EngineMethod = (...args: unknown[]) => unknown;
+/** The element's document API by name (`universal-write.ts` `ex`): the fronts' handlers first, then the editor's own. */
+export type EngineImpl = (name: string) => EngineMethod | undefined;
+
 /**
- * Sombreia na instância os métodos de `engine-routes.ts`: ROUTED → `editor`; os públicos não classificados ficam
- * fechados (mutador: no-op; consulta: o TS com o modelo TS vazio, exceção = `neutralOf`; as de NEUTRAL_QUERIES
- * respondem o neutro direto). Devolve as contagens.
+ * The implementation of the element's document API (record core/docs/modules/uo-bindings.md "Write Rust-only (as built)"):
+ * each public method of the element (and the few private ones the shell calls: paint, caret, hit tests…) calls the function
+ * of its name here — the handler of a front (`rust-engine-<front>.ts`) or, without one, the `RustEditor` method. Resolved
+ * once per name.
  */
-export function installRoutes(el: HTMLElement, editor: RustEditor, proto: object): { routed: number; shell: number; disabledMutators: number; disabledQueries: number } {
+export function engineImpl(editor: RustEditor): EngineImpl {
   const rec = editor as unknown as Record<string, unknown>;
-  const define = (name: string, value: unknown): void => { Object.defineProperty(el, name, { value, configurable: true, writable: true }); };
-  // os handlers das frentes da leva 5 (rust-engine-<frente>.ts) vêm antes dos métodos do RustEditor
-  const fronts: Record<string, unknown> = { ...storiesHandlers(editor), ...objectsHandlers(editor), ...reviewHandlers(editor), ...completionHandlers(editor) }; // wave 7 (A2): completionHandlers
-  Object.assign(fronts, formatHandlers(editor, { ...fronts }, proto)); // wave 7 (A1): last, over the others (setView, save, load)
-  for (const name of [...ROUTED_PUBLIC, ...ROUTED_PRIVATE]) {
-    const g = fronts[name];
-    const f = rec[name];
-    if (typeof g === 'function') define(name, g);
-    else if (typeof f === 'function') define(name, (f as (...a: unknown[]) => unknown).bind(editor));
-    // roteado sem handler: fechado (no-op avisado), nunca o código TS
-    else define(name, () => { editor.warnDisabled(name); return undefined; });
-  }
-  const routed = new Set([...ROUTED_PUBLIC, ...ROUTED_PRIVATE]);
-  const shell = new Set(SHELL);
-  const neutral = new Set(NEUTRAL_QUERIES);
-  let disabledMutators = 0, disabledQueries = 0;
-  const present = new Set(publicMethods(proto));
-  for (const name of PUBLIC_METHODS) {
-    if (!present.has(name)) continue;
-    if (routed.has(name) || shell.has(name)) continue;
-    if (isMutator(name)) {
-      disabledMutators++;
-      // an `async` method of the TS answers a promise (the bars chain `.then`/`.catch` on it)
-      const ts = (proto as Record<string, unknown>)[name] as { constructor: { name: string } };
-      const isAsync = ts.constructor.name === 'AsyncFunction';
-      define(name, () => { editor.warnDisabled(name); return isAsync ? Promise.resolve(undefined) : undefined; });
-    } else if (neutral.has(name)) {
-      disabledQueries++;
-      define(name, () => neutralOf(name));
-    } else {
-      disabledQueries++;
-      const ts = (proto as Record<string, unknown>)[name] as (...a: unknown[]) => unknown;
-      define(name, (...args: unknown[]) => { try { return ts.apply(el, args); } catch { return neutralOf(name); } });
-    }
-  }
-  return { routed: routed.size, shell: shell.size, disabledMutators, disabledQueries };
+  const fronts: Record<string, unknown> = { ...storiesHandlers(editor), ...objectsHandlers(editor), ...reviewHandlers(editor), ...completionHandlers(editor) };
+  Object.assign(fronts, formatHandlers(editor, { ...fronts })); // wave 7 (A1): last, over the others (setView, save, load)
+  const cache = new Map<string, EngineMethod>();
+  return (name) => {
+    let f = cache.get(name);
+    if (f) return f;
+    const g = Object.prototype.hasOwnProperty.call(fronts, name) ? fronts[name] : undefined;
+    const m = typeof g === 'function' ? undefined : rec[name];
+    if (typeof g === 'function') f = g as EngineMethod;
+    else if (typeof m === 'function' && name !== 'constructor') f = (m as EngineMethod).bind(editor);
+    if (f) cache.set(name, f);
+    return f;
+  };
 }
 
-/** Os métodos do protótipo (públicos e privados: o TS marca `private` só no tipo; os públicos são os de PUBLIC_METHODS). */
-export function publicMethods(proto: object): string[] {
-  const out: string[] = [];
-  for (const name of Object.getOwnPropertyNames(proto)) {
-    const d = Object.getOwnPropertyDescriptor(proto, name);
-    if (!d || typeof d.value !== 'function' || name === 'constructor') continue;
-    out.push(name);
-  }
-  return out;
-}
-
-/** Carrega o módulo (um por página), liga a sessão, instala as rotas e os ouvintes. */
-export async function startRustEditor(el: HTMLElement, proto: object, source: () => LoadWriteOptions | undefined): Promise<RustEditor> {
+/** Carrega o módulo (um por página), liga a sessão e os ouvintes (a API do elemento: `engineImpl`). */
+export async function startRustEditor(el: HTMLElement, source: () => LoadWriteOptions | undefined): Promise<RustEditor> {
   const src = source();
   const mod = await loadViewerModule(!src || (src.wasm === undefined && src.js === undefined) ? { ...src, wasm: new URL(WASM_FILE, import.meta.url) } : src);
   if (typeof (mod.exports as Record<string, unknown>)['uo_session_open'] !== 'function') {
-    throw new Error('engine="rust": the engine module of this page has no session exports (load the editor build, uo-write-editor.wasm, before any viewer)');
+    throw new Error('<universal-write>: the engine module of this page has no session exports (load the editor build, uo-write-editor.wasm, before any viewer)');
   }
   lastModule = mod;
   // wave 7 (F1, fix round 2): one session binding per module, not per element. The binding owns the FinalizationRegistry
@@ -1637,7 +1676,5 @@ export async function startRustEditor(el: HTMLElement, proto: object, source: ()
   // with an element (a parked .odt never re-attached) was never freed (measured: +33,730 live bytes per dropped element)
   let ss = sessionBindings.get(mod);
   if (!ss) { ss = bindSession(mod.exports, mod.binding); sessionBindings.set(mod, ss); }
-  const editor = new RustEditor(el as RustHostElement, mod, ss, source);
-  installRoutes(el, editor, proto);
-  return editor;
+  return new RustEditor(el as RustHostElement, mod, ss, source);
 }

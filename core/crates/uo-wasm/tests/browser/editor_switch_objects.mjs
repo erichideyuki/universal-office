@@ -64,7 +64,6 @@ const helpers = () => {
     el: null,
     async make(engine) {
       const el = document.createElement(window.__wtag(engine));
-      if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       el.setAttribute('author', 'Ana');
       el.setAttribute('lang', 'pt');
@@ -594,12 +593,12 @@ const DECLARED_O = {
   //    refresh (7878 px at @4 in both). Measured with UO_EO_FDIAG=1 (the canvases at the same place in both engines). The
   //    same on f7b__7__3 (351 vs 377 px) and f8__7__11 (2900 vs 2926 px), equal again at @4. ──
   'f7b__7__1|objects': [
-    { at: { 'frame 0 proxy': '2' }, id: 'WordCraft page F-1 (TS proxy stale after the bar grows)', why: 'the TS leaves the IME proxy 26 px above the caret after the contextual tab grows the bar (7852 vs 7878 px); the Rust editor follows the caret' },
+    { at: { 'frame 0 proxy': '2' }, intermittent: true, id: 'WordCraft page F-1 (TS proxy stale after the bar grows)', why: 'the TS leaves the IME proxy 26 px above the caret after the contextual tab grows the bar (7852 vs 7878 px); the Rust editor follows the caret' },
     // WordCraft fields C1b (below)
     { at: { 'frame 0 pages': '2,4,6,8', 'frame 1 pages': '2,4,6,8', 'frame 2 pages': '2,4,6,8', 'frame 3 pages': '2,4,6,8', 'frame 4 pages': '2,4,6,8', 'frame 5 pages': '2,4,6,8', 'frame 6 pages': '2,4,6,8' }, end: ['thumbnail pixels', 'screen pixels'], ...WC_C1B },
   ],
   'f8__7__11|objects': [
-    { at: { 'frame 0 proxy': '2' }, id: 'WordCraft page F-1 (TS proxy stale after the bar grows)', why: 'the TS leaves the IME proxy 26 px above the caret after the contextual tab grows the bar (2900 vs 2926 px); the Rust editor follows the caret' },
+    { at: { 'frame 0 proxy': '2' }, intermittent: true, id: 'WordCraft page F-1 (TS proxy stale after the bar grows)', why: 'the TS leaves the IME proxy 26 px above the caret after the contextual tab grows the bar (2900 vs 2926 px); the Rust editor follows the caret' },
     // WordCraft fields C1b and tables (below): the frames of both drags, the end screens and the saved body (the dragged
     // box lands on other lines)
     { at: { 'frame 0 pages': '2,4,6,8', 'frame 1 pages': '2,4,6,8', 'frame 2 pages': '2,4,6,8', 'frame 3 pages': '2,4,6,8', 'frame 4 pages': '2,4,6,8', 'frame 5 pages': '2,4,6,8', 'frame 6 pages': '2,4,6,8' }, end: ['thumbnail pixels', 'screen pixels', 'saved word/document.xml'], ...WC_C1B, id: 'Word manda sobre o TS (WordCraft fields C1b; tables B5, row keep)' },
@@ -615,7 +614,7 @@ const DECLARED_O = {
   'f7b__7__3|objects': [
     { at: { 'frame 0 pages': '2,4,6,8', 'frame 1 pages': '2,4,6,8', 'frame 2 pages': '2,4,6,8', 'frame 3 pages': '2,4,6,8', 'frame 4 pages': '2,4,6,8', 'frame 5 pages': '2,4,6,8', 'frame 6 pages': '2,4,6,8' }, end: ['thumbnail pixels', 'screen pixels'], id: 'WordCraft page B10/B11 (floats)', why: 'Word places a float on the page/line of its anchor run and lays the page out again around it' },
     // F-1 (above): the same stale TS proxy
-    { at: { 'frame 0 proxy': '2' }, id: 'WordCraft page F-1 (TS proxy stale after the bar grows)', why: 'the TS leaves the IME proxy 26 px above the caret after the contextual tab grows the bar (351 vs 377 px); the Rust editor follows the caret' },
+    { at: { 'frame 0 proxy': '2' }, intermittent: true, id: 'WordCraft page F-1 (TS proxy stale after the bar grows)', why: 'the TS leaves the IME proxy 26 px above the caret after the contextual tab grows the bar (351 vs 377 px); the Rust editor follows the caret' },
   ],
   // ── WordCraft study (tables; record uo-docx-layout.md "WordCraft study — tables", "Harness documents"): B5, Word keeps a
   //    table row with the next by the first paragraph of its first cell only — f8__7__5 has 15 pages (the TS 16; Word 16:

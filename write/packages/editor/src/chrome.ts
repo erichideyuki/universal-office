@@ -14,7 +14,6 @@ import {
 } from '@universal-office/ui';
 import type { UniversalWriteElement, ViewMode } from './universal-write.js';
 import { appFor, type WriteApp } from './chrome-app.js';
-import { ROUTED_COMMAND_IDS } from './engine-routes.js';
 import { registerWriteCommands, type ChromeCtl } from './chrome-commands.js';
 import { refsDialog, hyperlinkDialog, type RefsEnv } from './chrome-refs.js';
 import { tocDialog, tocGalleryMenu, type TocEnv } from './chrome-toc.js';
@@ -23,7 +22,7 @@ import { openListDialog, listContextItems } from './chrome-lists.js';
 import { ClipboardUI } from './chrome-clipboard.js';
 import { openTextEffectsPane } from './chrome-effects.js';
 import { FindReplaceDialog } from './chrome-find.js';
-import { aboutDialog, authorDialog, columnsDialog, commentDialog, convertNotesDialog, linkDialog, notesDialog, pageDialog, paragraphDialog, shortcutsDialog, showNotesDialog, spellingDialog, tabsDialog, wordCountDialog, type DialogEnv } from './chrome-dialogs.js';
+import { aboutDialog, authorDialog, columnsDialog, commentDialog, convertNotesDialog,  notesDialog, pageDialog, paragraphDialog, shortcutsDialog, showNotesDialog, spellingDialog, tabsDialog, wordCountDialog, type DialogEnv } from './chrome-dialogs.js';
 import { NavPane } from './chrome-nav.js';
 import { RulerUI } from './chrome-ruler.js';
 import { ReviewPane, type PaneDir } from './chrome-review.js';
@@ -43,7 +42,7 @@ import { CommentCards, StatusBar } from './chrome-panels.js';
 import { applyTheme } from './chrome-theme.js';
 import type { WidgetEnv } from './chrome-widgets.js';
 import { StylesUI } from './chrome-styles.js';
-import type { UniversalWriteBarKit } from './plugins.js';
+
 import { policyHiddenIds, policySplitsToPlain } from './formatting-policy.js';
 import type { BarItem, BarGroup, BarNoticeTone, CompactConfig, RibbonCell, RibbonConfig } from '@universal-office/ui';
 
@@ -446,13 +445,6 @@ class WriteChrome {
     this.clipboardUI = new ClipboardUI({ ed, app, lang: opts.lang, layer: this.layer, frame: () => this.docFrame(), after: () => this.after(),
       dialog: () => ({ ed: this.ed, app: this.app, layer: this.layer, lang: this.lang, state: () => this.state() }), signal: this.ac.signal });
     registerWriteCommands(this.reg, ed, app, this.ctl());
-    // engine="rust": o que a sessão ainda não atende fica visível e DESLIGADO (nunca roda no modelo TS; D7 do registro)
-    if (ed.engine === 'rust') {
-      for (const id of this.reg.ids()) {
-        const c = this.reg.get(id);
-        if (c && !ROUTED_COMMAND_IDS.has(id)) this.reg.add({ ...c, isEnabled: () => false });
-      }
-    }
     // extensões do hospedeiro: comandos dos plugins e ids ocultos (hidden-commands)
     const contributions = opts.contributions ?? [];
     for (const c of contributions) if (c.commands?.length) this.reg.add(...c.commands);

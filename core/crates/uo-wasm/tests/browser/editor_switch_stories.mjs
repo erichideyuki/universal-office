@@ -67,7 +67,6 @@ const helpers = () => {
     reg: null,
     async make(engine, o = {}) {
       const el = document.createElement(window.__wtag(engine));
-      if (engine === 'rust') el.setAttribute('engine', 'rust');
       el.setAttribute('fonts', '/fonts');
       if (o.topbar) { el.setAttribute('topbar', ''); el.setAttribute('toolbar', 'ribbon'); el.setAttribute('lang', 'en'); }
       el.style.cssText = `display:block;width:1000px;height:${o.topbar ? 950 : 800}px`;
@@ -902,15 +901,9 @@ if (MODE === 'chrome' || MODE === 'all') {
   // the chrome registers from chrome-table.ts and chrome-hf.ts (the batches `registerTableCommands` and
   // `registerHfCommands` add, caught by the harness's registry patch): a registered id the routes miss is compared too,
   // so a newly disabled one is a difference unless it is in the declared remainder
-  const routes = async (n) => (await import(pathToFileURL(join(core, `../write/packages/editor/src/${n}.ts`)).href));
-  const { ROUTES_STORIES } = await routes('engine-routes-stories');
-  const { ROUTES_OBJECTS } = await routes('engine-routes-objects');
-  const { ROUTES_REVIEW } = await routes('engine-routes-review');
-  // wave 7 (B): the wave-7 fronts' tables too (A2 `completion`, A1 `format`)
-  const { ROUTES_COMPLETION } = await routes('engine-routes-completion');
-  const { ROUTES_FORMAT } = await routes('engine-routes-format');
-  const routedAll = new Set([...ROUTES_STORIES.commands, ...ROUTES_OBJECTS.commands, ...ROUTES_REVIEW.commands,
-    ...(ROUTES_COMPLETION.commands ?? []), ...(ROUTES_FORMAT.commands ?? [])]);
+  // W4 (record "Write Rust-only (as built)"): no route table any more (every bar command runs on the engine); the stories
+  // front's command ids of wave 5 (its deleted engine-routes-stories.ts) are kept here as the list this mode compares
+  const STORIES_COMMANDS = ["header","footer","hf:close","footnote","endnote","note:next","note:prev","note:nextEnd","note:prevEnd","note:show","dlg:notes","note:convert","note:goRef","note:toEndnote","note:toFootnote","table","table:insertDlg","table:fromText","table:select:cell","table:select:row","table:select:column","table:select:table","table:gridlines","table:properties","table:propertiesDlg","row:above","row:below","col:left","col:right","cells:insertDlg","cells:deleteDlg","col:delete","row:delete","table:delete","cells:merge","cells:split","table:split","table:autofit:content","table:autofit:window","table:autofit:fixed","rows:distribute","cols:distribute","cell:textdir","cell:margins","table:headerRows","table:toText","sort","table:formula","table:style:clear","table:styles","table:shading","table:borders","table:borderStyles","table:select","table:autofit","table:deleteMenu","tableFmt","tableFmt:select","tableFmt:autofit","tableFmt:align","ctxTableInsert","ctxTableDelete","ctxTableAlign","ctxTableAutofit","cell:align:tl","cell:align:tc","cell:align:tr","cell:align:cl","cell:align:cc","cell:align:cr","cell:align:bl","cell:align:bc","cell:align:br","table:look:header","table:look:first","table:look:total","table:look:last","table:look:bandedRows","table:look:bandedCols","table:border:bottom","table:border:top","table:border:left","table:border:right","table:border:none","table:border:all","table:border:outside","table:border:inside","table:border:insideH","table:border:insideV","table:border:tl2br","table:border:tr2bl","hf:editHeader","hf:editFooter","hf:removeHeader","hf:removeFooter","hf:removePageNumbers","dlg:pageNumberFormat","dlg:hfOptions","hf:gotoHeader","hf:gotoFooter","hf:prev","hf:next","hf:link","hf:firstPage","hf:oddEven","hf:showText","hf:headerMenu","hf:footerMenu","hf:pgnumMenu","fields:update","dlg:dateTime","dlg:alignTab","docinfo:author","docinfo:title","docinfo:fileName","docinfo:filePath"];
   /** the declared remainder of these two files (disabled under engine="rust"; record D7). Wave 7 (B): empty — every id of
    *  it is routed (A2: table:excel/painter/draw/eraser/style:new/style:modify, paste:cells:*, dlg:pageBorders; A1: dlg:borders) */
   const REMAINDER = new Set([]);
@@ -920,8 +913,8 @@ if (MODE === 'chrome' || MODE === 'all') {
   const registered = await ev(() => { const b = window.__adds; const pick = (id) => b.find((x) => x.includes(id)) ?? []; return [...pick('table:insertDlg'), ...pick('hf:editHeader')]; });
   await ev(() => window.__es.remove());
   if (registered.length < 80) fail(`chrome: only ${registered.length} ids registered by chrome-table.ts/chrome-hf.ts caught`);
-  const ROUTED = [...new Set([...ROUTES_STORIES.commands, ...registered.filter((id) => routedAll.has(id))])];
-  const OFF = registered.filter((id) => !routedAll.has(id));
+  const ROUTED = [...new Set([...STORIES_COMMANDS, ...registered])];
+  const OFF = [];
   for (const id of OFF) if (!REMAINDER.has(id)) fail(`chrome: ${id} (chrome-table.ts/chrome-hf.ts) is neither routed nor in the declared remainder`);
   for (const id of REMAINDER) if (!OFF.includes(id)) fail(`chrome: ${id} of the declared remainder is routed or no longer registered (stale)`);
   const ALL = [...ROUTED, ...OFF];

@@ -1,12 +1,9 @@
 // The engine math of the bars (record core/docs/modules/uo-bindings.md "Write editor chrome without the TS engine (as
 // built)"): what the galleries, previews and dialogs of the chrome draw or compute with the ENGINE's helpers — list labels,
 // the Fill Effects swatches, the shape outlines, the picture adjustments and effect thumbnails, the Shape Styles presets,
-// the pattern names, the `.odt` sniff. The chrome is engine-agnostic and asks the kit of its element:
-//
-// - `engine="rust"`: `rust-chrome-kit.ts` over the editor's wasm module (src/session/shell_chrome.rs; the Rust ports of the
-//   same helpers, equal outputs: tests/write_chrome_helpers.test.mjs and the gallery mode of editor_switch_completion.mjs);
-// - the TS engine: `chrome-kit-ts.ts` (docx-core, docx-layout, drawingml), loaded only by a TS editor — Step 3 of the
-//   Rust-only plan deletes it with the TS engine.
+// the pattern names, the `.odt` sniff. The chrome asks the kit of its element: `rust-chrome-kit.ts` over the editor's wasm
+// module (src/session/shell_chrome.rs; the Rust ports of the frozen TS helpers, equal outputs:
+// tests/write_chrome_helpers.test.mjs and the gallery mode of editor_switch_completion.mjs).
 //
 // This module imports no engine package; `kitOf(ed)` is synchronous once `prepareChromeKit(ed)` resolved (the chrome mounts
 // after it).
@@ -78,24 +75,20 @@ export interface ChromeKit {
   retitleTableStyleXml(xml: string, h: { name?: string; basedOn?: string | null }): string;
 }
 
-interface KitOwner { readonly engine: 'ts' | 'rust' }
+/** The element (its engine's module gives the kit). */
+type KitOwner = object;
 
-let tsKit: ChromeKit | null = null;
 let rustKitOf: ((ed: KitOwner) => ChromeKit | null) | null = null;
 
 /** The kit of an element (the chrome's galleries, previews and dialogs); `prepareChromeKit(ed)` must have resolved. */
 export function kitOf(ed: KitOwner): ChromeKit {
-  const k = ed.engine === 'rust' ? rustKitOf?.(ed) : tsKit;
-  if (!k) throw new Error(`chrome kit of the ${ed.engine === 'rust' ? 'Rust' : 'TS'} engine not loaded (prepareChromeKit)`);
+  const k = rustKitOf?.(ed);
+  if (!k) throw new Error('chrome kit not loaded (prepareChromeKit), or the engine not started');
   return k;
 }
 
-/** Loads the kit of the element's engine (the TS kit only for a TS editor, the Rust one only under `engine="rust"`). */
+/** Loads the kit (the chrome mounts once the element's engine started). */
 export async function prepareChromeKit(ed: KitOwner): Promise<ChromeKit> {
-  if (ed.engine === 'rust') {
-    if (!rustKitOf) rustKitOf = (await import('./rust-chrome-kit.js')).rustChromeKit;
-  } else if (!tsKit) {
-    tsKit = (await import('./chrome-kit-ts.js')).TS_KIT;
-  }
+  if (!rustKitOf) rustKitOf = (await import('./rust-chrome-kit.js')).rustChromeKit;
   return kitOf(ed);
 }

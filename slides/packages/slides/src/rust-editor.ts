@@ -2,19 +2,17 @@ import {
   blankPresentation, blankPresentationSync, editorReady, openEditSession, openEditSessionSync, preloadEditor,
   type BlankDeckOptions, type EditResult, type LoadSlidesOptions, type Op, type ShapeClip as WireClip, type SlidesEditSession,
 } from '@universal-office/slides-editor-engine';
-import type { PptxPackage } from '@universal-office/slides-core';
 import type { FontResolver } from '@universal-office/fonts';
-import type { ShapeClip } from './deck-edit.js';
+import type { ShapeClip } from './edit-types.js';
 
 /**
- * `engine="rust"` do <universal-slides>: o lado do editor da troca TS/Rust (registro em core/docs/modules/uo-bindings.md
- * "Slides editor (B8 routing)"). Carregado SÓ por `import()` dinâmico quando o atributo pede o motor Rust — um editor sem
- * `engine="rust"` nunca baixa este módulo nem o .wasm.
+ * The engine side of <universal-slides> (record core/docs/modules/uo-bindings.md "Slides Rust-only (as built)"), loaded ONLY through
+ * a dynamic `import()` (the element's main entry imports no engine code; it loads this module and the .wasm when it connects).
  *
- * O pacote, as operações, o desfazer/refazer, o salvar (com as fontes) e TUDO o que o elemento lê (os slides para a seleção,
- * as alças, os testes de clique e a barra, layouts, propriedades, localizar) são do Rust (`SlidesEditSession`: o editor
- * sobre o MESMO deck do viewer, que emite as listas de desenho e dá o texto acessível). Não há modelo TS nem cópia do pacote:
- * as respostas só dizem QUAIS partes mudaram (registro, "Slides without the TS model (as built)").
+ * The package, the operations, undo/redo, the save (with fonts) and EVERYTHING the element reads (the slides for selection,
+ * handles, hit tests and the bars, layouts, properties, find) belong to the engine (`SlidesEditSession`: the editor over THE SAME
+ * deck the viewer paints, which emits the display lists and gives the accessible text). No copy of the package: the answers only
+ * name the parts that changed.
  */
 
 export type { SlidesEditSession, EditResult, LoadSlidesOptions, Op };
@@ -58,10 +56,7 @@ export async function blankBytes(opts: BlankDeckOptions, source: LoadSlidesOptio
 const RUST_CLIP = Symbol('uo-rust-clip');
 type TaggedClip = ShapeClip & { [RUST_CLIP]?: Uint8Array };
 
-/**
- * O recorte de `copyShape` no formato público (`ShapeClip`), com os bytes do Rust anexados. `source` identifica a origem (a
- * sessão: colar num editor TS compara com o pacote dele e nunca é igual).
- */
+/** The clip of `copyShape` in the public form (`ShapeClip`) with the engine's bytes attached. `source` = the session it came from. */
 export function clipFromRust(bytes: Uint8Array, s: SlidesEditSession, source: object): ShapeClip {
   const c = s.decodeClip(bytes);
   const clip: TaggedClip = {
@@ -71,7 +66,7 @@ export function clipFromRust(bytes: Uint8Array, s: SlidesEditSession, source: ob
       ...(r.bytes ? { bytes: r.bytes } : {}), ...(r.contentType !== undefined ? { contentType: r.contentType } : {}),
     })),
     text: c.text,
-    source: source as PptxPackage,
+    source,
     slidePath: c.slidePath,
   };
   clip[RUST_CLIP] = bytes;
@@ -79,12 +74,14 @@ export function clipFromRust(bytes: Uint8Array, s: SlidesEditSession, source: ob
 }
 
 /**
- * O recorte para `pasteShape` no formato do Rust: o do próprio Rust como veio; um recorte de um editor com o motor TS
- * entra como de OUTRA apresentação (identidade 0: as partes vão com os bytes que o recorte leva).
+ * The clip for `pasteShape` in the engine's form. `same`: the clip was copied in this presentation (in session `s`, or in one a
+ * trap recovery replaced): it carries the identity of `s` and the paste shares the parts (and moves off the original on the same
+ * slide); otherwise identity 0, a clip from ANOTHER presentation (the parts go with the bytes it carries).
  */
-export function clipToWire(clip: ShapeClip, s: SlidesEditSession): WireClip {
+export function clipToWire(clip: ShapeClip, s: SlidesEditSession, same: boolean): WireClip {
   const raw = (clip as TaggedClip)[RUST_CLIP];
-  if (raw) return s.decodeClip(raw);
+  const sourceId = same ? s.id : 0;
+  if (raw) return { ...s.decodeClip(raw), sourceId };
   return {
     xml: clip.xml,
     rels: clip.rels.map((r) => ({
@@ -92,15 +89,15 @@ export function clipToWire(clip: ShapeClip, s: SlidesEditSession): WireClip {
       ...(r.bytes ? { bytes: r.bytes } : {}), ...(r.contentType !== undefined ? { contentType: r.contentType } : {}),
     })),
     text: clip.text,
-    sourceId: 0,
+    sourceId,
     slidePath: clip.slidePath,
   };
 }
 
 /**
- * Fase 2 do salvar com fontes: a resposta de cada pedido do Rust com o arquivo da fonte, pela MESMA regra do
- * `planFontEmbedding` do TS (o resolvedor resolve as famílias; só fonte com arquivo próprio — do host, do Local Font Access
- * ou embarcada — vai para o arquivo; a variante que falta é carregada).
+ * Phase 2 of the save with fonts: the answer to each request of the engine with the font's file, by the rule of
+ * `planFontEmbedding` (the resolver resolves the families; only a font with its own file — from the host, the Local Font Access
+ * or bundled — goes into the file; a missing variant is loaded).
  */
 export async function answerFontRequests(resolver: FontResolver, requests: { family: string; variant: string }[]): Promise<(Uint8Array | undefined)[]> {
   if (!requests.length) return [];

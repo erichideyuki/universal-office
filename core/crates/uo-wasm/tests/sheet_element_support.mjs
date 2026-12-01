@@ -1,16 +1,17 @@
-// The shared part of the `<universal-sheet>` element harnesses (`sheet_edit_element.mjs`, `sheet_export_element.mjs`; record
-// core/docs/modules/uo-xlsx.md "Sheet without the TS mirror (as built)"): two bundles on ONE fake DOM — the TS side is the FROZEN
-// reference element (`UO_TS_ROOT`, default the frozen worktree `clickcompliance-docx`, whose sheet packages equal `ts-ref-092`'s
-// apart from the export fixes of `d0f45bc5`), the Rust side is this repository's element with its engine glue — and the guard of S1/S2:
-// in the Rust bundle the engine packages (`sheet-core`, `sheet-calc`, `slides-core`, `charts`, `drawingml`) are reached through
-// counting shims, so a harness can prove that no function, class or table of them is used while `engine="rust"` runs.
+// The shared part of the `<universal-sheet>` element harnesses (`sheet_edit_element.mjs`, `sheet_export_element.mjs`; records
+// core/docs/modules/uo-xlsx.md "Sheet without the TS mirror (as built)" and "Sheet Rust-only (as built)"): two bundles on ONE fake
+// DOM — the TS side is the FROZEN reference element (`UO_TS_ROOT`, default the frozen worktree `clickcompliance-docx`, whose sheet
+// packages equal `ts-ref-092`'s apart from the export fixes of `d0f45bc5`), the Rust side is this repository's element with its
+// engine glue — and the guard of step 2: the Rust bundle carries NO module of the TS engines (the esbuild metafile against
+// `ENGINE_MODULES` of tools/build-pkg.mjs plus `sheet-core` and `calc`; the frozen TS bundle is the self-check: it carries them).
 //
 // esbuild comes from the main checkout when the worktree has no node_modules (UO_ESBUILD, else D:/Projects/OfficeNext/sheet/node_modules).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
+import { ENGINE_MODULES } from '../../../../tools/build-pkg.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const core = resolve(here, '../../..');
@@ -18,14 +19,24 @@ export const root = resolve(core, '..');
 /** The frozen TS reference (never edited): its element, packages and fake DOM. */
 export const tsRoot = resolve(process.env.UO_TS_ROOT ?? 'D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx');
 
-/** The engine packages the Rust path must not use (S1/S2) and their sources in this repository. */
-export const ENGINE_PACKAGES = {
-  '@universal-office/sheet-core': 'sheet/packages/sheet-core/src/index.ts',
-  '@universal-office/sheet-calc': 'sheet/packages/calc/src/index.ts',
-  '@universal-office/slides-core': 'slides/packages/slides-core/src/index.ts',
-  '@universal-office/charts': 'shared/charts/src/index.ts',
-  '@universal-office/drawingml': 'shared/drawingml/src/index.ts',
-};
+/** The TS engine modules the element's bundle may not carry (paths relative to a source root; a directory ends in `/`). */
+export const SHEET_ENGINE_MODULES = [...ENGINE_MODULES, 'sheet/packages/sheet-core/', 'sheet/packages/calc/'];
+
+/** The engine modules with code in a bundle (esbuild metafile of `base`'s sources): `{ hits, inputs }`. */
+export function engineModulesOf(metaFile, base, cwd) {
+  const m = JSON.parse(readFileSync(metaFile, 'utf8'));
+  const hits = new Set();
+  let inputs = 0;
+  for (const o of Object.values(m.outputs)) {
+    for (const [f, v] of Object.entries(o.inputs)) {
+      if (!v.bytesInOutput) continue;
+      inputs++;
+      const r = relative(base, resolve(cwd, f)).replace(/\\/g, '/');
+      if (SHEET_ENGINE_MODULES.some((x) => (x.endsWith('/') ? r.startsWith(x) : r === x))) hits.add(r);
+    }
+  }
+  return { hits: [...hits].sort(), inputs };
+}
 
 function esbuildBin() {
   const candidates = [process.env.UO_ESBUILD, join(root, 'sheet/node_modules/esbuild/bin/esbuild'), 'D:/Projects/OfficeNext/sheet/node_modules/esbuild/bin/esbuild'].filter(Boolean);
@@ -69,35 +80,11 @@ function run(entry, outfile, alias, cwd, extraArgs = []) {
 const slash = (p) => p.replace(/\\/g, '/');
 
 /**
- * The counting shim of an engine package: every export re-exported through `__uoGuard` (functions and classes count their calls and
- * constructions, objects count their property reads). The export list comes from esbuild's metafile of the real entry.
- */
-function shimOf(pkg, real, out, alias) {
-  const meta = join(out, `meta-${pkg.replace(/\W/g, '_')}.json`);
-  run(real, join(out, `list-${pkg.replace(/\W/g, '_')}.mjs`), alias, dirname(real), [`--metafile=${meta}`]);
-  const m = JSON.parse(readFileSync(meta, 'utf8'));
-  const exports = Object.values(m.outputs).find((o) => o.entryPoint)?.exports ?? [];
-  const lines = [
-    `import * as __r from '${slash(real)}';`,
-    'const __g = (globalThis.__uoGuard ??= { on: false, calls: new Map() });',
-    'const __n = (k) => { if (__g.on) __g.calls.set(k, (__g.calls.get(k) ?? 0) + 1); };',
-    'const __w = (k, v) => {',
-    "  if (typeof v === 'function') return new Proxy(v, { apply(t, th, a) { __n(k); return Reflect.apply(t, th, a); }, construct(t, a, nt) { __n(k); return Reflect.construct(t, a, nt); } });",
-    "  if (v && typeof v === 'object') return new Proxy(v, { get(t, p, r) { if (typeof p === 'string') __n(`${k}.${p}`); return Reflect.get(t, p, r); } });",
-    '  return v;',
-    '};',
-  ];
-  for (const name of exports) lines.push(name === 'default' ? `export default __w('${pkg}:default', __r.default);` : `export const ${name} = __w('${pkg}:${name}', __r.${name});`);
-  const file = join(out, `shim-${pkg.replace(/\W/g, '_')}.mjs`);
-  writeFileSync(file, lines.join('\n') + '\n');
-  return file;
-}
-
-/**
  * Bundles the fake DOM (frozen root), the frozen TS element and this repository's element (each with `entryExports`, extra
- * `export … from` lines relative to its `src` directory). `guard`: the Rust bundle's engine packages go through the counting shims.
+ * `export … from` lines relative to its `src` directory), both with an esbuild metafile: `engine` = the TS engine modules in the
+ * Rust bundle (must be none), `tsEngine` = those in the frozen TS bundle (the self-check: it carries them).
  */
-export function bundleElements(out, { entryExports = [], guard = true, alias = () => ({}) } = {}) {
+export function bundleElements(out, { entryExports = [], alias = () => ({}) } = {}) {
   mkdirSync(out, { recursive: true });
   const engine = {
     '@universal-office/sheet-engine': join(core, 'crates/uo-wasm/js/sheet-engine.ts'),
@@ -109,30 +96,30 @@ export function bundleElements(out, { entryExports = [], guard = true, alias = (
   const tsSrc = slash(join(tsRoot, 'sheet/packages/sheet/src'));
   writeFileSync(tsEntry, [`export * from '${tsSrc}/universal-sheet.ts';`, ...entryExports.map((l) => l.replace('@src', tsSrc)), `export { FontResolver } from '${slash(tsRoot)}/shared/fonts/src/index.ts';`].join('\n') + '\n');
   run(join(tsRoot, 'write/test-support/fake-dom.ts'), join(out, 'dom.mjs'), tsAlias, join(tsRoot, 'sheet/packages/sheet'));
-  run(tsEntry, join(out, 'sheet-ts.mjs'), tsAlias, join(tsRoot, 'sheet/packages/sheet'));
-  // the Rust side: this repository's element, the engine packages behind the counting shims
+  const tsCwd = join(tsRoot, 'sheet/packages/sheet');
+  run(tsEntry, join(out, 'sheet-ts.mjs'), tsAlias, tsCwd, [`--metafile=${join(out, 'meta-ts.json')}`]);
+  // the Rust side: this repository's element and its engine glue
   const rsAlias = aliasesOf(root, { ...engine, ...alias(root) });
-  if (guard) {
-    const realAlias = aliasesOf(root, { ...engine, ...alias(root) });
-    for (const [pkg, rel] of Object.entries(ENGINE_PACKAGES)) rsAlias[pkg] = shimOf(pkg, join(root, rel), out, realAlias);
-  }
   const rsEntry = join(out, 'entry-rs.ts');
   const rsSrc = slash(join(root, 'sheet/packages/sheet/src'));
   writeFileSync(rsEntry, [`export * from '${rsSrc}/universal-sheet.ts';`, ...entryExports.map((l) => l.replace('@src', rsSrc)), `export { FontResolver } from '${slash(root)}/shared/fonts/src/index.ts';`].join('\n') + '\n');
-  run(rsEntry, join(out, 'sheet-rs.mjs'), rsAlias, join(root, 'sheet/packages/sheet'));
-  return { dom: join(out, 'dom.mjs'), ts: join(out, 'sheet-ts.mjs'), rs: join(out, 'sheet-rs.mjs') };
+  const rsCwd = join(root, 'sheet/packages/sheet');
+  run(rsEntry, join(out, 'sheet-rs.mjs'), rsAlias, rsCwd, [`--metafile=${join(out, 'meta-rs.json')}`]);
+  return {
+    dom: join(out, 'dom.mjs'), ts: join(out, 'sheet-ts.mjs'), rs: join(out, 'sheet-rs.mjs'),
+    engine: engineModulesOf(join(out, 'meta-rs.json'), root, rsCwd),
+    tsEngine: engineModulesOf(join(out, 'meta-ts.json'), tsRoot, tsCwd),
+  };
 }
 
-/** The guard's counters (`on` while the Rust side runs). */
-export const guard = {
-  get state() { return (globalThis.__uoGuard ??= { on: false, calls: new Map() }); },
-  start() { this.state.calls.clear(); this.state.on = true; },
-  stop() { this.state.on = false; },
-  pause(f) { const was = this.state.on; this.state.on = false; try { return f(); } finally { this.state.on = was; } },
-  async pauseAsync(f) { const was = this.state.on; this.state.on = false; try { return await f(); } finally { this.state.on = was; } },
-  /** `[name, count]` of every engine export used. */
-  report() { return [...this.state.calls.entries()].sort((a, b) => b[1] - a[1]); },
-};
+/** The guard line of a harness: no engine module in the Rust bundle, and the check is live (the frozen TS bundle has them). */
+export function guardLine(b) {
+  const live = b.tsEngine.hits.length > 0;
+  return `guard: ${b.engine.hits.length} TS engine modules in the Rust bundle (${b.engine.inputs} inputs; ${live ? `live: the frozen TS bundle has ${b.tsEngine.hits.length}` : 'NOT live: the frozen TS bundle has none'})${b.engine.hits.length ? `: ${b.engine.hits.slice(0, 12).join(', ')}` : ''}`;
+}
+
+/** The guard holds: none in the Rust bundle, some in the frozen TS bundle. */
+export const guardHolds = (b) => b.engine.hits.length === 0 && b.tsEngine.hits.length > 0;
 
 /** Loads the fake DOM and both elements (the frozen TS one defined first; the second `customElements.define` is skipped). */
 export async function loadElements(b) {

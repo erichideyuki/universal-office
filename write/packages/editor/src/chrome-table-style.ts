@@ -4,7 +4,7 @@
 // alinhamento por condição, com a prévia pintada pelo motor. O w:style sai
 // pelo motor do elemento (o kit: patchTableStyleXml) e entra na folha pelo DocStyles.
 import { openDialog, pickLabels, type UiLang } from '@universal-office/ui';
-import type { BorderSpec, TableCondFormat, TableStyleSide } from '@universal-office/docx-core';
+import type { BorderSpec, TableCondFormat, TableStyleSide } from './write-types.js';
 import { kitOf, type ChromeKit } from './chrome-kit.js';
 import { newTableStyleXml, TABLE_STYLE_CONDS, type TableStyleCond } from './shell-pure.js';
 import type { DialogEnv } from './chrome-dialogs.js';

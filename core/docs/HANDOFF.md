@@ -178,6 +178,16 @@ Wave B (Write, next commit; records in `uo-bindings.md`):
 - Guards: 0 TS-engine uses on the Write Rust paths. Flaky under load (pass alone): `nopanic_w4` 10 s timing,
   `sheet_abi::m1_every_export…` 5-byte lazy table.
 
+Wave C1 (Step 2, next commit): the three products are Rust-only — no `engine` attribute, no TS path, no fallback;
+without WebAssembly a visible error (en/pt/es) + `*-engine-error`; `build:pkg` fails if a TS engine module is
+bundled (`assertNoEngineModules`). Records: `uo-bindings.md` "Write Rust-only", "Slides Rust-only", `uo-xlsx.md`
+"Sheet Rust-only". Write: `universal-write.ts` 23.5k → 4.4k lines, `whenReady()`, formatting policy applied by the
+engine's paste (Left 1 closed; `rust-engine.ts` was wiped by a process restart and rebuilt — minified chunks
+byte-identical to the original build). Sheet: one open in `uo-sheet-editor.wasm` (giant-1m editable 1.9 s, was 4.0),
+`ready` promise, link scheme filter. Slides: journal-based recovery after a trap; the 15 animation frames were a
+`fontsReady()` race (fixed: 7,221/7,221). Harnesses vs the frozen TS at their recorded counts. Gate decisions sheet:
+`core/docs/gate-0.10-decisions.md`. `rust-core.yml` never ran (job-level `runner.temp`): fixed in `0f71b929`.
+
 **Next (not started)**: the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.

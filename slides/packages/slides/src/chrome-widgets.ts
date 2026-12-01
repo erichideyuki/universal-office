@@ -9,7 +9,7 @@ import { FontResolver } from '@universal-office/fonts';
 import { ICON_SIZE, SHAPE_ICONS } from './chrome-shape-icons.js';
 import type { UniversalSlidesElement } from './universal-slides.js';
 import type { SlidesApp } from './chrome-app.js';
-import { INSERTABLE_SHAPES, TRANSITION_TYPES } from './deck-edit.js';
+import { INSERTABLE_SHAPES, TRANSITION_TYPES } from './edit-types.js';
 import { L, SHAPE_LABELS, TRANSITION_LABELS, ZOOMS, defaultDir, ic, type ChromeCtl } from './chrome-commands.js';
 
 export interface WidgetEnv { el: UniversalSlidesElement; app: SlidesApp; ctl: ChromeCtl; root: ShadowRoot }

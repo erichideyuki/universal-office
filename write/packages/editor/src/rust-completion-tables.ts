@@ -7,7 +7,7 @@
 import { pickLabels, uiLang, uiLocale } from '@universal-office/ui';
 import type { StoryHop } from '@universal-office/write-session';
 import { blankXlsx, editSpreadsheet, sheetAvailable } from './ole-sheet.js';
-import { applyNoScroll, ask, command, cstate, edit, locked, pagePoint, pxTw, sb, session, sync, through, type CState, type TableDrag } from './rust-completion-core.js';
+import { applyNoScroll, ask, command, cstate, edit, locked, pagePoint, pxTw,  session, sync, through, type CState, type TableDrag } from './rust-completion-core.js';
 import { storyCtx, outerCtx } from './rust-objects-core.js';
 import type { RustEditor } from './rust-engine.js';
 
@@ -448,8 +448,6 @@ export function tablesHandlers(ed: RustEditor): Handlers {
   const c = cstate(ed);
   return {
     // the tool is the shell's state (the TS body: cursor, `uw-tabletool`, chromeSync); its gestures are this module's
-    setTableTool: ((t: Tool) => through(c, 'setTableTool', [t])) as never,
-    quickTables: () => through(c, 'quickTables', []),
     insertQuickTable: (async (id: string) => {
       if (locked(c)) return false;
       const ctx = storyCtx(c.o);
@@ -458,7 +456,6 @@ export function tablesHandlers(ed: RustEditor): Handlers {
       if (!q) return false;
       return edit(c, { t: 'filledTable', rows: q.rows, style: q.style, firstColumnOff: id === 'double' || id === 'calendar', merges: q.merge, centerBody: id === 'calendar' }, 'insertQuickTable');
     }) as never,
-    canEmbedSpreadsheet: () => through(c, 'canEmbedSpreadsheet', []),
     insertSpreadsheet: (async () => {
       const el = elOf(c);
       if (locked(c)) return false;

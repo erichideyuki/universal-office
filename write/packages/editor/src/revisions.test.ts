@@ -1,7 +1,10 @@
 // Textos dos balões de formatação = Revision.FormatDescription do Word 365 pt-BR
 // (write/tools/revisions-oracle/format-descriptions.ps1, medido em 2026-10-21).
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_RUN_PROPS, type ParaProps, type RevisionSpan, type RunProps } from '@universal-office/docx-core';
+import type { ParaProps, RunProps } from './write-types.js';
+import type { RevisionSpan } from './revisions.js';
+/** docx-core's DEFAULT_RUN_PROPS (gone with the TS engine) */
+const DEFAULT_RUN_PROPS: RunProps = { bold: false, italic: false, underline: false, strike: false, allCaps: false, smallCaps: false };
 import { formatDescription } from './revisions.js';
 
 const run = (now: Partial<RunProps>, old: Partial<RunProps> = {}): RevisionSpan =>

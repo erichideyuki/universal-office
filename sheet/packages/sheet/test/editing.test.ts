@@ -3,11 +3,18 @@
 // formatar (fonte, preenchimento, bordas, alinhamento, formato de número),
 // mesclar, congelar, linhas de grade, tamanhos, ocultar, localizar/substituir,
 // AutoSoma, estatísticas e abas — e que tudo isso VAI para o .xlsx gravado.
-// Elemento de verdade sobre o DOM falso (sem layout: as medidas são zero).
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+// Elemento de verdade sobre o DOM falso (sem layout: as medidas são zero), com o
+// motor Rust (`uo-sheet-editor.wasm`: UO_SHEET_EDITOR_WASM, senão core/target/pkg-wasm/;
+// sem ele os testes são pulados).
+import { afterAll, beforeAll, beforeEach, describe as suite, expect, it, vi } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { unzipSync, strFromU8 } from 'fflate';
 import { installFakeDom, type FakeDom, type FakeNode } from '../../../../write/test-support/fake-dom.js';
 import type { UniversalSheetElement as Sheet } from '../src/universal-sheet.js';
+
+const WASM = process.env.UO_SHEET_EDITOR_WASM ?? fileURLToPath(new URL('../../../../core/target/pkg-wasm/uo-sheet-editor.wasm', import.meta.url));
+const describe = existsSync(WASM) ? suite : suite.skip;
 
 let dom: FakeDom;
 let Ctor: typeof Sheet;
@@ -17,21 +24,56 @@ beforeAll(async () => {
   dom = installFakeDom();
   dom.customElements.define('u-ripple', class extends (globalThis as unknown as { HTMLElement: typeof HTMLElement }).HTMLElement {});
   Ctor = (await import('../src/universal-sheet.js')).UniversalSheetElement;
+  if (existsSync(WASM)) Ctor.configureEngine({ wasm: new Uint8Array(readFileSync(WASM)) });
 }, 60_000);
 afterAll(() => { vi.unstubAllGlobals(); });
 
-beforeEach(() => {
+beforeEach(async () => {
   (el as unknown as FakeNode | undefined)?.remove();
   el = new Ctor();
   el.setAttribute('formula-locale', 'en-US');
   dom.document.body.appendChild(el as unknown as FakeNode);
-  el.newWorkbook();
+  if (existsSync(WASM)) await el.newWorkbook();
 });
 
 const put = (ref: string, text: string): void => { el.selectRange(ref); expect(el.setActiveCellText(text).ok).toBe(true); };
 const edit = (ref: string): string => { el.selectRange(ref); return el.activeCellEditText; };
 const part = (bytes: Uint8Array, path: string): string => strFromU8(unzipSync(bytes)[path]!);
-const reopen = (): void => { const b = el.saveXlsx(); el.loadXlsx(b); };
+const reopen = async (): Promise<void> => { const b = el.saveXlsx(); await el.loadXlsx(b); };
+
+describe('antes de abrir (ready)', () => {
+  it('sem pasta: leituras vazias, edições lançam, ready resolve com a pasta aberta', async () => {
+    const fresh = new Ctor();
+    dom.document.body.appendChild(fresh as unknown as FakeNode);
+    expect(fresh.getSheetNames()).toEqual([]);
+    expect(fresh.isDirty()).toBe(false);
+    expect(fresh.canUndo()).toBe(false);
+    expect(() => fresh.setActiveCellText('1')).toThrow(/no workbook is open/);
+    expect(() => fresh.saveXlsx()).toThrow(/no workbook is open/);
+    const opening = fresh.loadXlsx(el.saveXlsx());
+    expect(fresh.getSheetNames()).toEqual([]);
+    await fresh.ready;
+    await opening;
+    expect(fresh.getSheetNames()).toEqual(['Sheet1']);
+    (fresh as unknown as FakeNode).remove();
+  });
+  it('um arquivo que não abre: a promessa rejeita, `error`, `us-error` e o aviso visível', async () => {
+    const bad = new Ctor();
+    dom.document.body.appendChild(bad as unknown as FakeNode);
+    const seen: unknown[] = [];
+    bad.addEventListener('us-error', (e) => seen.push((e as CustomEvent).detail));
+    await expect(bad.loadXlsx(new Uint8Array([1, 2, 3, 4]))).rejects.toThrow();
+    expect(bad.error?.code).toBe('open');
+    expect(seen).toMatchObject([{ code: 'open' }]);
+    expect(bad.getSheetNames()).toEqual([]);
+    (bad as unknown as FakeNode).remove();
+  });
+  it('formatNumeric responde pelo módulo da página (pt-BR)', async () => {
+    const { formatNumeric } = await import('../src/index.js');
+    expect(formatNumeric(1234.5, '#,##0.00')).toBe('1.234,50');
+    expect(formatNumeric(0.25, '0%')).toBe('25%');
+  });
+});
 
 describe('seleção de intervalo', () => {
   it('selectRange com intervalo, colunas e linhas inteiras', () => {
@@ -52,7 +94,7 @@ describe('seleção de intervalo', () => {
 });
 
 describe('desfazer/refazer', () => {
-  it('digitação, formatação e tamanho de coluna voltam e refazem', () => {
+  it('digitação, formatação e tamanho de coluna voltam e refazem', async () => {
     put('A1', '10');
     put('A1', '20');
     el.selectRange('A1');
@@ -69,7 +111,7 @@ describe('desfazer/refazer', () => {
     el.redo();
     expect(edit('A1')).toBe('20');
     expect(el.canUndo()).toBe(true);
-    el.loadXlsx(el.saveXlsx());
+    await el.loadXlsx(el.saveXlsx());
     expect(el.canUndo()).toBe(false);
   });
 });
@@ -131,7 +173,7 @@ describe('copiar, colar, preencher, limpar', () => {
 });
 
 describe('formatação gravada no .xlsx', () => {
-  it('fonte, preenchimento, alinhamento, quebra e formato de número', () => {
+  it('fonte, preenchimento, alinhamento, quebra e formato de número', async () => {
     put('A1', '0.5');
     el.selectRange('A1:B2');
     el.setFormat({ font: { bold: true, color: '#C00000', size: 14 }, fill: '#FFFF00', align: { horizontal: 'center', wrapText: true } });
@@ -146,7 +188,7 @@ describe('formatação gravada no .xlsx', () => {
     expect(styles).toContain('<patternFill patternType="solid"><fgColor rgb="FFFFFF00"/>');
     expect(styles).toContain('<alignment horizontal="center" wrapText="1"/>');
     expect(styles).toContain('formatCode="0.0%"');
-    reopen();
+    await reopen();
     el.selectRange('B2');
     expect(el.getCellFormat()).toMatchObject({ bold: true, fill: '#FFFF00', horizontal: 'center' });
     el.selectRange('A1');
@@ -188,7 +230,7 @@ describe('mesclar, congelar, grade, tamanhos e ocultar', () => {
     el.unmerge();
     expect(part(el.saveXlsx(), 'xl/worksheets/sheet1.xml')).not.toContain('mergeCells');
   });
-  it('congelar painéis e linhas de grade vão para o <sheetView>', () => {
+  it('congelar painéis e linhas de grade vão para o <sheetView>', async () => {
     el.selectRange('B3');
     el.freezePanes();
     expect(el.frozenPanes).toEqual({ cols: 1, rows: 2 });
@@ -196,7 +238,7 @@ describe('mesclar, congelar, grade, tamanhos e ocultar', () => {
     const xml = part(el.saveXlsx(), 'xl/worksheets/sheet1.xml');
     expect(xml).toContain('showGridLines="0"');
     expect(xml).toContain('<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>');
-    reopen();
+    await reopen();
     expect(el.frozenPanes).toEqual({ cols: 1, rows: 2 });
     expect(el.showGridlines).toBe(false);
     el.freezePanes(0, 0);

@@ -1,5 +1,4 @@
-import type { CustomInline, DocumentLink } from '@universal-office/docx-core';
-import type { InlineRenderer } from '@universal-office/docx-layout';
+import type { CustomInline, DocumentLink, InlineRenderer } from '../../editor/src/write-types.js';
 
 /** O que um plugin enxerga do viewer. */
 export interface UniversalDocumentViewerPluginHost extends HTMLElement {

@@ -3,8 +3,8 @@ export type {
   UniversalDocumentViewerPlugin, UniversalDocumentViewerPluginContext, UniversalDocumentViewerPluginHost,
   ViewerInlineClickDetail, ViewerLinkClickDetail,
 } from './plugins.js';
-export type { InlineDrawContext, InlineMeasureContext, InlineRenderer } from '@universal-office/docx-layout';
-export type { CustomInline, DocumentLink } from '@universal-office/docx-core';
+export type { InlineDrawContext, InlineMeasureContext, InlineRenderer, CustomInline, DocumentLink } from '../../editor/src/write-types.js';
+export { EngineStartError, type EngineFailureReason } from './engine-error.js';
 export { CONTROL_ITEMS, type ControlItem, type ZoomSpec } from './controls.js';
 export { VIEW_MODES, type ViewMode } from './views.js';
 // resolvedor de fontes único dos apps: o host configura base/fontes do SO nele

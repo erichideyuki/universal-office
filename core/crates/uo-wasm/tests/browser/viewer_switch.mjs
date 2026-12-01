@@ -1,5 +1,5 @@
 // The TS/Rust switch of <universal-document-viewer> in a real Chromium (headless): the FROZEN TS viewer against this repository's
-// `engine="rust"` on the committed fixture documents (record core/docs/modules/uo-bindings.md "The TS/Rust switch of the viewer"
+// element (Rust only since W4/Step 2, record "Write Rust-only (as built)": no `engine` attribute) on the committed fixture documents (record core/docs/modules/uo-bindings.md "The TS/Rust switch of the viewer"
 // and "Write viewer and .doc without the TS engine (as built)"), and the memory of opening and closing documents with `engine="rust"`.
 //
 //   [UO_TS_ROOT=<frozen checkout, default clickcompliance-docx>] [UO_CHROMIUM=<chrome-headless-shell.exe>]
@@ -14,10 +14,10 @@
 // installed on both elements. Besides the fixtures, the parity phase runs the EXTRA documents, reported apart so the fixture counts
 // stay comparable: the 11 committed `.doc` (the frozen TS `convertDocToDocx` against `uo-doc.wasm`, the Rust D4) and a generated
 // plugin document (links, a bookmark, a plugin inline: the renderer's draw contexts, `measureText`, the pixels it paints and the
-// `udv-inline-click`/`udv-link-click` details are compared too). `--mode guard` (not part of `all`): this repository's bundle
-// reaches docx-core, docx-layout, compare, charts and drawingml only through COUNTING SHIMS (support/write-guard.mjs); every
-// public path of the element runs on `engine="rust"` (fixtures, `.doc`, the queries, the plugin inline, the PDF) and must use 0
-// engine exports; the self-check is the same element without the attribute, which must use some.
+// `udv-inline-click`/`udv-link-click` details are compared too). Every run checks that this repository's page bundle holds no TS
+// engine module (support/write-guard.mjs `engineModulesOf`). `--mode guard` (not part of `all`): the bundle reaches the engine
+// packages only through COUNTING SHIMS; every public path of the element runs (fixtures, `.doc`, the queries, the plugin inline,
+// the PDF) and must use 0 engine exports; the self-check is the bundle check over the frozen docx-core, which must see its modules.
 //
 // The page is the real thing: the viewer's `src/index.ts` and the Rust engine's JS bundled by the frozen esbuild with the settings
 // of tools/build-pkg.mjs (`splitting`, `chunks/[name]-[hash]`, the same alias table, `@universal-office/write-engine`), served by a
@@ -43,7 +43,7 @@ import { join, dirname, resolve, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fixtureDocs, relDoc, NOW } from '../support/paint-common.mjs';
 import { FROZEN_ROOT, buildFrozenViewer } from './support/viewer-frozen.mjs';
-import { guardAliases } from './support/write-guard.mjs';
+import { guardAliases, engineModulesOf } from './support/write-guard.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const core = resolve(here, '../../../..');
@@ -145,6 +145,10 @@ console.log(`bundle: entry static closure ${staticSet.size} output(s) ${kb([...s
 let failures = 0;
 const fail = (m) => { failures++; console.log(`FAIL ${m}`); };
 if (leaked.length) fail(`the entry's static closure holds the engine's code: ${leaked.map((f) => relative(f)).join(', ')}`);
+// W4/Step 2: no TS engine module in this repository's page bundle
+const engineModules = engineModulesOf(built.metafile, repo, repo);
+console.log(`bundle: ${engineModules.length} TS engine module(s) in this repository's page bundle${engineModules.length ? `: ${engineModules.slice(0, 8).join(', ')}` : ''}`);
+if (engineModules.length) fail(`the page bundle holds TS engine modules: ${engineModules.join(', ')}`);
 function relative(f) { return f.replace(fwd(repo) + '/', ''); }
 
 // ── the server ──────────────────────────────────────────────────────────────────────────────────
@@ -297,13 +301,12 @@ const driverFn = () => {
       },
     })),
   });
-  /** 'ts': the FROZEN viewer (serve mode: this repository's on engine="ts"); 'repo': this repository's without the attribute
-   *  (phase 0, the guard's self-check); 'rust': this repository's on engine="rust" */
+  /** 'ts': the FROZEN viewer (serve mode has no frozen bundle: this repository's, so the comparison is Rust against Rust there);
+   *  'rust' and 'repo': this repository's element (Rust only) */
   const make = (engine) => {
     const frozen = engine === 'ts' && !!window.__f;
     if (frozen && !customElements.get('universal-document-viewer-ts')) throw new Error('the frozen viewer is not defined');
     const el = document.createElement(frozen ? 'universal-document-viewer-ts' : 'universal-document-viewer');
-    if (engine !== 'repo') el.setAttribute('engine', engine === 'rust' ? 'rust' : 'ts');
     if (typeof el.use === 'function') el.use(plugin(engine));
     el.setAttribute('fonts', '/fonts');
     el.setAttribute('zoom', '100%');
@@ -668,12 +671,7 @@ const driverFn = () => {
         } catch (e) { errors.push(`${n}: ${String(e?.stack ?? e).slice(0, 300)}`); } finally { el.remove(); }
       }
       const used = read();
-      // self-check: the same element without the attribute (the TS path) must reach the shims
-      start();
-      const T = make('repo');
-      try { await T.loadDocx(await fetchDoc(names[0])); await settle(T); T.getLinks(); await render(T, 0, 1 / 15); } finally { T.remove(); }
-      const self = read().reduce((n, [, c]) => n + c, 0);
-      return { used, errors, self, pages, docs };
+      return { used, errors, pages, docs };
     },
     async soak(names, count) {
       const engine = await engineModuleFn();
@@ -811,9 +809,10 @@ const sumBy = (rows, f) => rows.reduce((n, r) => n + (f(r) ?? 0), 0);
 if (MODE === 'phase0' || MODE === 'parity' || MODE === 'all') {
   const rows = await api.evaluate((a, ns) => a.phase0(ns), names.slice(0, 3));
   const wasmReq = [...requests, ...pageRequests].filter((u) => /\.wasm($|\?)/.test(u) || /rust-engine/.test(u) || /\/stats\.js/.test(u));
-  console.log(`phase 0: ${rows.length} documents with engine="ts" (${rows.map((r) => `${r.pages}p ${r.ms.toFixed(0)} ms`).join(', ')}); requests ${requests.length}, for the wasm / the engine chunk: ${wasmReq.length}`);
-  if (wasmReq.length) fail(`a viewer without engine="rust" requested ${wasmReq.join(', ')}`);
-  if (rows.some((r) => r.engine !== 'ts')) fail('phase 0: a layout is not the TS one');
+  console.log(`phase 0: ${rows.length} documents (${rows.map((r) => `${r.pages}p ${r.ms.toFixed(0)} ms`).join(', ')}); requests ${requests.length}, for the wasm / the engine chunk: ${wasmReq.length}`);
+  // W4/Step 2: the element (no attribute) lays out on the engine and loads its chunk and module itself
+  if (!wasmReq.some((u) => /\.wasm($|\?)/.test(u))) fail('phase 0: the element did not load its engine module');
+  if (rows.some((r) => r.engine !== 'rust')) fail('phase 0: a layout is not the engine\'s');
 }
 
 // ── parity ──────────────────────────────────────────────────────────────────────────────────────
@@ -1218,9 +1217,12 @@ if (MODE === 'guard') {
   const r = await api.evaluate((a, ns) => a.guard(ns), pick);
   for (const [k, n, stack] of r.used.slice(0, 8)) console.log(`  used ${k} x${n}\n    ${stack.replace(/\n/g, '\n    ')}`);
   for (const e of r.errors.slice(0, 5)) console.log(`  error ${e}`);
-  console.log(`guard: ${r.docs} documents (${pick.filter((n) => /\.doc$/.test(n)).length} .doc, the plugin document) on engine="rust", ${r.pages} pages painted; engine exports used by the Rust path: ${r.used.length} (${r.used.reduce((n, [, c]) => n + c, 0)} uses); errors ${r.errors.length}; self-check: the element without the attribute used ${r.self} engine exports; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-  if (r.used.length) fail(`guard: the Rust path used ${r.used.length} engine exports`);
-  if (!r.self) fail('guard: the shims saw nothing of a TS element (the counters do not work)');
+  // the self-check of the bundle check: it sees the modules of the frozen docx-core
+  const selfMeta = await esbuild.build({ entryPoints: [join(root, 'write/packages/docx-core/src/index.ts')], bundle: true, format: 'esm', platform: 'browser', write: false, metafile: true, outdir: join(outDir, 'self'), absWorkingDir: root, nodePaths: [join(root, 'write/node_modules')], logLevel: 'silent' });
+  const self = engineModulesOf(selfMeta.metafile, root, root).length;
+  console.log(`guard: ${r.docs} documents (${pick.filter((n) => /\.doc$/.test(n)).length} .doc, the plugin document), ${r.pages} pages painted; engine exports used: ${r.used.length} (${r.used.reduce((n, [, c]) => n + c, 0)} uses); TS engine modules in the bundle: ${engineModules.length}; errors ${r.errors.length}; self-check: the bundle check sees ${self} modules of the frozen docx-core; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  if (r.used.length) fail(`guard: the element used ${r.used.length} engine exports`);
+  if (self < 5) fail('guard: the bundle check saw nothing of the frozen docx-core (the check does not work)');
   if (r.errors.length) fail(`guard: ${r.errors.length} errors`);
 }
 

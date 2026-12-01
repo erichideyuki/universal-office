@@ -5,7 +5,7 @@
 // API não existe fica oculto (supports).
 import type { UiLang } from '@universal-office/ui';
 import { symbol, colorGrid, themePaletteColors, STANDARD_COLORS, tileGrid, promptDialog, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type MenuEntry, type MenuItem } from '@universal-office/ui';
-import type { DmlColor, PicWrapKind } from '@universal-office/docx-core';
+import type { DmlColor, PicWrapKind } from './write-types.js';
 import { kitOf } from './chrome-kit.js';
 import type { UniversalWriteElement, ShapeState } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';

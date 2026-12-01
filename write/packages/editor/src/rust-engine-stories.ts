@@ -12,7 +12,7 @@ import {
   tsTableState, type HfKindName, type StState,
 } from './rust-stories.js';
 import { enterHf, exitHf, exitTextbox, goToNoteRef, insertNote, mapEvents, openNote } from './rust-stories-input.js';
-import { completionHfThumb, completionTableStyleThumb, completionTableStyles, completionTableTool } from './rust-engine-completion.js'; // wave 7 (A2)
+import { completionHfThumb, completionTableStyleThumb, completionTableStyles } from './rust-engine-completion.js'; // wave 7 (A2)
 
 type NoteKind = 'footnote' | 'endnote';
 type Width = { w: number; type: string } | null | undefined;
@@ -212,11 +212,6 @@ export function storiesHandlers(ed: RustEditor): Record<string, (...args: never[
     editingTableCell: () => ctxOf(st)?.ctx.kind === 'cell',
     getTableState: () => tsTableState(tableStateOf(st)),
     // shell-through (estado da casca; ED-105): a caneta das bordas, a ferramenta, as linhas de grade, a galeria
-    getBorderPen: () => shellThrough(st, 'getBorderPen', []),
-    setBorderPen: (p: unknown) => shellThrough(st, 'setBorderPen', [p]),
-    getTableTool: () => completionTableTool(st.ed), // wave 7 (A2): the shell's tool (its gestures: rust-completion-tables.ts)
-    tableGridlinesShown: () => shellThrough(st, 'tableGridlinesShown', []),
-    showTableGridlines: (on: boolean) => shellThrough(st, 'showTableGridlines', [on]),
     tableStyleListNow: () => completionTableStyles(st.ed), // wave 7 (A2): the session's gallery (ED-105 for the list closed)
     // wave 7 (A2): the session's mini-document (the document's styles and theme; uo_shell_preview)
     renderTableStyleThumb: (canvas: HTMLCanvasElement, name: string, look?: unknown) => completionTableStyleThumb(st.ed, canvas, name, look),
@@ -276,7 +271,6 @@ export function storiesHandlers(ed: RustEditor): Record<string, (...args: never[
       if (f.start !== undefined) patch['start'] = f.start === null ? {} : { value: f.start };
       hfOp(st, { t: 'setPageNumberFormat', f: patch, at: c.at }, 'setPageNumberFormat');
     },
-    headerFooterTemplates: (gallery: HfGallery) => shellThrough(st, 'headerFooterTemplates', [gallery]),
     insertHeaderFooterTemplate: (gallery: HfGallery, id: string) => {
       const c = ctxOf(st);
       if (!c || c.locked) return;

@@ -9,8 +9,10 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { blankDocxPackage, type CustomInline, type DocumentLink } from '@universal-office/docx-core';
-import type { RunBox } from '@universal-office/docx-layout';
+import { type CustomInline, type DocumentLink } from '../../editor/src/write-types.js';
+import { blankPackage as blankDocxPackage } from '../../../test-support/docx-fixture.js';
+/** a box of a link or plugin inline on a page (twips; docx-layout's RunBox, gone with the TS engine) */
+type RunBox<T> = { page: number; x: number; y: number; w: number; h: number; value: T };
 import { installFakeDom, mouseEvent, type FakeDom, type FakeElement, type FakeNode } from '../../../test-support/fake-dom.js';
 import type { UniversalDocumentViewerElement as Viewer } from '../src/universal-document-viewer.js';
 import type { UniversalDocumentViewerPlugin, ViewerInlineClickDetail, ViewerLinkClickDetail } from '../src/plugins.js';
@@ -19,9 +21,12 @@ const ROOT = join(__dirname, '..', '..', '..', '..');
 const FONT_DIRS = [join(ROOT, 'write', 'packages', 'editor', 'demo', 'fonts'), join(ROOT, 'shared', 'fonts', 'files')];
 const FONTS_BASE = 'http://fonts.test';
 
-/** fetch falso: as fontes abertas do repositório em http://fonts.test/<arquivo>; o resto, 404. */
+/** the fetch of the test setup (the engine modules for the components' file: URLs, write/test-support/write-engine-setup.ts) */
+const setupFetch = globalThis.fetch;
+/** fetch falso: as fontes abertas do repositório em http://fonts.test/<arquivo>; o motor pelo fetch do setup; o resto, 404. */
 const fakeFetch = async (input: string | URL): Promise<Response> => {
   const url = String(input);
+  if (url.startsWith('file:') && /\.wasm$/.test(url)) return setupFetch(input);
   if (url.startsWith(`${FONTS_BASE}/`)) {
     const file = url.slice(FONTS_BASE.length + 1);
     for (const dir of FONT_DIRS) {

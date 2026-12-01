@@ -15,7 +15,6 @@ const R = (process.env.UO_TS_ROOT ?? 'D:/Projects/OfficeNext/.claude/worktrees/t
 const out = join(process.env.CARGO_TARGET_DIR ?? join(W, 'core/target'), 'es').replace(/\\/g, '/');
 mkdirSync(out, { recursive: true });
 const NM = `${R}/write/node_modules`;
-const PDFJS = (process.env.UO_PDFJS ?? 'D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx/converter/node_modules/pdfjs-dist').replace(/\\/g, '/');
 
 function config(pkg) {
   const dir = `${W}/slides/packages/${pkg}`;
@@ -27,18 +26,10 @@ function config(pkg) {
       baseUrl: dir,
       typeRoots: [`${NM}/@types`],
       paths: {
-        '@universal-office/slides-core': ['../slides-core/src/index.ts'],
+        // no engine package (slides-core, charts, drawingml, the converter): since the Rust-only step an import of one fails tsc
         '@universal-office/slides-viewer': ['../viewer/src/index.ts'],
         '@universal-office/fonts': ['../../../shared/fonts/src/index.ts'],
         '@universal-office/ui': ['../../../shared/ui/src/index.ts'],
-        '@universal-office/drawingml': ['../../../shared/drawingml/src/index.ts'],
-        '@universal-office/charts': ['../../../shared/charts/src/index.ts'],
-        '@universal-office/converter': ['../../../converter/packages/converter/src/index.ts'],
-        '@universal-office/docs-processing': ['../../../converter/packages/docs-processing/src/index.ts'],
-        '@universal-office/sheets-processing': ['../../../converter/packages/sheets-processing/src/index.ts'],
-        '@universal-office/slides-processing': ['../../../converter/packages/slides-processing/src/index.ts'],
-        // the converter's PDF reader (types only): the newer frozen root has it
-        'pdfjs-dist/*': [`${PDFJS}/*`],
         fflate: [`${NM}/fflate`],
         '@universal-material/web': [`${NM}/@universal-material/web`],
         '@universal-material/web/*': [`${NM}/@universal-material/web/*`],

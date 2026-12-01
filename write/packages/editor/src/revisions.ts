@@ -16,7 +16,7 @@ interface ParaProps {
   indentFirstLineTwips?: number; indentRightTwips?: number; spaceBeforeTwips?: number; spaceAfterTwips?: number; lineTwentieths?: number;
   shadingHex?: string; borders?: unknown; boxBorder?: boolean; pageBreakBefore?: boolean;
 }
-interface RevisionSpan { kind: RevisionKind; old?: unknown; now?: unknown }
+export interface RevisionSpan { kind: RevisionKind; old?: unknown; now?: unknown }
 
 /** Exibir para Revisão: Marcação Simples, Todas as Marcações, Sem Marcação, Original. */
 export type MarkupMode = 'simple' | 'all' | 'none' | 'original';

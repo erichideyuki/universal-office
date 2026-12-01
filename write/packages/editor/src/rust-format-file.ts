@@ -149,8 +149,6 @@ export function fileHandlers(c: FormatCtx, prev: Record<string, unknown>): Handl
     exportMarkdown: ((title?: string, opts?: { images?: 'data' | 'omit' }) => exportText(true, title, opts)) as never,
     exportXps: exportXps as never,
     // ── imprimir: o código TS do elemento (setView, pageImageForPrint sobre a pintura roteada com printRender) ──
-    print: ((...a: unknown[]) => c.ts('print', a)) as never,
-    printPages: ((...a: unknown[]) => c.ts('printPages', a)) as never,
     /**
      * every image of the layout decoded (the TS awaits the decode promises before printing, 22924): each image asked once
      * (starts its decode), then the wait lasts while one is still LOADING — a failed decode (an undecodable picture) is

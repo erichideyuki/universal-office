@@ -4,7 +4,7 @@
 // menus têm os itens e os comandos rodam a API do elemento; `hidden-commands`
 // e as contribuições dos plugins valem; tirar os atributos desmonta tudo.
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { installFakeDom, type FakeDom, type FakeNode } from '../../../../write/test-support/fake-dom.js';
 import { installColorSchemeEnv, type ColorSchemeEnv } from '../../../../write/test-support/color-scheme-env.js';
@@ -13,17 +13,24 @@ import type { UniversalSlidesElement as Slides } from './universal-slides.js';
 const SAMPLES = join(__dirname, '../../../samples');
 const showcase = (): Uint8Array => new Uint8Array(readFileSync(join(SAMPLES, 'showcase_animado.pptx')));
 
+/**
+ * The engine: the editor module `uo-slides-editor.wasm` (the `slides,slides-edit` build) from UO_SLIDES_EDITOR_WASM or the package
+ * build's place (core/target/pkg-wasm). The element has no other engine (Rust-only, wave C1): without the module these suites skip.
+ */
+const EDITOR_WASM = process.env['UO_SLIDES_EDITOR_WASM'] ?? join(__dirname, '../../../../core/target/pkg-wasm/uo-slides-editor.wasm');
+const HAVE_ENGINE = existsSync(EDITOR_WASM);
+if (!HAVE_ENGINE) console.warn(`chrome.test: ${EDITOR_WASM} not found (UO_SLIDES_EDITOR_WASM): the suites that need the engine are skipped`);
+
 let dom: FakeDom;
 let env: ColorSchemeEnv;
 let Ctor: typeof Slides;
-let blankDeck: () => Uint8Array;
 let el: Slides;
 
 beforeAll(async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
   dom = installFakeDom();
   Ctor = (await import('./universal-slides.js')).UniversalSlidesElement;
-  blankDeck = (await import('./blank-deck.js')).blankDeck;
+  if (HAVE_ENGINE) Ctor.configureEngine({ wasm: new Uint8Array(readFileSync(EDITOR_WASM)) });
   await import('./chrome.js');
 }, 60_000);
 afterAll(() => {
@@ -32,14 +39,18 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-beforeEach(() => {
+beforeEach(async (ctx) => {
+  if (!HAVE_ENGINE) { ctx.skip(); return; }
   env = installColorSchemeEnv();
   el = new Ctor();
   el.setAttribute('lang', 'pt');
   dom.document.body.appendChild(el as unknown as FakeNode);
   el.openPresentation(showcase(), { name: 'Relatório.pptx' });
+  // the first open of the page waits for the module; later ones are synchronous
+  await el.rustReady();
 });
 afterEach(() => {
+  if (!HAVE_ENGINE) return;
   (el as unknown as FakeNode).remove();
   vi.clearAllTimers();
 });
@@ -198,6 +209,7 @@ describe('barra compacta (topbar)', () => {
     const bytes = await el.savePptx();
     const again = new Ctor();
     again.loadPptx(bytes);
+    await again.rustReady();
     again.selectSlide(hit.slide);
     again.selectShape(hit.shape);
     expect(again.getTextFormat()).toMatchObject({ bold: !before, align: 'ctr', size: 36 });
@@ -261,6 +273,7 @@ describe('barra compacta (topbar)', () => {
     const reopened = new Ctor();
     dom.document.body.appendChild(reopened as unknown as FakeNode);
     reopened.openPresentation(saved!, { name: 'Relatório.pptx' });
+    await reopened.rustReady();
     await settle();
     expect(reopened.getSlideNotes(0)).toBe('Digitada e salva na hora');
     (reopened as unknown as FakeNode).remove();
@@ -394,7 +407,6 @@ describe('desmontar e só a barra de status', () => {
     expect(el.getSlideCount()).toBe(1);
     expect(q<HTMLInputElement>('.uo-title')!.value).toBe('Apresentação sem título');
     expect(el.getLayouts()).toHaveLength(6);
-    void blankDeck;
   });
 });
 
