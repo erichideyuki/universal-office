@@ -15,20 +15,23 @@
 import { bindSlides, bindSlidesPpt, pptReserveBytes, SlidesError } from './slides.mjs';
 import type {
   MeasureRequest, SlidesBinding, SlidesDeck, SlidesShow, SlidesTimeline, SlidesView, ShowAction, ShowFrame,
-  OutlineShape, LinkBoxWire, SlideAssets, MediaStates, EmbeddedFontWire, ShowSettingsWire,
+  OutlineShape, LinkBoxWire, SlideAssets, MediaStates, EmbeddedFontWire, ShowSettingsWire, LinkTargetWire, LinkMarksWire,
 } from './slides.mjs';
 import { decodeSlidesList, newTables } from './gen/slides.ts';
 import type { SlidesList, Tables } from './gen/slides.ts';
 import { decodeSlotFrame, newTables as newSlotTables } from './gen/slots.ts';
 import type { Tables as SlotTables } from './gen/slots.ts';
-import { SlidesPainter } from './paint-slides.ts';
-import type { PaintImage, SlidesEnv, SlotReplacement } from './paint-slides.ts';
+import { SlidesPainter, hitLinkArea } from './paint-slides.ts';
+import type { LinkArea, PaintImage, SlidesEnv, SlotReplacement } from './paint-slides.ts';
 import { imgH, imgW } from './slides-effects.ts';
 import { patternRowsOf, wasmLight } from './slides-light.ts';
 
 export { SlidesError };
 export type { MeasureRequest, ShowAction, ShowFrame };
-export type { OutlineShape, LinkBoxWire, SlideAssets, MediaStates, EmbeddedFontWire, ShowSettingsWire };
+export type { OutlineShape, LinkBoxWire, SlideAssets, MediaStates, EmbeddedFontWire, ShowSettingsWire, LinkTargetWire };
+/** A clickable area of a painted frame (0.9.4 `SlideLinkArea`): a linked run piece, or (target null) a box covering links. */
+export type SlideLinkArea = LinkArea<LinkTargetWire>;
+export { hitLinkArea };
 export type { PaintImage };
 // P5: the slide-show transitions of the Rust path (moved shell code, no slides-core module in the viewer's Rust path)
 export { paintTransition } from './slides-transition.ts';
@@ -232,6 +235,8 @@ export interface SlidePaintOptions {
   skipCharts?: boolean;
   /** the shape (an index of the slide's shapes) whose text the editor's inline overlay covers: left out of the list */
   suppressText?: number;
+  /** collects the clickable areas of what is painted (0.9.4 `linkAreas`; test the click with `hitLinkArea`) */
+  linkAreas?: SlideLinkArea[];
 }
 
 /** B4b: options of a playback frame (`paintStage`). */
@@ -242,6 +247,8 @@ export interface StagePaintOptions {
   clock?: { latencyMs?: number; scale?: number };
   /** the current video/GIF frame of shape `i` (the viewer's media player), or null for the poster */
   mediaFrame?(shape: number): { image: PaintImage; alpha: number } | null | undefined;
+  /** collects the clickable areas of what is painted (the slide at rest in the show) */
+  linkAreas?: SlideLinkArea[];
 }
 
 /** The result of a paint. */
@@ -320,6 +327,8 @@ export class SlidesDocument {
   #capsDone = false;
   /** B4b: the decoded lists of the two stages of the view (the slide on stage, the transition origin) and the frame stream */
   #stage: [SlidesList | null, SlidesList | null] = [null, null];
+  /** the link marks of each stage's list (undefined = not read yet for the current list) */
+  #stageMarks: [LinkMarksWire | null | undefined, LinkMarksWire | null | undefined] = [undefined, undefined];
   #slotTables: SlotTables = newSlotTables();
   #mediaFrame: StagePaintOptions['mediaFrame'] | undefined = undefined;
   /** package part -> media ids whose size a request asked for (to answer them when the image finishes decoding) */
@@ -370,6 +379,17 @@ export class SlidesDocument {
     this.#slideH = sz.h;
     this.#dropReadModel();
     this.#clearStage();
+  }
+
+  /**
+   * The viewer leaves out the hidden slides (`show="0"`, 0.9.4: navigation, count, thumbnails, accessible text, shows; every
+   * slide hidden = all shown) or keeps them (the default; the editor). The slide indexes of every call follow.
+   */
+  setSkipHidden(on: boolean): void {
+    const deck = this.#live();
+    if (typeof (deck as { setSkipHidden?: unknown }).setSkipHidden !== 'function') return;
+    call(this.#inst, () => deck.setSkipHidden(on));
+    this.refresh();
   }
 
   #dropReadModel(): void {
@@ -470,6 +490,7 @@ export class SlidesDocument {
     if (this.freed) return;
     call(this.#inst, () => this.#view.clearStage());
     this.#stage = [null, null];
+    this.#stageMarks = [undefined, undefined];
   }
 
   /** The image of `part` finished decoding: the layout that was given 0 x 0 for it learns its size. */
@@ -489,6 +510,7 @@ export class SlidesDocument {
     this.#view = this.#inst.uo.newView(++this.#gen);
     this.#tables = newTables();
     this.#stage = [null, null];
+    this.#stageMarks = [undefined, undefined];
     this.#slotTables = newSlotTables();
     this.#painter?.clear();
   }
@@ -673,11 +695,18 @@ export class SlidesDocument {
       // charts are painted by the list since C-6 (`uo-charts`), so the frames list is empty; an older module that still reports
       // frames, with `skipCharts`, leaves the slide to the caller's TS painter (the list is decoded all the same: the stream of tables stays in step)
       const left = o.skipCharts === true && r.charts.length > 0;
-      if (!left) painter.paint(ctx, list, this.#tables, undefined);
+      const marks = !left && o.linkAreas ? this.#linkMarks(deck, -1) : null;
+      if (!left) painter.paint(ctx, list, this.#tables, undefined, undefined, marks && o.linkAreas ? { marks, out: o.linkAreas } : undefined);
       if (r.newGeneration) this.#rotate();
       return { status: left ? CHARTS_LEFT : 0, charts: r.charts.length, rounds: round };
     }
     return { status: 12, charts: 0, rounds: max + 1 };
+  }
+
+  /** The link marks of the view's last still list (`which` -1) or of stage `which`; null when there are none (an older module). */
+  #linkMarks(deck: SlidesDeck, which: -1 | 0 | 1): LinkMarksWire | null {
+    if (typeof (deck as { linkMarks?: unknown }).linkMarks !== 'function') return null;
+    try { return call(this.#inst, () => deck.linkMarks(this.#view, which)); } catch (e) { if (e instanceof SlidesError) return null; throw e; }
   }
 
   /** The canvas capabilities change the layout (the TS tests each at every site): the table keeps them (set once). */
@@ -720,6 +749,7 @@ export class SlidesDocument {
       if (r.status !== 0 || !('animMs' in r)) return { status: r.status, charts: 0, rounds: round };
       if (r.empty) {
         this.#stage[which] = null;
+        this.#stageMarks[which] = undefined;
         return { status: 0, charts: 0, rounds: round, empty: true, animMs: r.animMs };
       }
       const replacements = new Map<number, SlotReplacement>();
@@ -735,9 +765,15 @@ export class SlidesDocument {
       }
       const list = this.#stage[which];
       if (!list) return { status: 10, charts: 0, rounds: round };
+      if (r.list) this.#stageMarks[which] = undefined;
+      let marks: LinkMarksWire | null = null;
+      if (o.linkAreas) {
+        if (this.#stageMarks[which] === undefined) this.#stageMarks[which] = this.#linkMarks(deck, which);
+        marks = this.#stageMarks[which] ?? null;
+      }
       this.#mediaFrame = o.mediaFrame;
       try {
-        painter.paint(ctx, list, this.#tables, frame, replacements);
+        painter.paint(ctx, list, this.#tables, frame, replacements, marks && o.linkAreas ? { marks, out: o.linkAreas } : undefined);
       } finally {
         this.#mediaFrame = undefined;
       }

@@ -62,11 +62,14 @@
 //! # Read model (wave 4: `<universal-slides-viewer engine="rust">` without the TS model)
 //! `bool3` is a `u8`: 0 false, 1 true, 2 unset. Every slide index is a viewer index.
 //! - `uo_slides_outline(deck, i)`: `n u32` shapes, per shape `flags u8` (bit 0 inherited, 1 picture, 2 media, 3 text body, 4 table,
-//!   5 alternative text present), `ph_type str`, `descr str`, `n u32` paragraphs (`str` each: the runs' text joined), then with bit 4
+//!   5 alternative text present, 6 hidden in the application — 0.9.4), `ph_type str`, `descr str`, `n u32` paragraphs (`str` each: the runs' text joined), then with bit 4
 //!   `rows u32`, per row `cells u32`, per cell `flags u8` (bit 0 hMerge, 1 vMerge) and its paragraphs.
 //! - `uo_slides_links(deck, i, scale, ox, oy)`: `n u32`, per box `shape u32, source u8` (0 run address = the TS viewer's hit-test,
 //!   1 the shape's click, 2 a run's jump), `x, y, w, h f64` (the unrotated shape box at the view), `kind u8` and 0 `url str`, 1 `slide
 //!   i32` (-1: a slide the viewer does not show), 2 `jump u8` (next, previous, first, last, last viewed, end) — `uo_pptx::links`.
+//! - `uo_slides_set_skip_hidden(deck, on)` (0.9.4): the viewer's slide list without the hidden slides (all when every one is
+//!   hidden); `uo_slides_view_link_marks(deck, view, which)` (0.9.4): the linked runs and the covering boxes of the view's last
+//!   list, for the painter's clickable areas (layout at the function).
 //! - `uo_slides_assets(deck, i)`: `n u32` pictures to decode (each part once, in the order of the TS `warmSlideImages`): `part str,
 //!   mime str, flags u8` (bit 0 an animated-GIF candidate, bit 1 rasterized by the emission: a metafile, PICT or TIFF); then `n u32`
 //!   media/GIF shapes: `shape u32, inherited u8, spid str, gif u8` (+ `part str`), `kind u8` (0 none, 1 video, 2 audio; then `part
@@ -81,7 +84,7 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use uo_dml_render::emit::EmitCaches;
+use uo_dml_render::emit::{Emission, EmitCaches, LinkCover, RunLink};
 use uo_dml_render::text::{FaceKey, Kerning, MAX_ROUNDS, MeasureReq, MeasureTable, StringKey, TextMetrics};
 use uo_dml_render::{MediaId, PartSource};
 use uo_pptx::anim_engine::AnimCaches;
@@ -110,10 +113,37 @@ pub struct UoSlidesDeck {
     deck: Deck,
     table: MeasureTable,
     pending: Vec<MeasureReq>,
-    /// presentation index of each viewer slide: the slides that have a part (the TS viewer skips the others)
+    /// presentation index of each viewer slide: the slides that have a part (the TS viewer skips the others) and, with
+    /// `skip_hidden`, are not hidden
     map: Vec<u32>,
     /// slide width and height in EMU
     size: (f64, f64),
+    /// the viewer leaves out the hidden slides (`<p:sld show="0">`, 0.9.4 `visibleSlideIndexes`; every slide hidden = all
+    /// shown); the editor keeps them (`uo_slides_set_skip_hidden`)
+    skip_hidden: bool,
+}
+
+/// The viewer slides of `p` (presentation indexes): those with a part, without the hidden ones when `skip_hidden` (all of them
+/// when every one is hidden — the application opens the file and shows the slides all the same).
+fn viewer_map(deck: &mut Deck, skip_hidden: bool) -> Result<Vec<u32>, PptxError> {
+    let all: Vec<u32> = deck
+        .presentation()?
+        .slides
+        .iter()
+        .enumerate()
+        .filter(|(_, r)| r.target.is_some())
+        .filter_map(|(i, _)| u32::try_from(i).ok())
+        .collect();
+    if !skip_hidden {
+        return Ok(all);
+    }
+    let models = deck.timing_models();
+    let visible: Vec<u32> = all
+        .iter()
+        .copied()
+        .filter(|&i| !models.get(usize::try_from(i).unwrap_or(usize::MAX)).and_then(Option::as_ref).is_some_and(|m| m.hidden))
+        .collect();
+    Ok(if visible.is_empty() { all } else { visible })
 }
 
 // used by the editor routing (`slides_edit.rs`, feature `slides-edit`); unused in the viewer module
@@ -130,8 +160,8 @@ impl UoSlidesDeck {
     /// The presentation can no longer be read.
     pub(crate) fn refresh(&mut self) -> Result<(), PptxError> {
         let p = self.deck.presentation()?;
-        self.map = p.slides.iter().enumerate().filter(|(_, r)| r.target.is_some()).filter_map(|(i, _)| u32::try_from(i).ok()).collect();
         self.size = (p.slide_w, p.slide_h);
+        self.map = viewer_map(&mut self.deck, self.skip_hidden)?;
         self.pending.clear();
         Ok(())
     }
@@ -149,6 +179,22 @@ pub struct UoSlidesView {
     /// B4b: the frame stream (`SlotFrame` messages) and its frame counter
     frames: FrameEncoder,
     frame_no: u32,
+    /// the clickable-area marks of the last still emission (`uo_slides_view_link_marks`)
+    marks: Option<LinkMarks>,
+}
+
+/// The side data of one emitted list that a painter turns into clickable areas (0.9.4 `PaintSlideOptions.linkAreas`): the
+/// linked runs it draws (visible ones: 100 % transparent letters without an outline do not show and take no click) and the
+/// boxes that cover the links under them.
+struct LinkMarks {
+    runs: Vec<RunLink>,
+    covers: Vec<LinkCover>,
+}
+
+fn link_marks(em: &Emission) -> LinkMarks {
+    let visible =
+        |r: &RunLink| usize::try_from(r.run).ok().and_then(|i| em.list.runs.get(i)).is_some_and(|t| t.fill_text || t.outline.is_some());
+    LinkMarks { runs: em.links.iter().filter(|r| visible(r)).cloned().collect(), covers: em.covers.clone() }
 }
 
 /// The click slide show.
@@ -216,7 +262,28 @@ pub unsafe extern "C" fn uo_slides_open(ptr: *mut u8, len: usize) -> *mut UoSlid
             return std::ptr::null_mut();
         }
     };
-    Box::into_raw(Box::new(UoSlidesDeck { deck, table: MeasureTable::default(), pending: Vec::new(), map, size }))
+    Box::into_raw(Box::new(UoSlidesDeck { deck, table: MeasureTable::default(), pending: Vec::new(), map, size, skip_hidden: false }))
+}
+
+/// The viewer leaves out the hidden slides (`on` 1) or keeps them (0, the state after `uo_slides_open`; the editor): the viewer
+/// indexes of every other export follow (count, emission, notes, outline, links, shows, timelines). 0 ok, 3 the presentation
+/// can no longer be read, 11 null handle.
+///
+/// # Safety
+/// `deck` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_set_skip_hidden(deck: *mut UoSlidesDeck, on: i32) -> i32 {
+    // SAFETY: the caller guarantees `deck` is null or a live handle.
+    let Some(d) = (unsafe { deck_mut(deck) }) else { return 11 };
+    d.skip_hidden = on != 0;
+    match viewer_map(&mut d.deck, d.skip_hidden) {
+        Ok(m) => {
+            d.map = m;
+            d.pending.clear();
+            0
+        }
+        Err(e) => error_code(&e),
+    }
 }
 
 /// The status of the last failed open (and clears it): `code i32`, then the message in UTF-8.
@@ -467,6 +534,7 @@ pub extern "C" fn uo_slides_view_new(generation: u32) -> *mut UoSlidesView {
         anim: AnimCaches::default(),
         frames: FrameEncoder::new(generation),
         frame_no: 0,
+        marks: None,
     }))
 }
 
@@ -555,6 +623,7 @@ fn emit_out(d: &mut UoSlidesDeck, v: &mut UoSlidesView, index: usize, scale: f64
     let Some(&pi) = d.map.get(index) else { return buf(NO_ITEM, Vec::new()) };
     match emit_slide_suppressed(&mut d.deck, pi, View { scale, ox, oy }, suppress, &d.table, &mut v.res, &mut v.caches) {
         Ok(em) => {
+            v.marks = Some(link_marks(&em));
             let mut o = Out::default();
             let flags = u8::from(v.caches.overflowed) | (u8::from(!em.chart_frames.is_empty()) << 1);
             o.u8(flags).u32(em.chart_frames.len());
@@ -937,8 +1006,9 @@ pub unsafe extern "C" fn uo_slides_show_new(
     let Some(d) = (unsafe { deck_mut(deck) }) else { return std::ptr::null_mut() };
     let mut models = models_of(d);
     if range_lo >= 0 && range_hi >= range_lo {
-        for (i, m) in models.iter_mut().enumerate() {
-            let inside = i64::try_from(i).is_ok_and(|i| i >= i64::from(range_lo) && i <= i64::from(range_hi));
+        for (m, &k) in models.iter_mut().zip(&d.map) {
+            // the range counts the slides by their position in the file, hidden ones included (0.9.4 `slideOrigin`)
+            let inside = i64::from(k) >= i64::from(range_lo) && i64::from(k) <= i64::from(range_hi);
             if !inside {
                 let mut hidden = m.as_deref().cloned().unwrap_or_default();
                 hidden.hidden = true;
@@ -1190,7 +1260,8 @@ pub unsafe extern "C" fn uo_slides_outline(deck: *mut UoSlidesDeck, index: usize
             | (u8::from(media) << 2)
             | (u8::from(sh.tx_body.is_some()) << 3)
             | (u8::from(table.is_some()) << 4)
-            | (u8::from(ex.is_some_and(|e| e.descr.is_some())) << 5);
+            | (u8::from(ex.is_some_and(|e| e.descr.is_some())) << 5)
+            | (u8::from(sh.hidden) << 6);
         o.u8(flags);
         opt_str(&mut o, sh.ph_type.as_deref());
         opt_str(&mut o, ex.and_then(|e| e.descr.as_deref()));
@@ -1256,6 +1327,79 @@ pub unsafe extern "C" fn uo_slides_links(deck: *mut UoSlidesDeck, index: usize, 
                     ShowJump::End => 5,
                 });
             }
+        }
+    }
+    buf(OK, o.0)
+}
+
+/// The clickable-area marks of view `view`'s last still emission (`which` -1) or of its stage `which` (0 the slide on stage, 1
+/// the transition's origin) — see [`LinkMarks`]: `runs u32`, per linked run `run u32` (the `SItem::Text` operand), `shape u32`,
+/// the run box `x, y, w, h` (4 × f64, the list's user space at the run's transform, as `RunLink::rect`) and the target (`u8`
+/// 0 + the address as a string, 1 + the viewer index `i32` of the slide — -1 for one the viewer does not show — or 2 + the
+/// show jump `u8` as in `uo_slides_links`); then `covers u32`, per cover `at u32` (the list item at which it takes effect),
+/// `shape u32` and its box (4 × f64). Status 6 when the view has no such list (yet).
+///
+/// # Safety
+/// `deck` and `view` must be null or live handles.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_view_link_marks(deck: *mut UoSlidesDeck, view: *const UoSlidesView, which: i32) -> *mut UoBuf {
+    use uo_pptx::links::{LinkTarget, ShowJump};
+    // SAFETY: the caller guarantees both handles are null or live, with no other reference in use.
+    let (Some(d), Some(v)) = (unsafe { (deck_mut(deck), view.as_ref()) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    let staged;
+    let marks = match which {
+        -1 => match v.marks.as_ref() {
+            Some(m) => m,
+            None => return buf(NO_ITEM, Vec::new()),
+        },
+        0 | 1 => match v.stages.get(usize::try_from(which).unwrap_or(0)).and_then(Option::as_ref) {
+            Some(s) => {
+                staged = link_marks(&s.emission);
+                &staged
+            }
+            None => return buf(NO_ITEM, Vec::new()),
+        },
+        _ => return buf(BAD_ARG, Vec::new()),
+    };
+    let targets: Vec<Option<Box<str>>> = match d.deck.presentation() {
+        Ok(p) => p.slides.iter().map(|r| r.target.clone()).collect(),
+        Err(e) => return buf(error_code(&e), Vec::new()),
+    };
+    let mut o = Out::default();
+    let runs: Vec<(&RunLink, LinkTarget)> =
+        marks.runs.iter().filter_map(|r| uo_pptx::links::run_target(&r.url, &targets).map(|t| (r, t))).collect();
+    o.u32(runs.len());
+    for (r, t) in &runs {
+        o.u32(usize::try_from(r.run).unwrap_or(usize::MAX)).u32(usize::try_from(r.shape).unwrap_or(usize::MAX));
+        for x in r.rect {
+            o.f64(x);
+        }
+        match t {
+            LinkTarget::Url(u) => {
+                o.u8(0);
+                str_out(&mut o, u);
+            }
+            LinkTarget::Slide(s) => {
+                let vi = d.map.iter().position(|m| m == s).and_then(|x| i32::try_from(x).ok()).unwrap_or(-1);
+                o.u8(1).bytes(&vi.to_le_bytes());
+            }
+            LinkTarget::Show(j) => {
+                o.u8(2).u8(match j {
+                    ShowJump::Next => 0,
+                    ShowJump::Previous => 1,
+                    ShowJump::First => 2,
+                    ShowJump::Last => 3,
+                    ShowJump::LastViewed => 4,
+                    ShowJump::End => 5,
+                });
+            }
+        }
+    }
+    o.u32(marks.covers.len());
+    for c in &marks.covers {
+        o.u32(usize::try_from(c.at).unwrap_or(usize::MAX)).u32(usize::try_from(c.shape).unwrap_or(usize::MAX));
+        for x in c.rect {
+            o.f64(x);
         }
     }
     buf(OK, o.0)

@@ -77,6 +77,8 @@ declare module '@universal-office/slides-editor-engine' {
     id: string; name: string; inherited?: boolean; textBox?: boolean; media?: boolean; image?: boolean; table?: boolean; chart?: boolean;
     phType?: string; phIdx?: string; geom?: string; dgmId?: string; dgmTextOf?: string; groupIds: string[];
     xfrm?: { x: number; y: number; cx: number; cy: number; rot?: number }; body?: EdBody;
+    /** hidden in the application (`cNvPr hidden`): not painted, not selectable by a click */
+    hidden?: boolean;
   }
   export interface EdEffect { nodeType?: string; presetClass: string; presetId: number; durMs: number; startMs: number; spid?: string }
   export interface EdSlide {

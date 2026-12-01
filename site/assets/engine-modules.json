@@ -11,9 +11,9 @@
     "uo-xls.wasm": "cd35f420fa3f2045"
   },
   "universal-slides.js": {
-    "uo-slides-editor.wasm": "44c9a63bb216b41b",
+    "uo-slides-editor.wasm": "15aafb0f48c094d7",
     "uo-slides-export.wasm": "186ef55510f62bc1",
     "uo-slides-ppt.wasm": "1c0b93d4c55dcea9",
-    "uo-slides.wasm": "e5cb907a9a23334b"
+    "uo-slides.wasm": "d0938f2d00305798"
   }
 }

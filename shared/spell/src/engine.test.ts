@@ -40,7 +40,7 @@ describe('o código do Worker é autocontido', () => {
     runInNewContext(`(${spellEngineMain.toString()})(scope);`, ctx);
     expect(typeof scope.onmessage).toBe('function');
     await scope.onmessage!({ data: { id: 1, op: 'check', dict: 'pt-BR', words: ['casa'] } });
-    expect(replies).toEqual([{ id: 1, error: 'dicionário não carregado: pt-BR' }]);
+    expect(replies).toEqual([{ id: 1, error: 'dictionary not loaded: pt-BR' }]);
   });
 });
 
@@ -59,7 +59,7 @@ describe('dicionário do host', () => {
   }, 60_000);
   it('outra codificação é recusada', async () => {
     const sc = make({ dictionaries: { 'xx-LC': async () => ({ aff: 'SET KOI8-R\n', dic: '1\nda\n' }) } });
-    await expect(sc.check('da', 'xx-LC')).rejects.toThrow(/não suportada/);
+    await expect(sc.check('da', 'xx-LC')).rejects.toThrow(/unsupported dictionary encoding/);
     sc.dispose();
   }, 60_000);
 });

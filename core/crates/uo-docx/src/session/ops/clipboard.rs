@@ -16,6 +16,7 @@ pub mod clone;
 pub mod copy;
 pub mod html;
 pub mod image;
+pub mod links;
 pub mod paste;
 pub mod rx;
 pub mod sanitize;

@@ -290,7 +290,13 @@ export function findHandlers(c: Ctx, view: FindView): Handlers {
       for (const k of ['address', 'anchor', 'tip', 'text'] as const) if (opts[k] !== undefined) o[k] = opts[k];
       return changed(c.run({ t: 'bookmark', v: { t: 'insertHyperlink', ...o } }, 'insertHyperlink'));
     }) as never,
-    setLink: ((url: string | undefined) => { c.run({ t: 'bookmark', v: { t: 'setLink', ...(url ? { url } : {}) } }, 'setLink'); }) as never,
+    // 0.9.4: a boolean (false: nothing done), and without a selection the address goes in as typed (`text`) while the link is
+    // the normalized one (the element checks it against `link-schemes` first)
+    setLink: ((url: string | undefined, text?: string) => {
+      if (!c.s || c.locked() || (url && !(c.q<boolean>({ t: 'canInsertField' }) ?? false))) return false;
+      c.run({ t: 'bookmark', v: { t: 'setLink', ...(url ? { url } : {}), ...(url && text && text !== url ? { text } : {}) } }, 'setLink');
+      return true;
+    }) as never,
     removeLink: (() => changed(c.run({ t: 'bookmark', v: { t: 'removeLink' } }, 'removeLink'))) as never,
     getLink: (() => {
       const g = linkGroupAt();

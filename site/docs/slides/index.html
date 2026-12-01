@@ -125,6 +125,7 @@ const pptx = await deck.savePptx();</code></pre>
 <tr><td><code>lang</code></td><td>Interface language (<code>en</code>, <code>pt</code>, <code>es</code>; any region: <code>es-MX</code>, <code>es-419</code>… → Spanish; default: the browser's).</td></tr>
 <tr><td><code>theme="auto|light|dark"</code></td><td>Forces light/dark; without it the bars follow the CSS <code>color-scheme</code> of the page (<code>light dark</code> = the system's). View › Theme chooses too.</td></tr>
 <tr><td><code>hidden-commands</code></td><td>Ids hidden in the bars, menus and shortcuts — commands (<code>new</code>, <code>open</code>, <code>print</code>, <code>textbox</code>…), menus (<code>file</code>, <code>slideshow</code>…), groups (<code>slides</code>, <code>shape</code>…) and tabs (<code>transitions</code>…). Comma or space separated; also the <code>hiddenCommands</code> property.</td></tr>
+<tr><td><code>about</code></td><td>Shows Help › About Universal Slides (hidden without it, in the menus and the ribbon).</td></tr>
 <tr><td><code>storage-key</code></td><td>Saves the interface choices (compact/ribbon, theme, panes) in <code>localStorage</code> under this key (or the <code>id</code>); without it they last for the page.</td></tr>
 </tbody>
 </table>
@@ -141,7 +142,7 @@ const pptx = await deck.savePptx();</code></pre>
 <li><strong>Slide Show</strong> — From beginning (F5), From current slide (Shift+F5), Play automatically (uses the timings), Set up slide show (kiosk, loop, with or without animations, use timings — saved in the file), Hide slide, Preview animations, Animation pane.</li>
 <li><strong>Transitions</strong> (ribbon tab / Slide › Transition) — 21 effects (Fade, Push, Wipe, Split, Cover, Uncover, Random Bars, Circle, Diamond, Plus, Wedge, Wheel, Zoom, Dissolve, Newsflash, Blinds, Checkerboard, Strips, Comb, Cut, None), effect options (direction), speed, advance on click / after N seconds, Apply to all, Preview.</li>
 <li><strong>Animations</strong> — Preview and a read-only Animation pane: the animations of the file play exactly as in the slide show, but adding or editing animations is not available yet.</li>
-<li><strong>Help</strong> — Keyboard shortcuts, About.</li>
+<li><strong>Help</strong> — Keyboard shortcuts, About (only with the <code>about</code> attribute).</li>
 </ul>
 
 <p>The thumbnails pane selects with a click, reorders by dragging, and has the slide context menu (new, duplicate, delete, hide, layout, background, transition, move); in it Delete removes the slide and Enter adds one. The notes pane edits the speaker notes of the current slide: what you type goes to the file (<code>setSlideNotes</code>) shortly after you stop typing or when you leave the pane.</p>

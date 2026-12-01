@@ -54,6 +54,9 @@ const tsOutline = (slide) => slide.shapes.map((s) => ({
   inherited: !!s.inherited, image: !!s.image, media: !!s.media, phType: s.phType, descr: s.descr, hasText: !!s.txBody,
   paragraphs: (s.txBody?.paragraphs ?? []).map(joinRuns),
   table: s.table ? s.table.rows.map((row) => row.cells.map((c) => ({ hMerge: !!c.hMerge, vMerge: !!c.vMerge, paragraphs: (c.txBody?.paragraphs ?? []).map(joinRuns) }))) : null,
+  // 0.9.4's hidden shapes (`cNvPr hidden`): the frozen TS does not mark them, and neither does the read model under its switch
+  // (`SlidesRules::ts_hidden_shapes`, part of `tsStrict`)
+  hidden: false,
 }));
 /** `warmSlideImages` (and `readyImages`): the parts in order, each once. */
 function tsImages(s) {
