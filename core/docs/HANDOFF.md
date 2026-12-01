@@ -1,4 +1,4 @@
-# Rust port — handoff (state of 2026-11-25; newest update: "Sheet port: code complete for M3/M5/M6", SH3–SH6 built)
+# Rust port — handoff (state of 2026-12-01: Rust is the only engine, `core/docs/rust-only-plan.md` Steps 0–5 done, Step 6 in progress)
 
 Entry point for the next session that continues the Rust migration (0.10). Read this, then
 `.claude/skills/rust-port/SKILL.md` (the workflow: hybrid mode, models per role, memory gate) and the module records
@@ -6,18 +6,33 @@ in `core/docs/modules/`.
 
 ## Where things are
 
-- **Worktree** `D:\Projects\OfficeNext\.claude\worktrees\rust-core`, **branch `rust-core`**. Workspace `core/`.
-- **Pushed**: `origin/rust-core` = `8d0d0004` (2026-11-23, the `uo-xlsx` commit; `<u-grid>`'s `grid-xlsx` and
-  `grid-pdf` pin `uo-xlsx`/`uo-opc`/`uo-fonts` by git `rev`). Commits after it exist only on this disk until the
-  maintainer pushes again. Still no CI run of `rust-core.yml`.
-- **Frozen TS reference** (behaviour source, never edit): `UO_TS_ROOT=D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx`
-  (commit `d0f45bc5`, `dist` built). Do **not** use the main checkout as TS root (its `dist` is stale, F2-20).
-  Layout captures need `--accept-stale typography/font/sfnt.ts` (F7a-14) and `node --max-old-space-size=8192` past
-  300 documents.
-- Untracked and not needed: `core/crates/uo-docx/js/_dump.mjs` (a debug scratch of an earlier session).
-- Port status in lines: `core/docs/port-status.md` (measured 49% of Write at `c3f95ae5`; **not re-measured since** —
-  the estimate after this session's work is ≈ 90% of Write's TS/C# lines, ≈ 40% of the whole core with Sheet and
-  Slides at 0%). Re-measure with the method at the top of that file.
+State of 2026-12-01 (after Steps 0–5 of `core/docs/rust-only-plan.md`, `f7b09a54`, and Step 6 in progress):
+**Rust is the only engine.** The TS engines (`docx-core`, `docx-layout`, `sheet-core`, `calc`, `slides-core`,
+`shared/charts`, `shared/drawingml`), the converter's processing packages and the old `dotnet/` are deleted; the
+products, the converter and the NuGet packages run on the core.
+
+- **Worktree** `D:\Projects\OfficeNext\.claude\worktrees\rust-core`, **branch `rust-core`**. Workspace `core/`
+  (crates, `core/dotnet` facades, `core/tests/fixtures`, fuzz; map in `core/README.md`).
+- **Pushed**: the last remote-tracking ref seen here is `origin/rust-core` = `a0dcced7` (2026-11-24); later commits
+  (waves A–D of the rust-only plan) exist only on this disk until the maintainer pushes (`git fetch` first). `<u-grid>`'s
+  `grid-xlsx` and `grid-pdf` pin `uo-xlsx`/`uo-opc`/`uo-fonts` by git `rev`.
+- **Frozen TS reference** (behaviour source, never edit; outside the repository): through `tools/lib/frozen-ts.mjs`
+  (`UO_TS_ROOT`, else per app): Write `D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx` (commit
+  `d0f45bc5`, `dist` built), Sheet/Slides `D:/Projects/OfficeNext/.claude/worktrees/ts-ref-092` (v0.9.2, `b92b60fa`).
+  Never the main checkout (its `dist` is stale, F2-20). Layout captures need `--accept-stale typography/font/sfnt.ts`
+  (F7a-14) and `node --max-old-space-size=8192` past 300 documents. CI checks the same commits out (`rust-core.yml`
+  `layout-parity`, `painter`, `viewer`, `editor`).
+- **Guard**: `tools/check-no-ts-engine.mjs` (`npm run check:ts-engine`; `ci.yml`, `rust-core.yml` lint) — nothing in the
+  repository may import the deleted trees except through the frozen helper.
+- **Products → modules**: each product's `chunks/` carries its `uo-wasm` builds (table in `core/README.md`; build and
+  publish steps in `docs/publishing.md`, the CI list in `publish-packages.yml` "Engine modules"); the converter's three in
+  `core/target/pkg-wasm` from `npm run build:converter-wasm`.
+- **.NET**: `core/dotnet` (`UniversalOffice.Docx` with the native library of six RIDs, `.Xlsx`, `.Pptx`, `.Converter`;
+  `UniversalOffice.Core` deprecated); tests `dotnet test core/dotnet/UniversalOffice.<X>.Tests`. API shape pending gate N1.
+- **Open gates**: `core/docs/gate-0.10-decisions.md` (the maintainer's answers).
+- Port status in lines: `core/docs/port-status.md` (historical: measured 49% of Write at `c3f95ae5`, not re-measured;
+  with the TS engines deleted the port is complete by construction — what is left is the per-product records' "Left"
+  items and the gates).
 
 ## Done (commits on `rust-core`, newest last; each record has the numbers)
 
@@ -201,7 +216,13 @@ Steps 3–5 (next commit; "as built" notes in `rust-only-plan.md`, records in `u
   with the native library per RID (6); `dotnet/` and `tools/gen-parity-*.mjs` deleted; `UniversalOffice.Core` to be
   deprecated (text in `docs/publishing.md`); `publish-packages.yml` NuGet job builds natives per RID (never run).
 
-**Next (not started)**: Step 6 (demos, desktop, site, docs, CLAUDE.md, the labs onto Rust); the SH5 open items above;
+Step 6 (next commit; "as built" 6a/6b in `rust-only-plan.md`): demos, desktop app and site bundles rebuilt from the
+Rust-only products with their wasm modules (`tools/lib/engine-wasm.mjs`; desktop CSP `'wasm-unsafe-eval'`, Rust
+notices; `release-desktop.yml` and `pages.yml` build the modules first); READMEs, `docs/`, site docs pages and
+`CLAUDE.md` describe the Rust-only repo; the CI references checked. Not run: desktop `smoke:packaged` (shows real
+windows — run by hand), the offline demo (needs local proprietary fonts).
+
+**Next (not started)**: moving the TS-engine labs' "ours" side onto Rust; the SH5 open items above;
 ship `chunks/uo-sheet*.wasm` in `tools/build-pkg.mjs`; per-font advance table in the codec (giant-200k message); fuzz runs
 that disk prevented (`xlsx_roundtrip` now builds, A4e/A5 seeds); ACCRINT over 1E8-day spans ≈ 0.26 s/call.
 

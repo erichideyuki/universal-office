@@ -78,14 +78,13 @@
 
 const wd = document.getElementById('wd');
 
-// From the bytes of two .docx files:
-wd.loadPair(aBytes, bBytes, { leftLabel: 'v1.docx', rightLabel: 'v2.docx' });
+// From the bytes of two .docx files (rejects with a CompareError if one is not a readable .docx):
+await wd.loadPair(aBytes, bBytes, { leftLabel: 'v1.docx', rightLabel: 'v2.docx' });
 
-// Or from documents already parsed by the document core:
-import { DocxPackage, readFullDocument } from '@universal-office/compare';
-const aDoc = readFullDocument(DocxPackage.load(aBytes));
-const bDoc = readFullDocument(DocxPackage.load(bBytes));
-wd.loadDocuments(aDoc, bDoc, { leftLabel: 'v1', rightLabel: 'v2' });</code></pre>
+// Or from a comparison already computed (e.g. also used for a report):
+import { compareDocx } from '@universal-office/compare';
+const view = await compareDocx(aBytes, bBytes);
+wd.loadView(view, { leftLabel: 'v1', rightLabel: 'v2' });</code></pre>
 
       <h3>Attributes</h3>
       <table>
@@ -102,8 +101,8 @@ wd.loadDocuments(aDoc, bDoc, { leftLabel: 'v1', rightLabel: 'v2' });</code></pre
       <table>
         <thead><tr><th>Member</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>loadPair(aBytes, bBytes, opts?)</code></td><td>Parses two <code>.docx</code> byte arrays and computes the diff. <code>opts</code>: <code>{ leftLabel?, rightLabel?, diff? }</code>; <code>diff(aBytes, bBytes)</code>, optional, answers the <code>DocDiff</code> from another engine (the editor with <code>engine="rust"</code> passes the Rust one).</td></tr>
-          <tr><td><code>loadDocuments(aDoc, bDoc, opts?)</code></td><td>Compares two <code>FullDocument</code> objects from the document core (avoids re-parsing — ideal for comparing the editor's current state).</td></tr>
+          <tr><td><code>loadPair(aBytes, bBytes, opts?)</code></td><td>Compares two <code>.docx</code> byte arrays and shows the result. <code>opts</code>: <code>{ leftLabel?, rightLabel?, algorithm?, intraWord? }</code>. Returns a promise: it resolves when the comparison is shown (then <code>ready</code> fires) and rejects with a <code>CompareError</code> when a file is not a readable <code>.docx</code> (the previous comparison stays). A newer call wins over one still running.</td></tr>
+          <tr><td><code>loadView(view, opts?)</code></td><td>Shows a comparison already computed with <code>compareDocx</code> (<code>opts</code>: <code>{ leftLabel?, rightLabel? }</code>).</td></tr>
           <tr><td><code>view</code> (get/set)</td><td>Reads or changes the display mode (<code>'all' | 'diffs'</code>).</td></tr>
           <tr><td><code>stats</code> (get)</td><td><code>DocDiffStats | null</code> for the loaded diff.</td></tr>
         </tbody>
@@ -138,7 +137,7 @@ wd.loadDocuments(aDoc, bDoc, { leftLabel: 'v1', rightLabel: 'v2' });</code></pre
   const other = new Uint8Array(await file.arrayBuffer());
   const current = await editor.save('docx');   // current state of &lt;universal-write&gt;
 
-  wd.loadPair(current, other, {
+  await wd.loadPair(current, other, {
     leftLabel: 'Current document',
     rightLabel: file.name,
   });
@@ -152,17 +151,31 @@ wd.addEventListener('close-request', () =&gt; {
   editor.style.display = '';
 });</code></pre>
 
+      <h2 id="engine">The engine (WebAssembly)</h2>
+      <p>
+        The reading and the diff run in the Universal Office Rust engine compiled to WebAssembly:
+        <code>chunks/uo-compare.wasm</code> (1.3&nbsp;MB, about 360&nbsp;KB with brotli), fetched on the first comparison.
+        Serve the package's <code>chunks/</code> next to its module (with <code>Content-Type: application/wasm</code> for
+        streaming compilation), or point <code>configureCompare(urlOrBytes)</code> at another copy;
+        <code>loadCompareModule()</code> fetches and compiles it ahead of time. WebAssembly is required (a strict Content
+        Security Policy needs <code>'wasm-unsafe-eval'</code>). No fonts are needed — the comparison is drawn with the
+        page's CSS fonts.
+      </p>
+
       <h2 id="api">Programmatic API</h2>
       <p>
-        Besides the web component, <code>@universal-office/compare</code> exports the diff engine
-        for direct use (reports, pipelines, CI):
+        Besides the web component, <code>@universal-office/compare</code> exports the comparison
+        for direct use, without the DOM (browser or Node.js: reports, pipelines, CI):
       </p>
-      <pre><code>import { diffDocuments, DocxPackage, readFullDocument } from '@universal-office/compare';
+      <pre><code>import { compareDocx, diffDocx, configureCompare } from '@universal-office/compare';
 
-const a = readFullDocument(DocxPackage.load(aBytes));
-const b = readFullDocument(DocxPackage.load(bBytes));
+// in Node.js (or to serve the module from elsewhere): give the module's bytes or URL once
+configureCompare(await readFile('node_modules/@universal-office/compare/chunks/uo-compare.wasm'));
 
-const { edits, stats } = diffDocuments(a, b, {
+const view = await compareDocx(aBytes, bBytes);   // { diff, a, b, limited }
+const { edits, stats } = view.diff;
+
+const diff = await diffDocx(aBytes, bBytes, {
   algorithm: 'histogram',  // default; 'myers' also available
   intraWord: true,         // word-by-word refinement (default)
 });
@@ -173,11 +186,19 @@ console.log(`+${stats.inserted} −${stats.deleted} ~${stats.changed} ✎${stats
       <table>
         <thead><tr><th>Function</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>diffDocuments(a, b, opts?)</code></td><td>Compares two <code>FullDocument</code> objects; returns <code>DocDiff</code>.</td></tr>
-          <tr><td><code>diffBlocks(aBlocks, bBlocks, opts?)</code></td><td>Diffs arrays of already-extracted blocks.</td></tr>
-          <tr><td><code>intraWordMarks(aText, bText, pairOffset)</code></td><td>Word-level change marks between two texts; <code>[]</code> if equal or with no common anchor word.</td></tr>
+          <tr><td><code>compareDocx(a, b, opts?)</code></td><td>Compares two <code>.docx</code> (<code>Uint8Array</code> or <code>ArrayBuffer</code>); resolves to a <code>DiffView</code>: <code>{ diff, a, b, limited }</code> — the <code>DocDiff</code> and both documents as compared (their final view of tracked changes), for <code>loadView</code>.</td></tr>
+          <tr><td><code>diffDocx(a, b, opts?)</code></td><td>Only the <code>DocDiff</code>.</td></tr>
+          <tr><td><code>configureCompare(source)</code> · <code>loadCompareModule()</code></td><td>Where the module comes from (bytes, a URL or a <code>Response</code>); load it ahead of the first comparison.</td></tr>
         </tbody>
       </table>
+      <p>
+        The work is bounded: on a pathological pair the result is still a valid script, not a minimal one, and
+        <code>limited</code> is <code>true</code>. Errors are <code>CompareError</code>s (<code>status</code> 5 and
+        <code>side</code> <code>'a'</code>/<code>'b'</code> for an unreadable file, 14 when the module cannot be loaded).
+        0.10 removed <code>diffDocuments</code>, <code>diffBlocks</code>, <code>intraWordMarks</code>, the
+        <code>DocxPackage</code>/<code>readFullDocument</code> re-exports and the element's <code>loadDocuments</code>:
+        call <code>diffDocx(a, b)</code> (the same <code>DocDiff</code>) and pass bytes to <code>loadPair</code>.
+      </p>
 
       <h3>Types</h3>
       <pre><code>interface DocDiff {
@@ -227,8 +248,8 @@ interface DocDiffOptions {
 
       <div class="callout">
         <p>
-          <strong>Algorithms:</strong> the Myers/histogram engine is a verbatim port of
-          OpenCompare operating over opaque tokens. <code>'histogram'</code> (default) is
+          <strong>Algorithms:</strong> the Myers/histogram engine is a port of
+          OpenCompare operating over opaque tokens (in Rust since 0.10, the same results as 0.9). <code>'histogram'</code> (default) is
           faster on most documents; <code>'myers'</code> produces the classic minimal diff.
         </p>
       </div>

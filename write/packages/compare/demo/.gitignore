@@ -1,0 +1,2 @@
+# the comparison module demo/build.mjs copies next to the bundle (a build output: core/target/pkg-wasm)
+*.wasm

@@ -1,39 +1,42 @@
-// Build of the viewer's test page: the bundle (esbuild; the engine's JS inlined) + the engine modules next to it (uo-slides.wasm,
-// uo-slides-ppt.wasm: from UO_SLIDES_WASM / UO_SLIDES_PPT_WASM, else core/target/pkg-wasm/<name>, as tools/build-pkg.mjs; a missing
-// one is a warning: the page then shows the engine error) + the list of the repository's samples (samples.json). Rust-only (wave
-// C1): no TS engine package is aliased, so an import of one fails the build.
+// Build of the viewer's test page: the bundles (esbuild; the engine's JS inlined) + the engine modules next to them (uo-slides.wasm,
+// uo-slides-ppt.wasm: placed by tools/lib/engine-wasm.mjs from the esbuild metafile, from UO_SLIDES_WASM / UO_SLIDES_PPT_WASM, else
+// core/target/pkg-wasm/<name>; a missing one is a warning — the page then shows the engine error —, fatal with
+// UO_REQUIRE_ENGINE_WASM=1) + the list of the repository's samples (samples.json). Rust-only (wave C1): no TS engine package is
+// aliased, so an import of one fails the build.
 // Usage: npm run build:demo -w @universal-office/slides-viewer (or node demo/build.mjs); [DEMO_OUT=<dir>] another output directory;
 // [UO_TOOLS_ROOT=<checkout with node_modules>] esbuild from there. Serve the `slides/` root (e.g. python -m http.server 8097) and open
 // http://localhost:8097/packages/viewer/demo/
 import { createRequire } from 'node:module';
-import { readdirSync, writeFileSync, existsSync, copyFileSync, mkdirSync } from 'node:fs';
-import { join, dirname, isAbsolute, resolve } from 'node:path';
+import { readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ROOT, shipEngineModules, toolsRoot } from '../../../../tools/lib/engine-wasm.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
+const pkg = join(here, '..');
 const slidesRoot = join(here, '..', '..', '..');
-const repo = resolve(slidesRoot, '..');
-const tools = process.env.UO_TOOLS_ROOT ? resolve(process.env.UO_TOOLS_ROOT) : repo;
+const tools = toolsRoot();
 const { build } = createRequire(join(tools, 'slides/package.json'))('esbuild');
 const outDir = process.env.DEMO_OUT ? resolve(process.env.DEMO_OUT) : here;
 mkdirSync(outDir, { recursive: true });
 
 const alias = {
-  '@universal-office/fonts': join(repo, 'shared', 'fonts', 'src', 'index.ts'),
-  '@universal-office/ui': join(repo, 'shared', 'ui', 'src', 'index.ts'),
-  '@universal-office/slides-engine': join(repo, 'core', 'crates', 'uo-wasm', 'js', 'slides-engine.ts'),
+  '@universal-office/fonts': join(ROOT, 'shared', 'fonts', 'src', 'index.ts'),
+  '@universal-office/ui': join(ROOT, 'shared', 'ui', 'src', 'index.ts'),
+  '@universal-office/slides-engine': join(ROOT, 'core', 'crates', 'uo-wasm', 'js', 'slides-engine.ts'),
 };
 // index.html (página de teste) e controls.html (demo dos controles embutidos)
+let shipped = 0;
 for (const [entry, out] of [['main.ts', 'bundle.js'], ['controls.ts', 'controls-bundle.js']]) {
-  await build({
+  const built = await build({
     entryPoints: [join(here, entry)],
-    bundle: true,
-    format: 'esm',
+    bundle: true, format: 'esm', platform: 'browser', target: 'es2022', metafile: true, absWorkingDir: pkg,
     outfile: join(outDir, out),
     alias,
-    nodePaths: [join(tools, 'slides/node_modules'), join(tools, 'write/node_modules')],
+    nodePaths: ['slides', 'write', 'shared/ui', 'shared/fonts'].map((d) => join(tools, d, 'node_modules')).filter((d) => existsSync(d)),
     logLevel: 'warning',
   });
+  shipped += shipEngineModules(built.metafile, pkg, { label: `slides-viewer demo ${out}` }).length;
 }
 
 // amostras: servidas pelo mesmo servidor estático (raiz = slides/)
@@ -46,12 +49,4 @@ for (const dir of ['samples', 'samples/legacy', 'samples/playback']) {
   }
 }
 writeFileSync(join(outDir, 'samples.json'), JSON.stringify(list, null, 1) + '\n');
-let shipped = 0;
-for (const [name, env] of [['uo-slides.wasm', 'UO_SLIDES_WASM'], ['uo-slides-ppt.wasm', 'UO_SLIDES_PPT_WASM']]) {
-  const src = process.env[env] ?? `core/target/pkg-wasm/${name}`;
-  const file = isAbsolute(src) ? src : join(repo, src);
-  if (!existsSync(file)) { console.warn(`demo: WARNING: ${file} not found (${env}): the page cannot load ${name}`); continue; }
-  copyFileSync(file, join(outDir, name));
-  shipped++;
-}
-console.log(`demo/bundle.js + controls-bundle.js + samples.json (${list.length} samples) + ${shipped} engine module(s)`);
+console.log(`demo/bundle.js + controls-bundle.js + samples.json (${list.length} samples) + ${shipped} engine module copies`);

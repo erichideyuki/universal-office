@@ -4,7 +4,7 @@ name: Rust core
 # checks: format and clippy, tests on the three OSes, the memory gate (M1-M3 in the crates'
 # tests, the M2 soaks, M4 at the wasm and .NET boundaries, M6 with Miri and LeakSanitizer) and
 # the wasm build (with the memory tests and the parity self-tests of uo-fonts and uo-drawingml in
-# Node and WebKit), the viewer and editor switches (engine="rust": vitest, tsc, the package build and its
+# Node and WebKit), the viewer and editor harnesses against the frozen TS (vitest, tsc, the package build and its
 # smoke test, the Chromium harnesses; the editor's three front harnesses only off push), the fuzz targets (security, stage 4: core/fuzz) and the advisories of the
 # dependencies. Opt-in tests (TS and .NET parity) print a SKIPPED line here. See
 # .claude/skills/rust-port/SKILL.md.
@@ -597,7 +597,7 @@ jobs:
           UO_WASM_PATH: ${{ github.workspace }}/core/target/wasm32-unknown-unknown/wasm/uo_wasm.wasm
           UO_SW_STRIDE: '6'
           UO_SW_SOAK: '50'
-      # the Slides viewer switch (B7): <universal-slides-viewer engine="rust"> against the TS engine in Chromium over the committed
+      # the Slides viewer switch (B7): <universal-slides-viewer> (Rust) against the frozen TS viewer in Chromium over the committed
       # samples and 100 generated decks (pixels at tolerance 0, notes, a11y text), phase 0 (no wasm without the attribute), the memory
       # phase (200 slide changes, flat, 0 handles) and the faults (corrupt deck, a forced trap, the hyperlink scheme filter); B4b `anim`:
       # play() and present() under a virtual clock on the playback samples and 40 b6a decks, the main canvas pixel-equal frame by frame
@@ -617,7 +617,7 @@ jobs:
           UO_TS_ROOT: ${{ github.workspace }}/ts-ref-092
           UO_WASM_PATH: ${{ runner.temp }}/uo-slides-count.wasm
           UO_PPT_WASM_PATH: ${{ runner.temp }}/uo-slides-ppt.wasm
-      # the Slides EDITOR switch (B8 routing): <universal-slides engine="rust"> against the TS engine in Chromium, the same seeded
+      # the Slides EDITOR switch (B8 routing): <universal-slides> (Rust) against the frozen TS editor in Chromium, the same seeded
       # scripts through the element's public API on the samples and generated decks; after every step the package, the UI state, the
       # slide and main-canvas pixels (tolerance 0) and every 8 steps the saved bytes; phase 0, memory (300 edit/undo cycles, flat,
       # 0 handles) and faults (a trap mid-session, a DOM move then undo, the engine switched with the document open)
@@ -740,7 +740,7 @@ jobs:
       - run: node crates/uo-wasm/tests/browser/pkg_smoke.mjs
         env:
           UO_TS_ROOT: ${{ github.workspace }}/ts-main
-      # editor_switch.mjs in Chromium: phase 0 (an editor without engine="rust" never requests the wasm), parity TS vs Rust over every
+      # editor_switch.mjs in Chromium: parity TS vs Rust over every
       # 6th fixture with scripted real input, the memory phase, the keys and the chrome. UO_TS_ROOT is the frozen checkout (ts-main): the script
       # takes only tools from it. Open fonts only (the DECLARED tables were measured on Windows; the first runs here are the Linux measure).
       - run: node crates/uo-wasm/tests/browser/editor_switch.mjs --mode all

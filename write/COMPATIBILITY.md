@@ -1,14 +1,14 @@
 # Word ↔ Write matrix
 
 Status audited on 2026-07-11; layout/PDF re-audited on 2026-10-11 (the
-`docx-layout` engine, see “Real corpus” below). “Complete” requires evidence in `.docx` and, when
+layout engine, now `core/crates/uo-docx-layout`; see “Real corpus” below). “Complete” requires evidence in `.docx` and, when
 visual, a comparison with Word/PDF/XPS. This matrix is the authoritative backlog; full
 parity is not done yet.
 
 | Area | Status | Current evidence | Remaining gap |
 |---|---:|---|---|
 | Open/save DOCX | ✅ | lossless writing (`source.ts`/`lossless.ts`, `lossless.test.ts`); real corpus: 867/868 save byte for byte without editing and, when edited, without losing hyperlinks/bookmarks/fields/notes/sdt/equations/drawings; Word opens the 777 edited ones without repair | an edited table loses markers at row/cell level; a field that spans paragraphs (table of contents) edited by hand goes back to raw |
-| Open .doc (binary) | 🟡 | `docx-core/src/doc` (convertDocToDocx) + .NET DocBinary tests; real corpus | saving is still in .docx; rare features of the binary format |
+| Open .doc (binary) | 🟡 | `core/crates/uo-docx` `doc` (`uo-doc.wasm`; .NET `DocBinary`); real corpus | saving is still in .docx; rare features of the binary format |
 | Text, Enter, Backspace | ✅ | word-lab 001/003/009 + `editing.test.ts` | — |
 | Undo/redo | 🟡 | implementation in the editor | integration tests for tables, notes and custom inlines are missing |
 | Clipboard/IME | 🟡 | implementation in the preview | rich clipboard is internal only; system HTML/RTF is not preserved yet |

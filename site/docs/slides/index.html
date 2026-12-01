@@ -76,8 +76,7 @@
 <li>Opens .pptx and .ppt; saves .pptx; exports PDF, HTML, Markdown and PNG</li>
 </ul>
 
-<p>Just want to edit presentations? The same editor is <strong>Universal Slides (Beta)</strong> in the ready-to-run desktop app <strong>Universal Office (Beta)</strong> — Write, Sheet and Slides in one install — for Windows, macOS and Linux: <a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.3">download it from the releases page</a> —
-or <a href="../../live-slides.html">try it live in your browser</a>.</p>
+<p>Just want to edit presentations? The same editor is <strong>Universal Slides (Beta)</strong> in the ready-to-run desktop app <strong>Universal Office (Beta)</strong> — Write, Sheet and Slides in one install — for Windows, macOS and Linux: <a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.3">download it from the releases page</a> — or <a href="https://universaloffice.org/live-slides.html">try it live in your browser</a>.</p>
 
 <h2 id="installation">Installation</h2>
 
@@ -102,6 +101,16 @@ deck.addSlide();                 // after the current one, from its layout
 deck.selectShape(0);
 deck.formatText({ bold: true, size: 32 });
 const pptx = await deck.savePptx();</code></pre>
+
+<h3 id="the-engine-webassembly-required">The engine (WebAssembly required)</h3>
+
+<p>The presentation runs in the Rust core compiled to WebAssembly: every editing method, undo/redo and <code>savePptx()</code> (with the font option) go to the editing session of <code>chunks/uo-slides-editor.wasm</code>, and the slides, thumbnails, slide show and playback are painted from the edited package by the same module. <code>chunks/uo-slides-ppt.wasm</code> is loaded only for a legacy <code>.ppt</code> and <code>chunks/uo-slides-export.wasm</code> on the first File › Download as PDF, web page or Markdown. Serve them with the <code>application/wasm</code> type; a strict CSP needs <code>'wasm-unsafe-eval'</code>. There is no other engine: without WebAssembly (or when the module cannot be loaded) the element shows an error message and dispatches <code>us-engine-error</code> with <code>reason: 'no-webassembly'</code> or <code>'load'</code>.</p>
+
+<ul>
+<li>The module is loaded when the element connects. With it ready, <code>loadPptx</code>, <code>openPresentation</code> and <code>newPresentation</code> are synchronous (an invalid file throws and the current presentation stays); before that (or for a <code>.ppt</code>) the presentation opens when the module arrives: <code>await deck.rustReady()</code>, or listen for <code>us-loaded</code> / <code>us-engine-error</code>.</li>
+<li>One module per page: on a page that also has <code>&lt;universal-slides-viewer&gt;</code>, call <code>UniversalSlidesElement.configureEngine({ wasm })</code> with the editor's file before the first element connects (it serves both elements).</li>
+<li><strong>Recovery after a stop of the module</strong> (a WebAssembly trap): the editor keeps the bytes the presentation was opened from and a journal of every change since then; it dispatches <code>us-engine-error</code> (<code>recovering: true</code>), rebuilds the presentation in a fresh instance — package, undo/redo history and unsaved state as they were before the operation that met the stop — and dispatches <code>us-engine-recovered</code> (<code>{ replayed, dropped }</code>); <code>rustReady()</code> resolves then. The edit that met the stop is not applied. A long session folds its journal into a checkpoint (64 MB of inserted pictures and pasted shapes, or 4,096 changes): a recovery after that restores the package and the unsaved state, and the undo history from the checkpoint on.</li>
+</ul>
 
 <h2 id="built-in-interface">Built-in interface</h2>
 
@@ -214,6 +223,8 @@ UniversalSlidesElement.register(share); // every instance; or deck.use(share)</c
 </tbody>
 </table>
 
+<p>The viewer's events (<code>us-loaded</code>, <code>us-engine-error</code>, <code>us-engine-recovered</code>, …) fire on the editor too, plus:</p>
+
 <table>
 <thead><tr><th>Event</th><th><code>detail</code></th><th>When</th></tr></thead>
 <tbody>
@@ -235,7 +246,7 @@ UniversalSlidesElement.register(share); // every instance; or deck.use(share)</c
 <li>Text is edited per shape, as plain text: character formatting applies to the whole text of the shape (no formatting of a selection inside the box); an edited paragraph keeps the formatting of its first run.</li>
 <li>Shapes inside groups can have their text edited and formatted, but not be moved, resized, copied or reordered; SmartArt and layout/master decorations are not selectable. Tables and charts can be moved, not edited.</li>
 <li>Not available yet: adding or editing animations (they play and preview), tables, charts, SmartArt, video/audio insertion, rotation, grouping, aligning objects, line/character spacing, highlight, slide size, headers and footers, comments, rehearse timings, presenter view, custom shows, the Notes Page view, rulers and guides, transition durations other than fast/medium/slow (the p14 duration) and the newer transitions (Morph…), which play but cannot be chosen.</li>
-<li>The PDF export is a simplified vector PDF (<code>@universal-office/converter</code>, set in the open Liberation Sans; charts as placeholders, no shadows); Print paints the slides exactly as on screen (use "Save as PDF" in the print dialog for a faithful PDF).</li>
+<li>File › Download as PDF writes the Slides PDF with PowerPoint's rules (the slides as drawn on screen, hidden slides left out, links kept), from <code>chunks/uo-slides-export.wasm</code>; Print paints the slides as on screen through the browser's print dialog.</li>
 </ul>
 
 <h2 id="license">License</h2>

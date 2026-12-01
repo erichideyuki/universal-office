@@ -24,7 +24,7 @@ const haveTs = existsSync(join(root, 'slides', 'packages', 'slides-core', 'dist'
 // ---------------------------------------------------------------------------------------------- builders
 const view = { ox: 0, oy: 0, scale: 1, sw: 1280, sh: 720 };
 const r4 = (x, y, w, h) => ({ x, y, w, h });
-const mkList = (over = {}) => ({ view, items: [], paths: [], stops: [], dashes: [], texts: '', gradients: [], patterns: [], runs: [], effects: [], slots: [], ...over });
+const mkList = (over = {}) => ({ view, items: [], paths: [], stops: [], dashes: [], texts: '', gradients: [], patterns: [], runs: [], effects: [], slots: [], advances: [], ...over });
 const css = (v) => ({ kind: 'css', v });
 const rectPath = (x, y, w, h) => ({ op: 'rect', x, y, w, h });
 const FACE = { family: 'Calibri', bold: false, italic: false };

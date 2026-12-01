@@ -1,0 +1,2 @@
+# the engine modules next to the live bundles (build outputs: core/target/pkg-wasm; tools/site/build-dist.mjs copies them into the published site)
+*.wasm

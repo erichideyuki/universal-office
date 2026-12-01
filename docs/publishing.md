@@ -36,9 +36,11 @@ publishing the new one, deprecate the old one:
 npm deprecate @universal-office/presentation-viewer "Renamed to @universal-office/slides-viewer"
 ```
 
-The monorepo's internal packages (`fonts`, `charts`, `drawingml`, `ui`, `spell`,
-`docx-core`, `docx-layout`, `sheet-core`, `sheet-calc`, `slides-core`) are
-`private` and never go to the registry: they only exist inside the bundles.
+The monorepo's internal packages (`@universal-office/fonts`, `@universal-office/ui`,
+`@universal-office/spell`) are `private` and never go to the registry: they only exist inside
+the bundles. The engine is not an npm package either: the Rust core (`core/`, crates with
+`publish = false`) reaches the registry only as the WebAssembly modules in each product's
+`chunks/` (step 2) and as the native library inside `UniversalOffice.Docx`.
 
 ## Version rules
 
@@ -103,39 +105,36 @@ that is a member of the `@universal-office` organization on npmjs.com, with 2FA 
 
 1. Set the version in the `package.json` of each package being released (and of the pairs
    above) and record the version in `CHANGELOG.md`.
-2. With the Rust engine (0.10, `engine="rust"`): build the two engine modules first, from `core/`, without the
-   test features (`build-pkg` refuses a module with `count` or test exports), and put them where `build-pkg` looks
-   (`core/target/pkg-wasm/`, or point `UO_WRITE_WASM` / `UO_WRITE_EDITOR_WASM` at them;
-   `UO_REQUIRE_ENGINE_WASM=1` turns a missing module into a failure):
+2. Build the engine modules (every product runs on the Rust core as WebAssembly, `core/README.md`), from `core/`, without
+   the test features (`build-pkg` refuses a module with `count` or test exports), one `uo-wasm` build per module, and put
+   each one where `build-pkg` looks — `core/target/pkg-wasm/<module>`, or the variable of the table:
 
    ```bash
-   cargo build -p uo-wasm --features write --target wasm32-unknown-unknown --profile wasm
+   cargo build -p uo-wasm --features <features> --target wasm32-unknown-unknown --profile wasm
+   cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/<module>
    ```
 
-   copy `core/target/wasm32-unknown-unknown/wasm/uo_wasm.wasm` to `core/target/pkg-wasm/uo-write.wasm` (the
-   viewer's), then
+   | Module | `--features` | Variable | Packages |
+   |---|---|---|---|
+   | `uo-write.wasm` | `write` | `UO_WRITE_WASM` | `document-viewer`, `write` |
+   | `uo-write-editor.wasm` | `session` | `UO_WRITE_EDITOR_WASM` | `write` |
+   | `uo-doc.wasm` | `write-doc` | `UO_DOC_WASM` | `document-viewer`, `write` |
+   | `uo-compare.wasm` | `compare` | `UO_COMPARE_WASM` | `compare`, `write` |
+   | `uo-sheet-editor.wasm` | `sheet,sheet-edit` | `UO_SHEET_EDITOR_WASM` | `sheet` |
+   | `uo-xls.wasm` | `sheet-xls` | `UO_XLS_WASM` | `sheet` |
+   | `uo-sheet-export.wasm` | `sheet-export` | `UO_SHEET_EXPORT_WASM` | `sheet`, `converter` |
+   | `uo-slides.wasm` | `slides` | `UO_SLIDES_WASM` | `slides-viewer` |
+   | `uo-slides-editor.wasm` | `slides,slides-edit` | `UO_SLIDES_EDITOR_WASM` | `slides` |
+   | `uo-slides-ppt.wasm` | `slides-ppt` | `UO_SLIDES_PPT_WASM` | `slides-viewer`, `slides` |
+   | `uo-slides-export.wasm` | `slides-export` | `UO_SLIDES_EXPORT_WASM` | `slides`, `converter` |
+   | `uo-docx-export.wasm` | `docx-export` | `UO_DOCX_EXPORT_WASM` | `converter` |
 
-   ```bash
-   cargo build -p uo-wasm --features session --target wasm32-unknown-unknown --profile wasm
-   ```
-
-   and copy the same output to `core/target/pkg-wasm/uo-write-editor.wasm` (the editor's). The
-   `publish-packages.yml` workflow does exactly this (steps "Rust toolchain" and "Engine modules") before
+   `build-pkg` checks each module's exports (the right build, no test exports, no counting allocator) and copies the
+   third-party notices of its Rust crates (`core/licenses`, `licenses/uo-*-wasm/` in the package); stale notices fail the
+   build (`node core/tools/licenses/gen-notices.mjs` regenerates them). A missing module is only a warning unless
+   `UO_REQUIRE_ENGINE_WASM=1`; the converter always fails without its three modules (`npm run build:converter-wasm`
+   builds those). The `publish-packages.yml` workflow builds every module (step "Engine modules") before "Test" and
    "Build the publishable folders", which runs with `UO_REQUIRE_ENGINE_WASM=1`.
-
-   `@universal-office/sheet` ships four modules in `chunks/` (each its own build, same command with
-   `--no-default-features --features <f>`; file in `core/target/pkg-wasm/` or the variable): `uo-sheet.wasm`
-   (`sheet`, `UO_SHEET_WASM`), `uo-sheet-editor.wasm` (`sheet,sheet-edit`, `UO_SHEET_EDITOR_WASM`), `uo-xls.wasm`
-   (`sheet-xls`, `UO_XLS_WASM`) and `uo-sheet-export.wasm` (`sheet-export`, `UO_SHEET_EXPORT_WASM`: the exporters,
-   loaded on the first File > Download / Print). `build-pkg` checks each one's exports and its licence notices
-   (`core/licenses`, artifacts `wasm-sheet`, `wasm-sheet-editor`, `wasm-xls`, `wasm-sheet-export`).
-   `@universal-office/slides-viewer` ships `uo-slides.wasm` (`slides`, `UO_SLIDES_WASM`) and `@universal-office/slides`
-   `uo-slides-editor.wasm` (`slides,slides-edit`, `UO_SLIDES_EDITOR_WASM`); both add `uo-slides-ppt.wasm`
-   (`slides-ppt`, `UO_SLIDES_PPT_WASM`: the `.ppt` converter, loaded on demand). `@universal-office/converter`
-   ships `uo-docx-export.wasm` (`docx-export`, `UO_DOCX_EXPORT_WASM`), `uo-sheet-export.wasm` and `uo-slides-export.wasm`
-   (`slides-export`, `UO_SLIDES_EXPORT_WASM`); for the converter a missing module always fails `build-pkg` (it has no other
-   engine; notices artifact `wasm-docx-export`). The `publish-packages.yml` workflow builds every module (step "Engine
-   modules") into `core/target/pkg-wasm/` with these names.
 3. Generate the publishable folder of each package (or of all of them, with no arguments):
 
    ```bash

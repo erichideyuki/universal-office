@@ -1,0 +1,19 @@
+{
+  "universal-office.js": {
+    "uo-compare.wasm": "a90b08a68eaa1170",
+    "uo-doc.wasm": "fcce19a60e871d89",
+    "uo-write-editor.wasm": "341288f8145ec46e",
+    "uo-write.wasm": "ce1c5e7c9f5bd904"
+  },
+  "universal-sheet.js": {
+    "uo-sheet-editor.wasm": "494979a431840384",
+    "uo-sheet-export.wasm": "6c0f9f7b83ad1236",
+    "uo-xls.wasm": "cd35f420fa3f2045"
+  },
+  "universal-slides.js": {
+    "uo-slides-editor.wasm": "44c9a63bb216b41b",
+    "uo-slides-export.wasm": "186ef55510f62bc1",
+    "uo-slides-ppt.wasm": "1c0b93d4c55dcea9",
+    "uo-slides.wasm": "e5cb907a9a23334b"
+  }
+}

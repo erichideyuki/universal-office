@@ -25,8 +25,8 @@ own worktree.
    `insertTable`), with undo, Protected Mode and events. It is the method that makes the
    button appear (`supports = typeof editor[m] === 'function'`).
 4. **Render** — if the element is already drawn, check the relayout when editing;
-   if not, it goes into `docx-layout` and `paintItems` (applies to the viewer and the PDF).
-   Touched the layout or the PDF: .NET port + parity fixtures.
+   if not, it goes into the layout engine (`core/crates/uo-docx-layout`) and the canvas painter
+   (`core/crates/uo-wasm/js/paint.ts`) (applies to the viewer, the PDF and the .NET facade, the same engine).
 5. **Lossless save** — writing through the `SourceStore` patches, never
    rebuilding from scratch; new XML follows what Word writes. `lossless-check` +
    `word-open-check` (Word opens it without repairing).
@@ -100,7 +100,7 @@ Status: `—` to do · `in progress` · `done`.
 | Workstream | Includes | Status |
 |---|---|---|
 | Shapes | insert and edit shapes | — |
-| Charts | insert/edit charts on top of `shared/charts` | — |
+| Charts | insert/edit charts on top of `core/crates/uo-charts` | — |
 | SmartArt | insert/edit | — |
 | Equations | equation editor (OMML) | — |
 | Decorative text | WordArt; Drop Cap; Signature Line; Quick Parts | — |
@@ -140,7 +140,7 @@ Status: `—` to do · `in progress` · `done`.
 | Picture | Group and Align/Distribute several objects: depend on multiple selection and on groups (Shapes workstream) |
 | Picture | 3D rotation/perspective: written and preserved, but drawn flat |
 | Picture | Outside this workstream: Remove Background, Artistic Effects (the ones in the file remain visible), Picture Layout (SmartArt), Change Picture from Online Pictures/Icons, Set as Default Layout |
-| Picture | Charts and slides-core still have their own copies of the color math; move them to `shared/drawingml` |
+| Picture | `uo-charts` and `uo-dml-render` still have their own copies of the color math; move them to `uo-drawingml` |
 | Page | Design tab: document Themes (colors, fonts, effects) and style sets are missing — a workstream of its own |
 | Page | The "Auto" size of the custom watermark was inferred, not measured; the hex of a theme color may differ by ±1 |
 | Table of contents | Add Text cannot be measured through COM; it follows the rule described by MVP Suzanne Barnhill |

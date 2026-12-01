@@ -91,8 +91,8 @@ jobs:
             v=$(node -p "require('./$f/package.json').version")
             if [ "$v" != "$VERSION" ]; then echo "::error file=$f/package.json::version $v, expected $VERSION"; bad=1; fi
           done
-          nv=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' dotnet/Directory.Build.props)
-          if [ "$nv" != "$VERSION" ]; then echo "::error file=dotnet/Directory.Build.props::Version $nv, expected $VERSION"; bad=1; fi
+          nv=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' core/dotnet/Directory.Build.props)
+          if [ "$nv" != "$VERSION" ]; then echo "::error file=core/dotnet/Directory.Build.props::Version $nv, expected $VERSION"; bad=1; fi
           grep -q "^## $VERSION " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no '## $VERSION' section"; bad=1; }
           exit $bad
 
@@ -132,22 +132,16 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Test
-        if: inputs.run_tests
-        run: npm test
-
-      - name: Fonts license check
-        run: node tools/fonts/check-fonts.mjs
-
-      # the engine="rust" modules of every product (docs/publishing.md step 2), one uo-wasm build per module,
+      # the engine modules of every product (docs/publishing.md step 2), one uo-wasm build per module,
       # never a test build (no `count`: build-pkg refuses one, S11). File name = the one build-pkg looks for in
-      # core/target/pkg-wasm/ (shipWriteWasm, shipSlidesWasm, shipSheetWasm); UO_REQUIRE_ENGINE_WASM makes
-      # build-pkg fail when any is missing.
+      # core/target/pkg-wasm/ (shipEngineWasm, shipDocWasm, shipCompareWasm, shipSlidesWasm, shipSheetWasm,
+      # shipConverterWasm); UO_REQUIRE_ENGINE_WASM makes build-pkg fail when any is missing.
       #   document-viewer, write   uo-write.wasm (write), uo-write-editor.wasm (session)
       #   slides-viewer, slides    uo-slides.wasm (slides), uo-slides-editor.wasm (slides,slides-edit),
       #                            uo-slides-ppt.wasm (slides-ppt: the .ppt converter, loaded on demand)
-      #   sheet                    uo-sheet.wasm (sheet), uo-sheet-editor.wasm (sheet,sheet-edit),
+      #   sheet                    uo-sheet-editor.wasm (sheet,sheet-edit: the only engine module of the element),
       #                            uo-xls.wasm (sheet-xls), uo-sheet-export.wasm (sheet-export)
+      #   compare, write           uo-compare.wasm (compare); write, document-viewer: uo-doc.wasm (write-doc, .doc only)
       #   converter                uo-docx-export.wasm (docx-export), uo-sheet-export.wasm, uo-slides-export.wasm
       #                            (shipConverterWasm: a missing module always fails the converter)
       - name: Rust toolchain
@@ -168,7 +162,6 @@ jobs:
           build uo-slides.wasm         slides
           build uo-slides-editor.wasm  slides,slides-edit
           build uo-slides-ppt.wasm     slides-ppt
-          build uo-sheet.wasm          sheet
           build uo-sheet-editor.wasm   sheet,sheet-edit
           build uo-xls.wasm            sheet-xls
           build uo-sheet-export.wasm   sheet-export
@@ -178,6 +171,14 @@ jobs:
           # converter (rust-only plan Step 4): uo-docx-export.wasm, with uo-sheet-export.wasm and uo-slides-export.wasm above
           build uo-docx-export.wasm    docx-export
           ls -l target/pkg-wasm
+
+      # after the engine modules: the converter's tests run its three export modules from core/target/pkg-wasm
+      - name: Test
+        if: inputs.run_tests
+        run: npm test
+
+      - name: Fonts license check
+        run: node tools/fonts/check-fonts.mjs
 
       # writes <package>/publish/ for every package (tools/build-pkg.mjs)
       - name: Build the publishable folders

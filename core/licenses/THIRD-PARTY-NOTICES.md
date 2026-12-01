@@ -3,11 +3,11 @@
 The Rust core ships compiled in thirteen artifacts. This file lists the third-party components in each, with the
 licence expression and the licence texts kept beside it (paths relative to this file).
 
-- wasm: `chunks/uo-write.wasm` in `@universal-office/write` and `@universal-office/document-viewer` (engine="rust").
-- wasm-editor: `chunks/uo-write-editor.wasm` in `@universal-office/write` (the editor, engine="rust").
-- wasm-slides: `chunks/uo-slides.wasm` in `@universal-office/slides-viewer` and `@universal-office/slides` (engine="rust").
+- wasm: `chunks/uo-write.wasm` in `@universal-office/write` and `@universal-office/document-viewer` (the viewer).
+- wasm-editor: `chunks/uo-write-editor.wasm` in `@universal-office/write` (the editor).
+- wasm-slides: `chunks/uo-slides.wasm` in `@universal-office/slides-viewer` and, as `uo-slides-editor.wasm` (the same third-party crates), in `@universal-office/slides`.
 - wasm-slides-ppt: `chunks/uo-slides-ppt.wasm` in the same two packages (the lazily loaded .ppt converter).
-- wasm-sheet: `chunks/uo-sheet.wasm` in `@universal-office/sheet` (the viewer, engine="rust").
+- wasm-sheet: `uo-sheet.wasm`, the Sheet viewer build (not shipped since 0.10; its crates are a subset of wasm-sheet-editor).
 - wasm-sheet-editor: `chunks/uo-sheet-editor.wasm` in `@universal-office/sheet` (the editor; it also opens the workbooks whose open recalculates).
 - wasm-xls: `chunks/uo-xls.wasm` in `@universal-office/sheet` (the lazily loaded .xls converter).
 - wasm-sheet-export: `chunks/uo-sheet-export.wasm` in `@universal-office/sheet` (the lazily loaded exporters: CSV/TSV, ODS, SpreadsheetML 2003, HTML, Markdown, PDF) and `@universal-office/converter`.

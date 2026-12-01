@@ -8,7 +8,7 @@ Deliverables: a **web component** (`<universal-write>`) and the Universal Write
 the `./viewer` entry that only registers `<universal-document-viewer>`),
 `@universal-office/document-viewer` (viewer only) and `@universal-office/compare`
 — see `docs/publishing.md`. On NuGet, the layout engine and .docx editing
-ship in `UniversalOffice.Docx` (`dotnet/`).
+ship in `UniversalOffice.Docx` (`core/dotnet`, a facade over the same Rust core).
 
 ## Core methodology: the reference app as an oracle
 
@@ -23,73 +23,69 @@ describes the format, not the layout/editing behavior). Instead:
 4. For rendering: the reference app exports to PDF/XPS; we rasterize and compare
    pixel by pixel with the output of our layout engine (differential testing).
 5. Each experiment becomes versioned knowledge in `tools/word-lab/results/`
-   and, later, a regression test in the corresponding package.
+   and, later, a regression test in the crate that owns the rule.
 
 ## Structure
 
+Since 0.10 the engine is the Rust core (`core/`, see `core/README.md`); the packages here
+are the shells around it. Each Word rule still lives in ONE place: the crate that owns it.
+
 ```
 packages/
-  docx-core/   Document model + OOXML parse/serialize.
-               GOLDEN RULE: lossless round-trip. Parts/attributes we do not
-               understand yet are preserved byte for byte (rawXml passthrough).
-               Also reads binary .doc (`docx-core/src/doc`: convertDocToDocx) —
-               the .doc becomes an in-memory .docx and follows the same path.
-  docx-layout/ LAYOUT ENGINE (no DOM): full OOXML cascade, line
-               breaking, pagination (widows/orphans, keep with next), tables
-               (border bands, vertical cells, split rows), sections
-               and columns, headers/footers, notes, fields (PAGE/NUMPAGES/
-               SECTIONPAGES/PAGEREF/SEQ/REF and `=` formulas over them), PDF
-               links and bookmarks, floating objects with wrap contour, floating
-               tables and EMF. Output: page tree → paint items
-               (glyphs, rectangles, images, transforms) + lines with
-               per-character offsets (cursor/selection) + positioned objects.
-               The SAME tree feeds the editor canvas, exportPdf and the .NET
-               port (`dotnet/src/UniversalOffice.Docx/DocxLayout`, parity tested).
-               Each Word rule is MEASURED against the synthetic oracle
-               (`tools/layout-oracle`) and becomes a case in `test/oracle/<group>`.
-               See packages/docx-layout/README.md.
-               Includes `src/typography` (typographic base: TTF/OTF/TTC parsing
-               — cmap, hmtx, kern, GPOS —, metrics, hyphenation and the OLD
-               canvas layout, layout="legacy") and `src/pdf-writer` (PDF
-               generator: writer, TrueType subsetting, Type0/Identity-H).
-               docx-core also carries the DOM-free conversions: `src/export`
-               (HTML/Markdown) and `src/odf` (read/write .odt).
-  viewer/      Web component <universal-document-viewer> (read-only), same
-               engine and same `paintItems` as the editor.
-  editor/      Web component <universal-write>. Paints the docx-layout tree on a
-               canvas (its own caret, selection and IME — contenteditable CANNOT
-               reproduce the reference app's layout); header/footer
-               editing and object dragging use the engine's lines/objects.
-               Editing = operations on the docx-core model, mirroring
-               the XML mutations observed in word-lab. exportPdf uses the
-               same engine (fallback: PDF from the canvas).
-  compare/     Document diff + web component <universal-write-diff>. Myers/
-               histogram engine PORTED from OpenCompare (opaque tokens; fixes
-               are synced in both directions). Tokenizes docx-core blocks:
-               an image takes part in equality BY BYTE (hash in the key + memcmp);
-               equal content with different formatting becomes a 'minor' change
-               (formatOnly) without breaking alignment. <universal-write-diff> displays in the
-               DOM (selectable text — a decision inherited from the OpenCompare
-               viewer), side-by-side in a single grid, with word-level
-               intra-paragraph refinement and nested diff of table rows.
+  editor/      Web component <universal-write>: the shell around the engine's
+               editing session (`chunks/uo-write-editor.wasm`, the uo-wasm
+               `session` build): input, caret and IME on a canvas (contenteditable
+               CANNOT reproduce the reference app's layout), the bars, plugins,
+               the formatting policy, notices, side panels, scrolling and zoom.
+               `rust-engine*.ts` is the bridge to the session; the public types
+               are the package's own (`write-types.ts`).
+  viewer/      Web component <universal-document-viewer> (read-only) over the
+               viewer build (`chunks/uo-write.wasm`, `write` feature; a `.doc`
+               through `uo-doc.wasm`); same pages and same painter as the editor.
+  compare/     <universal-write-diff> and `compareDocx`/`diffDocx` over
+               `chunks/uo-compare.wasm` (the Myers/histogram engine ported from
+               OpenCompare, now in `uo-docx` `compare`; fixes are synced in both
+               directions). The element displays the diff in the DOM (selectable
+               text), side by side in a single grid.
+
+core/crates/ (the engine, Rust)
+  uo-docx/         Document model, reader and LOSSLESS writer (parts/attributes
+                   not understood are preserved byte for byte), the editing
+                   session, the Editing API (server), .doc (`doc`), ODF (`odf`),
+                   the HTML/Markdown exporters (`export`) and the comparison.
+  uo-docx-layout/  LAYOUT ENGINE: full OOXML cascade, line breaking, pagination,
+                   tables, sections and columns, headers/footers, notes, fields,
+                   floating objects with wrap contour. Output: the display list
+                   (`uo-render`) for the canvas and the PDF. Each Word rule is
+                   MEASURED against the synthetic oracle (`tools/layout-oracle`,
+                   cases in `core/tests/fixtures/word-layout-oracle/<group>`).
+  uo-fonts, uo-pdf, uo-render, uo-drawingml, uo-image, uo-opc
+                   fonts and hyphenation, the PDF/XPS writer, the display list,
+                   DrawingML, images, containers.
+  uo-wasm/js/paint.ts   the canvas painter of the display list (editor and viewer).
+  uo-ffi + core/dotnet  the same engine for .NET (`UniversalOffice.Docx`).
 tools/
   word-lab/    Oracle: COM experiments + diffs + PDF export for
                visual comparison.
   layout-oracle/ LAYOUT oracle: synthetic .docx cases → Word (invisible
-               COM) → PDF → measured lines (<case>.word.json, versioned;
-               Word's PDFs stay out of git — they embed Microsoft fonts).
+               COM) → PDF → measured lines (<case>.word.json, versioned under
+               core/tests/fixtures/word-layout-oracle; Word's PDFs stay out of
+               git — they embed Microsoft fonts).
   corpus-lab/  Validation against real documents (outside the repository):
-               run-engine.mjs (engine → PDF), compare.py (lines/pages/pixels
+               run-ours (the product element → PDF), compare.py (lines/pages/pixels
                against Word's PDF), sbs.py (side by side). Nothing from the corpus
                goes into git.
 ```
+
+Labs whose "ours" side was the old TS engine in Node now load the FROZEN 0.9 TS
+(`tools/lib/frozen-ts.mjs`, outside the repository); see `docs/development.md`.
 
 ## Fundamental decisions
 
 - **Canvas, not DOM/contenteditable.** "Identical rendering" requires controlling
   every line break and glyph position. The browser would never break lines
   exactly like the reference app. We build our own line breaker using real font
-  metrics (TTF/OTF parsing — hmtx/kern/GPOS), like post-2021 Google
+  metrics (TTF/OTF parsing — hmtx/kern/GPOS, `uo-fonts`), like post-2021 Google
   Docs.
 - **The reference app's units internally**: twips (1/20 pt) for layout, EMUs for
   drawing, half-points for font size. Conversion to px only at the moment
@@ -102,9 +98,9 @@ tools/
 
 ## Phases
 
-1. **Oracle infrastructure** (word-lab) + docx-core — implemented; incremental
+1. **Oracle infrastructure** (word-lab) + the document model — implemented; incremental
    preservation of unknown OOXML after editing is still a critical gap.
-2. **Base layout** — the `docx-layout` engine (canvas + PDF + .NET) validated rule by
+2. **Base layout** — the layout engine (`uo-docx-layout`: canvas + PDF + .NET) validated rule by
    rule against the oracle and against ~1000 real documents with Word's PDFs
    (results in `COMPATIBILITY.md`).
 3. **Editor** — caret, selection, IME, clipboard, undo/redo and Web Component in use.

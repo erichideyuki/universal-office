@@ -7,7 +7,7 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "build:demo": "esbuild src/index.ts --bundle --format=esm --outfile=demo/bundle.js --alias:@universal-office/ui=../../../shared/ui/src/index.ts --alias:@universal-office/fonts=../../../shared/fonts/src/index.ts",
+    "build:demo": "node demo/build.mjs",
     "test": "vitest run",
     "build:pkg": "node ../../../tools/build-pkg.mjs compare"
   },

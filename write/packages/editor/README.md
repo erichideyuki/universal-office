@@ -616,7 +616,7 @@ controls and bookmarks inside it).
 | Sort | `sortInfo(separator?)` → `{ kind: 'table' \| 'paragraphs', columns: [{ text, guess }], header, mergeError }`, `sort({ keys: [{ column, type: 'text' \| 'number' \| 'date', desc }], header, caseSensitive, separator })` — up to three keys (the dialog); text compares like Word (pt-BR word sort); tables with merged cells are refused (`uw-sort-error`) |
 | Formula | `suggestFormula()` (`=SUM(ABOVE)` / `=SUM(LEFT)` like Word), `previewFormula(formula, numberFormat?)`, `insertFormula(formula?, numberFormat?)` — a `{ =… }` field with `SUM`, `AVERAGE`, `COUNT`, `MAX`, `MIN`, `PRODUCT`, `ABS`, `INT`, `MOD`, `ROUND`, `SIGN`, `IF`, `AND`, `OR`, `NOT`, `TRUE`, `FALSE`, `DEFINED`, cell references (`A1`, `B2:C4`), `ABOVE` · `BELOW` · `LEFT` · `RIGHT`, and a number format (`\# "#.##0,00"`); `updateFields()` (F9) recalculates them |
 | Clipboard | `copy()` · `cut()` of cells and tables (tab-separated text + HTML), `paste()` (cells over the selection, HTML tables become tables), `pasteCells('overwrite' \| 'rows' \| 'nest' \| 'text')`, `hasCellsClip()` |
-| Excel spreadsheet | `insertSpreadsheet()` · `editEmbeddedObject(run)` (double-click the object): an embedded Excel worksheet edited in `<universal-sheet>`, saved like Word (`w:object` + the workbook in `word/embeddings`). The page supplies the Sheet product: `editor.sheetLoader = () => import('@universal-office/sheet')`; `canEmbedSpreadsheet()` says whether it is available |
+| Excel spreadsheet | `insertSpreadsheet()` · `editEmbeddedObject(at?)` (double-click the object; `at` is the object's position, the caret's by default): an embedded Excel worksheet edited in `<universal-sheet>`, saved like Word (`w:object` + the workbook in `word/embeddings`). The page supplies the Sheet product: `editor.sheetLoader = () => import('@universal-office/sheet')`; `canEmbedSpreadsheet()` says whether it is available |
 
 With `topbar`, the commands are in Insert › Table (grid, Insert Table, Draw
 Table, Convert, Excel Spreadsheet, Quick Tables), Format › Table and Tools ›
@@ -1098,8 +1098,9 @@ styles). Alt+Shift+O (Option+Shift+O on a Mac) marks an entry.
 
 | Event | `detail` | When |
 |---|---|---|
-| `uw-ready` | `{ offline, plugins }` | Initialization finished. |
-| `uw-change` | — | The document is about to change (fired before the edit is applied — read the new state on the next frame). |
+| `uw-ready` | `{ offline, plugins }` | Initialization finished: the engine is ready and the first document is open (`whenReady()` resolves). |
+| `uw-engine-error` | `{ reason, error }` | The engine could not start: `reason` `'no-webassembly'` or `'load'` (see [The engine](#the-engine-webassembly)). |
+| `uw-change` | — | The document changed (fired after the engine applied the edit). |
 | `uw-protected` | `{ active, hasFields }` | Protected View turned on or off. |
 | `uw-blocked` | `{ reason: 'protected' }` | Header/footer editing was refused because the document is protected. |
 | `uw-zoom` | `{ zoom }` | Zoom changed. |

@@ -94,9 +94,12 @@ git tag v0.9.3 && git push origin v0.9.3
 
 Or **Actions → Release desktop → Run workflow** and give the tag. The tag must
 match the version in `desktop/package.json` (the workflow fails otherwise).
-For each OS the workflow installs the shared packages, the three product
-workspaces and `desktop/`, rebuilds the three editor pages
-(`npm --prefix desktop run build:demos`), runs `npm --prefix desktop run dist`
+An `engine` job first builds the Rust engine modules (WebAssembly: the same
+on every OS, so built once) and hands them to the OS jobs. For each OS the
+workflow installs the shared packages, the three product workspaces and
+`desktop/`, rebuilds the three editor pages with those modules next to their
+chunks (`npm --prefix desktop run build:demos`, `UO_REQUIRE_ENGINE_WASM=1`: a
+missing module fails the build), runs `npm --prefix desktop run dist`
 (icons, license, electron-builder) and, on Linux, also the snap and the
 filled-in Flatpak manifest. Review the draft on this repository's Releases page
 and hit **Publish** (keep "pre-release" ticked while in beta).
@@ -230,7 +233,9 @@ Their CI downloads the newest AppImage and checks its `.desktop`/AppStream.
 ```bash
 npm run install:all                        # shared packages + the three products
 npm ci --prefix desktop
-npm --prefix desktop run build:demos       # the three editor pages
+# the Rust engine modules in core/target/pkg-wasm (cargo build -p uo-wasm --features <f>
+# --target wasm32-unknown-unknown --profile wasm, per module: tools/lib/engine-wasm.mjs)
+npm --prefix desktop run build:demos       # the three editor pages + their .wasm
 npm --prefix desktop start -- --editor=sheet  # dev run (or a file path, or nothing)
 npm --prefix desktop run smoke             # dev smoke, hidden windows
 npm --prefix desktop run dist              # installers for the current OS

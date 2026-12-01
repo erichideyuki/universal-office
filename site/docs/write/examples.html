@@ -455,12 +455,10 @@ wd.addEventListener('close-request', () =&gt; {
 
       <h3 id="diff-programmatic">Programmatic diff (report / CI)</h3>
       <p>Skip the UI and compute the diff directly — useful for change reports or gating a pipeline.</p>
-      <pre><code>import { diffDocuments, DocxPackage, readFullDocument } from '@universal-office/compare';
+      <pre><code>import { diffDocx } from '@universal-office/compare';
 
-const a = readFullDocument(DocxPackage.load(aBytes));
-const b = readFullDocument(DocxPackage.load(bBytes));
-
-const { edits, stats } = diffDocuments(a, b, { algorithm: 'histogram', intraWord: true });
+// the comparison runs in WebAssembly (chunks/uo-compare.wasm; in Node.js, configureCompare(bytes) first)
+const { edits, stats } = await diffDocx(aBytes, bBytes, { algorithm: 'histogram', intraWord: true });
 
 if (stats.changed + stats.inserted + stats.deleted &gt; 0) {
   console.log('Documents differ:', stats);
@@ -477,7 +475,7 @@ if (stats.changed + stats.inserted + stats.deleted &gt; 0) {
   </div>
 
   <script type="module">
-    import '/assets/universal-office.js?v=37';
+    import '/assets/universal-office.js?v=72';
     const { createMentionPlugin } = window.UniversalOffice;
     const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
     const bytesOf = async (u) => new Uint8Array(await (await fetch(u)).arrayBuffer());

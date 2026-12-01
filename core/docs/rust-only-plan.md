@@ -255,6 +255,95 @@ Root scripts (`install:all`, `build`, `test`, `lab:*`), `ci.yml`, `rust-core.yml
 site bundles (`site/assets/*.js` rebuilt with chunks), labs (the COM side stays; the "ours" side moves to Rust or the
 frozen roots), READMEs (`engine="rust"` text), `docs/`, `CLAUDE.md` (package map and the "um lugar só" sections).
 
+### Step 6a as built (2026-12-01) — demos, the desktop app and the site on the Rust products
+
+- **One helper, `tools/lib/engine-wasm.mjs`**: the engine JS sources → the modules each loads with
+  `new URL('<name>.wasm', import.meta.url)` (`ENGINE_WASM`, as `build-pkg`'s `ENGINE_SOURCES`), each module's env variable,
+  features and identifying exports (`MODULES`, the checks of `ship*Wasm`: compiles, `needs`/`never`, no test exports, no
+  counting allocator); `shipEngineModules(metafile, …)` copies, next to EVERY esbuild output that holds an engine source,
+  the modules it loads (from `core/target/pkg-wasm` or the variable; missing = warning, fatal with
+  `UO_REQUIRE_ENGINE_WASM=1`); `recordSiteModules` writes `site/assets/engine-modules.json` (per site bundle, each module
+  with the sha256 of its sorted export names). `UO_TOOLS_ROOT` = a checkout with node_modules (as `build-pkg`).
+- **Demos** — every build is a `demo/build.mjs` over the helper (package scripts `build:demo`, `build:offline-demo`,
+  `build:site-live` call it; the modules are git-ignored in each demo, `*.wasm` + `chunks/*.wasm`):
+  - editor (`write/packages/editor/demo`): `bundle.js` + `sheet-bundle.js` (the embedded `<universal-sheet>`, now one
+    esbuild with the editor: shared chunks; versioned, `write/.gitignore` no longer ignores it) in `chunks/`, with
+    `uo-write-editor`, `uo-write`, `uo-doc`, `uo-compare`, `uo-sheet-editor`, `uo-xls`, `uo-sheet-export` beside their chunks;
+    `--offline` embeds the editor's module (`configureEngine({ wasm })`, binary loader: still no fetch) — it needs the local
+    proprietary fonts of `tools/word-lab/fonts`, absent here, so not built; `--site` → `site/assets/universal-office.js`.
+  - document-viewer (`uo-write`, `uo-doc` next to `bundle.js`; samples from `core/tests/fixtures/docx/doc`), compare
+    (`uo-compare`; default pair = `site/assets/samples/rel-v{1,2}.docx`, serve the repository root), sheet (splitting:
+    `chunks/` + its three modules; `--site`), slides-viewer (`bundle.js`/`controls-bundle.js` + `uo-slides`, `uo-slides-ppt`),
+    slides (`chunks/` + `uo-slides`, `uo-slides-editor`, `uo-slides-ppt`, `uo-slides-export`; `--site`).
+  - Headless Chromium (Playwright 1.61 of the main checkout, `chromium-1248`; screenshots `core/target/tmp/s6a/*.png`): 8/8 —
+    editor (opens `estilos.word.docx`, types, `save` docx/pdf/html, opens `tabelas.doc` through `uo-doc.wasm`), the embedded
+    sheet bundle (`=2+3` → CSV `5`), document-viewer (`.docx` 5 pages, `.doc`), compare (stats), sheet (`=6*7`, xlsx, CSV, PDF),
+    slides-viewer (`.pptx`, `.ppt`) and its controls page, slides (add slide, `savePptx`, Markdown + PDF through
+    `uo-slides-export.wasm`). The only 404s are the proprietary fonts and the open fonts `fonts:sync` copies (not synced here).
+- **Desktop**: `build:demos` builds the three pages with their modules; `package.json` `extraResources` ships `*.wasm` and
+  `chunks/*.{js,wasm}` for the three (the Sheet page has chunks now); the server types `.wasm` as `application/wasm` and sends a
+  CSP on the editor pages (`script-src 'self' 'wasm-unsafe-eval'`, `worker-src 'self' blob:` for the spell checker,
+  `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`; the welcome page keeps its own `<meta>`).
+  `build/gen-licenses.mjs`: hyphenation notice from `core/crates/uo-fonts/data/hyphen`, the Rust engine's notices
+  (`core/licenses`, `verifyNotices` for the eleven modules' artifacts → `licenses/rust-engine/`), pdfjs-dist dropped (went with
+  the converter), lit / `@material/material-color-utilities` / tslib added (they were in the pages and missing), fflate kept.
+  `build/smoke.mjs` checks the engine of each editor (`whenReady`/`ready`/`rustReady`, the main module fetched) and that the CSP
+  is in force (eval blocked, WebAssembly running, no other violation): **45/45** with Electron 42.5.2 (the frozen worktree's,
+  hidden windows). `smoke:packaged` **not run** (the packaged app shows real windows: never on the user's desktop); instead
+  `electron-builder --dir` with the cached Electron (no download) → `dist/win-unpacked` (79 MB resources, every chunk and
+  module present), and the three pages served from those resources with the packaged routes in headless Chromium: 3/3.
+  `release-desktop.yml`: an `engine` job builds the eleven modules once (ubuntu) → artifact → the OS jobs download them into
+  `core/target/pkg-wasm` and run `build:demos` with `UO_REQUIRE_ENGINE_WASM=1`; the release job downloads only `dist-*`;
+  `install:converter` dropped (no editor imports it). `RELEASING.md` says so.
+- **Site**: the three live bundles rebuilt from the Rust-only products, one minified file each (`universal-office.js`
+  5,494 → 2,862 KB, `universal-sheet.js` 4,560 → 663 KB, `universal-slides.js` 3,520 → 680 KB), their modules next to them
+  (git-ignored, `site/assets/.gitignore`), `engine-modules.json` versioned; `live*.html` cache keys bumped.
+  `tools/site/build-dist.mjs` copies the listed modules into `dist/site/assets` (skips `.gitignore`) and fails on a missing
+  module or one whose exports changed since the bundles were built; `pages.yml` builds the eleven modules first (and runs on
+  `tools/lib/engine-wasm.mjs`). Headless Chromium on `dist/site`: 5/5 (index; live Write/Sheet/Slides open, edit, save/export;
+  `docs/write/examples.html` editor + diff). `site/assets/README.md` describes the bundles and modules.
+- **GIFs**: `tools/gifs/record.mjs` over the new `publish/` (types `.wasm`; `UO_TOOLS_ROOT`, `UO_CHROMIUM`): the six GIFs
+  re-recorded (39 s, ffmpeg installed, no download).
+- `tools/check-no-ts-engine.mjs`: `PENDING` empty (gen-licenses fixed); green. `build-pkg` all packages green (0 TS engine
+  modules; converter with `UO_TOOLS_ROOT` = the frozen worktree, the main checkout has no converter toolchain). Fonts check:
+  no proprietary font.
+- **Left**: `site/docs/write/examples.html` imports `universal-office.js?v=37` (docs frontier: bump the cache key);
+  `slides/tools/ppt-lab/harness.bundle.js` (lab) still holds old TS code; `smoke:packaged` to run by the maintainer (shows
+  windows).
+
+### Step 6b as built (2026-12-01) — documentation, READMEs and CI
+
+- **READMEs**: root `README.md` (one Rust engine, WebAssembly and the CSP `'wasm-unsafe-eval'` in "Browser support", how the
+  `chunks/*.wasm` are served and `whenReady()` in the quick start, the NuGet table = the four facades `Docx`/`Xlsx`/`Pptx`/
+  `Converter`, `UniversalOffice.Core` discontinued); `core/README.md` rewritten (crate map, the twelve `uo-wasm` modules with
+  their features and packages, commands); product READMEs: viewer (`udv-engine-error` in the events, readiness and
+  `configureEngine({ wasm, doc })`, the CSP directives `connect-src`/`img-src blob:`/`frame-src blob:` of SEC-M1-9, the wasm2js
+  `engine: 'auto'` wording), editor (`uw-engine-error`, `uw-ready` = engine ready, `uw-change` after the edit,
+  `editEmbeddedObject(at?)`), slides (the PDF limitation was 0.9's converter painter; the viewer's events on the editor). The
+  NuGet READMEs were already consistent. `npm run docs:site` regenerated the four generated pages (the Sheet page was stale
+  since C1); the hand-written `<universal-write>` pages (index: engine section, no `layout` attribute; events; api:
+  `whenReady`/`ready`/`configureEngine`; examples: `diffDocx`) and the diff page (async `loadPair`, `loadView`, `compareDocx`/
+  `diffDocx`/`configureCompare`, the engine section).
+- **docs/**: `development.md` (structure without the TS packages, commands incl. `check:ts-engine`/`build:converter-wasm`/labs,
+  workspaces, "The engine modules", "The frozen TS reference and the labs"), `publishing.md` (step 2 = the table of the twelve
+  modules with features, variables and packages; the internal packages are `fonts`/`ui`/`spell`), `security.md` (link filters
+  in every component and the Rust Editing API's scheme allowlist; S1/S6 were the 0.9 C#, gone in 0.10, gates SEC1/SEC2).
+  Architecture docs: `write/`, `sheet/`, `slides/ARCHITECTURE.md` point at the crates and painters; `write/BACKLOG.md` and
+  `write/COMPATIBILITY.md` only where they named deleted modules; `slides/tools/ppt-lab/playback/README.md`;
+  `core/docs/HANDOFF.md` "Where things are". `core/licenses` text (and `gen-notices.mjs`, `--check` green) without
+  `engine="rust"`; `uo-sheet.wasm` marked as not shipped.
+- **CI**: `uo-pptx/js/selftest-drawops.mjs` passes 12/12 locally with the frozen root, 10 + 2 skipped without (its lists lacked
+  the codec's `advances`). Every workflow parses; a checker (`core/target/tmp/check-workflows.py`, not committed) resolved 381
+  references (paths, `npm run` scripts in the targeted `package.json`, `cargo -p`, `--features`, `--test` targets) and the
+  contexts of job-level `name`/`if`/`runs-on`/`env`/`environment`/`strategy`: the only broken reference was
+  `publish-packages.yml` check job reading `dotnet/Directory.Build.props` (→ `core/dotnet/`). Also in `publish-packages.yml`:
+  "Test" ran before the engine modules (the converter's tests need them) → moved after "Engine modules"; the unshipped
+  `uo-sheet.wasm` build dropped. `rust-core.yml` comments without `engine="rust"`.
+- **CLAUDE.md**: not edited; the proposed replacement of its outdated sections is `core/target/tmp/claude-md-proposal.md`.
+- **Left**: `release-desktop.yml` builds the demos without building the engine modules (the desktop frontier's demos warn and
+  ship without them); historical records (`core/docs/modules/**`, `port-status.md`, `slides-sheet-port-plan.md`,
+  `REVIEW-*.md`, `PLAN-VIEWER.md`, `experiments/`) keep naming the deleted packages on purpose.
+
 ## Order and parallelism
 
 Wave A (parallel, separate files): Step 0 · Sheet S1+S2 · Slides P1+P2+P4+P5. Wave B: Write W1–W3, W5, then W4.

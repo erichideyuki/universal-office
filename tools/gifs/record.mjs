@@ -7,6 +7,10 @@
  *
  * Chromium HEADLESS (Playwright do workspace do Slides): sem janela, sem roubar
  * o foco. Quadros PNG → ffmpeg (paleta em duas passadas) → GIF.
+ * 0.10: the products run on the Rust engine — the publish/ folders carry the
+ * engine modules in chunks/ (served as application/wasm). UO_TOOLS_ROOT=<checkout
+ * with node_modules> (a worktree without them); UO_CHROMIUM=<chrome.exe> when
+ * Playwright's own browser revision is not installed.
  *
  * Uso: node tools/gifs/record.mjs [cena…]   (sem argumentos: todas)
  * Cenas: document-viewer, write, compare, sheet, slides-viewer, slides
@@ -24,13 +28,13 @@ import { translatePptx } from './translate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'site', 'assets', 'gifs');
-const { chromium } = createRequire(path.join(ROOT, 'slides', 'package.json'))('playwright');
+const { chromium } = createRequire(path.join(process.env.UO_TOOLS_ROOT ? path.resolve(process.env.UO_TOOLS_ROOT) : ROOT, 'slides', 'package.json'))('playwright');
 
 const W = 960, H = 600, GIF_W = 800;
 
 // ── servidor: o repositório + páginas e documentos gerados em /__gif/ ──────────
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
-  '.ttf': 'font/ttf', '.docx': 'application/octet-stream', '.xlsx': 'application/octet-stream', '.pptx': 'application/octet-stream', '.css': 'text/css' };
+  '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.docx': 'application/octet-stream', '.xlsx': 'application/octet-stream', '.pptx': 'application/octet-stream', '.css': 'text/css' };
 const virtual = new Map([
   ['/__gif/report.docx', reportDocx(false)],
   ['/__gif/report-v2.docx', reportDocx(true)],
@@ -249,7 +253,7 @@ SCENES.slides = async (pg, film) => {
 
 // ── execução ───────────────────────────────────────────────────────────────────
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SCENES);
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.UO_CHROMIUM ? { executablePath: process.env.UO_CHROMIUM } : {});
 try {
   for (const name of names) {
     if (!SCENES[name]) throw new Error(`cena desconhecida: ${name}`);

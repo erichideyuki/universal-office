@@ -1,8 +1,8 @@
 # Security — untrusted documents
 
 Maintenance notes on opening third-party documents (`.docx`/`.doc`, `.xlsx`/`.xls`, `.pptx`/`.ppt`, `.odt`) in the
-web components and on the server. Written on 2026-11-06 from a reading of the code (branch `rust-core`, whose viewers
-are the same as `main`'s); every finding names its file and line.
+web components and on the server. Written on 2026-11-06 from a reading of the code and brought up to date for 0.10
+(the Rust core is the only engine; the C#-only port is gone); every finding names its file.
 
 ## Is an antivirus required before showing a file in a viewer?
 
@@ -12,10 +12,11 @@ does with it, and the components do none of it:
 
 - **VBA macros** (`.docm`/`.pptm`/`.xlsm`) are never run (Write only preserves `vbaProject.bin`);
 - **embedded OLE objects**: only the preview picture stored in the file is drawn; the object is never activated
-  (Slides: `slides-core/src/read.ts`, `p:oleObj`);
+  (Slides: `core/crates/uo-pptx`, `p:oleObj`);
 - **DDE / executable fields**: fields are text computed by the engine;
-- **memory-corruption exploits of Office's native parsers**: the parsers are TypeScript (and safe Rust in the new
-  core) inside the browser sandbox — a malformed file ends in an exception or an error, not in code execution;
+- **memory-corruption exploits of Office's native parsers**: the parsers are safe Rust compiled to WebAssembly, inside
+  the browser sandbox (and the WebAssembly sandbox) — a malformed file ends in an error, not in code execution; on a
+  server the same code runs as the native library of the NuGet packages;
 - **network**: the components fetch no external resource named by the file (linked images/media are not
   downloaded); the only `fetch` calls are the document itself (`src` attribute) and the demos'.
 
@@ -23,13 +24,15 @@ does with it, and the components do none of it:
 
 1. **Hyperlinks with a dangerous scheme** — a file can carry `Target="javascript:…"` (or `data:`, `file:`…) in a link.
    A click may only open `http:`, `https:` and `mailto:`.
-   - Write already filters: `write/packages/viewer/src/universal-document-viewer.ts` (`SAFE_LINK`) and
-     `write/packages/editor/src/external-link.ts` (`EXTERNAL_LINK`).
-   - **Slides viewer does NOT filter**: `slides/packages/viewer/src/universal-slides-viewer.ts:1161`
-     (`window.open(hit, '_blank', 'noopener')` with the file's target). **Open finding.**
-   - **Sheet does NOT filter**: `sheet/packages/sheet/src/universal-sheet.ts:1559`
-     (`window.open(hl.target, '_blank', 'noopener')`). **Open finding.**
-   - Fix: Write's rule (`/^(https?|mailto):/i`), preferably as one helper in `shared/ui`.
+   Every component filters (0.10), with the same rule `/^(https?:|mailto:)/i` and `noopener,noreferrer`, after a
+   cancelable click event the host can handle itself:
+   - Write: `write/packages/viewer/src/universal-document-viewer.ts` (`SAFE_LINK`, `udv-link-click`) and
+     `write/packages/editor/src/external-link.ts` (`EXTERNAL_LINK`);
+   - Slides: `slides/packages/viewer/src/universal-slides-viewer.ts` (`SAFE_LINK`; `link-schemes="any"` opts out);
+   - Sheet: `sheet/packages/sheet/src/universal-sheet.ts` (`SAFE_LINK`, `us-link-click`);
+   - the Rust Editing API (server): hyperlink fields and plugin-inline URLs are checked against an allowlist of schemes
+     (`core/crates/uo-docx/src/api/fields.rs`, `DEFAULT_ALLOWED_SCHEMES` = `http`, `https`, `mailto`).
+   The 0.9.x line (Slides viewer and Sheet) opened the file's target unfiltered; 0.10 closes it.
 2. **Denial of service** — a zip bomb, a huge image, a document built to burn CPU or memory: it freezes the tab (or
    the process, on a server). An antivirus does not catch it. Mitigation: size, decompression and work limits; the
    Rust core applies limits to every untrusted input (`uo-opc` `Limits`, `DocxLimits`, `LayoutLimits`, `PdfLimits`,
@@ -48,15 +51,18 @@ does with it, and the components do none of it:
 
 WebAssembly needs `'wasm-unsafe-eval'` in a CSP that restricts `script-src` (it allows compiling WebAssembly only;
 `eval()`/`new Function()` stay blocked). Supported from Chrome/Edge 97, Firefox 102 and Safari/iOS 16.0; **Safari 15
-does not know it** (a strict policy there needs `'unsafe-eval'`). Today only the optional spell checker is WebAssembly
-(plus `worker-src blob:` for its Worker — `write` and `@universal-office/spellcheck` READMEs). With 0.10 the Rust
-engine is WebAssembly too; the plan and the plain-JS `wasm2js` fallback for hosts that cannot allow it are in
-`core/docs/modules/uo-bindings.md` (TS/Rust switch; "No-WebAssembly fallback").
+does not know it** (a strict policy there needs `'unsafe-eval'`). Since 0.10 every engine is WebAssembly, so every
+component needs it; the optional spell checker also needs `worker-src blob:` for its Worker (`write` and
+`@universal-office/spellcheck` READMEs). Without WebAssembly the components show an error and fire their engine-error
+event; only `<universal-document-viewer>` can run a plain-JS `wasm2js` build instead (`configureEngine({ js })`, not
+shipped; `core/docs/modules/uo-bindings.md` "No-WebAssembly fallback").
 
 ## Sanitizer and importer findings (.NET)
 
-The security review of the Editing API port (D3, `core/docs/modules/uo-docx-d3.md` §9) found points that hold for the
-**published C#** (`UniversalOffice.Docx` 0.9.x), not only for the port: **S1** — a `javascript:` hyperlink without
-`TargetMode="External"` survives the sanitizer; **S6** — the importer recurses per chained style, list or note, so a
-hostile document overflows the stack and kills a server process (the Rust port bounds the depth at 256). S2–S5, S7
-and S8 are in the same record. `main` is frozen for the port; fixing the published C# is the maintainer's decision.
+The security review of the Editing API port (D3, `core/docs/modules/uo-docx-d3.md` §9) found points in the **C# of
+0.9.x** (`UniversalOffice.Docx` 0.9.x): **S1** — a `javascript:` hyperlink without `TargetMode="External"` survives the
+sanitizer; **S6** — the importer recurses per chained style, list or note, so a hostile document overflows the stack and
+kills a server process. That C# is **gone in 0.10**: the NuGet packages are facades over the Rust core, where S6 is fixed
+(the depth is bounded at 256) and each conversion runs on its own thread with a large stack. The Rust sanitizer was ported
+with parity, so S1–S5, S7 and S8 behave as in 0.9 until the maintainer decides otherwise (gate SEC2 in
+`core/docs/gate-0.10-decisions.md`); whether to patch the 0.9.x line is gate SEC1.

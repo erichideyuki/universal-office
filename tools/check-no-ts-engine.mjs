@@ -38,9 +38,7 @@ const ALLOWED = {
  * Known references owned by another frontier of the rust-only plan: printed (not failed) until that frontier lands, each with
  * its fix. Keep this empty once they are done.
  */
-const PENDING = {
-  'desktop/build/gen-licenses.mjs': 'desktop (Step 6): the hyphenation notices moved to core/crates/uo-fonts/data/hyphen/THIRD-PARTY-NOTICES.md',
-};
+const PENDING = {};
 
 const CODE = /\.(m?[jt]s|cjs|tsx?|json|ya?ml|py|ps1|rs|cs|csproj|props|toml|sh)$/;
 /** An import, require or alias of a deleted package, or a path into a deleted tree (relative or repository-relative). */

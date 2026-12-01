@@ -5,7 +5,8 @@ name: Site
 # with "GitHub Actions" as the source). The published folder is dist/site, built
 # by tools/site/build-dist.mjs: the versioned files of site/ plus the open fonts
 # of shared/fonts/files — never the proprietary fonts that `npm run fonts:sync`
-# copies into site/assets/fonts on a developer machine.
+# copies into site/assets/fonts on a developer machine — plus the Rust engine
+# modules (.wasm) of the live examples, built below.
 #
 # Runs on every push to main that touches the site (or its builder) and by hand
 # (Actions → Site → Run workflow).
@@ -17,6 +18,7 @@ on:
       - 'site/**'
       - 'shared/fonts/files/**'
       - 'tools/site/build-dist.mjs'
+      - 'tools/lib/engine-wasm.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -40,6 +42,37 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+
+      # the live examples run on the Rust engine (0.10): the modules next to the
+      # versioned bundles of site/assets are build outputs (not in git) — the
+      # same release builds as publish-packages.yml "Engine modules"; build-dist
+      # copies the ones site/assets/engine-modules.json lists and fails if one is
+      # missing or its exports changed since the bundles were built
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
+
+      - name: Engine modules of the live examples
+        working-directory: core
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p target/pkg-wasm
+          build() {
+            cargo build -p uo-wasm --features "$2" --target wasm32-unknown-unknown --profile wasm
+            cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm "target/pkg-wasm/$1"
+          }
+          build uo-write.wasm          write
+          build uo-write-editor.wasm   session
+          build uo-doc.wasm            write-doc
+          build uo-compare.wasm        compare
+          build uo-sheet-editor.wasm   sheet,sheet-edit
+          build uo-xls.wasm            sheet-xls
+          build uo-sheet-export.wasm   sheet-export
+          build uo-slides.wasm         slides
+          build uo-slides-editor.wasm  slides,slides-edit
+          build uo-slides-ppt.wasm     slides-ppt
+          build uo-slides-export.wasm  slides-export
+          ls -l target/pkg-wasm
 
       - name: Build the site (dist/site)
         run: node tools/site/build-dist.mjs

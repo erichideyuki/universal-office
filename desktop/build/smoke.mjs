@@ -54,6 +54,17 @@ writeFileSync(join(T, 'probe.js'), `(() => {
   if (comp) {
     log({ lang: comp.getAttribute('lang'), tag: comp.localName });
     new MutationObserver(() => log({ langChanged: comp.getAttribute('lang'), tag: comp.localName })).observe(comp, { attributes: true, attributeFilter: ['lang'] });
+    // 0.10: the Rust engine (WebAssembly, under the page's CSP) starts in every editor; the .wasm modules it fetched
+    document.addEventListener('securitypolicyviolation', (e) => log({ csp: e.violatedDirective, blocked: e.blockedURI, tag: comp.localName }));
+    const wasmLoaded = () => performance.getEntriesByType('resource').map((r) => r.name).filter((n) => n.endsWith('.wasm')).map((n) => n.split('/').pop());
+    const engineUp = comp.localName === 'universal-write' ? comp.whenReady()
+      : comp.localName === 'universal-sheet' ? new Promise((r) => setTimeout(r, 1500)).then(() => comp.ready)
+      : new Promise((r) => setTimeout(r, 1500)).then(() => comp.rustReady()).then(() => { if (!(comp.getSlideCount() > 0)) throw new Error('no slides'); });
+    const timeout = new Promise((_, no) => setTimeout(() => no(new Error('engine timeout')), 45000));
+    Promise.race([engineUp, timeout]).then(
+      () => log({ engine: comp.localName, ok: true, wasm: wasmLoaded(), evalBlocked: (() => { try { (0, eval)('1'); return false; } catch { return true; } })() }),
+      (e) => log({ engine: comp.localName, ok: false, error: String(e), wasm: wasmLoaded() }),
+    );
   }
   if (window.universalSheet || window.universalSlides) {
     const b = window.universalSheet || window.universalSlides;
@@ -212,6 +223,20 @@ try {
   const slidesApi = rmsg(await waitFor((e) => rmsg(e).bridge === 'universalSlides', 'ponte do Slides')).api;
   check(['closeWindow', 'exportFile', 'listFonts', 'onOpenFile', 'onSaveBeforeClose', 'openPptx', 'print', 'resolveFonts', 'saveFile', 'setDirty', 'setTitleTheme'].every((k) => slidesApi.includes(k))
     && !slidesApi.includes('openDocx'), 'window.universalSlides: a superfície do Slides');
+
+  // 0.10: the Rust engine of each editor started (its .wasm served by the app, compiled under the editor pages' CSP)
+  const MAIN_MODULE = { 'universal-write': 'uo-write-editor.wasm', 'universal-sheet': 'uo-sheet-editor.wasm', 'universal-slides': 'uo-slides-editor.wasm' };
+  for (const [tag, module] of Object.entries(MAIN_MODULE)) {
+    const eng = rmsg(await waitFor((e) => rmsg(e).engine === tag, `motor de ${tag}`));
+    check(eng.ok && eng.wasm.includes(module), `${tag}: motor Rust pronto (${eng.ok ? eng.wasm.join(', ') : eng.error})`);
+    check(eng.ok && eng.evalBlocked === true, `${tag}: a CSP da página vale (eval bloqueado, WebAssembly permitido)`);
+  }
+  // violations other than the probe's own eval test (one per editor page that reported its engine)
+  const probeEvals = all((e) => rmsg(e).engine && rmsg(e).evalBlocked).length;
+  const violations = all((e) => rmsg(e).csp).map((e) => rmsg(e));
+  const csp = violations.filter((c) => c.blocked !== 'eval');
+  const evals = violations.length - csp.length;
+  check(csp.length === 0 && evals <= probeEvals, `CSP das páginas dos editores: nenhuma violação além do teste de eval da sonda (${evals}/${probeEvals})${csp.length ? `: ${csp.map((c) => `${c.tag} ${c.csp} ${c.blocked}`).join('; ')}` : ''}`);
 
   // idioma inicial (perfil novo = o do sistema) no `lang` dos três editores, e o menu Idioma injetado
   const ready = events().find((e) => e.event === 'ready');

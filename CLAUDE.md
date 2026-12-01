@@ -4,9 +4,9 @@
 
 - **Name**: the product is **UniversalOffice** / Universal Office (the folder is
   still called `OfficeNext`, the old name — do not use it in new code, packages
-  or docs). npm: scope `@universal-office/*`. .NET: projects, assemblies and namespaces `UniversalOffice.*`
-  (`UniversalOffice.Layout` became `UniversalOffice.Fonts`), solution
-  `dotnet/UniversalOffice.sln`.
+  or docs). npm: scope `@universal-office/*`. .NET: projects, assemblies and namespaces `UniversalOffice.*`,
+  the NuGet packages `UniversalOffice.Docx`, `.Xlsx`, `.Pptx`, `.Converter` in `core/dotnet`
+  (`UniversalOffice.Core` is discontinued; the old `dotnet/` solution is gone).
 - **License**: MIT on EVERYTHING (`LICENSE` at the root, copyright Eric Kono) — no
   paid edition and no non-commercial clause. The only exceptions are
   third-party data, each with its license texts in its own package:
@@ -15,7 +15,9 @@
   emscripten runtime), pt-BR dictionary MPL-1.1, en-US SCOWL license, es
   `GPL-3.0-or-later OR LGPL-3.0-or-later OR MPL-1.1+`, hyphenation patterns
   from hyph-utf8 (notices in `THIRD-PARTY-NOTICES.md`, on npm and on
-  NuGet).
+  NuGet). The third-party notices also cover the Rust crates compiled into the
+  engine modules and the native library (`core/licenses`; `licenses/uo-*-wasm/`
+  in each npm package, `licenses/rust/` in the Docx NuGet).
 - **Nothing consumer-specific in the library**: code that only serves one
   host app (e.g. clickCompliance's conversion of Quill Delta/HTML to .docx)
   stays IN the host. The library offers the generic API
@@ -39,7 +41,7 @@
   `.md` files in the repository are in English.
   `homepage`/`repository`/`bugs`/`funding` of the npm packages come from `PROJECT`
   in `tools/build-pkg.mjs`, and `PackageProjectUrl`/`RepositoryUrl` of the NuGet packages from
-  `dotnet/Directory.Build.props`. Sponsorship: GitHub Sponsors
+  `core/dotnet/Directory.Build.props`. Sponsorship: GitHub Sponsors
   (`https://github.com/sponsors/erichideyuki`, `.github/FUNDING.yml`).
 
 ## Proprietary fonts: NEVER commit
@@ -78,62 +80,49 @@ container to extract the font, a bundle with the font in base64.
 
 ## Font resolution: one place only
 
-Write, Sheet and Slides resolve fonts the SAME way, in `shared/fonts`
-(`@universal-office/fonts`) — do not reimplement it in the apps. That is where the
-web component resolver lives (`FontResolver`: host → Local Font Access →
-embedded → page `@font-face` → installed by name → metric-compatible
-substitute → Liberation Sans; Write uses `getWithFile`: it measures and
-embeds only with the font FILE, so "installed by name" becomes the
-substitute, the same on screen and in the PDF), the desktop app's OS fonts
-module (`node/system-fonts.cjs`) and the OPEN substitutes (`files/`:
-Carlito, Caladea, Liberation Serif/Mono — `npm run fonts:sync` copies them to the
-demos/site). Fonts embedded in the document stay with each component.
-The "fonts in the file" option is also a single implementation (`embedding.ts` decides what
-goes in, `ooxml.ts` writes .docx/.pptx; the dialog of both apps is
-`shared/ui/src/font-embedding-dialog.ts`);
-Sheet does not have it — .xlsx does not store fonts (Excel does not offer it).
-Measured facts that guide the design: `document.fonts.check` returns `true` for
-any family (it cannot tell whether the font exists); no browser
-sees the Office font cache (Aptos); only Chromium enumerates/gives bytes
-(`queryLocalFonts`, with permission); Firefox private/strict ETP only sees the
-base system fonts.
+Write, Sheet and Slides resolve fonts the SAME way. The browser side is `shared/fonts` (`@universal-office/fonts`): the
+resolver of the web components (`FontResolver`: host → Local Font Access → embedded → the page's `@font-face` → installed by
+name → metric-compatible substitute → Liberation Sans; the Write engine measures and embeds only with the font FILE, so
+"installed by name" becomes the substitute, the same on screen and in the PDF), the catalog of substitutes, the desktop app's
+OS font module (`node/system-fonts.cjs`) and the OPEN substitutes (`files/`: Carlito, Caladea, Liberation Serif/Mono —
+`npm run fonts:sync` copies them to the demos/site). The engine side is `core/crates/uo-fonts` (sfnt parsing, metrics,
+kerning, subsetting, embedding, the hyphenation patterns, the system font index of the native library). Fonts embedded in the
+document are read by each format's crate. The "fonts in the file" option is also one: the settings and `COMMON_FONTS` in
+`shared/fonts/src/embedding.ts`, the dialog of the two apps in `shared/ui/src/font-embedding-dialog.ts`, the plan and the
+writing in the engine (`uo-fonts` `embed`, `uo-docx` `write/fonts`, `uo-pptx` `edit/fonts`); Sheet has none — `.xlsx` does
+not store fonts (Excel does not offer it). Measured facts that guide the design: `document.fonts.check` returns `true` for any
+family (useless to know whether a font exists); no browser sees the Office font cache (Aptos); only Chromium enumerates and
+gives bytes (`queryLocalFonts`, with permission); Firefox private/strict ETP only sees the base system fonts.
 
 ## Charts and number formatting: one place only
 
-DrawingML charts (`c:chartSpace`) and Office number formatting live in
-`shared/charts` (`@universal-office/charts`) — Slides and Sheet use the SAME
-engine; do not reimplement it in the apps. The host app hands over the already
-parsed XML tree and its own theme color resolver (the app's clrMap/modifiers);
-the engine does layout, scaling and painting on canvas. Facts measured against the oracle
-(PowerPoint 365 pt-BR, the lab's synthetic charts): an area without `spPr` is
-transparent in PowerPoint; a line without `c:smooth` comes out SMOOTH; series past the 6th and
-monochromatic styles vary in linear RGB; the short date "m/d/yyyy" follows the
-locale.
+DrawingML charts (`c:chartSpace`, and the Office 2016 `cx:chartSpace`) are `core/crates/uo-charts`, and the Office number
+formatting is `core/crates/uo-numfmt` — Slides and Sheet use the SAME crates; do not reimplement them in the apps. The host
+crate gives the parsed XML and its theme colour resolver (clrMap/modifiers of the app); the chart crate does the layout, the
+scale and the painting as display-list items (text measured through advance tables). `formatNumeric` of
+`@universal-office/sheet` answers from the sheet module. Facts measured in the oracle (PowerPoint 365 pt-BR, the lab's
+synthetic charts): an area without `spPr` is transparent in PowerPoint; a line without `c:smooth` is SMOOTH; series past the
+6th and the monochromatic styles vary in linear RGB; the short date "m/d/yyyy" follows the locale.
 
 ## DrawingML shapes and effects: one place only
 
-The preset shapes (the official definitions, `preset-defs.ts`), the color
-modifiers (`applyColorMods`: shade/tint in linear RGB — applies to Word too), the
-raster effects (shadow, glow, soft edges, reflection), the 3D bevel (lighting
-measured in PowerPoint and, for images, in Word), the Office 2010 image
-adjustments and the wrap contour live in `shared/drawingml`
-(`@universal-office/drawingml`) — Slides and Write use the same; do not reimplement it
-in the apps. .NET (namespace `UniversalOffice.DrawingML`, in the `UniversalOffice.Core` package) reads the SAME tables from the TS files
-as an embedded resource. Charts and slides-core still have their own copies of the
-color math (moving them here is a follow-up).
-
+The preset shapes (the official definitions), the colour modifiers (`apply_color_mods`: shade/tint in linear RGB — Word too),
+the raster effects (shadow, glow, soft edges, reflection), the 3D bevel (light measured in PowerPoint and, for pictures, in
+Word), the Office 2010 picture adjustments and the wrap contour are `core/crates/uo-drawingml`; shapes, pictures, tables,
+SmartArt and metafiles as a display list for Slides and Sheet drawings are `core/crates/uo-dml-render`. Write, Slides and Sheet
+use the same crates and the .NET facades the same native library; do not reimplement them in the apps. `uo-charts` and
+`uo-dml-render` still have their own copies of part of the colour math (moving them to `uo-drawingml` is a follow-up). The
+frozen TS tables of 0.9 (`core/tests/fixtures/drawingml-ts/`) are test data only.
 
 ## Viewer controls: one place only
 
-The viewers' control bar (`<universal-slides-viewer>`,
-`<universal-document-viewer>`) lives in `shared/ui`
-(`@universal-office/ui`, `viewer-controls.ts`): buttons, progress, counter,
-auto-hide, SVG icons and the CSS. Each viewer declares only its own items.
-Model agreed with the user: visible by default; `nocontrols` turns everything off;
-one boolean attribute per item (`nodownload`, `nofullscreen`…) — no
-`controlslist`. `--upv-*`/`--udv-*` variables with fallback to the common `--uo-*` ones;
-`::part()` for the rest. The canvas for Write pages is also a single one:
-`paintItems` in `docx-layout/src/canvas.ts` (editor and viewer).
+The control bar of the viewers (`<universal-slides-viewer>`, `<universal-document-viewer>`) is in `shared/ui`
+(`@universal-office/ui`, `viewer-controls.ts`): buttons, progress, counter, auto-hide, SVG icons and the CSS. Each viewer
+declares only its own items. Model agreed with the user: visible by default; `nocontrols` turns everything off; one boolean
+attribute per item (`nodownload`, `nofullscreen`…) — no `controlslist`. Variables `--upv-*`/`--udv-*` falling back to the
+common `--uo-*`; `::part()` for the rest. The canvas painters are one per display list, in the engine's JS glue: Write's pages
+(editor and viewer) are painted by `core/crates/uo-wasm/js/paint.ts` (`paintItems`), Slides and Sheet by
+`core/crates/uo-wasm/js/paint-slides.ts` (`SlidesPainter`); the PDF is written by the engine (`uo-pdf`), never from the canvas.
 
 ## Editor bars: one place only
 
@@ -194,7 +183,7 @@ all languages. This is only the interface: numbers, dates and function names in
 Sheet follow `formula-locale` (formula error messages too, as in
 Excel), which only has pt-BR (oracle) and en-US — there are no Spanish function
 names —, and data fidelity is still pt-BR. The Spanish names of
-Word's built-in styles (`docx-core/style-names-es.ts`) and the Spanish watermark
+Word's built-in styles (`core/crates/uo-docx/src/data/style_names_es.rs`) and the Spanish watermark
 texts are written by hand (there is no es oracle).
 
 ## Light/dark: one place only
@@ -234,7 +223,7 @@ default list for `spellcheck-url`). In Write, text whose language the document d
 state (no `w:lang` on the run, in the styles or in the defaults) is checked in
 `spellcheck-default-lang` (default `pt-BR`, `DEFAULT_SPELL_LANG` in
 `editor/src/spell.ts`), and `newDocument()` is created in that language
-(`blankDocxPackage({ lang })` writes the `w:lang` of the defaults and
+(the engine's blank document, `uo-docx` `read/blank.rs`, writes the `w:lang` of the defaults and
 `w:themeFontLang`, like Word with the editing language); the desktop app puts the
 interface language there (`es` → `es-ES`). New dictionary: step-by-step in
 `shared/spell/src/dicts/README.md`. Rule agreed with the user: ONLY Hunspell, also in
@@ -274,74 +263,48 @@ executable, with a 2nd instance). Release: tag `v<version>`
 
 ## Packages: a boundary only with a reason
 
-There are 16 packages (consolidated on 2026-10-19 from 21; `spell` and `drawingml` came in later). A new package only
-comes in with a real reason: (1) it is a separate PRODUCT — a web component
-published on its own; or (2) it is an engine used by more than one
-app or without DOM outside the apps (`fonts`, `charts`, `ui`, `spell`, `sheet-calc`, `drawingml`). The rest
-stays as a folder inside the owning package: format conversions in
-`<app>-core/src/export` (and `docx-core/src/odf`), Write's typographic base and PDF
-in `docx-layout/src/typography` and `src/pdf-writer`. Modules moved
-into a core import from `../core.js` (not from `index.ts`), to avoid creating a
-cycle. Code that only delegates to the converter (`converter/`) justifies neither a
-package nor a local copy — and the cores have `sideEffects: false` so the converter
-does not end up in the bundles of those who do not use it.
+The npm packages of the tree: the 7 PRODUCTS `write`, `document-viewer`, `compare`, `sheet`, `slides-viewer`, `slides` (web
+components) and `converter` (a library); the DATA packages `font-files` (`shared/fonts/packages/`), `spellcheck`,
+`dictionary-pt-br`, `dictionary-en-us`, `dictionary-es` (`shared/spell/packages/`); and 3 internal, `private` ones that only
+exist inside the bundles: `@universal-office/fonts` (the font resolver), `@universal-office/ui` (bars, dialogs, i18n,
+light/dark, viewer controls) and `@universal-office/spell`. The engine is not an npm package: the crates have
+`publish = false` and reach users only as the modules in `chunks/` and the native library in `UniversalOffice.Docx`.
 
-Publishing: the 6 PRODUCTS (`write`, `document-viewer`,
-`compare`, `sheet`, `slides-viewer`, `slides`) and the DATA packages
-(`font-files` in `shared/fonts/packages/`; `spellcheck`, `dictionary-pt-br`,
-`dictionary-en-us` and `dictionary-es` in `shared/spell/packages/`) and the LIBRARY
-`@universal-office/converter` (`converter/packages/converter`) go to the registry. `npm run build:pkg`
-(`tools/build-pkg.mjs`) generates `<package>/publish/` (outside git). Each product
-carries all its code inside: internal packages from src, npm dependencies, on-demand
-parts in `chunks/`, a single `.d.ts` per entry (write has two:
-`index.js` = editor, `viewer.js` = only `<universal-document-viewer>`, with the
-shared chunks). The only dependency of the products with fonts is
-`@universal-office/font-files`, at the EXACT version; the open fonts no longer go
-inside each product. The spell-checking engine and dictionaries never go
-into a product (the build fails) and write does not depend on them.
-Publish from inside `publish/` (`npm pack` in there and `npm publish
-<tgz> --access public`; see `docs/publishing.md`). Since 0.9.2 all
-packages (the 6 products and the data packages, and the NuGet packages) ship with the SAME version;
-`slides-viewer` replaced `presentation-viewer` (published only as 0.0.1,
-deprecated on npm), and the Slides viewer is `<universal-slides-viewer>`
-(class `UniversalSlidesViewerElement`). Versions move
-together: `write` and `document-viewer` always at the same version (write carries the
-viewer as its 2nd entry), the `slides`/`slides-viewer` pair too, and
-`font-files` is published BEFORE the products at the version they require (exact).
-The 10 internal packages are `private` and are never published. `dist/` is something else: tsc output that the monorepo packages
-consume from each other (build order: write → slides → sheet; Sheet uses
-slides-core's `dist/`).
+A new package only comes in with a real reason: (1) it is a separate PRODUCT — a web component published on its own; or
+(2) it is shell code shared by more than one app (`fonts`, `ui`, `spell`). Engine code is a crate (or a module of one) in
+`core/crates`, never a TS package; a new format conversion is a feature of the owning crate (and, for the browser, a
+`uo-wasm` feature and module).
 
-Product documentation: each product's README is the SINGLE source. The site
-(`site/docs/<product>/`) is generated from it by `npm run docs:site`
-(`tools/site/gen-docs.mjs`, which also maintains the sidebar of all
-docs pages); only the `<universal-write>` and diff pages are written
-by hand. The GIFs live only once in `site/assets/gifs/` and are re-recorded by
-`npm run docs:gifs` (`tools/gifs/record.mjs`: headless Chromium over the
-packages in `publish/`, English sample documents generated on the fly);
-`build:pkg` copies each GIF to the package's `publish/media/`.
+Publishing: the products and the data packages go to the registry; `npm run build:pkg` (`tools/build-pkg.mjs`) writes
+`<package>/publish/` (outside git) with all the shell code inside, the engine modules in `chunks/` (each checked: the right
+exports, no test build, the third-party notices of its crates from `core/licenses`), one `.d.ts` per entry (`write` has two:
+`index.js` = editor, `viewer.js` = only `<universal-document-viewer>`). The only dependency of the products with fonts is
+`@universal-office/font-files` at the EXACT version; the converter also depends on `pdfjs-dist`. The spell checking engine
+and dictionaries never go into a product (the build fails). Publish from inside `publish/` (`npm pack` there, `npm publish
+<tgz> --access public`; `docs/publishing.md`, preferably the `publish-packages.yml` workflow). All packages, npm and NuGet,
+share ONE version; `write`/`document-viewer` and `slides`/`slides-viewer` always go together, and `font-files` is published
+BEFORE the products that require its version. The `dist/` of each package is only the tsc output the monorepo packages
+consume among themselves (build order: write → slides → sheet).
 
-## .NET: a port with parity
+Product documentation: each product's README is the ONLY source. The site (`site/docs/<product>/`) is generated from it by
+`npm run docs:site` (`tools/site/gen-docs.mjs`); only the `<universal-write>` and diff pages are written by hand. The GIFs live
+once in `site/assets/gifs/` (`npm run docs:gifs`); `build:pkg` copies each one to `publish/media/`.
 
-`dotnet/` (`UniversalOffice.sln`, net8.0, no NuGet dependencies in `src/`) is the
-.NET port of the three formats, with parity tested against the JS (see
-`dotnet/README.md`). Four NuGet packages, common metadata in
-`dotnet/Directory.Build.props` (version = that of the npm packages): `UniversalOffice.Core`
-(Core + Fonts + Pdf + DrawingML) and `UniversalOffice.Docx` (Docx + Editing +
-DocxLayout + DocBinary + the docx exporters), published on nuget.org;
-`UniversalOffice.Xlsx` and `UniversalOffice.Pptx` are packed
-(`dotnet pack -c Release`), but not published yet. `JsPath` (port of Node's
-`path`, `Core/Fonts/JsCompat.cs`) is win32 only on Windows, for parity
-with the JS; elsewhere it joins with the OS separator — with `\` on Linux no
-font folder was found and the server PDF failed (test in
-`SystemFontIndexTests`). On the Linux server the metric substitutes
-(`fonts-liberation`, `fonts-crosextra-carlito`, `fonts-crosextra-caladea`) are
-installed in the OS; they do not come in the NuGet package. The layout engine exists
-on both sides (`write/packages/docx-layout` and `UniversalOffice.Docx/DocxLayout`):
-a new rule is measured in Word (`write/tools/layout-oracle`, cases in
-`test/oracle/<group>`), goes into the JS, is ported to .NET and the parity dumps
-are regenerated (`tools/gen-parity-layout.mjs`). The measured rules and the
-known differences from Word are in the docx-layout README.
+## .NET: facades over the Rust core
+
+`core/dotnet` holds the four NuGet packages, C# facades (net8.0) over the native library `uo-ffi` — the SAME engine as the
+browser components, so a server PDF, a Markdown export or a template edit gives what the editors give:
+`UniversalOffice.Docx` (Editing API, `.docx`/`.doc` → PDF with the layout engine, Markdown/HTML, `.doc` → `.docx`, comparison;
+it carries the native library of win-x64, win-arm64, linux-x64, linux-arm64, osx-x64 and osx-arm64 in
+`runtimes/<rid>/native/`), `UniversalOffice.Xlsx`, `UniversalOffice.Pptx` and `UniversalOffice.Converter` (they depend on the
+EXACT Docx version; the converter reads PDF input with PdfPig). `UniversalOffice.Core` is discontinued (deprecated on
+nuget.org; its surviving types live in Docx). Common metadata and the version (= the npm version) in
+`core/dotnet/Directory.Build.props`. Tests: `dotnet test core/dotnet/UniversalOffice.<Docx|Xlsx|Pptx|Converter>.Tests` (each
+builds `uo-ffi` with the memory counters); the native library of every runtime is built by the `nuget-native` matrix of
+`publish-packages.yml`. On a Linux server the metric substitutes (`fonts-liberation`, `fonts-crosextra-carlito`,
+`fonts-crosextra-caladea`) are installed in the OS or passed as `FontDirectories`; they are not in the NuGet. The API shape
+of 0.10 is as built, pending the maintainer's gate N1. There is no second implementation to keep in parity any more: a rule
+changes once, in the crate.
 
 ## Write editor features: backlog and workflow
 
@@ -355,14 +318,27 @@ through `tools/parallel/word-lock.mjs`. Workstream sessions do not commit versio
 bundles nor edit the BACKLOG: the coordinating session merges into main,
 rebuilds and updates the status.
 
-## Rust core (branch `rust-core`, version 0.10)
+## The Rust core: one engine
 
-The engines are being rewritten in Rust (workspace `core/`, crates `uo-*`) so that there is
-one implementation for the browser (wasm), Node and .NET (a C# NuGet facade over the native
-library). Write comes first; every module is designed for reuse by Sheet and Slides. All the
-work follows the `rust-port` skill (`.claude/skills/rust-port/SKILL.md`): plan, skeptics,
-faithful port, exact parity against the TS engine, a MEASURED memory-leak gate, security,
-then simplification/algorithms, with maintainer gates and a record per module in
-`core/docs/modules/`. The TS engine and the C# port on `main` are frozen (0.9.x) as the parity
-reference and the benchmark baseline; the measurements behind the decision are in
-`experiments/`.
+Since 0.10 the Rust core (`core/`, map in `core/README.md`) is the ONLY engine of every product: the web components, the
+desktop app and `@universal-office/converter` run it as WebAssembly (`core/crates/uo-wasm`, one build per feature set, shipped
+in each package's `chunks/`), the NuGet packages as a native library (`core/crates/uo-ffi`, C ABI, P/Invoked by the facades in
+`core/dotnet`). The TS engines of 0.9 (`docx-core`, `docx-layout`, `sheet-core`, `calc`, `slides-core`, `shared/charts`,
+`shared/drawingml`), the converter's `*-processing` packages and the C#-only port in `dotnet/` were deleted — do not bring
+them back, not even as a copy. The packages in `write/`, `sheet/`, `slides/` and `converter/` are SHELLS: input, bars, plugins,
+scrolling, the canvas painter of the engine's display list, and the JS glue of the modules (`core/crates/uo-wasm/js`).
+
+- No WebAssembly = no engine: every component shows an error (`*-engine-error` / `us-error`) and there is no JS fallback
+  (except the viewer's optional `wasm2js` build). A strict CSP needs `'wasm-unsafe-eval'`.
+- **The frozen reference**: parity with 0.9 is measured against the last TS release OUTSIDE the repository, only through
+  `tools/lib/frozen-ts.mjs` (`UO_TS_ROOT`; Write `clickcompliance-docx` at `d0f45bc5`, Sheet/Slides `ts-ref-092` at
+  `v0.9.2`). `tools/check-no-ts-engine.mjs` (`npm run check:ts-engine`, CI) fails when a deleted tree is tracked again or any
+  file imports it otherwise.
+- **New rules**: measured in Word/Excel/PowerPoint (the COM labs, through `tools/parallel/word-lock.mjs`), implemented in the
+  crate that owns them with a test, recorded in the crate's module record (`core/docs/modules/`). The workflow (models per
+  role, the memory gate M1–M6, security, benchmarks) is `.claude/skills/rust-port/SKILL.md`; the state is
+  `core/docs/HANDOFF.md`; the open decisions are `core/docs/gate-0.10-decisions.md`.
+- Build a module: `cargo build -p uo-wasm --features <set> --target wasm32-unknown-unknown --profile wasm`, copied to
+  `core/target/pkg-wasm/<module>` (the table of modules and features: `core/README.md`, `docs/publishing.md`); never ship a
+  build with `count` or a `*-selftest` feature (`build-pkg` refuses it by content).
+
