@@ -38,8 +38,16 @@ export interface OutlineCell { hMerge: boolean; vMerge: boolean; paragraphs: str
 export interface OutlineShape {
   inherited: boolean; image: boolean; media: boolean; phType: string | undefined; descr: string | undefined;
   hasText: boolean; paragraphs: string[]; table: OutlineCell[][] | null;
+  /** hidden in the application (`cNvPr hidden`, 0.9.4): not painted, not in the accessible text */
+  hidden: boolean;
 }
 export type LinkTargetWire = { url: string } | { slide: number } | { show: 'next' | 'previous' | 'first' | 'last' | 'lastViewed' | 'end' };
+/** A linked run of an emitted list: its box in the list's user space at the run's transform (`RunLink.rect`) and its target. */
+export interface LinkRunMark { shape: number; x: number; y: number; w: number; h: number; target: LinkTargetWire }
+/** A box that covers the links drawn before it, taking effect at list item `at` (`LinkCover`). */
+export interface LinkCoverMark { at: number; shape: number; x: number; y: number; w: number; h: number }
+/** `uo_slides_view_link_marks`: the linked runs by `SItem::Text` operand and the covers sorted by `at`. */
+export interface LinkMarksWire { runs: Map<number, LinkRunMark>; covers: LinkCoverMark[] }
 export interface LinkBoxWire { shape: number; source: 'run' | 'shape' | 'jump'; x: number; y: number; w: number; h: number; target: LinkTargetWire }
 export interface MediaRefWire { kind: 'video' | 'audio'; part?: string; url?: string; mime: string; trim?: { startMs: number; endMs: number }; fade?: { inMs: number; outMs: number } }
 export interface MediaInfoWire { spid: string; kind: 'video' | 'audio'; vol?: number; mute?: boolean; showWhenStopped?: boolean; rewind?: boolean; loop?: boolean; fullScreen?: boolean }
@@ -97,6 +105,10 @@ export declare class SlidesDeck {
   setImageSize(media: number, w: number, h: number): void;
   clearCaches(): void;
   emit(view: SlidesView, index: number, scale: number, ox: number, oy: number): EmitResult;
+  /** the viewer leaves out the hidden slides (or keeps them: the default, the editor) */
+  setSkipHidden(on: boolean): void;
+  /** the clickable-area marks of the view's last still emission (`which` -1) or of stage `which` */
+  linkMarks(view: SlidesView, which?: -1 | 0 | 1): LinkMarksWire | null;
   emitSuppress(view: SlidesView, index: number, scale: number, ox: number, oy: number, shape: number): EmitResult;
   answer(nums: Float64Array): void;
   outline(i: number): OutlineShape[];

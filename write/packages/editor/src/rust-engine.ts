@@ -321,6 +321,7 @@ export class RustEditor {
     this.runFontLoop();
     el.dispatchEvent(new CustomEvent('uw-protected', { detail: { active: prot, hasFields: this.hasFields() } })); // wave 7 (A1): was false
     this.syncFormattingPolicy();
+    this.syncLinkSchemes();
     for (const f of this.hooks.adopt) f(); // wave 5 fronts: hooks
   }
 
@@ -347,6 +348,27 @@ export class RustEditor {
     this.gen++;
   }
   private policyPushed: { s: WriteSession; key: string } | null = null;
+
+  /**
+   * 0.9.4 (record core/docs/rust-only-plan.md "0.9.4 brought into 0.10"): the element's `link-schemes` in the session
+   * (`SettingsCmd::SetLinkSchemes`): what is pasted keeps a link only when its address passes them (uo-docx
+   * `session::link_address`, the port of `normalizeLinkAddress`); the Link dialog and the API check in the element. Pushed at
+   * every new document and when the attribute or the property changes.
+   */
+  syncLinkSchemes(): void {
+    const s = this.session;
+    if (!s) return;
+    const list = (this.el as unknown as { linkSchemes?: readonly string[] | null }).linkSchemes ?? null;
+    const key = JSON.stringify(list);
+    if (this.schemesPushed?.s === s && this.schemesPushed.key === key) return;
+    this.schemesPushed = { s, key };
+    try {
+      s.command({ t: 'settings', v: { t: 'setLinkSchemes', ...(list ? { schemes: [...list] } : {}) } } as unknown as SessionCommand);
+    } catch (err) {
+      this.warnOnce('link-schemes', '[universal-write] the link schemes could not be applied to the engine', err);
+    }
+  }
+  private schemesPushed: { s: WriteSession; key: string } | null = null;
 
   /** O laço de fontes do viewer (passadas até as fontes pedidas chegarem). */
   private runFontLoop(): void {

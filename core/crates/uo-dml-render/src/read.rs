@@ -32,6 +32,7 @@ pub fn read_shapes(rd: &Rd<'_>, sp_tree: Element<'_>, theme: &Theme, rels: &RelM
 fn read_shapes_at(rd: &Rd<'_>, sp_tree: Element<'_>, theme: &Theme, rels: &RelMap, depth: u32) -> R<Vec<Shape>> {
     let mut out: Vec<Shape> = Vec::new();
     for c in sp_tree.child_elements() {
+        let from = out.len();
         match c.name() {
             "p:sp" | "p:cxnSp" => out.push(read_shape(rd, c, theme, Some(rels))?),
             "p:pic" => out.push(read_pic(rd, c, theme, rels)),
@@ -46,11 +47,28 @@ fn read_shapes_at(rd: &Rd<'_>, sp_tree: Element<'_>, theme: &Theme, rels: &RelMa
             }
             _ => {}
         }
+        // hidden (a hidden group too): MARK every shape the element gives — not pruned, the editor finds the shapes in the
+        // XML by their order (0.9.4 `readShapes`)
+        if !theme.rules.ts_hidden_shapes && is_hidden_drawing(c) {
+            for sh in out.iter_mut().skip(from) {
+                sh.hidden = true;
+            }
+        }
         if out.len() > usize::try_from(rd.limits.max_shapes).unwrap_or(usize::MAX) {
             return Err(ReadError::Limit("shapes per slide"));
         }
     }
     Ok(out)
+}
+
+/// `isHiddenDrawing` (0.9.4 `read.ts`): a drawing element hidden in the application, `<p:nv…Pr><p:cNvPr hidden="1|true">`.
+pub fn is_hidden_drawing(el: Element<'_>) -> bool {
+    let nv = el.child_elements().find(|k| {
+        k.name()
+            .strip_prefix("p:nv")
+            .is_some_and(|r| r.strip_suffix("Pr").is_some_and(|m| m.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')))
+    });
+    matches!(nv.and_then(|n| n.first_child("p:cNvPr")).and_then(|c| c.attr("hidden")), Some("1" | "true"))
 }
 
 /// Shapes of a container that is NOT PresentationML — a sheet drawing (`xl/drawings/drawingN.xml`:

@@ -1,6 +1,6 @@
 {
   "name": "@universal-office/compare",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "type": "module",
   "description": "Comparação de .docx sobre o motor Rust (uo-compare.wasm, diff portado do OpenCompare) + webcomponent <universal-write-diff>",
   "main": "dist/index.js",

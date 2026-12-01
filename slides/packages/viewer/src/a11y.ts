@@ -51,12 +51,14 @@ export interface A11yShape {
   hasText: boolean;
   paragraphs: string[];
   table: { hMerge: boolean; vMerge: boolean; paragraphs: string[] }[][] | null;
+  /** oculta no app (`cNvPr hidden`, Painel de Seleção): fora do texto acessível */
+  hidden?: boolean;
 }
 
 /** Título do slide: o placeholder de título; sem ele, a 1ª linha de texto. */
 export function slideTitle(shapes: readonly A11yShape[] | undefined): string {
   if (!shapes) return '';
-  const own = shapes.filter((s) => !s.inherited);
+  const own = shapes.filter((s) => !s.inherited && !s.hidden);
   const t = own.find((s) => s.phType && TITLE_PH.has(s.phType) && s.hasText);
   const text = t?.paragraphs.map(norm).filter(Boolean).join(' ');
   if (text) return text;
@@ -119,13 +121,13 @@ export class SlideA11y {
     h.textContent = label;
     this.content.appendChild(h);
     // título tirado da 1ª linha (sem placeholder de título): não repete como parágrafo
-    this.skipText = slide.some((s) => !s.inherited && s.phType && TITLE_PH.has(s.phType) && s.hasText) ? null : title;
+    this.skipText = slide.some((s) => !s.inherited && !s.hidden && s.phType && TITLE_PH.has(s.phType) && s.hasText) ? null : title;
     for (const s of slide) this.appendShape(s);
     if (announce && !first) this.live.announce(label);
   }
 
   private appendShape(s: A11yShape): void {
-    if (s.inherited || (s.phType && (SKIP_PH.has(s.phType) || TITLE_PH.has(s.phType)))) return;
+    if (s.inherited || s.hidden || (s.phType && (SKIP_PH.has(s.phType) || TITLE_PH.has(s.phType)))) return;
     const alt = usefulAlt(s.descr);
     if (alt && (s.image || s.media || !s.paragraphs.some((p) => norm(p)))) {
       const img = document.createElement('div');

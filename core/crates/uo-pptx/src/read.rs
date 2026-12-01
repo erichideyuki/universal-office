@@ -421,6 +421,9 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
                 if has_ph(sh) {
                     continue; // placeholder ≠ decoration
                 }
+                if sh.hidden {
+                    continue; // hidden on the layout/master: the application does not draw it (0.9.4)
+                }
                 let mut sh = sh.clone();
                 sh.inherited = Some(true);
                 inherited.push(sh);

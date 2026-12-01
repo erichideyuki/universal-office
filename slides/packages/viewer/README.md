@@ -12,6 +12,9 @@ with a player-style control bar, like the browser's `<video>`.
 - Control bar: previous/next, play, mute, thumbnails, speaker notes,
   download, present, full screen and a seekable progress bar
 - Fonts embedded in the file are used; missing ones fall back like PowerPoint
+- Hidden items stay hidden, as in PowerPoint's slide show: hidden slides are
+  skipped and hidden shapes (Selection Pane) are not drawn
+- Text hyperlinks open in a new tab — each link its own address
 - Accessible: a text version of each slide for screen readers, announced on
   every change; full keyboard support; English, Portuguese and Spanish UI
 - Any control can be removed or restyled from outside
@@ -77,7 +80,7 @@ slide and dispatches `us-engine-error` with `reason: 'no-webassembly'` or `'load
 |---|---|
 | `loadPptx(bytes: Uint8Array)` | Opens .pptx or .ppt. With the engine ready, throws on an invalid file and keeps the current one; before that, the file opens when the engine arrives (`rustReady()`). |
 | `rustReady()` | Resolves when the last open (or a recovery) finished — `us-loaded` or `us-engine-error` tell which. |
-| `getSlideCount()` · `getSlideIndex()` · `selectSlide(i)` · `next()` · `prev()` | Navigation (0-based). |
+| `getSlideCount()` · `getSlideIndex()` · `selectSlide(i)` · `next()` · `prev()` | Navigation (0-based) over the visible slides: hidden slides (`show="0"`) are left out of the count, the indexes, the thumbnails and the screen-reader text (when every slide is hidden, all are shown). |
 | `present(from?, opts?)` · `stopPresentation()` · `isPresenting()` | Slide show. `from = 'start'` begins at the first visible slide. Call from a user gesture (full screen needs one). |
 | `play(opts?)` · `stopPlayback()` · `isPlaying()` | Automatic playback with the file's timings. |
 | `getSlideNotes(i)` | Speaker notes as plain text. |
@@ -89,12 +92,19 @@ slide and dispatches `us-engine-error` with `reason: 'no-webassembly'` or `'load
 `{ useTimings, loop, fullscreen, animations, kiosk }`. `play()` options:
 `{ from, loop, useTimings, defaultSlideMs, media: 'realtime' | 'seek' }`; it returns the timeline
 `{ slides: { index, startMs, endMs, animStartMs, transitionMs, animEndMs }[], durationMs, tickMs, mediaClock }`.
+The slide range of the file's slide-show settings counts the slides by their
+position in the file, hidden ones included, as in PowerPoint.
+
+Clicking a text hyperlink opens that link's address in a new tab
+(`noopener,noreferrer`; only `http`, `https` and `mailto` unless `link-schemes="any"`),
+and the pointer becomes a hand only over a link. A link covered by a filled shape
+on top of it does not open.
 
 ## Events
 
 | Event | `detail` | When |
 |---|---|---|
-| `us-loaded` | `{ count }` | A presentation finished loading. |
+| `us-loaded` | `{ count }` | A presentation finished loading (`count` = visible slides). |
 | `us-error` | `{ src, error }` | `src` could not be fetched or read. |
 | `us-slide` | `{ index }` (`{ index, step, steps }` while presenting) | The slide changed. |
 | `us-step` | `{ index, step, steps }` | A click step while presenting. |

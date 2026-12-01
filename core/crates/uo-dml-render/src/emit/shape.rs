@@ -211,6 +211,12 @@ pub fn shape_filled(sh: &Shape) -> bool {
     sh.fill.as_ref().is_some_and(|f| f.kind != FillKind::None) || sh.paint().fill_image.is_some() || sh.paint().use_bg_fill.unwrap_or(false)
 }
 
+/// `coversLinks` (0.9.4 `render.ts`): the shape takes the click on its whole box (and hides the links under it) — a fill, even a
+/// transparent one, a picture, a table or a chart. Without a fill it lets the click through, as in the application.
+pub fn covers_links(sh: &Shape) -> bool {
+    shape_filled(sh) || sh.paint().image.is_some() || sh.x().table.is_some() || sh.x().chart.is_some()
+}
+
 // ------------------------------------------------------------------------------------------------ camera and 3D
 
 const CAM_ROT: [(&str, CamRot); 4] = [
@@ -1378,6 +1384,14 @@ pub fn paint_shape(cx: &mut Cx<'_>, sh: &Shape, fit: &Fit, suppress_text: bool) 
             cx.translate(-cxm, -cym);
         }
     }
+    // a box that takes the click covers the links drawn before (under) it (0.9.4 `coversLinks`)
+    if covers_links(sh) {
+        cx.covers.push(super::LinkCover {
+            at: u32::try_from(cx.list.items.len()).unwrap_or(u32::MAX),
+            shape: cx.shape_index,
+            rect: [x, y, w, h],
+        });
+    }
     let body_alpha = if sh.paint().image.is_some() || sh.paint().fill_image.is_some() || sh.line_color.is_some() {
         1.0
     } else if sh.fill.as_ref().is_some_and(|f| f.kind != FillKind::None) {
@@ -1487,6 +1501,9 @@ pub fn paint_shape_list(cx: &mut Cx<'_>, shapes: &[Shape], fit: &Fit, suppress_t
         let si = u32::try_from(i).unwrap_or(u32::MAX);
         if only.is_some_and(|o| o != si) {
             continue;
+        }
+        if shp.hidden {
+            continue; // hidden (cNvPr hidden): the application does not draw it — animated or not (0.9.4)
         }
         cx.shape_index = si;
         let depth0 = cx.depth;

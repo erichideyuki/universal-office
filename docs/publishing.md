@@ -9,23 +9,23 @@ version goes in `CHANGELOG.md`.
 
 | Package | Source | Current version | Notes |
 |---|---|---|---|
-| `@universal-office/write` | `write/packages/editor` (+ `./viewer` entry) | 0.9.3 | |
-| `@universal-office/document-viewer` | `write/packages/viewer` | 0.9.3 | |
-| `@universal-office/font-files` | `shared/fonts/packages/font-files` | 0.9.3 | |
-| `@universal-office/spellcheck` | `shared/spell/packages/spellcheck` | 0.9.3 | |
-| `@universal-office/dictionary-pt-br` | `shared/spell/packages/dictionary-pt-br` | 0.9.3 | |
-| `@universal-office/dictionary-en-us` | `shared/spell/packages/dictionary-en-us` | 0.9.3 | |
-| `@universal-office/dictionary-es` | `shared/spell/packages/dictionary-es` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
-| `@universal-office/compare` | `write/packages/compare` | 0.9.3 | previously 0.0.1 |
-| `@universal-office/slides-viewer` | `slides/packages/viewer` | 0.9.3 | 1st publication in 0.9.2 (`--access public`); replaces `@universal-office/presentation-viewer` (0.0.1 only, deprecated) |
-| `@universal-office/sheet` | `sheet/packages/sheet` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
-| `@universal-office/slides` | `slides/packages/slides` | 0.9.3 | 1st publication in 0.9.2 (`--access public`) |
-| `@universal-office/converter` | `converter/packages/converter` | 0.9.3 | 1st publication in 0.9.2 (`--access public`); was `@tools-universal/office-converter`, never published |
-| `UniversalOffice.Native` (NuGet) | `core/dotnet/UniversalOffice.Native` (no managed code: the native library `uo-ffi` of seven runtimes and the Rust notices) | 0.9.3 | new in 0.10 (gate N1); every facade depends on its exact version |
-| `UniversalOffice.Docx` (NuGet) | `core/dotnet/UniversalOffice.Docx` (C# facade over the Rust core: Editing API, PDF, Markdown/HTML, .doc, comparison; native library through Native) | 0.9.3 | from 0.10 the facade (0.9.x was the C#-only port) |
-| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade over Native and Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
-| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade over Native and Docx) | 0.9.3 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
-| `UniversalOffice.Converter` (NuGet) | `core/dotnet/UniversalOffice.Converter` (over Docx, Xlsx and Pptx; PdfPig for PDF input) | 0.9.3 | 1st publication in 0.9.2; from 0.10 it depends on the three facades |
+| `@universal-office/write` | `write/packages/editor` (+ `./viewer` entry) | 0.9.4 | |
+| `@universal-office/document-viewer` | `write/packages/viewer` | 0.9.4 | |
+| `@universal-office/font-files` | `shared/fonts/packages/font-files` | 0.9.4 | |
+| `@universal-office/spellcheck` | `shared/spell/packages/spellcheck` | 0.9.4 | |
+| `@universal-office/dictionary-pt-br` | `shared/spell/packages/dictionary-pt-br` | 0.9.4 | |
+| `@universal-office/dictionary-en-us` | `shared/spell/packages/dictionary-en-us` | 0.9.4 | |
+| `@universal-office/dictionary-es` | `shared/spell/packages/dictionary-es` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
+| `@universal-office/compare` | `write/packages/compare` | 0.9.4 | previously 0.0.1 |
+| `@universal-office/slides-viewer` | `slides/packages/viewer` | 0.9.4 | 1st publication in 0.9.2 (`--access public`); replaces `@universal-office/presentation-viewer` (0.0.1 only, deprecated) |
+| `@universal-office/sheet` | `sheet/packages/sheet` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
+| `@universal-office/slides` | `slides/packages/slides` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
+| `@universal-office/converter` | `converter/packages/converter` | 0.9.4 | 1st publication in 0.9.2 (`--access public`); was `@tools-universal/office-converter`, never published |
+| `UniversalOffice.Native` (NuGet) | `core/dotnet/UniversalOffice.Native` (no managed code: the native library `uo-ffi` of seven runtimes and the Rust notices) | 0.9.4 | new in 0.10 (gate N1); every facade depends on its exact version |
+| `UniversalOffice.Docx` (NuGet) | `core/dotnet/UniversalOffice.Docx` (C# facade over the Rust core: Editing API, PDF, Markdown/HTML, .doc, comparison; native library through Native) | 0.9.4 | from 0.10 the facade (0.9.x was the C#-only port) |
+| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade over Native and Docx) | 0.9.4 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
+| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade over Native and Docx) | 0.9.4 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
+| `UniversalOffice.Converter` (NuGet) | `core/dotnet/UniversalOffice.Converter` (over Docx, Xlsx and Pptx; PdfPig for PDF input) | 0.9.4 | 1st publication in 0.9.2; from 0.10 it depends on the three facades |
 | `UniversalOffice.Core` (NuGet) | — (the 0.9 `dotnet/src/UniversalOffice.Core`, removed) | 0.9.x only | discontinued in 0.10: deprecate on nuget.org (below) |
 
 `@universal-office/presentation-viewer` (0.0.1) became
@@ -51,7 +51,7 @@ the bundles. The engine is not an npm package either: the Rust core (`core/`, cr
 - The products with fonts (`write`, `document-viewer`, `sheet`,
   `slides-viewer`, `slides`) depend on `@universal-office/font-files`
   at the EXACT version in its `package.json` at build time
-  (currently 0.9.3). If `font-files` changed: publish it
+  (currently 0.9.4). If `font-files` changed: publish it
   BEFORE the products, and only republish the products that need the new version.
 - `spellcheck` and the dictionaries are optional and independent of write; the
   recommendation is to install them at the same version as write.
@@ -156,14 +156,14 @@ that is a member of the `@universal-office` organization on npmjs.com, with 2FA 
    ```bash
    cd write/packages/editor/publish
    npm pack --pack-destination ../../../../out
-   tar -tzf ../../../../out/universal-office-write-0.9.3.tgz
+   tar -tzf ../../../../out/universal-office-write-0.9.4.tgz
    ```
 
 5. Publish the `.tgz` (a scoped package needs `--access public` on its 1st
    publication; npm asks for the 2FA code, or pass `--otp <code>`):
 
    ```bash
-   npm publish ../../../../out/universal-office-write-0.9.3.tgz --access public
+   npm publish ../../../../out/universal-office-write-0.9.4.tgz --access public
    ```
 
    Order: `font-files` → `spellcheck` and dictionaries (`dictionary-pt-br`,

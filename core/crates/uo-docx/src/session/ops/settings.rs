@@ -23,6 +23,9 @@ pub enum SettingsCmd {
     SetMarkup { mode: MarkupMode },
     /// `formattingPolicy = policy` (`None`: no policy); `uw-formatting-policy-change`
     SetPolicy { policy: Option<FormattingPolicy> },
+    /// the element's `link-schemes` (0.9.4; `None`: no restriction, as the attribute's absence): the schemes a pasted link may
+    /// have (`session::link_address`); no event
+    SetLinkSchemes { schemes: Option<Vec<Str>> },
 }
 
 impl Session {
@@ -75,6 +78,10 @@ impl Session {
                     (p, r)
                 });
                 self.emit(Event::FormattingPolicyChange);
+            }
+            SettingsCmd::SetLinkSchemes { schemes } => {
+                // the list as `parseLinkSchemes` leaves it (lower case, no trailing colon, no empty entry)
+                self.link_schemes = schemes.map(|l| super::super::link_address::parse_link_schemes(Some(&l.join(" "))).unwrap_or_default());
             }
         }
         Ok(Outcome::Done(self.change_set()))

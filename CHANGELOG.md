@@ -386,6 +386,29 @@ engines) and the converter's own TS exporters and PDF writer are gone. `index.js
   `configureConverter({ wasm: '<folder>' })` if your bundler does not copy `new URL(…, import.meta.url)` assets); pass
   `pagination: 'converter'` for 0.9's spreadsheet PDF.
 
+### 0.9.4 on the Rust engine
+
+Everything 0.9.4 added (below) is in 0.10 too, on the Rust engine:
+
+- Write `link-schemes` / `linkSchemes` / `checkLinkAddress`: the element checks the Link dialog and the API
+  (`setLink` now returns a boolean, `insertHyperlink` returns `false` for a refused address) with
+  `@universal-office/ui`'s `normalizeLinkAddress`; what is pasted (rich copies, HTML, cells, text boxes, Paste Link)
+  goes through the engine's port of the same rule (identical on 30,583 cases generated from the TS, the WHATWG host
+  check included except the full IDNA mapping of non-ASCII hosts). One difference: a refused pasted link no longer adds
+  the built-in Hyperlink style to a document that lacked it (the TS compared with `builtinStyleId`, which defined it).
+  The `rIdWnLink<n>` relationships the editor created leave the `.rels` with their links at save.
+- Spell checking under a strict CSP (`worker.js`/`hunspell.js`), `SpellChecker.engineState`/`retry()`,
+  `spellingState`/`retrySpelling()` and the F7 "unavailable" message.
+- Slides: hidden slides out of the viewer (the deck's slide list in the engine; the slide-show range by file position),
+  hidden shapes (`cNvPr hidden`, groups and layout/master too) not painted — screen, thumbnails, the PDF export — nor
+  clickable, nor in the accessible text, nor selectable in the editor; each text link where it is painted (the painter
+  collects the areas as it draws, so a rotated or animated link is hit where it shows; a filled shape, picture, table or
+  chart on top hides it), the hand pointer only over a link, `noopener,noreferrer` (also with `link-schemes="any"`). The
+  viewer keeps 0.10's shape click actions and slide/show jumps (a filled shape on top answers with its own action). The
+  run boxes are the engine's (the run's width, 0.9 × to 0.3 × the font size around the baseline; 0.9.4 took the line's
+  height).
+- `BarContribution.ribbon.trailing` and Help › About only with the `about` attribute (shell code, unchanged).
+
 ## Unreleased
 
 ### Document viewer: engine switch (`engine="rust"`)
@@ -512,6 +535,72 @@ engines) and the converter's own TS exporters and PDF writer are gone. `index.js
 - Slides viewer `engine="rust"`: when the browser refuses a canvas to measure text (on iOS 15 that happens once the page's
   canvas memory is used up), the engine now measures on the canvas it paints, as the TS engine does, instead of failing
   the paint. Its measuring canvas is now 1 x 1 px.
+
+## 0.9.4 — 2026-11-12
+
+All npm and NuGet packages ship as 0.9.4 (the products depend on
+`@universal-office/font-files` 0.9.4).
+
+### Hyperlink addresses in Write
+
+- New `link-schemes` attribute (and `linkSchemes` property) on `<universal-write>`:
+  the schemes allowed in links inserted by the Link dialog (Ctrl+K), by the API
+  (`insertHyperlink`, `setLink`) or pasted. Without it nothing changes (links to files
+  keep working), except that `www.…` becomes `http://www.…`. With a list, an address
+  without a scheme becomes `mailto:` (e-mail) or `http://` (web address; `https://`
+  when only it is allowed) and anything else is refused (web addresses also need a
+  valid host and a port up to 65535): the dialog shows the reason
+  and stays open, the API returns `false` (`setLink` now returns a boolean) and a
+  pasted link becomes plain text. `javascript:`, `vbscript:`, `data:` and `blob:` are
+  never accepted. `checkLinkAddress(address)` tells the normalized address or why it
+  is refused; `normalizeLinkAddress`/`parseLinkSchemes` live in `@universal-office/ui`.
+- A hyperlink relationship created by the editor (`rIdWnLink<n>`) leaves the part's
+  `.rels` when no link uses it anymore. The package is reused between saves, so a
+  removed link (e.g. one with an address the host refuses) used to stay in the file
+  for good.
+
+### Spell checking under a strict Content Security Policy
+
+- `@universal-office/spellcheck` now ships `worker.js` (the engine Worker) and
+  `hunspell.js` (the emscripten glue) next to `index.js`, which exports their URLs
+  (`workerUrl`, `glueUrl`). The Worker and the glue load from those files, so
+  `script-src 'self' 'wasm-unsafe-eval'` is enough — no `blob:` or `data:` (before,
+  both were blocked and spell checking did nothing). Hosts that serve the package
+  folder (`spellcheck-url`) must serve the two new files too.
+- An engine that does not start (in the Worker nor on the main thread) stays
+  unavailable until `SpellChecker.retry()` or a change in the registry: it used to
+  be started again for every paragraph on every repaint (thousands of console
+  errors and a stuttering editor). The WASM binary is decoded only after the glue
+  loads. New `SpellChecker.engineState`.
+- F7 (Spelling) retries an unavailable engine once and says "Spell checking is
+  unavailable" instead of "The spelling check is complete". New
+  `spellingState` and `retrySpelling()` on `<universal-write>`.
+
+### Slides: hidden slides, hidden shapes and links
+
+- `<universal-slides-viewer>` skips hidden slides (`show="0"`), as PowerPoint's slide
+  show does: navigation, counter, thumbnails, screen-reader text, `getSlideCount()`
+  and `us-loaded` only count the visible ones (if every slide is hidden, all are
+  shown). The slide show range (`sldRg`) still counts by position in the file. The
+  editor keeps showing hidden slides.
+- Shapes hidden in PowerPoint's Selection Pane (`cNvPr hidden`, also inside hidden
+  groups and on the layout/master) are no longer drawn (viewer, editor, thumbnails,
+  export), take no clicks and stay out of the accessible text. In the editor they
+  can no longer be selected (there is no Selection Pane yet to show them again);
+  they are kept in the file.
+- Each text hyperlink opens its own address (any click on the shape used to open its
+  first link); the pointer is a hand only over a link, a link covered by a filled
+  shape does not open, and the new tab opens with `noopener,noreferrer`. New in
+  slides-core: `PaintSlideOptions.linkAreas`, `hitLinkArea`, `visibleSlideIndexes`.
+
+### Bars
+
+- `BarContribution.ribbon.trailing`: host items to the right of the ribbon's title
+  row (until now only the compact bar took them, so a host's title actions vanished
+  when the user switched to the ribbon).
+- Help › About only appears with the new `about` attribute on `<universal-write>`,
+  `<universal-sheet>` and `<universal-slides>` (the demos and the desktop app set it;
+  an embedded editor does not show the library's About box).
 
 ### Opening documents on slower machines
 

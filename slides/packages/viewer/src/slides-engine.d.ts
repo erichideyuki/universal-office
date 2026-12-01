@@ -55,6 +55,8 @@ declare module '@universal-office/slides-engine' {
   export interface OutlineShape {
     inherited: boolean; image: boolean; media: boolean; phType: string | undefined; descr: string | undefined;
     hasText: boolean; paragraphs: string[]; table: OutlineCell[][] | null;
+    /** hidden in the application (`cNvPr hidden`): not painted, not in the accessible text */
+    hidden: boolean;
   }
   export type LinkTargetWire = { url: string } | { slide: number } | { show: 'next' | 'previous' | 'first' | 'last' | 'lastViewed' | 'end' };
   export interface LinkBoxWire { shape: number; source: 'run' | 'shape' | 'jump'; x: number; y: number; w: number; h: number; target: LinkTargetWire }
@@ -67,7 +69,17 @@ declare module '@universal-office/slides-engine' {
   export interface EmbeddedFontWire { family: string; variant: 'regular' | 'bold' | 'italic' | 'boldItalic'; data: Uint8Array; weight?: number; italic?: boolean }
   export interface ShowSettingsWire { loop?: boolean; useTimings?: boolean; showAnimation?: boolean; kiosk?: boolean; range?: [number, number] }
 
-  export interface SlidePaintOptions { skipCharts?: boolean; suppressText?: number }
+  /** A 2D canvas matrix (`a b c d e f`). */
+  export interface Matrix2D { a: number; b: number; c: number; d: number; e: number; f: number }
+  /**
+   * A clickable area of a painted frame (0.9.4 `SlideLinkArea`): the local box and the transform it was drawn under; `target` the
+   * run's link, or null for the box of a shape that takes the click (it covers the links drawn before it).
+   */
+  export interface SlideLinkArea { target: LinkTargetWire | null; shape: number; x: number; y: number; w: number; h: number; m: Matrix2D }
+  /** The area on top at (`x, y`) canvas pixels, or null. */
+  export function hitLinkArea(areas: readonly SlideLinkArea[], x: number, y: number): SlideLinkArea | null;
+
+  export interface SlidePaintOptions { skipCharts?: boolean; suppressText?: number; linkAreas?: SlideLinkArea[] }
   export const CHARTS_LEFT: 15;
 
   export interface SlidePaintResult { status: number; charts: number; rounds: number; empty?: boolean; animMs?: number; replaced?: number }
@@ -77,6 +89,7 @@ declare module '@universal-office/slides-engine' {
     media?: boolean;
     clock?: { latencyMs?: number; scale?: number };
     mediaFrame?(shape: number): { image: PaintImage; alpha: number } | null | undefined;
+    linkAreas?: SlideLinkArea[];
   }
 
   export interface TransitionWire { type: string; ns: string; attrs: Record<string, string>; durMs: number; advTmMs?: number; advClick: boolean }
@@ -116,6 +129,8 @@ declare module '@universal-office/slides-engine' {
     readonly deckPtr: number;
     /** after an edit: the count and size read again, the stages laid out again */
     refresh(): void;
+    /** the viewer leaves out the hidden slides (every slide hidden = all shown); default: kept (the editor) */
+    setSkipHidden(on: boolean): void;
     notes(i: number): string;
     part(name: string): Uint8Array | null;
     fontsChanged(): void;

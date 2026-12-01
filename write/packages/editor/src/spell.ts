@@ -11,6 +11,10 @@ export interface Misspelling {
 
 /** O pedaço do motor que o Write usa (o SpellChecker compartilhado). */
 export interface SpellEngine {
+  /** the engine's state (the SpellChecker has it; F7 says "unavailable" instead of "complete") */
+  readonly engineState?: 'idle' | 'starting' | 'ready' | 'unavailable';
+  /** another chance for the engine that failed (a user action, as F7) */
+  retry?(): void;
   checkText(text: string, lang: string): Promise<{ word: string; start: number; end: number }[]>;
   suggest(word: string, lang: string): Promise<string[]>;
   add(word: string): Promise<void>;

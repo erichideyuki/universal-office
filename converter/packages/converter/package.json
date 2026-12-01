@@ -1,6 +1,6 @@
 {
   "name": "@universal-office/converter",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "type": "module",
   "description": "Universal Office converter: DOCX, XLSX, PPTX and PDF to HTML, PDF or Markdown (browser and Node.js), on the Rust core (WebAssembly)",
   "sideEffects": false,

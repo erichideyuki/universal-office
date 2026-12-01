@@ -35,7 +35,7 @@ import {
   FontResolver, METRIC_SUBSTITUTES,  isFontFile,   
    type FontEmbeddingSettings,  
 } from '@universal-office/fonts';
-import {  onBrowserLangChange, uiLang,  PluginRegistry, ColorSchemeWatcher, forceColorScheme, themeMode, COMPACT_NARROW_WIDTH, type ColorScheme } from '@universal-office/ui';
+import {  onBrowserLangChange, uiLang,  PluginRegistry, ColorSchemeWatcher, forceColorScheme, themeMode, COMPACT_NARROW_WIDTH, normalizeLinkAddress, parseLinkSchemes, type ColorScheme, type LinkAddressResult } from '@universal-office/ui';
 import type { FontVariant } from './write-types.js';
 
 
@@ -62,7 +62,7 @@ import {
 
 import {     type Misspelling } from './spell.js';
 // de onde vêm o motor e os dicionários (pacotes à parte): só o registro, sem o SpellChecker
-import { configureSpellcheck } from '@universal-office/spell-sources';
+import { configureSpellcheck, spellcheckAvailable } from '@universal-office/spell-sources';
 import { EngineStartError, showEngineError } from '../../viewer/src/engine-error.js';
 
 import type {
@@ -855,7 +855,7 @@ export class UniversalWriteElement extends HTMLElement {
   // ─────────────────────── chrome (barras) ───────────────────────
 
   static get observedAttributes(): string[] {
-    return ['topbar', 'bottombar', 'toolbar', 'lang', 'nospellcheck', 'spellcheck-url', 'spellcheck-languages', 'spellcheck-default-lang', 'hidden-commands', 'theme', 'formatting-policy'];
+    return ['topbar', 'bottombar', 'toolbar', 'lang', 'nospellcheck', 'spellcheck-url', 'spellcheck-languages', 'spellcheck-default-lang', 'hidden-commands', 'theme', 'formatting-policy', 'link-schemes'];
   }
 
   // ─────────── the engine (Rust only; record core/docs/modules/uo-bindings.md "Write Rust-only (as built)") ───────────
@@ -960,6 +960,8 @@ export class UniversalWriteElement extends HTMLElement {
     // lang: idioma da interface (barras); sem ele, o do navegador — inglês por padrão
     // toolbar="compact|ribbon": estilo da barra superior (compacta é o padrão)
     if (name === 'formatting-policy' && !this.policyFromProperty) this.policyChanged();
+    // link-schemes: what the engine's paste lets in (the dialog and the API check here, `checkLinkAddress`)
+    if (name === 'link-schemes' && this.linkSchemeList === undefined) this.exq('syncLinkSchemes', []);
     if ((name === 'topbar' || name === 'bottombar' || name === 'toolbar' || name === 'lang' || name === 'hidden-commands') && this.initialized) void this.updateChrome();
     // spellcheck-url: pasta com os pacotes do motor e dos dicionários (registro da página)
     if (name === 'spellcheck-url' || name === 'spellcheck-languages') this.applySpellcheckUrl();
@@ -1352,6 +1354,29 @@ export class UniversalWriteElement extends HTMLElement {
 
   private policyVersion = 0;
 
+  /** The `linkSchemes` property's list (undefined = the attribute rules). */
+  private linkSchemeList: readonly string[] | null | undefined;
+
+  /**
+   * The schemes allowed in the hyperlinks inserted by the Link dialog, by the API or pasted (`http`, `https`, `mailto`…):
+   * the `link-schemes` attribute (comma- or space-separated) or this property. Null/absent = no restriction (as always, links
+   * to files too); with a list, an address without a scheme becomes `mailto:` (e-mail) or `http://` (web address) and the rest
+   * is refused. `javascript:`, `vbscript:`, `data:` and `blob:` never go in.
+   */
+  get linkSchemes(): readonly string[] | null {
+    return this.linkSchemeList !== undefined ? this.linkSchemeList : parseLinkSchemes(this.getAttribute('link-schemes'));
+  }
+
+  set linkSchemes(schemes: readonly string[] | null) {
+    this.linkSchemeList = schemes ? parseLinkSchemes(schemes.join(' ')) : null;
+    this.exq('syncLinkSchemes', []);
+  }
+
+  /** The address of a link under `link-schemes` (ready to store) or why it is refused. */
+  checkLinkAddress(address: string): LinkAddressResult {
+    return normalizeLinkAddress(address, this.linkSchemes);
+  }
+
   /** Chave de comparação (formatting-policy.ts) de um estilo do documento: pelo w:name
    *  interno em inglês ("heading 1" → heading1), senão pelo id. */
   styleKeyOf(id: string): string { return this.ex('styleKeyOf', arguments); }
@@ -1643,8 +1668,17 @@ export class UniversalWriteElement extends HTMLElement {
   changeCase(mode: 'upper' | 'lower' | 'sentence' | 'title' | 'toggle' | 'next'): void { return this.ex('changeCase', arguments); }
 
   setAlignment(a: 'left' | 'center' | 'right' | 'both'): void { return this.ex('setAlignment', arguments); }
-  /** Aplica hyperlink à seleção; sem seleção e com url, insere a url já linkada. */
-  setLink(url: string | undefined): void { return this.ex('setLink', arguments); }
+  /**
+   * Aplica hyperlink à seleção; sem seleção e com url, insere a url já linkada. Falso (sem efeito) quando o endereço é
+   * recusado pela lista `link-schemes` (ver `checkLinkAddress`).
+   */
+  setLink(url: string | undefined): boolean {
+    if (!url) return this.ex('setLink', [undefined]);
+    const checked = this.checkLinkAddress(url);
+    if (!checked.ok) return false;
+    // the link is the normalized address; without a selection the address goes in as typed (trimmed)
+    return this.ex('setLink', [checked.address, url.trim()]);
+  }
   // ───────────────────────── listas (Marcadores, Numeração, Vários Níveis) ─────────────────────────
   // O word/numbering.xml é editado sem perdas por DocNumbering (numbering-store.ts); as regras
   // são as do Word medidas em write/tools/home-lab (exp-lists/listkeys/listcmds.ps1).
@@ -2308,9 +2342,17 @@ export class UniversalWriteElement extends HTMLElement {
    * Inserir/editar hiperlink (diálogo Link): endereço (web, arquivo, mailto:) ou
    * destino no documento (indicador; título = _Toc oculto nele; "_top" = início),
    * Dica de Tela (w:tooltip) e texto para exibição. Os runs levam o estilo
-   * Hyperlink, como o Word grava (oráculo hl-*).
+   * Hyperlink, como o Word grava (oráculo hl-*). Falso (sem efeito) quando o
+   * endereço é recusado pela lista `link-schemes` (ver `checkLinkAddress`).
    */
-  insertHyperlink(opts: HyperlinkOptions): boolean { return this.ex('insertHyperlink', arguments); }
+  insertHyperlink(opts: HyperlinkOptions): boolean {
+    if (opts?.address?.trim()) {
+      const checked = this.checkLinkAddress(opts.address);
+      if (!checked.ok) return false;
+      return this.ex('insertHyperlink', [{ ...opts, address: checked.address }]);
+    }
+    return this.ex('insertHyperlink', arguments);
+  }
 
   /** Remover Hiperlink: tira o link e o estilo Hyperlink (o texto fica — oráculo hl-remove). */
   removeLink(): boolean { return this.ex('removeLink', arguments); }
@@ -3435,6 +3477,18 @@ export class UniversalWriteElement extends HTMLElement {
 
   /** "Adicionar ao dicionário" do usuário (persistido pelo motor). */
   addToDictionary(word: string): Promise<void> { return this.ex('addToDictionary', arguments); }
+
+  /**
+   * Estado da revisão ortográfica: `off` sem motor/dicionário registrado (sem `spellcheck-url` nem registro), `unavailable`
+   * quando o motor não subiu (até `retrySpelling()`), senão o do motor (`idle` antes de ele ser pedido).
+   */
+  get spellingState(): 'off' | 'idle' | 'starting' | 'ready' | 'unavailable' {
+    if (!spellcheckAvailable()) return 'off';
+    return (this.exq('spellEngineState', []) as 'idle' | 'starting' | 'ready' | 'unavailable' | undefined) ?? 'idle';
+  }
+
+  /** Nova chance ao motor da revisão que falhou (o F7 chama antes de revisar). */
+  retrySpelling(): void { this.exq('retrySpelling', []); }
 
   /**
    * Próxima palavra errada a partir do cursor (diálogo Ortografia): revisa os
