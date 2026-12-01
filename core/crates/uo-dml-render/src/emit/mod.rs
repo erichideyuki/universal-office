@@ -88,6 +88,20 @@ pub struct RunLink {
     pub rect: [f64; 4],
 }
 
+/// A shape box that takes the click (0.9.4 `coversLinks`): a shape with a fill (a transparent one too), a picture, a table or a
+/// chart hides the links drawn before it (under it); a shape without a fill lets the click through, as in the application.
+/// Side data like [`RunLink`]: a painter that collects clickable areas maps `rect` through its current transform when it reaches
+/// list item `at` (the shape's own transform is set by then; the items of its body follow).
+#[derive(Clone, PartialEq, Debug)]
+pub struct LinkCover {
+    /// the index in `list.items` the painter is about to run when the box takes effect (`items.len()` = after the last one)
+    pub at: u32,
+    /// the shape being emitted (an index of the emitted shapes)
+    pub shape: u32,
+    /// the shape's box in the list's USER space at that point (`x, y, w, h`)
+    pub rect: [f64; 4],
+}
+
 /// The result of an emission: the list and what it left to the host.
 #[derive(Clone, PartialEq, Debug)]
 pub struct Emission {
@@ -97,6 +111,8 @@ pub struct Emission {
     pub slots: Vec<EmitSlot>,
     /// the hyperlinked runs of the list, in paint order
     pub links: Vec<RunLink>,
+    /// the boxes that cover links (in paint order; a shape painted twice, in a layer and its fallback, gives two)
+    pub covers: Vec<LinkCover>,
 }
 
 /// The slide background of `paintSlide` (`slide.bg`, `slide.bgImage`, `slide.bgTile`).
@@ -121,7 +137,8 @@ fn finish(mut cx: Cx<'_>) -> Result<Emission, NeedMeasures> {
     let chart_frames = std::mem::take(&mut cx.chart_frames).into_iter().map(|(shape, rect)| ChartFrame { shape, rect }).collect();
     let slots = std::mem::take(&mut cx.slots);
     let links = std::mem::take(&mut cx.links);
-    Ok(Emission { list: cx.list, chart_frames, slots, links })
+    let covers = std::mem::take(&mut cx.covers);
+    Ok(Emission { list: cx.list, chart_frames, slots, links, covers })
 }
 
 fn fit_of(p: &EmitParams) -> Fit {

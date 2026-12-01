@@ -344,6 +344,50 @@ frozen roots), READMEs (`engine="rust"` text), `docs/`, `CLAUDE.md` (package map
   ship without them); historical records (`core/docs/modules/**`, `port-status.md`, `slides-sheet-port-plan.md`,
   `REVIEW-*.md`, `PLAN-VIEWER.md`, `experiments/`) keep naming the deleted packages on purpose.
 
+## 0.9.4 brought into 0.10 (2026-12-01, gate X1)
+
+The maintainer's answer to X1: merge `origin/main` (0.9.4, `82aa20bc`; `rust-core` branched at `d0f45bc5` before it) and do
+on the Rust path what the deleted TS engines did. Prepared in a scratch worktree (`.claude/worktrees/merge-094`, a real
+`git merge --no-commit --no-ff origin/main` on `c781b8a1`), transferred to the `rust-core` worktree as a staged merge.
+
+| 0.9.4 change | Class | Done |
+|---|---|---|
+| Versions 0.9.3 → 0.9.4 (every package.json, lock files, NuGet, desktop, site/README links) | shell | merged; `core/dotnet/Directory.Build.props` and `docs/publishing.md` rows of the facades set to 0.9.4 too (one version for all) |
+| `shared/ui` `link-address.ts` (`normalizeLinkAddress`, `parseLinkSchemes`) + tests | shell | merged as is |
+| Write `link-schemes`/`linkSchemes`/`checkLinkAddress`; `setLink` → boolean; `insertHyperlink` refuses | shell + engine | element (`universal-write.ts`) checks and normalizes before the engine; `BookmarkCmd::SetLink` gained `text` (without a selection the address goes in as typed, the link is the normalized one, as 0.9.4's `insertTyped(url.trim())`); the glue returns `false` for no document/locked/no field allowed |
+| Write: pasted links filtered (`withAllowedLink`, `filterPastedLinks*`) | engine (TS deleted) | `uo-docx` `session::link_address` (port of the rule; the WHATWG host check of `new URL()` ported for http/https: user info, port ≤ 65535, forbidden host code points after percent-decoding, IPv4/IPv6, `xn--` labels; non-ASCII hosts without the IDNA table), `SettingsCmd::SetLinkSchemes` (pushed by `rust-engine.ts` `syncLinkSchemes` at every document and attribute/property change), `ops/clipboard/links.rs` on rich paragraphs and tables, HTML paragraphs, cells (`paste_cells`, so HTML tables too), text box text and Paste Link; a copy only when an address changes (ids as 0.9.3 otherwise) |
+| Write: `rIdWnLink<n>` relationships pruned at save (`link-rels.ts`) | engine (TS deleted) | `uo-docx` `write::parts::prune_editor_link_rels` after a lossless save (the TS regex rules ported) |
+| Write dialog: Link dialog error and `decodeUri` (chrome-refs), F7 "unavailable", `linkDialog` and its labels gone | shell | merged as is |
+| Spell under strict CSP (`worker.js`, `hunspell.js`, `engineState`, `retry()`), build-pkg's `entries`/`glueFile` | shell | merged as is; Write's Rust spell glue: a failing engine stores an empty list (no re-queue per paint), `spellingState`/`retrySpelling` on the element |
+| Slides viewer: hidden slides skipped, `sldRg` by file position | shell + engine | `uo_slides_set_skip_hidden` (the deck's viewer map without hidden slides, all when every one is hidden), the show range compared with the presentation index; the viewer calls it at every install, the editor never |
+| Slides: hidden shapes (`cNvPr hidden`, groups, layout/master) | engine (TS deleted) | `uo-dml-render` `Shape::hidden` + `is_hidden_drawing` (marked, not pruned); the emitter skips them (screen, thumbnails, PDF export), layout/master decorations dropped, `links.rs` gives them no box, the outline flag bit 6 (a11y), the editor's wire `EdShape.hidden` (schema `slides_edit.uos`) for `selectable`/`isEmptyPlaceholder`; `SlidesRules::ts_hidden_shapes` (in `ts_strict`) keeps the 0.9.2 reading for the parity replays |
+| Slides: one link per run where painted, covered by filled shapes, hand only over a link, `noopener,noreferrer` | engine + shell | `Emission::covers` (`LinkCover`: list item + box) next to the existing `RunLink`s; `uo_slides_view_link_marks` (still emission or stage); `paint-slides.ts` collects the areas as it draws (the transform of each run and cover; replacement lists collect none); the viewer's `hitTestLink` = area on top (a covering shape answers with its own click action, kept from 0.10), shape clicks of unfilled shapes from the read model; `noreferrer` also with `link-schemes="any"`. Under `configureEngine({ tsStrict: true })` (the parity harnesses only) the viewer keeps the 0.9.2 rules: every slide, the shape-wide hit-test |
+| `ribbon.trailing`, Help › About only with `about` (three editors), demos set `about` | shell | merged as is |
+| "Opening documents on slower machines" (TS layout debounce, embedded fonts measured first, GPOS cache) | obsolete | already in the branch's base (`d0f45bc5`); the TS layout is gone (the Rust engine measures embedded fonts itself) |
+| Deleted TS trees touched by 0.9.4 (`slides-core`, `docx-core`, `converter/*-processing`, `dotnet/`) | — | stay deleted (`git rm`) |
+
+- **Declared differences** (CHANGELOG 0.10 "0.9.4 on the Rust engine"): a refused pasted link does not define the Hyperlink
+  style (0.9.4's `builtinStyleId` did); the Slides link box is the engine's run box (0.9.4 took the line); the full IDNA
+  mapping of non-ASCII hosts is not ported (accepted unless control/format characters). The parity references stay
+  `clickcompliance-docx`/`ts-ref-092` (0.9.2/0.9.3): decks with hidden shapes and pastes of refused links now differ from
+  them by design.
+- **Verification** (scratch worktree, the engine modules rebuilt from it into `core/target/pkg-wasm-m094`): `uo-docx` all
+  features 159 + 832 (`link_address_094`: the 30,583 TS vectors identical, paste, `setLink` text, `.rels` pruning;
+  `parity_d2b_f6_session` 44,397 equal + 3 accepted by name — `PRUNED_LINK_ID_SAVES`, the freed `rIdWnLink` number reused,
+  mirrored in `uo-wasm/tests/session_replay.test.mjs`); `uo-pptx` + `uo-dml-render` all green (`links.rs`
+  `hidden_shapes_are_marked_not_painted_nor_clicked`; `export-pdf.tsv` re-blessed: only the PowerPoint rows of the five decks
+  with hidden shapes moved, the ts-strict rows equal; `pdf_slides` `PP_LINKS` 11,713 → 11,674 links); clippy `-D warnings
+  --no-deps` native (all targets) and wasm32, rustfmt per crate, grep-bans, float-casts, `uo-schema check`; strict tsc line,
+  editor/viewer and slides tsc; vitest: ui 94, spell 52, fonts 18, editor 169 (`links.test.ts` 6 with the engine,
+  `spelling-dialog`, `toolbar-title` +3), viewer 23 (+2 skipped as before), sheet 50, slides-viewer 9
+  (`hidden-and-links.test.ts` 8: fail against the old module), slides 35; `selftest-drawops` 12/12; `slides_switch --mode
+  parity` (tsStrict) 71 decks, 640 slides, 614,400 link probes, 0 different; `editor_switch_review --mode clipboard` 155 facets
+  equal and `editor_switch_completion --mode all` ok (vs the frozen TS); `check-no-ts-engine` ok; `build-pkg` spellcheck
+  (`worker.js`, `hunspell.js`), write, slides-viewer, slides, sheet: 0 TS engine modules.
+- **Left for the coordinator**: `site/assets/engine-modules.json` (the export names of `uo-slides.wasm`/`uo-slides-editor.wasm`
+  changed: rebuild the site bundles and modules); the hand-written `site/docs/write/` pages do not document `link-schemes`/`about`
+  (0.9.4 did not either); `uo-wasm/tests/session_replay.test.mjs` still opens the pre-Step-0 fixture paths (fails at HEAD too).
+
 ## Order and parallelism
 
 Wave A (parallel, separate files): Step 0 · Sheet S1+S2 · Slides P1+P2+P4+P5. Wave B: Write W1–W3, W5, then W4.

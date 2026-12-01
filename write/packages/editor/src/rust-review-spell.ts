@@ -90,7 +90,9 @@ export class SessionSpell {
     let changedAny = false;
     for (const [key, spans] of batch) {
       let list: Misspelling[];
-      try { list = await this.run(spans); } catch { continue; }
+      // an engine that fails: the paragraph has no errors until the engine changes (`onChange`) — without it, every paint queued
+      // it again (0.9.4)
+      try { list = await this.run(spans); } catch { list = []; }
       if (gen !== this.generation) return;
       this.store(key, list);
       changedAny = true;
@@ -231,6 +233,10 @@ export function spellHandlers(c: Ctx): { handlers: Handlers; paint: (ctx: Canvas
       return c.api.apply(s.type(text), 'replaceSpelling');
     }) as never,
     ignoreSpelling: ((word: string) => { state.engine?.ignore(word); }) as never,
+    /** 0.9.4 `spellingState`: the shared checker's state (`idle` until it is asked for) */
+    spellEngineState: (() => state.engine?.engineState ?? 'idle') as never,
+    /** 0.9.4 `retrySpelling`: another chance for an engine that did not start (F7 asks before checking) */
+    retrySpelling: (() => { state.engine?.retry?.(); ensure(); }) as never,
     addToDictionary: (async (word: string) => { await state.engine?.add(word); }) as never,
     nextMisspelling: (async (skip: ReadonlySet<string> = new Set()) => {
       const s = c.s;

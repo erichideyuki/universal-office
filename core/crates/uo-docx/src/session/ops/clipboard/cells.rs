@@ -195,7 +195,8 @@ impl Session {
         if self.paras().is_none() || self.locked() {
             return Ok((self.done_f8()?, false));
         }
-        let src = Arc::clone(&clip.table);
+        // the pasted links through `link-schemes` (0.9.4)
+        let src = self.filter_pasted_links_in_table(&clip.table).map_or_else(|| Arc::clone(&clip.table), Arc::new);
         let text_of = |t: &Table| table_clip_text(t).0;
         if mode == CellsPasteMode::Text {
             self.paste_text_only(&text_of(&src))?;

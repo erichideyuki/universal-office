@@ -215,7 +215,7 @@ export function bindSlides(w) {
       const f = rd.u8();
       const phType = rd.str(), descr = rd.str();
       const sh = { inherited: (f & 1) !== 0, image: (f & 2) !== 0, media: (f & 4) !== 0, phType: phType || undefined,
-        descr: (f & 32) !== 0 ? descr : undefined, hasText: (f & 8) !== 0, paragraphs: paras(rd), table: null };
+        descr: (f & 32) !== 0 ? descr : undefined, hasText: (f & 8) !== 0, paragraphs: paras(rd), table: null, hidden: (f & 64) !== 0 };
       if (f & 16) {
         const rows = [], nr = rd.u32();
         for (let r = 0; r < nr; r++) {
@@ -242,6 +242,25 @@ export function bindSlides(w) {
       out.push({ shape, source, x, y, w, h, target });
     }
     return out;
+  };
+  /** uo_slides_view_link_marks: the linked runs (by run index) and the covering boxes (by list item) of one emitted list */
+  const linkMarks = (data) => {
+    const rd = reader(data);
+    const runs = new Map();
+    for (let i = 0, n = rd.u32(); i < n; i++) {
+      const run = rd.u32(), shape = rd.u32();
+      const x = rd.f64(), y = rd.f64(), w = rd.f64(), h = rd.f64();
+      const k = rd.u8();
+      const target = k === 0 ? { url: rd.str() } : k === 1 ? { slide: rd.i32() } : { show: JUMPS[rd.u8()] ?? 'next' };
+      if (!runs.has(run)) runs.set(run, { shape, x, y, w, h, target });
+    }
+    const covers = [];
+    for (let i = 0, n = rd.u32(); i < n; i++) {
+      const at = rd.u32(), shape = rd.u32();
+      covers.push({ at, shape, x: rd.f64(), y: rd.f64(), w: rd.f64(), h: rd.f64() });
+    }
+    covers.sort((a, b) => a.at - b.at);
+    return { runs, covers };
   };
   const assets = (data) => {
     const rd = reader(data);
@@ -305,6 +324,23 @@ export function bindSlides(w) {
     setRules(flags) {
       const st = w.uo_slides_set_rules(this.#ptr, flags >>> 0);
       if (st !== 0) throw new SlidesError(st, 'setRules', '');
+    }
+    /**
+     * The viewer leaves out the hidden slides (`show="0"`; every slide hidden = all shown) or keeps them (the default; the
+     * editor): every slide index of the deck (count, emit, outline, links, shows) follows.
+     */
+    setSkipHidden(on) {
+      const st = w.uo_slides_set_skip_hidden(this.#ptr, on ? 1 : 0);
+      if (st !== 0) throw new SlidesError(st, 'setSkipHidden', '');
+    }
+    /**
+     * The clickable-area marks of `view`'s last still emission (`which` -1) or of its stage `which` (0, 1): the linked runs and
+     * the boxes that cover links; null when the view has no such list.
+     */
+    linkMarks(view, which = -1) {
+      const b = take(w.uo_slides_view_link_marks(this.#ptr, view.ptr, which));
+      if (b.status === 6) return null;
+      return linkMarks(ok(b, 'linkMarks'));
     }
     /** The clock of the date/time fields: a `Date` (its LOCAL fields) and the language of fields without one; null = none. */
     setFieldClock(date, lang) {

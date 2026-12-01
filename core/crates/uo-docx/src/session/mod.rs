@@ -27,6 +27,7 @@ pub mod font_usage;
 pub mod guard;
 pub mod history;
 mod io;
+pub mod link_address;
 pub mod normalize;
 pub mod ops;
 pub mod policy;
@@ -187,6 +188,8 @@ pub struct Session {
     /// wave 7 (B): the textbox context whose box carries a flat editing view (`ops/hf_flat.rs`)
     flat_box: Option<ops::context::EditContext>,
     policy: Option<(FormattingPolicy, policy::ResolvedPolicy)>,
+    /// the element's `link-schemes` (0.9.4; `None`: no restriction): what a pasted link may be ([`link_address`])
+    link_schemes: Option<Vec<String>>,
     /// the clipboard identity of this session (U3, G7: session id + generation)
     session_id: u32,
     generation: u32,

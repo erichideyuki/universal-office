@@ -349,7 +349,7 @@ fn f6(f: &[&str]) -> Option<Action> {
         "cr" => Command::Comment(CommentCmd::Remove { id: f64::from(nn(1)) }),
         "bm" => Command::Bookmark(BookmarkCmd::Insert { name: (*F6_NAMES.get(nn(1) as usize)?).into() }),
         "bd" => Command::Bookmark(BookmarkCmd::Delete { name: (*F6_NAMES.get(nn(1) as usize)?).into() }),
-        "sl" => Command::Bookmark(BookmarkCmd::SetLink { url: F6_URLS.get(nn(1) as usize).map(|u| (*u).into()) }),
+        "sl" => Command::Bookmark(BookmarkCmd::SetLink { url: F6_URLS.get(nn(1) as usize).map(|u| (*u).into()), text: None }),
         "hl" => Command::Bookmark(BookmarkCmd::InsertHyperlink(HyperlinkOptions {
             address: Some((*F6_URLS.get(nn(1) as usize)?).into()),
             tip: one(2).then(|| "tip".into()),

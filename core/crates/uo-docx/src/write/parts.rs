@@ -732,6 +732,99 @@ pub fn write_document(
         let by_rel = part_by_rel_type(w.pkg, "settings", "")?.filter(|p| !p.is_empty());
         super::rev::write_track_revisions(w.pkg, by_rel.as_deref(), on)?;
     }
+    // the package is the same between saves: a link that left the text leaves the .rels (0.9.4 `pruneEditorLinkRels`)
+    if store.is_some() {
+        prune_editor_link_rels(w.pkg)?;
+    }
+    Ok(())
+}
+
+/// `dropUnusedEditorLinkRels(relsXml, partXml)` (0.9.4 `link-rels.ts`): the `.rels` without the external hyperlink
+/// relationships the editor created (`rIdWnLink<n>`, `/<Relationship[^>]*Id="(rIdWnLink\d+)"[^>]*\/>/g`) that no
+/// attribute of `part_xml` cites (`="<id>"`). Relationships of the original file are never touched.
+#[must_use]
+pub fn drop_unused_editor_link_rels(rels_xml: &str, part_xml: &str) -> String {
+    let word = |b: u8| b.is_ascii_alphanumeric() || b == b'_';
+    let mut out = rels_xml.to_owned();
+    let mut from = 0;
+    while let Some(i) = rels_xml[from..].find("<Relationship").map(|k| k + from) {
+        let after = i + "<Relationship".len();
+        from = after;
+        if rels_xml.as_bytes().get(after).is_some_and(|b| word(*b)) {
+            continue;
+        }
+        let Some(close) = rels_xml[after..].find('>').map(|k| k + after) else { break };
+        let tag = &rels_xml[i..=close];
+        if !tag.ends_with("/>") {
+            continue;
+        }
+        from = close + 1;
+        // the last `Id="rIdWnLink\d+"` of the tag (the greedy `[^>]*` before it)
+        let body = &tag[..tag.len() - 2];
+        let mut id = None;
+        let mut k = 0;
+        while let Some(j) = body[k..].find("Id=\"rIdWnLink").map(|x| x + k) {
+            k = j + 1;
+            if j > 0 && body.as_bytes().get(j - 1).is_some_and(|b| word(*b)) {
+                continue;
+            }
+            let v = &body[j + 4..];
+            let digits = v["rIdWnLink".len()..].bytes().take_while(u8::is_ascii_digit).count();
+            if digits > 0 && v.as_bytes().get("rIdWnLink".len() + digits) == Some(&b'"') {
+                id = Some(&v[..("rIdWnLink".len() + digits)]);
+            }
+        }
+        let Some(id) = id else { continue };
+        let hyperlink = attr_word_bounded(tag, "Type=\"").is_some_and(|v| v.ends_with("/relationships/hyperlink"));
+        let external = attr_word_bounded(tag, "TargetMode=\"") == Some("External");
+        if !hyperlink || !external || part_xml.contains(&format!("=\"{id}\"")) {
+            continue;
+        }
+        out = out.replacen(tag, "", 1);
+    }
+    out
+}
+
+/// The value of the first `<name>"…"` attribute of a tag whose value matches (`/Type="[^"]*\/relationships\/hyperlink"/`,
+/// `/TargetMode="External"/`): every occurrence is tried until one has the wanted shape, so the first one preceded by a
+/// non-word character wins.
+fn attr_word_bounded<'t>(tag: &'t str, open: &str) -> Option<&'t str> {
+    let mut k = 0;
+    while let Some(j) = tag[k..].find(open).map(|x| x + k) {
+        k = j + 1;
+        if j > 0 && tag.as_bytes().get(j - 1).is_some_and(|b| b.is_ascii_alphanumeric() || *b == b'_') {
+            continue;
+        }
+        let v = &tag[j + open.len()..];
+        if let Some(q) = v.find('"') {
+            return Some(&v[..q]);
+        }
+    }
+    None
+}
+
+/// `pruneEditorLinkRels(pkg)`: [`drop_unused_editor_link_rels`] on the `.rels` of every part of `word/`
+/// (`/^(word\/(?:[^/]+\/)*)_rels\/([^/]+)\.rels$/`), by the XML of the part itself.
+pub fn prune_editor_link_rels(pkg: &mut Package) -> WResult<()> {
+    let names: Vec<String> = pkg.part_names().map(str::to_owned).collect();
+    for rels_path in names {
+        let Some(rest) = rels_path.strip_prefix("word/") else { continue };
+        let Some(stem) = rest.strip_suffix(".rels") else { continue };
+        let (dir, file) = match stem.rfind("_rels/") {
+            Some(k) if k == 0 || stem.as_bytes().get(k - 1) == Some(&b'/') => (&stem[..k], &stem[k + "_rels/".len()..]),
+            _ => continue,
+        };
+        if file.is_empty() || file.contains('/') || dir.split('/').filter(|s| !s.is_empty()).count() != dir.matches('/').count() {
+            continue;
+        }
+        let part = format!("word/{dir}{file}");
+        let Some(part_xml) = part_text(pkg, &part)? else { continue };
+        let Some(rels_xml) = part_text(pkg, &rels_path)?.filter(|t| !t.is_empty()) else { continue };
+        let next = drop_unused_editor_link_rels(&rels_xml, &part_xml);
+        if next != rels_xml {
+            pkg.set_part_text(rels_path, next);
+        }
+    }
     Ok(())
 }
 

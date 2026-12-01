@@ -90,6 +90,8 @@ fn run_url_boxes_equal_the_ts_hit_test() {
     let (mut equal, mut decks, mut extra) = (0usize, 0usize, 0usize);
     for (key, path) in deck_set() {
         let Ok(mut deck) = Deck::open(&std::fs::read(&path).unwrap(), Limits::default()) else { continue };
+        // the frozen TS's reading (0.9.4: PowerPoint's rule leaves hidden shapes out, `ts_hidden_shapes` keeps them)
+        deck.set_rules(uo_dml_render::SlidesRules::ts_strict());
         decks += 1;
         let n = deck.presentation().unwrap().slides.len();
         for si in 0..u32::try_from(n).unwrap() {
@@ -266,4 +268,80 @@ fn slide_links_returns_live_bytes_and_survives_hostile_xml() {
     if let Ok(v) = slide_links(&mut deck, 0, VIEW) {
         assert!(v.iter().all(|b| b.source != LinkSource::ShapeClick || matches!(b.target, LinkTarget::Show(_))));
     }
+}
+
+#[path = "support/stub_measure.rs"]
+mod stub;
+
+/// The emission of slide 0 with the measurement stub.
+fn emission(d: &mut Deck) -> uo_dml_render::emit::Emission {
+    use uo_dml_render::text::{MAX_ROUNDS, MeasureTable};
+    let w = d.presentation().unwrap().slide_w;
+    let view = View { scale: 1280.0 / w, ox: 0.0, oy: 0.0 };
+    let mut table = MeasureTable::default();
+    let mut res = uo_render::slides::SlidesResources::new();
+    let mut caches = uo_dml_render::emit::EmitCaches::new();
+    for _ in 0..=MAX_ROUNDS {
+        match uo_pptx::emit::emit_slide(d, 0, view, &table, &mut res, &mut caches) {
+            Ok(e) => return e,
+            Err(uo_pptx::emit::EmitFail::Need(n)) => stub::answer(d, &mut table, &n.0),
+            Err(e) => panic!("{e:?}"),
+        }
+    }
+    panic!("rounds")
+}
+
+/// 0.9.4 (record core/docs/rust-only-plan.md "0.9.4 brought into 0.10"): a shape hidden in the Selection Pane (`cNvPr hidden`,
+/// also inside a hidden group) stays in the model, marked, but is not painted and takes no click; a filled box covers the links
+/// painted before it (`Emission::covers`), each linked run of the painted shapes is marked (`Emission::links`).
+#[test]
+fn hidden_shapes_are_marked_not_painted_nor_clicked() {
+    let (mut deck, _) = action_deck();
+    let slide1 = deck.presentation().unwrap().slides[0].target.clone().unwrap().to_string();
+    let rels_name = format!("ppt/slides/_rels/{}.rels", slide1.rsplit('/').next().unwrap());
+    let rels = String::from_utf8(deck.parts().bytes(&rels_name).unwrap().to_vec()).unwrap();
+    let rels = rels.replace(
+        "</Relationships>",
+        r#"<Relationship Id="rIdH" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.org/hidden" TargetMode="External"/></Relationships>"#,
+    );
+    let hidden = |s: String| s.replacen(r#"name="s"#, r#"hidden="1" name="s"#, 1);
+    let shapes = [
+        // visible, with a run link
+        sp(10, "", 914_400, 0, &run("Visible", r#"<a:hlinkClick r:id="rIdW"/>"#)),
+        // hidden, with a run link and a click
+        hidden(sp(11, r#"<a:hlinkClick r:id="rIdU"/>"#, 3_657_600, 0, &run("Hidden", r#"<a:hlinkClick r:id="rIdH"/>"#))),
+        // a hidden group: its children are hidden too
+        format!(
+            r#"<p:grpSp><p:nvGrpSpPr><p:cNvPr id="12" name="g" hidden="true"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="9144000" cy="6858000"/><a:chOff x="0" y="0"/><a:chExt cx="9144000" cy="6858000"/></a:xfrm></p:grpSpPr>{}</p:grpSp>"#,
+            sp(13, "", 6_400_800, 0, &run("In group", r#"<a:hlinkClick r:id="rIdH"/>"#))
+        ),
+    ];
+    let xml = format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld {NS}><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>{}</p:spTree></p:cSld></p:sld>"#,
+        shapes.concat()
+    );
+    deck.set_part(&slide1, Arc::from(xml.into_bytes()));
+    deck.set_part(&rels_name, Arc::from(rels.into_bytes()));
+    let slide = deck.slide(0).unwrap();
+    let own: Vec<(usize, &str, bool)> =
+        slide.shapes.iter().enumerate().filter(|(_, s)| s.inherited != Some(true)).map(|(i, s)| (i, &*s.id, s.hidden)).collect();
+    assert_eq!(own.iter().map(|(_, id, h)| (*id, *h)).collect::<Vec<_>>(), vec![("10", false), ("11", true), ("13", true)]);
+    let visible = u32::try_from(own[0].0).unwrap();
+    // no click on a hidden shape
+    let links = slide_links(&mut deck, 0, VIEW).unwrap();
+    assert!(links.iter().all(|b| b.shape == visible || slide.shapes[b.shape as usize].inherited == Some(true)), "{links:?}");
+    assert!(links.iter().any(|b| b.shape == visible && b.target == LinkTarget::Url("https://example.org/run".into())));
+    // the emission: only the visible shape's run is marked; the visible filled box covers (the hidden ones paint nothing)
+    let em = emission(&mut deck);
+    assert_eq!(em.links.iter().map(|l| (&*l.url, l.shape)).collect::<Vec<_>>(), vec![("https://example.org/run", visible)]);
+    assert!(em.covers.iter().any(|c| c.shape == visible), "{:?}", em.covers);
+    assert!(em.covers.iter().all(|c| !slide.shapes[c.shape as usize].hidden));
+    assert!(em.covers.iter().all(|c| (c.at as usize) <= em.list.items.len()));
+    let texts: String = em
+        .list
+        .runs
+        .iter()
+        .map(|r| String::from_utf16_lossy(&em.list.texts[r.text.start as usize..(r.text.start + r.text.len) as usize]))
+        .collect();
+    assert!(texts.contains("Visible") && !texts.contains("Hidden") && !texts.contains("In group"), "{texts}");
 }

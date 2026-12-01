@@ -325,6 +325,8 @@ impl Session {
                 }
                 None => Arc::clone(&cells.table),
             };
+            // the pasted links through `link-schemes` (0.9.4)
+            let table = self.filter_pasted_links_in_table(&table).map_or(table, Arc::new);
             let cells = ClipCells { table, rows: cells.rows, whole: cells.whole };
             // `pasteRich`: whole rows in a table go in as new rows; else they replace
             let in_table = self.table_target().is_some();
@@ -348,6 +350,9 @@ impl Session {
                 Some(rp) => self.policy_clip(&rc.paras, rp, Some(rc), &rc.tables),
                 None => (rc.paras.clone(), rc.tables.clone()),
             };
+            // the pasted links through `link-schemes` (0.9.4)
+            let tables = self.filter_pasted_links_in_tables(&tables).into_owned();
+            let paras = self.filter_pasted_links(&paras).into_owned();
             self.insert_clip(&paras, merge, &tables, Some(rc), Some(&rc.media))?
         } else if let Some(h) = d.input.html.as_ref().filter(|h| !rx::is_blank(h.raw.units())) {
             let raw = h.raw.units();
@@ -364,6 +369,7 @@ impl Session {
                 Some(rp) => self.policy_clip(&paras, rp, None, &[]).0,
                 None => paras,
             };
+            let paras = self.filter_pasted_links(&paras).into_owned();
             self.insert_clip(&paras, merge, &[], None, None)?
         } else if let Some(img) = &d.input.image {
             if !allows(Flag::Images) {
@@ -463,6 +469,15 @@ impl Session {
             return;
         }
         let mut run = self.fresh_object(src, Some(media));
+        // the text of a pasted text box: its links through `link-schemes` (0.9.4)
+        if let Some(tb) = run.ext.as_deref_mut().and_then(|e| e.textbox.as_deref_mut()) {
+            for i in 0..tb.content.paras.len() {
+                let needs = tb.content.paras.get(i).is_some_and(|p| p.runs.iter().any(|r| self.allowed_link_props(&r.props).is_some()));
+                if needs && let Some(p) = tb.content.paras.make_mut(i) {
+                    self.filter_pasted_links_in_paragraph(p);
+                }
+            }
+        }
         let id = uo_jsnum::format::to_js_string(self.next_drawing_id());
         Self::with_raw(&mut run, |raw| rx::renumber_doc_pr_name(&super::super::drawing::rx::replace_doc_pr_id(raw, &id), &id));
         self.begin_step(false, &[]);
@@ -1215,7 +1230,8 @@ impl Session {
             let t = clip_text(clip);
             self.paste_text_only(&t)?
         } else {
-            self.insert_clip(&clip.paras, false, &[], Some(clip), Some(&clip.media))?
+            let paras = self.filter_pasted_links(&clip.paras).into_owned();
+            self.insert_clip(&paras, false, &[], Some(clip), Some(&clip.media))?
         };
         self.history.collapse_to(depth);
         if let Some(r) = r {

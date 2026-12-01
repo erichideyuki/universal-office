@@ -79,7 +79,7 @@ pub fn f6_cmd(rng: &mut Rng, s: &Session) -> Command {
         }
         79..=85 => Command::Bookmark(BookmarkCmd::Insert { name: NAMES[rng.below(NAMES.len())].into() }),
         86..=89 => Command::Bookmark(BookmarkCmd::Delete { name: NAMES[rng.below(NAMES.len())].into() }),
-        90..=92 => Command::Bookmark(BookmarkCmd::SetLink { url: URLS.get(rng.below(4)).map(|u| (*u).into()) }),
+        90..=92 => Command::Bookmark(BookmarkCmd::SetLink { url: URLS.get(rng.below(4)).map(|u| (*u).into()), text: None }),
         93..=95 => Command::Bookmark(BookmarkCmd::InsertHyperlink(HyperlinkOptions {
             address: Some(URLS[rng.below(3)].into()),
             tip: (rng.below(2) == 0).then(|| "tip".into()),
@@ -173,7 +173,7 @@ pub fn hostile_cmd(rng: &mut Rng, s: &Session) -> Command {
             tip: Some(name(rng).into()),
             text: (rng.below(2) == 0).then(|| Utf16::from_units(vec![0xd800, 0x61])),
         })),
-        87..=90 => Command::Bookmark(BookmarkCmd::SetLink { url: Some(name(rng).into()) }),
+        87..=90 => Command::Bookmark(BookmarkCmd::SetLink { url: Some(name(rng).into()), text: None }),
         91..=93 => Command::Comment(CommentCmd::Add { text: Utf16::from_units(vec![0xdc00, 0x20, 0x61]), author: Some(name(rng).into()) }),
         _ => Command::Settings(SettingsCmd::SetProtected { on: rng.below(4) == 0 }),
     }

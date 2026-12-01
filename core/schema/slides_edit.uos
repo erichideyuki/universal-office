@@ -243,6 +243,8 @@ struct EdShape {
   group_ids: list<utf16>,
   xfrm: EdXfrm?,
   body: EdBody?,
+  /// hidden in the application (`cNvPr hidden`, 0.9.4): not painted and not selectable by a click
+  hidden: bool,
 }
 
 /// EMU; `rot` in 1/60000 degree

@@ -112,6 +112,45 @@ interface SlotRun { def: SlotDef; soft: SoftReveal[]; begin: number; noSave?: bo
 /** A shape re-emitted for this frame (`SlotFrame.replacements`, decoded): its list and the values of its own slots. */
 export interface SlotReplacement { list: SlidesList; values: SlotValue[] }
 
+/** A 2D canvas matrix (`a b c d e f`, as `DOMMatrix`). */
+export interface Matrix2D { a: number; b: number; c: number; d: number; e: number; f: number }
+
+/**
+ * A clickable area of the frame painted (0.9.4 `SlideLinkArea`): the LOCAL box (`x, y, w, h`, where it was drawn) and the
+ * context's transform at that moment (`m`: local → canvas pixels). `target` = the link of a run piece; null = the box of a shape
+ * that takes the click (a fill, a picture, a table, a chart), which covers the links drawn before it.
+ */
+export interface LinkArea<T = unknown> { target: T | null; shape: number; x: number; y: number; w: number; h: number; m: Matrix2D }
+
+/** What `paint` collects the clickable areas from: the list's link marks (`uo_slides_view_link_marks`) and where they go. */
+export interface LinkCollector<T = unknown> {
+  marks: { runs: ReadonlyMap<number, { shape: number; x: number; y: number; w: number; h: number; target: T }>; covers: readonly { at: number; shape: number; x: number; y: number; w: number; h: number }[] };
+  out: LinkArea<T>[];
+}
+
+/**
+ * The area under (`x, y`) canvas pixels (0.9.4 `hitLinkArea`): the TOP one (the last collected) that contains the point wins —
+ * a filled shape on top hides the link under it. None: null.
+ */
+export function hitLinkArea<T>(areas: readonly LinkArea<T>[], x: number, y: number): LinkArea<T> | null {
+  for (let i = areas.length - 1; i >= 0; i--) {
+    const r = areas[i]!;
+    const { a, b, c, d, e, f } = r.m;
+    const det = a * d - b * c;
+    if (!(Math.abs(det) > 1e-12)) continue;
+    const dx = x - e, dy = y - f;
+    const lx = (d * dx - c * dy) / det, ly = (a * dy - b * dx) / det;
+    if (lx >= r.x && lx <= r.x + r.w && ly >= r.y && ly <= r.y + r.h) return r;
+  }
+  return null;
+}
+
+/** The context's transform (identity when it does not expose one). */
+function matrixOf(ctx: CanvasRenderingContext2D): Matrix2D {
+  const t = typeof ctx.getTransform === 'function' ? ctx.getTransform() as Partial<Matrix2D> | undefined : undefined;
+  return { a: t?.a ?? 1, b: t?.b ?? 0, c: t?.c ?? 0, d: t?.d ?? 1, e: t?.e ?? 0, f: t?.f ?? 0 };
+}
+
 interface LayerInfo { lc: LayerCtx; fallbackEnd: number; begin: number; soft?: SlotRun }
 
 function at<T>(a: readonly T[], i: number, what: string): T {
@@ -586,12 +625,39 @@ export class SlidesPainter {
   // ------------------------------------------------------------------ the interpreter
   /**
    * Run the list. `frame` gives the slot values (positional over `list.slots`; missing = static). A throw inside a guarded
-   * range is contained (that shape is skipped); a throw outside every range propagates after the saves are undone.
+   * range is contained (that shape is skipped); a throw outside every range propagates after the saves are undone. `links`:
+   * collect the clickable areas of what is drawn (0.9.4 `linkAreas`) — each linked run under the transform it is drawn with
+   * (once: a run drawn again in a layer's fallback is not), each covering box at its item; the items of a re-emitted shape
+   * (`replacements`) collect none.
    */
   paint(ctx: CanvasRenderingContext2D, list: SlidesList, tables: Tables, frame?: SlotFrame | { values: SlotValue[] },
-    replacements?: ReadonlyMap<number, SlotReplacement>): void {
+    replacements?: ReadonlyMap<number, SlotReplacement>, links?: LinkCollector): void {
     const items = list.items;
     const n = items.length;
+    // clickable areas: covers by list item (sorted), linked runs by run index (each once)
+    const covers = links?.marks.covers ?? [];
+    let coverAt = 0;
+    const runsSeen = new Set<number>();
+    const coversSeen = new Set<number>();
+    const takeCovers = (at0: number, c: CanvasRenderingContext2D): void => {
+      while (coverAt < covers.length && covers[coverAt]!.at <= at0) {
+        const cv = covers[coverAt++]!;
+        // a cover the painter jumped over (an else block it did not run) never takes effect; a shape painted twice covers once
+        if (cv.at === at0 && !coversSeen.has(cv.shape)) {
+          coversSeen.add(cv.shape);
+          links!.out.push({ target: null, shape: cv.shape, x: cv.x, y: cv.y, w: cv.w, h: cv.h, m: matrixOf(c) });
+        }
+      }
+    };
+    const markRun = (c: CanvasRenderingContext2D, run: number): void => {
+      const mk = links!.marks.runs.get(run);
+      if (!mk || runsSeen.has(run) || !(mk.w > 0 && mk.h > 0)) return;
+      runsSeen.add(run);
+      // the box starts at the run's x; the canvas alignment moves it (as the PDF's link marks)
+      const al = c.textAlign;
+      const x = al === 'center' ? mk.x - mk.w / 2 : al === 'right' || al === 'end' ? mk.x - mk.w : mk.x;
+      links!.out.push({ target: mk.target, shape: mk.shape, x, y: mk.y, w: mk.w, h: mk.h, m: matrixOf(c) });
+    };
     const view = list.view;
     const m: SlidePx = { ox: view.ox, oy: view.oy, sw: view.sw, sh: view.sh };
     const main: Target = { ctx, saves: 0, clips: [0], layer: -1 };
@@ -659,6 +725,7 @@ export class SlidesPainter {
           const at0 = pc;
           const it: SItem = items[pc++]!;
           const c = t.ctx;
+          if (links && coverAt < covers.length) takeCovers(at0, c);
           switch (it.op) {
             case 'save': {
               openRange(at0);
@@ -785,7 +852,11 @@ export class SlidesPainter {
               break;
             }
             case 'prepare': this.image(tables, it.v); break;
-            case 'text': this.drawText(c, list, tables, at(list.runs, it.v, 'run')); break;
+            case 'text': {
+              this.drawText(c, list, tables, at(list.runs, it.v, 'run'));
+              if (links) markRun(c, it.v);
+              break;
+            }
             case 'layerBegin': {
               if (it.layer < 0 || it.layer >= 16) throw new RangeError(`layer ${it.layer}`);
               const prev = items[at0 - 1];
@@ -939,6 +1010,8 @@ export class SlidesPainter {
         pc = skipTo(r.pc + 1);
       }
     }
+    // a cover after the last item (a shape whose body drew nothing)
+    if (links && coverAt < covers.length) takeCovers(n, main.ctx);
     // layers left open by a malformed list never leak into the pool
     for (const li of acquired) layerBusy.delete(li.lc);
   }

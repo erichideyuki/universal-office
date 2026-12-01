@@ -72,6 +72,7 @@ fn shape(ed: &Editor, s: &Shape) -> w::EdShape {
         group_ids: x.group_ids.as_deref().unwrap_or_default().iter().map(|g| u16s(g)).collect(),
         xfrm: s.xfrm.map(|f| w::EdXfrm { x: f.x, y: f.y, cx: f.cx, cy: f.cy, rot: f.rot }),
         body: s.tx_body.as_deref().map(body),
+        hidden: s.hidden,
     }
 }
 

@@ -324,6 +324,7 @@ function replayF8() {
   }
   return { counts, first };
 }
+const PRUNED_LINK_ID_SAVES = new Set([48, 56, 60].map((n) => `write/packages/docx-layout/test/oracle/hlink/hl-plain.docx#${n}`));
 const arg0 = (code, get) => (get('hf') !== undefined ? `${code}\t${get('hf')}` : code);
 
 // ── F7 (drawing objects, text boxes, pictures): the facts and the image jobs from the step's `fx`, the random count advanced to `rc` ──
@@ -527,6 +528,9 @@ function replayFamily(family) {
       actual.paras = f.paras;
       actual.anc = f.anc;
       if (get('docxml') !== undefined) actual.docxml = f.docxml;
+      // 0.9.4 (the native replay's PRUNED_LINK_ID_SAVES): a removed link's rIdWnLink relationship left the .rels, the next link
+      // reuses its number (the frozen 0.9.3 TS kept every relationship)
+      if (family === 'f6' && PRUNED_LINK_ID_SAVES.has(key)) acceptNamed.docxml = true;
       // F9: `ev` is "-" for the direct `cm` op and for steps that gave no change set
       for (const [facet, got] of Object.entries(actual)) {
         const want = get(facet);
