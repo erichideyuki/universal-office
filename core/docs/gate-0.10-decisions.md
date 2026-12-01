@@ -13,12 +13,13 @@ no Word/PowerPoint/Excel de verdade; **`ts_strict()`** = modo de teste que imita
 
 ## Ações só suas
 
-- [ ] **Push do `rust-core`**: o `origin/rust-core` está em `a0dcced7` (24/11); hoje há 16 commits locais à frente, mais o trabalho não commitado.
-- [ ] **1ª execução verde do `rust-core.yml`**: as execuções de 23–24/11 no GitHub falharam em 0 s com "workflow file issue" (`gh run list`) — o arquivo precisa de correção; nenhum job dele rodou até hoje.
-- [ ] **Teste em Safari real** do caminho só-Rust (Write e Slides foram testados antes da remoção do TS; o Sheet nunca rodou em Safari real, só WebKit headless).
+- [ ] **Push do `rust-core`**: o `origin/rust-core` está em `a0dcced7` (24/11); o local está em `27366030` (01/12) com todo o plano só-Rust commitado, nada pendente na árvore.
+- [ ] **1ª execução verde do `rust-core.yml`**: as execuções de 23–24/11 falharam em 0 s ("workflow file issue": `runner.temp` no `env` de um job) — corrigido em `0f71b929`; nenhum job rodou ainda, a 1ª execução vem com o seu push. As outras 5 plataformas da biblioteca nativa (só win-x64 foi compilada aqui) também rodam pela 1ª vez no CI.
+- [ ] **Teste em Safari real** do caminho só-Rust (Write e Slides foram testados antes da remoção do TS; o Sheet nunca rodou em Safari real, só WebKit headless). Pelo BrowserStack eu dirijo o Safari, mas ele precisa alcançar as páginas: autorize instalar o binário do BrowserStack Local aqui OU publicar uma prévia (ex.: um deploy de teste do site).
 - [ ] **Merge da 0.10 na `main`**: o `origin/main` está em `82aa20bc` (0.9.4, 12/11), que o `rust-core` NÃO contém (ver X1); a `main` local está velha (0.9.2).
-- [ ] **Publicar** na ordem font-files → npm → NuGet pelo `publish-packages.yml`, primeiro com `dry_run`. Atenção: o job NuGet ainda empacota `dotnet/UniversalOffice.sln` (o C# antigo) e envia Core/Docx/Converter — o passo 5 do plano (fachadas de `core/dotnet` com os ids) não foi feito.
+- [ ] **Publicar** na ordem font-files → npm → NuGet pelo `publish-packages.yml`, primeiro com `dry_run`. O job NuGet agora empacota as fachadas de `core/dotnet` (Docx, Xlsx, Pptx, Converter) com a biblioteca nativa de 6 plataformas (passo 5 feito em `f7b09a54`).
 - [ ] **Trusted Publishing no nuget.org** para os ids que a 0.10 publicar (política para o repositório e o workflow + segredo `NUGET_USER`).
+- [ ] **`smoke:packaged` do app desktop**: roda à mão (abre janelas de verdade); o smoke de desenvolvimento passou 45/45 com janelas ocultas.
 - [ ] **Depreciar `UniversalOffice.Core`** no nuget.org (decidido em 25/11).
 - [ ] **Confirmar o force-push das reescritas de histórico de outubro** (a memória registra a 4ª reescrita, 12/10, com push pendente) e o pedido de purga ao suporte do GitHub.
 
