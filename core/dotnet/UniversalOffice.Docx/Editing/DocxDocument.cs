@@ -31,7 +31,7 @@ public sealed unsafe class DocxDocument : IDisposable
     private DocxDocument(DocxHandle handle, DocxLimits limits)
     {
         _handle = handle;
-        Limits = limits;
+        _limits = limits;
         EditingErrors.Check(NativeMethods.DocxMainPartPath(_handle, out var path));
         MainPartPath = path.Text();
         EditingErrors.Check(NativeMethods.DocxReplacedTextParts(_handle, out var replaced));
@@ -57,8 +57,30 @@ public sealed unsafe class DocxDocument : IDisposable
     /// <summary>Path of the main document part (usually <c>word/document.xml</c>).</summary>
     public string MainPartPath { get; }
 
-    /// <summary>The resource caps this document was opened with.</summary>
-    public DocxLimits Limits { get; }
+    private DocxLimits _limits;
+
+    /// <summary>
+    /// The resource caps in force: those the document was opened with, until set. Setting them applies from then on —
+    /// to the edit cap of the replace calls (<see cref="DocxLimits.MaxXmlElements"/>), the field caps, parts read
+    /// later, <see cref="Clone"/> (which reopens the saved bytes with them) and imported content; what was already
+    /// read is not checked again. How invalid UTF-8 is read (<see cref="DocxOpenOptions.ReplaceInvalidUtf8"/>) stays
+    /// the choice made at open.
+    /// </summary>
+    public DocxLimits Limits
+    {
+        get => _limits;
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            ArgumentNullException.ThrowIfNull(value.Package);
+            With(h =>
+            {
+                var l = ToNative(value, 0);
+                EditingErrors.Check(NativeMethods.DocxSetLimits(h, &l));
+                _limits = value;
+            });
+        }
+    }
 
     /// <summary>
     /// The XML parts whose invalid UTF-8 was replaced by U+FFFD when the document was opened: empty unless it was opened
@@ -90,16 +112,7 @@ public sealed unsafe class DocxDocument : IDisposable
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(options.Limits);
         var limits = options.Limits;
-        var l = new NativeMethods.UoDocxLimits
-        {
-            Size = (uint)sizeof(NativeMethods.UoDocxLimits),
-            Flags = options.ReplaceInvalidUtf8 ? NativeMethods.DocxReplaceInvalidUtf8 : 0,
-            MaxPartBytes = Cap(limits.Package.MaxPartBytes),
-            MaxTotalBytes = Cap(limits.Package.MaxTotalBytes),
-            MaxXmlDepth = NonNegative(limits.MaxXmlDepth),
-            MaxFieldsPerStory = NonNegative(limits.MaxFieldsPerStory),
-            MaxFieldNesting = NonNegative(limits.MaxFieldNesting),
-        };
+        var l = ToNative(limits, options.ReplaceInvalidUtf8 ? NativeMethods.DocxReplaceInvalidUtf8 : 0);
         DocxHandle handle;
         fixed (byte* p = docx)
         {
@@ -134,6 +147,22 @@ public sealed unsafe class DocxDocument : IDisposable
 
     // a negative cap becomes 0 (decision D3A-11); null is no cap
     private static ulong Cap(long? v) => v is null ? ulong.MaxValue : v.Value < 0 ? 0 : (ulong)v.Value;
+
+    private static NativeMethods.UoDocxLimits ToNative(DocxLimits limits, uint flags)
+    {
+        ArgumentNullException.ThrowIfNull(limits.Package);
+        return new NativeMethods.UoDocxLimits
+        {
+            Size = (uint)sizeof(NativeMethods.UoDocxLimits),
+            Flags = flags,
+            MaxPartBytes = Cap(limits.Package.MaxPartBytes),
+            MaxTotalBytes = Cap(limits.Package.MaxTotalBytes),
+            MaxXmlDepth = NonNegative(limits.MaxXmlDepth),
+            MaxFieldsPerStory = NonNegative(limits.MaxFieldsPerStory),
+            MaxFieldNesting = NonNegative(limits.MaxFieldNesting),
+            MaxXmlElements = NonNegative(limits.MaxXmlElements),
+        };
+    }
 
     private static uint NonNegative(int v) => v < 0 ? 0 : (uint)v;
 

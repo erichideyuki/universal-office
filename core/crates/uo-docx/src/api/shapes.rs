@@ -9,8 +9,9 @@ use super::dom::{Dom, NS_A, NS_V, NodeId, n};
 use super::error::{ApiError, ErrorKind, Result};
 use super::net;
 use super::ooxml::{self, order};
-use super::paragraph_text::{self as pt, ParagraphText};
+use super::paragraph_text as pt;
 use super::pictures::{self, EMU_PER_POINT};
+use super::replace_engine;
 use super::text::{self, TextScope};
 
 const NAMED: &[(&str, &str)] = &[
@@ -351,6 +352,30 @@ fn replace_text_with_image_in(
     max_height_pt: Option<f32>,
     cancel: Cancel,
 ) -> Result<usize> {
+    // S7 "Linear + Teto": the occurrences first (nothing changes yet), the edit cap, then one
+    // rewrite per paragraph (`replace_engine`, the tree of the 0.9 path)
+    let plans = text::plan(doc, TextScope::Document, &[text], false, true, cancel)?;
+    let one = {
+        // what one picture adds: its run (no `w:rPr`) as `inline_drawing` builds it
+        let mut d = Dom::new();
+        let run = d.new_element(n::r);
+        let drawing = pictures::inline_drawing(&mut d, "rId100", 9_999_999, 9_999_999, 99_999, "Picture");
+        d.append(run, drawing);
+        replace_engine::subtree_size(&d, run)
+    };
+    let mut rpr_cache = HashMap::new();
+    let growth: Vec<(String, replace_engine::Growth)> = plans
+        .iter()
+        .map(|s| {
+            let mut g = replace_engine::Growth::default();
+            for para in &s.paras {
+                let matches = para.hits.first().map_or(&[][..], Vec::as_slice);
+                g.add(replace_engine::element_growth(doc.dom(), &para.text, matches, one, &mut rpr_cache));
+            }
+            (s.part.clone(), g)
+        })
+        .collect();
+    doc.check_edit_growth(&growth)?;
     let mut count = 0;
     let mut rel_by_part: HashMap<String, (String, super::image_info::ImageInfo)> = HashMap::new();
     #[allow(clippy::cast_precision_loss)]
@@ -358,47 +383,49 @@ fn replace_text_with_image_in(
     // S7: the next free `wp:docPr` id is found once and counted up (the C# walked every story again for each
     // match; each insertion raises the maximum by one, so the ids are the same)
     let mut doc_pr_next: Option<i32> = None;
-    for (part, root) in doc.stories(true, true)? {
-        for p in pt::paragraphs(doc.dom(), root) {
+    for story in &plans {
+        let part = &story.part;
+        for para in &story.paras {
             cancel.check()?;
-            let matches = ParagraphText::build_with_cancel(doc.dom(), p, cancel)?.find_with_cancel(text, false, true, cancel)?;
-            for &(s, l) in matches.iter().rev() {
-                cancel.check()?;
-                let key = net::fold_key(&part);
-                if !rel_by_part.contains_key(&key) {
-                    let added = pictures::add_image(doc, &part, image)?;
-                    rel_by_part.insert(key.clone(), added);
-                }
-                let Some((rel, info)) = rel_by_part.get(&key).cloned() else { continue };
-                let (cx, cy) = pictures::fit(
-                    info.width_emu(),
-                    info.height_emu(),
-                    max_width_pt.map(|w| net::f32_to_i64_saturating(w * emu)),
-                    max_height_pt.map(|h| net::f32_to_i64_saturating(h * emu)),
-                );
-                let doc_pr = match doc_pr_next {
-                    Some(v) => v,
-                    None => pictures::next_doc_pr_id(doc)?,
-                };
-                doc_pr_next = Some(doc_pr.wrapping_add(1));
-                let dom = doc.dom_mut();
-                ParagraphText::build_with_cancel(dom, p, cancel)?.replace_with_element_cancel(
-                    dom,
-                    s,
-                    l,
-                    |d, rpr| {
-                        let run = d.new_element(n::r);
-                        if let Some(r) = rpr {
-                            d.append(run, r);
-                        }
-                        let drawing = pictures::inline_drawing(d, &rel, cx, cy, doc_pr, "Picture");
-                        d.append(run, drawing);
-                        run
-                    },
-                    cancel,
-                )?;
-                count += 1;
+            let Some(matches) = para.hits.first().filter(|m| !m.is_empty()) else { continue };
+            // the 0.9 path stored the image at the part's first occurrence and found the first id there
+            let key = net::fold_key(part);
+            if !rel_by_part.contains_key(&key) {
+                let added = pictures::add_image(doc, part, image)?;
+                rel_by_part.insert(key.clone(), added);
             }
+            let Some((rel, info)) = rel_by_part.get(&key).cloned() else { continue };
+            let (cx, cy) = pictures::fit(
+                info.width_emu(),
+                info.height_emu(),
+                max_width_pt.map(|w| net::f32_to_i64_saturating(w * emu)),
+                max_height_pt.map(|h| net::f32_to_i64_saturating(h * emu)),
+            );
+            let mut next = match doc_pr_next {
+                Some(v) => v,
+                None => pictures::next_doc_pr_id(doc)?,
+            };
+            let mut create = |d: &mut Dom, rpr: Option<NodeId>| {
+                let doc_pr = next;
+                next = next.wrapping_add(1);
+                let run = d.new_element(n::r);
+                if let Some(r) = rpr {
+                    d.append(run, r);
+                }
+                let drawing = pictures::inline_drawing(d, &rel, cx, cy, doc_pr, "Picture");
+                d.append(run, drawing);
+                run
+            };
+            let r = replace_engine::replace_all(
+                doc.dom_mut(),
+                &para.text,
+                matches,
+                replace_engine::With::Element { extra: "", create: &mut create },
+                cancel,
+            );
+            doc_pr_next = Some(next);
+            r?;
+            count += matches.len();
         }
     }
     if count > 0 {

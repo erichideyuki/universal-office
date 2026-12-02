@@ -47,7 +47,9 @@ pub struct UoDocxLimits {
     pub max_xml_depth: u32,
     pub max_fields_per_story: u32,
     pub max_field_nesting: u32,
-    pub reserved2: u32,
+    /// elements of one XML part, at open and in what one replace call adds to a part (the S7 edit
+    /// cap; was `reserved2`; the default is 20,000,000)
+    pub max_xml_elements: u32,
 }
 
 impl UoDocxLimits {
@@ -68,6 +70,7 @@ impl UoDocxLimits {
                 max_xml_depth: l.max_xml_depth,
                 max_fields_per_story: l.max_fields_per_story,
                 max_field_nesting: l.max_field_nesting,
+                max_xml_elements: l.max_xml_elements,
                 replace_invalid_utf8: l.flags & docx_open_flag::REPLACE_INVALID_UTF8 != 0,
                 ..DocxLimits::default()
             })

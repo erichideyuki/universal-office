@@ -6,7 +6,10 @@ use super::cancel::Cancel;
 use super::document::DocxDocument;
 use super::dom::{NodeId, n};
 use super::error::Result;
+use super::net;
+use super::ooxml;
 use super::paragraph_text as pt;
+use super::replace_engine;
 use super::text::{self, TextScope};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,6 +58,19 @@ impl RowTemplate {
         doc.dom().check(self.row)?;
         doc.dom().check(self.table)?;
         let (template, table) = (self.row, self.table);
+        // S7, the edit cap: the row plus what the values add to it, before anything changes
+        let mut growth = replace_engine::subtree_size(doc.dom(), template);
+        for p in pt::paragraphs(doc.dom(), template) {
+            let text = pt::ParagraphText::build_with_cancel(doc.dom(), p, cancel)?;
+            for (name, value) in parameters {
+                let repl = net::units(&ooxml::remove_invalid_chars(value.unwrap_or("")));
+                for (s, l) in text.find_with_cancel(&text::parameter(name), false, true, cancel)? {
+                    growth.add(replace_engine::text_growth(&repl, text.text.get(s..s + l).unwrap_or(&[])));
+                }
+            }
+        }
+        let part = doc.part_name_of(table).unwrap_or_else(|| doc.main_part_path().to_owned());
+        doc.check_edit_growth(&[(part, growth)])?;
         doc.all_or_nothing_if(cancel, |doc| {
             let dom = doc.dom_mut();
             let row = dom.deep_clone(template);

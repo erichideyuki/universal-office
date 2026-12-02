@@ -46,12 +46,14 @@ fn ordinal(l: Limit) -> i32 {
 
 /// Records `e` (code, message, maximum, limit, part) and returns its code.
 pub fn fail_api(e: &ApiError) -> i32 {
-    let (max, limit, part) = match &e.kind {
-        ErrorKind::LimitExceeded { limit, max, part } => (*max, ordinal(*limit), part.clone()),
-        _ => (0, -1, None),
+    let (max, limit, part, at) = match &e.kind {
+        ErrorKind::LimitExceeded { limit, max, part, edit } => {
+            (*max, ordinal(*limit), part.clone(), if *edit { stage::EDIT } else { stage::NONE })
+        }
+        _ => (0, -1, None, stage::NONE),
     };
     DETAIL.with(|d| *d.borrow_mut() = Detail { limit, part });
-    pipeline::set_last(LastError { code: e.code(), stage: stage::NONE, max, message: e.message.clone() })
+    pipeline::set_last(LastError { code: e.code(), stage: at, max, message: e.message.clone() })
 }
 
 /// Runs an export body: clears both error slots, catches a panic, records an `ApiError`.

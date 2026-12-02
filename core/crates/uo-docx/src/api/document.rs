@@ -211,9 +211,44 @@ impl DocxDocument {
         Ok(doc)
     }
 
-    /// The limits the document was opened with.
+    /// The limits in force: those the document was opened with, or the last [`DocxDocument::set_limits`].
     pub fn limits(&self) -> DocxLimits {
         self.limits
+    }
+
+    /// Replaces the limits from now on (gate S7, "the cap's value is configurable"): the edit cap
+    /// of the replace calls ([`DocxDocument::check_edit_growth`]), the field caps, the parts read
+    /// later, `try_clone` (which reopens the saved bytes with them) and imported content. What was
+    /// already read is not checked again.
+    pub fn set_limits(&mut self, limits: DocxLimits) {
+        self.limits = limits;
+    }
+
+    /// S7, the edit cap: what one call would add to each part (elements and estimated bytes,
+    /// counted before it changes anything) may not exceed what the open path accepts for a whole
+    /// part (`max_xml_elements`, `max_part_bytes`), nor in all parts together `max_total_bytes`.
+    /// Fails with `LimitExceeded` (`edit`), so the call leaves the document as it was.
+    pub(crate) fn check_edit_growth(&self, per_part: &[(String, super::replace_engine::Growth)]) -> Result<()> {
+        let mut total = 0u64;
+        for (part, g) in per_part {
+            if g.bytes > self.limits.max_part_bytes {
+                return Err(ApiError::edit_limit(Limit::PartBytes, self.limits.max_part_bytes, Some(part), g.bytes));
+            }
+            if g.elements > u64::from(self.limits.max_xml_elements) {
+                return Err(ApiError::edit_limit(Limit::XmlElements, u64::from(self.limits.max_xml_elements), Some(part), g.elements));
+            }
+            total = total.saturating_add(g.bytes);
+        }
+        if total > self.limits.max_total_bytes {
+            return Err(ApiError::edit_limit(Limit::TotalBytes, self.limits.max_total_bytes, None, total));
+        }
+        Ok(())
+    }
+
+    /// The parsed part a node belongs to.
+    pub(crate) fn part_name_of(&self, node: NodeId) -> Option<String> {
+        let top = self.dom.top(node);
+        self.xml.values().find(|p| p.doc == top).map(|p| p.name.clone())
     }
 
     /// The XML parts whose invalid UTF-8 was replaced by U+FFFD at open (empty unless the document was opened with

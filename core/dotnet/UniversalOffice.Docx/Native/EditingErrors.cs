@@ -49,8 +49,9 @@ internal static unsafe class EditingErrors
             2 => new InvalidOperationException(message),
             3 => new InvalidDataException(message),
             4 => new XmlException(message),
+            // stage 4: the edit cap (S7) refused the call before it changed the document
             5 => new OfficeLimitExceededException(message, li.Limit is >= 0 and <= (int)OfficeLimit.Conversion ? (OfficeLimit)li.Limit : OfficeLimit.Conversion,
-                (long)Math.Min(info.Max, long.MaxValue), part, ""),
+                (long)Math.Min(info.Max, long.MaxValue), part, info.Stage == 4 ? "edit" : ""),
             6 => new FormatException(message),
             7 => new OverflowException(message),
             8 => new JsonException(message),

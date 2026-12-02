@@ -13,19 +13,25 @@ public class S7CancellationTests(ITestOutputHelper log)
 {
     private const string Mark = "#{Nome}";
 
-    /// <summary><paramref name="n"/> markers in ONE paragraph: one run each, or all in one <c>w:t</c>.</summary>
-    private static byte[] Hostile(int n, bool perRun, string extra = "")
+    /// <summary><paramref name="n"/> markers in each of <paramref name="paragraphs"/> paragraphs: one run each, or all in
+    /// one <c>w:t</c>.</summary>
+    private static byte[] Hostile(int n, bool perRun, string extra = "", int paragraphs = 1)
     {
-        var sb = new StringBuilder("<w:p>");
-        if (perRun)
-            for (int i = 0; i < n; i++) sb.Append("<w:r><w:t xml:space=\"preserve\">").Append(Mark).Append(" </w:t></w:r>");
-        else
+        var sb = new StringBuilder();
+        for (int p = 0; p < paragraphs; p++)
         {
-            sb.Append("<w:r><w:t xml:space=\"preserve\">");
-            for (int i = 0; i < n; i++) sb.Append(Mark).Append(' ');
-            sb.Append("</w:t></w:r>");
+            sb.Append("<w:p>");
+            if (perRun)
+                for (int i = 0; i < n; i++) sb.Append("<w:r><w:t xml:space=\"preserve\">").Append(Mark).Append(" </w:t></w:r>");
+            else
+            {
+                sb.Append("<w:r><w:t xml:space=\"preserve\">");
+                for (int i = 0; i < n; i++) sb.Append(Mark).Append(' ');
+                sb.Append("</w:t></w:r>");
+            }
+            sb.Append("</w:p>");
         }
-        sb.Append("</w:p>").Append(extra);
+        sb.Append(extra);
         return EditingFixtures.Docx(sb.ToString());
     }
 
@@ -76,10 +82,11 @@ public class S7CancellationTests(ITestOutputHelper log)
     [Fact]
     public void Replace_on_20000_markers_in_one_text_stops_promptly_and_leaves_the_document_unchanged()
     {
-        var docx = Hostile(20_000, perRun: false, "<w:p><w:r><w:t>TAIL</w:t></w:r></w:p>");
+        // since the linear replace (S7, 2026-12-02) one such paragraph takes milliseconds: 20 of them and an early cancel
+        var docx = Hostile(20_000, perRun: false, "<w:p><w:r><w:t>TAIL</w:t></w:r></w:p>", paragraphs: 20);
         var before = Saved(docx);
         using var d = DocxDocument.Open(docx);
-        var (latency, raised) = CancelDuring(TimeSpan.FromMilliseconds(150),
+        var (latency, raised) = CancelDuring(TimeSpan.FromMilliseconds(30),
             ct => DocxText.Replace(d, Mark, "VALOR", caseSensitive: true, wholeWord: false, ct: ct));
         log.WriteLine($"S7 Replace wt 20000: cancel latency {latency.TotalMilliseconds:F1} ms");
         Assert.True(raised, "the replace ended before the token was cancelled");
@@ -91,10 +98,10 @@ public class S7CancellationTests(ITestOutputHelper log)
     [Fact]
     public void ReplaceTextWithImage_on_20000_runs_stops_promptly_and_adds_no_picture()
     {
-        var docx = Hostile(20_000, perRun: true);
+        var docx = Hostile(20_000, perRun: true, paragraphs: 5);
         var before = Saved(docx);
         using var d = DocxDocument.Open(docx);
-        var (latency, raised) = CancelDuring(TimeSpan.FromMilliseconds(300),
+        var (latency, raised) = CancelDuring(TimeSpan.FromMilliseconds(30),
             ct => DocxShapes.ReplaceTextWithImage(d, Mark, EditingFixtures.Png, ct: ct));
         log.WriteLine($"S7 ReplaceTextWithImage run 20000: cancel latency {latency.TotalMilliseconds:F1} ms");
         Assert.True(raised, "the replace ended before the token was cancelled");

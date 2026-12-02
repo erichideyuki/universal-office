@@ -169,14 +169,16 @@ fn s7_an_idle_flag_gives_the_same_document() {
     assert_eq!(parts(&mut a), parts(&mut b));
 }
 
-/// The gate's case: 20,000 markers in ONE `w:t` (`Replace` was ~6 s, quadratic). A flag raised mid-way stops it
-/// within the bound and the document is exactly as before; it stays usable.
+/// The gate's case: 20,000 markers in ONE `w:t` (`Replace` was ~6 s, quadratic; since the linear replace of
+/// 2026-12-02 it takes milliseconds, so 20 such paragraphs and an early flag keep the call running when it is raised).
+/// A flag raised mid-way stops it within the bound and the document is exactly as before; it stays usable.
 #[test]
 fn s7_replace_cancelled_mid_way_on_20000_markers_in_one_text() {
-    let bytes = docx(&format!("{}{}", hostile(20_000, false), para("tail TAIL")), &para("h #{Nome}"));
+    let body: String = (0..20).map(|_| hostile(20_000, false)).collect();
+    let bytes = docx(&format!("{body}{}", para("tail TAIL")), &para("h #{Nome}"));
     let before = pristine(&bytes);
     let mut d = DocxDocument::open(&bytes).unwrap();
-    let (r, latency, raised) = cancel_after(Duration::from_millis(150), |c| {
+    let (r, latency, raised) = cancel_after(Duration::from_millis(30), |c| {
         text::replace_with_cancel(&mut d, MARK, Some("VALOR"), true, false, TextScope::Document, c)
     });
     assert!(raised, "the replace ended before the flag was raised: {r:?}");
@@ -187,15 +189,16 @@ fn s7_replace_cancelled_mid_way_on_20000_markers_in_one_text() {
     assert_eq!(text::replace(&mut d, "TAIL", Some("END"), true, true, TextScope::Body).unwrap(), 1);
 }
 
-/// One marker per run (the image case was 312 s for 20,000): cancelled mid-way, no picture, no image part, no
-/// relationship are left.
+/// One marker per run (the image case was 312 s for 20,000; linear since 2026-12-02, so five such paragraphs and an
+/// early flag): cancelled mid-way, no picture, no image part, no relationship are left.
 #[test]
 fn s7_replace_text_with_image_cancelled_mid_way_leaves_no_part() {
-    let bytes = docx(&hostile(20_000, true), &para("h #{Nome}"));
+    let body: String = (0..5).map(|_| hostile(20_000, true)).collect();
+    let bytes = docx(&body, &para("h #{Nome}"));
     let before = pristine(&bytes);
     let mut d = DocxDocument::open(&bytes).unwrap();
     let (r, latency, raised) =
-        cancel_after(Duration::from_millis(300), |c| shapes::replace_text_with_image_with_cancel(&mut d, MARK, PNG, None, None, c));
+        cancel_after(Duration::from_millis(30), |c| shapes::replace_text_with_image_with_cancel(&mut d, MARK, PNG, None, None, c));
     assert!(raised, "the replace ended before the flag was raised: {r:?}");
     assert_eq!(r.unwrap_err().kind, ErrorKind::Cancelled);
     println!("S7 cancel latency: {latency:?}");
@@ -207,10 +210,11 @@ fn s7_replace_text_with_image_cancelled_mid_way_leaves_no_part() {
 /// `ReplaceParameters` is one unit: a cancel during the 2nd parameter undoes the 1st too.
 #[test]
 fn s7_replace_parameters_cancel_undoes_the_whole_call() {
-    let bytes = docx(&format!("{}{}", para("#{A}"), hostile(20_000, false)), "");
+    let body: String = (0..20).map(|_| hostile(20_000, false)).collect();
+    let bytes = docx(&format!("{}{body}", para("#{A}")), "");
     let before = pristine(&bytes);
     let mut d = DocxDocument::open(&bytes).unwrap();
-    let (r, _, raised) = cancel_after(Duration::from_millis(150), |c| {
+    let (r, _, raised) = cancel_after(Duration::from_millis(30), |c| {
         text::replace_parameters_with_cancel(&mut d, &[("A", Some("done")), ("Nome", Some("VALOR"))], c)
     });
     assert!(raised);
@@ -237,18 +241,18 @@ fn s7_row_template_append_cancelled_adds_no_row() {
     assert_eq!(t.appended_rows(), 2);
 }
 
-/// Inside one occurrence the walks are checked too: a paragraph holding all of the private-use area but one character
-/// (the placeholder search then scans it 6,399 times per occurrence) still stops within the bound.
+/// A paragraph holding all of the private-use area but one character (the 0.9 placeholder search scanned it 6,399 times
+/// per occurrence; the linear replace looks for the free one once per paragraph) still stops within the bound.
 #[test]
 fn s7_image_cancel_inside_one_occurrence() {
     let pua: String = (0xE001u32..=0xF8FF).filter_map(char::from_u32).collect();
-    let runs = format!("<w:r><w:t xml:space=\"preserve\">{MARK} </w:t></w:r>").repeat(5_000);
+    let runs = format!("<w:r><w:t xml:space=\"preserve\">{MARK} </w:t></w:r>").repeat(100_000);
     let body = format!("<w:p><w:r><w:t>{pua}</w:t></w:r>{runs}</w:p>");
     let bytes = docx(&body, "");
     let before = pristine(&bytes);
     let mut d = DocxDocument::open(&bytes).unwrap();
     let (r, latency, raised) =
-        cancel_after(Duration::from_millis(100), |c| shapes::replace_text_with_image_with_cancel(&mut d, MARK, PNG, None, None, c));
+        cancel_after(Duration::from_millis(30), |c| shapes::replace_text_with_image_with_cancel(&mut d, MARK, PNG, None, None, c));
     assert!(raised, "{r:?}");
     assert_eq!(r.unwrap_err().kind, ErrorKind::Cancelled);
     println!("S7 cancel latency (inside one occurrence): {latency:?}");

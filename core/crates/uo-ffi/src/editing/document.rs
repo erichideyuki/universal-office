@@ -29,6 +29,26 @@ pub unsafe extern "C" fn uo_docx_open(data: *const u8, len: usize, limits: *cons
     }
 }
 
+/// Replaces the limits of an open document from now on (`DocxDocument.Limits = …`; S7): the edit cap of the replace
+/// calls, the field caps, parts read later, `uo_docx_clone` and imported content. `limits` may be null (the defaults).
+/// The `REPLACE_INVALID_UTF8` flag is ignored: how invalid UTF-8 is read stays the choice made at open.
+///
+/// # Safety
+/// The module contract: each `(ptr, len)` is null or readable for `len` bytes during the call, each handle is null
+/// or live and used by one thread at a time, each output slot is null or writable.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_docx_set_limits(d: *mut UoDocx, limits: *const UoDocxLimits) -> i32 {
+    // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
+    unsafe {
+        with_doc(d, |u| {
+            let mut l = UoDocxLimits::convert(limits)?;
+            l.replace_invalid_utf8 = u.doc.limits().replace_invalid_utf8;
+            u.doc.set_limits(l);
+            Ok(())
+        })
+    }
+}
+
 /// Saves the document (the bytes of `DocxDocument.Save()`).
 ///
 /// # Safety
