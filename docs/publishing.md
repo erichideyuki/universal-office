@@ -17,25 +17,20 @@ version goes in `CHANGELOG.md`.
 | `@universal-office/dictionary-en-us` | `shared/spell/packages/dictionary-en-us` | 0.9.4 | |
 | `@universal-office/dictionary-es` | `shared/spell/packages/dictionary-es` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
 | `@universal-office/compare` | `write/packages/compare` | 0.9.4 | previously 0.0.1 |
-| `@universal-office/slides-viewer` | `slides/packages/viewer` | 0.9.4 | 1st publication in 0.9.2 (`--access public`); replaces `@universal-office/presentation-viewer` (0.0.1 only, deprecated) |
+| `@universal-office/slides-viewer` | `slides/packages/viewer` | 0.9.4 | 1st publication in 0.9.2 (`--access public`); replaced `@universal-office/presentation-viewer` (0.0.1; no longer on npm) |
 | `@universal-office/sheet` | `sheet/packages/sheet` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
 | `@universal-office/slides` | `slides/packages/slides` | 0.9.4 | 1st publication in 0.9.2 (`--access public`) |
 | `@universal-office/converter` | `converter/packages/converter` | 0.9.4 | 1st publication in 0.9.2 (`--access public`); was `@tools-universal/office-converter`, never published |
 | `UniversalOffice.Native` (NuGet) | `core/dotnet/UniversalOffice.Native` (no managed code: the native library `uo-ffi` of seven runtimes and the Rust notices) | 0.9.4 | new in 0.10 (gate N1); every facade depends on its exact version |
 | `UniversalOffice.Docx` (NuGet) | `core/dotnet/UniversalOffice.Docx` (C# facade over the Rust core: Editing API, PDF, Markdown/HTML, .doc, comparison; native library through Native) | 0.9.4 | from 0.10 the facade (0.9.x was the C#-only port) |
-| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade over Native and Docx) | 0.9.4 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
-| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade over Native and Docx) | 0.9.4 | 0.9.x packed, never published; 0.10 publishes it (gate N1) |
+| `UniversalOffice.Xlsx` (NuGet) | `core/dotnet/UniversalOffice.Xlsx` (facade over Native and Docx) | 0.9.4 | on nuget.org at 0.9.1 and 0.9.2 (0.9.3/0.9.4 packed, not published); 0.10 publishes it (gate N1) |
+| `UniversalOffice.Pptx` (NuGet) | `core/dotnet/UniversalOffice.Pptx` (facade over Native and Docx) | 0.9.4 | on nuget.org at 0.9.1 and 0.9.2 (0.9.3/0.9.4 packed, not published); 0.10 publishes it (gate N1) |
 | `UniversalOffice.Converter` (NuGet) | `core/dotnet/UniversalOffice.Converter` (over Docx, Xlsx and Pptx; PdfPig for PDF input) | 0.9.4 | 1st publication in 0.9.2; from 0.10 it depends on the three facades |
 | `UniversalOffice.Core` (NuGet) | — (the 0.9 `dotnet/src/UniversalOffice.Core`, removed) | 0.9.x only | discontinued in 0.10: deprecate on nuget.org (below) |
 
-`@universal-office/presentation-viewer` (0.0.1) became
-`@universal-office/slides-viewer` in 0.9.2 (element `<universal-slides-viewer>`,
-class `UniversalSlidesViewerElement`), with no alias for the old name. After
-publishing the new one, deprecate the old one:
-
-```bash
-npm deprecate @universal-office/presentation-viewer "Renamed to @universal-office/slides-viewer"
-```
+`@universal-office/presentation-viewer` (0.0.1) became `@universal-office/slides-viewer` in 0.9.2 (element
+`<universal-slides-viewer>`, class `UniversalSlidesViewerElement`), with no alias for the old name; the old name is no
+longer on npm (checked 2026-12-02: 404), so there is nothing to deprecate.
 
 The monorepo's internal packages (`@universal-office/fonts`, `@universal-office/ui`,
 `@universal-office/spell`) are `private` and never go to the registry: they only exist inside
