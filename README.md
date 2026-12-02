@@ -163,9 +163,9 @@ menu, comparison and the light and dark themes.
 
 | Browser | Version tested | Platform |
 |---|---|---|
-| Chrome | 152 | Windows 11 |
-| Microsoft Edge | 156 | Windows 11 |
-| Firefox | 159 | Windows 11 |
+| Chrome | 152 | Windows |
+| Microsoft Edge | 156 | Windows |
+| Firefox | 159 | Windows |
 | Safari | 27 | macOS 27 |
 | Safari | iOS 27 | iPhone 18 Pro |
 | Chrome | 152 | Android 17 (Pixel 11) |
