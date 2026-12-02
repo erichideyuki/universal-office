@@ -82,17 +82,27 @@ public class S7CancellationTests(ITestOutputHelper log)
     [Fact]
     public void Replace_on_20000_markers_in_one_text_stops_promptly_and_leaves_the_document_unchanged()
     {
-        // since the linear replace (S7, 2026-12-02) one such paragraph takes milliseconds: 20 of them and an early cancel
-        var docx = Hostile(20_000, perRun: false, "<w:p><w:r><w:t>TAIL</w:t></w:r></w:p>", paragraphs: 20);
-        var before = Saved(docx);
-        using var d = DocxDocument.Open(docx);
-        var (latency, raised) = CancelDuring(TimeSpan.FromMilliseconds(30),
-            ct => DocxText.Replace(d, Mark, "VALOR", caseSensitive: true, wholeWord: false, ct: ct));
-        log.WriteLine($"S7 Replace wt 20000: cancel latency {latency.TotalMilliseconds:F1} ms");
-        Assert.True(raised, "the replace ended before the token was cancelled");
-        Assert.True(latency < TimeSpan.FromMilliseconds(100), $"latency {latency.TotalMilliseconds:F1} ms");
-        Assert.Equal(before, d.Save());
-        Assert.Equal(1, DocxText.Replace(d, "TAIL", "END"));
+        // since the linear replace (S7, 2026-12-02) one such paragraph takes milliseconds, so a fast machine can finish 20 of
+        // them before a 30 ms cancel: the workload grows (x4) until the cancel lands during the call
+        for (int paragraphs = 20; ; paragraphs *= 4)
+        {
+            var docx = Hostile(20_000, perRun: false, "<w:p><w:r><w:t>TAIL</w:t></w:r></w:p>", paragraphs: paragraphs);
+            var before = Saved(docx);
+            using var d = DocxDocument.Open(docx);
+            var (latency, raised, finished) = TryCancelDuring(TimeSpan.FromMilliseconds(30),
+                ct => DocxText.Replace(d, Mark, "VALOR", caseSensitive: true, wholeWord: false, ct: ct));
+            if (finished)
+            {
+                Assert.True(paragraphs < 1280, $"the replace of {paragraphs} paragraphs ended before a 30 ms cancel");
+                continue;
+            }
+            log.WriteLine($"S7 Replace wt 20000 x {paragraphs}: cancel latency {latency.TotalMilliseconds:F1} ms");
+            Assert.True(raised, "the replace ended before the token was cancelled");
+            Assert.True(latency < TimeSpan.FromMilliseconds(100), $"latency {latency.TotalMilliseconds:F1} ms");
+            Assert.Equal(before, d.Save());
+            Assert.Equal(1, DocxText.Replace(d, "TAIL", "END"));
+            return;
+        }
     }
 
     [Fact]
@@ -108,6 +118,29 @@ public class S7CancellationTests(ITestOutputHelper log)
         Assert.True(latency < TimeSpan.FromMilliseconds(100), $"latency {latency.TotalMilliseconds:F1} ms");
         Assert.DoesNotContain(d.PartNames, p => p.StartsWith("word/media/", StringComparison.Ordinal));
         Assert.Equal(before, d.Save());
+    }
+
+    /// <summary>As <see cref="CancelDuring"/>, but a call that completes before the cancel reports <c>Finished</c> instead
+    /// of failing (the document is then changed: the caller starts over on a fresh one).</summary>
+    private static (TimeSpan Latency, bool Raised, bool Finished) TryCancelDuring(TimeSpan after, Action<CancellationToken> call)
+    {
+        using var cts = new CancellationTokenSource();
+        var sw = Stopwatch.StartNew();
+        TimeSpan raisedAt = TimeSpan.Zero;
+        bool raised = false;
+        cts.Token.Register(() => { raisedAt = sw.Elapsed; raised = true; });
+        cts.CancelAfter(after);
+        try
+        {
+            call(cts.Token);
+        }
+        catch (OperationCanceledException e)
+        {
+            var thrownAt = sw.Elapsed;
+            Assert.Equal(cts.Token, e.CancellationToken);
+            return (thrownAt - raisedAt, raised, false);
+        }
+        return (TimeSpan.Zero, raised, true);
     }
 
     /// <summary>Runs <paramref name="call"/> with a token cancelled after <paramref name="after"/>; the call must throw
