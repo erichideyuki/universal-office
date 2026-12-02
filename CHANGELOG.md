@@ -30,6 +30,8 @@ are not published: their APIs are internal until the npm, wasm and NuGet APIs of
 - Landing order: the hero, "Why Universal Office?", the desktop app ("Three editors, one install"), the developers
   ("Embed the editors in your product"); one card per tested browser, with its logo (alrra/browser-logos, MIT) and each platform with a device icon and
   the version.
+- The site counts page views with GoatCounter (`site/assets/analytics.js`: no cookies, no personal data), only on
+  universaloffice.org itself.
 
 ### Compare (`@universal-office/compare`): on the Rust engine
 
