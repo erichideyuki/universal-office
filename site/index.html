@@ -59,7 +59,25 @@
         <code>&lt;universal-slides&gt;</code> and the viewers — and the same engine is on NuGet
         for .NET: one Rust core, compiled to WebAssembly for the browser. Open source, MIT.
       </p>
-      <code class="hero-install">npm install @universal-office/write</code>
+      <div class="hero-install">
+        <div class="pkg-tabs" role="radiogroup" aria-label="Install the package of">
+          <label class="write"><input type="radio" name="pkg" value="write" checked />Write</label>
+          <label class="sheet"><input type="radio" name="pkg" value="sheet" />Sheet</label>
+          <label class="slides"><input type="radio" name="pkg" value="slides" />Slides</label>
+        </div>
+        <div class="pkg-cmd" data-pkg="write">
+          <span>Browser</span><code>npm install @universal-office/write</code>
+          <span>.NET</span><code>dotnet add package UniversalOffice.Docx</code>
+        </div>
+        <div class="pkg-cmd" data-pkg="sheet">
+          <span>Browser</span><code>npm install @universal-office/sheet</code>
+          <span>.NET</span><code>dotnet add package UniversalOffice.Xlsx</code>
+        </div>
+        <div class="pkg-cmd" data-pkg="slides">
+          <span>Browser</span><code>npm install @universal-office/slides</code>
+          <span>.NET</span><code>dotnet add package UniversalOffice.Pptx</code>
+        </div>
+      </div>
     </div>
   </section>
 
