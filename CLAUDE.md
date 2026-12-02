@@ -373,6 +373,11 @@ be built on a separate preservation project the user is starting. Facts and cons
   APIs); only its toolchain is off the beaten path, as 9x's is. The hard part is 9x itself: ANSI file names and text input,
   no `AlphaBlend` on 95, little memory. Period hardware has no SSE2 (an i586 build) and tens of MB of RAM, so the engine's
   memory budgets become a product feature.
+- One build per architecture, not one 32-bit build for everything: a 32-bit process on 64-bit Windows keeps the 2 GB (4 GB
+  large-address-aware) address space, and an i586 build has no SSE2, so it is slower and computes doubles on the x87 (80-bit
+  intermediates: rounding can differ from SSE2 and move layout or numbers). Same code, the target chosen by the machine:
+  x86_64/arm64 for 64-bit Windows, i686 (SSE2) for 32-bit Windows on Pentium 4-class CPUs, i586 for the 9x-era machines —
+  and a test that the i586 build lays out and formats exactly as the others.
 - The web components and Electron (Windows 10+) cannot reach those systems: they need a native shell (Win32 is the one
   API from Windows 95 to 11). Proposal, not decided: the display list painted by a software rasterizer in Rust and handed
   to the OS as a bitmap (`SetDIBitsToDevice` exists since Windows 95), so the pixels are the same on every system. It is a
