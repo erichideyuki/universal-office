@@ -1,6 +1,6 @@
 {
   "name": "@universal-office/sheet",
-  "version": "0.9.4",
+  "version": "0.10.0",
   "type": "module",
   "description": "Webcomponent <universal-sheet>: editor de .xlsx com o motor Rust (WebAssembly) e a grade em canvas",
   "main": "dist/index.js",

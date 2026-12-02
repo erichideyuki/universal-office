@@ -4,12 +4,17 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
-## Unreleased — 0.10 (Rust core)
+## 0.10.0 — 2026-12-02
+
+All npm and NuGet packages ship as 0.10.0 (the products depend on
+`@universal-office/font-files` 0.10.0; the NuGet packages `UniversalOffice.Docx`, `.Xlsx`, `.Pptx` and
+`.Converter` on `UniversalOffice.Native` and on each other at exactly [0.10.0]). `UniversalOffice.Core` has
+no 0.10 (deprecated on nuget.org).
 
 0.10 replaces the TS engines and the .NET port with one Rust core (`core/`), module
 by module; the behaviour changes decided for each module are listed here. The crates
-are not published: their APIs are internal until the npm, wasm and NuGet APIs of
-0.10 are designed.
+are not published: they reach users only as the engine modules of the npm packages and
+the native library of `UniversalOffice.Native`.
 
 ### Release: everything goes out together
 
@@ -546,7 +551,10 @@ Everything 0.9.4 added (below) is in 0.10 too, on the Rust engine:
   height).
 - `BarContribution.ribbon.trailing` and Help › About only with the `about` attribute (shell code, unchanged).
 
-## Unreleased
+## Between 0.9.4 and 0.10.0: the `engine="rust"` preview (never released on its own)
+
+The steps of the 0.9 line that brought the Rust engine in behind an `engine="rust"` switch. 0.10.0 made Rust the only
+engine and removed the switch; these notes stay as the history of that transition.
 
 ### Document viewer: engine switch (`engine="rust"`)
 
