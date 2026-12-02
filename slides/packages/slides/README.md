@@ -30,6 +30,11 @@ in one install — for Windows, macOS and Linux:
 [download it from the releases page](https://github.com/erichideyuki/universal-office/releases/tag/v0.9.3) —
 or [try it live in your browser](https://universaloffice.org/live-slides.html).
 
+**One engine everywhere.** This package runs the Universal Office core, written in Rust and compiled to
+WebAssembly. The other npm packages, the .NET packages on NuGet (the same core as a native library) and the desktop
+app (Electron) are built from the same code at the same version: with the same fonts, a document gives the same
+pages and the same exports in each.
+
 ## Installation
 
 ```bash
@@ -240,6 +245,7 @@ shapes; `i` defaults to the selected shape (or the one being edited).
 | `documentName` | Name shown in the title and suggested when saving. |
 | `savePptx(): Promise<Uint8Array>` | Saves the presentation with the font-embedding setting applied. |
 | `isDirty()` · `markClean()` · `undo()` · `redo()` · `canUndo()` · `canRedo()` | Unsaved changes and undo/redo. |
+| `undoLevels` (property) | How many steps Undo can walk back — PowerPoint's "Maximum number of undos" (File › Options › Advanced): 20 by default, clamped to 3–150 as in PowerPoint. Lowering it drops the oldest steps at once; kept across presentations. |
 | `getFontEmbedding()` · `setFontEmbedding({ embed, subset, skipCommonFonts })` | Fonts in the file. Default: off; when on, only the used characters, and never the common fonts PowerPoint skips (Arial, Times New Roman, Courier New, Calibri, Aptos). |
 | `getLayouts()` · `getSlideLayout(i)` · `setSlideLayout(path, i)` | Layouts of the masters (`{ path, name, type, master }`). |
 | `addSlide(layout?)` · `duplicateSlide(i)` · `deleteSlide(i)` · `moveSlide(from, to)` | Slides. A new slide gets the layout's placeholders, empty (with the "Click to add…" prompts on screen only). |

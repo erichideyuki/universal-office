@@ -21,4 +21,8 @@ dotnet add package UniversalOffice.Converter
 The third-party notices of the Rust crates compiled into the library are in `licenses/rust/` of the package
 (`THIRD-PARTY-NOTICES.md`, `notices.json` and the licence texts).
 
+**One engine everywhere.** This is the Universal Office core, written in Rust — the same code, at the same version,
+that runs as WebAssembly in the npm web components and converter and in the desktop app (Electron): with the same
+fonts, a document gives the same pages and the same exports on the server as in the editors.
+
 License: MIT.

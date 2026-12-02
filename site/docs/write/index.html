@@ -187,8 +187,8 @@
           of the same package loaded after it; a viewer that loaded its own module first makes the editor fail, so
           initialize the editor first.</li>
         <li><strong>Content Security Policy.</strong> A strict policy must allow compiling WebAssembly:
-          <code>script-src 'self' 'wasm-unsafe-eval'</code> (Safari&nbsp;15 needs <code>'unsafe-eval'</code>), and
-          <code>connect-src</code> must allow the module's URL. See the
+          <code>script-src 'self' 'wasm-unsafe-eval'</code> (Safari&nbsp;15 needs <code>'unsafe-eval'</code>),
+          <code>connect-src</code> must allow the module's URL and <code>worker-src 'self'</code> the PDF worker. See the
           <a href="../document-viewer/index.html#content-security-policy">viewer's CSP section</a>.</li>
       </ul>
 
@@ -237,7 +237,37 @@ const html = await editor.save('html', { title: 'My document' });
 const md   = await editor.save('markdown', { images: false }); // omit images
 
 // Native printing (browser dialog with pages in Print mode)
-editor.print();</code></pre>
+editor.print();
+
+// The PDF alone, or downloaded as &lt;title&gt;.pdf (uw-download-pdf, cancelable, lets the host take the file)
+const pdf2 = await editor.exportPdf();
+await editor.downloadPdf();</code></pre>
+      <h3 id="pdf-cancel">PDF: cancel and progress</h3>
+      <p>
+        <code>exportPdf</code>, <code>downloadPdf</code>, <code>print</code> and <code>save('pdf')</code> take
+        <code>{ signal, monitor }</code>, the pattern of the web platform. <code>signal</code> is an
+        <code>AbortSignal</code>: an aborted signal rejects the promise with <code>signal.reason</code>
+        (<code>AbortError</code>; <code>AbortSignal.timeout(ms)</code> gives a <code>TimeoutError</code>).
+        <code>monitor(m)</code> receives an <code>EventTarget</code> that dispatches <code>progress</code> events
+        (<code>ProgressEvent</code>: <code>loaded</code> pages of <code>total</code>).
+      </p>
+      <pre><code>const ac = new AbortController();
+const pdf = await editor.exportPdf({
+  signal: AbortSignal.any([ac.signal, AbortSignal.timeout(60_000)]),
+  monitor: (m) =&gt; m.addEventListener('progress', (e) =&gt; console.log(`${e.loaded}/${e.total}`)),
+});</code></pre>
+      <p>
+        The PDF is written in a Web Worker (<code>chunks/uo-pdf-worker.js</code>, next to the engine's code), so the
+        editor stays responsive and an abort ends the worker at once; where no worker can start, it is written on the
+        main thread page by page. The built-in bars show a progress dialog with <strong>Cancel</strong> when the PDF
+        takes more than half a second.
+      </p>
+      <h3 id="recovered">Damaged text</h3>
+      <p>
+        A document with damaged text (an XML part that is not valid UTF-8, which Word refuses) still opens: the bytes
+        that cannot be decoded become U+FFFD, <code>uw-text-recovered</code> fires with the parts, the notice band says
+        the text was recovered, and <code>editor.recovered</code> / <code>editor.recoveredParts</code> say the same.
+      </p>
       <p>To download the bytes in the browser:</p>
       <pre><code>function download(data, filename, type) {
   const url = URL.createObjectURL(new Blob([data], { type }));

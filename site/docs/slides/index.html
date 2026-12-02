@@ -80,6 +80,8 @@
 
 <p>Just want to edit presentations? The same editor is <strong>Universal Slides (Beta)</strong> in the ready-to-run desktop app <strong>Universal Office (Beta)</strong> — Write, Sheet and Slides in one install — for Windows, macOS and Linux: <a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.3">download it from the releases page</a> — or <a href="https://universaloffice.org/live-slides.html">try it live in your browser</a>.</p>
 
+<p><strong>One engine everywhere.</strong> This package runs the Universal Office core, written in Rust and compiled to WebAssembly. The other npm packages, the .NET packages on NuGet (the same core as a native library) and the desktop app (Electron) are built from the same code at the same version: with the same fonts, a document gives the same pages and the same exports in each.</p>
+
 <h2 id="installation">Installation</h2>
 
 <pre><code>npm install @universal-office/slides</code></pre>
@@ -204,6 +206,7 @@ UniversalSlidesElement.register(share); // every instance; or deck.use(share)</c
 <tr><td><code>documentName</code></td><td>Name shown in the title and suggested when saving.</td></tr>
 <tr><td><code>savePptx(): Promise&lt;Uint8Array&gt;</code></td><td>Saves the presentation with the font-embedding setting applied.</td></tr>
 <tr><td><code>isDirty()</code> · <code>markClean()</code> · <code>undo()</code> · <code>redo()</code> · <code>canUndo()</code> · <code>canRedo()</code></td><td>Unsaved changes and undo/redo.</td></tr>
+<tr><td><code>undoLevels</code> (property)</td><td>How many steps Undo can walk back — PowerPoint's "Maximum number of undos" (File › Options › Advanced): 20 by default, clamped to 3–150 as in PowerPoint. Lowering it drops the oldest steps at once; kept across presentations.</td></tr>
 <tr><td><code>getFontEmbedding()</code> · <code>setFontEmbedding({ embed, subset, skipCommonFonts })</code></td><td>Fonts in the file. Default: off; when on, only the used characters, and never the common fonts PowerPoint skips (Arial, Times New Roman, Courier New, Calibri, Aptos).</td></tr>
 <tr><td><code>getLayouts()</code> · <code>getSlideLayout(i)</code> · <code>setSlideLayout(path, i)</code></td><td>Layouts of the masters (<code>{ path, name, type, master }</code>).</td></tr>
 <tr><td><code>addSlide(layout?)</code> · <code>duplicateSlide(i)</code> · <code>deleteSlide(i)</code> · <code>moveSlide(from, to)</code></td><td>Slides. A new slide gets the layout's placeholders, empty (with the "Click to add…" prompts on screen only).</td></tr>

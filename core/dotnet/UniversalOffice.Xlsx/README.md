@@ -12,6 +12,10 @@ install:
 The native library travels in `UniversalOffice.Native` (a dependency at the same exact version, as is
 `UniversalOffice.Docx`).
 
+**One engine everywhere.** The native library is the Universal Office core, written in Rust — the same code, at the
+same version, that runs as WebAssembly in the npm web components and converter and in the desktop app (Electron):
+with the same fonts, a document gives the same pages and the same exports on the server as in the editors.
+
 ## Install
 
 ```

@@ -14,6 +14,11 @@ because all three use the same layout engine.
 - Download the original file or a PDF, print and full screen; PDF export
 - Keyboard and screen-reader accessible; English, Portuguese and Spanish UI
 
+**One engine everywhere.** This package runs the Universal Office core, written in Rust and compiled to
+WebAssembly. The other npm packages, the .NET packages on NuGet (the same core as a native library) and the desktop
+app (Electron) are built from the same code at the same version: with the same fonts, a document gives the same
+pages and the same exports in each.
+
 ## Installation
 
 ```bash

@@ -15,6 +15,10 @@ The engine is a native library (the Rust core over a C ABI) for win-x64, win-arm
 exact version, installed with this one: `runtimes/<rid>/native/`). `UniversalOffice.Xlsx`,
 `UniversalOffice.Pptx` and `UniversalOffice.Converter` use the same library through this package.
 
+**One engine everywhere.** The native library is the Universal Office core, written in Rust — the same code, at the
+same version, that runs as WebAssembly in the npm web components and converter and in the desktop app (Electron):
+with the same fonts, a document gives the same pages and the same exports on the server as in the editors.
+
 ## Install
 
 ```

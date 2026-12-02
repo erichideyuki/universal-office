@@ -37,6 +37,11 @@ not keep its memory afterwards. Reading PDF input uses
 [`pdfjs-dist`](https://www.npmjs.com/package/pdfjs-dist), loaded only when a PDF is
 converted.
 
+**One engine everywhere.** This package runs the Universal Office core, written in Rust and compiled to
+WebAssembly. The other npm packages, the .NET packages on NuGet (the same core as a native library) and the desktop
+app (Electron) are built from the same code at the same version: with the same fonts, a document gives the same
+pages and the same exports in each.
+
 ## Fonts for PDF output
 
 PDF output embeds TrueType fonts. The open, metric-compatible fonts of

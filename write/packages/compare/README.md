@@ -14,6 +14,11 @@ computed by the Universal Office Rust engine compiled to WebAssembly) and the
 - Selectable, copyable text (rendered in the DOM, not a canvas)
 - English, Portuguese and Spanish UI; light and dark (follows `color-scheme`)
 
+**One engine everywhere.** This package runs the Universal Office core, written in Rust and compiled to
+WebAssembly. The other npm packages, the .NET packages on NuGet (the same core as a native library) and the desktop
+app (Electron) are built from the same code at the same version: with the same fonts, a document gives the same
+pages and the same exports in each.
+
 ## Installation
 
 ```bash
