@@ -60,6 +60,14 @@ store that is not published yet (`url: null`) shows as "soon", not as a link. Th
 every link at the release going out with it: the site build sets `VERSION` (`build-dist --release`,
 `tools/lib/release-links.mjs`). Styles: `.get`, `.platforms`, `.live-pick` and `.dl-badge` in `style.css`.
 
+## `analytics.js` (hand-written)
+
+Page views of the published site with [GoatCounter](https://www.goatcounter.com) — no cookies, no personal data,
+so no consent banner. Every page loads it next to `theme.js` (the generated documentation pages through
+`tools/site/gen-docs.mjs`); it only loads the counter (`gc.zgo.at/count.js`, site code `universaloffice`,
+dashboard `https://universaloffice.goatcounter.com`) when the page is on universaloffice.org, so local copies,
+previews, screenshots and tests are never counted. A new page loads it too.
+
 ## Icons
 
 `browsers/`: the logos of the browsers the editors were tested in (the landing's "Tested in the browsers
