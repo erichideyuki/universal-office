@@ -24,6 +24,10 @@ Pages workflow builds them first). `engine-modules.json` (versioned, written by 
 of each bundle with a digest of their export names; `build-dist` refuses a module whose exports changed since the
 bundle was built — then rebuild the bundles:
 
+The bundle build of `universal-office.js` also writes `uo-pdf-worker.js` here (gate W5: the Web Worker that writes the PDF,
+started by URL next to the bundle; `tools/lib/pdf-worker.mjs`). It is a JavaScript build output of this tree like the bundle,
+so it is **versioned** with it (`build-dist` copies the tracked files).
+
 ```bash
 npm --prefix write/packages/editor run build:site-live
 npm --prefix sheet/packages/sheet run build:site-live

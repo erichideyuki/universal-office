@@ -98,6 +98,8 @@ export declare class SlidesDeck {
   setFieldClock(date: Date | null, lang?: string): void;
   size(): { w: number; h: number; count: number };
   notes(i: number): string;
+  /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file */
+  replacedTextParts(): string[];
   part(name: string): Uint8Array | null;
   metaBitmaps(name: string): Uint8Array[];
   setCaps(c: { fontKerning: boolean; letterSpacing: boolean; segmenter: boolean; fontBoundingBox: boolean }): void;

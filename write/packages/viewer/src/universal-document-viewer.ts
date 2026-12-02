@@ -1,7 +1,7 @@
-import type { CustomInline, DocumentLink, InlineRenderer } from '../../editor/src/write-types.js';
+import type { CustomInline, DocumentLink, InlineRenderer, PdfExportOptions } from '../../editor/src/write-types.js';
 import { FontResolver } from '@universal-office/fonts';
 import { LiveRegion, PluginRegistry, ColorSchemeWatcher, forceColorScheme, themeMode, type ColorScheme, type ProgressStep } from '@universal-office/ui';
-import { onBrowserLangChange, uiLang, type UiLang } from '@universal-office/ui';
+import { onBrowserLangChange, reportRecovery, runWithProgress, uiLang, type UiLang } from '@universal-office/ui';
 import { PX_PER_TWIP } from './image-decode.js';
 import type { RustInlineBox, RustSession } from './rust-engine.js';
 import type { DecodedLayout } from '@universal-office/write-engine';
@@ -177,13 +177,14 @@ interface Tile { div: HTMLDivElement; canvas: HTMLCanvasElement; text: HTMLDivEl
  * API: atributos `src`, `fonts` (base dos arquivos de fonte), `view`, `zoom`
  * (`page-width` | `page-fit` | percentual), `noselect`, `nocontrols`, `no<item>`;
  * `loadDocx(bytes)`, `getPageCount()`, `getPageIndex()`, `goToPage(i)`,
- * `getView()`, `setView(v)`, `setZoom(z)`, `getZoom()`, `print()`, `download()`, `downloadPdf()`,
- * `toggleFullscreen()`, `exportPdf()`, `getHeadings()` (índice: nível, texto,
+ * `getView()`, `setView(v)`, `setZoom(z)`, `getZoom()`, `print(o?)`, `download()`, `downloadPdf(o?)`,
+ * `toggleFullscreen()`, `exportPdf(o?)` (gate W5: promessas; `o` = `{ signal, monitor }`, `PdfExportOptions`), `getHeadings()` (índice: nível, texto,
  * página), `goToHeading(i)`, `getHeadingIndex()`, `getComments()`,
  * `selectComment(id)`.
  * Eventos: `udv-loaded`, `udv-page`, `udv-view`, `udv-heading` (título atual),
  * `udv-zoom`, `udv-comment`, `udv-error`, `udv-engine-error`, `udv-download`, `udv-download-pdf` e `udv-print`
- * (canceláveis: o host trata).
+ * (canceláveis: o host trata), `udv-text-recovered` (`detail: { parts }`, antes de `udv-loaded`: o arquivo tinha texto
+ * danificado — UTF-8 inválido — lido com U+FFFD; o Word recusaria o arquivo; `recovered`/`recoveredParts` dizem o mesmo).
  */
 export class UniversalDocumentViewerElement extends HTMLElement {
   private readonly root = this.attachShadow({ mode: 'open' });
@@ -598,8 +599,18 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     this.scroller.scrollTop = 0;
     await this.relayout(seq);
     if (seq !== this.loadSeq) return;
+    // gate SEC2 round 2: damaged text (invalid UTF-8) read with U+FFFD — the viewer opens it (the replacement cannot change
+    // the structure or the links) and reports it; Word would refuse the file
+    this.recoveredParts = rs.replacedTextParts();
+    reportRecovery(this, this.recoveredParts, 'udv-text-recovered');
     this.dispatchEvent(new CustomEvent('udv-loaded', { detail: { pages: this.getPageCount() } }));
   }
+
+  /** The parts of the open document whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file. */
+  recoveredParts: readonly string[] = [];
+
+  /** The open document had damaged text that was recovered (`udv-text-recovered`); Word would have refused the file. */
+  get recovered(): boolean { return this.recoveredParts.length > 0; }
 
   /** A sessão do motor deste elemento (o módulo carregado na 1ª vez); a falha vira a mensagem e `udv-engine-error`. */
   private async session(): Promise<RustSession> {
@@ -1364,17 +1375,27 @@ export class UniversalDocumentViewerElement extends HTMLElement {
 
   getZoom(): { spec: ZoomSpec; factor: number } { return { spec: this.zoomSpec, factor: this.zoomFactor }; }
 
-  /** PDF do layout de IMPRESSÃO (o pintor de referência do motor), em qualquer modo de exibição. */
-  exportPdf(): Uint8Array {
-    const lay = this.printLayout();
-    if (!lay) throw new Error('document not loaded');
-    return lay.pdf();
+  /**
+   * The PDF of the PRINT layout (the engine's reference painter), in any view mode. Gate W5 (0.10: async): written in a Web Worker
+   * (`chunks/uo-pdf-worker.js`; without one, on the main thread page by page), cancellable through `o.signal` (rejects with
+   * `signal.reason`) and with `progress` events through `o.monitor` (`PdfExportOptions`).
+   */
+  exportPdf(o: PdfExportOptions = {}): Promise<Uint8Array> {
+    if (!this.rust?.hasDocument) return Promise.reject(o.signal?.aborted ? o.signal.reason : new Error('document not loaded'));
+    return this.rust.pdf(o, { laidOut: () => this.printLayout() });
   }
 
-  /** Imprime pelo PDF do motor (não pelo que está na tela): `udv-print` cancelável. */
-  print(): void {
+  /** Gate W5: a PDF action of the controls bar, with the progress dialog after 0.5 s (Cancel aborts it). */
+  private withProgress(kind: 'pdf' | 'print', run: (o: PdfExportOptions) => Promise<void>): void {
+    void runWithProgress(run, { layer: this.root, lang: uiLang(this), kind }).catch((e: unknown) => {
+      this.dispatchEvent(new CustomEvent('udv-error', { detail: { error: e } }));
+    });
+  }
+
+  /** Prints the engine's PDF (not what is on screen): `udv-print` cancelable. Gate W5: `o` as `exportPdf`. */
+  async print(o: PdfExportOptions = {}): Promise<void> {
     if (!this.hasDocument()) return;
-    const pdf = this.exportPdf();
+    const pdf = await this.exportPdf(o);
     if (!this.dispatchEvent(new CustomEvent('udv-print', { cancelable: true, detail: { pdf } }))) return;
     const url = URL.createObjectURL(new Blob([new Uint8Array(pdf)], { type: 'application/pdf' }));
     const frame = document.createElement('iframe');
@@ -1420,10 +1441,10 @@ export class UniversalDocumentViewerElement extends HTMLElement {
     this.save(bytes, doc ? 'application/msword' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', name);
   }
 
-  /** Baixa o PDF do layout de impressão (o mesmo de `print()`): `udv-download-pdf` cancelável. */
-  downloadPdf(): void {
+  /** Downloads the PDF of the print layout (the one of `print()`): `udv-download-pdf` cancelable. Gate W5: `o` as `exportPdf`. */
+  async downloadPdf(o: PdfExportOptions = {}): Promise<void> {
     if (!this.hasDocument() || !this.fileBytes) return;
-    const pdf = this.exportPdf();
+    const pdf = await this.exportPdf(o);
     const name = this.sourceName(this.isLegacy(this.fileBytes)).replace(/\.[^.]+$/, '.pdf');
     if (!this.dispatchEvent(new CustomEvent('udv-download-pdf', { cancelable: true, detail: { pdf, filename: name } }))) return;
     this.save(pdf, 'application/pdf', name);
@@ -1513,8 +1534,8 @@ export class UniversalDocumentViewerElement extends HTMLElement {
       commentsOpen: () => this.commentsOpen,
       toggleComments: () => this.setComments(!this.commentsOpen),
       download: () => this.download(),
-      downloadPdf: () => this.downloadPdf(),
-      print: () => this.print(),
+      downloadPdf: () => this.withProgress('pdf', (o) => this.downloadPdf(o)),
+      print: () => this.withProgress('print', (o) => this.print(o)),
       isFullscreen: () => this.root.fullscreenElement === this.wrap,
       toggleFullscreen: () => this.toggleFullscreen(),
     };

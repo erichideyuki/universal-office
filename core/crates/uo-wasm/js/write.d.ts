@@ -77,6 +77,8 @@ export interface Annotations {
 }
 
 export interface LayoutOptions {
+  /** gate W5: an editor session's revision view for this layout (the PDF worker of an edited document): the mode, the "Show Markup" filters and the author order its tracked-change colours come from */
+  revisionView?: { mode: 'final' | 'simple' | 'all' | 'original'; insDel?: boolean; formatting?: boolean; authors?: string[] | null; order?: string[] };
   /** the instant DATE/TIME fields show (default: now) */
   now?: Date | number;
   /** minutes east of UTC at that instant (default: the browser's) */
@@ -269,6 +271,20 @@ export declare class WriteLayout {
   /** image `image` decoded by the engine (PNG, GIF, BMP, TIFF; RGBA8 rows), or null (wave 7, F2: the editor's fallback) */
   imageRgba(image: number): { width: number; height: number; data: Uint8Array } | null;
   pdf(o?: { compress?: boolean; untrusted?: boolean; chunk?: number }): { chunks: Uint8Array[]; length: number };
+  /** gate W5: the PDF of `pdf()` page by page (the caller may stop between two pages) */
+  pdfJob(o?: { compress?: boolean; untrusted?: boolean; chunk?: number }): PdfJob;
+}
+
+/** Gate W5: a PDF written page by page (`WriteLayout.pdfJob`). */
+export interface PdfJob {
+  readonly pages: number;
+  readonly done: number;
+  /** paints the next page; the pages done (a failure frees the job and throws) */
+  step(): number;
+  /** writes the rest (every page done): the bytes of `pdf()`; the job is freed */
+  finish(): { chunks: Uint8Array[]; length: number };
+  /** drops an unfinished job */
+  free(): void;
 }
 
 export declare class WriteDocument {
@@ -282,6 +298,8 @@ export declare class WriteDocument {
   customInlines(type?: string): CustomInlineValue[];
   /** wave B (W2): the body block a bookmark starts in, or null */
   bookmarkBlock(name: string): number | null;
+  /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file */
+  replacedTextParts(): string[];
 }
 
 /** wave B (W2): a link of the document (docx-core `DocumentLink`) */
@@ -334,4 +352,4 @@ export interface LoadWriteOptions {
 }
 
 /** Loads the Write module with the chosen engine and binds it (`loadWrite` in js/write.mjs). */
-export declare function loadWrite(options?: LoadWriteOptions): Promise<{ uo: WriteBinding; engine: 'wasm' | 'js'; exports: WebAssembly.Exports }>;
+export declare function loadWrite(options?: LoadWriteOptions): Promise<{ uo: WriteBinding; engine: 'wasm' | 'js'; exports: WebAssembly.Exports; module?: WebAssembly.Module }>;

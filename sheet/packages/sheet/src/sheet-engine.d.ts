@@ -142,6 +142,8 @@ declare module '@universal-office/sheet-editor-engine' {
     settled(): Promise<void>;
     state(): SheetEditState;
     save(): Uint8Array;
+    /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file */
+    replacedTextParts(): string[];
     setAccent(css: string): void;
     activate(index: number, host: SheetHost): void;
     /** The metric families are sent again at the next frame (fonts arrived). */

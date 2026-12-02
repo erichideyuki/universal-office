@@ -3,6 +3,7 @@
 // Registro: core/docs/modules/uo-bindings.md "Wave 7 — A1". Os módulos rust-format-*.ts fazem o trabalho; aqui eles são
 // juntados e os ganchos do motor (tecla, ponteiro, pintura da base, do conteúdo e por cima, documento novo) registrados uma
 // vez. `prev` são os handlers das outras frentes (o setView da frente O para Imprimir e Leitura).
+import { reportRecovery, type RecoveryHost } from '@universal-office/ui';
 import type { RustEditor } from './rust-engine.js';
 import { FormatCtx, type Handlers } from './rust-format-core.js';
 import { fileHandlers } from './rust-format-file.js';
@@ -47,6 +48,17 @@ export function formatHandlers(ed: RustEditor, prev: Record<string, unknown>): H
     // the TOC control and the lasso, over the selection (paintEngine 16724)
     hooks.overlay.push((ctx, page, scale) => view.paintOver(ctx, page, scale));
     hooks.adopt.push(() => view.adopt());
+    // gate SEC2 round 2: damaged text (invalid UTF-8) read with U+FFFD — the editor opens it and says so (the notice band,
+    // `recovered`/`recoveredParts`, `uw-text-recovered`); a sound document clears a recovery notice of the previous one
+    hooks.adopt.push(() => {
+      const el = c.el as unknown as (RecoveryHost & { recoveredParts: readonly string[] }) | null;
+      if (!el) return;
+      // a session module built before read 19 answers status 1: none reported (no warning)
+      let parts: string[] = [];
+      try { parts = (c.s && c.fb ? (c.fb.json(c.s, 19) as { parts?: string[] } | null)?.parts : null) ?? []; } catch { parts = []; }
+      el.recoveredParts = parts;
+      reportRecovery(el, el.recoveredParts, 'uw-text-recovered');
+    });
     // the Web/Draft/Outline sheet: shown to the end of the content (the viewer's webPageHeight), not the 633,600-twip sheet
     hooks.pageHeight = (i) => view.pageHeight(i);
     // wave 7c (V, fix round 2): a selection change in Web view lays it out again at the viewport's width when that changed

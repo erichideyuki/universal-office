@@ -230,6 +230,13 @@ public sealed class XlsxOpenOptions
     /// reader's bounds of the browser build.</summary>
     public bool Trusted { get; set; }
 
+    /// <summary>What to do with an XML part that is not valid UTF-8 (a damaged or hand-made file). <c>false</c>, the default,
+    /// refuses the workbook with <see cref="InvalidDataException"/>, as Word, System.Xml and the Open XML SDK refuse such a file;
+    /// <c>true</c> opens it with each invalid byte sequence replaced by U+FFFD (the replacement character), as the web component
+    /// does, and <see cref="XlsxWorkbook.ReplacedTextParts"/> names the parts that were repaired. The parts checked are the ones
+    /// read at open (the workbook, styles, shared strings, every sheet).</summary>
+    public bool ReplaceInvalidUtf8 { get; set; }
+
     /// <summary>The local time <c>NOW()</c>/<c>TODAY()</c> and a date typed without a year take; null: the machine's.</summary>
     public DateTime? Now { get; set; }
 

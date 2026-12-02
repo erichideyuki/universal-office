@@ -47,6 +47,11 @@
 //   onSaveBeforeClose(cb: () => void): void
 //       "Salvar" na confirmação: o renderer salva e, dando certo, closeWindow().
 //   closeWindow(): void  — fecha sem nova confirmação.
+//   openLink(url: string): Promise<'opened' | 'declined' | 'refused' | 'busy' | 'failed'>
+//       Hiperlink do documento (o host.openLink do componente): http/https/mailto
+//       abrem direto; outros esquemas (file:, caminho, protocolo registrado) só
+//       depois do aviso de segurança de hiperlink do Word (padrão Não);
+//       javascript:, data:, ms-msdt: e afins são recusados (links.cjs).
 //   setTitleTheme(dark: boolean, bar?: string): Promise<void>
 //       Cor dos controles de janela (titleBarOverlay) em sintonia com o tema;
 //       bar (Sheet) = #RRGGBB do fundo da barra da página.
@@ -121,6 +126,7 @@ const common = {
   setDirty: (dirty, name) => ipcRenderer.send('uo:set-dirty', !!dirty, String(name ?? '')),
   onSaveBeforeClose: (cb) => { ipcRenderer.on('uo:save-before-close', () => cb()); },
   closeWindow: () => ipcRenderer.send('uo:close-window'),
+  openLink: (url) => invoke('uo:open-link', String(url ?? '')),
 };
 const strOrUndef = (v) => (v ? String(v) : undefined);
 

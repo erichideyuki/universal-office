@@ -35,6 +35,7 @@ const { tmpdir, userInfo } = require('node:os');
 const { pathToFileURL } = require('node:url');
 const { SUITE, EDITORS, FORMATS, KINDS, aumidOf, kindOfPath } = require('./editors.cjs');
 const { LANGS, LANG_NAMES, langFromLocale, normalizeLang, messages, fill } = require('./i18n.cjs');
+const { classifyLink, linkPrompt } = require('./links.cjs');
 
 const PKG = require('./package.json');
 // Nome exibido com o canal ("Universal Office (Beta)", versão "0.9.2 beta");
@@ -744,9 +745,11 @@ handle('uo:title-theme', (e, dark, bar) => {
 // Write — só about:blank e a própria origem (a janela de impressão do demo);
 // Sheet e Slides — o PDF de "Imprimir" (blob: da origem) numa janela do app.
 // Nos três, links http(s)/mailto do documento (Ctrl+clique) abrem no navegador do
-// sistema, como no Word (nunca numa janela Electron); outros esquemas (file:,
-// javascript:, protocolos registrados) não abrem (gate SEC2; o Word pede
-// confirmação antes deles — ver core/docs/modules/uo-docx-d3.md §9).
+// sistema, como no Word (nunca numa janela Electron). Os outros esquemas chegam
+// pelo host do componente (openLink → uo:open-link, abaixo) e seguem o Word: o
+// aviso de segurança de hiperlink, padrão Não, e só então o sistema abre;
+// javascript:/data:/ms-msdt: e afins são recusados (links.cjs; gate SEC2, 2ª
+// rodada — core/docs/modules/uo-docx-d3.md §9).
 app.on('web-contents-created', (_e, contents) => {
   contents.on('will-navigate', (ev, url) => {
     const target = typeof url === 'string' ? url : ev.url;
@@ -770,6 +773,45 @@ app.on('web-contents-created', (_e, contents) => {
     smokeLog('window-open-blocked', { url });
     return { action: 'deny' };
   });
+});
+
+// Hiperlink do documento entregue pelo componente (host.openLink / appHost.openLink):
+// 'opened' | 'declined' | 'refused' | 'busy' | 'failed'. O smoke registra o aviso
+// (link-prompt) e responde Sim, ou Não quando o endereço tem "smoke-no", sem abrir nada.
+const linkAsking = new WeakSet();
+handle('uo:open-link', async (e, raw) => {
+  const win = senderWin(e);
+  if (!win || !EDITORS[kindOfWin(win)]) return 'refused';
+  const c = classifyLink(raw, { docPath: docStateOf(win).docPath });
+  if (c.action === 'refuse') {
+    smokeLog('link-refused', { url: String(raw).slice(0, 200), reason: c.reason });
+    return 'refused';
+  }
+  if (c.action === 'ask') {
+    if (linkAsking.has(win)) return 'busy'; // um aviso por janela
+    const prompt = linkPrompt(c, L(), fill);
+    let yes = false;
+    linkAsking.add(win);
+    try {
+      if (SMOKE) {
+        smokeLog('link-prompt', { url: c.url, executable: c.executable, title: prompt.title, message: prompt.message, detail: prompt.detail, buttons: prompt.buttons, defaultId: prompt.defaultId });
+        yes = !c.url.includes('smoke-no');
+      } else {
+        yes = (await dialog.showMessageBox(win, prompt)).response === 0;
+      }
+    } finally {
+      linkAsking.delete(win);
+    }
+    if (!yes) { smokeLog('link-declined', { url: c.url }); return 'declined'; }
+  }
+  if (SMOKE) { smokeLog('link-external', { url: c.url, asked: c.action === 'ask' }); return 'opened'; }
+  try {
+    await shell.openExternal(c.url);
+    return 'opened';
+  } catch (err) {
+    console.warn('[uo] openExternal:', err?.message);
+    return 'failed';
+  }
 });
 
 // ── Servidor das páginas ──

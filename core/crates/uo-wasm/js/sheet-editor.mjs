@@ -131,6 +131,14 @@ export function bindSheetEditor(w) {
       return b.data;
     }
 
+    /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file */
+    replacedTextParts() {
+      // a module built before the export (gate SEC2 round 2) reports none
+      if (typeof w.uo_sheet_edit_replaced_text !== 'function') return [];
+      const b = take(w.uo_sheet_edit_replaced_text(this.#live()));
+      return b.status === 0 ? dec.decode(b.data).split('\n').filter((l) => l) : [];
+    }
+
     setAccent(css) { const [p, n] = arg(enc.encode(css)); w.uo_sheet_edit_set_accent(this.#live(), p, n); }
 
     font(id) {

@@ -61,7 +61,7 @@
 //! parts can be held at once.
 
 use std::borrow::Cow;
-use std::cell::{Cell, OnceCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 
 use crate::error::{Error, LimitKind, Result};
@@ -142,6 +142,8 @@ pub struct Package {
     limits: Limits,
     options: OpenOptions,
     produced: Cell<u64>,
+    /// parts whose text had invalid UTF-8 replaced by U+FFFD when read (gate SEC2 round 2), in reading order
+    replaced: RefCell<Vec<String>>,
 }
 
 impl std::fmt::Debug for Package {
@@ -203,6 +205,106 @@ fn decode_declared(bytes: &[u8]) -> Option<String> {
     declared_single_byte(bytes).map(|enc| decode_single_byte(bytes, enc))
 }
 
+/// Whether [`decode_text`] of these bytes replaces anything with U+FFFD (gate SEC2 round 2): bytes that are not UTF-8
+/// (after the BOM), not UTF-16 with a BOM under `utf16`, and not under a `windows-1252`/`ISO-8859-1` declaration.
+/// Word refuses such a part ("the file is corrupt"), System.Xml throws; the readers replace and report it.
+#[must_use]
+pub fn text_needs_replacement(bytes: &[u8], utf16: bool) -> bool {
+    if utf16 && matches!(bytes, [0xFF, 0xFE, ..] | [0xFE, 0xFF, ..]) {
+        return false;
+    }
+    let body = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(bytes);
+    std::str::from_utf8(body).is_err() && declared_single_byte(bytes).is_none()
+}
+
+/// The parts the invalid-text checks look at: XML by name (`.xml`, `.rels`, `.vml`), whatever the content type says.
+#[must_use]
+pub fn is_text_part_name(name: &str) -> bool {
+    let n = name.as_bytes();
+    let ends = |suffix: &[u8]| n.len() >= suffix.len() && n.get(n.len() - suffix.len()..).is_some_and(|t| t.eq_ignore_ascii_case(suffix));
+    ends(b".xml") || ends(b".rels") || ends(b".vml")
+}
+
+/// Bytes of the head kept by [`Utf8Check`] (the XML declaration is read from the first 256).
+const HEAD: usize = 256;
+
+/// A streaming UTF-8 check over the pieces of one part ([`PartStream`]): what [`text_needs_replacement`] says of
+/// the whole, without holding it (the first bytes are kept for the BOM and the XML declaration).
+#[derive(Debug, Default)]
+pub struct Utf8Check {
+    head: Vec<u8>,
+    pending: [u8; 4],
+    pending_len: usize,
+    bad: bool,
+    started: bool,
+}
+
+impl Utf8Check {
+    /// Feeds the next piece.
+    pub fn feed(&mut self, mut piece: &[u8]) {
+        if self.head.len() < HEAD {
+            let take = (HEAD - self.head.len()).min(piece.len());
+            self.head.extend_from_slice(piece.get(..take).unwrap_or(&[]));
+        }
+        if self.bad {
+            return;
+        }
+        if !self.started && !piece.is_empty() {
+            self.started = true;
+            // the BOM is not text (a UTF-16 BOM decides at the end, `finish`)
+            if let Some(rest) = piece.strip_prefix(&[0xEF, 0xBB, 0xBF]) {
+                piece = rest;
+            }
+        }
+        if self.pending_len > 0 {
+            let width = match self.pending.first() {
+                Some(0xC2..=0xDF) => 2,
+                Some(0xE0..=0xEF) => 3,
+                Some(0xF0..=0xF4) => 4,
+                _ => {
+                    self.bad = true;
+                    return;
+                }
+            };
+            while self.pending_len < width {
+                let Some((&b, rest)) = piece.split_first() else { return };
+                if let Some(slot) = self.pending.get_mut(self.pending_len) {
+                    *slot = b;
+                }
+                self.pending_len += 1;
+                piece = rest;
+            }
+            if std::str::from_utf8(self.pending.get(..width).unwrap_or(&[])).is_err() {
+                self.bad = true;
+                return;
+            }
+            self.pending_len = 0;
+        }
+        if let Err(e) = std::str::from_utf8(piece) {
+            match e.error_len() {
+                Some(_) => self.bad = true,
+                // a sequence cut at the end of the piece: completed by the next one
+                None => {
+                    let tail = piece.get(e.valid_up_to()..).unwrap_or(&[]);
+                    for (slot, &b) in self.pending.iter_mut().zip(tail) {
+                        *slot = b;
+                    }
+                    self.pending_len = tail.len().min(4);
+                }
+            }
+        }
+    }
+
+    /// Whether the part, all pieces fed, needs replacement (as [`text_needs_replacement`] of the whole).
+    #[must_use]
+    pub fn finish(&self, utf16: bool) -> bool {
+        if utf16 && matches!(self.head.as_slice(), [0xFF, 0xFE, ..] | [0xFE, 0xFF, ..]) {
+            return false;
+        }
+        (self.bad || self.pending_len > 0) && declared_single_byte(&self.head).is_none()
+    }
+}
+
 /// Decodes part bytes like `new TextDecoder().decode(bytes)`, optionally honouring a UTF-16 BOM. Bytes that are not
 /// UTF-8 and whose XML declaration names `windows-1252` or `ISO-8859-1` are decoded with that code page, as Word does.
 pub fn decode_text(bytes: &[u8], utf16: bool) -> Cow<'_, str> {
@@ -233,15 +335,26 @@ pub fn decode_text(bytes: &[u8], utf16: bool) -> Cow<'_, str> {
 
 /// [`decode_text`] of bytes the caller gives up: UTF-8 keeps their buffer (the BOM removed in
 /// place), so only invalid UTF-8 and UTF-16 are copied.
-fn decode_text_owned(mut bytes: Vec<u8>, utf16: bool) -> String {
+#[cfg(test)]
+fn decode_text_owned(bytes: Vec<u8>, utf16: bool) -> String {
+    decode_text_owned_flagged(bytes, utf16).0
+}
+
+/// [`decode_text`] of bytes the caller gives up, and whether invalid UTF-8 was replaced ([`text_needs_replacement`]).
+fn decode_text_owned_flagged(mut bytes: Vec<u8>, utf16: bool) -> (String, bool) {
     if utf16 && matches!(bytes.as_slice(), [0xFF, 0xFE, ..] | [0xFE, 0xFF, ..]) {
-        return decode_text(&bytes, true).into_owned();
+        return (decode_text(&bytes, true).into_owned(), false);
     }
     if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
         bytes.drain(..3);
     }
-    String::from_utf8(bytes)
-        .unwrap_or_else(|e| decode_declared(e.as_bytes()).unwrap_or_else(|| String::from_utf8_lossy(e.as_bytes()).into_owned()))
+    match String::from_utf8(bytes) {
+        Ok(s) => (s, false),
+        Err(e) => match decode_declared(e.as_bytes()) {
+            Some(s) => (s, false),
+            None => (String::from_utf8_lossy(e.as_bytes()).into_owned(), true),
+        },
+    }
 }
 
 /// What [`Package::read`] found.
@@ -254,7 +367,16 @@ enum Read<'a> {
 
 impl Package {
     fn with(source: Vec<u8>, limits: Limits, options: OpenOptions) -> Self {
-        Package { source, parts: Vec::new(), index: HashMap::new(), ascii: OnceCell::new(), limits, options, produced: Cell::new(0) }
+        Package {
+            source,
+            parts: Vec::new(),
+            index: HashMap::new(),
+            ascii: OnceCell::new(),
+            limits,
+            options,
+            produced: Cell::new(0),
+            replaced: RefCell::new(Vec::new()),
+        }
     }
 
     /// Opens a zip package (copies `bytes`; see [`Package::open_owned`]).
@@ -417,12 +539,69 @@ impl Package {
     /// A part as text, by exact name: UTF-8 with U+FFFD for invalid sequences and the UTF-8 BOM
     /// removed (`new TextDecoder().decode`); UTF-16 only with `OpenOptions::utf16_text`.
     pub fn part_text(&self, name: &str) -> Result<Option<Cow<'_, str>>> {
-        Ok(self.part(name)?.map(|b| decode_text(b, self.options.utf16_text)))
+        Ok(self.part(name)?.map(|b| self.decode_noted(name, b)))
     }
 
     /// [`Package::part_text`] with the fallback lookup (`XlsxPackage.getPartText`).
     pub fn find_text(&self, name: &str) -> Result<Option<Cow<'_, str>>> {
-        Ok(self.find(name)?.map(|b| decode_text(b, self.options.utf16_text)))
+        Ok(self.find(name)?.map(|b| self.decode_noted(name, b)))
+    }
+
+    /// [`decode_text`] with the package's options, noting the part when the decode replaced bytes.
+    fn decode_noted<'a>(&self, name: &str, bytes: &'a [u8]) -> Cow<'a, str> {
+        let text = decode_text(bytes, self.options.utf16_text);
+        // plain UTF-8 is borrowed: only a copy can carry a replacement
+        if matches!(text, Cow::Owned(_)) && text_needs_replacement(bytes, self.options.utf16_text) {
+            self.note_replaced(name);
+        }
+        text
+    }
+
+    /// Records that the text of `name` had invalid UTF-8 replaced by U+FFFD (the package's own decodes call it; readers
+    /// that decode part bytes themselves use [`Package::check_text`]; a [`PartStream`] notes its part at the end).
+    pub fn note_replaced(&self, name: &str) {
+        let mut v = self.replaced.borrow_mut();
+        if !v.iter().any(|n| n == name) {
+            v.push(name.to_owned());
+        }
+    }
+
+    /// Notes `name` when `bytes`, decoded as this package decodes text, would have invalid UTF-8 replaced (readers that
+    /// decode part bytes themselves). Answers whether it did.
+    pub fn check_text(&self, name: &str, bytes: &[u8]) -> bool {
+        let bad = text_needs_replacement(bytes, self.options.utf16_text);
+        if bad {
+            self.note_replaced(name);
+        }
+        bad
+    }
+
+    /// The parts read so far whose text had invalid UTF-8 replaced by U+FFFD, in reading order (Word refuses such a
+    /// file; the readers open it and report this list — gate SEC2 round 2). Empty for a sound package.
+    #[must_use]
+    pub fn replaced_text_parts(&self) -> Vec<String> {
+        self.replaced.borrow().clone()
+    }
+
+    /// Every XML part ([`is_text_part_name`]) whose text is not valid UTF-8 under this package's rules
+    /// ([`text_needs_replacement`]), read now whether or not a reader needs it (an entry inflated here is not kept; the
+    /// caps apply). The check behind the Editing API's refusal at open, as Word refuses the file.
+    pub fn invalid_text_parts(&self) -> Result<Vec<String>> {
+        let mut out = Vec::new();
+        for part in &self.parts {
+            if !is_text_part_name(&part.name) {
+                continue;
+            }
+            let cap = self.limits.part_cap(&part.name);
+            let bad = match self.read(part, cap)? {
+                Read::Held(b) => text_needs_replacement(b, self.options.utf16_text),
+                Read::Inflated(b) => text_needs_replacement(&b, self.options.utf16_text),
+            };
+            if bad {
+                out.push(part.name.clone());
+            }
+        }
+        Ok(out)
     }
 
     fn limit_error(&self, name: &str, part_cap: u64, cap: u64) -> Error {
@@ -513,13 +692,19 @@ impl Package {
         // an entry inflated here is not kept by the package: the tree takes its bytes as its
         // source without a copy (the text is valid UTF-8 almost always)
         let text: Source = match self.read(part, cap)? {
-            Read::Inflated(bytes) => decode_text_owned(bytes, self.options.utf16_text).into(),
+            Read::Inflated(bytes) => {
+                let (text, replaced) = decode_text_owned_flagged(bytes, self.options.utf16_text);
+                if replaced {
+                    self.note_replaced(&part.name);
+                }
+                text.into()
+            }
             Read::Held(bytes) => {
                 // read before through `part` with the binary cap of its name, or set by the caller
                 if bytes.len() as u64 > cap {
                     return Err(Error::Limit { kind: LimitKind::PartBytes, max: cap, part: Some(part.name.clone()) });
                 }
-                decode_text(bytes, self.options.utf16_text).into()
+                self.decode_noted(&part.name, bytes).into()
             }
         };
         xml::parse(text, &self.limits.bounded(options)).map_err(|e| match e {
@@ -558,7 +743,8 @@ impl Package {
         {
             return Err(self.limit_error(&part.name, part_cap, cap));
         }
-        Ok(Some(PartStream { pkg: self, part, src, cap, part_cap, produced: 0, buf: Vec::new(), finished: false }))
+        let utf8 = is_text_part_name(&part.name).then(Utf8Check::default);
+        Ok(Some(PartStream { pkg: self, part, src, cap, part_cap, produced: 0, buf: Vec::new(), finished: false, utf8 }))
     }
 
     /// Whether a save may copy the entry raw (D5): the stream is verified once and the result
@@ -902,12 +1088,23 @@ pub struct PartStream<'a> {
     produced: u64,
     buf: Vec<u8>,
     finished: bool,
+    /// the invalid-UTF-8 check of an XML part, noted on the package at its end
+    utf8: Option<Utf8Check>,
 }
 
 /// Size of the pieces a [`PartStream`] hands out.
 pub const STREAM_CHUNK: usize = 64 * 1024;
 
 impl PartStream<'_> {
+    /// The end of the part: its invalid-UTF-8 check noted on the package.
+    fn end_text(&mut self) {
+        if let Some(c) = self.utf8.take()
+            && c.finish(self.pkg.options.utf16_text)
+        {
+            self.pkg.note_replaced(&self.part.name);
+        }
+    }
+
     /// The next piece (at most [`STREAM_CHUNK`] bytes), `None` at the end of the part.
     pub fn next_chunk(&mut self) -> Result<Option<&[u8]>> {
         if self.finished {
@@ -921,7 +1118,11 @@ impl PartStream<'_> {
                 if piece.is_empty() {
                     self.finished = true;
                     self.pkg.count(self.part, b.len());
+                    self.end_text();
                     return Ok(None);
+                }
+                if let Some(c) = &mut self.utf8 {
+                    c.feed(piece);
                 }
                 Ok(Some(piece))
             }
@@ -947,9 +1148,14 @@ impl PartStream<'_> {
                 if filled == 0 {
                     self.finished = true;
                     self.pkg.count(self.part, usize::try_from(self.produced).unwrap_or(usize::MAX));
+                    self.end_text();
                     return Ok(None);
                 }
-                Ok(self.buf.get(..filled))
+                let piece = self.buf.get(..filled);
+                if let (Some(c), Some(p)) = (&mut self.utf8, piece) {
+                    c.feed(p);
+                }
+                Ok(piece)
             }
         }
     }
@@ -989,5 +1195,80 @@ mod declared_encoding_tests {
         assert!(t.contains("c\u{fffd}"), "{t}");
         assert_eq!(declared_single_byte(b"<a/>"), None);
         assert_eq!(declared_single_byte(b"<?xml version=\"1.0\"?><a/>"), None);
+    }
+
+    /// A zip package (deflated) with the given parts.
+    fn zipped(parts: &[(&str, Vec<u8>)]) -> Package {
+        let src = Package::from_parts(parts.iter().map(|(n, b)| ((*n).to_owned(), b.clone())), &Limits::DEFAULT, &OpenOptions::default());
+        let bytes = src.save(&SaveOptions::default()).unwrap();
+        Package::open(&bytes, &Limits::DEFAULT, &OpenOptions::default()).unwrap()
+    }
+
+    #[test]
+    fn replaced_text_is_reported_by_every_read() {
+        let bad = part("UTF-8", &[0x63, 0xE9, 0x64]);
+        let good = part("UTF-8", "caf\u{e9}".as_bytes());
+        let cp = part("windows-1252", &[0x63, 0xE9]);
+        let pkg = zipped(&[
+            ("word/document.xml", bad.clone()),
+            ("word/styles.xml", good.clone()),
+            ("word/settings.xml", cp.clone()),
+            ("word/media/image1.png", vec![0xFF, 0xD8, 0xE9]),
+            ("xl/worksheets/sheet1.xml", bad.clone()),
+            ("word/footer1.xml", bad.clone()),
+        ]);
+        assert!(pkg.replaced_text_parts().is_empty());
+        // xml_part (inflated, not kept), part_text and find_text over the sound parts: nothing noted
+        pkg.xml_part("word/styles.xml", &ParseOptions::default()).unwrap();
+        pkg.part_text("word/settings.xml").unwrap();
+        assert!(pkg.replaced_text_parts().is_empty());
+        let doc = pkg.xml_part("word/document.xml", &ParseOptions::default()).unwrap();
+        assert!(doc.root().text_content().contains("c\u{fffd}d"));
+        assert_eq!(pkg.replaced_text_parts(), ["word/document.xml"]);
+        // the same part read again is noted once; part_text of a held part too
+        pkg.part_text("word/document.xml").unwrap();
+        assert_eq!(pkg.replaced_text_parts(), ["word/document.xml"]);
+        // a stream notes its part at the end
+        let mut s = pkg.stream_part("xl/worksheets/sheet1.xml").unwrap().unwrap();
+        while s.next_chunk().unwrap().is_some() {}
+        assert_eq!(pkg.replaced_text_parts(), ["word/document.xml", "xl/worksheets/sheet1.xml"]);
+        // a reader that decodes bytes itself
+        assert!(!pkg.check_text("word/media/image1.png", &[0x41]));
+        assert!(pkg.check_text("x.xml", &bad));
+        // the full scan of the Editing API: every XML part, binary parts skipped, read or not
+        assert_eq!(pkg.invalid_text_parts().unwrap(), ["word/document.xml", "xl/worksheets/sheet1.xml", "word/footer1.xml"]);
+    }
+
+    #[test]
+    fn utf8_check_follows_text_needs_replacement_across_pieces() {
+        let utf16 = [0xFF, 0xFE, 0x3C, 0x00, 0x00, 0xD8];
+        let cases: Vec<Vec<u8>> = vec![
+            "<a>caf\u{e9} \u{20ac} \u{1F600}</a>".as_bytes().to_vec(),
+            [&[0xEF, 0xBB, 0xBF][..], "<a>\u{e9}</a>".as_bytes()].concat(),
+            part("UTF-8", &[0xE9]),
+            part("UTF-8", &[0xE2, 0x82]),
+            part("UTF-8", &[0xED, 0xA0, 0x80]),
+            part("UTF-8", &[0xF0, 0x9F, 0x98]),
+            part("windows-1252", &[0x93, 0x94]),
+            utf16.to_vec(),
+            b"<a>\xC3".to_vec(),
+        ];
+        for bytes in &cases {
+            for utf16 in [false, true] {
+                let whole = text_needs_replacement(bytes, utf16);
+                for size in 1..=bytes.len() {
+                    let mut c = Utf8Check::default();
+                    for piece in bytes.chunks(size) {
+                        c.feed(piece);
+                    }
+                    assert_eq!(c.finish(utf16), whole, "{bytes:?} in pieces of {size}, utf16 {utf16}");
+                }
+            }
+        }
+        assert!(!text_needs_replacement(&cases[0], false));
+        assert!(text_needs_replacement(&cases[2], false));
+        assert!(!text_needs_replacement(&cases[6], false));
+        assert!(text_needs_replacement(&utf16, false) && !text_needs_replacement(&utf16, true));
+        assert!(is_text_part_name("_rels/.rels") && is_text_part_name("word/vmlDrawing1.VML") && !is_text_part_name("word/media/a.png"));
     }
 }

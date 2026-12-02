@@ -62,7 +62,7 @@ export type {
 export type {
   BarButtonOptions, BarButtonVariant, BarButtonSize, BarRowOptions, BarContribution, BarGroup, BarItem, BarWidget, BarContext, ColorScheme, Command, CompactMenu, CompactTitlePlacement, Lbl, MenuEntry, MenuItem, MenuSource, Placed, RibbonCell, RibbonTab, ThemeMode, UiLang,
 } from '@universal-office/ui';
-export type { CustomInline, DocumentLink } from './write-types.js';
+export type { CustomInline, DocumentLink, PdfExportOptions } from './write-types.js';
 // the engine could not start (no WebAssembly, the module not loaded): the error of `uw-engine-error` and of whenReady()
 export { EngineStartError, type EngineFailureReason } from '../../viewer/src/engine-error.js';
 // revisão ortográfica: o motor e os dicionários são pacotes à parte e opcionais

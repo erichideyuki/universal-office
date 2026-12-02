@@ -257,6 +257,8 @@ pub unsafe extern "C" fn uo_last_error_message(buf: *mut u8, cap: usize) -> usiz
 pub struct Opened {
     pub doc: Document,
     pub embedded: Vec<EmbeddedFont>,
+    /// the parts whose invalid UTF-8 was replaced by U+FFFD while reading (gate SEC2 round 2; Word refuses the file)
+    pub replaced_text: Vec<String>,
 }
 
 /// Reads a docx (the TS `DocxPackage.load` + `readFullDocument` + `readEmbeddedFonts`; unreadable
@@ -269,7 +271,7 @@ pub fn open(bytes: Vec<u8>, read: &ReadOptions) -> Result<Opened, JobError> {
         .map_err(|e| JobError::Read(DocxError::Package(e)))?;
     let doc = uo_docx::read::read_document(&pkg, read).map_err(JobError::Read)?;
     let embedded = uo_docx::read::read_embedded_fonts(&pkg).unwrap_or_default();
-    Ok(Opened { doc, embedded })
+    Ok(Opened { doc, embedded, replaced_text: pkg.replaced_text_parts() })
 }
 
 /// What a layout call needs besides the document.

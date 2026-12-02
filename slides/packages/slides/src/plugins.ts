@@ -45,6 +45,10 @@ export interface UniversalSlidesHost {
   setTitleTheme?(dark: boolean): void;
   /** Nome da apresentação mudou (título da janela). */
   setTitle?(title: string): void;
+  /** A hyperlink the slides do not open by themselves (a scheme other than http/https/mailto, a file path, a relative
+   *  address), clicked in the show: the host decides — the desktop app shows Word's hyperlink security notice first.
+   *  Without it the link does not open. */
+  openLink?(url: string): unknown;
   /**
    * O componente ocupa o topo de uma janela SEM MOLDURA cujos controles do SO
    * ficam sobrepostos (Electron `titleBarOverlay`, PWA window-controls-overlay):

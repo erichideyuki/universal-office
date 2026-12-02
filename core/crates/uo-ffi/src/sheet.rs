@@ -50,6 +50,9 @@ use crate::{UoBuf, UoCancel, buf_out, bytes_in, guard};
 
 /// `UoXlsxOptions.flags`: the workbook comes from a trusted source (the default container and reader limits).
 pub const XLSX_TRUSTED: u32 = 1;
+/// `UoXlsxOptions.flags`: open a workbook whose XML parts are not valid UTF-8 with the bytes replaced by U+FFFD (default:
+/// refused with `INVALID_DATA`, as Word and System.Xml refuse such a file; gate SEC2 round 2).
+pub const XLSX_REPLACE_INVALID_UTF8: u32 = 2;
 /// [`uo_xlsx_read_range`] `flags`: also the formula of each cell, in the language and canonical (builds the calc engine).
 pub const READ_FORMULAS: u32 = 1;
 /// [`uo_xlsx_read_range`] `flags`: also the style essentials of each cell.
@@ -118,6 +121,8 @@ unsafe impl Send for Built {}
 pub struct UoWorkbook {
     session: Mutex<Session>,
     legacy: bool,
+    /// the parts whose invalid UTF-8 was replaced at open (only with `XLSX_REPLACE_INVALID_UTF8`)
+    replaced: Vec<String>,
 }
 
 // SAFETY: the session holds no thread-affine state (no `Rc`, no thread-local, the optional measurer is never set here);
@@ -278,6 +283,7 @@ pub(crate) fn xls_to_xlsx_bytes(bytes: &[u8], trusted: bool) -> Result<Vec<u8>, 
 /// What the options carry, read once.
 struct Opts {
     trusted: bool,
+    replace_invalid_utf8: bool,
     session: SessionOpts,
     seed: u64,
 }
@@ -324,7 +330,7 @@ fn options(o: *const UoXlsxOptions) -> Result<Opts, JobError> {
         limits: read_limits(trusted),
         ..SessionOpts::default()
     };
-    Ok(Opts { trusted, session, seed: o.seed.max(1) })
+    Ok(Opts { trusted, replace_invalid_utf8: o.flags & XLSX_REPLACE_INVALID_UTF8 != 0, session, seed: o.seed.max(1) })
 }
 
 /// The host culture of a blob: none for an empty one, a refusal (argument) for a hostile or unknown one.
@@ -333,6 +339,23 @@ pub(crate) fn host_locale(blob: &[u8]) -> Result<Option<uo_xlsx::session::HostFo
         return Ok(None);
     }
     crate::sheet_locale::parse(blob).map(Some).map_err(JobError::Argument)
+}
+
+/// The refusal of a workbook whose text is not valid UTF-8 (gate SEC2 round 2), unless the caller asked to replace it.
+fn check_replaced(replaced: &[String], replace: bool) -> Result<(), JobError> {
+    match replaced.first() {
+        Some(first) if !replace => Err(other(
+            code::INVALID_DATA,
+            stage::READ,
+            0,
+            format!(
+                "the workbook is damaged: part '{first}' is not valid UTF-8 text{} (Word and Excel refuse or repair such a file); \
+                 open it with ReplaceInvalidUtf8 = true to replace the invalid bytes with U+FFFD",
+                if replaced.len() > 1 { format!(" (and {} more part(s))", replaced.len() - 1) } else { String::new() }
+            ),
+        )),
+        _ => Ok(()),
+    }
 }
 
 fn open_session(bytes: &[u8], o: Opts) -> Result<(Built, bool), JobError> {
@@ -345,7 +368,9 @@ fn open_session(bytes: &[u8], o: Opts) -> Result<(Built, bool), JobError> {
         }
         bytes.to_vec()
     };
+    let replace = o.replace_invalid_utf8;
     let s = Session::open_with(owned, o.session, RandomSource::seeded(o.seed), None).map_err(|e| session_error(&e, stage::READ))?;
+    check_replaced(&s.replaced_text_parts(), replace)?;
     Ok((Built(s), legacy))
 }
 
@@ -383,8 +408,9 @@ pub unsafe extern "C" fn uo_xlsx_open(
                 if cancelled(flag.as_ref()) {
                     return fail(&JobError::Cancelled);
                 }
+                let replaced = s.replaced_text_parts();
                 // SAFETY: `out` was checked for null; the caller guarantees it is writable.
-                unsafe { *out = Box::into_raw(Box::new(UoWorkbook { session: Mutex::new(s), legacy })) };
+                unsafe { *out = Box::into_raw(Box::new(UoWorkbook { session: Mutex::new(s), legacy, replaced })) };
                 code::OK
             }
             Err(status) => status,
@@ -411,7 +437,7 @@ pub unsafe extern "C" fn uo_xlsx_new(o: *const UoXlsxOptions, out: *mut *mut UoW
         }) {
             Ok(Built(s)) => {
                 // SAFETY: `out` was checked for null; the caller guarantees it is writable.
-                unsafe { *out = Box::into_raw(Box::new(UoWorkbook { session: Mutex::new(s), legacy: false })) };
+                unsafe { *out = Box::into_raw(Box::new(UoWorkbook { session: Mutex::new(s), legacy: false, replaced: Vec::new() })) };
                 code::OK
             }
             Err(status) => status,
@@ -427,6 +453,24 @@ pub unsafe extern "C" fn uo_xlsx_free(w: *mut UoWorkbook) {
         // SAFETY: the caller guarantees `w` came from uo_xlsx_open / uo_xlsx_new and is released once.
         drop(unsafe { Box::from_raw(w) });
     }
+}
+
+/// The XML parts whose invalid UTF-8 was replaced by U+FFFD at open (`XlsxWorkbook.ReplacedTextParts`): their names
+/// separated by `\n`, empty unless the workbook was opened with [`XLSX_REPLACE_INVALID_UTF8`] and had such parts.
+///
+/// # Safety
+/// `w` must be null or a live workbook; `out` writable.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_xlsx_replaced_text_parts(w: *const UoWorkbook, out: *mut *mut UoBuf) -> i32 {
+    guard(|| {
+        if out.is_null() {
+            return fail(&JobError::Argument("output"));
+        }
+        // SAFETY: the caller guarantees `w` is null or live.
+        let Some(w) = (unsafe { w.as_ref() }) else { return fail(&JobError::Argument("workbook")) };
+        buf_out(out, w.replaced.join("\n").into_bytes());
+        code::OK
+    })
 }
 
 /// 1 when the workbook was a legacy `.xls`, 0 for a `.xlsx`, -1 for a null handle.

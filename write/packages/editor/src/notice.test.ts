@@ -8,7 +8,7 @@ import { installFakeDom, type FakeDom, type FakeNode } from '../../../test-suppo
 import { installColorSchemeEnv } from '../../../test-support/color-scheme-env.js';
 import type { UniversalWriteElement as Editor } from './universal-write.js';
 import type { UniversalWriteFontAsset } from './plugins.js';
-import { EXTERNAL_LINK_FEATURES, openExternalLink } from './external-link.js';
+import { EXTERNAL_LINK_FEATURES, openExternalLink, openHostLink } from './external-link.js';
 
 const FONTS = join(__dirname, '..', 'demo', 'fonts');
 const VARIANTS = { regular: 'regular', bold: 'bold', italic: 'italic', boldItalic: 'bolditalic' } as const;
@@ -135,5 +135,19 @@ describe('Ctrl+clique em hiperlink (openExternalLink)', () => {
       expect(openExternalLink(url, open)).toBe(false);
     }
     expect(open).not.toHaveBeenCalled();
+  });
+
+  it('o resto vai ao host.openLink (o app desktop mostra o aviso do Word); sem host, nada abre', async () => {
+    const openLink = vi.fn(async () => 'opened');
+    for (const url of ['file:///c:/x', 'C:\\docs\\a.docx', 'notes:x', ' uo-lab:x ', 'other.docx']) expect(openHostLink({ openLink }, url)).toBe(true);
+    expect(openLink.mock.calls.map((c) => (c as unknown[])[0])).toEqual(['file:///c:/x', 'C:\\docs\\a.docx', 'notes:x', 'uo-lab:x', 'other.docx']);
+    expect(openHostLink({ openLink }, '#_Toc1')).toBe(false);
+    expect(openHostLink({ openLink }, '  ')).toBe(false);
+    expect(openHostLink({}, 'file:///c:/x')).toBe(false);
+    expect(openHostLink(null, 'file:///c:/x')).toBe(false);
+    // a host that throws or rejects does not break the click
+    expect(openHostLink({ openLink: () => { throw new Error('x'); } }, 'notes:x')).toBe(true);
+    expect(openHostLink({ openLink: () => Promise.reject(new Error('x')) }, 'notes:x')).toBe(true);
+    await Promise.resolve();
   });
 });

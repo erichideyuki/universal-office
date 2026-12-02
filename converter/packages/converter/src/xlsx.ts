@@ -1,6 +1,7 @@
 // XLSX → HTML, Markdown, PDF through `uo-sheet-export.wasm` (the Sheet exporters of the Rust core, `uo_xlsx::export`: the
 // converter's HTML/Markdown/PDF ported, read with the one Sheet reader and formatted with the one number formatter).
 import { bindSheetExport, SheetExportError, type SheetExportLocale, type SheetExportRun } from '../../../../core/crates/uo-wasm/js/sheet-export.mjs';
+import { runOneCallPdf } from '../../../../core/crates/uo-wasm/js/pdf-task.mjs';
 import { toUint8Array, type BinaryInput } from './binary.js';
 import { NO_FONTS, pdfFaces, withInstance, type PdfFont } from './runtime.js';
 
@@ -33,6 +34,12 @@ export interface XlsxHtmlOptions extends XlsxCommonOptions {
 export type XlsxMarkdownOptions = XlsxCommonOptions;
 
 export interface XlsxPdfOptions extends XlsxCommonOptions {
+  /**
+   * Gate W5: called synchronously, once, with an `EventTarget` that dispatches `progress` events. The PDF is written in one engine
+   * call: one event at the end (`loaded` = `total` = pages); `signal` rejects with `signal.reason` (at once when it fires; the
+   * running call cannot be interrupted, its result is dropped).
+   */
+  monitor?: ((monitor: EventTarget) => void) | null;
   /** Faces to draw with, before the open fonts; the first one is the fallback of a font without a face or a substitute. */
   fonts?: PdfFont[];
   /** Also give the open fonts of `@universal-office/font-files` (default true). */
@@ -87,7 +94,13 @@ export async function xlsxToHtml(input: BinaryInput, options: XlsxHtmlOptions = 
 }
 
 /** XLSX → PDF, paginated as Excel prints it (or the 0.9 A4 grid with `pagination: 'converter'`). */
-export async function xlsxToPdf(input: BinaryInput, options: XlsxPdfOptions = {}): Promise<Uint8Array> {
+export function xlsxToPdf(input: BinaryInput, options: XlsxPdfOptions = {}): Promise<Uint8Array> {
+  // gate W5: the abort rejects with `signal.reason` (runOneCallPdf), not with the module's status 10
+  const { signal, monitor, ...rest } = options;
+  return runOneCallPdf({ signal, monitor }, () => xlsxPdf(input, rest));
+}
+
+async function xlsxPdf(input: BinaryInput, options: XlsxPdfOptions): Promise<Uint8Array> {
   const fonts = await pdfFaces(options.fonts, options.openFonts !== false);
   if (!fonts.length) throw new SheetExportError(5, 'pdf', NO_FONTS);
   return run(input, 'pdf', options, {

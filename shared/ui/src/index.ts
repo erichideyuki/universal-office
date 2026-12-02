@@ -14,3 +14,4 @@ export * from './toolbar/index.js';
 export * from './plugin-registry.js';
 export * from './color-scheme.js';
 export * from './link-address.js';
+export * from './progress-dialog.js';

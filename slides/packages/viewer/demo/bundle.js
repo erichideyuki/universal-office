@@ -602,7 +602,8 @@ function bindSlides(w) {
         descr: (f & 32) !== 0 ? descr : void 0,
         hasText: (f & 8) !== 0,
         paragraphs: paras(rd),
-        table: null
+        table: null,
+        hidden: (f & 64) !== 0
       };
       if (f & 16) {
         const rows = [], nr = rd.u32();
@@ -633,6 +634,24 @@ function bindSlides(w) {
       out.push({ shape, source, x, y, w: w2, h, target });
     }
     return out;
+  };
+  const linkMarks = (data) => {
+    const rd = reader(data);
+    const runs = /* @__PURE__ */ new Map();
+    for (let i = 0, n = rd.u32(); i < n; i++) {
+      const run = rd.u32(), shape = rd.u32();
+      const x = rd.f64(), y = rd.f64(), w2 = rd.f64(), h = rd.f64();
+      const k = rd.u8();
+      const target = k === 0 ? { url: rd.str() } : k === 1 ? { slide: rd.i32() } : { show: JUMPS[rd.u8()] ?? "next" };
+      if (!runs.has(run)) runs.set(run, { shape, x, y, w: w2, h, target });
+    }
+    const covers = [];
+    for (let i = 0, n = rd.u32(); i < n; i++) {
+      const at2 = rd.u32(), shape = rd.u32();
+      covers.push({ at: at2, shape, x: rd.f64(), y: rd.f64(), w: rd.f64(), h: rd.f64() });
+    }
+    covers.sort((a, b) => a.at - b.at);
+    return { runs, covers };
   };
   const assets = (data) => {
     const rd = reader(data);
@@ -706,6 +725,23 @@ function bindSlides(w) {
       const st = w.uo_slides_set_rules(this.#ptr, flags >>> 0);
       if (st !== 0) throw new SlidesError(st, "setRules", "");
     }
+    /**
+     * The viewer leaves out the hidden slides (`show="0"`; every slide hidden = all shown) or keeps them (the default; the
+     * editor): every slide index of the deck (count, emit, outline, links, shows) follows.
+     */
+    setSkipHidden(on) {
+      const st = w.uo_slides_set_skip_hidden(this.#ptr, on ? 1 : 0);
+      if (st !== 0) throw new SlidesError(st, "setSkipHidden", "");
+    }
+    /**
+     * The clickable-area marks of `view`'s last still emission (`which` -1) or of its stage `which` (0, 1): the linked runs and
+     * the boxes that cover links; null when the view has no such list.
+     */
+    linkMarks(view, which = -1) {
+      const b = take(w.uo_slides_view_link_marks(this.#ptr, view.ptr, which));
+      if (b.status === 6) return null;
+      return linkMarks(ok(b, "linkMarks"));
+    }
     /** The clock of the date/time fields: a `Date` (its LOCAL fields) and the language of fields without one; null = none. */
     setFieldClock(date, lang) {
       let st;
@@ -724,6 +760,12 @@ function bindSlides(w) {
     notes(i) {
       const b = take(w.uo_slides_notes(this.#ptr, i));
       return b.status === 0 ? dec.decode(b.data) : "";
+    }
+    /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file */
+    replacedTextParts() {
+      if (typeof w.uo_slides_replaced_text !== "function") return [];
+      const b = take(w.uo_slides_replaced_text(this.#ptr));
+      return b.status === 0 ? dec.decode(b.data).split("\n").filter((l) => l) : [];
     }
     /** the bytes of a package part, or null */
     part(name) {
@@ -3993,6 +4035,22 @@ function elementCanvas(w, h) {
   c.height = h;
   return c;
 }
+function hitLinkArea(areas, x, y) {
+  for (let i = areas.length - 1; i >= 0; i--) {
+    const r = areas[i];
+    const { a, b, c, d, e, f } = r.m;
+    const det = a * d - b * c;
+    if (!(Math.abs(det) > 1e-12)) continue;
+    const dx = x - e, dy = y - f;
+    const lx = (d * dx - c * dy) / det, ly = (a * dy - b * dx) / det;
+    if (lx >= r.x && lx <= r.x + r.w && ly >= r.y && ly <= r.y + r.h) return r;
+  }
+  return null;
+}
+function matrixOf(ctx) {
+  const t = typeof ctx.getTransform === "function" ? ctx.getTransform() : void 0;
+  return { a: t?.a ?? 1, b: t?.b ?? 0, c: t?.c ?? 0, d: t?.d ?? 1, e: t?.e ?? 0, f: t?.f ?? 0 };
+}
 function at(a, i, what) {
   const v = a[i];
   if (v === void 0) throw new RangeError(`${what} ${i} out of range (${a.length})`);
@@ -4474,11 +4532,35 @@ var init_paint_slides = __esm({
       // ------------------------------------------------------------------ the interpreter
       /**
        * Run the list. `frame` gives the slot values (positional over `list.slots`; missing = static). A throw inside a guarded
-       * range is contained (that shape is skipped); a throw outside every range propagates after the saves are undone.
+       * range is contained (that shape is skipped); a throw outside every range propagates after the saves are undone. `links`:
+       * collect the clickable areas of what is drawn (0.9.4 `linkAreas`) — each linked run under the transform it is drawn with
+       * (once: a run drawn again in a layer's fallback is not), each covering box at its item; the items of a re-emitted shape
+       * (`replacements`) collect none.
        */
-      paint(ctx, list, tables, frame, replacements) {
+      paint(ctx, list, tables, frame, replacements, links) {
         const items = list.items;
         const n = items.length;
+        const covers = links?.marks.covers ?? [];
+        let coverAt = 0;
+        const runsSeen = /* @__PURE__ */ new Set();
+        const coversSeen = /* @__PURE__ */ new Set();
+        const takeCovers = (at0, c) => {
+          while (coverAt < covers.length && covers[coverAt].at <= at0) {
+            const cv = covers[coverAt++];
+            if (cv.at === at0 && !coversSeen.has(cv.shape)) {
+              coversSeen.add(cv.shape);
+              links.out.push({ target: null, shape: cv.shape, x: cv.x, y: cv.y, w: cv.w, h: cv.h, m: matrixOf(c) });
+            }
+          }
+        };
+        const markRun = (c, run) => {
+          const mk = links.marks.runs.get(run);
+          if (!mk || runsSeen.has(run) || !(mk.w > 0 && mk.h > 0)) return;
+          runsSeen.add(run);
+          const al = c.textAlign;
+          const x = al === "center" ? mk.x - mk.w / 2 : al === "right" || al === "end" ? mk.x - mk.w : mk.x;
+          links.out.push({ target: mk.target, shape: mk.shape, x, y: mk.y, w: mk.w, h: mk.h, m: matrixOf(c) });
+        };
         const view = list.view;
         const m = { ox: view.ox, oy: view.oy, sw: view.sw, sh: view.sh };
         const main = { ctx, saves: 0, clips: [0], layer: -1 };
@@ -4547,6 +4629,7 @@ var init_paint_slides = __esm({
               const at0 = pc;
               const it = items[pc++];
               const c = t.ctx;
+              if (links && coverAt < covers.length) takeCovers(at0, c);
               switch (it.op) {
                 case "save": {
                   openRange(at0);
@@ -4764,9 +4847,11 @@ var init_paint_slides = __esm({
                 case "prepare":
                   this.image(tables, it.v);
                   break;
-                case "text":
+                case "text": {
                   this.drawText(c, list, tables, at(list.runs, it.v, "run"));
+                  if (links) markRun(c, it.v);
                   break;
+                }
                 case "layerBegin": {
                   if (it.layer < 0 || it.layer >= 16) throw new RangeError(`layer ${it.layer}`);
                   const prev = items[at0 - 1];
@@ -4943,6 +5028,7 @@ var init_paint_slides = __esm({
             pc = skipTo(r.pc + 1);
           }
         }
+        if (links && coverAt < covers.length) takeCovers(n, main.ctx);
         for (const li of acquired) layerBusy.delete(li.lc);
       }
     };
@@ -5763,6 +5849,8 @@ var init_slides_engine = __esm({
       #capsDone = false;
       /** B4b: the decoded lists of the two stages of the view (the slide on stage, the transition origin) and the frame stream */
       #stage = [null, null];
+      /** the link marks of each stage's list (undefined = not read yet for the current list) */
+      #stageMarks = [void 0, void 0];
       #slotTables = newTables2();
       #mediaFrame = void 0;
       /** package part -> media ids whose size a request asked for (to answer them when the image finishes decoding) */
@@ -5820,6 +5908,16 @@ var init_slides_engine = __esm({
         this.#slideH = sz.h;
         this.#dropReadModel();
         this.#clearStage();
+      }
+      /**
+       * The viewer leaves out the hidden slides (`show="0"`, 0.9.4: navigation, count, thumbnails, accessible text, shows; every
+       * slide hidden = all shown) or keeps them (the default; the editor). The slide indexes of every call follow.
+       */
+      setSkipHidden(on) {
+        const deck = this.#live();
+        if (typeof deck.setSkipHidden !== "function") return;
+        call(this.#inst, () => deck.setSkipHidden(on));
+        this.refresh();
       }
       #dropReadModel() {
         this.#outlines = /* @__PURE__ */ new Map();
@@ -5892,6 +5990,10 @@ var init_slides_engine = __esm({
       notes(i) {
         return call(this.#inst, () => this.#live().notes(i));
       }
+      /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file */
+      replacedTextParts() {
+        return call(this.#inst, () => this.#live().replacedTextParts());
+      }
       part(name) {
         return call(this.#inst, () => this.#live().part(name));
       }
@@ -5934,6 +6036,7 @@ var init_slides_engine = __esm({
         if (this.freed) return;
         call(this.#inst, () => this.#view.clearStage());
         this.#stage = [null, null];
+        this.#stageMarks = [void 0, void 0];
       }
       /** The image of `part` finished decoding: the layout that was given 0 x 0 for it learns its size. */
       imageReady(part, img) {
@@ -5953,6 +6056,7 @@ var init_slides_engine = __esm({
         this.#view = this.#inst.uo.newView(++this.#gen);
         this.#tables = newTables();
         this.#stage = [null, null];
+        this.#stageMarks = [void 0, void 0];
         this.#slotTables = newTables2();
         this.#painter?.clear();
       }
@@ -6128,11 +6232,22 @@ var init_slides_engine = __esm({
             throw e;
           }
           const left = o.skipCharts === true && r.charts.length > 0;
-          if (!left) painter.paint(ctx, list, this.#tables, void 0);
+          const marks = !left && o.linkAreas ? this.#linkMarks(deck, -1) : null;
+          if (!left) painter.paint(ctx, list, this.#tables, void 0, void 0, marks && o.linkAreas ? { marks, out: o.linkAreas } : void 0);
           if (r.newGeneration) this.#rotate();
           return { status: left ? CHARTS_LEFT : 0, charts: r.charts.length, rounds: round };
         }
         return { status: 12, charts: 0, rounds: max + 1 };
+      }
+      /** The link marks of the view's last still list (`which` -1) or of stage `which`; null when there are none (an older module). */
+      #linkMarks(deck, which) {
+        if (typeof deck.linkMarks !== "function") return null;
+        try {
+          return call(this.#inst, () => deck.linkMarks(this.#view, which));
+        } catch (e) {
+          if (e instanceof SlidesError) return null;
+          throw e;
+        }
       }
       /** The canvas capabilities change the layout (the TS tests each at every site): the table keeps them (set once). */
       #caps(deck, host) {
@@ -6172,6 +6287,7 @@ var init_slides_engine = __esm({
           if (r.status !== 0 || !("animMs" in r)) return { status: r.status, charts: 0, rounds: round };
           if (r.empty) {
             this.#stage[which] = null;
+            this.#stageMarks[which] = void 0;
             return { status: 0, charts: 0, rounds: round, empty: true, animMs: r.animMs };
           }
           const replacements = /* @__PURE__ */ new Map();
@@ -6186,9 +6302,15 @@ var init_slides_engine = __esm({
           }
           const list = this.#stage[which];
           if (!list) return { status: 10, charts: 0, rounds: round };
+          if (r.list) this.#stageMarks[which] = void 0;
+          let marks = null;
+          if (o.linkAreas) {
+            if (this.#stageMarks[which] === void 0) this.#stageMarks[which] = this.#linkMarks(deck, which);
+            marks = this.#stageMarks[which] ?? null;
+          }
           this.#mediaFrame = o.mediaFrame;
           try {
-            painter.paint(ctx, list, this.#tables, frame, replacements);
+            painter.paint(ctx, list, this.#tables, frame, replacements, marks && o.linkAreas ? { marks, out: o.linkAreas } : void 0);
           } finally {
             this.#mediaFrame = void 0;
           }
@@ -6312,6 +6434,7 @@ var init_slides_engine = __esm({
 var rust_engine_exports = {};
 __export(rust_engine_exports, {
   RustSlides: () => RustSlides,
+  hitLinkArea: () => hitLinkArea,
   paintTransition: () => paintTransition,
   preloadSlidesEngine: () => preloadSlidesEngine,
   slidesEngineReady: () => slidesEngineReady
@@ -6453,13 +6576,19 @@ var init_rust_engine = __esm({
       notes(i) {
         return this.doc?.notes(i) ?? "";
       }
-      /** Pinta o slide `i` (índice do viewer); `status` 0 = pintou, 11 = o módulo parou (um trap), 13 = uma imagem ainda decodifica. */
-      paint(ctx, i, scale, ox, oy, suppress) {
+      /**
+       * Pinta o slide `i` (índice do viewer); `status` 0 = pintou, 11 = o módulo parou (um trap), 13 = uma imagem ainda decodifica.
+       * `linkAreas`: recebe as áreas clicáveis do que foi pintado (links de texto e as caixas que os cobrem).
+       */
+      paint(ctx, i, scale, ox, oy, suppress, linkAreas) {
         if (!this.doc || this.doc.freed) return { status: 11, charts: 0, rounds: 0 };
         this.settleFonts();
         this.paintCtx = ctx;
         try {
-          return this.doc.paint(ctx, i, scale, ox, oy, this.paintHost, suppress !== void 0 ? { suppressText: suppress } : {});
+          return this.doc.paint(ctx, i, scale, ox, oy, this.paintHost, {
+            ...suppress !== void 0 ? { suppressText: suppress } : {},
+            ...linkAreas ? { linkAreas } : {}
+          });
         } finally {
           this.paintCtx = null;
         }
@@ -6930,7 +7059,7 @@ function standaloneFace(bytes, wantPostscript) {
   for (let i = 0; i < num; i++) {
     const o = base + 12 + i * 16;
     const off = v.getUint32(o + 8), len = v.getUint32(o + 12);
-    if (off + len > bytes.length) throw new RangeError("tabela fora do arquivo");
+    if (off + len > bytes.length) throw new RangeError("table outside the file");
     recs.push({ o, off, len });
   }
   const headerLen = 12 + num * 16;
@@ -7928,6 +8057,57 @@ var ControlBar = class {
   }
 };
 
+// ../../../shared/ui/src/toolbar/recovery-notice.ts
+var LABELS = {
+  en: {
+    text: "This file had damaged text, which was recovered: characters that could not be read are shown as \uFFFD. Check the document before saving it.",
+    close: "Dismiss"
+  },
+  pt: {
+    text: "Este arquivo tinha texto danificado, que foi recuperado: os caracteres que n\xE3o puderam ser lidos aparecem como \uFFFD. Confira o documento antes de salv\xE1-lo.",
+    close: "Fechar"
+  },
+  es: {
+    text: "Este archivo ten\xEDa texto da\xF1ado, que se recuper\xF3: los caracteres que no se pudieron leer aparecen como \uFFFD. Revisa el documento antes de guardarlo.",
+    close: "Cerrar"
+  }
+};
+function createRecoveryNotice(lang, onDismiss) {
+  const l = pickLabels(lang, LABELS);
+  const el = document.createElement("div");
+  el.className = "uo-notice-body";
+  el.dataset["notice"] = "recovered";
+  const text = document.createElement("span");
+  text.className = "uo-notice-text";
+  text.textContent = l.text;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "uo-notice-close";
+  close.textContent = l.close;
+  close.addEventListener("click", () => onDismiss());
+  el.append(text, close);
+  return el;
+}
+var shown = /* @__PURE__ */ new WeakMap();
+function reportRecovery(host, parts, eventName) {
+  const mine = shown.get(host);
+  const ownsBand = !!mine && host.notice === mine;
+  if (!parts.length) {
+    if (ownsBand) host.setNotice?.(null);
+    shown.delete(host);
+    return;
+  }
+  if (host.setNotice && (!host.notice || ownsBand)) {
+    const el = createRecoveryNotice(host, () => {
+      if (host.notice === el) host.setNotice?.(null);
+      shown.delete(host);
+    });
+    shown.set(host, el);
+    host.setNotice(el, { tone: "warning" });
+  }
+  host.dispatchEvent(new CustomEvent(eventName, { detail: { parts: [...parts] } }));
+}
+
 // src/controls.ts
 var CONTROL_ITEMS = ["nav", "counter", "play", "mute", "thumbnails", "notes", "download", "present", "fullscreen", "progress"];
 var CSS = controlsCss("upv") + `
@@ -7962,7 +8142,7 @@ var CSS = controlsCss("upv") + `
 }
 .upv-notes:empty::before { content: attr(data-empty); color: #9a9a9a; }
 `;
-var LABELS = {
+var LABELS2 = {
   pt: {
     prev: "Slide anterior",
     next: "Pr\xF3ximo slide",
@@ -8094,13 +8274,13 @@ var ViewerControls = class {
   style = document.createElement("style");
   thumbsOpen = false;
   notesOpen = false;
-  labels = LABELS.en;
+  labels = LABELS2.en;
   /** Último estado aplicado (evita mexer no DOM a cada quadro da reprodução). */
   last = "";
   thumbsKey = "";
   /** Monta (ou desmonta) a barra conforme `nocontrols` e os `no<item>`. */
   configure(enabled, removed, lang) {
-    this.labels = pickLabels(lang, LABELS);
+    this.labels = pickLabels(lang, LABELS2);
     this.bar.setLabel(this.labels.toolbar);
     this.notesEl.dataset["empty"] = this.labels.noNotes;
     if (enabled && !this.style.isConnected) this.root.appendChild(this.style);
@@ -8220,7 +8400,7 @@ var ViewerControls = class {
 };
 
 // src/a11y.ts
-var LABELS2 = {
+var LABELS3 = {
   pt: {
     slide: (n, m) => `Slide ${n} de ${m}`,
     untitled: "Sem t\xEDtulo",
@@ -8252,7 +8432,7 @@ var usefulAlt = (d) => d && !/^[\w .()-]+\.(png|jpe?g|gif|svg|emf|wmf|bmp|tiff?|
 var norm = (t) => t.replace(/\s+/g, " ").trim();
 function slideTitle(shapes) {
   if (!shapes) return "";
-  const own = shapes.filter((s) => !s.inherited);
+  const own = shapes.filter((s) => !s.inherited && !s.hidden);
   const t = own.find((s) => s.phType && TITLE_PH.has(s.phType) && s.hasText);
   const text = t?.paragraphs.map(norm).filter(Boolean).join(" ");
   if (text) return text;
@@ -8278,12 +8458,12 @@ var SlideA11y = class {
   /** conteúdo do slide em cena (oculto, na árvore de acessibilidade) */
   content = document.createElement("div");
   live = new LiveRegion();
-  labels = LABELS2.en;
+  labels = LABELS3.en;
   shown = -1;
   skipText = null;
   count = 0;
   setLang(lang) {
-    this.labels = pickLabels(lang, LABELS2);
+    this.labels = pickLabels(lang, LABELS3);
     this.canvas.setAttribute("aria-roledescription", this.labels.roledesc);
     this.shown = -1;
   }
@@ -8316,12 +8496,12 @@ var SlideA11y = class {
     const h = document.createElement("h2");
     h.textContent = label;
     this.content.appendChild(h);
-    this.skipText = slide.some((s) => !s.inherited && s.phType && TITLE_PH.has(s.phType) && s.hasText) ? null : title;
+    this.skipText = slide.some((s) => !s.inherited && !s.hidden && s.phType && TITLE_PH.has(s.phType) && s.hasText) ? null : title;
     for (const s of slide) this.appendShape(s);
     if (announce && !first) this.live.announce(label);
   }
   appendShape(s) {
-    if (s.inherited || s.phType && (SKIP_PH.has(s.phType) || TITLE_PH.has(s.phType))) return;
+    if (s.inherited || s.hidden || s.phType && (SKIP_PH.has(s.phType) || TITLE_PH.has(s.phType))) return;
     const alt = usefulAlt(s.descr);
     if (alt && (s.image || s.media || !s.paragraphs.some((p) => norm(p)))) {
       const img = document.createElement("div");
@@ -8441,6 +8621,11 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
   wrap = document.createElement("div");
   index = 0;
   /**
+   * The clickable areas of the last frame painted on the canvas (0.9.4 `linkAreas`): each text hyperlink where it was drawn
+   * (rotated, animated…) and the boxes of the shapes that take the click, which hide the links under them. Canvas pixels.
+   */
+  linkAreas = [];
+  /**
    * Decoded pictures (`<p:pic>`, backgrounds, fills…). Key = the part name. Shared between slides (a logo on every slide decodes
    * ONCE); a paint never waits: a picture still decoding is skipped and its `onload` paints again.
    */
@@ -8475,6 +8660,14 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
    */
   static configureEngine(source) {
     _UniversalSlidesViewerElement.engineSource = source;
+  }
+  /**
+   * The TS-parity harnesses' mode (`configureEngine({ tsStrict: true })`, every `SlidesRules::ts_*` switch): the viewer also
+   * keeps the frozen 0.9.2 TS viewer's rules of 0.9.4's changes — every slide (no hidden one skipped) and the shape-wide link
+   * hit-test of the read model. No product path sets it.
+   */
+  static tsStrict() {
+    return _UniversalSlidesViewerElement.engineSource?.tsStrict === true;
   }
   /** Resolves when the open of the deck in the engine finished (with or without success: `us-loaded` / `us-engine-error`). */
   rustReady() {
@@ -8785,11 +8978,11 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
    * Paints the STILL slide `i` (navigation, thumbnail, export). The inline text editor's shape (`suppress`) goes to the engine; a
    * stopped module is the trap path (`rustFailed`).
    */
-  paintStill(ctx, i, scale, ox, oy, suppress) {
+  paintStill(ctx, i, scale, ox, oy, suppress, linkAreas) {
     const rs = this.rust;
     if (!rs) return;
     try {
-      const r = rs.paint(ctx, i, scale, ox, oy, suppress);
+      const r = rs.paint(ctx, i, scale, ox, oy, suppress, linkAreas);
       if (r.status === 11) this.rustFailed(stopped());
     } catch (error) {
       this.engineFault(error);
@@ -9192,8 +9385,22 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     }
     this.openRustLater(bytes);
   }
+  /**
+   * Hidden slides (`show="0"`) stay out of the viewer: navigation, counter, thumbnails, screen-reader text, `getSlideCount()` and
+   * `us-loaded` see only the visible ones (as PowerPoint's slide show; every slide hidden = all shown). The slide-show range
+   * (`sldRg`) still counts by the position in the file. The editor keeps them all (`false`).
+   */
+  skipHiddenSlides() {
+    return true;
+  }
   /** Switches the state to the new deck, already open in `rs`. `quiet` (an editor's recovery): no `us-loaded`, `index` kept. */
   installDeck(bytes, rs, quiet = false, index = 0) {
+    if (this.skipHiddenSlides() && !_UniversalSlidesViewerElement.tsStrict()) {
+      try {
+        rs.document?.setSkipHidden(true);
+      } catch {
+      }
+    }
     this.loadSeq++;
     this.srcUrl = this.getAttribute("src");
     this.stopPresentation();
@@ -9229,7 +9436,25 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     this.paint();
     this.controls?.renderThumbs();
     this.a11y?.setName(this.fileName());
+    if (!quiet) {
+      try {
+        this.recoveredParts = this.rustDoc()?.replacedTextParts() ?? [];
+      } catch {
+        this.recoveredParts = [];
+      }
+      reportRecovery(this, this.recoveredParts, "us-text-recovered");
+    }
     if (!quiet) this.dispatchEvent(new CustomEvent("us-loaded", { detail: { count: this.slideCount() } }));
+  }
+  /**
+   * The parts of the open presentation whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file. Word and
+   * System.Xml refuse such a file; the component opens it and dispatches `us-text-recovered` (`detail: { parts }`); the
+   * editor (`<universal-slides>`) also shows the recovery notice in its notice band.
+   */
+  recoveredParts = [];
+  /** The open presentation had damaged text that was recovered ({@link recoveredParts}). */
+  get recovered() {
+    return this.recoveredParts.length > 0;
   }
   /** The families the deck names. */
   deckFamilies() {
@@ -9612,7 +9837,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
    * the read model (the shape's media, its timing entry) and by the media states the engine computes for the same instant.
    * `media = false`: video/GIF stay on their poster (frozen picture).
    */
-  paintStageSlide(ctx, index, fit, media, stage, which) {
+  paintStageSlide(ctx, index, fit, media, stage, which, linkAreas) {
     const rs = this.rust, doc = this.rustDoc();
     if (!rs || !doc || !stage) return;
     let assets = null;
@@ -9639,7 +9864,8 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
       const r = rs.paintStage(ctx, stage.h, stage.at, which, fit.scale, fit.ox, fit.oy, {
         media: hasMedia,
         clock: this.media.clock,
-        mediaFrame: (i) => hasMedia ? frameOf(i) : null
+        mediaFrame: (i) => hasMedia ? frameOf(i) : null,
+        ...linkAreas ? { linkAreas } : {}
       });
       if (r.status === 11) this.rustFailed(stopped());
     } catch (error) {
@@ -9723,7 +9949,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     if (!slide || !fit || !z) return;
     this.media.fullScreen = null;
     if (progress >= 1) {
-      this.paintStageSlide(ctx, slide.index, fit, true, rstage, 0);
+      this.paintStageSlide(ctx, slide.index, fit, true, rstage, 0, this.linkAreas);
       this.paintFullScreenVideo(ctx, fit);
       if (this.media.mode === "realtime") this.media.syncRealtime();
       return;
@@ -9835,14 +10061,21 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
       e.preventDefault();
     }
   };
+  /**
+   * A hyperlink the viewer does not open by itself (a scheme other than http/https/mailto, a file path): nothing here; the
+   * editor hands it to its host's `openLink` (the desktop app shows Word's hyperlink security notice first).
+   */
+  openOtherLink(_url) {
+  }
   /** A hyperlink at the position: opens the address, or jumps to the slide / the position of the show. */
   onClick = (e) => {
     if (this.isEditing()) return;
     const hit = this.hitTestLink(e);
     if (hit) {
       if ("url" in hit) {
-        if (this.getAttribute("link-schemes") === "any") window.open(hit.url, "_blank", "noopener");
+        if (this.getAttribute("link-schemes") === "any") window.open(hit.url, "_blank", "noopener,noreferrer");
         else if (SAFE_LINK.test(hit.url.trim())) window.open(hit.url.trim(), "_blank", "noopener,noreferrer");
+        else this.openOtherLink(hit.url.trim());
       } else this.followJump(hit);
       e.preventDefault();
       return;
@@ -9872,36 +10105,65 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     return h && "url" in h ? h.url : null;
   }
   /**
-   * The hyperlink under the pointer: the boxes of the read model (`SlidesDocument.links`: the run's address, the shape's click and
-   * the jumps), from the top shape down, the run's address first in a shape.
+   * The hyperlink under the pointer (0.9.4): the clickable areas of the last frame painted (`linkAreas`) — each text hyperlink
+   * where it was drawn, the area on top winning, so a shape that takes the click (a fill, a picture, a table, a chart) hides the
+   * links under it and answers with its own click action, if any. Where no area is, the click action of a shape without a fill
+   * (the read model's boxes, `SlidesDocument.links`).
    */
   hitTestLink(e) {
     if (this.show?.ss.ended) return null;
     const fit = this.fit();
     if (!fit || this.index < 0 || this.index >= this.slideCount()) return null;
+    const doc = this.rustDoc();
+    if (!doc) return null;
     const rect = this.canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const doc = this.rustDoc();
-    if (!doc) return null;
     let boxes;
     try {
       boxes = doc.links(this.index, fit.scale, fit.ox, fit.oy);
     } catch {
       boxes = [];
     }
+    if (_UniversalSlidesViewerElement.tsStrict()) return this.hitModelBoxes(boxes, x, y);
+    const dpr = window.devicePixelRatio || 1;
+    const area = this.linkAreas.length ? this.rustModLoaded?.hitLinkArea(this.linkAreas, x * dpr, y * dpr) ?? null : null;
+    if (area?.target) return this.linkHit(area.target);
+    const clicks = boxes.filter((b) => b.source === "shape");
+    if (area) {
+      const own = clicks.find((b) => b.shape === area.shape);
+      return own ? this.linkHit(own.target) : null;
+    }
+    for (let k = clicks.length - 1; k >= 0; k--) {
+      const b = clicks[k];
+      if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) continue;
+      const hit = this.linkHit(b.target);
+      if (hit) return hit;
+    }
+    return null;
+  }
+  /**
+   * The TS-parity hit-test (`tsStrict`): the read model's boxes (the run's address, the shape's click and the jumps), from the
+   * top shape down, the run's address first in a shape — the frozen 0.9.2 viewer's shape-wide rule.
+   */
+  hitModelBoxes(boxes, x, y) {
     let hit = null;
     for (let k = boxes.length - 1; k >= 0; k--) {
       const b = boxes[k];
       if (hit && b.shape !== hit.shape) break;
       if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) continue;
-      const t2 = b.target;
-      if ("show" in t2 && (t2.show === "lastViewed" || t2.show === "end" && !this.show)) continue;
+      const t = b.target;
+      if ("show" in t && (t.show === "lastViewed" || t.show === "end" && !this.show)) continue;
       hit = b;
     }
-    if (!hit) return null;
-    const t = hit.target;
-    return "url" in t ? { url: t.url } : "slide" in t ? { slide: t.slide } : { show: t.show };
+    return hit ? this.linkHit(hit.target) : null;
+  }
+  /** A link target the viewer follows: an address, a slide (-1: one the viewer does not show), or a show jump that means something here. */
+  linkHit(t) {
+    if ("url" in t) return { url: t.url };
+    if ("slide" in t) return { slide: t.slide };
+    if (t.show === "lastViewed" || t.show === "end" && !this.show) return null;
+    return { show: t.show };
   }
   resize() {
     const dpr = window.devicePixelRatio || 1;
@@ -9944,6 +10206,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     }
   }
   paintFrame() {
+    this.linkAreas = [];
     const ctx = this.canvas.getContext("2d");
     if (!ctx) return;
     if (this.auto) {
@@ -9972,7 +10235,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
       this.badge.textContent = "";
       return;
     }
-    this.paintStill(ctx, this.index, fit.scale, fit.ox, fit.oy, this.suppressTextIdx());
+    this.paintStill(ctx, this.index, fit.scale, fit.ox, fit.oy, this.suppressTextIdx(), this.linkAreas);
     if (!this.controlsBuiltIn()) {
       ctx.strokeStyle = "rgba(0,0,0,.35)";
       ctx.lineWidth = 1;

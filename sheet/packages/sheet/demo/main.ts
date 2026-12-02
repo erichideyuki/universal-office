@@ -24,6 +24,7 @@ interface SheetBridge {
   setDirty?(dirty: boolean, name: string): void;
   onSaveBeforeClose?(cb: () => void): void;
   closeWindow?(): void;
+  openLink?(url: string): Promise<string>;
 }
 const bridge = (window as unknown as { universalSheet?: SheetBridge }).universalSheet;
 
@@ -63,6 +64,8 @@ if (bridge) {
     setDirty: bridge.setDirty ? (d, n) => bridge.setDirty!(d, n) : undefined,
     onSaveBeforeClose: bridge.onSaveBeforeClose ? (cb) => bridge.onSaveBeforeClose!(cb) : undefined,
     closeWindow: bridge.closeWindow ? () => bridge.closeWindow!() : undefined,
+    // hyperlinks the component does not open itself: Word's hyperlink security notice in the main process
+    openLink: bridge.openLink ? (u: string) => bridge.openLink!(u) : undefined,
     setTitle,
     // janela sem moldura (titleBarOverlay): a linha de título reserva os controles e arrasta a janela
     windowControlsOverlay: true,

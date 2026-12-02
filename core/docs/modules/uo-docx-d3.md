@@ -591,7 +591,7 @@ the desktop app):
 | S4 | passed through (LibreOffice), not covered (CDR) | not in the document until a user inserts the building block | the glossary document and the comments part are swept like the stories: objects/controls/altChunk removed, fields outside the allowlist replaced by their result, links scheme-checked (their relationships were already walked) | n/a (no Quick Parts gallery reads the glossary) | n/a | yes |
 | S5 | spec: no field; LibreOffice/Pandoc have had bugs on it | no field; the instruction becomes plain text, saved so | Word's result: the field characters go and each `instrText` becomes a `w:t` with the same text (no reader can take it for a field) | the readers already show no field for it | same | yes |
 | S7 | size caps (Open XML SDK `MaxCharactersInPart`, default unlimited), linear algorithms; no library budgets find/replace | linear open | caps at open already bound the input (part bytes, elements, depth); `ReplaceTextWithImage` finds the next `docPr` id once and counts up (was a walk of every story per match; same ids). Left: the per-match rebuild of the paragraph text in `ReplaceTextWithImage` (quadratic in matches per paragraph) — see below | the session's own caps (W4) | same | partly |
-| S8 | OPC: only UTF-8/UTF-16; System.Xml refuses 1252, Latin-1 for 8859-1, throws on invalid UTF-8 | decodes 1252 as code page 1252, 8859-1 as Latin-1; refuses invalid UTF-8 | bytes that are not UTF-8 under a `windows-1252`/`ISO-8859-1` declaration are decoded as Word does (in `uo-opc`, so every reader agrees); the output is UTF-8. Invalid UTF-8 under a UTF-8 declaration: refuse (Word, System.Xml) — proposed, not built | same decoding (one engine) | same | decoding yes, refusal no |
+| S8 | OPC: only UTF-8/UTF-16; System.Xml refuses 1252, Latin-1 for 8859-1, throws on invalid UTF-8 | decodes 1252 as code page 1252, 8859-1 as Latin-1; refuses invalid UTF-8 | bytes that are not UTF-8 under a `windows-1252`/`ISO-8859-1` declaration are decoded as Word does (in `uo-opc`, so every reader agrees); the output is UTF-8. Invalid UTF-8 under a UTF-8 declaration: refused by default, `ReplaceInvalidUtf8` opens with U+FFFD, `TryOpen` answers false (round 2) | same decoding; damaged text opens with a recovery notice and `*-text-recovered` (round 2) | same | yes (round 2) |
 
 **Compatibility:** `SanitizeOptions::csharp_09` (hidden; ABI flag bit 31 `CSHARP_09`) keeps the C# 0.9 behaviour of S1-S5 for
 the parity replays; `remove_unsafe_content_csharp_09` is the "unsafe" script's. `parity_d3` replays every sanitizing script both
@@ -616,6 +616,111 @@ instead of launched in the smoke run; the rest stays denied (`window-open-blocke
 3. S7 remaining: a work budget (matches per call) for `ReplaceTextWithImage`/`Replace` when templates come from users.
 4. S2: an allow-list of root relationship types (as Office reads them) instead of the deny rules — Word itself keeps unknown root
    relationships on save, so the deny rules are what Word does.
+
+Answered 2026-12-01: (1) "like Word" and (2) "refuse in .NET with a bypass and a `Try…` method; the components may open with a
+recovery notice" are built below ("SEC2 round 2"); (3) and (4) are research only, written for the maintainer in
+`core/docs/gate-0.10-decisions.md` "SEC2 — S7 e S2: recomendações".
+
+### SEC2 round 2 (gate answers of 2026-12-01, Opus 5.5)
+
+**1. Desktop app links = like Word.** What Word does (first round's measurements; Microsoft, "Enable or disable hyperlink
+warning messages in Office programs",
+<https://learn.microsoft.com/en-us/troubleshoot/office/office-suite-issues/enable-disable-hyperlink-warning>; no UI automation of
+Word was run: following a link needs a click in a visible window):
+
+| Link | Word | Desktop app now (`desktop/links.cjs`) |
+|---|---|---|
+| `http:`, `https:`, `mailto:` | opens (system browser / mail client), no prompt | opens, no prompt (as before) |
+| `file:` / a path / a UNC path / a registered protocol (`xyz:`, `notes:`, `search-ms:`, `tel:`…) | "Microsoft Office has identified a potential security concern. This location may be unsafe. <address> Hyperlinks can be harmful…", default No; per-protocol exceptions only by policy (`Trusted Protocols`) | the same notice (Universal Office wording, i18n pt-BR/en-US/es), modal to the window, default and cancel = No; Yes → `shell.openExternal` |
+| a file whose type runs code (Office checks extension, ProgID, CLSID, MIME) | `Opening "path". Hyperlinks can be harmful…` then the HLINK prompt "Some files can contain viruses…" | one notice with both texts (`Opening "path"` + the virus warning), default No |
+| `javascript:`, `vbscript:`, `data:`, `blob:`, `about:`… | live hyperlinks in the file (measured), but nothing can run them: Office has no script engine for a document link and the system no handler | refused outright (never offered): inside Electron they are the browser's schemes |
+| `ms-msdt:` | the handler (MSDT) was disabled by Microsoft after CVE-2022-30190 | refused outright |
+| relative address | resolved against the document's folder | resolved against the saved document's folder (`docPath`); no saved document → refused |
+| control characters, over 32 KiB, unparsable | — | refused; bidi/invisible format characters are shown escaped (`\u202e`) in the notice |
+
+The components never call `window.open` for those schemes: a new optional host hook `openLink(url)` (`UniversalWriteHost`,
+`UniversalSheetHost`, `UniversalSlidesHost`) receives the Ctrl+click / click on a link the component does not open itself; the
+three demo pages pass it to the preload's `openLink` → IPC `uo:open-link` → `classifyLink`/`linkPrompt` (pure module) → the
+dialog → `shell.openExternal`. One notice per window at a time. Smoke (`npm --prefix desktop run smoke`, hidden windows): 60/60;
+the policy module is checked directly (13 cases, the notice in the three languages) and through the bridge from the Write page
+(9 addresses: http opens, `file:`/protocol/executable/relative prompt then open, "No" does not open, `javascript:`/`JavaScript:`/
+`ms-msdt:` refused); the smoke answers the notice itself (Yes, or No for `smoke-no` addresses) and logs `link-prompt`/
+`link-external`/`link-refused` — nothing is launched. The demo bundles must be rebuilt (`npm run build:demos` in `desktop/`) for the
+components' hook to reach the packaged app; the smoke drives the bridge directly.
+
+**2. Invalid UTF-8 inside a document.** What other libraries do (none of them repairs by default):
+
+| Library | Invalid UTF-8 in a part | A recover / Try path |
+|---|---|---|
+| Word 365 | refuses ("Word experienced an error trying to open the file"; measured, first round) | Open and Repair only for some damage |
+| System.Xml (`XmlReader`, used by the Open XML SDK, ClosedXML, DocX/Xceed) | `XmlException` "Invalid character in the given encoding" while the part is read | none: `XmlReaderSettings.CheckCharacters` only covers characters outside the XML range, decoding errors always throw (<https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreadersettings.checkcharacters>) |
+| Open XML SDK | the `XmlException` above when the part is loaded (lazily) | `OpenSettings` has `MaxCharactersInPart`, `MarkupCompatibilityProcessSettings`, `RelationshipErrorHandlerFactory` (malformed URIs), nothing for text (<https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.packaging.opensettings>) |
+| Apache POI / NPOI (Xerces/XMLBeans) | "Invalid byte 1 of 1-byte UTF-8 sequence" | none |
+| python-docx (lxml) | `XMLSyntaxError`: its parser is `XMLParser(remove_blank_text=True, resolve_entities=False)`, no `recover` (<https://github.com/python-openxml/python-docx/blob/master/src/docx/oxml/parser.py>) | lxml offers `recover=True` ("try hard to parse through broken XML", <https://lxml.de/parsing.html>), opt-in |
+| .NET encodings | `new UTF8Encoding(false, throwOnInvalidBytes: true)` throws, the default `Encoding.UTF8` replaces with U+FFFD | the caller chooses (`DecoderFallback`) |
+
+docx4j and LibreOffice were not measured (no source found that documents their behaviour on this case); the .NET idioms for the
+"Try" path are `int.TryParse`, `Uri.TryCreate` (false for bad input, exceptions kept for programming errors).
+
+**Built.** Engine (`uo-opc`): `text_needs_replacement(bytes, utf16)` = not UTF-8 after the BOM, not UTF-16 with a BOM (when the
+reader decodes UTF-16) and not under a `windows-1252`/`ISO-8859-1` declaration (S8); the package notes every part whose text it
+decoded with replacement (`part_text`, `find_text`, `xml_part`, `PartStream` at its end through a streaming `Utf8Check`,
+`check_text` for readers that decode bytes themselves) and answers `replaced_text_parts()`; `invalid_text_parts()` reads every
+XML part (by name: `.xml`, `.rels`, `.vml`) now. Readers: Write (`read_document` via the package; `pipeline::Opened.replaced_text`,
+`Session::replaced_text_parts`), Sheet (`Book`/`Session::replaced_text_parts`; the shared strings are checked where they are
+indexed), Slides (`PartStore::replaced_text_parts`: every XML part is in memory at load; the Slides readers decode UTF-8 with
+U+FFFD even under a 1252 declaration, so any invalid UTF-8 counts there).
+
+.NET (refuse by default, opt-in replacement, `Try…`):
+- `DocxDocument.Open(byte[], DocxOpenOptions)` with the new `DocxOpenOptions { DocxLimits Limits; bool ReplaceInvalidUtf8 }`;
+  `Open(byte[])` and `Open(byte[], DocxLimits)` refuse; `bool TryOpen(byte[], out DocxDocument?)`,
+  `bool TryOpen(byte[], DocxOpenOptions?, out DocxDocument?)`; `IReadOnlyList<string> ReplacedTextParts`. The check reads every
+  XML part at open (the Editing API parses parts on first use). The choice is kept by `Clone` and used for the content documents
+  a template imports.
+- `XlsxOpenOptions.ReplaceInvalidUtf8`, `XlsxWorkbook.TryOpen(byte[], out XlsxWorkbook?)`,
+  `TryOpen(byte[], XlsxOpenOptions?, out XlsxWorkbook?, CancellationToken)`, `XlsxWorkbook.ReplacedTextParts` (the parts read at
+  open: workbook, styles, shared strings, every sheet).
+- `PptxDeck.Open(byte[], PptxOpenOptions)` with `PptxOpenOptions { Trusted; ReplaceInvalidUtf8 }`, `PptxDeck.TryOpen(byte[], out
+  PptxDeck?)`, `TryOpen(byte[], PptxOpenOptions?, out PptxDeck?)`, `PptxDeck.ReplacedTextParts`.
+- The refusal is `InvalidDataException` naming the first part and the option; `TryOpen` answers false for every damaged-file
+  refusal (`InvalidDataException`, and `XmlException` for the docx main part) and still throws `ArgumentNullException`,
+  `OfficeLimitExceededException` (a cap is the host's policy) and `OperationCanceledException`.
+- Source break: `DocxDocument.Open(bytes, null)` is now ambiguous between the two overloads (cast the `null`).
+- C ABI: `UoDocxLimits.reserved` became `flags` (`docx_open_flag::REPLACE_INVALID_UTF8` = 1; old callers passed 0 = refuse),
+  `XLSX_REPLACE_INVALID_UTF8` = 2, `DECK_REPLACE_INVALID_UTF8` = 4; `uo_docx_replaced_text_parts`,
+  `uo_xlsx_replaced_text_parts`, `uo_deck_replaced_text_parts` (names separated by `\n`). Status 3 (`INVALID_DATA`) for the
+  refusal.
+
+Components (open, as asked, with a recovery notice): the wasm modules report the parts (`uo_write_replaced_text`,
+`uo_shell_fmt_json` 19 of the editor session, `uo_sheet_edit_replaced_text`, `uo_slides_replaced_text`; JS
+`replacedTextParts()`); each component sets `recoveredParts` / `recovered`, dispatches `uw-text-recovered`,
+`udv-text-recovered`, `us-text-recovered` (Sheet and Slides) with `detail: { parts }` before its "loaded/ready" event, and the
+three editors show the notice in their notice band (`setNotice`, tone warning, a Dismiss button) through the one helper
+`reportRecovery`/`createRecoveryNotice` of `shared/ui` (texts en/pt/es) — never over a notice of the host; the viewers (no
+band) only report. Word's prompt asks before opening; ours opens and tells, which is what the maintainer chose for the
+components. The JS glue answers no parts for a module built before these exports (the committed demo chunks and the wasm the
+vitest suites load until the coordinator rebuilds them), so nothing breaks in between.
+
+Why opening is not a risk: the replacement happens on the bytes, before the XML parser, and only ever yields U+FFFD — not a
+delimiter, not a quote, not `&`, not an ASCII letter — so it cannot open or close markup, change an attribute, form a scheme
+(`java\xE9script:` becomes `java�script:`, which no allowlist accepts) or an entity; overlong encodings of `<`/`"` (C0 BC, E0 80
+A2) become one U+FFFD per byte (Rust's decoder follows the WHATWG/Unicode "maximal subpart" rule). The sanitizer, the readers and
+the save all see the same decoded text, so "checked ≠ opened" cannot arise inside the engine; the PDF is made from the same
+model.
+
+Tests: `uo-opc` `declared_encoding_tests` 4 (2 new: every read notes the part once, streams across piece boundaries, the scan;
+`Utf8Check` = `text_needs_replacement` for every piece size); `uo-docx` `sec2_invalid_utf8` 3 (refusal and replacement, a
+part nobody parses, 1252/UTF-16 not damaged, the replacement makes no link and no markup and the sanitizer drops the mangled
+scheme, the editor session); `uo-ffi` `editing_abi` 12 (1 new: refusal with status 3, the flag, the names, the clone);
+`uo-wasm` `recovered_native` 1 (Write viewer, Slides, Sheet editor incl. shared strings); .NET `InvalidUtf8Tests` 3 + 3 + 3
+(Docx 55/55, Xlsx 51/51, Pptx 21/22: the one failure is the byte equality of the Slides PDF with the committed native digests
+— 32 of 93 decks equal; nothing here touches the PDF path, and the uncommitted uo-pdf work of the cancellable-export frontier in
+the same worktree is the likely cause; not verified separately); `shared/ui`
+`recovery-notice.test.ts` 4; `write/packages/editor` `notice.test.ts` 6 (host `openLink`).
+
+**3. S7 and S2** — research only: `core/docs/gate-0.10-decisions.md` "SEC2 — S7 e S2: recomendações" (measured: `replace` /
+`replace_text_with_image` are quadratic in the matches of one paragraph, about N^2.5 for the image case; `ParagraphText.Find` is
+linear — the S7 row above overstated it).
 
 ## 10. Files touched outside `src/api/`
 

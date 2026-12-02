@@ -70,10 +70,10 @@ with the editor — no need for this package too.
 | `getZoom()` · `setZoom(spec)` | `spec` is `'page-width'`, `'page-fit'` or a factor (`1` = 100%, 0.1–8). `getZoom()` returns `{ spec, factor }`. |
 | `getHeadings()` · `goToHeading(i)` | Outline: `{ level, text, page }[]`. |
 | `getComments()` · `selectComment(id)` | Comments: `{ id, author, text, page }[]`. |
-| `exportPdf(): Uint8Array` | PDF of the print layout. |
+| `exportPdf(o?): Promise<Uint8Array>` | PDF of the print layout, written in a Web Worker. `o` = `{ signal, monitor }` (see [Cancelling a PDF](#cancelling-a-pdf)). Since 0.10 it returns a promise. |
 | `UniversalDocumentViewerElement.configureEngine({ wasm, js, engine, doc })` | Static. Where the engine gets its module: `wasm` is the `.wasm` (bytes, URL, `Response`), `js` the wasm2js build, `engine` `'auto'` (default) · `'wasm'` · `'js'`, `doc` the `.doc` converter (`uo-doc.wasm`, same forms). Without it: `chunks/uo-write.wasm` (and `chunks/uo-doc.wasm`) next to the engine's code. There is one module per page, so the first load wins; calls after it have no effect. The module's memory grows to the largest document laid out and is returned to the browser only when the page reloads. |
 | `effectiveTheme` | `'light'` · `'dark'` — the UI theme in effect (getter). |
-| `print()` · `download()` · `downloadPdf()` · `toggleFullscreen()` | Same as the control-bar buttons: Download saves the original file; Print opens a menu with **Print…** and **Save as PDF** (`downloadPdf()`, the PDF of the print layout). |
+| `print(o?)` · `download()` · `downloadPdf(o?)` · `toggleFullscreen()` | Same as the control-bar buttons: Download saves the original file; Print opens a menu with **Print…** and **Save as PDF** (`downloadPdf()`, the PDF of the print layout). `print` and `downloadPdf` return promises and take the options of `exportPdf`. From the control bar, a PDF that takes longer than half a second shows a progress dialog with **Cancel**. |
 
 ```js
 const viewer = document.querySelector('universal-document-viewer');
@@ -81,6 +81,35 @@ const bytes = new Uint8Array(await (await fetch('/contract.docx')).arrayBuffer()
 await viewer.loadDocx(bytes);
 viewer.setZoom('page-fit');
 ```
+
+## Cancelling a PDF
+
+`exportPdf`, `downloadPdf` and `print` take `{ signal, monitor }` (`PdfExportOptions`), the pattern of the web platform:
+
+- `signal` — an `AbortSignal`. Already aborted: the promise rejects at once with `signal.reason`. Aborted later: the work
+  stops and the promise rejects with `signal.reason` (an `AbortError` by default; `AbortSignal.timeout(ms)` gives a
+  `TimeoutError`; `controller.abort(x)` gives `x`).
+- `monitor(m)` — called once, synchronously, with an `EventTarget` that dispatches `progress` events
+  (`ProgressEvent`: `loaded` = pages written, `total` = pages, `lengthComputable` true).
+
+```js
+const ac = new AbortController();
+cancelButton.onclick = () => ac.abort();
+try {
+  const pdf = await viewer.exportPdf({
+    signal: ac.signal,
+    monitor: (m) => m.addEventListener('progress', (e) => { bar.max = e.total; bar.value = e.loaded; }),
+  });
+} catch (e) {
+  if (e.name !== 'AbortError') throw e;
+}
+```
+
+The PDF is written in a Web Worker, `chunks/uo-pdf-worker.js` (next to the engine's code, loaded by URL: `worker-src 'self'`
+is enough, no `blob:`), so the page stays responsive and an abort ends the worker at once. Where no worker can start (no
+`Worker`, a Content Security Policy that refuses it, the file not served, the wasm2js engine) the PDF is written on the main
+thread page by page, giving the browser a turn every few milliseconds; there the abort is seen between two pages. The bytes
+are the same.
 
 ## Plugins
 
@@ -105,6 +134,7 @@ exactly as in the editor) and `setup({ viewer })` (returns its cleanup).
 
 | Event | `detail` | When |
 |---|---|---|
+| `udv-text-recovered` | `{ parts }` | Fired just before `udv-loaded` when the document had damaged text (an XML part that is not valid UTF-8), read with U+FFFD for the bytes that could not be decoded (Word refuses such a file); `viewer.recovered` / `viewer.recoveredParts` say the same. |
 | `udv-loaded` | `{ pages }` | A document finished loading. |
 | `udv-error` | `{ src, error }` | `src` could not be fetched or read. |
 | `udv-engine-error` | `{ reason, error }` | The engine could not start: `reason` `'no-webassembly'` or `'load'` (see [The engine](#the-engine)). |
@@ -223,11 +253,13 @@ Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'
 ```
 
 The module is fetched, so `connect-src` must allow its URL (by default `chunks/` next to the package's code)
-and the fonts' folder; SVG pictures are drawn through `blob:` images (`img-src blob:`) and printing uses a `blob:`
-frame (`frame-src blob:`). A strict policy for a page served from its own origin:
+and the fonts' folder; SVG pictures are drawn through `blob:` images (`img-src blob:`), printing uses a `blob:`
+frame (`frame-src blob:`) and the PDF is written by a same-origin module worker (`chunks/uo-pdf-worker.js`: `worker-src`,
+or `script-src` when there is none, must allow it; refused, the PDF falls back to the main thread). A strict policy for a
+page served from its own origin:
 
 ```http
-Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob:; frame-src blob:
+Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob:; frame-src blob:
 ```
 
 `'wasm-unsafe-eval'` only allows compiling WebAssembly — `eval()` and

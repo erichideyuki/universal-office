@@ -4,13 +4,17 @@
 // confiáveis, exportações e comparação. Um por elemento — sobrevive à troca
 // de barra (compacta ↔ ribbon) e à mudança de idioma.
 import { kitOf } from './chrome-kit.js';
-import { describeFontEmbedding, openDialog, openFontEmbeddingDialog, showToast, uiLang, type UiLang } from '@universal-office/ui';
+import { describeFontEmbedding, openDialog, openFontEmbeddingDialog, runWithProgress, showToast, uiLang, type UiLang } from '@universal-office/ui';
+import type { PdfExportOptions } from './write-types.js';
 import type { UniversalWriteElement } from './universal-write.js';
 import { hostOf, type UniversalWriteHostFile, type UniversalWriteHostSaved } from './chrome-host.js';
 import type { ChromeLabels } from './chrome-labels.js';
 import { listRecents, recentsSupported, rememberRecent, ensureReadable, forgetRecent, type RecentFile } from './chrome-recents.js';
 import { isColorMode, type ColorMode } from './chrome-theme.js';
 import { instanceStore, originStore as store } from './chrome-store.js';
+
+/** Gate W5: the user cancelled a PDF of the bar in its progress dialog (nothing to report). */
+const CANCELLED = new Error('cancelled');
 
 export type DocFormat = 'docx' | 'odt';
 const MIME: Record<DocFormat, string> = {
@@ -407,13 +411,30 @@ export class WriteApp {
   }
 
   // ───── exportar ─────
+  /**
+   * Gate W5: a PDF job of the bar (export, print) with the progress dialog after 0.5 s, whose Cancel aborts it: the job's value,
+   * or `undefined` when the user cancelled.
+   */
+  private pdfTask<T>(kind: 'pdf' | 'print', work: (o: PdfExportOptions) => Promise<T>): Promise<T | undefined> {
+    return runWithProgress(work, { layer: this.ui?.layer ?? null, lang: this.lang, kind });
+  }
+
+  /** File › Print (Ctrl+P) with the progress dialog (gate W5). */
+  async print(): Promise<void> {
+    await this.pdfTask('print', (o) => this.ed.print(o));
+  }
+
   async export(kind: 'pdf' | 'html' | 'md' | 'odt' | 'xps', slim = false): Promise<void> {
     const n = this.docName, suf = slim ? '-slim' : '';
     const host = hostOf(this.ed);
     if (host?.exportFile) {
       const data = async (): Promise<Uint8Array | string> => {
         switch (kind) {
-          case 'pdf': return this.ed.exportPdf();
+          case 'pdf': {
+            const pdf = await this.pdfTask('pdf', (o) => this.ed.exportPdf(o));
+            if (!pdf) throw CANCELLED;
+            return pdf;
+          }
           case 'html': return this.ed.exportHtml(n, slim ? { images: 'omit' } : {});
           case 'md': return this.ed.exportMarkdown(n, slim ? { images: 'omit' } : {});
           case 'odt': return this.ed.exportOdt();
@@ -422,12 +443,20 @@ export class WriteApp {
       };
       try {
         if (!(await host.exportFile(kind, `${n}${suf}.${kind}`, data))) return;
-      } catch { this.ui?.flash(`⚠ ${this.ui.L.readFailed}`); return; }
+      } catch (e) {
+        if (e !== CANCELLED) this.ui?.flash(`⚠ ${this.ui.L.readFailed}`);
+        return;
+      }
       this.ui?.flash(this.ui.L.exported(kind.toUpperCase()));
       return;
     }
     switch (kind) {
-      case 'pdf': download(await this.ed.exportPdf() as BlobPart, `${n}.pdf`, 'application/pdf'); break;
+      case 'pdf': {
+        const pdf = await this.pdfTask('pdf', (o) => this.ed.exportPdf(o));
+        if (!pdf) return;
+        download(pdf as BlobPart, `${n}.pdf`, 'application/pdf');
+        break;
+      }
       case 'html': download(await this.ed.exportHtml(n, slim ? { images: 'omit' } : {}), `${n}${suf}.html`, 'text/html;charset=utf-8'); break;
       case 'md': download(await this.ed.exportMarkdown(n, slim ? { images: 'omit' } : {}), `${n}${suf}.md`, 'text/markdown;charset=utf-8'); break;
       case 'odt': download(this.ed.exportOdt() as BlobPart, `${n}.odt`, MIME.odt); break;

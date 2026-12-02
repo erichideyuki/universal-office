@@ -113,6 +113,8 @@ export class SheetEditBook {
 
   state(): SheetEditState { return this.#e.state() as SheetEditState; }
   save(): Uint8Array { return this.#e.save(); }
+  /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file */
+  replacedTextParts(): string[] { return this.#e.replacedTextParts(); }
   setAccent(css: string): void { this.#e.setAccent(css); }
   /** The drawings and charts with the frozen TS rules (`true`; the parity harnesses) or the Office-measured ones (default). */
   setTsRules(on: boolean): void { this.#e.setTsRules(on); }

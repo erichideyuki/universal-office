@@ -219,6 +219,62 @@ fn the_pdf_of_the_exports_equals_the_pipeline_and_chunks_do_not_matter() {
     }
 }
 
+/// Gate W5: the PDF page by page (`uo_layout_pdf_begin` / `uo_pdf_job_step` / `uo_pdf_job_finish`) writes the bytes of
+/// `uo_layout_pdf`; a step counts the pages done; another layout, a finish with pages left and null handles are refused; a
+/// job dropped half-way leaves the layout usable.
+#[test]
+fn the_pdf_page_by_page_equals_the_one_call() {
+    let env = env_with_fonts();
+    let doc = open(&fixture("f8__7__1"));
+    let l = layout(doc, env, 0, 0);
+    let other = layout(doc, env, 0, 0);
+    let (n, whole) = pdf(l, PDF_COMPRESS, 0);
+    let chunks = Rc::new(RefCell::new(Vec::<Vec<u8>>::new()));
+    let c2 = Rc::clone(&chunks);
+    host::set_pdf_sink(Some(Box::new(move |b: &[u8]| {
+        c2.borrow_mut().push(b.to_vec());
+        true
+    })));
+    // SAFETY: live handles; every job is finished or freed once.
+    unsafe {
+        let job = uo_layout_pdf_begin(l, PDF_COMPRESS, 1024);
+        assert!(!job.is_null());
+        let pages = uo_pdf_job_pages(job);
+        assert!(pages > 1, "a document of several pages");
+        assert_eq!(uo_pdf_job_step(job, other), -code::ARGUMENT, "another layout");
+        // the refused step did not spend the job
+        let mut done = Vec::new();
+        for _ in 0..pages {
+            done.push(uo_pdf_job_step(job, l));
+        }
+        assert_eq!(done, (1..=i32::try_from(pages).unwrap()).collect::<Vec<_>>());
+        assert_eq!(uo_pdf_job_step(job, l), i32::try_from(pages).unwrap(), "a step past the end paints nothing");
+        let m = uo_pdf_job_finish(job, l);
+        assert!((m - n).abs() < 0.5);
+        assert_eq!(chunks.borrow().concat(), whole.concat());
+        // a finish with pages left fails (and frees the job); a dropped job leaves the layout as it was
+        let job = uo_layout_pdf_begin(l, PDF_COMPRESS, 0);
+        assert_eq!(uo_pdf_job_step(job, l), 1);
+        assert_eq!(uo_pdf_job_finish(job, l), -f64::from(code::INTERNAL), "pages left");
+        let job = uo_layout_pdf_begin(l, PDF_COMPRESS, 0);
+        assert_eq!(uo_pdf_job_step(job, l), 1);
+        uo_pdf_job_free(job);
+        assert!(uo_layout_pdf_begin(std::ptr::null(), 0, 0).is_null());
+        assert_eq!(uo_pdf_job_step(std::ptr::null_mut(), l), -code::ARGUMENT);
+        assert_eq!(uo_pdf_job_finish(std::ptr::null_mut(), l), -f64::from(code::ARGUMENT));
+        assert_eq!(uo_pdf_job_pages(std::ptr::null()), 0);
+        uo_pdf_job_free(std::ptr::null_mut());
+        host::set_pdf_sink(None);
+        let (_, again) = pdf(l, PDF_COMPRESS, 0);
+        assert_eq!(again.concat(), whole.concat());
+        uo_last_error_clear();
+        uo_layout_free(other);
+        uo_layout_free(l);
+        uo_write_document_free(doc);
+        uo_write_env_free(env);
+    }
+}
+
 #[test]
 fn refusals_set_the_last_error() {
     // SAFETY: null handles and consumed buffers are part of the contract.
@@ -464,6 +520,39 @@ fn the_editor_fallback_decodes_the_truncated_png_as_the_ts() {
         assert_eq!(take(uo_layout_image_rgba(l, 9999)).0, 6);
         assert_eq!(take(uo_layout_image_rgba(std::ptr::null(), 0)).0, 11);
         uo_layout_free(l);
+        uo_write_document_free(doc);
+        uo_write_env_free(env);
+    }
+}
+
+/// Gate W5 follow-up: `uo_write_document_revision_view` takes an editor's view for the next layouts (refused when malformed,
+/// cleared by an empty buffer); a view that hides every author lays out without the marks of the shown ones.
+#[test]
+fn the_revision_view_of_the_document() {
+    let env = env_with_fonts();
+    let docx = std::fs::read(repo().join("core/tests/fixtures/word-layout-oracle/revisions/mk-text.docx")).unwrap();
+    let doc = open(&docx);
+    let set = |text: &str| {
+        let (p, l) = put(text.as_bytes());
+        // SAFETY: a live document, a consumed buffer.
+        unsafe { uo_write_document_revision_view(doc, p, l) }
+    };
+    assert_eq!(set("bogus\n1\n1\n*\n"), code::ARGUMENT);
+    assert_eq!(set("all\n2\n1\n*\n"), code::ARGUMENT);
+    assert_eq!(set("all\n1\n1\n*\nAna\u{1f}Bruno"), code::OK);
+    let l1 = layout(doc, env, 0, 0);
+    let (_, shown) = pdf(l1, PDF_COMPRESS, 0);
+    assert_eq!(set("all\n1\n1\n\n"), code::OK); // no author shown
+    let l2 = layout(doc, env, 0, 0);
+    let (_, hidden) = pdf(l2, PDF_COMPRESS, 0);
+    assert_ne!(shown.concat(), hidden.concat());
+    assert_eq!(set(""), code::OK); // cleared: the flags' mode again
+    // SAFETY: null handles are refused; the live handles are released once.
+    unsafe {
+        assert_eq!(uo_write_document_revision_view(std::ptr::null_mut(), std::ptr::null_mut(), 0), code::ARGUMENT);
+        uo_last_error_clear();
+        uo_layout_free(l1);
+        uo_layout_free(l2);
         uo_write_document_free(doc);
         uo_write_env_free(env);
     }

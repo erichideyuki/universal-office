@@ -167,6 +167,70 @@ describe('PDF output', () => {
   });
 });
 
+describe('cancellable PDF (gate W5: signal and monitor)', () => {
+  const pagesOf = (b: Uint8Array): number => (new TextDecoder('latin1').decode(b).match(/\/Type\s*\/Page(?![A-Za-z])/g) ?? []).length;
+  const progress = (events: { loaded: number; total: number }[]) => (m: EventTarget): void => {
+    m.addEventListener('progress', (e) => { const p = e as ProgressEvent; expect(p.lengthComputable).toBe(true); events.push({ loaded: p.loaded, total: p.total }); });
+  };
+
+  it('an aborted signal rejects at once with its reason, before any work (and never calls the monitor)', async () => {
+    const ac = new AbortController();
+    const reason = new Error('stop');
+    ac.abort(reason);
+    let called = false;
+    for (const run of [
+      () => docxToPdf(fixture('synthetic.docx'), { signal: ac.signal, monitor: () => { called = true; } }),
+      () => xlsxToPdf(fixture('showcase.xlsx'), { signal: ac.signal, monitor: () => { called = true; } }),
+      () => pptxToPdf(fixture('reference.pptx'), { signal: ac.signal, monitor: () => { called = true; } }),
+    ]) await expect(run()).rejects.toBe(reason);
+    expect(called).toBe(false);
+  });
+
+  it('docx: the monitor is called synchronously; progress 0..pages, monotonic, total constant; the bytes are the plain PDF', async () => {
+    const plain = await docxToPdf(fixture('synthetic.docx'), { now: 0, tzOffsetMin: 0 });
+    const events: { loaded: number; total: number }[] = [];
+    let sync = false;
+    const p = docxToPdf(fixture('synthetic.docx'), { now: 0, tzOffsetMin: 0, monitor: (m) => { sync = true; progress(events)(m); } });
+    expect(sync).toBe(true);
+    const pdf = await p;
+    expect(Buffer.from(pdf).equals(Buffer.from(plain))).toBe(true);
+    const n = pagesOf(pdf);
+    expect(n).toBeGreaterThan(0);
+    expect(events.map((e) => e.loaded)).toEqual(Array.from({ length: n + 1 }, (_, i) => i));
+    expect(events.every((e) => e.total === n)).toBe(true);
+  }, 30_000);
+
+  it('docx: an abort between two pages rejects with the reason; the next PDF works', async () => {
+    const ac = new AbortController();
+    const reason = { why: 'user' };
+    const events: number[] = [];
+    const run = docxToPdf(fixture('synthetic.docx'), {
+      signal: ac.signal,
+      monitor: (m) => m.addEventListener('progress', (e) => { events.push((e as ProgressEvent).loaded); if ((e as ProgressEvent).loaded === 1) ac.abort(reason); }),
+    });
+    await expect(run).rejects.toBe(reason);
+    const n = events.length;
+    expect(events[n - 1]).toBe(1);
+    expect(isPdf(await docxToPdf(fixture('synthetic.docx')))).toBe(true);
+  }, 30_000);
+
+  it('docx: AbortSignal.timeout rejects with a TimeoutError', async () => {
+    await expect(docxToPdf(fixture('synthetic.docx'), { signal: AbortSignal.timeout(1) })).rejects.toMatchObject({ name: 'TimeoutError' });
+  }, 30_000);
+
+  it('xlsx and pptx: one progress event at the end (loaded = total = pages)', async () => {
+    for (const run of [
+      (monitor: (m: EventTarget) => void) => xlsxToPdf(fixture('showcase.xlsx'), { monitor }),
+      (monitor: (m: EventTarget) => void) => pptxToPdf(fixture('reference.pptx'), { monitor }),
+    ]) {
+      const events: { loaded: number; total: number }[] = [];
+      const pdf = await run(progress(events));
+      expect(events).toEqual([{ loaded: pagesOf(pdf), total: pagesOf(pdf) }]);
+      expect(events[0]!.total).toBeGreaterThan(0);
+    }
+  }, 30_000);
+});
+
 describe('PDF input (pdfjs-dist)', () => {
   it('extracts headings and body text', async () => {
     const pdf = simplePdf();

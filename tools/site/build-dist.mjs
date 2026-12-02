@@ -60,6 +60,13 @@ for (const [name, { digest, bundle }] of wanted) {
 }
 if (engineErrors.length) throw new Error(`build-dist: engine modules:\n  ${engineErrors.join('\n  ')}`);
 
+// the PDF worker (gate W5) is loaded next to the bundle (`new URL('uo-pdf-worker.js', import.meta.url)`): a bundle that names
+// it needs the versioned file, or the PDF silently falls back to the main thread on the published site
+const WORKER = 'site/assets/uo-pdf-worker.js';
+const tracked = new Set(copies.map(([from]) => path.relative(ROOT, from).replaceAll('\\', '/')));
+const needWorker = [...tracked].filter((f) => /^site\/assets\/[^/]+\.js$/.test(f) && f !== WORKER && readFileSync(path.join(ROOT, f), 'utf8').includes('uo-pdf-worker.js'));
+if (needWorker.length && !tracked.has(WORKER)) throw new Error(`build-dist: ${needWorker.join(', ')} load(s) ${WORKER}, which is not versioned (git add it; written by the build:site-live scripts)`);
+
 let bytes = 0;
 for (const [from, to] of copies) {
   mkdirSync(path.dirname(to), { recursive: true });

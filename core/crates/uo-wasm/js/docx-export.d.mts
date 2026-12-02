@@ -38,6 +38,17 @@ export declare class DocxExportDocument {
   addHyphenation(text: string): void;
   missing(): string[];
   export(format: string, o?: DocxExportRun): Uint8Array;
+  /** gate W5: the PDF of export('pdf', o) page by page (the layout runs here) */
+  pdfSteps(o?: DocxExportRun): DocxExportPdfSteps;
+  free(): void;
+}
+
+/** Gate W5: a PDF of the export module written page by page. */
+export interface DocxExportPdfSteps {
+  readonly pages: number;
+  readonly done: number;
+  step(): number;
+  finish(): Uint8Array;
   free(): void;
 }
 

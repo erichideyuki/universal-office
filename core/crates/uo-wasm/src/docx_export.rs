@@ -186,6 +186,64 @@ pub unsafe extern "C" fn uo_docx_export_run(
     }
 }
 
+/// Gate W5: the PDF of `uo_docx_export_run` page by page, so the host can stop between two pages and report progress. Begins
+/// the PDF (`flags`: the run flags; the layout runs here): a `UoBuf` with status 0 and the page count as a `u32` (LE), or an error
+/// status and the message. Then `uo_docx_export_pdf_step` per page and `uo_docx_export_pdf_finish`; `uo_docx_export_pdf_cancel`
+/// drops it. The bytes are those of the run.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_docx_export_pdf_begin(h: *mut UoDocxExport, flags: u32, now_ms: f64, tz_offset_min: i32) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(h) = (unsafe { h.as_mut() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    match h.pdf_begin(flags, now_ms, tz_offset_min) {
+        Ok(n) => buf(OK, u32::try_from(n).unwrap_or(u32::MAX).to_le_bytes().to_vec()),
+        Err((status, msg)) => buf(status, msg.into_bytes()),
+    }
+}
+
+/// Paints the next page of the PDF in progress: a `UoBuf` with status 0 and the pages done as a `u32` (LE), or an error status
+/// and the message (the PDF is dropped then).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_docx_export_pdf_step(h: *mut UoDocxExport) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(h) = (unsafe { h.as_mut() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    match h.pdf_step() {
+        Ok(n) => buf(OK, u32::try_from(n).unwrap_or(u32::MAX).to_le_bytes().to_vec()),
+        Err((status, msg)) => buf(status, msg.into_bytes()),
+    }
+}
+
+/// Writes the rest of the PDF in progress: a `UoBuf` with status 0 and the file, or an error status and the message.
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_docx_export_pdf_finish(h: *mut UoDocxExport) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(h) = (unsafe { h.as_mut() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    match h.pdf_finish() {
+        Ok(bytes) => buf(OK, bytes),
+        Err((status, msg)) => buf(status, msg.into_bytes()),
+    }
+}
+
+/// Drops the PDF in progress (an abort).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_docx_export_pdf_cancel(h: *mut UoDocxExport) {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    if let Some(h) = unsafe { h.as_mut() } {
+        h.pdf_cancel();
+    }
+}
+
 /// Live bytes of the module's allocator (the M4 test of `tests/docx_export.test.mjs`; the `count` feature).
 #[cfg(feature = "count")]
 #[unsafe(no_mangle)]

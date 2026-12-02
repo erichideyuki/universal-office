@@ -17,6 +17,8 @@ declare module '@universal-office/write-engine' {
   export interface HostFaceInput { variant?: Variant; bytes: Uint8Array; ttcIndex?: number }
 
   export interface LayoutOptions {
+    /** gate W5: an editor session's revision view for this layout (the PDF worker of an edited document): the mode, the "Show Markup" filters and the author order its tracked-change colours come from */
+    revisionView?: { mode: 'final' | 'simple' | 'all' | 'original'; insDel?: boolean; formatting?: boolean; authors?: string[] | null; order?: string[] };
     now?: Date | number;
     tzOffsetMin?: number;
     hyphenation?: 'on' | 'off' | 'force';
@@ -207,6 +209,8 @@ declare module '@universal-office/write-engine' {
     customInlines(type?: string): CustomInlineValue[];
     /** wave B (W2): the body block a bookmark starts in (`full.bookmarks.get(name)`), or null */
     bookmarkBlock(name: string): number | null;
+    /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file */
+    replacedTextParts(): string[];
     free(): void;
   }
 
@@ -231,6 +235,50 @@ declare module '@universal-office/write-engine' {
     pin(): void;
     /** gate W3: nothing open and no pin: the instance is dropped (its memory returned), the next load makes a fresh one; true if released */
     releaseIfIdle(): boolean;
+    /** gate W5: the PDF in a Web Worker (or on this thread page by page), cancellable, with progress; rejects with `signal.reason` */
+    pdf(src: PdfSource, o?: PdfProgressOptions): Promise<Uint8Array>;
+  }
+
+  /** Gate W5: the options every PDF entry point adds. */
+  export interface PdfProgressOptions {
+    signal?: AbortSignal | null;
+    monitor?: ((monitor: EventTarget) => void) | null;
+  }
+
+  /** Gate W5: what `ViewerModule.pdf` writes. */
+  export interface PdfSource {
+    /** the .docx bytes, or what makes them (called after the entry checks) */
+    docx: Uint8Array | (() => Uint8Array | Promise<Uint8Array>);
+    env: ViewerEnv;
+    layout?: LayoutOptions;
+    pdf?: { compress?: boolean; untrusted?: boolean };
+    /** the calling thread's layout when one exists already (not freed by the PDF) */
+    laidOut?: () => DecodedLayout | null;
+    /** false: no worker (the PDF is written from `laidOut` on this thread) */
+    worker?: boolean;
+  }
+
+  /** Gate W5: a PDF written page by page on the calling thread. */
+  export interface PdfSteps {
+    readonly pages: number;
+    readonly done: number;
+    step(): number;
+    finish(): { chunks: Uint8Array[]; length: number } | Uint8Array;
+    free(): void;
+  }
+
+  /** Gate W5: the worker's source (`false`: every PDF on the calling thread; null: the default `uo-pdf-worker.js` next to the engine). */
+  export function setPdfWorker(src: string | URL | false | null): void;
+  /** Gate W5: the reason of an aborted signal (an `AbortError` when the engine has none) */
+  export function abortReason(signal: AbortSignal): unknown;
+  /** Gate W5: calls `monitor(target)` now and answers the reporter of its `progress` events */
+  export function createMonitor(monitor?: ((m: EventTarget) => void) | null): (loaded: number, total: number) => void;
+  /** Gate W5: runs page-by-page steps (or a worker request) with the abort and progress of `o` */
+  export function runPdf(o: PdfProgressOptions | undefined, prepare: () => PdfPlan | Promise<PdfPlan>, worker?: string | URL | false | null): Promise<Uint8Array>;
+  export interface PdfPlan {
+    request: null;
+    main(): PdfSteps;
+    release?(): void;
   }
 
   export function loadViewerModule(src?: LoadWriteOptions): Promise<ViewerModule>;

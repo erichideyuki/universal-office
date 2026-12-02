@@ -192,8 +192,11 @@ sheet.setActiveCellText('=SUM(B3:B9)');</code></pre>
   closeWindow: () =&gt; bridge.close(),
   setTitleTheme: (dark, barColor) =&gt; bridge.setTitleTheme(dark, barColor),  // window buttons
   setTitle: (title) =&gt; { document.title = title; },
+  openLink: (url) =&gt; bridge.openLink(url),  // a hyperlink to file:, a path or a registered protocol
   windowControlsOverlay: true, // frameless window: reserve the OS window buttons, drag by the title row
 };</code></pre>
+
+<p><code>openLink(url)</code> receives, after a <code>us-link-click</code> nobody cancelled, the hyperlinks the sheet does not open by itself (a scheme other than <code>http</code>, <code>https</code>, <code>mailto</code>; a file path). Without it they do not open. The desktop app shows Word's hyperlink security notice first.</p>
 
 <p><code>openWorkbook(sheet, bytes, name, { path })</code> (exported) opens a workbook the way File › Open does: title, file name and, with <code>path</code>, where Save writes. When the page saves and opens files itself, handle the cancelable <code>us-save-request</code> (<code>detail: { saveAs, format }</code>) and <code>us-open-request</code> events and call <code>preventDefault()</code>: the bars then do nothing for those actions. <code>sheet.setNotice(element, { tone })</code> shows a notice band between the title row and the tools (<code>tone</code>: <code>info</code> · <code>warning</code> · <code>error</code>; <code>null</code> removes it).</p>
 
@@ -218,6 +221,7 @@ sheet.setActiveCellText('=SUM(B3:B9)');</code></pre>
 <tr><td><code>loadXlsx(bytes: Uint8Array): Promise&lt;void&gt;</code></td><td>Opens .xlsx or .xls on the workbook's active sheet; resolves when it is open, rejects on an invalid file. Workbooks whose saved values are out of date are recalculated on open, as Excel does in automatic mode.</td></tr>
 <tr><td><code>newWorkbook(): Promise&lt;void&gt;</code></td><td>A blank workbook (one sheet, <code>Sheet1</code>/<code>Planilha1</code>, Aptos Narrow 11).</td></tr>
 <tr><td><code>saveXlsx(): Uint8Array</code></td><td>Commits any edit in progress and returns the .xlsx. Parts that were not edited are kept as they were.</td></tr>
+<tr><td><code>exportAs(kind, xlsx, { fonts, signal, monitor }): Promise&lt;Uint8Array | string&gt;</code></td><td>Exports .xlsx bytes (usually <code>saveXlsx()</code>) as <code>'pdf'</code> (paginated as Excel prints; <code>fonts(fallback)</code> gives the TrueType faces), <code>'ods'</code>, <code>'csv'</code>, <code>'tsv'</code>, <code>'html'</code>, <code>'md'</code> or <code>'xml'</code> (text formats as a string). <code>signal</code> (an <code>AbortSignal</code>) rejects with <code>signal.reason</code>, at once when it is already aborted or when it fires (the engine writes the file in one call, which finishes in the background; its result is dropped); <code>monitor(m)</code> is called once, synchronously, and <code>m</code> dispatches one <code>progress</code> event at the end (<code>loaded</code> = <code>total</code> = the pages of the PDF).</td></tr>
 <tr><td><code>UniversalSheetElement.configureEngine({ wasm, xlsWasm, exportWasm })</code></td><td>Where the WebAssembly modules come from (see <a href="#webassembly-is-required">WebAssembly is required</a>).</td></tr>
 <tr><td><code>isDirty()</code> · <code>setDirty(v)</code></td><td>Changed since loading (or since <code>setDirty(false)</code>, which the bars call after saving).</td></tr>
 <tr><td><code>getSheetNames()</code> · <code>selectSheet(i)</code> · <code>activeSheet</code></td><td>Sheets (tabs).</td></tr>
@@ -266,6 +270,7 @@ bar.addEventListener('keydown', (e) =&gt; {
 <tr><td><code>us-edit</code></td><td><code>{ ref, text }</code></td><td>A cell was written.</td></tr>
 <tr><td><code>us-change</code></td><td><code>{ kind }</code></td><td>The workbook changed (edit, format, resize, merge, view, undo…) — once per task.</td></tr>
 <tr><td><code>us-load</code></td><td><code>{ reload }</code></td><td>A workbook is being loaded (<code>loadXlsx</code>, <code>newWorkbook</code>).</td></tr>
+<tr><td><code>us-text-recovered</code></td><td><code>{ parts }</code></td><td>Just before <code>us-ready</code>: the workbook had damaged text (an XML part that is not valid UTF-8), read with U+FFFD for the bytes that could not be decoded (Word and System.Xml refuse such a file). The notice band shows the recovery notice unless the host has its own notice there; <code>sheet.recovered</code> / <code>sheet.recoveredParts</code> say the same.</td></tr>
 <tr><td><code>us-ready</code></td><td>—</td><td>The loaded workbook is open in the engine (<code>ready</code> resolved).</td></tr>
 <tr><td><code>us-error</code></td><td><code>{ code, message }</code></td><td>Something failed: <code>no-webassembly</code>, <code>open</code> (the workbook could not be opened), <code>engine</code> (the engine stopped; open the workbook again), <code>command</code> (one operation failed and changed nothing).</td></tr>
 <tr><td><code>us-link-click</code></td><td><code>{ ref, address, location }</code></td><td>Cancelable: a hyperlink was clicked. Not cancelled, an <code>http:</code>, <code>https:</code> or <code>mailto:</code> address opens in a new window and an internal location selects its sheet and cell; other schemes open only if the page handles the event.</td></tr>

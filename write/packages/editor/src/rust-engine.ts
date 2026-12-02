@@ -1,6 +1,6 @@
 import { FontResolver, type FontVariant } from '@universal-office/fonts';
 import { uiLang } from '@universal-office/ui';
-import { isCompoundFile, loadViewerModule, type BandSnap, type DocSource, type DecodedLayout, type EngineLayout, type LoadWriteOptions, type ViewerEnv, type ViewerModule } from '@universal-office/write-engine';
+import { isCompoundFile, loadViewerModule, runPdf, type BandSnap, type DocSource, type DecodedLayout, type EngineLayout, type LoadWriteOptions, type ViewerEnv, type ViewerModule } from '@universal-office/write-engine';
 import { bindSession, encodePaste, type Caret, type ExecOutcome, type RelayoutReport, type SessionBinding, type SessionCommand, type SessionEvent, type ShellEngine, type WriteSession } from '@universal-office/write-session';
 import { RustSession, docxOf, type EngineDocument } from '../../viewer/src/rust-engine.js';
 import { objectsAfterCanvases, objectsHandlers, objectsJobs, objectsPasteImage, objectsPointerFirst } from './rust-engine-objects.js'; // wave 5 (O): hooks
@@ -9,6 +9,8 @@ import { storiesHandlers } from './rust-engine-stories.js';
 import { formatHandlers } from './rust-engine-format.js'; // wave 7 (A1)
 import { completionHandlers } from './rust-engine-completion.js'; // wave 7 (A2)
 import { fragmentOf } from './paste-html.js';
+import type { PdfExportOptions } from './write-types.js';
+import { sessionRevisionView } from './pdf-revisions.js';
 
 /**
  * O motor do <universal-write>: o editor como CASCA TS sobre a sessão wasm (registros core/docs/modules/uo-bindings.md
@@ -1278,25 +1280,47 @@ export class RustEditor {
     return out.bytes;
   }
 
-  async exportPdf(): Promise<Uint8Array> {
-    if (!this.session) throw new Error('document not loaded');
-    await this.idle();
-    // sem edições: os bytes ORIGINAIS (a regra do TS, D12)
-    const edits = this.session.query({ t: 'editsSinceLoad' }).v;
-    const env = this.rs.env;
-    if (edits === 0 && this.loaded && env && !env.freed) {
-      const doc = this.mod.open(this.loaded);
-      try {
-        const dl = doc.layout(env, { hyphenationLanguages: LANGS, view: 'print' });
-        try { return dl.pdf(); } finally { dl.free(); }
-      } finally { doc.free(); }
-    }
-    if (!this.dl) throw new Error('no layout');
-    return this.dl.pdf();
+  /**
+   * Gate W5: the PDF of the document as it is now (the TS rule: serialized, laid out, painted; without edits the ORIGINAL bytes,
+   * D12), written in a Web Worker (`ViewerModule.pdf`; without one, on this thread page by page), cancellable through
+   * `o.signal` and with `progress` events through `o.monitor`.
+   */
+  exportPdf(o?: PdfExportOptions): Promise<Uint8Array> {
+    const session = this.session;
+    if (!session) return Promise.reject(o?.signal?.aborted ? o.signal.reason : new Error('document not loaded'));
+    const docx = async (): Promise<Uint8Array> => {
+      await this.idle();
+      if (this.session !== session) throw new Error('document replaced while the PDF was being prepared');
+      const edits = session.query({ t: 'editsSinceLoad' }).v;
+      return edits === 0 && this.loaded ? this.loaded : session.save();
+    };
+    return this.rs.pdf(o, { docx, now: this.clock, revisionView: sessionRevisionView(session) });
   }
 
-  async save(format = 'auto'): Promise<Uint8Array | string> {
-    if (format === 'pdf') return this.exportPdf();
+  /**
+   * Gate W5: the print images of every page, painted page by page on this thread with the abort and progress of `o` (the
+   * images of `printPages()`; the element's `print(o)` hands them to the host or a print window).
+   */
+  printPagesSteps(o: PdfExportOptions | undefined, prepare: () => Promise<{ pages: number; paint: (i: number) => string; release: () => void }>): Promise<string[]> {
+    const out: string[] = [];
+    return runPdf(o, async () => {
+      const p = await prepare();
+      return {
+        request: null,
+        main: () => ({
+          pages: p.pages,
+          get done() { return out.length; },
+          step: () => { out.push(p.paint(out.length)); return out.length; },
+          finish: () => new Uint8Array(0),
+          free: () => {},
+        }),
+        release: p.release,
+      };
+    }).then(() => out);
+  }
+
+  async save(format = 'auto', o?: PdfExportOptions): Promise<Uint8Array | string> {
+    if (format === 'pdf') return this.exportPdf(o);
     if (format === 'auto' || format === 'docx') return this.saveDocxWithFonts();
     throw new Error(`engine="rust": saving as ${format} is not routed in this wave`);
   }

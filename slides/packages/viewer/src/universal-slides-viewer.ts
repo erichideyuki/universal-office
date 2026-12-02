@@ -2,7 +2,7 @@ import { FontResolver, variantOf } from '@universal-office/fonts';
 import { MediaPlayer, type MediaFrame } from './media-player.js';
 import { ViewerControls, CONTROL_ITEMS, type ControlsHost } from './controls.js';
 import { SlideA11y, type A11yShape } from './a11y.js';
-import { onBrowserLangChange, pickLabels, uiLang } from '@universal-office/ui';
+import { onBrowserLangChange, pickLabels, reportRecovery, uiLang } from '@universal-office/ui';
 import type { RustSlides, RustSlidesHost, SlideLinkArea } from './rust-engine.js';
 import type {
   LoadSlidesOptions, SlidesShowHandle, SlidesTimelineHandle, SlidesDocument, ShowFrame, ShowAction, LinkBoxWire, LinkTargetWire, SlideAssets, PaintImage,
@@ -940,8 +940,24 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     this.paint();
     this.controls?.renderThumbs();
     this.a11y?.setName(this.fileName());
+    // gate SEC2 round 2: damaged text (invalid UTF-8) read with U+FFFD — the deck opens (the replacement cannot change the
+    // structure or the links) and says so: `us-text-recovered` before `us-loaded`, and the editor's notice band
+    if (!quiet) {
+      try { this.recoveredParts = this.rustDoc()?.replacedTextParts() ?? []; } catch { this.recoveredParts = []; }
+      reportRecovery(this, this.recoveredParts, 'us-text-recovered');
+    }
     if (!quiet) this.dispatchEvent(new CustomEvent('us-loaded', { detail: { count: this.slideCount() } }));
   }
+
+  /**
+   * The parts of the open presentation whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file. Word and
+   * System.Xml refuse such a file; the component opens it and dispatches `us-text-recovered` (`detail: { parts }`); the
+   * editor (`<universal-slides>`) also shows the recovery notice in its notice band.
+   */
+  recoveredParts: readonly string[] = [];
+
+  /** The open presentation had damaged text that was recovered ({@link recoveredParts}). */
+  get recovered(): boolean { return this.recoveredParts.length > 0; }
 
   /** The families the deck names. */
   private deckFamilies(): string[] {
@@ -1466,6 +1482,12 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     else if (e.key === 'End') { this.selectSlide(this.slideCount() - 1); e.preventDefault(); }
   };
 
+  /**
+   * A hyperlink the viewer does not open by itself (a scheme other than http/https/mailto, a file path): nothing here; the
+   * editor hands it to its host's `openLink` (the desktop app shows Word's hyperlink security notice first).
+   */
+  protected openOtherLink(_url: string): void { /* the viewer has no host */ }
+
   /** A hyperlink at the position: opens the address, or jumps to the slide / the position of the show. */
   protected onClick = (e: MouseEvent): void => {
     if (this.isEditing()) return;
@@ -1475,6 +1497,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
         // only http, https and mailto open (the rule of the Write viewer); `link-schemes="any"` = any address of the file
         if (this.getAttribute('link-schemes') === 'any') window.open(hit.url, '_blank', 'noopener,noreferrer');
         else if (SAFE_LINK.test(hit.url.trim())) window.open(hit.url.trim(), '_blank', 'noopener,noreferrer');
+        else this.openOtherLink(hit.url.trim());
       } else this.followJump(hit);
       e.preventDefault();
       return;

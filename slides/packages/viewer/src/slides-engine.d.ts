@@ -132,6 +132,8 @@ declare module '@universal-office/slides-engine' {
     /** the viewer leaves out the hidden slides (every slide hidden = all shown); default: kept (the editor) */
     setSkipHidden(on: boolean): void;
     notes(i: number): string;
+    /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file */
+    replacedTextParts(): string[];
     part(name: string): Uint8Array | null;
     fontsChanged(): void;
     imageReady(part: string, img: PaintImage): void;

@@ -30,6 +30,11 @@ wb.SetCellText(0, "B2", "=SUM(B3:B10)");
 byte[] saved = wb.Save();
 ```
 
+A workbook whose XML is not valid UTF-8 is refused (`InvalidDataException`), as Word, System.Xml and the Open XML SDK refuse
+such a file; `XlsxOpenOptions.ReplaceInvalidUtf8 = true` opens it with U+FFFD for the bytes that could not be read
+(`XlsxWorkbook.ReplacedTextParts` names the parts), and `XlsxWorkbook.TryOpen(bytes, options, out var wb)` answers `false`
+instead of throwing for an unreadable file (limits and cancellation still throw).
+
 ## Export
 
 ```csharp

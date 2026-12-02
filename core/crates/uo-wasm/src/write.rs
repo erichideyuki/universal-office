@@ -291,6 +291,63 @@ pub unsafe extern "C" fn uo_write_env_register_hyphenation(env: *mut UoWriteEnv,
 /// An opened document.
 pub struct UoWriteDocument {
     opened: Opened,
+    /// gate W5: the revision view of the next layouts (`uo_write_document_revision_view`; the editor's, for its PDF worker), in
+    /// place of the mode of the layout flags
+    revisions: Option<RevisionView>,
+}
+
+/// Gate W5: the revision view the next layouts of `doc` use (an editor session's: markup mode, "Show Markup" filters and the
+/// author order its tracked-change colours come from), so a PDF laid out from the saved bytes (the PDF worker) has the screen's
+/// marks and colours. The buffer (consumed) is UTF-8 lines: the mode (`final`, `simple`, `all`, `original`), `insDel` (`0`/`1`),
+/// `formatting` (`0`/`1`), the authors shown (`*` = all; else the names joined by U+001F, empty = none) and the author order
+/// (the names joined by U+001F). An empty buffer clears it (the layout flags' mode again). Status 0, or 1 for a bad buffer.
+///
+/// # Safety
+/// `doc` must be null or a live handle; `(ptr, len)` a buffer of `uo_alloc_bytes(len)` (or null with 0).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_write_document_revision_view(doc: *mut UoWriteDocument, ptr: *mut u8, len: usize) -> i32 {
+    pipeline::clear_last();
+    // SAFETY: the caller guarantees the buffer; it is consumed here.
+    let text = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees `doc` is null or a live handle.
+    let Some(d) = (unsafe { doc.as_mut() }) else { return pipeline::fail(&JobError::Argument("document")) };
+    if text.is_empty() {
+        d.revisions = None;
+        return code::OK;
+    }
+    match utf8(&text).and_then(revision_view_of) {
+        Some(v) => {
+            d.revisions = Some(v);
+            code::OK
+        }
+        None => pipeline::fail(&JobError::Argument("revision view")),
+    }
+}
+
+/// The revision view of `uo_write_document_revision_view`'s text.
+fn revision_view_of(text: &str) -> Option<RevisionView> {
+    let mut l = text.split('\n');
+    let mode = match l.next()? {
+        "final" => RevisionMode::Final,
+        "simple" => RevisionMode::Simple,
+        "all" => RevisionMode::All,
+        "original" => RevisionMode::Original,
+        _ => return None,
+    };
+    let flag = |s: Option<&str>| match s {
+        Some("0") => Some(false),
+        Some("1") => Some(true),
+        _ => None,
+    };
+    let ins_del = flag(l.next())?;
+    let formatting = flag(l.next())?;
+    let names = |s: &str| -> Vec<Box<str>> { s.split('\u{1f}').filter(|n| !n.is_empty()).map(Box::from).collect() };
+    let authors = match l.next()? {
+        "*" => None,
+        s => Some(names(s)),
+    };
+    let order = names(l.next().unwrap_or(""));
+    Some(RevisionView { mode, ins_del: Some(ins_del), formatting: Some(formatting), authors, colors: None, order: Some(order) })
 }
 
 /// Opens docx bytes (consumed): the handle, or null with the last error set.
@@ -303,12 +360,24 @@ pub unsafe extern "C" fn uo_write_open(ptr: *mut u8, len: usize) -> *mut UoWrite
     // SAFETY: the caller guarantees the buffer; it is consumed here.
     let bytes = unsafe { take_bytes(ptr, len) };
     match pipeline::open(bytes, &ReadOptions::default()) {
-        Ok(opened) => Box::into_raw(Box::new(UoWriteDocument { opened })),
+        Ok(opened) => Box::into_raw(Box::new(UoWriteDocument { opened, revisions: None })),
         Err(e) => {
             pipeline::fail(&e);
             std::ptr::null_mut()
         }
     }
+}
+
+/// The parts whose damaged text (invalid UTF-8) was replaced by U+FFFD while the document was read: UTF-8 lines, empty for a
+/// sound file (gate SEC2 round 2: the viewer reports it, `udv-text-recovered`).
+///
+/// # Safety
+/// `doc` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_write_replaced_text(doc: *const UoWriteDocument) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `doc` is null or a live handle.
+    let Some(d) = (unsafe { doc.as_ref() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, d.opened.replaced_text.join("\n").into_bytes())
 }
 
 /// # Safety
@@ -828,6 +897,9 @@ pub unsafe extern "C" fn uo_write_layout(
     };
     if max_pages > 0 {
         o.limits.max_pages = max_pages;
+    }
+    if let Some(v) = &doc.revisions {
+        o.revisions = Some(v.clone()); // gate W5: the editor's view (uo_write_document_revision_view)
     }
     let p: Arc<dyn FontProvider> = match provider(&env.fonts, PolicyName::Viewer) {
         Ok(p) => Arc::from(p),
@@ -1424,6 +1496,128 @@ pub unsafe extern "C" fn uo_layout_pdf(l: *const UoLayout, flags: u32, chunk: us
         #[allow(clippy::cast_precision_loss, reason = "a file under the 256 MiB wasm32 output limit is exact in an f64")]
         Ok(_) => total as f64,
         Err(e) => -f64::from(pipeline::fail(&JobError::from(e))),
+    }
+}
+
+// ───────────────────────────── the PDF page by page (gate W5) ─────────────────────────────
+//
+// `uo_layout_pdf` in steps, so the host can stop between two pages and report progress: a synchronous wasm call
+// cannot see an `AbortSignal`, but the host's event loop runs between two steps. `uo_layout_pdf_begin(layout, flags,
+// chunk)` makes the job (null on a bad argument), `uo_pdf_job_step(job, layout)` paints the next page (answer: the
+// pages done, or `-code`), `uo_pdf_job_finish(job, layout)` writes the rest and frees the job (answer as
+// `uo_layout_pdf`), `uo_pdf_job_free` drops a job that is not finished. The chunks go to `uo_host.pdf_chunk` during
+// the steps and the finish, as in `uo_layout_pdf`; the bytes are the same. Every call takes the layout the job was
+// made from (checked: the same handle and generation), alive and unchanged.
+
+type HostChunks = Box<dyn FnMut(Vec<u8>) -> uo_pdf::Result<()>>;
+
+/// A PDF being written page by page (gate W5).
+pub struct UoPdfJob {
+    render: uo_pdf::PdfRender<ChunkedSink<HostChunks>>,
+    layout: *const UoLayout,
+    generation: u32,
+    total: std::rc::Rc<std::cell::Cell<u64>>,
+}
+
+impl UoPdfJob {
+    fn layout_of<'a>(&self, l: *const UoLayout) -> Result<&'a UoLayout, JobError> {
+        // SAFETY: forwarded from the caller (null or a live handle).
+        match unsafe { layout_ref(l) } {
+            Some(r) if std::ptr::eq(l, self.layout) && r.generation == self.generation => Ok(r),
+            _ => Err(JobError::Argument("layout (not the one of the PDF job)")),
+        }
+    }
+}
+
+/// A PDF job over layout `l` (`uo_layout_pdf`'s `flags` and `chunk`); null when `l` is null.
+///
+/// # Safety
+/// `l` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_layout_pdf_begin(l: *const UoLayout, flags: u32, chunk: usize) -> *mut UoPdfJob {
+    pipeline::clear_last();
+    // SAFETY: forwarded.
+    let Some(lr) = (unsafe { layout_ref(l) }) else {
+        pipeline::fail(&JobError::Argument("layout"));
+        return std::ptr::null_mut();
+    };
+    let trust = if flags & PDF_UNTRUSTED != 0 { Trust::Untrusted } else { Trust::Trusted };
+    let o = pipeline::pdf_options(flags & PDF_COMPRESS != 0, trust, None);
+    let size = if chunk == 0 { 1 << 20 } else { chunk };
+    let total = std::rc::Rc::new(std::cell::Cell::new(0u64));
+    let counted = std::rc::Rc::clone(&total);
+    let on_chunk: HostChunks = Box::new(move |c: Vec<u8>| {
+        counted.set(counted.get().saturating_add(u64::try_from(c.len()).unwrap_or(u64::MAX)));
+        if host::chunk(&c) { Ok(()) } else { Err(PdfError::Sink) }
+    });
+    let v = view_of(&lr.view);
+    let render = uo_pdf::PdfRender::new(v.pages(), Some(lr.navigation()), &o, ChunkedSink::new(size, on_chunk));
+    Box::into_raw(Box::new(UoPdfJob { render, layout: l, generation: lr.generation, total }))
+}
+
+/// The pages of the job's file (0 for a null job).
+///
+/// # Safety
+/// `job` must be null or a live job.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_pdf_job_pages(job: *const UoPdfJob) -> u32 {
+    // SAFETY: the caller guarantees `job` is null or live.
+    unsafe { job.as_ref() }.map_or(0, |j| u32::try_from(j.render.page_count()).unwrap_or(u32::MAX))
+}
+
+/// Paints the next page of the job: the pages done, or `-code` (the job is spent then; free it).
+///
+/// # Safety
+/// `job` must be null or a live job; `l` null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_pdf_job_step(job: *mut UoPdfJob, l: *const UoLayout) -> i32 {
+    pipeline::clear_last();
+    // SAFETY: the caller guarantees `job` is null or live.
+    let Some(j) = (unsafe { job.as_mut() }) else { return -pipeline::fail(&JobError::Argument("PDF job")) };
+    let lr = match j.layout_of(l) {
+        Ok(r) => r,
+        Err(e) => return -pipeline::fail(&e),
+    };
+    let v = view_of(&lr.view);
+    match j.render.render_next(v.pages(), v.resources(), Some(lr.navigation())) {
+        Ok(()) => i32::try_from(j.render.pages_done()).unwrap_or(i32::MAX),
+        Err(e) => -pipeline::fail(&JobError::from(e)),
+    }
+}
+
+/// Writes the rest of the file (every page must be done) and frees the job: the bytes written, or `-code`.
+///
+/// # Safety
+/// `job` must be null or a live job, released by this call; `l` null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_pdf_job_finish(job: *mut UoPdfJob, l: *const UoLayout) -> f64 {
+    pipeline::clear_last();
+    if job.is_null() {
+        return -f64::from(pipeline::fail(&JobError::Argument("PDF job")));
+    }
+    // SAFETY: the caller guarantees `job` came from uo_layout_pdf_begin and is released once (here).
+    let j = unsafe { Box::from_raw(job) };
+    let lr = match j.layout_of(l) {
+        Ok(r) => r,
+        Err(e) => return -f64::from(pipeline::fail(&e)),
+    };
+    let UoPdfJob { render, total, .. } = *j;
+    match render.finish(Some(lr.navigation())).and_then(ChunkedSink::finish) {
+        #[allow(clippy::cast_precision_loss, reason = "a file under the 256 MiB wasm32 output limit is exact in an f64")]
+        Ok(_) => total.get() as f64,
+        Err(e) => -f64::from(pipeline::fail(&JobError::from(e))),
+    }
+}
+
+/// Drops a job that will not be finished (an abort); null is ignored.
+///
+/// # Safety
+/// `job` must be null or a live job, released once.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_pdf_job_free(job: *mut UoPdfJob) {
+    if !job.is_null() {
+        // SAFETY: the caller guarantees `job` came from uo_layout_pdf_begin and is released once.
+        drop(unsafe { Box::from_raw(job) });
     }
 }
 

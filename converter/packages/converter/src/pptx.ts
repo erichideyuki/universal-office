@@ -1,6 +1,7 @@
 // PPTX → HTML, Markdown, PDF through `uo-slides-export.wasm` (the Slides exporters of the Rust core: the converter's Markdown/HTML
 // ported over the one Slides reader, `uo_pptx::export`, and the Slides PDF with PowerPoint's rules, `uo_pptx::pdf`).
 import { bindSlidesExport, SlidesExportError } from '../../../../core/crates/uo-wasm/js/slides-export.mjs';
+import { runOneCallPdf } from '../../../../core/crates/uo-wasm/js/pdf-task.mjs';
 import { toUint8Array, type BinaryInput } from './binary.js';
 import { NO_FONTS, pdfFaces, withInstance, type PdfFont } from './runtime.js';
 
@@ -28,6 +29,12 @@ export interface PptxMarkdownOptions extends PptxCommonOptions {
 }
 
 export interface PptxPdfOptions extends PptxCommonOptions {
+  /**
+   * Gate W5: called synchronously, once, with an `EventTarget` that dispatches `progress` events. The PDF is written in one engine
+   * call: one event at the end (`loaded` = `total` = pages); `signal` rejects with `signal.reason` (at once when it fires; the
+   * running call cannot be interrupted, its result is dropped).
+   */
+  monitor?: ((monitor: EventTarget) => void) | null;
   /** Faces to draw with, before the open fonts; the first family is the fallback of a family without a face or a substitute. */
   fonts?: PdfFont[];
   /** Also give the open fonts of `@universal-office/font-files` (default true). */
@@ -63,7 +70,13 @@ export async function pptxToHtml(input: BinaryInput, options: PptxHtmlOptions = 
 }
 
 /** PPTX → PDF: the slides as PowerPoint saves them as PDF (hidden slides left out, links kept). */
-export async function pptxToPdf(input: BinaryInput, options: PptxPdfOptions = {}): Promise<Uint8Array> {
+export function pptxToPdf(input: BinaryInput, options: PptxPdfOptions = {}): Promise<Uint8Array> {
+  // gate W5: the abort rejects with `signal.reason` (runOneCallPdf), not with the module's status 10
+  const { signal, monitor, ...rest } = options;
+  return runOneCallPdf({ signal, monitor }, () => pptxPdf(input, rest));
+}
+
+async function pptxPdf(input: BinaryInput, options: PptxPdfOptions): Promise<Uint8Array> {
   const fonts = await pdfFaces(options.fonts, options.openFonts !== false);
   if (!fonts.length) throw new SlidesExportError(5, 'pdf', NO_FONTS);
   return run(input, 'pdf', options, fonts);

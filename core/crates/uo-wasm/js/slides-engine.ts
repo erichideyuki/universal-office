@@ -452,6 +452,8 @@ export class SlidesDocument {
   }
 
   notes(i: number): string { return call(this.#inst, () => this.#live().notes(i)); }
+  /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file */
+  replacedTextParts(): string[] { return call(this.#inst, () => this.#live().replacedTextParts()); }
   part(name: string): Uint8Array | null { return call(this.#inst, () => this.#live().part(name)); }
 
   /** The metrics of `FONT_PROBE` in `font` (1000 px, no kerning) on `ctx`: advance and ink box. */

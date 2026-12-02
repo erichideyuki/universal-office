@@ -98,6 +98,7 @@
         <thead><tr><th>Event</th><th><code>detail</code></th><th>Fires when</th></tr></thead>
         <tbody>
           <tr><td><code>uw-zoom</code></td><td><code>{ zoom: number }</code></td><td>The zoom changed (shortcut, gesture, or <code>setZoom</code>).</td></tr>
+          <tr><td><code>uw-download-pdf</code></td><td><code>{ pdf: Uint8Array, filename: string }</code></td><td><code>downloadPdf()</code> made the PDF. Cancelable: <code>preventDefault()</code> keeps the browser from downloading it (the host saves it).</td></tr>
           <tr><td><code>uw-styles-change</code></td><td>&mdash;</td><td>The style sheet changed (create, modify, rename, delete or undo/redo of a style).</td></tr>
           <tr><td><code>uw-cellmode</code></td><td><code>{ active: boolean }</code></td><td>The caret entered or left a table cell.</td></tr>
           <tr><td><code>uw-tabletool</code></td><td><code>{ tool: 'draw' | 'eraser' | 'painter' | null }</code></td><td>Draw Table, Eraser or Border Painter turned on or off.</td></tr>

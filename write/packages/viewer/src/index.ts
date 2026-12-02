@@ -3,7 +3,7 @@ export type {
   UniversalDocumentViewerPlugin, UniversalDocumentViewerPluginContext, UniversalDocumentViewerPluginHost,
   ViewerInlineClickDetail, ViewerLinkClickDetail,
 } from './plugins.js';
-export type { InlineDrawContext, InlineMeasureContext, InlineRenderer, CustomInline, DocumentLink } from '../../editor/src/write-types.js';
+export type { InlineDrawContext, InlineMeasureContext, InlineRenderer, CustomInline, DocumentLink, PdfExportOptions } from '../../editor/src/write-types.js';
 export { EngineStartError, type EngineFailureReason } from './engine-error.js';
 export { CONTROL_ITEMS, type ControlItem, type ZoomSpec } from './controls.js';
 export { VIEW_MODES, type ViewMode } from './views.js';

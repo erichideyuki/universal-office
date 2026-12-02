@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Xml;
 using UniversalOffice.Core;
 using UniversalOffice.Native;
 
@@ -32,6 +34,9 @@ public sealed unsafe class DocxDocument : IDisposable
         Limits = limits;
         EditingErrors.Check(NativeMethods.DocxMainPartPath(_handle, out var path));
         MainPartPath = path.Text();
+        EditingErrors.Check(NativeMethods.DocxReplacedTextParts(_handle, out var replaced));
+        string names = replaced.Text();
+        ReplacedTextParts = names.Length == 0 ? [] : names.Split('\n');
         // native memory is invisible to the GC: tell it what this document holds
         long bytes = (long)Math.Min(NativeMethods.DocxNativeBytes(_handle), long.MaxValue / 2);
         if (bytes > 0)
@@ -55,17 +60,40 @@ public sealed unsafe class DocxDocument : IDisposable
     /// <summary>The resource caps this document was opened with.</summary>
     public DocxLimits Limits { get; }
 
-    /// <summary>Opens a .docx with the default caps.</summary>
-    public static DocxDocument Open(byte[] docx) => Open(docx, DocxLimits.Default);
+    /// <summary>
+    /// The XML parts whose invalid UTF-8 was replaced by U+FFFD when the document was opened: empty unless it was opened
+    /// with <see cref="DocxOpenOptions.ReplaceInvalidUtf8"/> and had such parts (Word refuses such a file; tell the user the
+    /// text was recovered, as Word's "Word found unreadable content" prompt does).
+    /// </summary>
+    public IReadOnlyList<string> ReplacedTextParts { get; }
 
-    /// <summary>Opens a .docx; exceeding a cap throws <see cref="OfficeLimitExceededException"/>.</summary>
+    /// <summary>Opens a .docx with the default caps (invalid UTF-8 refused, see <see cref="DocxOpenOptions.ReplaceInvalidUtf8"/>).</summary>
+    /// <exception cref="InvalidDataException">not a .docx, or a damaged one (an XML part that is not valid UTF-8 included)</exception>
+    public static DocxDocument Open(byte[] docx) => Open(docx, DocxOpenOptions.Default);
+
+    /// <summary>Opens a .docx; exceeding a cap throws <see cref="OfficeLimitExceededException"/>; invalid UTF-8 is refused.</summary>
+    /// <exception cref="InvalidDataException">not a .docx, or a damaged one (an XML part that is not valid UTF-8 included)</exception>
     public static DocxDocument Open(byte[] docx, DocxLimits limits)
     {
-        ArgumentNullException.ThrowIfNull(docx);
         ArgumentNullException.ThrowIfNull(limits);
+        return Open(docx, new DocxOpenOptions { Limits = limits });
+    }
+
+    /// <summary>Opens a .docx with the given caps and the choice for invalid UTF-8.</summary>
+    /// <exception cref="InvalidDataException">not a .docx, or a damaged one (with <see cref="DocxOpenOptions.ReplaceInvalidUtf8"/>
+    /// off, an XML part that is not valid UTF-8 included)</exception>
+    /// <exception cref="XmlException">malformed XML in the main part</exception>
+    /// <exception cref="OfficeLimitExceededException">a cap of <see cref="DocxOpenOptions.Limits"/></exception>
+    public static DocxDocument Open(byte[] docx, DocxOpenOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(docx);
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(options.Limits);
+        var limits = options.Limits;
         var l = new NativeMethods.UoDocxLimits
         {
             Size = (uint)sizeof(NativeMethods.UoDocxLimits),
+            Flags = options.ReplaceInvalidUtf8 ? NativeMethods.DocxReplaceInvalidUtf8 : 0,
             MaxPartBytes = Cap(limits.Package.MaxPartBytes),
             MaxTotalBytes = Cap(limits.Package.MaxTotalBytes),
             MaxXmlDepth = NonNegative(limits.MaxXmlDepth),
@@ -78,6 +106,30 @@ public sealed unsafe class DocxDocument : IDisposable
             EditingErrors.Check(NativeMethods.DocxOpen(p, (nuint)docx.Length, &l, out handle));
         }
         return new DocxDocument(handle, limits);
+    }
+
+    /// <summary>
+    /// Opens a .docx with the defaults, or answers <c>false</c> when the bytes are not a readable .docx (not a package, no
+    /// WordprocessingML main part, malformed XML, an XML part that is not valid UTF-8) instead of throwing.
+    /// </summary>
+    /// <remarks>Still throws <see cref="ArgumentNullException"/> and <see cref="OfficeLimitExceededException"/>: a cap is the
+    /// host's policy, not a damaged file.</remarks>
+    public static bool TryOpen(byte[] docx, [NotNullWhen(true)] out DocxDocument? document) => TryOpen(docx, null, out document);
+
+    /// <summary><see cref="TryOpen(byte[], out DocxDocument?)"/> with options (null = <see cref="DocxOpenOptions.Default"/>).</summary>
+    public static bool TryOpen(byte[] docx, DocxOpenOptions? options, [NotNullWhen(true)] out DocxDocument? document)
+    {
+        ArgumentNullException.ThrowIfNull(docx);
+        try
+        {
+            document = Open(docx, options ?? DocxOpenOptions.Default);
+            return true;
+        }
+        catch (Exception e) when (e is InvalidDataException or XmlException)
+        {
+            document = null;
+            return false;
+        }
     }
 
     // a negative cap becomes 0 (decision D3A-11); null is no cap

@@ -15,9 +15,11 @@
 //   const built = await esbuild.build({ ..., metafile: true, absWorkingDir });
 //   shipEngineModules(built.metafile, absWorkingDir, { label: 'editor demo' });
 import { copyFileSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PDF_WORKER_FILE, PDF_WORKER_HOLDER, buildPdfWorkerSync } from './pdf-worker.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -131,6 +133,18 @@ export function shipEngineModules(metafile, absWorkingDir, { label = 'bundle', r
     const msg = `${label}: engine module(s) missing: ${[...missing].join(', ')} — cargo build -p uo-wasm --features <features> --target wasm32-unknown-unknown --profile wasm, copied to core/target/pkg-wasm (tools/lib/engine-wasm.mjs MODULES)`;
     if (required) throw new Error(msg);
     console.warn(`WARNING: ${msg}; the page shows the engine error`);
+  }
+  // gate W5: the PDF worker next to every output that holds js/viewer.ts (it starts `new URL('uo-pdf-worker.js', import.meta.url)`)
+  const workerDirs = new Set();
+  for (const [output, o] of Object.entries(metafile.outputs)) {
+    if (!output.endsWith('.js')) continue;
+    if (Object.entries(o.inputs).some(([input, v]) => v.bytesInOutput && path.relative(ROOT, path.resolve(absWorkingDir, input)).replace(/\\/g, '/') === PDF_WORKER_HOLDER)) {
+      workerDirs.add(path.dirname(path.resolve(absWorkingDir, output)));
+    }
+  }
+  if (workerDirs.size) {
+    const esbuild = createRequire(path.join(toolsRoot(), 'write', 'package.json'))('esbuild');
+    for (const dir of workerDirs) buildPdfWorkerSync(esbuild, path.join(dir, PDF_WORKER_FILE), { label });
   }
   const mb = (shipped.reduce((s, x) => s + x.bytes, 0) / 1048576).toFixed(1);
   console.log(`${label}: ${shipped.length} engine module(s), ${mb} MB${where ? ` → ${where}` : ''}${shipped.length ? ` (${shipped.map((s) => s.name).join(', ')})` : ''}`);

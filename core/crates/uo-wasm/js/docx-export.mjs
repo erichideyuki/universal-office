@@ -138,6 +138,45 @@ export function bindDocxExport(w) {
       check(o.signal, format);
       return b.data;
     }
+
+    /**
+     * Gate W5: the PDF of `export('pdf', o)` page by page (the layout runs here; the caller may stop between two pages):
+     * `{ pages, done, step(), finish(), free() }` — `step()` paints the next page and answers the pages done, `finish()` answers
+     * the file, `free()` drops an unfinished PDF. `missing()` is known as soon as this returns. Throws `DocxExportError`.
+     */
+    pdfSteps(o = {}) {
+      const h = this.#live();
+      const now = o.now === undefined ? Date.now() : o.now instanceof Date ? o.now.getTime() : Number(o.now);
+      const tz = o.tzOffsetMin ?? -new Date(now).getTimezoneOffset();
+      const b = take(w.uo_docx_export_pdf_begin(h, o.compress === false ? 4 : 0, now, tz | 0));
+      if (b.status !== 0) throw new DocxExportError(b.status, 'pdf', dec.decode(b.data));
+      const pages = new DataView(b.data.buffer, b.data.byteOffset, 4).getUint32(0, true);
+      const doc = this;
+      let done = 0;
+      let open = true;
+      return {
+        pages,
+        get done() { return done; },
+        step() {
+          if (!open) throw new DocxExportError(5, 'pdf', 'no PDF in progress');
+          const s = take(w.uo_docx_export_pdf_step(doc.#live()));
+          if (s.status !== 0) { open = false; throw new DocxExportError(s.status, 'pdf', dec.decode(s.data)); }
+          return (done = new DataView(s.data.buffer, s.data.byteOffset, 4).getUint32(0, true));
+        },
+        finish() {
+          if (!open) throw new DocxExportError(5, 'pdf', 'no PDF in progress');
+          open = false;
+          const f = take(w.uo_docx_export_pdf_finish(doc.#live()));
+          if (f.status !== 0) throw new DocxExportError(f.status, 'pdf', dec.decode(f.data));
+          return f.data;
+        },
+        free() {
+          if (!open) return;
+          open = false;
+          if (!doc.freed) w.uo_docx_export_pdf_cancel(doc.#live());
+        },
+      };
+    }
   }
 
   return {

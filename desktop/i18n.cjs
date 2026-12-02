@@ -61,6 +61,14 @@ const M = {
       licenses: 'Licenças de terceiros',
     },
     menuLanguage: 'Idioma',
+    // aviso de segurança de hiperlink (o do Word, adaptado; links.cjs)
+    yes: 'Sim',
+    linkTitle: 'Aviso de Segurança do Universal Office',
+    linkConcern: 'O Universal Office identificou um possível problema de segurança.',
+    linkUnsafe: 'Este local pode não ser seguro.',
+    linkHarmful: 'Hiperlinks podem ser prejudiciais ao computador e aos dados. Para proteger o computador, clique somente em hiperlinks de fontes confiáveis. Deseja continuar?',
+    linkOpening: 'Abrindo "{path}".',
+    linkVirus: 'Alguns arquivos podem conter vírus ou ser prejudiciais ao computador. É importante ter certeza de que este arquivo vem de uma fonte confiável.',
   },
   'en-US': {
     untitled: { write: 'Document', sheet: 'Book1', slides: 'Presentation' },
@@ -105,6 +113,13 @@ const M = {
       licenses: 'Third-party licenses',
     },
     menuLanguage: 'Language',
+    yes: 'Yes',
+    linkTitle: 'Universal Office Security Notice',
+    linkConcern: 'Universal Office has identified a potential security concern.',
+    linkUnsafe: 'This location may be unsafe.',
+    linkHarmful: 'Hyperlinks can be harmful to your computer and data. To protect your computer, click only those hyperlinks from trusted sources. Do you want to continue?',
+    linkOpening: 'Opening "{path}".',
+    linkVirus: 'Some files can contain viruses or otherwise be harmful to your computer. It is important to be certain that this file is from a trustworthy source.',
   },
   es: {
     untitled: { write: 'Documento', sheet: 'Libro1', slides: 'Presentación' },
@@ -149,6 +164,13 @@ const M = {
       licenses: 'Licencias de terceros',
     },
     menuLanguage: 'Idioma',
+    yes: 'Sí',
+    linkTitle: 'Aviso de seguridad de Universal Office',
+    linkConcern: 'Universal Office ha identificado un posible problema de seguridad.',
+    linkUnsafe: 'Esta ubicación puede no ser segura.',
+    linkHarmful: 'Los hipervínculos pueden ser perjudiciales para el equipo y los datos. Para proteger el equipo, haga clic solo en hipervínculos de orígenes de confianza. ¿Desea continuar?',
+    linkOpening: 'Abriendo "{path}".',
+    linkVirus: 'Algunos archivos pueden contener virus o ser perjudiciales para el equipo. Es importante asegurarse de que este archivo procede de un origen de confianza.',
   },
 };
 

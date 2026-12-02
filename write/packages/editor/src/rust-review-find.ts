@@ -2,7 +2,7 @@
 // legendas, referência cruzada, índice de ilustrações), indicadores e hiperlinks sobre a sessão (registro
 // uo-bindings.md "Wave 5 — R"). As respostas na forma do TS; os números de volta (contagens, achou/não achou) vêm
 // das consultas `navigationResult`/`referencesResult` da sessão depois do comando.
-import { openExternalLink } from './external-link.js';
+import { openExternalLink, openHostLink, type LinkHost } from './external-link.js';
 import { validBookmarkName } from './shell-rules.js';
 import { Ctx, changed, linePx, paraLines, scrollToPos, searchLocKey, storyCtx, storyLines, toBody, type Pos } from './rust-review-core.js';
 import { runsOf } from './rust-review-revisions.js';
@@ -316,6 +316,8 @@ export function findHandlers(c: Ctx, view: FindView): Handlers {
         if (hit.offset >= r.a && hit.offset <= r.z && r.link) {
           if (openExternalLink(r.link)) return true;
           if (navigateTo(r.link)) return true;
+          // file:, paths, registered protocols: the host's openLink (desktop: Word's hyperlink security notice), else nothing
+          if (openHostLink((c.el as { host?: LinkHost | null } | null)?.host, r.link)) return true;
         }
       }
       return false;

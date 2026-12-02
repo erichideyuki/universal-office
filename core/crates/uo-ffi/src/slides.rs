@@ -35,6 +35,9 @@ pub const DECK_TRUSTED: u32 = 1;
 /// `UoDeckOptions.flags`: a `.ppt` is converted as the frozen TS converter did (`ConvertOptions::ts_strict()`: charts as
 /// their fallback pictures); the default converts as PowerPoint opens the file (native charts). Parity tests only.
 pub const DECK_TS_STRICT: u32 = 2;
+/// `UoDeckOptions.flags`: open a deck whose XML parts are not valid UTF-8 with the bytes replaced by U+FFFD (default:
+/// refused with `INVALID_DATA`, as Word and System.Xml refuse such a file; gate SEC2 round 2).
+pub const DECK_REPLACE_INVALID_UTF8: u32 = 4;
 /// `UoSlidesJob.flags`: compress the content streams (the default of the facade).
 pub const SLIDES_JOB_COMPRESS: u32 = 1;
 /// `UoSlidesJob.flags`: every PowerPoint-over-TS switch off for this PDF — the frozen TS's Slides (the deck's
@@ -380,10 +383,28 @@ pub unsafe extern "C" fn uo_deck_open(data: *const u8, len: usize, o: *const UoD
             Ok(t) => t,
             Err(e) => return fail(&e),
         };
+        // SAFETY: `deck_options` checked `o` (non-null, big enough).
+        let replace = unsafe { o.as_ref() }.is_some_and(|o| o.flags & DECK_REPLACE_INVALID_UTF8 != 0);
         // SAFETY: the caller guarantees `data` has `len` readable bytes.
         let Some(bytes) = (unsafe { bytes_in(data, len) }) else { return fail(&JobError::Argument("data")) };
         match on_big_stack(move || open_deck_with(bytes, trust, ts_strict)) {
             Ok((deck, legacy)) => {
+                // gate SEC2 round 2: Word refuses a part that is not UTF-8; the caller may ask for the replacement instead
+                if let Some(first) = deck.parts().replaced_text_parts().first()
+                    && !replace
+                {
+                    let more = deck.parts().replaced_text_parts().len() - 1;
+                    return fail(&JobError::Other {
+                        code: code::INVALID_DATA,
+                        stage: stage::READ,
+                        max: 0,
+                        message: format!(
+                            "the presentation is damaged: part '{first}' is not valid UTF-8 text{} (Word refuses such a file); \
+                             open it with ReplaceInvalidUtf8 = true to replace the invalid bytes with U+FFFD",
+                            if more > 0 { format!(" (and {more} more part(s))") } else { String::new() }
+                        ),
+                    });
+                }
                 // SAFETY: `out` was checked for null; the caller guarantees it is writable.
                 unsafe { *out = Box::into_raw(Box::new(UoDeck { deck: Mutex::new(deck), legacy })) };
                 code::OK
@@ -401,6 +422,29 @@ pub unsafe extern "C" fn uo_deck_free(d: *mut UoDeck) {
         // SAFETY: the caller guarantees `d` came from uo_deck_open and is released once.
         drop(unsafe { Box::from_raw(d) });
     }
+}
+
+/// The XML parts whose invalid UTF-8 was replaced by U+FFFD at open (`PptxDeck.ReplacedTextParts`): their names separated
+/// by `\n`, empty unless the deck was opened with [`DECK_REPLACE_INVALID_UTF8`] and had such parts.
+///
+/// # Safety
+/// `d` must be null or a live deck; `out` writable.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_deck_replaced_text_parts(d: *const UoDeck, out: *mut *mut UoBuf) -> i32 {
+    guard(|| {
+        if out.is_null() {
+            return fail(&JobError::Argument("output"));
+        }
+        // SAFETY: the caller guarantees `d` is null or live.
+        let Some(d) = (unsafe { d.as_ref() }) else { return fail(&JobError::Argument("deck")) };
+        match locked(d) {
+            Ok(deck) => {
+                buf_out(out, deck.parts().replaced_text_parts().join("\n").into_bytes());
+                code::OK
+            }
+            Err(e) => fail(&e),
+        }
+    })
 }
 
 /// 1 when the deck was a legacy `.ppt`, 0 for a `.pptx`, -1 for a null handle.

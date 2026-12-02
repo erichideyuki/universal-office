@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using UniversalOffice.Native;
@@ -23,7 +24,12 @@ public sealed class XlsxWorkbook : IDisposable
     {
         _handle = handle;
         IsLegacyXls = legacy;
+        ReplacedTextParts = [];
     }
+
+    /// <summary>The XML parts whose invalid UTF-8 was replaced by U+FFFD when the workbook was opened: empty unless it was opened
+    /// with <see cref="XlsxOpenOptions.ReplaceInvalidUtf8"/> and had such parts.</summary>
+    public IReadOnlyList<string> ReplacedTextParts { get; private init; }
 
     // ───────────────────────────── open ─────────────────────────────
 
@@ -53,7 +59,43 @@ public sealed class XlsxWorkbook : IDisposable
             status = SheetNative.Open(data, (nuint)bytes.Length, &o, cancel ?? NoCancel, out handle);
         }
         if (status != NativeMethods.Ok) { handle.Dispose(); throw SheetNative.Fail(status, "Open", ct); }
-        return new XlsxWorkbook(handle, SheetNative.IsLegacy(handle) == 1);
+        try
+        {
+            status = SheetNative.ReplacedTextParts(handle, out var buf);
+            using (buf)
+            {
+                if (status != NativeMethods.Ok) throw SheetNative.Fail(status, "Open", ct);
+                string names = Encoding.UTF8.GetString(buf.ToArray());
+                return new XlsxWorkbook(handle, SheetNative.IsLegacy(handle) == 1) { ReplacedTextParts = names.Length == 0 ? [] : names.Split('\n') };
+            }
+        }
+        catch
+        {
+            handle.Dispose();
+            throw;
+        }
+    }
+
+    /// <summary>Opens a workbook with the defaults, or answers <c>false</c> when the bytes are not a readable workbook (not a
+    /// workbook, a damaged or password-protected one, an XML part that is not valid UTF-8) instead of throwing.</summary>
+    /// <remarks>Still throws <see cref="ArgumentNullException"/>, <see cref="UniversalOffice.Core.OfficeLimitExceededException"/>
+    /// (a limit is the host's policy, not a damaged file) and <see cref="OperationCanceledException"/>.</remarks>
+    public static bool TryOpen(byte[] bytes, [NotNullWhen(true)] out XlsxWorkbook? workbook) => TryOpen(bytes, null, out workbook);
+
+    /// <summary><see cref="TryOpen(byte[], out XlsxWorkbook?)"/> with options and a cancellation token.</summary>
+    public static bool TryOpen(byte[] bytes, XlsxOpenOptions? options, [NotNullWhen(true)] out XlsxWorkbook? workbook, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(bytes);
+        try
+        {
+            workbook = Open(bytes, options, ct);
+            return true;
+        }
+        catch (InvalidDataException)
+        {
+            workbook = null;
+            return false;
+        }
     }
 
     /// <summary>A blank workbook with one sheet (<c>Planilha1</c> in Portuguese, <c>Sheet1</c> otherwise).</summary>
@@ -79,7 +121,7 @@ public sealed class XlsxWorkbook : IDisposable
         return new SheetNative.Options
         {
             Size = (uint)sizeof(SheetNative.Options),
-            Flags = options?.Trusted == true ? SheetNative.Trusted : 0,
+            Flags = (options?.Trusted == true ? SheetNative.Trusted : 0) | (options?.ReplaceInvalidUtf8 == true ? SheetNative.ReplaceInvalidUtf8 : 0),
             Lang = lang,
             LangLen = (nuint)langLen,
             NowSerial = now.ToOADate(),

@@ -193,6 +193,12 @@ export function bindWrite(w, host) {
       const b = w.uo_write_bookmark_block(this.#live(), ...text(String(name)));
       return b < 0 ? null : b;
     }
+    /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file */
+    replacedTextParts() {
+      // a module built before the export (gate SEC2 round 2) reports none
+      if (typeof w.uo_write_replaced_text !== 'function') return [];
+      return lines(take(w.uo_write_replaced_text(this.#live()), 'replacedTextParts'));
+    }
     /** `layoutDocument(full, viewer provider, options)` */
     layout(env, o = {}) {
       const now = o.now instanceof Date ? o.now.getTime() : (o.now ?? Date.now());
@@ -217,6 +223,13 @@ export function bindWrite(w, host) {
       if (o.tsWcFields) flags |= 1 << 21; // WordCraft study (fields): the fields area's TS rules, parity tests only
       // a nested layout() from cancelCheck would re-enter the module mid-call and reset host.poll
       if (host.busy) throw new Error('layout() cannot be called from cancelCheck or while another layout runs');
+      // gate W5: an editor's revision view (mode, "Show Markup" filters, the author order of its colours) for this layout only
+      const rv = o.revisionView;
+      if (rv) {
+        const names = (a) => a.map((n) => String(n).replace(/[\u001f\n]/g, ' ')).join('\u001f');
+        const lines = [rv.mode, rv.insDel === false ? '0' : '1', rv.formatting === false ? '0' : '1', rv.authors ? names(rv.authors) : '*', names(rv.order ?? [])];
+        check(w.uo_write_document_revision_view(this.#live(), ...text(lines.join('\n'))), 'revisionView');
+      }
       host.busy = true;
       host.poll = o.cancelCheck ?? null;
       let p;
@@ -225,6 +238,7 @@ export function bindWrite(w, host) {
       } finally {
         host.poll = null;
         host.busy = false;
+        if (rv) w.uo_write_document_revision_view(this.#live(), 0, 0);
       }
       if (!p) throw lastError('layout');
       return new WriteLayout(p);
@@ -375,6 +389,49 @@ export function bindWrite(w, host) {
       if (n < 0) throw lastError('pdf');
       return { chunks, length: n };
     }
+    /**
+     * Gate W5: the PDF of `pdf()` page by page, so the caller may stop between two pages (an abort) and report progress:
+     * `{ pages, done, step(), finish(), free() }`. `step()` paints the next page and answers the pages done; `finish()` writes the
+     * rest and answers `{ chunks, length }` (the bytes of `pdf()`); `free()` drops an unfinished job. A failed step spends the job
+     * (it is freed; the error is thrown). The layout must stay alive and unchanged until the job is finished or freed.
+     */
+    pdfJob({ compress = true, untrusted = false, chunk = 0 } = {}) {
+      const layout = this;
+      let job = w.uo_layout_pdf_begin(this.#live(), (compress ? 1 : 0) | (untrusted ? 2 : 0), chunk);
+      if (!job) throw lastError('pdf');
+      const chunks = [];
+      const pages = w.uo_pdf_job_pages(job);
+      let done = 0;
+      const live = () => { if (!job) throw new Error('PDF job finished or freed'); return job; };
+      const fed = (f) => {
+        host.sink = (c) => chunks.push(c);
+        try { return f(); } finally { host.sink = null; }
+      };
+      return {
+        pages,
+        get done() { return done; },
+        step() {
+          const j = live();
+          const n = fed(() => w.uo_pdf_job_step(j, layout.#live()));
+          if (n < 0) { this.free(); throw lastError('pdf'); }
+          return (done = n);
+        },
+        finish() {
+          const j = live();
+          const l = layout.#live();
+          job = 0; // the finish frees the job, also when it fails
+          const n = fed(() => w.uo_pdf_job_finish(j, l));
+          if (n < 0) throw lastError('pdf');
+          return { chunks, length: n };
+        },
+        free() {
+          if (!job) return;
+          w.uo_pdf_job_free(job);
+          job = 0;
+          chunks.length = 0;
+        },
+      };
+    }
   }
 
   return {
@@ -447,14 +504,16 @@ function compiled(src) {
  * when the page may compile it, else `js`; an `'auto'` load whose WebAssembly compile or instantiate still throws
  * falls back to `js` too, when given). `wasm`: bytes, a URL, a Response or a promise of one. `js`: the factory module's
  * URL, the module namespace, the factory, or a function returning either (`() => import('./uo_wasm.js')`).
- * Resolves to `{ uo, engine, exports }`; `uo` is `bindWrite`'s result. Never touches `WebAssembly` when `engine` is `'js'`.
+ * Resolves to `{ uo, engine, exports, module }` (`module`: the compiled `WebAssembly.Module`, absent for `js`); `uo` is `bindWrite`'s result. Never touches `WebAssembly` when `engine` is `'js'`.
  */
 export async function loadWrite({ engine = 'auto', wasm, js } = {}) {
   const viaWasm = async () => {
     if (wasm === undefined) throw new Error('loadWrite: no wasm source');
     const { imports, host } = writeImports();
-    const instance = await WebAssembly.instantiate(await compiled(wasm), imports);
-    return { uo: bindWrite(instance.exports, host), engine: 'wasm', exports: instance.exports };
+    const module = await compiled(wasm);
+    const instance = await WebAssembly.instantiate(module, imports);
+    // `module`: the compiled module (gate W5: a worker instantiates it again without fetching or compiling)
+    return { uo: bindWrite(instance.exports, host), engine: 'wasm', exports: instance.exports, module };
   };
   const viaJs = async () => {
     if (js === undefined) throw new Error('loadWrite: no js (wasm2js) source');

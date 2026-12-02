@@ -42,7 +42,7 @@ pub use error::{LimitKind, PdfError, PdfLimits, Result};
 pub use font::{EmbeddedFont, Encoded, FontProgram};
 pub use num::{fmt, fmt_value, utf16be_hex, utf16be_hex_units};
 pub use page::PageWriter;
-pub use render::{PdfOptions, render_pdf, render_pdf_to};
+pub use render::{PdfOptions, PdfRender, render_pdf, render_pdf_to};
 pub use sink::{ChunkedSink, IoSink, PdfSink};
 pub use types::{
     FontId, GlyphOptions, JpegImage, PathCmd, PdfImage, PdfLink, PdfOutlineItem, PdfShading, PlacedGlyph, ShadingGeom, SoftMask, Stroke,

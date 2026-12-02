@@ -10,6 +10,8 @@ internal static unsafe partial class SheetNative
     internal const string Library = NativeMethods.Library;
 
     internal const uint Trusted = 1;
+    /// <summary><c>XLSX_REPLACE_INVALID_UTF8</c>.</summary>
+    internal const uint ReplaceInvalidUtf8 = 2;
     internal const uint ReadFormulas = 1;
     internal const uint ReadStyles = 2;
     internal const uint MergeAllowDataLoss = 1;
@@ -42,6 +44,9 @@ internal static unsafe partial class SheetNative
 
     [LibraryImport(Library, EntryPoint = "uo_xlsx_is_legacy")]
     internal static partial int IsLegacy(WorkbookHandle workbook);
+
+    [LibraryImport(Library, EntryPoint = "uo_xlsx_replaced_text_parts")]
+    internal static partial int ReplacedTextParts(WorkbookHandle workbook, out BufferHandle names);
 
     [LibraryImport(Library, EntryPoint = "uo_xlsx_set_host_locale")]
     internal static partial int SetHostLocale(WorkbookHandle workbook, byte* lang, nuint langLen, byte* locale, nuint localeLen);

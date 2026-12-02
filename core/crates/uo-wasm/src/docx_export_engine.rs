@@ -144,6 +144,16 @@ pub struct UoDocxExport {
     hyphenation: Arc<HyphenationRegistry>,
     missing: Vec<String>,
     serial: u32,
+    /// the PDF being written page by page (gate W5: `pdf_begin`, `pdf_step`, `pdf_finish`)
+    steps: Option<Box<PdfSteps>>,
+}
+
+/// A PDF of the handle written page by page: the laid-out pages, their resources and navigation, and the render.
+struct PdfSteps {
+    layout: uo_docx_layout::Layout,
+    pages: Vec<uo_render::Page>,
+    navigation: uo_render::Navigation,
+    render: uo_pdf::PdfRender<Vec<u8>>,
 }
 
 fn new_cache() -> Arc<FaceCache> {
@@ -201,6 +211,7 @@ pub fn open(bytes: Vec<u8>, flags: u32) -> Result<UoDocxExport, (i32, String)> {
             hyphenation: Arc::new(HyphenationRegistry::new()),
             missing: Vec::new(),
             serial: 0,
+            steps: None,
         }),
         Err(e) => {
             let status = match &e {
@@ -302,6 +313,71 @@ impl UoDocxExport {
     }
 
     fn pdf(&mut self, flags: u32, now_ms: f64, tz_offset_min: i32) -> Result<Vec<u8>, (i32, String)> {
+        self.pdf_begin(flags, now_ms, tz_offset_min)?;
+        while self.steps.as_ref().is_some_and(|s| !s.render.is_done()) {
+            self.pdf_step()?;
+        }
+        self.pdf_finish()
+    }
+
+    /// Gate W5: lays the document out for the PDF (the layout of `run` with format PDF) and starts the file; the pages come
+    /// with [`UoDocxExport::pdf_step`] and the rest with [`UoDocxExport::pdf_finish`]. A PDF in progress is dropped. Answer: the
+    /// page count. The missing families are known from here on ([`UoDocxExport::missing`]).
+    ///
+    /// # Errors
+    /// The status and message of the table in the module documentation.
+    pub fn pdf_begin(&mut self, flags: u32, now_ms: f64, tz_offset_min: i32) -> Result<usize, (i32, String)> {
+        self.steps = None;
+        let (layout, pages, navigation) = self.pdf_layout(now_ms, tz_offset_min)?;
+        let trust = if self.trusted { Trust::Trusted } else { Trust::Untrusted };
+        let o = pipeline::pdf_options(flags & RUN_UNCOMPRESSED == 0, trust, None);
+        let render = uo_pdf::PdfRender::new(&pages, Some(&navigation), &o, Vec::new());
+        let n = render.page_count();
+        self.steps = Some(Box::new(PdfSteps { layout, pages, navigation, render }));
+        Ok(n)
+    }
+
+    /// Paints the next page of the PDF begun by [`UoDocxExport::pdf_begin`]: the pages done. On an error the PDF is dropped.
+    ///
+    /// # Errors
+    /// The status and message of the table in the module documentation (5 without a PDF in progress).
+    pub fn pdf_step(&mut self) -> Result<usize, (i32, String)> {
+        let Some(s) = self.steps.as_mut() else { return Err((BAD_ARG, "no PDF in progress".to_owned())) };
+        let PdfSteps { layout, pages, navigation, render } = &mut **s;
+        match render.render_next(pages, &layout.resources, Some(navigation)) {
+            Ok(()) => Ok(render.pages_done()),
+            Err(e) => {
+                self.steps = None;
+                let e = JobError::from(e);
+                Err((job_status(&e), e.message()))
+            }
+        }
+    }
+
+    /// Writes the rest of the PDF begun by [`UoDocxExport::pdf_begin`] (every page painted) and hands the file over.
+    ///
+    /// # Errors
+    /// The status and message of the table in the module documentation (5 without a PDF in progress or with pages left).
+    pub fn pdf_finish(&mut self) -> Result<Vec<u8>, (i32, String)> {
+        let Some(s) = self.steps.take() else { return Err((BAD_ARG, "no PDF in progress".to_owned())) };
+        let PdfSteps { navigation, render, .. } = *s;
+        render.finish(Some(&navigation)).map_err(|e| {
+            let e = JobError::from(e);
+            (job_status(&e), e.message())
+        })
+    }
+
+    /// Drops the PDF in progress (an abort between two pages).
+    pub fn pdf_cancel(&mut self) {
+        self.steps = None;
+    }
+
+    #[allow(clippy::type_complexity, reason = "the three parts of one laid-out PDF, moved into `PdfSteps`")]
+    fn pdf_layout(
+        &mut self,
+        now_ms: f64,
+        tz_offset_min: i32,
+    ) -> Result<(uo_docx_layout::Layout, Vec<uo_render::Page>, uo_render::Navigation), (i32, String)> {
         if !now_ms.is_finite() {
             return Err((BAD_ARG, "the clock is not finite".to_owned()));
         }
@@ -336,8 +412,6 @@ impl UoDocxExport {
         let laid = laid.map_err(fail)?;
         let mut layout = laid.layout;
         let pages = pipeline::take_pages(&mut layout);
-        let trust = if self.trusted { Trust::Trusted } else { Trust::Untrusted };
-        let o = pipeline::pdf_options(flags & RUN_UNCOMPRESSED == 0, trust, None);
-        uo_pdf::render_pdf_to(&pages, &layout.resources, Some(&laid.navigation), &o, Vec::new()).map_err(|e| fail(JobError::from(e)))
+        Ok((layout, pages, laid.navigation))
     }
 }

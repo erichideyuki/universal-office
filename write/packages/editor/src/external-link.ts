@@ -19,3 +19,24 @@ export function openExternalLink(
   open(url, '_blank', EXTERNAL_LINK_FEATURES);
   return true;
 }
+
+/** The part of the host (`element.host`) that follows the other links. */
+export interface LinkHost {
+  /**
+   * A document hyperlink the component does not open by itself (any scheme other than http/https/mailto, a file path,
+   * a relative address): the host decides (the desktop app shows Word's hyperlink security notice first). Without it the
+   * link does not open.
+   */
+  openLink?(url: string): unknown;
+}
+
+/** Ctrl+click on a link the editor does not open itself: handed to `host.openLink`; false = no host hook (nothing opens). */
+export function openHostLink(host: LinkHost | null | undefined, url: string): boolean {
+  const target = url.trim();
+  if (!host?.openLink || !target || target.startsWith('#')) return false;
+  try {
+    // the host's answer (a promise in the desktop app) is not the editor's business
+    void Promise.resolve(host.openLink(target)).catch(() => undefined);
+  } catch { /* a throwing host does not break the click */ }
+  return true;
+}

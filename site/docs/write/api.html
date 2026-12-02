@@ -271,7 +271,7 @@ editor.formattingPolicy = null;                       // no policy</code></pre>
         <thead><tr><th>Method</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>load(bytes, format?, opts?)</code></td><td>Loads a document. <code>format</code>: <code>'auto'</code> (default — detects <code>.docx</code> vs <code>.odt</code> from the bytes; Word 97–2003 <code>.doc</code> is detected and converted), <code>'docx'</code>, or <code>'odt'</code>. The bytes come from the host, so the document opens <strong>editable</strong>; <code>opts.protected: true</code> opens it in Protected View (the <code>src</code> attribute and File &rsaquo; Open keep deciding by Mark-of-the-Web / Trusted Documents).</td></tr>
-          <tr><td><code>save(format?, opts?): Promise&lt;Uint8Array | string&gt;</code></td><td>Saves/exports the document. <code>format</code>: <code>'auto'</code> (default — the format it was loaded as), <code>'docx'</code>, <code>'odt'</code>, <code>'pdf'</code>, <code>'html'</code>, <code>'markdown'</code>, <code>'xps'</code>. Returns bytes for binary formats and a string for <code>html</code>/<code>markdown</code>. <code>opts</code>: <code>{ images?: boolean, title? }</code>.</td></tr>
+          <tr><td><code>save(format?, opts?): Promise&lt;Uint8Array | string&gt;</code></td><td>Saves/exports the document. <code>format</code>: <code>'auto'</code> (default — the format it was loaded as), <code>'docx'</code>, <code>'odt'</code>, <code>'pdf'</code>, <code>'html'</code>, <code>'markdown'</code>, <code>'xps'</code>. Returns bytes for binary formats and a string for <code>html</code>/<code>markdown</code>. <code>opts</code>: <code>{ images?: boolean, title? }</code>; for <code>'pdf'</code> also <code>signal</code> and <code>monitor</code> (as <code>exportPdf</code>).</td></tr>
           <tr><td><code>newDocument()</code></td><td>Creates an empty, editable A4 document with Word&rsquo;s blank-document styles, theme and settings (Normal, headings, quotes&hellip;; built-in styles are written on first use).</td></tr>
           <tr><td><code>initialize(options)</code></td><td>Initializes with fonts/document as bytes (offline mode). Called automatically on connect unless <code>manual-init</code> is set; calling it again does nothing. Returns <code>Promise&lt;void&gt;</code> (rejects with an <code>EngineStartError</code> without WebAssembly).</td></tr>
           <tr><td><code>whenReady(): Promise&lt;void&gt; · ready</code></td><td>Resolves when the engine (WebAssembly) is ready and the first document is open (<code>uw-ready</code>); <code>ready</code> says whether it is. Loads asked for before are queued; other document methods throw until then.</td></tr>
@@ -279,10 +279,30 @@ editor.formattingPolicy = null;                       // no policy</code></pre>
           <tr><td><code>getFontEmbedding() · setFontEmbedding(settings)</code></td><td>Fonts in the saved <code>.docx</code>: <code>{ embed, subset, skipCommonFonts }</code>. Default: off. <code>uw-font-embedding</code> reports what was embedded.</td></tr>
           <tr><td><code>requestSystemFonts(): Promise&lt;boolean&gt;</code></td><td>Asks for Local Font Access (Chromium) so installed fonts can be measured and embedded. Call from a user gesture.</td></tr>
           <tr><td><code>listAvailableFonts(): Promise&lt;string[]&gt; · knownFontFamilies()</code></td><td>Font families the editor can use / has loaded (for a font picker).</td></tr>
-          <tr><td><code>exportPdf() · exportXps() · exportHtml(title?, opts?) · exportMarkdown(title?, opts?) · exportOdt(opts?)</code></td><td>Lower-level exporters behind <code>save()</code>.</td></tr>
-          <tr><td><code>print()</code></td><td>Opens the print dialog with pages in Print mode.</td></tr>
+          <tr><td><code>exportPdf(o?): Promise&lt;Uint8Array&gt;</code></td><td>The PDF of the document as it is now (with the edits: saved, laid out and painted; without edits, the original bytes), written in a Web Worker. <code>o</code>: <code>{ signal, monitor }</code> &mdash; see <a href="#pdf-cancel">Cancelling a PDF</a>.</td></tr>
+          <tr><td><code>downloadPdf(o?): Promise&lt;void&gt;</code></td><td>Downloads <code>exportPdf(o)</code> as <code>&lt;title&gt;.pdf</code>. <a href="events.html"><code>uw-download-pdf</code></a> (cancelable, <code>detail: { pdf, filename }</code>) lets the host take the file instead.</td></tr>
+          <tr><td><code>exportXps() · exportHtml(title?, opts?) · exportMarkdown(title?, opts?) · exportOdt(opts?)</code></td><td>Lower-level exporters behind <code>save()</code>.</td></tr>
+          <tr><td><code>print(o?): Promise&lt;void&gt;</code></td><td>Opens the print dialog with pages in Print mode (call from a user gesture). The pages are painted one by one: <code>o</code> as <code>exportPdf</code> (the progress counts the pages; an abort closes the print window).</td></tr>
         </tbody>
       </table>
+
+      <h3 id="pdf-cancel">Cancelling a PDF (progress and abort)</h3>
+      <p><code>exportPdf</code>, <code>downloadPdf</code>, <code>print</code> and <code>save('pdf')</code> take <code>{ signal, monitor }</code> (type <code>PdfExportOptions</code>), the pattern of the web platform:</p>
+      <ul>
+        <li><code>signal</code> &mdash; an <code>AbortSignal</code>. Already aborted: the promise rejects at once with <code>signal.reason</code>. Aborted later: the work stops and the promise rejects with <code>signal.reason</code> (an <code>AbortError</code> by default; <code>AbortSignal.timeout(ms)</code> gives a <code>TimeoutError</code>; <code>controller.abort(x)</code> gives <code>x</code>).</li>
+        <li><code>monitor(m)</code> &mdash; called once, synchronously, with an <code>EventTarget</code> that dispatches <code>progress</code> events (<code>ProgressEvent</code>: <code>loaded</code> = pages done, <code>total</code> = pages, <code>lengthComputable</code> true; <code>loaded</code> 0 first, then after each page).</li>
+      </ul>
+<pre><code>const ac = new AbortController();
+cancelButton.onclick = () =&gt; ac.abort();
+try {
+  const pdf = await editor.exportPdf({
+    signal: ac.signal,
+    monitor: (m) =&gt; m.addEventListener('progress', (e) =&gt; { bar.max = e.total; bar.value = e.loaded; }),
+  });
+} catch (e) {
+  if (e.name !== 'AbortError') throw e;
+}</code></pre>
+      <p>The PDF is written in a Web Worker, <code>chunks/uo-pdf-worker.js</code> (loaded by URL next to the engine&rsquo;s code, so a Content Security Policy needs <code>worker-src 'self'</code> and no <code>blob:</code>; the worker reuses the page&rsquo;s compiled module and fonts): the editor stays responsive and an abort ends the worker at once. Where no worker can start (no <code>Worker</code>, a CSP that refuses it, the file not served, the wasm2js engine) the PDF is written on the main thread page by page, giving the browser a turn every few milliseconds; there the abort is seen between two pages. The bytes are the same. From the built-in bars, File &rsaquo; Download as PDF and Print show a progress dialog with <strong>Cancel</strong> when they take longer than half a second.</p>
 
       <h2 id="state">Document state</h2>
       <table>

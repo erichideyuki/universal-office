@@ -126,6 +126,13 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   /** Integração opcional com o app hospedeiro (Electron/PWA) — ver UniversalSlidesHost. */
   appHost: UniversalSlidesHost | null = null;
 
+  /** A link the viewer does not open itself (file:, paths, registered protocols): the host's openLink, else nothing. */
+  protected override openOtherLink(url: string): void {
+    const host = this.appHost;
+    if (!host?.openLink || !url) return;
+    try { void Promise.resolve(host.openLink(url)).catch(() => undefined); } catch { /* host error */ }
+  }
+
   // ───────────────────────── the engine session ─────────────────────────
   // The PACKAGE is the engine's: every edit, undo/redo and the save (with fonts) go through the editing session of the wasm module
   // (`uo-slides-editor.wasm`) over the SAME deck the viewer paints (thumbnails, still slide, presentation). The answers name the

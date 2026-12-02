@@ -806,6 +806,18 @@ pub unsafe extern "C" fn uo_sheet_edit_cmd(h: *mut UoSheetEditor, ptr: *mut u8, 
     buf(OK, out.into_bytes())
 }
 
+/// The parts whose damaged text (invalid UTF-8) was replaced by U+FFFD while the workbook was read: UTF-8 lines, empty for a
+/// sound file (gate SEC2 round 2: the component shows a recovery notice).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_edit_replaced_text(h: *mut UoSheetEditor) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(e) = (unsafe { ed(h) }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, e.session.replaced_text_parts().join("\n").into_bytes())
+}
+
 /// The `.xlsx` of the session (the surgical save; status 13 + the message on failure).
 ///
 /// # Safety

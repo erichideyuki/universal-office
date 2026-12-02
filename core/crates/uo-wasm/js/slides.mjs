@@ -361,6 +361,13 @@ export function bindSlides(w) {
       const b = take(w.uo_slides_notes(this.#ptr, i));
       return b.status === 0 ? dec.decode(b.data) : '';
     }
+    /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file */
+    replacedTextParts() {
+      // a module built before the export (gate SEC2 round 2) reports none
+      if (typeof w.uo_slides_replaced_text !== 'function') return [];
+      const b = take(w.uo_slides_replaced_text(this.#ptr));
+      return b.status === 0 ? dec.decode(b.data).split('\n').filter((l) => l) : [];
+    }
     /** the bytes of a package part, or null */
     part(name) {
       const [p, n] = arg(enc.encode(name));

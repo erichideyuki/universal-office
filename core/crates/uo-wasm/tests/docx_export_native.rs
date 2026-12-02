@@ -135,3 +135,29 @@ fn refusals_and_missing_families() {
     h.clear_fonts();
     assert_eq!(h.run(EXPORT_PDF, 0, None, 0.0, 0).err().map(|e| e.0), Some(13));
 }
+
+/// Gate W5: the PDF page by page (`pdf_begin` / `pdf_step` / `pdf_finish`) is the file of `run`; a step without a PDF in
+/// progress, a finish with pages left and a cancelled PDF are refused with 5, and the handle exports again afterwards.
+#[test]
+fn the_pdf_page_by_page_is_the_run() {
+    let path = repo().join("converter/packages/converter/test/fixtures/synthetic.docx");
+    let mut h = docx_export::open(std::fs::read(&path).unwrap(), OPEN_TRUSTED).unwrap();
+    with_fonts(&mut h);
+    let whole = h.run(EXPORT_PDF, 0, None, 0.0, 0).unwrap();
+    assert_eq!(h.pdf_step().err().map(|e| e.0), Some(5));
+    let pages = h.pdf_begin(0, 0.0, 0).unwrap();
+    assert!(pages >= 1);
+    let done: Vec<usize> = (0..pages).map(|_| h.pdf_step().unwrap()).collect();
+    assert_eq!(done, (1..=pages).collect::<Vec<_>>());
+    assert_eq!(h.pdf_finish().unwrap(), whole);
+    assert_eq!(h.pdf_finish().err().map(|e| e.0), Some(5));
+    h.pdf_begin(0, 0.0, 0).unwrap();
+    h.pdf_cancel();
+    assert_eq!(h.pdf_step().err().map(|e| e.0), Some(5));
+    if pages > 1 {
+        h.pdf_begin(0, 0.0, 0).unwrap();
+        h.pdf_step().unwrap();
+        assert!(h.pdf_finish().is_err(), "pages left");
+    }
+    assert_eq!(h.run(EXPORT_PDF, 0, None, 0.0, 0).unwrap(), whole);
+}

@@ -8889,3 +8889,115 @@ C# facades, the converter, the wasm JS glue's status tables. Left:
 - (c) `liberationsans-*-advances.json` came from the viewer's asset fetch (`fetchAssets`), which asked every asset face for an
   advance table; only Aptos and Calibri have one (Word's measured advances for the proprietary faces). `ADVANCES_FAMILIES`
   limits the request; tested in `engine-hyphenation.test.ts`.
+
+## Cancellable PDF (gate W5) (as built) (2026-12-01, Opus 5.5)
+
+The maintainer approved the platform-style API (WHATWG DOM "aborting ongoing activities"; the `monitor` of
+`Summarizer.create`). Every PDF entry point takes `{ signal, monitor }`:
+
+- `signal` already aborted: the promise rejects at once with `signal.reason` (nothing prepared, `monitor` not called).
+  Aborted later: the work stops and the promise rejects with `signal.reason` (`AbortError` by default, `TimeoutError` from
+  `AbortSignal.timeout`, `x` from `abort(x)`); the listener is removed when the work ends.
+- `monitor(m)` is called synchronously, once, before the call returns; `m` dispatches
+  `ProgressEvent('progress', { lengthComputable: true, loaded, total })` — `loaded` 0 once the page count is known, then after
+  each page (forward only, `total` constant). Node has no `ProgressEvent`: an `Event` with the same three fields.
+
+### Engine
+
+- `uo_pdf::PdfRender<S>` (`crates/uo-pdf/src/render.rs`): `new(pages, nav, opts, sink)`, `render_next(pages, res, nav)`,
+  `pages_done`, `page_count`, `is_done`, `finish(nav)`. `render_pdf_to` is now this loop, so the bytes are the same by
+  construction; the painter's caches (`PainterCache`: fonts, images, adjusted images, page-fill tiles) move between pages, the
+  `Painter` is made per page. Another page list, a step after a failure or a finish with pages left: `PdfError::Invalid`.
+  The cancel flag of `PdfOptions` is still checked before each page, every 256 items and before each raster effect, so the
+  .NET `CancellationToken` (`uo_cancel_raise` sets the flag) keeps its page-by-page behaviour (unchanged).
+- wasm (`src/write.rs`, feature `write`): `uo_layout_pdf_begin(layout, flags, chunk) -> *mut UoPdfJob`,
+  `uo_pdf_job_pages`, `uo_pdf_job_step(job, layout)` (pages done or `-code`), `uo_pdf_job_finish(job, layout)` (bytes or
+  `-code`; frees the job), `uo_pdf_job_free`. The job keeps the layout's address and generation and refuses another layout;
+  the chunks go to `uo_host.pdf_chunk` as in `uo_layout_pdf`. JS: `WriteLayout.pdfJob()` (`js/write.mjs`),
+  `DecodedLayout.pdfJob()` (`js/viewer.ts`).
+- wasm (`src/docx_export.rs`, the converter's module): `uo_docx_export_pdf_begin(h, flags, now, tz)` (the layout; answers the
+  page count), `uo_docx_export_pdf_step`, `uo_docx_export_pdf_finish`, `uo_docx_export_pdf_cancel`; `run(PDF)` is the same
+  steps. JS: `DocxExportDocument.pdfSteps()`.
+
+### The runner and the worker
+
+- `js/pdf-task.mjs` (`runPdf`, `createMonitor`, `abortReason`, `runOneCallPdf`, `pdfPageCount`; a plain ES module typed by
+  `pdf-task.d.mts`, so the converter imports it too). `runPdf(o, prepare, worker)`: the entry checks, then `prepare()` (may
+  await: the editor's relayout and save) gives `{ request, main(), release() }`; with a request and a worker that starts,
+  the worker does the work, else `main()`'s steps run on the calling thread, yielding (`setTimeout 0`) after about 12 ms of
+  work and before the finish. A worker whose `error` event comes before any message (file not found, CSP) falls back to the
+  calling thread; an error after that rejects. Abort: `terminate()` (one worker per PDF; its wasm memory goes with it) or the
+  job dropped at the next turn; `release()` frees what `main()` made.
+- `js/pdf-worker.mjs`: one request `{ module, docx, ops, layout, pdf }`; answers `{t:'pages'}`, `{t:'page'}` per page, then
+  `{t:'done', chunks}` (transferred) or `{t:'error'}`. `module` is the page's compiled `WebAssembly.Module` (`loadWrite` now
+  returns it; instantiating a compiled module needs no CSP permission in the worker); `ops` are the page environment's pushes
+  in order (`ViewerEnv.ops()`: `pushAsset`, `pushFamily`, `registerHyphenation`; a later push of the same key replaces the
+  earlier one; `clearFonts` drops the font ones), so the worker's layout is the page's. The wasm2js engine has no module: its
+  PDF stays on the page.
+- `ViewerModule.pdf(src, o)` (`js/viewer.ts`): `src = { docx | () => docx, env, layout, pdf, laidOut }`; `now` is fixed at
+  the call so both paths lay out the same date fields. `setPdfWorker(src)`: the worker's source (default
+  `new URL('uo-pdf-worker.js', import.meta.url)`; `false` = the calling thread; a factory for the tests).
+- Shipping: `tools/lib/pdf-worker.mjs` bundles `pdf-worker.mjs` (esbuild, one minified self-contained ES module, 18.8 KB) as
+  `uo-pdf-worker.js` next to the output that holds `js/viewer.ts`: `tools/build-pkg.mjs` (step 1d: `chunks/` of `write` and
+  `document-viewer`; fails if that output is not in `chunks/`) and `tools/lib/engine-wasm.mjs` `shipEngineModules` (the demos
+  and the site's live bundles; versioned next to them, as the bundles are). Loaded by URL as a module worker:
+  `worker-src 'self'` (or `script-src 'self'` without `worker-src`) is enough, no `blob:`.
+
+### Products
+
+- Viewer: `exportPdf(o)` returns `Promise<Uint8Array>` (**breaking**: it was synchronous); `print(o)`, `downloadPdf(o)` are
+  async. The calling-thread path writes the cached print layout (`laidOut`); the worker lays the opened `.docx` (converted from
+  `.doc` when needed; `RustSession` keeps the bytes it opened) out again.
+- Editor: `exportPdf(o)` (the worker opens `session.save()`, or the original bytes without edits: the TS rule; before W5 the
+  edited PDF was the session's own layout; the session's revision view goes with it, see the follow-up below), `save('pdf', o)`, `print(o)` (the page images painted one by one through `runPdf`
+  without a worker), new `downloadPdf(o)` (`uw-download-pdf`, cancelable).
+- Bars: `runWithProgress` (`shared/ui/src/progress-dialog.ts`): the job gets a signal and a monitor; after 0.5 s a native
+  modal `<dialog>` (self-styled, part `progress-dialog`) shows the pages and a Cancel button (Esc too); cancelling resolves
+  `undefined`. Used by the editor's File › Download › PDF and Print, and the viewer's Print / Save as PDF buttons.
+- Converter: `docxToPdf` through `pdfSteps` and `runPdf` on the calling thread (a pass that needs more open fonts no longer
+  paints the pages before laying out again); `xlsxToPdf`, `pptxToPdf` and `<universal-sheet>.exportAs('pdf')` are one engine
+  call: `runOneCallPdf` (an abort rejects at once and drops the call's result; one event at the end with `pdfPageCount`).
+  Slides has no public PDF method (only its bar's export), left as it is.
+
+### Verification (2026-12-01, Windows)
+
+- Rust: `write_native` 9/9 (new `the_pdf_page_by_page_equals_the_one_call`: the bytes of `uo_layout_pdf`, another layout
+  refused, a finish with pages left = code 12, a dropped job harmless); `docx_export_native` 4/4 (the digests of
+  `docx-export-pdf.tsv` unchanged; new `the_pdf_page_by_page_is_the_run`).
+- Node (wasm, count build): `write_pdf_task.test.mjs` 10/10 (abort before the start; the calling thread's bytes =
+  `layout.pdf()`; progress 0..24 on f8__7__9; abort half-way frees everything and the next PDF is equal; `AbortSignal.timeout`
+  gives `TimeoutError`; the worker protocol through an in-process stand-in running `runPdfRequest` on a structured clone: the
+  same bytes from the replayed fonts, the abort terminates it, a worker that fails to start falls back; live bytes flat);
+  `docx_export.test.mjs` 7/7 (M4 with `pdfSteps` finished, dropped and left in progress); `write_api` 8, `write_hostile` 5,
+  `write_cancel` 7, `viewer_trap` 1, `write_queries` 3, `write_section` 2.
+- Converter vitest 26/26 (5 new: the aborted signal for the three PDFs, the monitor called synchronously and progress 0..N
+  with the plain bytes, an abort between pages and then a new PDF, `TimeoutError`, one event for xlsx/pptx);
+  `progress-dialog.test.ts` 3/3; editor vitest 170/170, viewer 28 (+2 skipped).
+- Headless Chromium (chromium 1248) on the PUBLISHED `write` package under
+  `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:` (no inline script allowed): a 192-page
+  generated document (gen_docs seed 14, 1,200 paragraphs): the abort at page 96/192 rejects with `signal.reason`, one worker
+  from `chunks/uo-pdf-worker.js`, terminated, 397 animation frames during the 2.4 s run (the page stayed responsive); the next
+  PDF 192 pages, progress 0..192; `AbortSignal.timeout(50)` gives `TimeoutError`; the viewer of the same package the same;
+  File › Download › PDF shows the dialog after 0.5 s and Cancel closes it with nothing downloaded; no CSP violation. The same
+  on the site's live page with a bundle built from this tree (its inline module allowed by hash).
+
+### Follow-up: the session's revision view in the PDF (2026-12-01)
+
+The worker lays the SAVED bytes out, and a reopened document reads its authors in document order, while the session assigns
+the tracked-change colours by its own order (`Session::revision_authors`: a new author is appended). Measured on
+`word-layout-oracle/revisions/mk-text.docx` (Ana, Bruno, Carla, Davi) with a tracked insertion by a new author, Zed, at the
+start: the mode alone (`revisions`) gave other colours than the screen. Now:
+
+- `uo_write_document_revision_view(doc, text)` (`src/write.rs`): the revision view of the next layouts of a document (lines:
+  mode, `insDel`, `formatting`, the authors shown — `*` all, else names joined by U+001F — and the author order); an empty
+  buffer clears it (the flags' mode again). JS: `LayoutOptions.revisionView = { mode, insDel, formatting, authors, order }`
+  (`js/write.mjs` sets it for that one layout and clears it after).
+- The editor passes `sessionRevisionView(session)` (`write/packages/editor/src/pdf-revisions.ts`, no imports: the Markup
+  mode, the "Show Markup" filters and `revisionAuthors`, what `session/layout.rs` `revision_view` uses), so the worker and the
+  calling thread's fallback lay out the screen's view. The interim main-thread path for a Show Markup filter is gone (the
+  filters are carried too).
+- Tests: `write_pdf_revisions.test.mjs` 3/3 (session build): per-author colours (the multiset of `rg`/`RG` of the
+  uncompressed PDF) of the worker path and of the calling thread equal the session's own layout, under All Markup, with a
+  filter (one author hidden, formatting off) and under Simple Markup; the mode alone differs (the guard). `write_native`
+  10/10 (`the_revision_view_of_the_document`: refusals, clearing, a filter that changes the PDF). Chromium on the package: the
+  markup-filter scenario now goes through the worker.
