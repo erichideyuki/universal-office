@@ -21,15 +21,21 @@
  * Uso: node tools/site/build-dist.mjs
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_MANIFEST, checkModule, exportsDigest, moduleSource } from '../lib/engine-wasm.mjs';
+import { checkReleaseVersion, pointToRelease, setDownloadsVersion } from '../lib/release-links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = path.join(ROOT, 'dist', 'site');
 const OPEN_FONTS = path.join(ROOT, 'shared', 'fonts', 'files');
 const PROPRIETARY = /^(aptos|calibri|cambria|segoe|arial|times|cour)/i;
+
+// --release <version>: the desktop download links of the pages point at that release (the Release workflow passes the
+// version going out; tools/lib/release-links.mjs). Without it they stay as written in site/.
+const releaseArg = process.argv.indexOf('--release');
+const RELEASE = releaseArg > 0 ? checkReleaseVersion(process.argv[releaseArg + 1] ?? '') : null;
 
 rmSync(OUT, { recursive: true, force: true });
 
@@ -68,14 +74,24 @@ const needWorker = [...tracked].filter((f) => /^site\/assets\/[^/]+\.js$/.test(f
 if (needWorker.length && !tracked.has(WORKER)) throw new Error(`build-dist: ${needWorker.join(', ')} load(s) ${WORKER}, which is not versioned (git add it; written by the build:site-live scripts)`);
 
 let bytes = 0;
+let relinked = 0;
+const DOWNLOADS = path.join(OUT, 'assets', 'downloads.js');
 for (const [from, to] of copies) {
   mkdirSync(path.dirname(to), { recursive: true });
-  copyFileSync(from, to);
+  if (RELEASE && (to.endsWith('.html') || to === DOWNLOADS)) {
+    const text = readFileSync(from, 'utf8');
+    let out = pointToRelease(text, RELEASE);
+    if (to === DOWNLOADS) out = setDownloadsVersion(out, RELEASE);
+    if (out !== text) relinked++;
+    writeFileSync(to, out);
+  } else copyFileSync(from, to);
   bytes += statSync(to).size;
 }
+if (RELEASE && !existsSync(DOWNLOADS)) throw new Error('build-dist: site/assets/downloads.js is missing (the download badges)');
 
 const fonts = readdirSync(path.join(OUT, 'assets', 'fonts'));
 const leaked = fonts.filter((f) => /\.(ttf|otf|woff2?)$/i.test(f) && PROPRIETARY.test(f));
 if (leaked.length) throw new Error(`build-dist: fonte proprietária no site: ${leaked.join(', ')}`);
 
-console.log(`build-dist: ${copies.length} arquivo(s) (${wanted.size} engine module(s)), ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(ROOT, OUT)}`);
+console.log(`build-dist: ${copies.length} arquivo(s) (${wanted.size} engine module(s)), ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(ROOT, OUT)}`
+  + (RELEASE ? `; desktop downloads → v${RELEASE} (${relinked} file(s))` : ''));

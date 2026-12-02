@@ -8,36 +8,60 @@ name: Site
 # copies into site/assets/fonts on a developer machine — plus the Rust engine
 # modules (.wasm) of the live examples, built below.
 #
-# Runs on every push to main that touches the site (or its builder) and by hand
-# (Actions → Site → Run workflow).
+# The site goes up WITH a release, never on its own: the documentation describes
+# the packages and the desktop app of a version, so it is deployed by the
+# Release workflow (publish-packages.yml) after the npm packages are approved,
+# the NuGet packages are listed and the desktop release is public — a push to
+# main does not deploy it. By hand (Actions → Site → Run workflow, from main)
+# it redeploys the site of a release TAG (e.g. v0.10.0), for when a deployment
+# failed or Pages lost it. The run's ref is always main: the github-pages
+# environment only accepts deployments from main. The desktop download links
+# of the pages always point at the release being published (build-dist
+# --release), so the site never names an older or unpublished release.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - 'shared/fonts/files/**'
-      - 'tools/site/build-dist.mjs'
-      - 'tools/lib/engine-wasm.mjs'
-      - '.github/workflows/pages.yml'
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Commit or tag whose site/ is built'
+        type: string
+        required: true
+      version:
+        description: 'Version being released: the desktop download links point at its release (v<version>)'
+        type: string
+        required: true
+      deploy:
+        description: 'Deploy to GitHub Pages (false: build only, for a dry run)'
+        type: boolean
+        default: true
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Release tag whose site is redeployed (e.g. v0.10.0)'
+        required: true
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# one deployment at a time; a newer push does not cancel one in progress
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
     steps:
+      # run by hand (inside the Release run, github.workflow is the caller's name)
+      - name: Only a release tag by hand
+        if: github.workflow == 'Site'
+        shell: bash
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          case "$REF" in v[0-9]*) ;; *) echo "::error::'$REF' is not a release tag (v<version>)"; exit 1 ;; esac
+
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
 
       - uses: actions/setup-node@v7
         with:
@@ -74,8 +98,12 @@ jobs:
           build uo-slides-export.wasm  slides-export
           ls -l target/pkg-wasm
 
+      # the download badges and links go to the desktop release of this version (tools/lib/release-links.mjs)
       - name: Build the site (dist/site)
-        run: node tools/site/build-dist.mjs
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version || inputs.ref }}
+        run: node tools/site/build-dist.mjs --release "${VERSION#v}"
 
       - uses: actions/configure-pages@v6
 
@@ -88,7 +116,12 @@ jobs:
   deploy:
     name: Deploy
     needs: build
+    if: github.workflow == 'Site' || inputs.deploy
     runs-on: ubuntu-latest
+    # one deployment at a time; a newer run does not cancel one in progress
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -12,10 +12,12 @@ Universal Slides (.pptx, .ppt):
 | Windows AppUserModelIDs | `org.universaloffice.UniversalOffice.write`, `.sheet`, `.slides` (one per editor) |
 | Release tag | `v<version>` (one tag per release of the whole project: web components, NuGet packages and desktop app share the version) |
 
-It is built by GitHub Actions on native runners and published as a **draft
-pre-release** on this repository's
-[Releases](https://github.com/erichideyuki/universal-office/releases).
-Workflow: [`.github/workflows/release-desktop.yml`](../.github/workflows/release-desktop.yml).
+It is built by GitHub Actions on native runners and published as a
+**pre-release** on this repository's
+[Releases](https://github.com/erichideyuki/universal-office/releases), together
+with the npm and NuGet packages and the site of the same version.
+Workflow: [`.github/workflows/release-desktop.yml`](../.github/workflows/release-desktop.yml),
+called by the Release workflow (`publish-packages.yml`, `docs/publishing.md`).
 Nothing is uploaded to the Linux stores by CI: that needs the owner's store
 accounts (see [Linux stores](#linux-stores)).
 
@@ -88,12 +90,14 @@ The release job publishes with the workflow's own `GITHUB_TOKEN`
 
 ## Cut a release
 
-```bash
-git tag v0.9.3 && git push origin v0.9.3
-```
-
-Or **Actions → Release desktop → Run workflow** and give the tag. The tag must
-match the version in `desktop/package.json` (the workflow fails otherwise).
+**Actions → Release → Run workflow**, from `main`, with the version — first with
+`dry_run` on (the installers are built and kept as run artifacts, no release),
+then off. The whole step-by-step is "From GitHub Actions" in
+`docs/publishing.md`. Never push the `v<version>` tag by hand: the Release run
+creates it on the commit it releases, as a draft, and makes the release public
+only once the npm packages are approved and the NuGet packages listed; the site
+is deployed after it, with its download links on this release. The version in
+`desktop/package.json` must be the one released (the workflow fails otherwise).
 An `engine` job first builds the Rust engine modules (WebAssembly: the same
 on every OS, so built once) and hands them to the OS jobs. For each OS the
 workflow installs the shared packages, the three product workspaces and

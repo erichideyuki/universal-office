@@ -3,8 +3,9 @@
 Maintenance guide for the Universal Office repository
 (<https://github.com/erichideyuki/universal-office>). The public showcase is the root
 `README.md` and the site <https://universaloffice.org/> (the content of
-`site/`, in English), published on GitHub Pages by `.github/workflows/pages.yml` on every
-push to `main` that touches `site/` (custom domain in Settings → Pages; the deploy publishes
+`site/`, in English), published on GitHub Pages by `.github/workflows/pages.yml` as the last step of a
+release (the Release workflow, `docs/publishing.md`; a push to `main` does not deploy it;
+custom domain in Settings → Pages; the deploy publishes
 `dist/site` from `tools/site/build-dist.mjs`, the versioned files plus the open fonts, never
 the proprietary ones that `fonts:sync` copies locally). The repository folder is still called `OfficeNext`, the project's
 old name — do not use it in new code, packages or docs.
@@ -188,9 +189,12 @@ signed yet, so SmartScreen and Gatekeeper show warnings on installation.
 - **Linux stores:** Snap Store (`universal-office`, beta channel), Flathub
   (`org.universaloffice.UniversalOffice`, with the three launchers) and
   AppImageHub. Publishing to the stores is still manual.
-- **Releases:** they come from the `v<version>` tag through the "Release
-  desktop" workflow (`.github/workflows/release-desktop.yml`) to this
-  repository's Releases, as a pre-release (draft). Step-by-step,
+- **Releases:** the Release workflow (`publish-packages.yml`, `docs/publishing.md`)
+  builds them with `.github/workflows/release-desktop.yml` and publishes them to this
+  repository's Releases, as a pre-release, together with the npm and NuGet packages
+  and the site; it creates the `v<version>` tag. Step-by-step,
   tests (`smoke`, `smoke:packaged`) and store configuration in
   `desktop/RELEASING.md`.
 - On the site, the download links live in one place only: `site/assets/downloads.js`.
+  The deployed site always points them (and the links of the pages) at the release
+  going out with it (`build-dist --release`, `tools/lib/release-links.mjs`).

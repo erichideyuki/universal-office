@@ -11,6 +11,17 @@ by module; the behaviour changes decided for each module are listed here. The cr
 are not published: their APIs are internal until the npm, wasm and NuGet APIs of
 0.10 are designed.
 
+### Release: everything goes out together
+
+- One workflow releases a version WHOLE, from one commit of main: Release
+  (`publish-packages.yml`, by hand, dry run first) stages the npm packages (`npm stage publish`,
+  each approved with 2FA), pushes the NuGet packages, builds the desktop app into a draft release
+  with the `v<version>` tag, waits for the approvals and the NuGet listing, makes the release public
+  and only then deploys the site. A push to main no longer deploys the site, and a pushed tag no
+  longer builds the desktop app (`docs/publishing.md`).
+- The site's desktop download links (and the npm READMEs') always point at the release going out
+  with them (`tools/lib/release-links.mjs`); the root README links to the site's download section.
+
 ### Compare (`@universal-office/compare`): on the Rust engine
 
 - The reading and the diff run in the Rust core as `chunks/uo-compare.wasm` (1.3 MB, about 360 KB
