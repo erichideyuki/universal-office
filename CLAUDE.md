@@ -358,18 +358,22 @@ scrolling, the canvas painter of the engine's display list, and the JS glue of t
 ## Old hardware and old systems: a goal
 
 Directive agreed with the user (2026-12-02): Universal Office runs on old hardware and old operating systems — ideally
-Windows 95 onward (and, in the same spirit, old macOS and Linux releases). A document too big for the machine is handled
-honestly, never by freezing or crashing: estimate the cost before opening (file size, pages/cells/slides, the machine's
-memory and CPU), warn, and let the user choose (read-only, part of the document, costly rendering off…). The limits are
-measured on the old machines, not guessed. Facts and constraints (2026-12-02; the design is still open):
+Windows 95 onward. On Linux the minimum is a CURRENT distribution: old hardware runs a current lightweight distribution,
+so there is no old-glibc or old-distribution baseline. A document too big for the machine is handled honestly, never by
+freezing or crashing: estimate the cost before opening (file size, pages/cells/slides, the machine's memory and CPU), warn,
+and let the user choose (read-only, part of the document, costly rendering off…). The limits are measured on the old
+machines, not guessed. For now this is SPECIFICATION only — nothing is implemented; the desktop GUI for these systems will
+be built on a separate preservation project the user is starting. Facts and constraints (2026-12-02; the design is open):
 
 - The engine is the part that travels: the Rust core already runs natively (`uo-ffi`). Stable Rust targets need Windows 10
   since 1.78; Windows 7 has the official Tier 3 targets `{i686,x86_64}-win7-windows-msvc` (no rustup artifacts: build-std
   or a prebuilt community toolchain); Windows 95/98/ME/NT 4 have the rust9x fork (`i586`/`i686-rust9x-windows-msvc`, ANSI
-  `OsString` on 9x, no unicows). Period hardware has no SSE2 (an i586 build) and tens of MB of RAM, so the engine's memory
-  budgets become a product feature.
+  `OsString` on 9x, no unicows), whose std picks the API at run time, so one 32-bit build is meant to run from 95 to 11
+  (to be confirmed). Windows 7 is not the hard case: as a system it has everything 9x lacks (Unicode, NT memory, more
+  APIs); only its toolchain is off the beaten path, as 9x's is. The hard part is 9x itself: ANSI file names and text input,
+  no `AlphaBlend` on 95, little memory. Period hardware has no SSE2 (an i586 build) and tens of MB of RAM, so the engine's
+  memory budgets become a product feature.
 - The web components and Electron (Windows 10+) cannot reach those systems: they need a native shell (Win32 is the one
   API from Windows 95 to 11). Proposal, not decided: the display list painted by a software rasterizer in Rust and handed
   to the OS as a bitmap (`SetDIBitsToDevice` exists since Windows 95), so the pixels are the same on every system. It is a
   second shell next to the web components; new rules still land in the engine first, never in a shell.
-- The Linux native library is built on ubuntu-22.04 (glibc 2.35); older distributions need an older glibc baseline.
