@@ -283,7 +283,7 @@ jobs:
   # (Alpine, gate G14) builds inside an Alpine container: a cdylib on musl needs `-crt-static` (a static
   # musl target drops the cdylib) and the result links to Alpine's own libc.so, as the .NET runtime there.
   nuget-native:
-    name: NuGet native (${{ matrix.rid }})
+    name: Native library (${{ matrix.rid }})
     needs: check
     strategy:
       fail-fast: true
