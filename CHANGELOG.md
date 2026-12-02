@@ -21,6 +21,12 @@ are not published: their APIs are internal until the npm, wasm and NuGet APIs of
   longer builds the desktop app (`docs/publishing.md`).
 - The site's desktop download links (and the npm READMEs') always point at the release going out
   with them (`tools/lib/release-links.mjs`); the root README links to the site's download section.
+- Landing page: the three editors' cards only describe (with the formats each opens); under them ONE
+  download panel (the app is one install): a button for the visitor's OS, every file per platform
+  (Windows, macOS Apple Silicon/Intel, Linux x64/arm64 AppImage/.deb/.rpm/.tar.gz, the stores) and one
+  "Try it live" with a menu of the three editors — on a phone, only "Try it live". The hero now also
+  speaks to developers: "Embed it in your product", the web components on npm and the NuGet packages
+  over the same Rust core.
 
 ### Compare (`@universal-office/compare`): on the Rust engine
 
