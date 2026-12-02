@@ -38,7 +38,11 @@ byte, and pages are laid out with the real font metrics — the same line
 breaks, page breaks and column widths as Word, Excel and PowerPoint. Every
 rule is measured against the reference application, not guessed. One engine,
 written in Rust, does the work everywhere: compiled to WebAssembly in the web
-components and the desktop app, and as a native library in .NET.
+components and the desktop app, and as a native library in .NET. The npm
+packages, the NuGet packages and the desktop app (Electron) are built from that
+same core at the same version — a fix or a newly measured rule lands in all of
+them at once, and with the same fonts a document gives the same pages and the
+same exports in the browser, on the desktop and on the server.
 
 - **Web components** — one HTML tag per editor, no backend, no Office install.
 - **Desktop app (Beta)** — Universal Office for Windows, macOS and Linux, with

@@ -110,8 +110,8 @@
 
   <section class="section">
     <h2>Why Universal Office?</h2>
-    <p class="sub">Three architecture decisions other editors don't make.</p>
-    <div class="pillars">
+    <p class="sub">Four architecture decisions other editors don't make.</p>
+    <div class="pillars four">
       <div class="pillar">
         <h3>Lossless round-trip</h3>
         <p>
@@ -136,6 +136,15 @@
           and the exported PDF becomes a pixel-by-pixel layout comparison.
         </p>
       </div>
+      <div class="pillar">
+        <h3>One Rust core, everywhere</h3>
+        <p>
+          The engine is written in Rust: WebAssembly in the browser and in the
+          desktop app, a native library in .NET. The npm packages, the NuGet
+          packages and the desktop app share the same code at the same version —
+          the same pages and exports wherever a document opens.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -144,7 +153,9 @@
     <h2>Also available as web components</h2>
     <p class="sub">
       Prefer to embed the editor in your own product? Each one is also a standalone custom
-      element — one HTML tag, one API, no backend. Full documentation and live examples.
+      element — one HTML tag, one API, no backend: the Rust engine runs in the browser as
+      WebAssembly. On the server, the NuGet packages bring the same engine as a native library.
+      Full documentation and live examples.
       <strong>Open source, MIT license.</strong>
     </p>
     <p class="badges">

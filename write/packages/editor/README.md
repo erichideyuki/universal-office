@@ -22,6 +22,11 @@ one install — for Windows, macOS and Linux:
 [download it from the releases page](https://github.com/erichideyuki/universal-office/releases/tag/v0.9.3) —
 or [try it live in your browser](https://universaloffice.org/live.html).
 
+**One engine everywhere.** This package runs the Universal Office core, written in Rust and compiled to
+WebAssembly. The other npm packages, the .NET packages on NuGet (the same core as a native library) and the desktop
+app (Electron) are built from the same code at the same version: with the same fonts, a document gives the same
+pages and the same exports in each.
+
 ## Installation
 
 ```bash
@@ -967,9 +972,12 @@ writes it (measured against Word with `write/tools/textlayout-lab`).
 
 - **Hyphenation**: None, Automatic, **Manual…** and **Hyphenation Options…**
   (hyphenate automatically, hyphenate words in CAPS, hyphenation zone, limit
-  consecutive hyphens). The layout engine hyphenates pt-BR, English and Spanish
-  with Word's rules (minimum letters, the gap that triggers a break, the
-  justified-line comparison, the consecutive limit). **Manual** walks through the
+  consecutive hyphens). The layout engine hyphenates Portuguese (Brazil and
+  Portugal), English, Spanish, French, German, Italian and Dutch with Word's own
+  break points (measured word by word in Word) and Word's rules (minimum
+  letters, the gap that triggers a break, the justified-line comparison, the
+  consecutive limit); like Word, only the regions Windows knows are hyphenated
+  (`pt-PT` and `de-AT` yes, `pt-AO` and `de-BE` no). **Manual** walks through the
   words that automatic hyphenation would break at the end of a line — in the
   selection, or the whole document —, shows the possible breaks with the
   suggested one (breaks past the margin can't be chosen) and **Yes** inserts an

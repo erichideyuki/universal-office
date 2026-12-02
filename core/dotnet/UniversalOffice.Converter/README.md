@@ -28,6 +28,10 @@ each pair are the facades' own: `DocxHtmlOptions`, `DocxMarkdownOptions`, `Layou
 `SlidesPdfOptions`, `PdfMarkdownOptions`. `OfficeConverter.Register(source, target, handler)` adds new pairs, on an
 instance from `OfficeConverter.CreateDefault()`.
 
+**One engine everywhere.** The native library is the Universal Office core, written in Rust — the same code, at the
+same version, that runs as WebAssembly in the npm web components and converter and in the desktop app (Electron):
+with the same fonts, a document gives the same pages and the same exports on the server as in the editors.
+
 ## Upgrading from 0.9
 
 0.10 converts with the Rust core instead of the package's own C# copies: DOCX → PDF no longer needs a
