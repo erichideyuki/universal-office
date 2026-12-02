@@ -18,6 +18,12 @@ const LOADERS = {
   'en-us-word': () => import('./hyphen/en-us-word.mjs'),
   'pt-word': () => import('./hyphen/pt-word.mjs'),
   'es-word': () => import('./hyphen/es-word.mjs'),
+  // W14b: French, German, Italian, Dutch and Portugal's Portuguese (Office language accessory packs), the same way
+  'fr-word': () => import('./hyphen/fr-word.mjs'),
+  'de-word': () => import('./hyphen/de-word.mjs'),
+  'it-word': () => import('./hyphen/it-word.mjs'),
+  'nl-word': () => import('./hyphen/nl-word.mjs'),
+  'pt-pt-word': () => import('./hyphen/pt-pt-word.mjs'),
 };
 
 /** The pattern file text of `id`, or null for an unknown id. */

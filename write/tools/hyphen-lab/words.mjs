@@ -4,6 +4,7 @@
 // The lists are an INPUT of the measurement only (which words Word is asked to hyphenate); nothing here is shipped.
 //
 //   node write/tools/hyphen-lab/words.mjs <pt-BR|en-US|es> <out.txt>
+//   node write/tools/hyphen-lab/words.mjs --aff <x.aff> --dic <x.dic> --out <out.txt> [--caps] [--no-cross]   (any Hunspell pair)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -67,47 +68,87 @@ function applyPfx(w, e) {
 /** Every form of the dictionary (stems and affixed forms). */
 export function forms(id) {
   const { aff, dic } = readDict(id);
+  return formsOf(aff, dic);
+}
+
+/** The text of a Hunspell file in its `SET` encoding (the .aff names it; UTF-8 when it does not). */
+export function readHunspell(affPath, dicPath) {
+  const raw = readFileSync(affPath);
+  const set = (raw.toString('latin1').match(/^SET\s+(\S+)/m)?.[1] ?? 'UTF-8').toUpperCase();
+  const enc = /^(ISO-?8859-1|ISO8859-15|ISO-8859-15|LATIN1|WINDOWS-1252|CP1252)$/.test(set) ? 'latin1' : 'utf8';
+  if (enc === 'utf8' && set !== 'UTF-8') throw new Error(`unsupported SET ${set}`);
+  return { aff: raw.toString(enc), dic: readFileSync(dicPath).toString(enc) };
+}
+
+const KEEP_LOWER = /^\p{Ll}+$/u;
+const KEEP_CAPS = /^\p{L}\p{Ll}*$/u;
+
+/** The forms of an .aff/.dic pair. Options (W14b, the downloaded LibreOffice dictionaries): `caps` also keeps forms
+ *  with a capital first letter (German nouns), lower-cased; `flags` honours FORBIDDENWORD (stem and forms dropped),
+ *  NEEDAFFIX and ONLYINCOMPOUND (the bare stem dropped, its affixed forms kept) and lets only the forms kept enter the
+ *  set (the Italian dictionary's prefixes × clitic suffixes exceed a Set's size otherwise); `cross: false` skips the
+ *  prefix × suffix cross product. Defaults: the original behaviour. */
+export function formsOf(aff, dic, { caps = false, flags = false, cross = true } = {}) {
   const { mode, rules } = parseAff(aff);
+  const flagOf = (k) => (flags ? (aff.match(new RegExp(`^${k}\\s+(\\S+)`, 'm'))?.[1] ?? null) : null);
+  const forbidden = flagOf('FORBIDDENWORD');
+  const needAffix = [flagOf('NEEDAFFIX'), flagOf('ONLYINCOMPOUND')].filter(Boolean);
+  const keepRe = caps ? KEEP_CAPS : KEEP_LOWER;
   const out = new Set();
+  const add = flags ? (w) => { if (keepRe.test(w) && w.length <= 48) out.add(w); } : (w) => out.add(w);
   for (const line of dic.split('\n').slice(1)) {
     const t = line.trim().split(/\s+/)[0];
     if (!t) continue;
     const slash = t.search(/(?<!\\)\//);
-    const stem = slash < 0 ? t : t.slice(0, slash);
-    const flags = slash < 0 ? [] : splitFlags(t.slice(slash + 1), mode);
-    out.add(stem);
+    const stem = (slash < 0 ? t : t.slice(0, slash)).replace(/\\\//g, '/');
+    const flags_ = slash < 0 ? [] : splitFlags(t.slice(slash + 1), mode);
+    if (forbidden && flags_.includes(forbidden)) continue;
+    if (!needAffix.some((f) => flags_.includes(f))) add(stem);
     const sfx = [];
-    for (const f of flags) {
+    for (const f of flags_) {
       const r = rules.get(f);
       if (!r || r.kind !== 'SFX') continue;
       for (const e of r.entries) {
         const w = applySfx(stem, e);
         if (w === null) continue;
-        out.add(w);
+        if (!(forbidden && e.cont.includes(forbidden))) add(w);
         sfx.push([w, r.cross]);
         for (const c of e.cont) {
           const r2 = rules.get(c);
           if (!r2 || r2.kind !== 'SFX') continue;
-          for (const e2 of r2.entries) { const w2 = applySfx(w, e2); if (w2 !== null) out.add(w2); }
+          for (const e2 of r2.entries) { const w2 = applySfx(w, e2); if (w2 !== null) add(w2); }
         }
       }
     }
-    for (const f of flags) {
+    for (const f of flags_) {
       const r = rules.get(f);
       if (!r || r.kind !== 'PFX') continue;
       for (const e of r.entries) {
         const w = applyPfx(stem, e);
         if (w === null) continue;
-        out.add(w);
-        if (r.cross) for (const [s, cross] of sfx) if (cross) { const w2 = applyPfx(s, e); if (w2 !== null) out.add(w2); }
+        add(w);
+        if (r.cross && cross) for (const [s, sCross] of sfx) if (sCross) { const w2 = applyPfx(s, e); if (w2 !== null) add(w2); }
       }
     }
   }
-  return [...out].filter((w) => /^\p{Ll}+$/u.test(w) && [...w].length >= 5).sort();
+  const res = new Set();
+  for (const w of out) if (keepRe.test(w) && [...w].length >= 5) res.add(caps ? w.toLowerCase() : w);
+  return [...res].sort();
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const [id, out] = process.argv.slice(2);
+  const argv = process.argv.slice(2);
+  const ai = argv.indexOf('--aff');
+  if (ai >= 0) {
+    const di = argv.indexOf('--dic');
+    const out = argv[argv.indexOf('--out') + 1];
+    const { aff, dic } = readHunspell(argv[ai + 1], argv[di + 1]);
+    const list = formsOf(aff, dic, { caps: argv.includes('--caps'), flags: true, cross: !argv.includes('--no-cross') });
+    writeFileSync(out, `${list.join('\n')}\n`);
+    console.log(`${argv[ai + 1]}: ${list.length} forms`);
+    process.exit(0);
+  }
+  const [id, out] = argv;
   const list = forms(id);
   writeFileSync(out, `${list.join('\n')}\n`);
   console.log(`${id}: ${list.length} forms`);

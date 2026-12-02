@@ -258,7 +258,7 @@ pub fn glyph_of(p: &PreparedPara, src: GlyphSrc) -> Option<Cow<'_, Glyph>> {
             g.ch = crate::para::Ch::default();
             g.cp = 0xad;
             g.adv = 0.0;
-            g.flags = GlyphFlags((kg.flags.0 & !GlyphFlags::HYPH) | GlyphFlags::AUTO_HYPHEN);
+            g.flags = GlyphFlags((kg.flags.0 & !(GlyphFlags::HYPH | GlyphFlags::HYPH_ONE)) | GlyphFlags::AUTO_HYPHEN);
             Cow::Owned(g)
         }),
     }

@@ -15,6 +15,6 @@ try {
     $rows.Add(([string]$l.ID) + "`t" + [string]$l.NameLocal + "`t" + $h + "`t" + $s)
   }
 } finally {
-  if ($word.Documents.Count -eq 0) { $word.Quit() }
+  $word.Quit([ref]0)
 }
 [System.IO.File]::WriteAllLines([string]$Out, $rows, (New-Object System.Text.UTF8Encoding($false)))

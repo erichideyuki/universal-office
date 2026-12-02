@@ -33,7 +33,7 @@ use uo_render::paint::fill::{
 use uo_render::paint::page_fill::{gradient_tile_rgba, page_fill_tile_tw, pattern_rgba};
 use uo_render::paint::picture::AdjustParts;
 use uo_render::paint::text_fx::{
-    FxPlan, RunView, dash_pattern, fx_for_word, fx_layers_pooled, fx_only, fx_plan, fx_pool, grad_of, run_box,
+    FxMemo, FxPlan, RunView, dash_pattern, fx_for_word, fx_layers_memo, fx_only, fx_plan, fx_pool, grad_of, run_box,
 };
 use uo_render::paint::{GradGeom, PaintLimits};
 use uo_render::types::{
@@ -436,6 +436,8 @@ pub(crate) struct Painter<'r> {
     adjusted: FxHashMap<(ImageId, String), Option<PdfImage>>,
     /// `bgImages`: the page-fill tiles, by their key
     bg_images: FxHashMap<String, PdfImage>,
+    /// the blurred text-effect masks (gate W5: equal runs blur once; uo-render `FxMemo`)
+    fx_memo: FxMemo,
     /// a limit or sink failure met while a resource was made (the page loop stops)
     pub(crate) fatal: Option<PdfError>,
 }
@@ -447,15 +449,25 @@ struct PainterCache {
     images: FxHashMap<ImageId, Option<PdfImage>>,
     adjusted: FxHashMap<(ImageId, String), Option<PdfImage>>,
     bg_images: FxHashMap<String, PdfImage>,
+    fx_memo: FxMemo,
 }
 
 impl<'r> Painter<'r> {
     fn with_cache(res: &'r Resources, opts: &'r PdfOptions, c: PainterCache) -> Self {
-        Painter { res, opts, fonts: c.fonts, images: c.images, adjusted: c.adjusted, bg_images: c.bg_images, fatal: None }
+        Painter {
+            res,
+            opts,
+            fonts: c.fonts,
+            images: c.images,
+            adjusted: c.adjusted,
+            bg_images: c.bg_images,
+            fx_memo: c.fx_memo,
+            fatal: None,
+        }
     }
 
     fn into_cache(self) -> PainterCache {
-        PainterCache { fonts: self.fonts, images: self.images, adjusted: self.adjusted, bg_images: self.bg_images }
+        PainterCache { fonts: self.fonts, images: self.images, adjusted: self.adjusted, bg_images: self.bg_images, fx_memo: self.fx_memo }
     }
 
     /// Checks the cancel flag before a raster effect (the unbudgeted cost of a page): on a raised
@@ -1140,7 +1152,7 @@ impl<'r> Painter<'r> {
         }
         let res = self.res;
         let ppt = FX_PPT / k;
-        if let Ok(Some(l)) = fx_layers_pooled(rv, fx, &res.symbols, ppt, fx_pool(k), res.sym(run.color), &self.opts.paint)
+        if let Ok(Some(l)) = fx_layers_memo(rv, fx, &res.symbols, ppt, fx_pool(k), res.sym(run.color), &self.opts.paint, &mut self.fx_memo)
             && let (Ok(w), Ok(h)) = (u32::try_from(l.w), u32::try_from(l.h))
             && let Some(img) = self.embed_rgba(page, &l.data, w, h)
         {

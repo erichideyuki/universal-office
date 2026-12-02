@@ -495,7 +495,8 @@ const WC_DECLARED = {
 };
 for (const [k, d] of Object.entries(WC_DECLARED)) DECLARED[k] = DECLARED[k] ? [DECLARED[k], d].flat() : d;
 // W14 (record uo-docx-layout.md "Hyphenation equal to Word (as built)"): Word's hyphenation — the Word-measured patterns
-// (`en-us-word`, `pt-word`, `es-word`) and Word's line-end rules, behind `ts_hyphenation_patterns` (wasm bit 16) — breaks
+// (`en-us-word`, `pt-word`, `es-word`; W14b: `fr-word`, `de-word`, `it-word`, `nl-word`, `pt-pt-word`) and Word's line-end
+// rules, behind `ts_hyphenation_patterns` (wasm bit 16) — breaks
 // f2-3-2's page 0 elsewhere, so the double click of step 8 selects another word (the caret's x). Attributed by this harness: a
 // local session build with bit 16 forced on (not committed) makes the step equal again (stride 1, UO_ES_ONLY over the W14
 // documents: 0 undeclared). The end thumbnails and screens of f2-3-2 are gate-O3's already.

@@ -1099,7 +1099,8 @@ const WC = {
       'f2-3-3': [['textLayer'], [0]],
     },
     // W14 (record uo-docx-layout.md "Hyphenation equal to Word (as built)"): Word's hyphenation — the Word-measured patterns
-    // (`en-us-word`, `pt-word`, `es-word`) and Word's line-end rules — behind the same switch (`ts_hyphenation_patterns`, bit 16).
+    // (`en-us-word`, `pt-word`, `es-word`; W14b: `fr-word`, `de-word`, `it-word`, `nl-word`, `pt-pt-word`) and Word's line-end
+    // rules — behind the same switch (`ts_hyphenation_patterns`, bit 16).
     // Attributed by this harness: the run with UO_SW_TS_WC=d1 has none of these (and no other failure); the pages the native
     // attribution names on f2-3-1 (0), f7a__7__2/3/4/13 are covered by the declarations above already (their pdf too).
     'Word manda sobre o TS (W14, Word\'s hyphenation: Word-measured patterns and line-end rules)': {

@@ -1,5 +1,5 @@
 // Hyphenation lab: Word's lines of the paras.mjs documents. Exports every .docx of <dir> without a .word.json to PDF
-// with the real Word (invisible COM, tools/parallel/word-lock.mjs, layout-oracle/word-export.ps1; the PDFs go to
+// with the real Word (invisible COM, tools/parallel/word-lock.mjs, export.ps1; the PDFs go to
 // <pdfDir>, outside git) and reads the lines into <dir>/<name>.word.json (corpus-lab/oracle_extract.py, the layout
 // oracle's format).
 //
@@ -25,7 +25,7 @@ console.log(`${n} document(s) for Word`);
 if (n > 0) {
   acquireWordLock('hyphen-lab paras');
   try {
-    execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(here, '..', 'layout-oracle', 'word-export.ps1'),
+    execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(here, 'export.ps1'),
       '-InDir', todo, '-OutDir', pdfDir], { stdio: 'inherit', windowsHide: true });
   } finally { releaseWordLock(); }
 }

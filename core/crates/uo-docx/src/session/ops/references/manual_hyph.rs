@@ -157,10 +157,12 @@ impl Session {
                 .as_ref()
                 .and_then(|r| {
                     // the data the layout hyphenates with: under Word's rules the host loads only Word's data for the
-                    // language (`en-us-word`, `pt-word`, `es-word`: W14; `for_lang` names the TS's id, so the dialog
-                    // had no automatic point at all), under the frozen TS's switch the TS's ids
-                    let id = uo_fonts::hyphen::hyphenation_pattern_id(Some(&lang))?;
-                    r.get(uo_fonts::hyphen::word_pattern_id(id)).or_else(|| r.get(id))
+                    // language (`en-us-word`, `pt-word`, `es-word`: W14; `fr-word`, `de-word`, `it-word`, `nl-word`,
+                    // `pt-pt-word`: W14b; `for_lang` names the TS's id, so the dialog had no automatic point at all),
+                    // under the frozen TS's switch the TS's ids
+                    uo_fonts::hyphen::word_hyphenation_pattern_id(Some(&lang))
+                        .and_then(|w| r.get(w))
+                        .or_else(|| uo_fonts::hyphen::hyphenation_pattern_id(Some(&lang)).and_then(|id| r.get(id)))
                 })
                 .map(|h| h.hyphenate(&letters, l0, r0))
                 .unwrap_or_default();

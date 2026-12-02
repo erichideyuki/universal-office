@@ -1,11 +1,11 @@
 import {
-  formatNumeric,
-  loadFormatNumeric
-} from "./chunks/chunk-EP5JNIDH.js";
-import {
   refToRowCol,
   rowColToRef
 } from "./chunks/chunk-AP2ZTVJT.js";
+import {
+  formatNumeric,
+  loadFormatNumeric
+} from "./chunks/chunk-EP5JNIDH.js";
 import {
   ColorSchemeWatcher,
   PluginRegistry,

@@ -144,6 +144,20 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
   en-US and es (864 paragraphs, mostly words not among the measured): 662 → 856 (line
   counts 843 → 863); the wave-7c per-word measurement: pt 877 → 900, en 809 → 900, es
   898 → 900 of 900.
+- Hyphenation equal to Word in French, German, Italian, Dutch and Portugal's Portuguese
+  (W14b, measured with the Office language accessory packs): new pattern sets `fr-word`
+  (18,187 B raw, 9,960 B gzip), `de-word` (187,912 B, 92,290 B), `it-word` (4,534 B,
+  2,621 B), `nl-word` (88,757 B, 44,805 B) and `pt-pt-word` (20,432 B, 10,477 B), from
+  180,000–300,000 words each (words not measured: 95.6–99.9%), fetched instead of `fr`,
+  `de-1996`, `it`, `nl` and (for `pt-PT`) `pt-word`. Word's own rules with them: a
+  language tag is hyphenated only when Windows gives it a locale id of its own (a region
+  Windows only knows as a custom locale, such as `pt-AO`, `de-BE` or `en-NG`, is not
+  hyphenated; `es-CU` and `en-AE` are); German may hyphenate after one letter
+  ("e-le-na"); in French and Italian a word after an elision ("l'", "dell'") hyphenates as
+  Word does there ("all'a-zio-nan-do"). Paragraphs equal to Word (1,440 generated, mostly
+  words not measured): 1,144 → 1,417 (line counts 1,414 → 1,437). Fixed: 1,049 Spanish
+  words had been captured with only their last point (a document Word never exported);
+  `es-word` is regenerated (18,717 B raw, 10,017 B gzip; it was 33,965 B).
 
 ### Sheet (`@universal-office/sheet`): Rust is the only engine
 

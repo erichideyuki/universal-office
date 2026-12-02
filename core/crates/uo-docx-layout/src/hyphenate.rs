@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use uo_fonts::hyphen::{HyphenSession, HyphenationRegistry, hyphenation_pattern_id, word_pattern_id};
+use uo_fonts::hyphen::{HyphenSession, HyphenationRegistry, hyphenation_pattern_id, word_hyphenation_pattern_id};
 
 use crate::error::LResult;
 use crate::options::{Hyphenation, PatternId};
@@ -86,14 +86,18 @@ impl HyphenSessions {
     }
 
     /// [`HyphenSessions::session`] under Word's data when `word` (`!ts_hyphenation_patterns`; English since the WordCraft
-    /// study, fields D1, Portuguese and Spanish since W14): `en-us`, `pt` and `es` take `en-us-word`, `pt-word` and
-    /// `es-word` (patterns learned from Word's measured break points) when that data is loaded and registered, else their
-    /// own patterns — a host without the new data still hyphenates.
+    /// study, fields D1, Portuguese and Spanish since W14, French, German, Italian, Dutch and Portugal's Portuguese since
+    /// W14b): the tag's Word data ([`word_hyphenation_pattern_id`]: patterns learned from Word's measured break points)
+    /// when that data is loaded and registered, else the TS's patterns of the tag — a host without the new data still
+    /// hyphenates; a tag Word does not hyphenate (a region Windows only knows as a custom locale: `en-NG`, `pt-AO`…) is not
+    /// hyphenated.
     pub fn session_with(&mut self, lang: &str, loaded: &indexmap::IndexSet<PatternId>, word: bool) -> Option<&mut HyphenSession> {
         let mut id = hyphenation_pattern_id(Some(lang))?;
-        let wid = word_pattern_id(id);
-        if word && wid != id && loaded.contains(wid) && self.registry.as_ref().is_some_and(|r| r.contains(wid)) {
-            id = wid;
+        if word {
+            let wid = word_hyphenation_pattern_id(Some(lang))?;
+            if loaded.contains(wid) && self.registry.as_ref().is_some_and(|r| r.contains(wid)) {
+                id = wid;
+            }
         }
         if !loaded.contains(id) {
             return None;
@@ -115,6 +119,14 @@ impl HyphenSessions {
 #[must_use]
 pub fn hyphen_mins(compat: f64) -> (u32, u32) {
     (2, if compat >= 15.0 { 3 } else { 2 })
+}
+
+/// [`hyphen_mins`] for a session (W14b): under Word's data the minimum before the hyphen is the data's own `left` — 1 for
+/// German (`de-word`: Word's German hyphenator has points after one letter, "E-le-na", "e-ter-nit-plat-te": 247 of
+/// 150,000 measured words; used in modes 15 and 14, `hw-de-one*`), 2 for the others.
+fn session_mins(compat: f64, h: &HyphenSession, word: bool) -> (u32, u32) {
+    let (left, right) = hyphen_mins(compat);
+    if word && h.hyphenator().id().ends_with("-word") { (left.min(h.hyphenator().left()).max(1), right) } else { (left, right) }
 }
 
 /// `LETTER.test(ch)` (`/^[\p{L}\p{M}]$/u`).
@@ -163,7 +175,7 @@ pub fn mark_hyphenation(
     {
         return Ok(());
     }
-    let (left, right) = hyphen_mins(cx.ldoc.compat_mode()); // wave 7c (W, item 2)
+    let compat = cx.ldoc.compat_mode(); // wave 7c (W, item 2): the minimums
     let default_lang: &str = &opts.lang;
     let ch_of = |g: &Glyph| -> Vec<u16> { g.ch.as_units().to_vec() };
     let mut k = 0;
@@ -221,6 +233,7 @@ pub fn mark_hyphenation(
             continue;
         }
         let Some(h) = cx.hyph.session_with(&lang, &opts.hyphenation_loaded, !opts.ts_hyphenation_patterns) else { continue };
+        let (left, right) = session_mins(compat, h, !opts.ts_hyphenation_patterns);
         // letter + combining marks -> one NFC code point (the patterns are NFC)
         let mut clusters: Vec<Vec<usize>> = Vec::new();
         for &j in &idx {
@@ -245,12 +258,29 @@ pub fn mark_hyphenation(
         }
         // every unit is a letter or mark (valid code points): the UTF-8 conversion is exact
         let Ok(word) = String::from_utf16(&word) else { continue };
-        for p in h.hyphenate(&word, left, right) {
+        // W14b: a word after an elision ("l'", "d'", "qu'", "dell'", "un'"…: a letter and an apostrophe just before it)
+        // in French and Italian is hyphenated as Word does it — Word's data holds the apostrophe + the word ("'azionando"),
+        // measured (`write/tools/hyphen-lab/elision.mjs`): Italian uses the word's point after ONE letter there
+        // ("all'a-zio-nan-do"), French keeps the point after two letters for some words only ("d'ex-trapolera",
+        // "d'ammo-cète")
+        let apostrophe = |q: &Glyph| q.kind == GlyphKind::Char && matches!(q.ch.as_units(), [0x27] | [0x2019]);
+        let elided = !opts.ts_hyphenation_patterns
+            && matches!(h.hyphenator().id(), "fr-word" | "it-word")
+            && first.checked_sub(1).and_then(|i| glyphs.get(i)).is_some_and(apostrophe)
+            && first.checked_sub(2).and_then(|i| glyphs.get(i)).is_some_and(|q| q.kind == GlyphKind::Char && is_letter(q.ch.as_units()));
+        let points: Vec<u32> = if elided {
+            h.hyphenate(&format!("'{word}"), 2, right).into_iter().filter_map(|p| p.checked_sub(1)).collect()
+        } else {
+            h.hyphenate(&word, left, right)
+        };
+        for p in points {
             let Some(c) = (p as usize).checked_sub(1).and_then(|i| clusters.get(i)) else { continue };
             if let Some(&j) = c.last()
                 && let Some(q) = glyphs.get_mut(j)
             {
                 q.flags.set(GlyphFlags::HYPH, true);
+                // W14b: a point after the word's first letter (German, mode 15) passes the 2-letter minimum of the unit
+                q.flags.set(GlyphFlags::HYPH_ONE, p == 1);
             }
         }
     }
@@ -308,8 +338,9 @@ pub(crate) fn fragment_points(cx: &mut crate::engine::Cx<'_, '_>, p: &crate::par
     {
         return Ok(None);
     }
-    let (left, right) = hyphen_mins(cx.ldoc.compat_mode());
+    let compat = cx.ldoc.compat_mode();
     let Some(h) = cx.hyph.session_with(&lang, &opts.hyphenation_loaded, !opts.ts_hyphenation_patterns) else { return Ok(None) };
+    let (left, right) = session_mins(compat, h, !opts.ts_hyphenation_patterns);
     let mut clusters: Vec<Vec<usize>> = Vec::new();
     for &j in &idx {
         let m = glyphs.get(j).is_some_and(|q| is_mark(q.ch.as_units()));
@@ -398,7 +429,10 @@ pub fn hyphen_candidates_min(gs: &[crate::para::Glyph], i: u32, e: u32, min: u32
             letters += 1;
         }
         // `gs[k + 1]?.kind !== 'shy'`
-        if g.flags.has(GlyphFlags::HYPH) && gs.get(k as usize + 1).is_none_or(|n| n.kind != GlyphKind::Shy) && letters >= min {
+        if g.flags.has(GlyphFlags::HYPH)
+            && gs.get(k as usize + 1).is_none_or(|n| n.kind != GlyphKind::Shy)
+            && (letters >= min || g.flags.has(GlyphFlags::HYPH_ONE))
+        {
             out.push(k);
         }
         k += 1;

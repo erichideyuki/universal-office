@@ -165,12 +165,21 @@ pub fn to_lowercase(units: &[u16]) -> Cow<'_, [u16]> {
 /// `to_uppercase` of a Rust string.
 #[must_use]
 pub fn to_uppercase_str(s: &str) -> String {
+    // ASCII maps within ASCII, one unit to one unit (no special casing below U+0080): the same string, without the
+    // round trip through UTF-16 (gate W7: the layout asks this per character)
+    if s.is_ascii() {
+        return s.to_ascii_uppercase();
+    }
     String::from_utf16_lossy(&to_uppercase(&utf16::from_str(s)))
 }
 
 /// `to_lowercase` of a Rust string.
 #[must_use]
 pub fn to_lowercase_str(s: &str) -> String {
+    // as `to_uppercase_str`: ASCII lowercases within ASCII (the final-sigma rule needs a non-ASCII letter)
+    if s.is_ascii() {
+        return s.to_ascii_lowercase();
+    }
     String::from_utf16_lossy(&to_lowercase(&utf16::from_str(s)))
 }
 

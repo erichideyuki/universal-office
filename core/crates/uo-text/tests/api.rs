@@ -105,3 +105,19 @@ fn table_sizes_and_versions_are_reported() {
     println!("table sizes (bytes): {sizes:?}, total {total}");
     assert!(total < 200_000, "{total}");
 }
+
+/// Gate W7: the ASCII shortcut of the `&str` variants gives what the UTF-16 path gives, for every ASCII character
+/// (alone and in a mixed string) — and a non-ASCII string still goes through the UTF-16 path.
+#[test]
+fn the_ascii_shortcut_of_the_str_variants_is_the_utf16_path() {
+    let full_lower = |s: &str| String::from_utf16_lossy(&case::to_lowercase(&u(s)));
+    let full_upper = |s: &str| String::from_utf16_lossy(&case::to_uppercase(&u(s)));
+    let all: String = (0u8..0x80).map(char::from).collect();
+    for s in std::iter::once(all.clone()).chain((0u8..0x80).map(|b| char::from(b).to_string())) {
+        assert_eq!(case::to_lowercase_str(&s), full_lower(&s), "{s:?}");
+        assert_eq!(case::to_uppercase_str(&s), full_upper(&s), "{s:?}");
+    }
+    assert_eq!(case::to_lowercase_str("Times New ROMAN"), "times new roman");
+    assert_eq!(case::to_lowercase_str("ΟΔΟΣ"), "οδος");
+    assert_eq!(case::to_uppercase_str("straße"), "STRASSE");
+}

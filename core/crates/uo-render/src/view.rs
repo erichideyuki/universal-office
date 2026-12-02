@@ -17,10 +17,11 @@ use crate::list::ItemList;
 use crate::paint::fill::{PatternRaster, RectRaster, Tile, blip_tiles, pattern_raster, rect_gradient_raster};
 use crate::paint::page_fill::{gradient_tile_px, gradient_tile_rgba, page_fill_tile_tw, pattern_rgba};
 use crate::paint::picture::{AdjustParts, BevelParts, Bounds, Painter, effect_bounds, shadow_spec, shape_subs};
-use crate::paint::text_fx::{FxLayer, RunView, fx_layer_set, fx_layers};
+use crate::paint::text_fx::{FxLayer, FxMemo, RunView, fx_layer_set_memo, fx_layers};
 use crate::paint::{PaintError, PaintLimits};
 use crate::resources::Resources;
 use crate::types::{Item, Page, PageFillKind, PictureLook, ShapeItem};
+use std::cell::RefCell;
 use std::sync::Arc;
 use uo_codec::{DecodeError, Limits};
 use uo_drawingml::{
@@ -87,6 +88,8 @@ pub struct RenderView {
     opts: CanvasOptions,
     /// limits of the paint operations (a host short of memory lowers `max_fx_px`)
     pub limits: PaintLimits,
+    /// the blurred text-effect masks of [`Self::fx_layer_set`] (gate W5: equal runs blur once)
+    fx_memo: RefCell<FxMemo>,
 }
 
 /// What [`RenderView::into_parts`] keeps of a view besides its resources and pages (opaque).
@@ -117,6 +120,7 @@ impl RenderView {
             mark: DeltaMark::new(generation),
             opts: CanvasOptions::default(),
             limits: PaintLimits::DEFAULT,
+            fx_memo: RefCell::new(FxMemo::new()),
         }
     }
 
@@ -130,7 +134,7 @@ impl RenderView {
         if self.dec.is_some() {
             return Err(Box::new(self));
         }
-        let RenderView { res, dec: _, pages, apps, mark, opts, limits } = self;
+        let RenderView { res, dec: _, pages, apps, mark, opts, limits, fx_memo: _ } = self;
         Ok((res, pages, ViewRest { apps, mark, opts, limits }))
     }
 
@@ -138,7 +142,7 @@ impl RenderView {
     #[must_use]
     pub fn from_parts(res: Resources, pages: Vec<Page>, rest: ViewRest) -> RenderView {
         let ViewRest { apps, mark, opts, limits } = rest;
-        RenderView { res, dec: None, pages, apps, mark, opts, limits }
+        RenderView { res, dec: None, pages, apps, mark, opts, limits, fx_memo: RefCell::new(FxMemo::new()) }
     }
 
     /// An empty view fed by [`RenderView::push_message`].
@@ -272,7 +276,8 @@ impl RenderView {
         let res = self.resources();
         let fx = list.run(*run).and_then(|s| s.fx).and_then(|id| res.text_fx(id)).ok_or(ViewError::WrongItem)?;
         let view = RunView::of(list, it, res).ok_or(ViewError::NoResource)?;
-        Ok(fx_layer_set(&view, fx, &res.symbols, ppt, res.sym(*color), &self.limits)?)
+        let mut memo = self.fx_memo.borrow_mut();
+        Ok(fx_layer_set_memo(&view, fx, &res.symbols, ppt, res.sym(*color), &self.limits, &mut memo)?)
     }
 
     /// `patternRaster(pattern, x, y, w, h, 15)` of a shape with an `a:pattFill` (canvas.ts:464).

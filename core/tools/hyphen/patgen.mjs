@@ -2,7 +2,8 @@
 // core/docs/modules/uo-docx-layout.md "Hyphenation equal to Word (as built)"). Used by gen_word_patterns.mjs.
 //
 // The input is a list of words with Word's points; a point k (letters before the hyphen) is known for 2 <= k <= n - 2
-// (Word's minimums: 2 before; 3 after in compatibility mode 15, 2 in modes <= 14), the others are "don't care". Levels
+// (Word's minimums: 2 before — 1 in German, W14b; 3 after in compatibility mode 15, 2 in modes <= 14), the others are
+// "don't care". Levels
 // 1, 2, … alternate: an odd level adds breaks where Word has one and the patterns do not, an even level removes the
 // extra ones. Per level and pattern length (letters and the word-boundary dots), the candidates are the windows around
 // the slots the patterns get wrong; a candidate is kept when good * gw - bad * bw >= threshold, where good counts the
@@ -20,12 +21,12 @@ export const LEVELS = [[1, 3, 10], [1, 3, 10], [1, 2, 4], [1, 2, 4], [1, 1, 2], 
 
 /** A word with Word's points: s = ['.', letters…, '.'], tgt[slot] (slot j lies between s[j-1] and s[j], j - 1 letters
  *  before it): 1 break, 0 none, -1 unknown; v the current pattern values. */
-export function prepare(word, pts) {
+export function prepare(word, pts, minLeft = 2) {
   const s = ['.', ...word.toLowerCase(), '.'];
   const n = s.length - 2;
   const tgt = new Int8Array(s.length + 1).fill(-1);
   const set = new Set(pts);
-  for (let k = 2; k <= n - 2; k++) tgt[k + 1] = set.has(k) ? 1 : 0;
+  for (let k = minLeft; k <= n - 2; k++) tgt[k + 1] = set.has(k) ? 1 : 0;
   return { word, s, n, tgt, v: new Uint8Array(s.length + 1) };
 }
 
@@ -101,9 +102,10 @@ export function patText(str, vals) {
   return out;
 }
 
-/** Trains the levels over `entries` ([word, points][]); returns the sorted pattern texts and a report. */
-export function generate(entries, levels = LEVELS) {
-  const words = entries.map(([w, p]) => prepare(w, p));
+/** Trains the levels over `entries` ([word, points][]); returns the sorted pattern texts and a report. `minLeft`: the
+ *  first known point (2; 1 for German, whose Word hyphenator has points after one letter, W14b). */
+export function generate(entries, levels = LEVELS, minLeft = 2) {
+  const words = entries.map(([w, p]) => prepare(w, p, minLeft));
   const report = [`${words.length} words, ${wrongSlots(words)} known slots wrong without patterns`];
   const patterns = new Map();
   let L = 1;
