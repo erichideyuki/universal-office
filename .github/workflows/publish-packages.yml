@@ -33,6 +33,12 @@ name: Release
 #   5. site     deploys the site of the build (the github-pages environment
 #               accepts main and the tags v*).
 #
+# The tag and the registries cannot disagree: `check` refuses a tag that is not
+# v<version> of the tagged commit's files, and tools/lib/check-release-artifacts.mjs
+# (in the build, and again right before `npm stage publish` and `nuget push`)
+# refuses any .tgz/.nupkg whose version — or whose dependency on another
+# package of the project — is not exactly <version>.
+#
 # Versions already on a registry are skipped, so a failed publish can be re-run
 # ("Re-run failed jobs"; if go-live timed out waiting for the approvals, approve
 # them and re-run it). A staged npm version is not on npm until approved, so a
@@ -254,6 +260,10 @@ jobs:
           done < out/npm/order.txt
           cat out/npm/packages.txt
 
+      # the version inside each tarball (and of its @universal-office/* dependencies) is the release's
+      - name: Every package at the version
+        run: node tools/lib/check-release-artifacts.mjs "${{ needs.check.outputs.version }}" out/npm
+
       # what the publish run will do, without uploading: the registry's own checks of each tarball
       - name: Stage publish (dry run)
         shell: bash
@@ -410,6 +420,10 @@ jobs:
             unzip -l "$pkg" | grep -E 'runtimes/|\.dll$|README' || true
           done
 
+      # the version inside each .nupkg (and of its UniversalOffice.* dependencies, [x.y.z]) is the release's
+      - name: Every package at the version
+        run: node tools/lib/check-release-artifacts.mjs "${{ needs.check.outputs.version }}" out/nuget
+
       - uses: actions/upload-artifact@v7
         with:
           name: nuget-${{ needs.check.outputs.version }}
@@ -479,6 +493,11 @@ jobs:
       contents: read
       id-token: write   # Trusted Publishing and --provenance
     steps:
+      # only the release scripts of the tagged commit (nothing is built here)
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/lib
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -494,6 +513,10 @@ jobs:
           path: out/npm
           run-id: ${{ needs.build-run.outputs.id }}
           github-token: ${{ github.token }}
+
+      # the tag's version = the version inside every tarball (and of its @universal-office/* dependencies)
+      - name: Every package at the tag's version
+        run: node tools/lib/check-release-artifacts.mjs "${{ needs.check.outputs.version }}" out/npm
 
       - name: Stage publish
         shell: bash
@@ -523,9 +546,18 @@ jobs:
       NUGET_USER: ${{ secrets.NUGET_USER }}
       NUGET_KEY_SECRET: ${{ secrets.NUGET_API_KEY }}
     steps:
+      # only the release scripts of the tagged commit (nothing is built here)
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/lib
+
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - uses: actions/download-artifact@v8
         with:
@@ -533,6 +565,10 @@ jobs:
           path: out/nuget
           run-id: ${{ needs.build-run.outputs.id }}
           github-token: ${{ github.token }}
+
+      # the tag's version = the version inside every .nupkg (and of its UniversalOffice.* dependencies)
+      - name: Every package at the tag's version
+        run: node tools/lib/check-release-artifacts.mjs "${{ needs.check.outputs.version }}" out/nuget
 
       - name: nuget.org login (Trusted Publishing)
         id: login
