@@ -25,7 +25,8 @@ export function pointToRelease(text, version) {
 /** site/assets/downloads.js: its VERSION (the badges build their links from it). Fails if the line is gone. */
 export function setDownloadsVersion(js, version) {
   checkReleaseVersion(version);
-  const re = /(\bvar VERSION = ')[^']*(';)/;
+  // the code line only (a comment that quotes it is left alone)
+  const re = /^(\s*var VERSION = ')[^']*(';)/m;
   if (!re.test(js)) throw new Error("downloads.js: no `var VERSION = '…';` line to set");
   return js.replace(re, (_, a, b) => `${a}${version}${b}`);
 }

@@ -44,12 +44,22 @@
     </p>
     <div class="cta">
       <a class="btn primary" href="#download">Download the app →</a>
+      <a class="btn" href="#developers">Embed it in your product →</a>
     </div>
     <div class="try">
       <span class="try-label">or try it live in your browser:</span>
       <a class="try-btn write" href="live.html"><img src="assets/icons/write.svg" alt="" />Write</a>
       <a class="try-btn sheet" href="live-sheet.html"><img src="assets/icons/sheet.svg" alt="" />Sheet</a>
       <a class="try-btn slides" href="live-slides.html"><img src="assets/icons/slides.svg" alt="" />Slides</a>
+    </div>
+    <div class="hero-dev">
+      <p>
+        <strong>Building a product?</strong> The same editors are web components on npm —
+        <code>&lt;universal-write&gt;</code>, <code>&lt;universal-sheet&gt;</code>,
+        <code>&lt;universal-slides&gt;</code> and the viewers — and the same engine is on NuGet
+        for .NET: one Rust core, compiled to WebAssembly for the browser. Open source, MIT.
+      </p>
+      <code class="hero-install">npm install @universal-office/write</code>
     </div>
   </section>
 
@@ -68,10 +78,7 @@
           reference app, full editing (styles, lists, tables, headers/footers, comments),
           and export to PDF, HTML, Markdown, ODT, and XPS.
         </p>
-        <a class="try-live" href="live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>Try it live in your browser</a>
-        <div class="downloads" data-downloads="write">
-          <noscript><a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4">Download Universal Office (Beta) for Windows, macOS and Linux</a></noscript>
-        </div>
+        <div class="formats"><span>.docx</span><span>.doc</span><span>.odt</span></div>
       </div>
 
       <div class="card sheet">
@@ -84,10 +91,7 @@
           Spreadsheet compatible with <strong>.xlsx</strong>. Calculation engine,
           number formatting with locale fidelity, and lossless round-trip of the OOXML package.
         </p>
-        <a class="try-live" href="live-sheet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>Try it live in your browser</a>
-        <div class="downloads" data-downloads="sheet">
-          <noscript><a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4">Download Universal Office (Beta) for Windows, macOS and Linux</a></noscript>
-        </div>
+        <div class="formats"><span>.xlsx</span><span>.xlsm</span><span>.xls</span></div>
       </div>
 
       <div class="card slides">
@@ -100,11 +104,37 @@
           Presentation editor compatible with <strong>.pptx</strong>. Layouts, masters,
           and faithful slide rendering.
         </p>
-        <a class="try-live" href="live-slides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>Try it live in your browser</a>
-        <div class="downloads" data-downloads="slides">
-          <noscript><a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4">Download Universal Office (Beta) for Windows, macOS and Linux</a></noscript>
+        <div class="formats"><span>.pptx</span><span>.ppt</span></div>
+      </div>
+    </div>
+
+    <div class="get" data-download-panel>
+      <div class="get-head">
+        <img src="assets/icons/universal-office.svg" alt="" />
+        <div>
+          <h3>Universal Office <span class="beta">Beta</span></h3>
+          <p>Version <span data-dl-version>0.9.4</span> · Write, Sheet and Slides in one install · works offline</p>
         </div>
       </div>
+      <div class="get-main">
+        <a class="btn primary" data-dl-primary href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4">Download the app</a>
+        <div class="live-pick">
+          <button type="button" aria-haspopup="true" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>
+            Try it live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="live-menu">
+            <a href="live.html"><img src="assets/icons/write.svg" alt="" /><div><b>Write</b><span>Open a sample .docx in the browser</span></div></a>
+            <a href="live-sheet.html"><img src="assets/icons/sheet.svg" alt="" /><div><b>Sheet</b><span>Open a sample .xlsx in the browser</span></div></a>
+            <a href="live-slides.html"><img src="assets/icons/slides.svg" alt="" /><div><b>Slides</b><span>Open a sample .pptx in the browser</span></div></a>
+          </div>
+        </div>
+      </div>
+      <div class="platforms" id="platforms" data-dl-platforms>
+        <noscript><a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4">Download Universal Office (Beta) for Windows, macOS and Linux</a></noscript>
+      </div>
+      <p class="get-note">The builds are not signed yet: SmartScreen (Windows) and Gatekeeper (macOS) warn on install. <a data-dl-all href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4">All files of this release</a></p>
     </div>
   </section>
 

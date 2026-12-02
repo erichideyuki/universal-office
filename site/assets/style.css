@@ -372,17 +372,68 @@ html.live-page body { display: flex; flex-direction: column; overflow: hidden; }
 }
 .browsers li span { font-size: 12.5px; color: var(--text-soft); }
 
-/* inside an editor's card, above its download badges */
-.try-live {
-  display: inline-flex; align-items: center; gap: 6px;
-  margin: 2px 0 10px; font-size: 14px; font-weight: 600;
+/* the landing's download panel, under the three editors' cards: one app, so one set of
+   installers (filled in by assets/downloads.js) and one "Try it live" with an editor menu */
+#download .card p { flex: 0 1 auto; }
+.formats { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.formats span {
+  font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text-soft);
 }
-.try-live svg { width: 18px; height: 18px; }
-/* the link and the badges line up across the three cards, whatever the text above */
-#download .card .try-live { margin-top: auto; align-self: flex-start; }
-.card.write .try-live { color: var(--write); }
-.card.sheet .try-live { color: var(--sheet); }
-.card.slides .try-live { color: var(--slides); }
+.get {
+  margin-top: 20px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-soft); padding: 24px;
+  display: grid; grid-template-columns: 1fr auto; gap: 18px 28px; align-items: center;
+}
+.get-head { display: flex; gap: 14px; align-items: center; }
+.get-head img { width: 48px; height: 48px; display: block; }
+.get-head h3 { margin: 0; font-size: 19px; }
+.get-head p { margin: 2px 0 0; color: var(--text-soft); font-size: 14px; }
+.get-main { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.get-main .btn { padding: 11px 20px; }
+.get-main .btn small { font-weight: 500; opacity: 0.85; margin-left: 6px; }
+.platforms {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 0.8fr 1fr 1.6fr 0.8fr; gap: 12px 20px;
+  border-top: 1px solid var(--border); padding-top: 18px; scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.platform h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); }
+.platform ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.platform .arch { color: var(--text-soft); font-weight: 500; }
+.platform .soon { color: var(--text-soft); font-weight: 500; }
+.platform .soon em {
+  font-style: normal; font-size: 11px; border: 1px dashed var(--border); border-radius: 999px;
+  padding: 1px 7px; margin-left: 6px;
+}
+.get-note { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--text-soft); }
+.live-pick { position: relative; }
+.live-pick > button {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 11px 16px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: inherit; font-weight: 600; font-size: 15px;
+}
+.live-pick > button svg { width: 18px; height: 18px; }
+.live-pick > button:hover { background: var(--bg-soft); }
+.live-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; min-width: 290px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .15); padding: 6px; display: none;
+}
+.live-pick.open .live-menu { display: block; }
+.live-menu a { display: flex; gap: 12px; align-items: center; padding: 9px 10px; border-radius: 8px; color: var(--text); }
+.live-menu a:hover, .live-menu a:focus-visible { background: var(--bg-soft); text-decoration: none; }
+.live-menu img { width: 30px; height: 30px; }
+.live-menu b, .live-menu span { line-height: 1.35; }
+.live-menu b { display: block; font-size: 14.5px; }
+.live-menu span { display: block; font-size: 12.5px; color: var(--text-soft); white-space: nowrap; }
+.get [data-dl-primary][hidden] { display: none; }
+.get.mobile .live-pick > button { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (max-width: 480px) { .get .platforms { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .get { grid-template-columns: 1fr; }
+  .get-main { justify-content: flex-start; }
+  .platforms { grid-template-columns: repeat(2, 1fr); }
+  .live-menu { left: 0; right: auto; }
+}
 
 .hero-note { margin-top: 14px; font-size: 13.5px; color: var(--text-soft); }
 .section-eyebrow {
@@ -409,11 +460,6 @@ html.live-page body { display: flex; flex-direction: column; overflow: hidden; }
 /* Cards de produto */
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-/* três colunas só cabem com os selos de download inteiros (não quebram linha) */
-@media (max-width: 1060px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .cards:not(.two) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-}
 .cards.two { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 860px) { .cards, .cards.two { grid-template-columns: 1fr; } }
 
@@ -797,4 +843,18 @@ footer.site-footer {
   border: 1px solid var(--border);
   border-radius: 10px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* the hero's developers line: the web components and the NuGet packages */
+.hero-dev {
+  max-width: 760px; margin: 30px auto 0; padding: 16px 20px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-soft);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.hero-dev p { margin: 0; font-size: 14.5px; color: var(--text-soft); }
+.hero-dev p strong { color: var(--text); }
+.hero-dev p code { font-size: 13px; color: var(--text); }
+.hero-install {
+  font-size: 13.5px; padding: 6px 12px; border-radius: 6px; white-space: nowrap; max-width: 100%; overflow-x: auto;
+  background: var(--bg); border: 1px solid var(--border); color: var(--text);
 }
