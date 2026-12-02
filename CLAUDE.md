@@ -378,6 +378,12 @@ be built on a separate preservation project the user is starting. Facts and cons
   intermediates: rounding can differ from SSE2 and move layout or numbers). Same code, the target chosen by the machine:
   x86_64/arm64 for 64-bit Windows, i686 (SSE2) for 32-bit Windows on Pentium 4-class CPUs, i586 for the 9x-era machines —
   and a test that the i586 build lays out and formats exactly as the others.
+- Toolchain policy (agreed with the user): the CURRENT stable Rust wherever it reaches — Windows 10/11, macOS, Linux,
+  WebAssembly — so the supported systems never run a build from an old compiler or std with known vulnerabilities. The
+  forks (rust9x, the win7 toolchain) build ONLY the legacy targets, and a legacy build is never what a current system gets
+  (the installer/launcher picks by OS version). On Windows 95 a vulnerability from an older fork is one more among the
+  many the system already has; it is accepted there and never carried to a current system. The engine's code therefore
+  compiles with both: the current toolchain and the fork's (older) one — features of a newer Rust wait, or get a fallback.
 - The web components and Electron (Windows 10+) cannot reach those systems: they need a native shell (Win32 is the one
   API from Windows 95 to 11). Proposal, not decided: the display list painted by a software rasterizer in Rust and handed
   to the OS as a bitmap (`SetDIBitsToDevice` exists since Windows 95), so the pixels are the same on every system. It is a
