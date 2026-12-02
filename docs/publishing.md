@@ -86,7 +86,10 @@ which releases those artifacts without rebuilding anything.
 3. **Publish: push the tag** on the commit that was built:
    `git tag v<version> <commit> && git push origin v<version>`. The tag's run (`Publish
    v<version>`) takes the latest successful `Build <version>` of that commit (it fails
-   if there is none — build first) and, from its artifacts:
+   if there is none — build first) and, from its artifacts (each `.tgz` and `.nupkg`
+   checked first by `tools/lib/check-release-artifacts.mjs`: its version, and that of its
+   dependencies on the project's other packages, must be exactly the tag's — so the tag
+   and the version on npm and nuget.org cannot differ):
    - **npm**: each package is STAGED with `--provenance`, in the order below; it is
      not installable until a maintainer approves it with 2FA (on npmjs.com, the
      package page, or `npm stage list` and `npm stage approve <stage-id>`), in the same order.
