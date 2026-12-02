@@ -10,7 +10,7 @@ use super::error::{api, with_doc};
 use super::handles::{UoBodyWriter, UoDocx, UoParagraphProps, UoRowTemplate, UoSampleSet};
 use super::options::{UoBodyWriterOptions, UoParagraphFormat, UoRunFormat};
 use super::wire::{Reader, list, out_handle, out_str_opt, put, raw, rf, rm, utf8, utf8_opt};
-use crate::UoBuf;
+use crate::{UoBuf, UoCancel, editing_cancel};
 
 // ───────────────────────────── body writer ─────────────────────────────
 
@@ -143,7 +143,8 @@ pub unsafe extern "C" fn uo_row_template_take(d: *mut UoDocx, marker: *const u8,
     }
 }
 
-/// `pairs`: `count`, then `(name, value?)`.
+/// `pairs`: `count`, then `(name, value?)`. `cancel`: null, or a `UoCancel` whose raise stops the call with
+/// `CANCELLED`, no row added and the document as it was (S7).
 ///
 /// # Safety
 /// The module contract: each `(ptr, len)` is null or readable for `len` bytes during the call, each handle is null
@@ -155,12 +156,14 @@ pub unsafe extern "C" fn uo_row_template_append(
     pairs: *const u8,
     plen: usize,
     remove_remaining: i32,
+    cancel: *const UoCancel,
 ) -> i32 {
     // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
     unsafe {
+        let cancel = editing_cancel(cancel);
         with_doc(d, |u| {
             let p = Reader::new(raw(pairs, plen)?).pairs()?;
-            rm(t)?.0.append(&mut u.doc, &p, remove_remaining != 0)
+            rm(t)?.0.append_with_cancel(&mut u.doc, &p, remove_remaining != 0, cancel)
         })
     }
 }

@@ -2,6 +2,7 @@
 //! takes the formatting of the first unit found. The `Regex` overloads are not ported (U13);
 //! the one regex the API uses itself (`#\{[A-Za-z0-9]+\}`) is a hand matcher.
 
+use super::cancel::Cancel;
 use super::document::DocxDocument;
 use super::dom::{Dom, NodeId, n};
 use super::error::{ApiError, Result};
@@ -39,30 +40,61 @@ pub fn replace(
     whole_word: bool,
     scope: TextScope,
 ) -> Result<usize> {
+    replace_with_cancel(doc, find, replacement, case_sensitive, whole_word, scope, Cancel::NONE)
+}
+
+/// [`replace`] that stops when `cancel` is raised (S7): checked before each paragraph and each
+/// occurrence and inside the walks of one occurrence; a cancelled call fails with
+/// `ErrorKind::Cancelled` and leaves the document as it was ([`DocxDocument::all_or_nothing`]).
+pub fn replace_with_cancel(
+    doc: &mut DocxDocument,
+    find: &str,
+    replacement: Option<&str>,
+    case_sensitive: bool,
+    whole_word: bool,
+    scope: TextScope,
+    cancel: Cancel,
+) -> Result<usize> {
     if find.is_empty() {
         return Err(ApiError::argument("The value cannot be an empty string. (Parameter 'find')"));
     }
-    let mut count = 0;
-    for root in roots(doc, scope)? {
-        for p in pt::paragraphs(&doc.dom, root) {
-            count += replace_in_paragraph(&mut doc.dom, p, find, replacement.unwrap_or(""), case_sensitive, whole_word)?;
+    doc.all_or_nothing_if(cancel, |doc| {
+        let mut count = 0;
+        for root in roots(doc, scope)? {
+            for p in pt::paragraphs(&doc.dom, root) {
+                cancel.check()?;
+                count += replace_in_paragraph(&mut doc.dom, p, find, replacement.unwrap_or(""), case_sensitive, whole_word, cancel)?;
+            }
         }
-    }
-    Ok(count)
+        Ok(count)
+    })
 }
 
 /// Replaces the parameter `#{name}` (case-insensitive, whole word).
 pub fn replace_parameter(doc: &mut DocxDocument, name: &str, value: Option<&str>) -> Result<usize> {
-    replace(doc, &parameter(name), value, false, true, TextScope::Document)
+    replace_parameter_with_cancel(doc, name, value, Cancel::NONE)
+}
+
+/// [`replace_parameter`] that stops when `cancel` is raised (as [`replace_with_cancel`]).
+pub fn replace_parameter_with_cancel(doc: &mut DocxDocument, name: &str, value: Option<&str>, cancel: Cancel) -> Result<usize> {
+    replace_with_cancel(doc, &parameter(name), value, false, true, TextScope::Document, cancel)
 }
 
 /// Replaces several parameters, in order.
 pub fn replace_parameters(doc: &mut DocxDocument, parameters: &[(&str, Option<&str>)]) -> Result<usize> {
-    let mut total = 0;
-    for (k, v) in parameters {
-        total += replace_parameter(doc, k, *v)?;
-    }
-    Ok(total)
+    replace_parameters_with_cancel(doc, parameters, Cancel::NONE)
+}
+
+/// [`replace_parameters`] that stops when `cancel` is raised; a cancel undoes the parameters
+/// already replaced by this call too (the whole call is one unit).
+pub fn replace_parameters_with_cancel(doc: &mut DocxDocument, parameters: &[(&str, Option<&str>)], cancel: Cancel) -> Result<usize> {
+    doc.all_or_nothing_if(cancel, |doc| {
+        let mut total = 0;
+        for (k, v) in parameters {
+            total += replace_parameter_with_cancel(doc, k, *v, cancel)?;
+        }
+        Ok(total)
+    })
 }
 
 pub(crate) fn replace_in_paragraph(
@@ -72,20 +104,23 @@ pub(crate) fn replace_in_paragraph(
     replacement: &str,
     case_sensitive: bool,
     whole_word: bool,
+    cancel: Cancel,
 ) -> Result<usize> {
-    let text = ParagraphText::build(dom, p);
-    let matches = text.find(find, case_sensitive, whole_word);
+    let text = ParagraphText::build_with_cancel(dom, p, cancel)?;
+    let matches = text.find_with_cancel(find, case_sensitive, whole_word, cancel)?;
     for &(s, l) in matches.iter().rev() {
+        cancel.check()?;
         text.replace(dom, s, l, replacement)?;
     }
     Ok(matches.len())
 }
 
 /// `Replace(paragraph, AnyParameter, replacement)`.
-pub(crate) fn replace_any_parameter(dom: &mut Dom, p: NodeId, replacement: &str) -> Result<usize> {
-    let text = ParagraphText::build(dom, p);
+pub(crate) fn replace_any_parameter(dom: &mut Dom, p: NodeId, replacement: &str, cancel: Cancel) -> Result<usize> {
+    let text = ParagraphText::build_with_cancel(dom, p, cancel)?;
     let matches = text.find_any_parameter();
     for &(s, l) in matches.iter().rev() {
+        cancel.check()?;
         text.replace(dom, s, l, replacement)?;
     }
     Ok(matches.len())

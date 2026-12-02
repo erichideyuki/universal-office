@@ -215,7 +215,7 @@ fn m1_each_export_family_returns_its_live_bytes() {
                 take(b);
                 let pr = pairs(&[("Name", Some("Ana")), ("Other", None)]);
                 let mut c = 0;
-                assert_eq!(uo_docx_text_replace_parameters(d, pr.as_ptr(), pr.len(), &raw mut c), 0);
+                assert_eq!(uo_docx_text_replace_parameters(d, pr.as_ptr(), pr.len(), std::ptr::null(), &raw mut c), 0);
                 // the sanitizer one-shot and two-phase
                 let o = sanitize_opts(CONTENT_FLAGS, &fields, &schemes);
                 let _ = uo_docx_sanitize(d, &raw const o);

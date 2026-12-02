@@ -316,6 +316,7 @@ limits types and `OpcPartName`).
 | 3 | `DocxDocument`, `DocxBodyWriter`, `DocxTableRowTemplate`, `DocxParagraphProperties` get `Dispose()` (`IDisposable`) | 4 added |
 | 4 | `DocxCustomInlines.Create(string, string, XElement?)` returning an `XElement` is removed (unused by clickCompliance and by the frozen tests; it would need an rPr fragment parser in Rust) | removed (D3A-2) |
 | 5 | `DocxText.Replace(doc, Regex, …)` is removed (§1.6) | removed |
+| 6 | S7 (§9 "S7 as built"): `CancellationToken ct = default` appended to `DocxText.Replace`, `ReplaceParameter`, `ReplaceParameters`, `DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText`, `DocxTableRowTemplate.Append` | 6 changed signatures (source compatible) |
 
 Semantic differences that no signature shows: exception **messages are the Rust core's, in English** (0.9's were
 Portuguese; classes and properties are equal and nothing matches on messages, D3A-8); bad JSON throws the public
@@ -507,8 +508,9 @@ Fuzzing (stable driver, `fuzz/src/d3.rs`, 150 s each after the seeds of the fixt
 
 The sanitizer (`DocxSanitizer`) is the host's security boundary. The port kept the C# behaviour exactly
 (parity); what follows are the findings of the review of that behaviour. Since gate SEC2 (2026-12-01) S1-S5 and S8
-are fixed and S7 partly, by the rules of "SEC2 — rules from other libraries and Word" below; the C# behaviour stays
-behind `SanitizeOptions::csharp_09` for the parity replays.
+are fixed and S7 partly, by the rules of "SEC2 — rules from other libraries and Word" below, and S2 became a closed list
+of root relationship types ("S2 as built"); the C# behaviour stays behind `SanitizeOptions::csharp_09` for the parity
+replays.
 
 | # | Finding | Severity | Evidence / recommendation |
 |---|---|---|---|
@@ -586,11 +588,11 @@ the desktop app):
 | # | Other libraries | Word | .NET rule | Browser rule | Electron rule (= Word) | Done |
 |---|---|---|---|---|---|---|
 | S1 | no library checks schemes; System.IO.Packaging refuses an internal absolute target | refuses the file; repaired = dead link | every hyperlink relationship is scheme-checked whatever its mode: an internal one with an absolute URI outside the allowed schemes is removed and its `w:hyperlink` unwrapped to text | already safe: Ctrl+click opens only http/https/mailto (now case-insensitive in the editor, as Word), other targets are only reported in `udv-link-click` | http/https/mailto open in the system browser (now also from Write: the desktop blocked them); every other scheme does not open (Word asks first: see "for the maintainer") | yes |
-| S2 | no sanitizer documents it; Office uses few root types | ignores external/unknown root relationships; drops a root hyperlink on save; refuses an internal one | the package relationships go through the same walk as the parts (unsafe types, external non-hyperlinks, disallowed schemes removed) | n/a (the components never follow root relationships) | n/a | yes |
+| S2 | no sanitizer documents it; Office uses few root types | ignores external/unknown root relationships; drops a root hyperlink on save; refuses an internal one | the package relationships go through the same walk as the parts (unsafe types, external non-hyperlinks, disallowed schemes removed); since the gate answer (b), a closed list of root types ("S2 as built") | n/a (the components never follow root relationships) | n/a | yes |
 | S3 | LibreOffice makes `href` a live link; no converter filters it | `href` is a live shape link, `o:href` is ignored | `href`/`o:href` on VML elements keep only allowed URLs and internal anchors (`#…`); the shape stays | n/a: the readers do not make VML `href` a link (no link box) | n/a (same) | yes |
 | S4 | passed through (LibreOffice), not covered (CDR) | not in the document until a user inserts the building block | the glossary document and the comments part are swept like the stories: objects/controls/altChunk removed, fields outside the allowlist replaced by their result, links scheme-checked (their relationships were already walked) | n/a (no Quick Parts gallery reads the glossary) | n/a | yes |
 | S5 | spec: no field; LibreOffice/Pandoc have had bugs on it | no field; the instruction becomes plain text, saved so | Word's result: the field characters go and each `instrText` becomes a `w:t` with the same text (no reader can take it for a field) | the readers already show no field for it | same | yes |
-| S7 | size caps (Open XML SDK `MaxCharactersInPart`, default unlimited), linear algorithms; no library budgets find/replace | linear open | caps at open already bound the input (part bytes, elements, depth); `ReplaceTextWithImage` finds the next `docPr` id once and counts up (was a walk of every story per match; same ids). Left: the per-match rebuild of the paragraph text in `ReplaceTextWithImage` (quadratic in matches per paragraph) — see below | the session's own caps (W4) | same | partly |
+| S7 | size caps (Open XML SDK `MaxCharactersInPart`, default unlimited), linear algorithms; no library budgets find/replace | linear open | caps at open already bound the input (part bytes, elements, depth); `ReplaceTextWithImage` finds the next `docPr` id once and counts up (was a walk of every story per match; same ids). Left: the per-match rebuild of the paragraph text in `ReplaceTextWithImage` (quadratic in matches per paragraph) — see below; since 2026-12-02 the replace calls take a `CancellationToken` and a cancel leaves the document unchanged ("S7 as built") | the session's own caps (W4) | same | partly (cancellable) |
 | S8 | OPC: only UTF-8/UTF-16; System.Xml refuses 1252, Latin-1 for 8859-1, throws on invalid UTF-8 | decodes 1252 as code page 1252, 8859-1 as Latin-1; refuses invalid UTF-8 | bytes that are not UTF-8 under a `windows-1252`/`ISO-8859-1` declaration are decoded as Word does (in `uo-opc`, so every reader agrees); the output is UTF-8. Invalid UTF-8 under a UTF-8 declaration: refused by default, `ReplaceInvalidUtf8` opens with U+FFFD, `TryOpen` answers false (round 2) | same decoding; damaged text opens with a recovery notice and `*-text-recovered` (round 2) | same | yes (round 2) |
 
 **Compatibility:** `SanitizeOptions::csharp_09` (hidden; ABI flag bit 31 `CSHARP_09`) keeps the C# 0.9 behaviour of S1-S5 for
@@ -619,7 +621,9 @@ instead of launched in the smoke run; the rest stays denied (`window-open-blocke
 
 Answered 2026-12-01: (1) "like Word" and (2) "refuse in .NET with a bypass and a `Try…` method; the components may open with a
 recovery notice" are built below ("SEC2 round 2"); (3) and (4) are research only, written for the maintainer in
-`core/docs/gate-0.10-decisions.md` "SEC2 — S7 e S2: recomendações".
+`core/docs/gate-0.10-decisions.md` "SEC2 — S7 e S2: recomendações". (4) was then answered "(b) closed list": built below
+("S2 as built"); (3) was answered "a `CancellationToken` is mandatory; measure the other libraries first": built below ("S7
+as built").
 
 ### SEC2 round 2 (gate answers of 2026-12-01, Opus 5.5)
 
@@ -721,6 +725,134 @@ the same worktree is the likely cause; not verified separately); `shared/ui`
 **3. S7 and S2** — research only: `core/docs/gate-0.10-decisions.md` "SEC2 — S7 e S2: recomendações" (measured: `replace` /
 `replace_text_with_image` are quadratic in the matches of one paragraph, about N^2.5 for the image case; `ParagraphText.Find` is
 linear — the S7 row above overstated it).
+
+### S2 as built (gate answer (b) of 2026-12-01, Opus 5.5)
+
+The maintainer chose (b): a closed list at the package root, without the host opt-in of (d). `remove_unsafe`
+(`src/api/sanitizer.rs`; every sanitizing path: `sanitize`/`sanitize_begin` with `remove_unsafe_content`, the C ABI, the
+.NET `DocxSanitizer.Sanitize` and `RemoveUnsafeContent`) now removes every relationship of `_rels/.rels` that is external
+or whose type is not in `PACKAGE_ROOT_ALLOWED_TYPES` (`is_allowed_root_relationship_type`, compared ASCII-case-insensitively
+like the API's own main-part and property lookups, so nothing the API itself recognizes is dropped). The parts only those
+relationships reached become unreachable and the save's `collect_garbage` deletes them with their own `.rels` and content-type
+overrides (tested). No new option; `csharp_09` keeps the 0.9 behaviour (its S2 code path is untouched).
+
+| Kept | Type URI | Source |
+|---|---|---|
+| main document, Transitional | `http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument` | ECMA-376 Part 4; Word's Transitional save |
+| main document, Strict | `http://purl.oclc.org/ooxml/officeDocument/relationships/officeDocument` | ECMA-376 Part 1; Open XML SDK `OpenXmlNamespaceResolver.cs`; Apache POI `STRICT_CORE_DOCUMENT`; Word's Strict save |
+| core properties (both classes) | `http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties` | ECMA-376 Part 2 (OPC); Word writes it in Transitional AND Strict |
+| core properties, ECMA-376 1st edition | `http://schemas.openxmlformats.org/officeDocument/2006/relationships/metadata/core-properties` (POI spells it `officedocument`) | Apache POI `CORE_PROPERTIES_ECMA376`; LibreOffice `ooxmldocpropimport.cxx` reads it first |
+| core properties, Strict variant | `http://purl.oclc.org/ooxml/officeDocument/relationships/metadata/core-properties` | LibreOffice `ooxmldocpropimport.cxx` ("OOXML strict"); Word does not write it |
+| extended (app) properties | `http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties` / `http://purl.oclc.org/ooxml/officeDocument/relationships/extendedProperties` | ECMA-376 Part 4 / Part 1 §22.2; SDK table; POI `STRICT_EXTENDED_PROPERTIES`; Word's two saves |
+| custom properties | `http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties` / `http://purl.oclc.org/ooxml/officeDocument/relationships/customProperties` | ECMA-376 Part 4 / Part 1; SDK table; Word's two saves |
+| thumbnail | `http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail` / `http://purl.oclc.org/ooxml/officeDocument/relationships/metadata/thumbnail` | ECMA-376 Part 2 (OPC) and Part 1 "Thumbnail Part"; the SDK maps the Strict one to the OPC one |
+| sensitivity label | `http://schemas.microsoft.com/office/2020/02/relationships/classificationlabels` (one spelling) | [MS-OI29500] "Sensitivity Label Information Part" (<https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/c0599e21-b77f-475e-99e0-bd647f60bcbb>): "shall be the target of a relationship in the package-relationship item", stored as `/docMetadata/LabelInfo.xml` |
+
+Removed at the root (examples, all tested): `customUI` (`http://schemas.microsoft.com/office/2006/relationships/ui/extensibility`)
+and `customUI14` (`…/office/2007/relationships/ui/extensibility`), add-in task panes
+(`http://schemas.microsoft.com/office/2011/relationships/webextensiontaskpanes`, with the web extensions they reach), the
+digital-signature origin (`…/package/2006/relationships/digital-signature/origin`, with the signatures), root hyperlinks,
+unknown types, and every external relationship, an allowed type included. Sources of the SDK table and POI:
+<https://github.com/dotnet/Open-XML-SDK/blob/main/src/DocumentFormat.OpenXml.Framework/Features/OpenXmlNamespaceResolver.cs>,
+<https://github.com/apache/poi/blob/trunk/poi-ooxml/src/main/java/org/apache/poi/openxml4j/opc/PackageRelationshipTypes.java>,
+<https://git.libreoffice.org/core/+/refs/heads/master/oox/source/docprop/ooxmldocpropimport.cxx>.
+
+The Editing API opens Transitional WordprocessingML only (a Strict main part is refused: "the main part is not a
+WordprocessingML document"), so today the Strict spellings matter for a Transitional document carrying Strict-spelled
+property relationships; they are on the list so the rule stays right if Strict documents are opened later.
+
+**Word 365 (16.0.20625, invisible own instance under `word-lock`, read-only, `OpenAndRepair` off, `DisplayAlerts` off — a
+file Word would repair throws; lab `tools/sec2-lab/word-root.ps1` + the ignored test `s2_lab_write_word_check_files`):**
+- What Word writes at the root: Transitional save = `officeDocument`, `core-properties` (OPC), `extended-properties`,
+  `custom-properties`; Strict save (`wdFormatStrictOpenXMLDocument`) = the `purl.oclc.org` `officeDocument`,
+  `extendedProperties`, `customProperties`, and the SAME OPC `core-properties`.
+- Word's Transitional and Strict saves with each removed kind added alone (customUI, customUI14, task pane, signature origin,
+  unknown type, external hyperlink) and with the sensitivity label alone: all open, text and custom property intact. With all
+  of them together (`dirty`): opens.
+- The sanitized files (`content` profile and `output` profile of the Transitional dirty file; root = `officeDocument`, core,
+  app, [custom in `output`], thumbnail, label) and the sanitized parity fixture `sanitizer-gaps.docx` (root = `officeDocument`
+  only): **all open without repair**, text intact, the custom property kept by `output`.
+- Side fact: Word refuses ("the file appears to be corrupted") a package whose root thumbnail is a 1×1 RGBA PNG (both with an
+  `Override` and with a `Default` content type), and opens the same package with a JPEG thumbnail (PowerPoint's
+  `docProps/thumbnail.jpeg` of `dotnet/tests/fixtures/input/reference.pptx`). The sanitizer keeps the thumbnail as it is, so
+  this does not depend on it; the lab uses the JPEG.
+
+**Tests:** `tests/sec2_sanitizer.rs` 12 (+ the ignored lab; 4 new): the old S2 test kept, and new `s2_root_allow_list_keeps_each_allowed_type`
+(every allowed type in each spelling, with its part; a Strict-spelled main document reached at save),
+`s2_sensitivity_label_survives_the_content_profile`, `s2_root_removes_everything_else_with_its_parts` (both customUI with the
+image below customUI14, task panes with the web extension, signature origin with the signature, unknown, external thumbnail,
+external hyperlink; parts, `.rels` and overrides collected; `csharp_09` keeps them),
+`s2_remove_unsafe_content_applies_the_root_list` (the entry point alone, and the 0.9 one unchanged). .NET
+`Sec2RootTests` 3. Parity: `parity_d3` (2,802 documents, debug, 791 s) clean against the C# capture with `csharp_09`, and `UO_D3_SEC2_EXPECT=4` holds: the product rules still change only the 4 sanitizing runs of `fixtures/sanitizer-gaps.docx` (its root keeps only `officeDocument`, as before; no corpus document has another root type than `officeDocument`, core/app/custom properties), so the .NET `corpus-check` list (`ParityMain.Sec2Changed`) is unchanged. .NET `dotnet test UniversalOffice.Docx.Tests` 62/62 (with the native library built from this tree). clippy `-D warnings` native and wasm32 clean for the S2 files, rustfmt clean on them, `tests/grep-bans.sh` and `tests/float-casts.sh` pass.
+
+### S7 as built — cancellation (gate answer of 2026-12-01, Opus 5.5)
+
+The answer: a `CancellationToken` is mandatory on `Replace` / `ReplaceTextWithImage` (a timeout is the host's choice), and
+first measure what other libraries do with the same hostile template. Measurement (11 libraries, same templates, median of
+3, 10-minute cap): `core/target/tmp/s7lab/REPORT.md` (git-ignored lab) and the summary in `core/docs/gate-0.10-decisions.md`
+"S7". None of them bounds the work; the only built-in stop of a .NET library is Aspose's `IReplacingCallback` →
+`ReplaceAction.Stop`, which leaves the document half replaced; host loops (NPOI, POI, python-docx) stop where they are and,
+when one `w:t` held many markers, LOSE the markers not yet replaced; the template engines (docxtemplater, docx-templates,
+docxtpl) can only be stopped by throwing from the data lookup, which they surface late (up to 6 s) and with no output.
+
+**What is built** (the complexity is unchanged; the linear rewrite is a separate decision):
+- `api::cancel::Cancel` — a borrowed `AtomicBool` (or none). Checked before each paragraph, before each occurrence, every
+  256 children of `ParagraphText::build_with_cancel`, every step of `find_with_cancel`, and every candidate of the
+  placeholder search of `replace_with_element_cancel` (a paragraph holding the private-use area costs 6,400 scans per
+  occurrence). Raised = `ErrorKind::Cancelled` (code 10, the PDF pipeline's `CANCELLED`; class `OperationCanceledException`).
+- **All or nothing** (`DocxDocument::all_or_nothing`): with a flag, the call runs under an undo journal — the arena records
+  the first-touch copy of every older slot it changes (`Dom::begin_journal`; all writes go through `slot_mut`), the document
+  keeps its part table, flags, id source and the package part names; a CANCELLED failure restores them, frees the slots the
+  call allocated and removes the parts it added (image part, new `.rels`). Any other failure keeps the changes, as the C#
+  did. Cost: a bit per existing node (the "already saved" test of each write, no hashing) and one copy of each changed node,
+  never of the document (a host-side `Clone()` = save + reopen measured 24–130 ms and up to 170 MB on the hostile
+  templates). Without a flag (`CancellationToken.None`/`default`) there is no journal: the 0.9
+  path, byte for byte (the `parity_d3` replay uses it).
+- The operations: `text::replace_with_cancel`, `replace_parameter_with_cancel`, `replace_parameters_with_cancel` (one unit: a
+  cancel undoes the parameters already replaced), `shapes::replace_text_with_image_with_cancel`,
+  `custom_inlines::replace_text_with_cancel`, `RowTemplate::append_with_cancel` (no row added, `appended_rows` unchanged) —
+  every Editing call that loops over the occurrences of a text with a rebuild per occurrence. Linear walks without per-match
+  rebuilds (`contains`, `remove_paragraphs_containing`, `get_plain_text`, the sanitizer, the field scans) take none.
+- C ABI (breaking, 0.10): `cancel: *const UoCancel` (null = not cancellable) before `out` in `uo_docx_text_replace`,
+  `_text_replace_parameter`, `_text_replace_parameters`, `uo_docx_shapes_replace_text_with_image`,
+  `uo_docx_inlines_replace_text`, and last in `uo_row_template_append`; the same `uo_cancel_new/raise/free` as the PDF.
+- C#: `CancellationToken ct = default` as the last optional parameter of `DocxText.Replace`, `ReplaceParameter`,
+  `ReplaceParameters`, `DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText`, `DocxTableRowTemplate.Append`
+  (named `ct` like every other cancellable call of the facade). A token already cancelled throws before the call; cancelling
+  during the call raises the native flag from the registration (`Native/EditingCancel.cs`), and the call throws
+  `OperationCanceledException` carrying the token with the document unchanged.
+
+Measured stop latency (release, raise → return): Rust `Replace` on 20,000 markers in one `w:t` 2.9–8.5 ms (the rollback
+included); `ReplaceTextWithImage` on 20,000 one-marker runs 0.25–0.4 ms; inside one occurrence with the private-use area
+0.13 ms. Through the .NET facade on the lab templates (20,000 and 80,000 markers, one per run or all in one `w:t`, token
+cancelled 500 ms in): 1.5–21 ms, every saved document equal to the untouched one. Overhead of a token that is never
+cancelled (same build, interleaved, median of 5): +0–6 % on the hostile templates, +24 % (96 → 119 ms) on 80,000
+one-marker paragraphs (the journal copies each changed node once); a first journal with a `HashMap` lookup per write cost
+up to 30 % and was replaced by the bitset.
+
+What the others do, measured (REPORT.md): Aspose `ReplaceAction.Stop` 0.4–0.5 ms, half replaced; NPOI/POI/python-docx host
+loops < 7 ms, half replaced and, with the usual split-and-insert loop, markers lost (up to 79,272 of 80,000); docx4j and DocX:
+no way to stop; Open XML PowerTools: a throwing `doReplacement` 3–437 ms (the `Regex` `matchTimeout` bounds one match only);
+template engines 0.3 ms–6 s, docxtemplater's compile step not at all. Timing (20,000 in one paragraph): text one per run —
+ours 0.2 s, Aspose 0.1 s; text all in one `w:t` — ours 9.6–17 s and 2.7 GB, Aspose 3.8 s, NPOI/POI/python-docx/docx4j
+milliseconds; image one per run — ours 6.6 min, Aspose 0.7 s, POI 5.5 s, NPOI 16 s. Recommendation to the maintainer: the
+linear rewrite with identical output (gate sheet "S7").
+
+Found on the way (not changed here): the quadratic `Replace` of many markers in ONE `w:t` is also quadratic in MEMORY —
+`XElement.Value = s` detaches the old text node, which the arena keeps until the document is dropped: 2.7 GB at 20,000
+markers, above 36 GB at 80,000 (the lab killed it); a cancelled call frees it (the journal truncates the arena). And a
+replacement whose text gets a tab or line break, in a `w:t` holding two occurrences, fails with "The parent is missing"
+(the first replacement replaces the `w:t`; the next still points at it) — the 0.9 path, untouched.
+
+**Tests:** `tests/s7_cancel.rs` 7 (cancel before start for the five document calls, an idle flag gives the same bytes as no
+flag for text/image/inline, mid-way cancel of `Replace` on 20,000 markers in one `w:t` and of `ReplaceTextWithImage` on
+20,000 runs within the bound with the saved parts equal to the untouched document and no `word/media/` part,
+`ReplaceParameters` undoing its first parameter, the row template, the private-use-area walk; debug and release); `uo-ffi`
+editing tests with the new parameter (`editing_abi` 13 incl. `s7_replace_exports_honour_the_cancel_flag`, `editing_memory`
+4, `editing_nopanic` 2); .NET `S7CancellationTests` 4. Runs on 2026-12-02: uo-docx `all` 451 passed (release, with
+`UO_D3_SEC2_EXPECT=4`: `parity_d3` unchanged — no flag, no journal), .NET `UniversalOffice.Docx.Tests` 62/62, clippy
+`-D warnings` native and wasm32 for `uo-docx`/`uo-ffi` (all targets, all features), rustfmt, `tests/grep-bans.sh` and
+`tests/float-casts.sh` clean.
 
 ## 10. Files touched outside `src/api/`
 

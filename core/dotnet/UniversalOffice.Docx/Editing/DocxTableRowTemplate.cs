@@ -52,11 +52,17 @@ public sealed unsafe class DocxTableRowTemplate : IDisposable
     /// <c>#{key}</c> (case-insensitive, whole word, in the order given; null value = empty) and, with
     /// <paramref name="removeRemainingParameters"/>, erasing the <c>#{...}</c> left.
     /// </summary>
-    public void Append(IEnumerable<KeyValuePair<string, string?>> parameters, bool removeRemainingParameters = true)
+    /// <remarks><paramref name="ct"/> stops the work (S7): checked by the native core at every occurrence and every 256 items of the
+    /// walks inside one, so a cancel takes effect within milliseconds even on a hostile template. A cancelled call
+    /// throws <see cref="OperationCanceledException"/> (with the token) and leaves the document exactly as it was
+    /// before the call (no row added; <see cref="AppendedRows"/> unchanged); without a token the call runs as in 0.9.</remarks>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled (no row was added)</exception>
+    public void Append(IEnumerable<KeyValuePair<string, string?>> parameters, bool removeRemainingParameters = true, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(parameters);
         using var p = Arg.Pairs(parameters, nameof(parameters));
-        _doc.With(h => EditingErrors.Check(NativeMethods.RowTemplateAppend(_handle, h, p.Ptr, p.Len, removeRemainingParameters ? 1 : 0)));
+        using var cancel = new EditingCancel(ct);
+        _doc.With(h => cancel.Check(NativeMethods.RowTemplateAppend(_handle, h, p.Ptr, p.Len, removeRemainingParameters ? 1 : 0, cancel.Handle)));
     }
 
     public void Dispose() => _handle.Dispose();

@@ -61,8 +61,28 @@ DocxText.ReplaceParameter(doc, "Title", "Policy");
 byte[] result = doc.Save();
 ```
 
+`RemoveUnsafeContent` (on in `DocxSanitizeOptions.Content` and `.Output`) keeps a closed list at the package root
+(`_rels/.rels`): the main document, the core, extended (app) and custom properties, the thumbnail and the sensitivity label
+(`docMetadata/LabelInfo.xml`), in their Transitional and Strict spellings. Every other root relationship is removed, with the
+parts only it reached (they are dropped at save): ribbon customizations (`customUI`, both versions), add-in task panes that
+open with the document, the digital signature (no longer valid once the bytes change), unknown types and every external
+relationship. Text, properties, the sensitivity label and the thumbnail are kept.
+
 Untrusted input is bounded: package, XML depth, fields and layout limits throw `OfficeLimitExceededException`; damaged
 input is `InvalidDataException`; every long call takes a `CancellationToken`.
+
+Replacing markers in a template that came from a user: the work of `DocxText.Replace` / `ReplaceParameter(s)`,
+`DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText` and `DocxTableRowTemplate.Append` grows with the number
+of occurrences in one paragraph (a 3 KB upload with 20,000 markers in one paragraph takes seconds to minutes). Pass the
+request's token, with a timeout if you want one; a cancelled call throws `OperationCanceledException` within milliseconds and
+leaves the document exactly as it was before the call:
+
+```csharp
+using var cts = CancellationTokenSource.CreateLinkedTokenSource(requestAborted);
+cts.CancelAfter(TimeSpan.FromSeconds(5));
+DocxText.ReplaceParameters(doc, values, cts.Token);      // all replaced, or none
+DocxShapes.ReplaceTextWithImage(doc, "#{Logo}", png, maxWidthPt: 120, ct: cts.Token);
+```
 
 An XML part that is not valid UTF-8 is damaged input: refused by default, as Word, System.Xml and the Open XML SDK refuse
 it. To open such a file anyway, with U+FFFD for the bytes that could not be read, opt in; `TryOpen` answers `false` instead

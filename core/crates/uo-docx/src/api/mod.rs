@@ -21,6 +21,7 @@
 #![allow(clippy::too_many_arguments)]
 
 pub mod body_writer;
+pub mod cancel;
 pub mod custom_inlines;
 pub mod custom_tag;
 pub mod document;
@@ -49,6 +50,7 @@ pub mod template;
 pub mod text;
 pub mod write;
 
+pub use cancel::Cancel;
 pub use document::{DocxDocument, DocxLimits, Relationship};
 pub use dom::{Dom, NodeId};
 pub use error::{ApiError, ErrorKind, Limit};

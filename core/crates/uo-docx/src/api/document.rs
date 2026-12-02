@@ -11,8 +11,9 @@ use uo_opc::Package;
 use uo_opc::package::OpenOptions;
 use uo_opc::part_name;
 
+use super::cancel::Cancel;
 use super::dom::{Declaration, Dom, NS_CT, NS_PKG_RELS, NodeId, n};
-use super::error::{ApiError, Limit, Result};
+use super::error::{ApiError, ErrorKind, Limit, Result};
 use super::net;
 use super::ooxml::{content_types, rel_types};
 use super::read;
@@ -127,6 +128,22 @@ pub struct DocxDocument {
     pub(crate) ids: Ids,
     /// the XML parts whose invalid UTF-8 was replaced at open (only with `replace_invalid_utf8`)
     replaced: Vec<String>,
+    /// S7: the state to go back to while an all-or-nothing operation runs
+    txn: Option<Box<Txn>>,
+}
+
+/// What [`DocxDocument::all_or_nothing`] restores besides the arena (which keeps its own
+/// journal): the parsed-part table, the flags, the id source, and the package parts the
+/// operation added, replaced or removed.
+#[derive(Debug)]
+struct Txn {
+    xml: IndexMap<String, XmlPart>,
+    structure_changed: bool,
+    ids: Ids,
+    /// the part names when the operation began
+    parts: std::collections::HashSet<String>,
+    /// the bytes of the parts that existed and were replaced or removed (first change only)
+    saved: Vec<(String, Vec<u8>)>,
 }
 
 impl std::fmt::Debug for DocxDocument {
@@ -182,6 +199,7 @@ impl DocxDocument {
             limits,
             ids: Ids::new(),
             replaced,
+            txn: None,
         };
         doc.main_part =
             doc.resolve_main_part()?.ok_or_else(|| ApiError::invalid_data("the package has no main document part (officeDocument)"))?;
@@ -254,7 +272,7 @@ impl DocxDocument {
                 continue;
             }
             let bytes = write::serialize(&mut self.dom, p.doc)?;
-            self.pkg.set_part(p.name.clone(), bytes);
+            self.pkg_set(&p.name, bytes);
             self.dom.set_dirty(p.doc, false);
         }
         self.structure_changed = false;
@@ -265,6 +283,75 @@ impl DocxDocument {
     pub fn try_clone(&mut self) -> Result<DocxDocument> {
         let bytes = self.save()?;
         DocxDocument::open_with(&bytes, self.limits)
+    }
+
+    // ─────────────────────────────── all or nothing (S7) ───────────────────────────────
+
+    /// Runs `f` so that a CANCELLED failure leaves the document exactly as it was: the arena's
+    /// journal puts back the slots `f` changed and frees the ones it allocated; the parsed-part
+    /// table, the flags and the id source are restored; the parts `f` added to the package are
+    /// removed (and parts it replaced or removed come back with their bytes — none of the
+    /// operations that use this does that). Any other failure keeps the changes made so far, as
+    /// the C# did. Nested calls run inside the outer one. Cost: a copy of each changed node
+    /// (once) and of the part table, never of the document.
+    pub(crate) fn all_or_nothing<T>(&mut self, f: impl FnOnce(&mut DocxDocument) -> Result<T>) -> Result<T> {
+        if self.txn.is_some() {
+            return f(self);
+        }
+        self.txn = Some(Box::new(Txn {
+            xml: self.xml.clone(),
+            structure_changed: self.structure_changed,
+            ids: self.ids.clone(),
+            parts: self.pkg.part_names().map(str::to_owned).collect(),
+            saved: Vec::new(),
+        }));
+        self.dom.begin_journal();
+        let r = f(self);
+        let txn = self.txn.take();
+        match (&r, txn) {
+            (Err(ApiError { kind: ErrorKind::Cancelled, .. }), Some(t)) => {
+                self.dom.rollback_journal();
+                self.xml = t.xml;
+                self.structure_changed = t.structure_changed;
+                self.ids = t.ids;
+                let added: Vec<String> = self.pkg.part_names().filter(|p| !t.parts.contains(*p)).map(str::to_owned).collect();
+                for p in added {
+                    self.pkg.remove_part(&p);
+                }
+                for (name, bytes) in t.saved {
+                    self.pkg.set_part(name, bytes);
+                }
+            }
+            _ => self.dom.commit_journal(),
+        }
+        r
+    }
+
+    /// [`DocxDocument::all_or_nothing`] when there is a flag to raise; without one the operation
+    /// cannot be cancelled and runs as the C# did, with no journal.
+    pub(crate) fn all_or_nothing_if<T>(&mut self, cancel: Cancel, f: impl FnOnce(&mut DocxDocument) -> Result<T>) -> Result<T> {
+        if cancel.has_flag() { self.all_or_nothing(|d| cancel.check().and_then(|()| f(d))) } else { f(self) }
+    }
+
+    /// Notes the bytes of an existing part before its first change inside [`DocxDocument::all_or_nothing`].
+    fn save_part_for_txn(&mut self, name: &str) {
+        let Some(t) = self.txn.as_deref_mut() else { return };
+        if !t.parts.contains(name) || t.saved.iter().any(|(n, _)| n == name) {
+            return;
+        }
+        if let Ok(Some(b)) = self.pkg.part(name) {
+            t.saved.push((name.to_owned(), b.to_vec()));
+        }
+    }
+
+    fn pkg_set(&mut self, name: &str, data: Vec<u8>) {
+        self.save_part_for_txn(name);
+        self.pkg.set_part(name.to_owned(), data);
+    }
+
+    fn pkg_remove(&mut self, name: &str) {
+        self.save_part_for_txn(name);
+        self.pkg.remove_part(name);
     }
 
     // ─────────────────────────────── parts ───────────────────────────────
@@ -335,7 +422,7 @@ impl DocxDocument {
         }
         let real = self.find_part(path).unwrap_or_else(|| path.to_owned());
         let bytes = write::serialize(&mut self.dom, doc)?;
-        self.pkg.set_part(real.clone(), bytes);
+        self.pkg_set(&real, bytes);
         self.track(&real, doc);
         if let Some(ct) = content_type {
             self.set_content_type(&real, ct)?;
@@ -348,7 +435,7 @@ impl DocxDocument {
     pub(crate) fn set_binary_part(&mut self, path: &str, data: Vec<u8>, content_type: Option<&str>) -> Result<()> {
         let real = self.find_part(path).unwrap_or_else(|| path.to_owned());
         self.xml.shift_remove(&net::fold_key(&real));
-        self.pkg.set_part(real.clone(), data);
+        self.pkg_set(&real, data);
         if let Some(ct) = content_type {
             self.set_content_type(&real, ct)?;
         }
@@ -360,11 +447,11 @@ impl DocxDocument {
     pub(crate) fn delete_part(&mut self, path: &str) -> Result<()> {
         let Some(real) = self.find_part(path) else { return Ok(()) };
         self.xml.shift_remove(&net::fold_key(&real));
-        self.pkg.remove_part(&real);
+        self.pkg_remove(&real);
         let rels = rels_path(&real);
         if let Some(real_rels) = self.find_part(&rels) {
             self.xml.shift_remove(&net::fold_key(&real_rels));
-            self.pkg.remove_part(&real_rels);
+            self.pkg_remove(&real_rels);
         }
         self.remove_content_type_override(&real)?;
         self.structure_changed = true;
@@ -719,7 +806,7 @@ impl DocxDocument {
             let source = source_of_rels(&part)?;
             if self.find_part(&source).is_none() {
                 self.xml.shift_remove(&net::fold_key(&part));
-                self.pkg.remove_part(&part);
+                self.pkg_remove(&part);
             }
         }
         Ok(())

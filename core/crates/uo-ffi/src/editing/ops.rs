@@ -9,7 +9,7 @@ use super::error::with_doc;
 use super::handles::{UoDocx, UoSanitizeStage, ViewKind};
 use super::options::{UoApplyContentOptions, UoSanitizeOptions};
 use super::wire::{Reader, Writer, count_i32, list, list_opt, out_buf, out_handle, out_str_opt, put, raw, rm, utf8, utf8_opt};
-use crate::UoBuf;
+use crate::{UoBuf, UoCancel, editing_cancel};
 
 fn slice_of<'a>(v: &'a Option<Vec<&'a str>>) -> Option<&'a [&'a str]> {
     v.as_deref()
@@ -211,7 +211,8 @@ fn scope_of(scope: u32) -> Result<TextScope, ApiError> {
     }
 }
 
-/// `flags`: bit 0 case-sensitive, bit 1 whole word. `scope`: 0 Document, 1 Body.
+/// `flags`: bit 0 case-sensitive, bit 1 whole word. `scope`: 0 Document, 1 Body. `cancel`: null, or a
+/// `UoCancel` whose raise stops the call with `CANCELLED` and the document as it was (S7).
 ///
 /// # Safety
 /// The module contract: each `(ptr, len)` is null or readable for `len` bytes during the call, each handle is null
@@ -225,12 +226,15 @@ pub unsafe extern "C" fn uo_docx_text_replace(
     rlen: usize,
     flags: u32,
     scope: u32,
+    cancel: *const UoCancel,
     out: *mut i32,
 ) -> i32 {
     // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
     unsafe {
+        let cancel = editing_cancel(cancel);
         with_doc(d, |u| {
-            let n = text::replace(&mut u.doc, utf8(find, flen)?, utf8_opt(repl, rlen)?, flags & 1 != 0, flags & 2 != 0, scope_of(scope)?)?;
+            let (find, repl) = (utf8(find, flen)?, utf8_opt(repl, rlen)?);
+            let n = text::replace_with_cancel(&mut u.doc, find, repl, flags & 1 != 0, flags & 2 != 0, scope_of(scope)?, cancel)?;
             put(out, count_i32(n))
         })
     }
@@ -248,24 +252,37 @@ pub unsafe extern "C" fn uo_docx_text_replace_parameter(
     nlen: usize,
     value: *const u8,
     vlen: usize,
+    cancel: *const UoCancel,
     out: *mut i32,
 ) -> i32 {
     // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
-    unsafe { with_doc(d, |u| put(out, count_i32(text::replace_parameter(&mut u.doc, utf8(name, nlen)?, utf8_opt(value, vlen)?)?))) }
+    unsafe {
+        let cancel = editing_cancel(cancel);
+        with_doc(d, |u| {
+            put(out, count_i32(text::replace_parameter_with_cancel(&mut u.doc, utf8(name, nlen)?, utf8_opt(value, vlen)?, cancel)?))
+        })
+    }
 }
 
-/// `pairs`: `count`, then `(name, value?)`.
+/// `pairs`: `count`, then `(name, value?)`. `cancel`: as [`uo_docx_text_replace`] (a cancel undoes the whole call).
 ///
 /// # Safety
 /// The module contract: each `(ptr, len)` is null or readable for `len` bytes during the call, each handle is null
 /// or live and used by one thread at a time, each output slot is null or writable.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn uo_docx_text_replace_parameters(d: *mut UoDocx, pairs: *const u8, plen: usize, out: *mut i32) -> i32 {
+pub unsafe extern "C" fn uo_docx_text_replace_parameters(
+    d: *mut UoDocx,
+    pairs: *const u8,
+    plen: usize,
+    cancel: *const UoCancel,
+    out: *mut i32,
+) -> i32 {
     // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
     unsafe {
+        let cancel = editing_cancel(cancel);
         with_doc(d, |u| {
             let p = Reader::new(raw(pairs, plen)?).pairs()?;
-            put(out, count_i32(text::replace_parameters(&mut u.doc, &p)?))
+            put(out, count_i32(text::replace_parameters_with_cancel(&mut u.doc, &p, cancel)?))
         })
     }
 }

@@ -3,6 +3,7 @@
 //! split over several runs. Tabs, breaks, symbols, objects and equations are one sentinel unit
 //! (U+FFFF) that never matches. Positions are UTF-16 units, as in .NET.
 
+use super::cancel::Cancel;
 use super::dom::{Dom, NS_M, NS_MC, NodeId, n};
 use super::error::{ApiError, Result};
 use super::net;
@@ -32,12 +33,23 @@ const SENTINEL_IN_RUN: &[super::dom::Name] =
 
 impl ParagraphText {
     pub fn build(dom: &Dom, paragraph: NodeId) -> ParagraphText {
+        match ParagraphText::build_with_cancel(dom, paragraph, Cancel::NONE) {
+            Ok(t) => t,
+            Err(_) => ParagraphText { paragraph, text: Vec::new(), segments: Vec::new() },
+        }
+    }
+
+    /// [`ParagraphText::build`], checking the flag every [`super::cancel::STRIDE`] children (S7).
+    pub fn build_with_cancel(dom: &Dom, paragraph: NodeId, cancel: Cancel) -> Result<ParagraphText> {
         let mut text = Vec::new();
         let mut segments = Vec::new();
         // iterative walk: (container, next child index)
         let mut stack: Vec<(NodeId, usize)> = vec![(paragraph, 0)];
+        let mut visited = 0usize;
         while let Some((c, k)) = stack.pop() {
             let Some(&child) = dom.children(c).get(k) else { continue };
+            visited += 1;
+            cancel.check_at(visited)?;
             stack.push((c, k + 1));
             if !dom.is_element(child) {
                 continue;
@@ -62,18 +74,24 @@ impl ParagraphText {
                 text.push(SENTINEL);
             }
         }
-        ParagraphText { paragraph, text, segments }
+        Ok(ParagraphText { paragraph, text, segments })
     }
 
     /// Occurrences (start, length), left to right, without overlap.
     pub fn find(&self, needle: &str, case_sensitive: bool, whole_word: bool) -> Vec<(usize, usize)> {
+        self.find_with_cancel(needle, case_sensitive, whole_word, Cancel::NONE).unwrap_or_default()
+    }
+
+    /// [`ParagraphText::find`], checking the flag before each step of the scan (S7).
+    pub fn find_with_cancel(&self, needle: &str, case_sensitive: bool, whole_word: bool, cancel: Cancel) -> Result<Vec<(usize, usize)>> {
         let needle = net::units(needle);
         let mut out = Vec::new();
         if needle.is_empty() || needle.len() > self.text.len() {
-            return out;
+            return Ok(out);
         }
         let mut from = 0;
         while from <= self.text.len() - needle.len() {
+            cancel.check()?;
             let Some(at) = net::index_of(&self.text, &needle, from, !case_sensitive) else { break };
             let window = self.text.get(at..at + needle.len()).unwrap_or(&[]);
             if window.contains(&SENTINEL) || (whole_word && !is_whole_word(&self.text, at, needle.len())) {
@@ -83,7 +101,7 @@ impl ParagraphText {
             out.push((at, needle.len()));
             from = at + needle.len();
         }
-        out
+        Ok(out)
     }
 
     /// Occurrences of `#\{[A-Za-z0-9]+\}` (C# `DocxText.AnyParameter` through `Find(Regex)`).
@@ -158,9 +176,21 @@ impl ParagraphText {
         length: usize,
         create: impl FnOnce(&mut Dom, Option<NodeId>) -> NodeId,
     ) -> Result<NodeId> {
-        let placeholder = pick_placeholder(&self.text)?;
+        self.replace_with_element_cancel(dom, start, length, create, Cancel::NONE)
+    }
+
+    /// [`ParagraphText::replace_with_element`] with the flag checked inside its walks (S7).
+    pub fn replace_with_element_cancel(
+        &self,
+        dom: &mut Dom,
+        start: usize,
+        length: usize,
+        create: impl FnOnce(&mut Dom, Option<NodeId>) -> NodeId,
+        cancel: Cancel,
+    ) -> Result<NodeId> {
+        let placeholder = pick_placeholder(&self.text, cancel)?;
         self.replace(dom, start, length, &net::from_units(&[placeholder]))?;
-        let rebuilt = ParagraphText::build(dom, self.paragraph);
+        let rebuilt = ParagraphText::build_with_cancel(dom, self.paragraph, cancel)?;
         let at = rebuilt.text.iter().position(|&c| c == placeholder);
         let seg = at
             .and_then(|at| rebuilt.segments.iter().find(|s| at >= s.start && at < s.start + s.len).map(|s| (at, *s)))
@@ -189,8 +219,15 @@ fn clamp_i(v: i64, lo: usize, hi: usize) -> usize {
     usize::try_from(v).unwrap_or(lo)
 }
 
-fn pick_placeholder(text: &[u16]) -> Result<u16> {
-    (0xE000..=0xF8FFu16).rev().find(|c| !text.contains(c)).ok_or_else(|| ApiError::invalid_operation("no free character to mark the span"))
+fn pick_placeholder(text: &[u16], cancel: Cancel) -> Result<u16> {
+    // each candidate scans the paragraph: a text holding the whole private-use area costs 6,400 scans
+    for c in (0xE000..=0xF8FFu16).rev() {
+        cancel.check()?;
+        if !text.contains(&c) {
+            return Ok(c);
+        }
+    }
+    Err(ApiError::invalid_operation("no free character to mark the span"))
 }
 
 /// "Whole word": a search that starts (ends) with a letter or digit may not touch one before

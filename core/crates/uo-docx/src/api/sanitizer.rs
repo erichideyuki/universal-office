@@ -238,6 +238,41 @@ const UNSAFE_RELATIONSHIP_TYPES: &[&str] = &[
     "activeXControl",
 ];
 
+/// The relationship types the package root (`_rels/.rels`) keeps (S2, gate SEC2 answer (b) of 2026-12-01: a
+/// closed list; every other root relationship goes, external ones included, and the parts only it reached are
+/// collected at save). Compared ASCII-case-insensitively, as the API itself resolves the main part and the
+/// properties. Sources: ECMA-376 Part 2 (OPC) for the `package/2006` types, which Transitional and Strict share;
+/// ECMA-376 Part 1 (the Strict `purl.oclc.org` spellings) and Part 4 (the Transitional `2006` ones); the Open XML
+/// SDK Strict→Transitional table (`OpenXmlNamespaceResolver.cs`); [MS-OI29500] "Sensitivity Label Information
+/// Part" for `classificationlabels`; Word 365's own Transitional and Strict saves (record `uo-docx-d3.md` §9
+/// "S2 as built").
+pub const PACKAGE_ROOT_ALLOWED_TYPES: &[&str] = &[
+    // main document: Transitional, Strict
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument",
+    "http://purl.oclc.org/ooxml/officeDocument/relationships/officeDocument",
+    // core properties (OPC; the ECMA-376 1st edition spelling, which Apache POI and LibreOffice also read; the
+    // Strict spelling LibreOffice reads)
+    "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties",
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/metadata/core-properties",
+    "http://purl.oclc.org/ooxml/officeDocument/relationships/metadata/core-properties",
+    // extended (application) properties: Transitional, Strict
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties",
+    "http://purl.oclc.org/ooxml/officeDocument/relationships/extendedProperties",
+    // custom properties: Transitional, Strict
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties",
+    "http://purl.oclc.org/ooxml/officeDocument/relationships/customProperties",
+    // thumbnail: OPC, Strict
+    "http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail",
+    "http://purl.oclc.org/ooxml/officeDocument/relationships/metadata/thumbnail",
+    // sensitivity label (`docMetadata/LabelInfo.xml`): one spelling, Microsoft's namespace in both conformance classes
+    "http://schemas.microsoft.com/office/2020/02/relationships/classificationlabels",
+];
+
+/// Whether the package root keeps a relationship of this type (S2).
+pub fn is_allowed_root_relationship_type(rel_type: &str) -> bool {
+    PACKAGE_ROOT_ALLOWED_TYPES.iter().any(|t| net::eq_ignore_case(t, rel_type))
+}
+
 fn is_unsafe_element(dom: &Dom, e: NodeId) -> bool {
     dom.is_any(e, &[n::object, n::control, n::altChunk, n::subDoc])
         || (dom.is(e, n::o_OLEObject) && dom.parent(e).is_some_and(|p| dom.is(p, n::pict)))
@@ -246,8 +281,8 @@ fn is_unsafe_element(dom: &Dom, e: NodeId) -> bool {
 /// Removes OLE objects, ActiveX controls, altChunk, subdocuments, frames and their
 /// relationships; external relationships stay only as hyperlinks with an allowed scheme (a
 /// forbidden hyperlink becomes text, other external references leave). Every hyperlink
-/// relationship is checked by its target's scheme whatever its mode (S1), the package's own
-/// relationships too (S2), VML `href`/`o:href` keep only allowed URLs and internal anchors (S3),
+/// relationship is checked by its target's scheme whatever its mode (S1), the package root keeps
+/// only the types of [`PACKAGE_ROOT_ALLOWED_TYPES`], internal (S2), VML `href`/`o:href` keep only allowed URLs and internal anchors (S3),
 /// and the glossary and comments parts are swept like the stories (S4) - record `uo-docx-d3.md` 9.
 pub fn remove_unsafe_content(doc: &mut DocxDocument, allowed_schemes: Option<&[&str]>) -> Result<()> {
     remove_unsafe(doc, allowed_schemes.unwrap_or(DEFAULT_ALLOWED_SCHEMES), false)
@@ -334,7 +369,7 @@ fn remove_unsafe(doc: &mut DocxDocument, schemes: &[&str], csharp_09: bool) -> R
     }
     let mut sources = doc.part_names();
     if !csharp_09 {
-        // S2: the package's own relationships (`_rels/.rels`)
+        // S2: the package's own relationships (`_rels/.rels`), against the closed list (`root_not_allowed`)
         sources.push(String::new());
     }
     for part in sources {
@@ -350,7 +385,10 @@ fn remove_unsafe(doc: &mut DocxDocument, schemes: &[&str], csharp_09: bool) -> R
             // S1: an internal hyperlink relationship whose target is an absolute URI is checked like an external one
             let internal_url_not_allowed =
                 !csharp_09 && !rel.external && hyperlink && has_scheme(&rel.target) && !fields::is_allowed_url(&rel.target, &schemes);
-            if !unsafe_type && !external_not_allowed && !internal_url_not_allowed {
+            // S2: the package root keeps only the closed list, internal (customUI, add-in task panes, signature
+            // origin, unknown types and every external relationship go)
+            let root_not_allowed = !csharp_09 && part.is_empty() && (rel.external || !is_allowed_root_relationship_type(&rel.rel_type));
+            if !unsafe_type && !external_not_allowed && !internal_url_not_allowed && !root_not_allowed {
                 continue;
             }
             doc.remove_relationship(&part, &rel.id)?;

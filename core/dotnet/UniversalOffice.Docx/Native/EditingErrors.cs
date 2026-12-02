@@ -13,7 +13,14 @@ internal static unsafe class EditingErrors
         if (status != 0) throw Of(status);
     }
 
-    internal static Exception Of(int status)
+    /// <summary>Throws for a non-zero status; <c>CANCELLED</c> (10, S7) is <see cref="OperationCanceledException"/>
+    /// carrying <paramref name="ct"/>.</summary>
+    internal static void Check(int status, CancellationToken ct)
+    {
+        if (status != 0) throw Of(status, ct);
+    }
+
+    internal static Exception Of(int status, CancellationToken ct = default)
     {
         NativeMethods.ErrorInfo info;
         NativeMethods.LastError(&info);
@@ -48,6 +55,7 @@ internal static unsafe class EditingErrors
             7 => new OverflowException(message),
             8 => new JsonException(message),
             9 => new ArgumentOutOfRangeException(null, message),
+            10 => new OperationCanceledException(message, ct),
             _ => new UniversalOfficeException(message, status, ""),
         };
     }

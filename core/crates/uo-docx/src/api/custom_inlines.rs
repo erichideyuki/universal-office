@@ -3,6 +3,7 @@
 //! fallback text. The host validator is two-phase (U13): [`find`] lists `(type, json)`, the
 //! host judges, [`unwrap_where`] applies the verdicts.
 
+use super::cancel::Cancel;
 use super::custom_tag;
 use super::document::DocxDocument;
 use super::dom::{Dom, NodeId, n};
@@ -143,23 +144,45 @@ pub fn find(doc: &mut DocxDocument, ty: Option<&str>) -> Result<Vec<CustomInline
 /// Replaces each occurrence of `marker` (even split over runs) by a plugin inline with the
 /// fallback text, in the formatting of the occurrence's first run; returns how many.
 pub fn replace_text(doc: &mut DocxDocument, marker: &str, ty: &str, json: &str, fallback_text: &str) -> Result<usize> {
+    replace_text_with_cancel(doc, marker, ty, json, fallback_text, Cancel::NONE)
+}
+
+/// [`replace_text`] that stops when `cancel` is raised (S7), leaving the document as it was.
+pub fn replace_text_with_cancel(
+    doc: &mut DocxDocument,
+    marker: &str,
+    ty: &str,
+    json: &str,
+    fallback_text: &str,
+    cancel: Cancel,
+) -> Result<usize> {
     if marker.is_empty() {
         return Err(ApiError::argument("The value cannot be an empty string. (Parameter 'marker')"));
     }
     let tag = custom_tag::format(ty, json)?;
     let fallback = ooxml::remove_invalid_chars(fallback_text);
-    let mut count = 0;
-    for (_, root) in doc.stories(true, true)? {
-        let dom = doc.dom_mut();
-        for p in pt::paragraphs(dom, root) {
-            let matches = ParagraphText::build(dom, p).find(marker, true, false);
-            for &(s, l) in matches.iter().rev() {
-                ParagraphText::build(dom, p).replace_with_element(dom, s, l, |d, rpr| create(d, &tag, &fallback, rpr))?;
-                count += 1;
+    doc.all_or_nothing_if(cancel, |doc| {
+        let mut count = 0;
+        for (_, root) in doc.stories(true, true)? {
+            let dom = doc.dom_mut();
+            for p in pt::paragraphs(dom, root) {
+                cancel.check()?;
+                let matches = ParagraphText::build_with_cancel(dom, p, cancel)?.find_with_cancel(marker, true, false, cancel)?;
+                for &(s, l) in matches.iter().rev() {
+                    cancel.check()?;
+                    ParagraphText::build_with_cancel(dom, p, cancel)?.replace_with_element_cancel(
+                        dom,
+                        s,
+                        l,
+                        |d, rpr| create(d, &tag, &fallback, rpr),
+                        cancel,
+                    )?;
+                    count += 1;
+                }
             }
         }
-    }
-    Ok(count)
+        Ok(count)
+    })
 }
 
 /// The inline's XML (what `serialize.ts` writes): alias, tag, `sdtLocked` lock, the fallback run.

@@ -49,7 +49,9 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   `recovered` e o evento `*-text-recovered`; (3) S7: limite de trabalho por
   chamada para modelos vindos de usuários; (4) S2: lista fechada de tipos de relacionamento do pacote (o Word guarda tipos
   desconhecidos; hoje seguimos o Word). → **(3) e (4), 01/12:** o mantenedor pediu recomendações elaboradas, com o que outras
-  bibliotecas fazem, antes de decidir.
+  bibliotecas fazem, antes de decidir. → (4) respondida "(b) lista fechada" e **feita em 01/12** (ver "SEC2 — S7 e S2:
+  recomendações" › S2); (3) respondida "`CancellationToken` obrigatório, e medir as outras antes" e **feita em 02/12** (ver
+  › S7: a medição e a recomendação de tornar o algoritmo linear).
 - **W3:** fazer a recriação do módulo, se for barato. — **feito em 01/12** (era barato): sem nenhum visualizador com documento
   aberto, o módulo é descartado e recriado no próximo uso (o módulo compilado fica em cache). Medido no Chromium: depois de
   fechar o documento de 500 páginas o processo da aba fica em 181 MiB, contra 367 MiB mantendo o módulo; a próxima abertura
@@ -237,6 +239,40 @@ antes de qualquer mudança. Sem opção nova, sem relógio. Corrigir a frase do 
 **Resposta (01/12):** `CancellationToken` obrigatório no `Replace`/`ReplaceTextWithImage`; ter tempo máximo ou não fica
 com quem programa. Antes de fechar o resto, medir como as outras bibliotecas se comportam com o mesmo modelo hostil (no
 trial, se der).
+— **feito em 02/12** (`uo-docx-d3.md` §9 "S7 as built"; relatório completo da medição em
+`core/target/tmp/s7lab/REPORT.md`, fora do git).
+**O que mudou para quem usa a API .NET:** `DocxText.Replace`, `ReplaceParameter`, `ReplaceParameters`,
+`DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText` e `DocxTableRowTemplate.Append` (todas as chamadas que
+refazem trabalho a cada ocorrência) ganharam `CancellationToken ct = default` como último parâmetro. Cancelado, a chamada
+para em milissegundos (medido de 1,5 a 21 ms nos modelos de 20.000 e 80.000 marcadores), lança
+`OperationCanceledException` com o token e **deixa o documento exatamente como estava antes da chamada** (nenhuma troca
+pela metade, nenhuma imagem acrescentada; o `ReplaceParameters` desfaz também os parâmetros que já tinha trocado; o `Append`
+não acrescenta linha). Sem token, nada muda (mesmo caminho e mesmo resultado da 0.9). Com token, custa de 0 a 6 % a mais
+nos casos hostis e uns 25 % (+23 ms) em 80.000 parágrafos de um marcador cada. Compatível no código-fonte; quem compilou
+contra a assinatura antiga precisa recompilar (a 0.10 já quebra a API).
+**O que as outras bibliotecas fazem com o mesmo modelo** (11 bibliotecas contando a nossa, os mesmos arquivos de 3 a 15 KB
+com 1.000 a 80.000 marcadores num parágrafo; o Aspose no modo de avaliação):
+- **Nenhuma limita sozinha o tempo nem tem token/tempo máximo no substituir.** Aspose.Words só deixa parar por um
+  `IReplacingCallback` que devolve `Stop` — para em 0,5 ms, mas o documento fica **meio trocado** (ex.: 1.528 de 20.000), sem
+  aviso. NPOI, POI e python-docx não têm substituir: o laço é do host, que para quando quiser, também meio trocado — e no
+  laço usual de "cortar o texto e pôr a imagem", **marcadores somem** (até 79.272 de 80.000). docx4j e DocX não têm como
+  parar (só matando). Os motores de modelo (docxtemplater, docx-templates, docxtpl) só param se o host lançar exceção
+  quando eles pedem um valor: demoram de 0,3 ms a 6 s para perceber, e o docxtemplater compila o modelo no construtor sem
+  gancho nenhum (passou de 10 min com 80.000 imagens). Open XML PowerTools: só o `matchTimeout` do `Regex`, que limita um
+  casamento e não a chamada. NPOI e POI recusam abrir os modelos maiores como "zip bomb" (taxa de compressão) — a única
+  defesa automática que vimos.
+- **Tempos** (20.000 marcadores num parágrafo): texto, um por trecho — nós 0,2 s, Aspose 0,1 s, laços de host abaixo de
+  1 s, Open XML PowerTools 2,1 min, DocX 8,9 min; texto, todos no mesmo trecho — **nós 9,6 a 17 s e 2,7 GB de memória**
+  (mais de 36 GB com 80.000), Aspose 3,8 s, NPOI/POI/python-docx/docx4j em milissegundos; imagem, um por trecho — **nós
+  6,6 min**, Aspose 0,7 s, POI 5,5 s, NPOI 16 s, docxtemplater 1,6 min, python-docx e DocX mais de 10 min. No caso normal
+  (um marcador por parágrafo) somos dos mais rápidos (texto 28 ms, imagem 0,17 s com 20.000).
+**Recomendo agora: tornar o algoritmo linear (a opção (b) acima), com o MESMO resultado** (conferido pelos 100.872 itens do
+`parity_d3`). Motivos medidos: (1) nos casos hostis em que as outras são rápidas nós somos dos mais lentos — e o caso
+normal mostra que o custo é só refazer o parágrafo a cada troca; (2) o cancelamento resolve o tempo, mas **não a
+memória**: com 20.000 marcadores no mesmo trecho o `Replace` chega a 2,7 GB em uns 10 s, então um host sem tempo curto no
+token ainda pode ficar sem memória com um upload de 3 KB. Esperado depois da troca: os casos hostis na ordem do caso
+normal (dezenas a centenas de milissegundos). Custo: meio dia a um dia. A opção (d) (o resultado obedece aos tetos da
+abertura) continua valendo como segunda camada, para o caso "1 milhão de marcadores trocados por 1 KB cada".
 
 #### S2 — Lista fechada de tipos de relacionamento do pacote (`_rels/.rels`)
 **O que é:** o `_rels/.rels` é o índice da raiz do pacote: diz onde está o documento principal e o que mais vem junto. Desde
@@ -296,7 +332,14 @@ componentes web e o app desktop não mudam (não leem a raiz).
 [avisos de confiança](https://learn.microsoft.com/en-us/office/dev/add-ins/publish/manage-trust-options) ·
 [rótulo de confidencialidade na raiz (exemplo)](https://github.com/catamphetamine/write-excel-file/blob/master/README_FEATURE_SENSITIVITY_LABEL.md) ·
 [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html).
-**Resposta (01/12):** (b) lista fechada.
+**Resposta (01/12):** (b) lista fechada. — **feito em 01/12** (`uo-docx-d3.md` §9 "S2 as built"). Para quem usa a API .NET:
+o `RemoveUnsafeContent` (ligado nos perfis `Content` e `Output` do `DocxSanitizer`) agora deixa na raiz do pacote só o
+documento principal, as propriedades (core, app e custom), a miniatura e o rótulo de confidencialidade, nas grafias
+Transitional e Strict conferidas na especificação, na documentação da Microsoft e no próprio Word; todo o resto da raiz sai
+— faixa de opções personalizada (`customUI`, as duas versões), painel de suplemento que abre com o documento, assinatura
+digital, tipos desconhecidos e qualquer relacionamento externo — e as partes que só eles alcançavam somem ao salvar. Não há
+opção nova; o texto, as propriedades, o rótulo e a miniatura ficam iguais, e o Word abre o documento limpo sem pedir reparo
+(medido). Os componentes web e o app desktop não mudam (não leem a raiz).
 
 ## Write — decisões de verdade
 
