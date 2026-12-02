@@ -30,12 +30,14 @@
   `https://github.com/erichideyuki/universal-office` (it left the
   `tools-universal` organization). The format converter, which was the
   `tools-universal/office-converter` submodule, now lives in `converter/` (see below). **A version goes out whole, from one
-  commit of main, through ONE workflow**: Release (`.github/workflows/publish-packages.yml`, run by hand from main, dry run
-  first) stages the npm packages (`npm stage publish`, approved with 2FA), pushes the NuGet packages, builds the desktop app
-  (`release-desktop.yml`, called by it) into a draft release with the `v<version>` tag, waits for the npm approvals and the
-  NuGet listing, makes the release public and only then deploys the site (`pages.yml`, called by it, with every desktop
-  download link pointed at that release — `tools/lib/release-links.mjs`). Nothing deploys the site or releases the app on
-  its own: a push to main does not, and a tag is never pushed by hand (`docs/publishing.md`). The desktop IDs use the
+  commit of main, through ONE workflow**: Release (`.github/workflows/publish-packages.yml`). Run by hand from main, it
+  BUILDS everything once (engine modules, tests, npm tarballs, NuGet packages, the desktop installers through
+  `release-desktop.yml`, the site through `pages.yml`, with every desktop download link pointed at that version's release —
+  `tools/lib/release-links.mjs`) and keeps it as run artifacts; pushing the tag `v<version>` on that commit PUBLISHES the
+  build without rebuilding: stages the npm packages (`npm stage publish`, approved with 2FA), pushes the NuGet packages,
+  creates the draft release, waits for the npm approvals and the NuGet listing, makes the release public and only then
+  deploys the site. Nothing else deploys the site or releases the app: a push to main does not, and the tag is pushed only
+  after a successful build of its commit, by the maintainer (`docs/publishing.md`). The desktop IDs use the
   project's domain: app ID and Flatpak ID `org.universaloffice.UniversalOffice`
   (Windows AppUserModelIDs `<appId>.write`/`.sheet`/`.slides`). The site is
   `https://universaloffice.org/` (the content of `site/`, in English), deployed to GitHub

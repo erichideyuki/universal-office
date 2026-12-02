@@ -190,9 +190,9 @@ signed yet, so SmartScreen and Gatekeeper show warnings on installation.
   (`org.universaloffice.UniversalOffice`, with the three launchers) and
   AppImageHub. Publishing to the stores is still manual.
 - **Releases:** the Release workflow (`publish-packages.yml`, `docs/publishing.md`)
-  builds them with `.github/workflows/release-desktop.yml` and publishes them to this
-  repository's Releases, as a pre-release, together with the npm and NuGet packages
-  and the site; it creates the `v<version>` tag. Step-by-step,
+  builds them with `.github/workflows/release-desktop.yml` (the build run, by hand) and,
+  when the `v<version>` tag is pushed on that commit, publishes them to this repository's
+  Releases, as a pre-release, together with the npm and NuGet packages and the site. Step-by-step,
   tests (`smoke`, `smoke:packaged`) and store configuration in
   `desktop/RELEASING.md`.
 - On the site, the download links live in one place only: `site/assets/downloads.js`.

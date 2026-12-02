@@ -1,36 +1,42 @@
 name: Release
 
-# Releases one version of everything together, from one commit of main: the npm
-# packages (@universal-office/*), the NuGet packages (UniversalOffice.*), the
-# desktop app (release-desktop.yml) and the site (pages.yml). The version is the
-# same number in every package.json, in desktop/package.json and in
+# Releases one version of everything together, from one commit: the npm packages
+# (@universal-office/*), the NuGet packages (UniversalOffice.*), the desktop app
+# (release-desktop.yml) and the site (pages.yml). The version is the same number
+# in every package.json, in desktop/package.json and in
 # core/dotnet/Directory.Build.props, with its "## <version>" section in
 # CHANGELOG.md (see docs/publishing.md).
 #
-# How to run it: Actions → Release → Run workflow, from main, with the version.
-# Leave "dry_run" on first: everything is built, tested and packed (the .tgz,
-# .nupkg and installers are kept as run artifacts), each tarball goes through
-# `npm stage publish --dry-run`, the .nupkg files are listed and the site is
-# built, but nothing is uploaded or deployed. Run again with "dry_run" off:
+# Two runs, the second only PROMOTES what the first built and tested:
 #
-#   1. npm      each package is STAGED (`npm stage publish --provenance`): it waits
-#               on npmjs.com until a maintainer approves it with 2FA (the
-#               package's page, or `npm stage list` / `npm stage approve <id>`).
-#   2. NuGet    the five packages are pushed to nuget.org (it has no staging; the
-#               push happens only after every test passed and npm is staged).
-#   3. desktop  the installers are built and a DRAFT release is created with the
-#               tag v<version> on this commit.
+#   BUILD    Actions → Release → Run workflow, from main, with the version. The
+#            engine modules (WebAssembly, once), the native library of every
+#            runtime, the tests (npm test, dotnet test), the npm tarballs (each
+#            checked with `npm stage publish --dry-run`), the .nupkg/.snupkg, the
+#            desktop installers of the three OSes and the site — all kept as
+#            artifacts of the run (90 days). Nothing is uploaded or deployed.
+#            The run is named "Build <version>" ("… (no tests)" without the tests,
+#            and such a run cannot be published).
+#
+#   PUBLISH  push the tag v<version> on the SAME commit:
+#              git tag v<version> <commit> && git push origin v<version>
+#            The run finds the latest successful "Build <version>" of that commit
+#            (it fails if there is none) and, without rebuilding anything:
+#   1. npm      stages each package (`npm stage publish --provenance`): it waits on
+#               npmjs.com until a maintainer approves it with 2FA (the package's
+#               page, or `npm stage list` / `npm stage approve <id>`).
+#   2. NuGet    pushes the five packages to nuget.org (no staging there).
+#   3. desktop  creates the release of the tag (draft, pre-release) with the
+#               installers of the build.
 #   4. go-live  waits (up to ~6 h) until every npm package is approved and every
 #               NuGet package is listed, then makes the desktop release public.
-#   5. site     only then deploys universaloffice.org from this same commit (built
-#               early, in parallel with the packages; only the deployment waits).
-# The engine modules (WebAssembly) are built once (job engine) and shared with the
-# npm, desktop and site jobs.
+#   5. site     deploys the site of the build (the github-pages environment
+#               accepts main and the tags v*).
 #
-# Versions already on a registry are skipped, so a failed run can be re-run
-# ("Re-run failed jobs" keeps the same commit; if go-live timed out waiting for
-# the approvals, approve them and re-run it). A staged npm version is not on npm
-# until approved, so a NEW run before approving stages it again.
+# Versions already on a registry are skipped, so a failed publish can be re-run
+# ("Re-run failed jobs"; if go-live timed out waiting for the approvals, approve
+# them and re-run it). A staged npm version is not on npm until approved, so a
+# NEW publish run before approving stages it again.
 #
 # Authentication, no long-lived secrets (preferred):
 #   npm    Trusted Publishing — on npmjs.com, in each package's Settings →
@@ -43,23 +49,25 @@ name: Release
 #          user name (profile name, not e-mail) in the NUGET_USER secret.
 #          Fallback: an API key (scope "Push", glob UniversalOffice.*) in the
 #          NUGET_API_KEY secret.
-#   GitHub the release and the Pages deployment use the run's GITHUB_TOKEN.
+#   GitHub the release, the artifacts of the build run and the Pages deployment
+#          use the run's GITHUB_TOKEN.
 # The file keeps its old name (publish-packages.yml): the Trusted Publisher
 # policies on npmjs.com and nuget.org name it.
-# Provenance: npm packages are staged with --provenance (signed by this run).
+# Provenance: npm packages are staged with --provenance, signed by the publish
+# run (same workflow and commit as the build run that made the tarballs).
+
+run-name: ${{ github.event_name == 'push' && format('Publish {0}', github.ref_name) || format('Build {0}{1}', inputs.version, !inputs.run_tests && ' (no tests)' || '') }}
 
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to release (must match every package.json and Directory.Build.props)'
+        description: 'Version to build (must match every package.json and Directory.Build.props)'
         required: true
-      dry_run:
-        description: 'Dry run: build, test and pack everything, but do not upload, release or deploy'
-        type: boolean
-        default: true
       run_tests:
-        description: 'Run the test suites before packing'
+        description: 'Run the test suites (a build without them cannot be published)'
         type: boolean
         default: true
 
@@ -74,30 +82,24 @@ jobs:
   check:
     name: Check version
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      # a real release comes from main, and its tag (created by the desktop job) is new or already on this commit
-      - name: From main, tag free
-        if: ${{ !inputs.dry_run }}
+      - id: v
+        name: Every package at the version
         shell: bash
         env:
-          VERSION: ${{ inputs.version }}
+          INPUT: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
         run: |
           set -euo pipefail
-          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "::error::a release runs from main (this run: $GITHUB_REF)"; exit 1; fi
-          at=$(git ls-remote --tags origin "refs/tags/v$VERSION" | cut -f1)
-          if [ -n "$at" ] && [ "$at" != "$GITHUB_SHA" ]; then
-            echo "::error::tag v$VERSION already exists on $at, not on this commit ($GITHUB_SHA)"; exit 1
+          VERSION="${INPUT#v}"
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$INPUT" = "$VERSION" ]; then
+            echo "::error::tag '$INPUT' is not v<version>"; exit 1
           fi
-      - name: Every package at ${{ inputs.version }}
-        shell: bash
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          set -euo pipefail
           bad=0
           for f in write/packages/editor write/packages/viewer write/packages/compare \
                    sheet/packages/sheet slides/packages/viewer slides/packages/slides \
@@ -110,14 +112,17 @@ jobs:
           nv=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' core/dotnet/Directory.Build.props)
           if [ "$nv" != "$VERSION" ]; then echo "::error file=core/dotnet/Directory.Build.props::Version $nv, expected $VERSION"; bad=1; fi
           grep -q "^## $VERSION " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no '## $VERSION' section"; bad=1; }
+          [ $bad -eq 0 ] && echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           exit $bad
 
-  # the engine modules (WebAssembly), built ONCE for the whole release: the npm packages ship all twelve, the
-  # desktop app's editor pages and the site's live examples load a subset of them (release-desktop.yml and
-  # pages.yml download this artifact instead of building their own)
+  # ════════════════════════════════════ BUILD (Run workflow, from main) ════════════════════════════════════
+
+  # the engine modules (WebAssembly), built ONCE: the npm packages ship all twelve, the desktop app's editor pages
+  # and the site's live examples load a subset of them (release-desktop.yml and pages.yml download this artifact)
   engine:
     name: Engine modules (WebAssembly)
     needs: check
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -168,13 +173,15 @@ jobs:
           path: core/target/pkg-wasm/*.wasm
           if-no-files-found: error
 
+  # build, test and pack the npm packages; the publish run stages these exact tarballs
   npm:
     name: npm
     needs: [check, engine]
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write   # Trusted Publishing and --provenance
+      id-token: write   # as in the publish run, for the registry's checks of the dry run
     steps:
       - uses: actions/checkout@v7
 
@@ -183,7 +190,7 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
-      # Trusted Publishing needs npm 11.5.1 or later
+      # `npm stage` needs a recent npm (the same as the publish run)
       - name: Update npm
         run: npm install -g npm@latest
 
@@ -226,6 +233,7 @@ jobs:
       # order: font-files → spell checking → document-viewer and write → the
       # other products → converter (docs/publishing.md). `npm pack --json` is an
       # array up to npm 11 and an object keyed by package name from npm 12.
+      # order.txt (tarballs) and packages.txt (name@version) go with the tarballs.
       - name: Pack
         shell: bash
         run: |
@@ -239,42 +247,37 @@ jobs:
             (cd "$d/publish" && npm pack --pack-destination "$GITHUB_WORKSPACE/out/npm" --json) \
               | node -e "let s='';process.stdin.on('data',c=>s+=c).on('end',()=>console.log(Object.values(JSON.parse(s))[0].filename))" >> out/npm/order.txt
           done
-          cat out/npm/order.txt
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: npm-${{ inputs.version }}
-          path: out/npm/*.tgz
-
-      - name: Publish${{ inputs.dry_run && ' (dry run)' || '' }}
-        shell: bash
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          set -euo pipefail
           : > out/npm/packages.txt
           while read -r tgz; do
             meta=$(tar -xOzf "out/npm/$tgz" package/package.json)
-            name=$(node -p "JSON.parse(process.argv[1]).name" "$meta")
-            ver=$(node -p "JSON.parse(process.argv[1]).version" "$meta")
-            echo "$name@$ver" >> out/npm/packages.txt
-            if npm view "$name@$ver" version >/dev/null 2>&1; then
-              echo "::notice::$name@$ver is already on npm — skipped"; continue
+            node -p "const m=JSON.parse(process.argv[1]); m.name+'@'+m.version" "$meta" >> out/npm/packages.txt
+          done < out/npm/order.txt
+          cat out/npm/packages.txt
+
+      # what the publish run will do, without uploading: the registry's own checks of each tarball
+      - name: Stage publish (dry run)
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          while read -r tgz; do
+            meta=$(tar -xOzf "out/npm/$tgz" package/package.json)
+            spec=$(node -p "const m=JSON.parse(process.argv[1]); m.name+'@'+m.version" "$meta")
+            if npm view "$spec" version >/dev/null 2>&1; then
+              echo "::notice::$spec is already on npm — the publish run skips it"; continue
             fi
-            if [ "$DRY_RUN" = "true" ]; then
-              npm stage publish "out/npm/$tgz" --access public --dry-run
-            else
-              npm stage publish "out/npm/$tgz" --access public --provenance
-              echo "::notice::staged $name@$ver — approve it on npmjs.com (2FA)"
-            fi
+            npm stage publish "out/npm/$tgz" --access public --dry-run
           done < out/npm/order.txt
 
-      # the list go-live waits for (every package of this version, staged now or already on npm)
       - uses: actions/upload-artifact@v7
         with:
-          name: npm-list
-          path: out/npm/packages.txt
+          name: npm-${{ needs.check.outputs.version }}
+          path: |
+            out/npm/*.tgz
+            out/npm/order.txt
+            out/npm/packages.txt
+          if-no-files-found: error
 
   # the native library of the .NET facades (uo-ffi, core/crates/uo-ffi) for each runtime the NuGet package
   # UniversalOffice.Native carries in runtimes/<rid>/native/ (G14, N1). The shipped build: release, default
@@ -285,6 +288,7 @@ jobs:
   nuget-native:
     name: Native library (${{ matrix.rid }})
     needs: check
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: true
       matrix:
@@ -344,17 +348,12 @@ jobs:
   # of every runtime above, no managed code), UniversalOffice.Docx, UniversalOffice.Xlsx and
   # UniversalOffice.Pptx (each depends on the exact Native version; Xlsx and Pptx on Docx too) and
   # UniversalOffice.Converter (on the three). UniversalOffice.Core has no successor in 0.10 (deprecated on
-  # nuget.org by hand, docs/publishing.md).
+  # nuget.org by hand, docs/publishing.md). Tested and packed here; the publish run pushes these exact files.
   nuget:
     name: NuGet
     needs: [check, nuget-native]
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write   # nuget.org Trusted Publishing
-    env:
-      NUGET_USER: ${{ secrets.NUGET_USER }}
-      NUGET_KEY_SECRET: ${{ secrets.NUGET_API_KEY }}
     steps:
       - uses: actions/checkout@v7
 
@@ -393,6 +392,8 @@ jobs:
       # one .nupkg per package (and a .snupkg per facade); the Native pack fails unless every runtime's library is there
       - name: Pack
         shell: bash
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
           set -euo pipefail
           cd core/target/native-pack
@@ -403,64 +404,195 @@ jobs:
             dotnet pack "core/dotnet/UniversalOffice.$p" -c Release -o out/nuget \
               "-p:UoRequireRids=win-x64 win-arm64 linux-x64 linux-musl-x64 linux-arm64 osx-x64 osx-arm64"
           done
-          ls -l out/nuget
+          for id in Native Docx Xlsx Pptx Converter; do
+            pkg="out/nuget/UniversalOffice.$id.$VERSION.nupkg"
+            [ -f "$pkg" ] || { echo "::error::$pkg was not packed"; exit 1; }
+            unzip -l "$pkg" | grep -E 'runtimes/|\.dll$|README' || true
+          done
 
       - uses: actions/upload-artifact@v7
         with:
-          name: nuget-${{ inputs.version }}
+          name: nuget-${{ needs.check.outputs.version }}
           path: |
             out/nuget/*.nupkg
             out/nuget/*.snupkg
+          if-no-files-found: error
+
+  # the installers of Windows, macOS and Linux (artifacts dist-<os>)
+  desktop:
+    name: Desktop
+    needs: [check, engine]
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/release-desktop.yml
+    with:
+      tag: v${{ needs.check.outputs.version }}
+
+  # the site (the Pages artifact github-pages), its desktop download links on this version's release
+  site:
+    name: Site
+    needs: [check, engine]
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ github.sha }}
+      version: ${{ needs.check.outputs.version }}
+
+  # ═════════════════════════════════ PUBLISH (push of the tag v<version>) ═════════════════════════════════
+
+  # the build run this tag publishes: the latest successful "Build <version>" (with the tests) of the tagged commit
+  build-run:
+    name: Find the build
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      id: ${{ steps.find.outputs.id }}
+    steps:
+      - id: find
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-packages.yml/runs?head_sha=$GITHUB_SHA&event=workflow_dispatch&status=success&per_page=100" \
+            --jq "[.workflow_runs[] | select(.display_title == \"Build $VERSION\")] | sort_by(.run_started_at) | last | .id // empty")
+          if [ -z "$id" ]; then
+            echo "::error::no successful \"Build $VERSION\" of $GITHUB_SHA: run Actions → Release → Run workflow on this commit (with the tests) and push the tag again"
+            exit 1
+          fi
+          echo "publishing the artifacts of $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$id"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  npm-publish:
+    name: npm publish
+    needs: [check, build-run]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read     # the build run's artifacts
+      contents: read
+      id-token: write   # Trusted Publishing and --provenance
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing needs npm 11.5.1 or later
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-${{ needs.check.outputs.version }}
+          path: out/npm
+          run-id: ${{ needs.build-run.outputs.id }}
+          github-token: ${{ github.token }}
+
+      - name: Stage publish
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          while read -r tgz; do
+            meta=$(tar -xOzf "out/npm/$tgz" package/package.json)
+            spec=$(node -p "const m=JSON.parse(process.argv[1]); m.name+'@'+m.version" "$meta")
+            if npm view "$spec" version >/dev/null 2>&1; then
+              echo "::notice::$spec is already on npm — skipped"; continue
+            fi
+            npm stage publish "out/npm/$tgz" --access public --provenance
+            echo "::notice::staged $spec — approve it on npmjs.com (2FA)"
+          done < out/npm/order.txt
+
+  nuget-publish:
+    name: NuGet publish
+    needs: [check, build-run]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read     # the build run's artifacts
+      contents: read
+      id-token: write   # nuget.org Trusted Publishing
+    env:
+      NUGET_USER: ${{ secrets.NUGET_USER }}
+      NUGET_KEY_SECRET: ${{ secrets.NUGET_API_KEY }}
+    steps:
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: nuget-${{ needs.check.outputs.version }}
+          path: out/nuget
+          run-id: ${{ needs.build-run.outputs.id }}
+          github-token: ${{ github.token }}
 
       - name: nuget.org login (Trusted Publishing)
         id: login
-        if: ${{ !inputs.dry_run && env.NUGET_USER != '' }}
+        if: env.NUGET_USER != ''
         uses: NuGet/login@v1
         with:
           user: ${{ env.NUGET_USER }}
 
       # Native first (every facade depends on its exact version), then Docx (Xlsx and Pptx depend on it),
-      # Xlsx and Pptx, Converter last (it depends on the three). Gate N1 (2026-12-01): the five are
-      # published. push sends the .snupkg along (Native has none: no managed code).
-      - name: Publish${{ inputs.dry_run && ' (dry run)' || '' }}
+      # Xlsx and Pptx, Converter last (it depends on the three). push sends the .snupkg along (Native has none).
+      - name: Push
         shell: bash
         env:
-          VERSION: ${{ inputs.version }}
-          DRY_RUN: ${{ inputs.dry_run }}
+          VERSION: ${{ needs.check.outputs.version }}
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY || env.NUGET_KEY_SECRET }}
         run: |
           set -euo pipefail
+          [ -n "$NUGET_API_KEY" ] || { echo "::error::no nuget.org credentials (NUGET_USER for Trusted Publishing, or NUGET_API_KEY)"; exit 1; }
           for id in UniversalOffice.Native UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter; do
             pkg="out/nuget/$id.$VERSION.nupkg"
-            [ -f "$pkg" ] || { echo "::error::$pkg was not packed"; exit 1; }
-            if [ "$DRY_RUN" = "true" ]; then
-              echo "would push $pkg"; unzip -l "$pkg" | grep -E 'runtimes/|\.dll$|README' || true; continue
-            fi
-            [ -n "$NUGET_API_KEY" ] || { echo "::error::no nuget.org credentials (NUGET_USER for Trusted Publishing, or NUGET_API_KEY)"; exit 1; }
+            [ -f "$pkg" ] || { echo "::error::$pkg is not in the build"; exit 1; }
             dotnet nuget push "$pkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
           done
 
-  # the installers of Windows, macOS and Linux; with dry_run off, a DRAFT release with the tag v<version> on this commit
-  desktop:
-    name: Desktop
-    needs: [check, engine]
+  # the release of the tag, as a draft, with the installers of the build (go-live makes it public)
+  desktop-release:
+    name: Desktop release (draft)
+    needs: [check, build-run]
+    runs-on: ubuntu-latest
     permissions:
+      actions: read     # the build run's artifacts
       contents: write
-    uses: ./.github/workflows/release-desktop.yml
-    with:
-      tag: v${{ inputs.version }}
-      release: ${{ !inputs.dry_run }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: dist-*
+          path: artifacts
+          run-id: ${{ needs.build-run.outputs.id }}
+          github-token: ${{ github.token }}
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Universal Office ${{ needs.check.outputs.version }} (Beta)
+          draft: true
+          prerelease: true
+          generate_release_notes: false
+          fail_on_unmatched_files: false
+          files: artifacts/**/*
 
   # everything goes public together: once a maintainer approved every staged npm package (2FA on npmjs.com) and
   # nuget.org listed the five packages (its validation takes minutes), the desktop release turns public; the site
   # follows. Hosted jobs stop at 6 h: past that, approve the packages and re-run this job.
   go-live:
     name: Go live
-    needs: [npm, nuget, desktop]
-    if: ${{ !inputs.dry_run }}
+    needs: [check, build-run, npm-publish, nuget-publish, desktop-release]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     permissions:
+      actions: read
       contents: write
     steps:
       - uses: actions/setup-node@v7
@@ -468,10 +600,12 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
-          name: npm-list
+          name: npm-${{ needs.check.outputs.version }}
           path: out
+          run-id: ${{ needs.build-run.outputs.id }}
+          github-token: ${{ github.token }}
 
       - name: npm packages approved
         shell: bash
@@ -491,7 +625,7 @@ jobs:
       - name: NuGet packages listed
         shell: bash
         env:
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
           set -uo pipefail
           while :; do
@@ -509,30 +643,15 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-        run: gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false
+        run: gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false
 
-  # the site of this same commit, BUILT as soon as the engine modules exist (in parallel with the packages; it is
-  # only a few seconds of tools/site/build-dist.mjs) and kept as the Pages artifact of this run
-  site:
-    name: Site
-    needs: engine
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml
-    with:
-      ref: ${{ github.sha }}
-      version: ${{ inputs.version }}
-
-  # ...and DEPLOYED last, once go-live made everything else public (never in a dry run)
+  # the site of the build, deployed last (the Pages artifact of the build run, handed to this run's deployment)
   site-deploy:
     name: Site deploy
-    needs: [go-live, site]
-    if: ${{ !inputs.dry_run }}
+    needs: [build-run, go-live]
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     concurrency:
@@ -542,5 +661,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: site-artifact
+          run-id: ${{ needs.build-run.outputs.id }}
+          github-token: ${{ github.token }}
+
+      # deploy-pages takes the github-pages artifact of its own run
+      - uses: actions/upload-artifact@v7
+        with:
+          name: github-pages
+          path: site-artifact/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
       - id: deployment
         uses: actions/deploy-pages@v5

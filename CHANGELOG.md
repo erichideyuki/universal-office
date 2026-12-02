@@ -13,12 +13,13 @@ are not published: their APIs are internal until the npm, wasm and NuGet APIs of
 
 ### Release: everything goes out together
 
-- One workflow releases a version WHOLE, from one commit of main: Release
-  (`publish-packages.yml`, by hand, dry run first) stages the npm packages (`npm stage publish`,
-  each approved with 2FA), pushes the NuGet packages, builds the desktop app into a draft release
-  with the `v<version>` tag, waits for the approvals and the NuGet listing, makes the release public
-  and only then deploys the site. A push to main no longer deploys the site, and a pushed tag no
-  longer builds the desktop app (`docs/publishing.md`).
+- One workflow releases a version WHOLE, from one commit of main: Release (`publish-packages.yml`).
+  Run by hand, it builds and tests everything once (the engine modules once for every job) and keeps
+  it as run artifacts; pushing the tag `v<version>` on that commit publishes that build without
+  rebuilding: stages the npm packages (`npm stage publish`, each approved with 2FA), pushes the NuGet
+  packages, puts the desktop installers into a draft release, waits for the approvals and the NuGet
+  listing, makes the release public and only then deploys the site. A push to main no longer deploys
+  the site (`docs/publishing.md`).
 - The site's desktop download links (and the npm READMEs') always point at the release going out
   with them (`tools/lib/release-links.mjs`); the root README links to the site's download section.
 - Landing page: the three editors' cards only describe (with the formats each opens); under them ONE

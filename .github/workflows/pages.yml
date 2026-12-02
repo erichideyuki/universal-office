@@ -14,10 +14,10 @@ name: Site
 # the NuGet packages are listed and the desktop release is public — a push to
 # main does not deploy it. By hand (Actions → Site → Run workflow, from main)
 # it redeploys the site of a release TAG (e.g. v0.10.0), for when a deployment
-# failed or Pages lost it. The run's ref is always main: the github-pages
-# environment only accepts deployments from main. Inside a release this file
-# only BUILDS (the Pages artifact of the run, with the release's engine modules);
-# the Release workflow deploys it after go-live. The desktop download links
+# failed or Pages lost it (the github-pages environment accepts main and the
+# tags v*). Inside a release this file only BUILDS, in the Release BUILD run
+# (the Pages artifact, with the build's engine modules, kept 90 days); the
+# PUBLISH run of the tag deploys that artifact after go-live. The desktop download links
 # of the pages always point at the release being published (build-dist
 # --release), so the site never names an older or unpublished release.
 
@@ -120,6 +120,8 @@ jobs:
           path: dist/site
           # .well-known/ (e.g. the Flathub domain verification) starts with a dot
           include-hidden-files: true
+          # a Release build keeps it for the publish run of its tag (upload-pages-artifact keeps 1 day by default)
+          retention-days: ${{ github.workflow == 'Site' && 1 || 90 }}
 
   deploy:
     name: Deploy
