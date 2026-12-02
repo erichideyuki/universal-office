@@ -99,6 +99,16 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   **Pergunta para você:** vale fazer o motor listar as fontes que o documento pede, sem layout, para o visualizador
   empurrá-las antes da 1ª passada (abrir documentos grandes ~2× mais rápido; sem mudar o resultado, mas mexe no protocolo de
   fontes do visualizador)? Recomendo sim, depois da 0.10.
+  **Resposta (02/12):** fazer agora, antes da 0.10.
+  — **investigado em 02/12 e deixado anotado (decisão do mantenedor):** uma lista feita sem layout não garante saída
+  idêntica. Hoje o resultado depende de TODAS as famílias que a 1ª passada anota, inclusive as que ela só consulta ao
+  percorrer a cadeia de substitutas (no f7a/f7b/pages-long: Cambria, Times New Roman e Arial, que a diagramação final nunca
+  pede). Essas famílias a mais mudam a regra do nome completo ("Arial Negrito" → Arial Bold só se Arial foi carregada), o
+  estilo de reserva quando falta negrito/itálico, o orçamento de fontes e a prévia de marcadores do editor; e reproduzi-las
+  exigiria copiar a lógica de pedidos da diagramação caractere a caractere (campos de página, rótulos de lista, hifens,
+  metarquivos). Caminhos exatos para depois: (a) guardar as fontes de cada documento já aberto na página (reabrir 3,0 → ~1,9 s);
+  (b) 1ª passada mais enxuta (ganho não medido); (c) medir no Word e fazer o resultado depender só das fontes que o
+  documento usa de fato — muda a saída em casos raros e aí permite uma passada só. Notas: `core/target/tmp/fontlist/NOTES.md`.
 - **W8:** manter como está.
 - **W10:** aceitar; anotar para comparar com o Word no futuro.
 - **W12:** toda mensagem para o programador (exceções, avisos) em inglês; se houver em pt-BR, acrescentar a localização en-US.
@@ -146,7 +156,8 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
 - **P10:** seguir o PowerPoint (Calibri se instalada, senão Carlito). — **feito em 01/12**: o PDF (navegador, conversor e
   .NET) agora usa Calibri/Carlito para fonte latina desconhecida; o visualizador e o editor já faziam isso; a regra antiga
   fica no `ts_strict()`.
-- **S1:** depois da 0.10; anotado.
+- **S1:** depois da 0.10; anotado. (02/12: mantido anotado — só se fosse muito ruim; não é: 8 ms × 4 ms e 78 ms × 36 ms no recálculo completo,
+  8 a 16× mais rápido que o TS.) **W6** e **W10** continuam anotados para depois.
 - **S2:** aceitar os 3,7 %.
 
 ## Ações só suas
