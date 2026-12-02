@@ -3,14 +3,13 @@ name: Release desktop
 # Builds the Universal Office (Beta) desktop app — the suite with the three
 # editors (Universal Write, Universal Sheet and Universal Slides) in one
 # Electron app, see desktop/ — for Windows, macOS and Linux on the native
-# runners and creates a release (draft, marked as pre-release: the app is in
-# beta) in this repository, with the tag v<version> on the commit being released.
+# runners, as artifacts of the run (dist-<os>). It creates no release.
 #
 # It does not run on its own: the Release workflow (publish-packages.yml) calls
-# it, so the desktop app, the npm and NuGet packages and the site of a version go
-# out together from one commit. That workflow turns the draft public once the
-# npm packages are approved and the NuGet packages are listed, and then deploys
-# the site.
+# it in its BUILD run (from main, by hand), with the engine modules of that run.
+# When the tag v<version> is pushed on the same commit, the Release workflow's
+# PUBLISH run takes these installers (no rebuild) into the release, together
+# with the npm and NuGet packages and the site of the version.
 #
 # Artifacts (see desktop/RELEASING.md):
 #   Windows  Universal-Office-<version>-beta-Setup.exe (NSIS; Universal
@@ -24,7 +23,7 @@ name: Release desktop
 # Nothing is published to the stores from here: Snap Store, Flathub and
 # AppImageHub depend on the owner's accounts (see desktop/RELEASING.md).
 #
-# Secrets: none. The release uses the workflow's GITHUB_TOKEN (contents: write).
+# Secrets: none.
 #
 # Signing: the builds are NOT signed (macOS shows the Gatekeeper warning and
 # Windows SmartScreen). To sign, add the certificates as secrets and configure
@@ -37,10 +36,6 @@ on:
         description: 'Release tag (v<version>, version = desktop/package.json)'
         type: string
         required: true
-      release:
-        description: 'Create the draft release (false: build the installers only, for a dry run)'
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -155,31 +150,3 @@ jobs:
             desktop/dist/*.snap
             desktop/dist/org.universaloffice.*
             desktop/dist/*.blockmap
-
-  release:
-    name: Create release (draft)
-    needs: [setup, build]
-    if: inputs.release
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      # only the installers (dist-<os>): the engine-modules artifact is an input of the builds
-      - name: Download the installers
-        uses: actions/download-artifact@v8
-        with:
-          pattern: dist-*
-          path: artifacts
-
-      - name: Publish (draft, pre-release) in this repository
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ needs.setup.outputs.tag }}
-          # the tag is created here, on the commit being released
-          target_commitish: ${{ github.sha }}
-          name: Universal Office ${{ needs.setup.outputs.version }} (Beta)
-          draft: true
-          prerelease: true
-          generate_release_notes: false
-          fail_on_unmatched_files: false
-          files: artifacts/**/*

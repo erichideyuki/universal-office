@@ -67,43 +67,50 @@ A version goes out WHOLE, from one commit of `main`: the npm packages, the NuGet
 app and the site. `.github/workflows/publish-packages.yml` ("Release"; the file keeps its old name
 because the Trusted Publisher policies name it) does it all; nothing else deploys the site or creates a
 desktop release (`pages.yml` and `release-desktop.yml` are only called by it — a push to `main` no
-longer deploys the site, and pushing a tag builds nothing).
+longer deploys the site). It runs twice: a BUILD run (by hand, from `main`) builds and tests everything
+and keeps it as run artifacts; pushing the tag `v<version>` on that same commit starts the PUBLISH run,
+which releases those artifacts without rebuilding anything.
 
 1. Bump the version everywhere (every `package.json` and lock of the packages,
    `desktop/package.json`, `core/dotnet/Directory.Build.props`) and turn the
    "Unreleased" section of `CHANGELOG.md` into `## <version> — <date>` — the `check`
    job refuses to run otherwise. Push it to `main`.
-2. **Actions → Release → Run workflow**, from `main`, with the version and `dry_run`
-   on: it installs, builds, runs `npm test` and the facades' `dotnet test`, builds the
-   native library of every runtime (job `nuget-native`, below), every `publish/`
-   folder, the `.tgz`, `.nupkg` and `.snupkg`, the desktop installers of the three
-   OSes and the site (all kept as run artifacts), and runs `npm stage publish
-   --dry-run` (NuGet lists what it would push). Nothing is uploaded or deployed.
-3. Run it again with `dry_run` off:
+2. **Build: Actions → Release → Run workflow**, from `main`, with the version (keep
+   "run tests" on). The run is named `Build <version>`: it installs, builds the engine
+   modules once, runs `npm test` and the facades' `dotnet test`, builds the native
+   library of every runtime (job `nuget-native`, below), every `publish/` folder, the
+   `.tgz`, `.nupkg` and `.snupkg`, the desktop installers of the three OSes and the
+   site, and checks each tarball with `npm stage publish --dry-run`. Everything is kept
+   as run artifacts for 90 days; nothing is uploaded or deployed. A run without the
+   tests is named `Build <version> (no tests)` and cannot be published.
+3. **Publish: push the tag** on the commit that was built:
+   `git tag v<version> <commit> && git push origin v<version>`. The tag's run (`Publish
+   v<version>`) takes the latest successful `Build <version>` of that commit (it fails
+   if there is none — build first) and, from its artifacts:
    - **npm**: each package is STAGED with `--provenance`, in the order below; it is
      not installable until a maintainer approves it with 2FA (on npmjs.com, the
      package page, or `npm stage list` and `npm stage approve <stage-id>`), in the same order.
    - **NuGet**: `UniversalOffice.Native`, `.Docx`, `.Xlsx`, `.Pptx` and `.Converter`
-     are pushed, in that order (nuget.org has no staging: the push only happens after
-     every test passed).
-   - **Desktop**: the installers go into a DRAFT pre-release, with the tag `v<version>`
-     created on the commit being released.
+     are pushed, in that order (nuget.org has no staging: what is pushed is what the
+     build run tested).
+   - **Desktop**: the installers of the build go into a DRAFT pre-release of the tag.
    - **Go live**: the job waits (up to ~6 h) until every staged npm package is approved
      and nuget.org lists the five packages, then makes the desktop release public.
-   - **Site**: only then is universaloffice.org deployed, from the same commit, with
+   - **Site**: only then is universaloffice.org deployed (the build's site), with
      every desktop download link pointing at this release (`build-dist --release`,
      `tools/lib/release-links.mjs` — the badges of `site/assets/downloads.js` and
      the links of the pages; the npm READMEs get the same from `build-pkg`).
 
-   Versions already on a registry are skipped, so a failed run can be repeated
-   ("Re-run failed jobs" keeps the commit; if "Go live" timed out, approve the
-   packages and re-run it). A staged npm version is not on npm until approved, so a
-   NEW run before approving stages it again.
+   Versions already on a registry are skipped, so a failed publish can be repeated
+   ("Re-run failed jobs"; if "Go live" timed out, approve the packages and re-run it).
+   A staged npm version is not on npm until approved, so a NEW publish run before
+   approving stages it again. A fix after the build is a new commit: build it, then tag
+   that commit (delete a tag pushed on the wrong commit before its run publishes).
 
 To redeploy the site of a release (a failed deployment, Pages lost it): **Actions →
 Site → Run workflow**, from `main`, with the release tag (`v<version>`). The
-`github-pages` environment only accepts deployments from `main`, which is why the
-release runs from `main` and not from a tag.
+`github-pages` environment accepts deployments from `main` and from the tags `v*`
+(the publish run).
 
 Credentials, with no long-lived secret: npm **Trusted Publishing** (on
 npmjs.com, each package › Settings › Trusted publisher › GitHub Actions:
@@ -303,5 +310,5 @@ The desktop app (Universal Office (Beta), with the Universal Write, Sheet
 and Slides editors) goes out in the same Release run (above) — the installers and the
 stores are in the "Desktop app (Beta)" section of `docs/development.md` and
 `desktop/RELEASING.md`. The `v<version>` tag marks the whole release (the npm packages,
-the NuGet packages and the desktop app share the version); the Release run creates it,
-so never push it by hand.
+the NuGet packages and the desktop app share the version); pushing it on a commit that a
+Release build run built and tested publishes that build.

@@ -90,13 +90,13 @@ The release job publishes with the workflow's own `GITHUB_TOKEN`
 
 ## Cut a release
 
-**Actions → Release → Run workflow**, from `main`, with the version — first with
-`dry_run` on (the installers are built and kept as run artifacts, no release),
-then off. The whole step-by-step is "From GitHub Actions" in
-`docs/publishing.md`. Never push the `v<version>` tag by hand: the Release run
-creates it on the commit it releases, as a draft, and makes the release public
-only once the npm packages are approved and the NuGet packages listed; the site
-is deployed after it, with its download links on this release. The version in
+**Actions → Release → Run workflow**, from `main`, with the version: the build run
+makes the installers (kept as run artifacts, no release). Then push the tag
+`v<version>` on that commit: its run creates the release, as a draft, with those
+installers and makes it public only once the npm packages are approved and the
+NuGet packages listed; the site is deployed after it, with its download links on
+this release. The whole step-by-step is "From GitHub Actions" in
+`docs/publishing.md`. The version in
 `desktop/package.json` must be the one released (the workflow fails otherwise).
 The Release workflow's `engine` job builds the Rust engine modules once (WebAssembly: the same
 on every OS, and the same files the npm packages and the site use) and hands them to the OS jobs. For each OS the
@@ -105,8 +105,8 @@ workflow installs the shared packages, the three product workspaces and
 chunks (`npm --prefix desktop run build:demos`, `UO_REQUIRE_ENGINE_WASM=1`: a
 missing module fails the build), runs `npm --prefix desktop run dist`
 (icons, license, electron-builder) and, on Linux, also the snap and the
-filled-in Flatpak manifest. Review the draft on this repository's Releases page
-and hit **Publish** (keep "pre-release" ticked while in beta).
+filled-in Flatpak manifest. The draft on this repository's Releases page turns
+public by itself (job "Go live"), as a pre-release while in beta.
 
 ## Artifacts and download URLs
 
