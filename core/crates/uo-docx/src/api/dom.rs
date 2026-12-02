@@ -1059,6 +1059,78 @@ impl Dom {
         let _ = self.remove(node);
     }
 
+    /// S7 (linear replace): takes the element siblings after `node` out of its container, in
+    /// order, as `elements_after` followed by `remove` of each does (non-element nodes stay).
+    /// The search starts at the end: a right-to-left caller finds `node` near it.
+    pub(crate) fn take_elements_after(&mut self, node: NodeId) -> Vec<NodeId> {
+        let Some(p) = self.container(node) else { return Vec::new() };
+        let Some(k) = self.children(p).iter().rposition(|&c| c == node) else { return Vec::new() };
+        let tail: Vec<NodeId> = self.children(p).get(k + 1..).unwrap_or(&[]).to_vec();
+        let (taken, kept): (Vec<NodeId>, Vec<NodeId>) = tail.into_iter().partition(|&c| self.is_element(c));
+        if taken.is_empty() {
+            return taken;
+        }
+        if let Some(Data::Element { children, .. } | Data::Document { children, .. }) = self.data_mut(p) {
+            children.truncate(k + 1);
+            children.extend(kept);
+        }
+        for &c in &taken {
+            if let Some(s) = self.slot_mut(c.index as usize) {
+                s.parent = NO_PARENT;
+            }
+        }
+        self.changed(p);
+        taken
+    }
+
+    /// S7 (linear replace): the children of `parent` rebuilt in one pass — each child in
+    /// `dropped` is detached (as `remove`), and the detached nodes `inserts` maps a child to go
+    /// right after it (as `add_after` on that child before it was dropped). The same tree as those
+    /// calls one by one; `open` is cleared when something was inserted, as `insert_at` does.
+    pub(crate) fn rebuild_children(
+        &mut self,
+        parent: NodeId,
+        dropped: &std::collections::HashSet<NodeId>,
+        inserts: &HashMap<NodeId, Vec<NodeId>>,
+    ) {
+        let old: Vec<NodeId> = self.children(parent).to_vec();
+        let mut new = Vec::with_capacity(old.len());
+        let (mut removed, mut inserted) = (false, false);
+        for c in old {
+            if dropped.contains(&c) {
+                if let Some(s) = self.slot_mut(c.index as usize) {
+                    s.parent = NO_PARENT;
+                }
+                removed = true;
+            } else {
+                new.push(c);
+            }
+            if let Some(list) = inserts.get(&c) {
+                for &x in list {
+                    if let Some(s) = self.slot_mut(x.index as usize) {
+                        s.parent = parent.index;
+                    }
+                    new.push(x);
+                    inserted = true;
+                }
+            }
+        }
+        if !removed && !inserted {
+            return;
+        }
+        match self.data_mut(parent) {
+            Some(Data::Element { children, open, .. }) => {
+                *children = new;
+                if inserted {
+                    *open = false;
+                }
+            }
+            Some(Data::Document { children, .. }) => *children = new,
+            _ => return,
+        }
+        self.changed(parent);
+    }
+
     /// `RemoveNodes()`.
     pub fn remove_nodes(&mut self, parent: NodeId) {
         let had = !self.children(parent).is_empty() || self.is_open_form(parent);

@@ -32,8 +32,9 @@ pub enum ErrorKind {
     InvalidData,
     /// `XmlException` (malformed XML, DTD, undeclared prefix…)
     Xml,
-    /// `OfficeLimitExceededException`
-    LimitExceeded { limit: Limit, max: u64, part: Option<String> },
+    /// `OfficeLimitExceededException`; `edit` = refused by an edit before it changed the
+    /// document (S7, the edit cap: the C# `Stage` is "edit"), not while reading
+    LimitExceeded { limit: Limit, max: u64, part: Option<String>, edit: bool },
     /// `FormatException` (a .NET parse that throws, e.g. `int.Parse` of a non-ASCII digit)
     Format,
     /// `OverflowException` (`Math.Abs(int.MinValue)` and checked conversions)
@@ -76,7 +77,17 @@ impl ApiError {
             Some(p) => format!("limit {limit:?} exceeded (max {max}) in {p}"),
             None => format!("limit {limit:?} exceeded (max {max})"),
         };
-        ApiError::new(ErrorKind::LimitExceeded { limit, max, part: part.map(str::to_owned) }, message)
+        ApiError::new(ErrorKind::LimitExceeded { limit, max, part: part.map(str::to_owned), edit: false }, message)
+    }
+
+    /// The edit cap (S7): the call would add more to a part than `max` (`Limit`, `Stage = "edit"`);
+    /// raised before the document changes.
+    pub fn edit_limit(limit: Limit, max: u64, part: Option<&str>, would_add: u64) -> Self {
+        let message = match part {
+            Some(p) => format!("limit {limit:?} exceeded (max {max}) by an edit of {p}: it would add {would_add}"),
+            None => format!("limit {limit:?} exceeded (max {max}) by an edit: it would add {would_add}"),
+        };
+        ApiError::new(ErrorKind::LimitExceeded { limit, max, part: part.map(str::to_owned), edit: true }, message)
     }
 
     /// The C# class name, as the parity capture records it (`OfficeLimitExceededException:` +

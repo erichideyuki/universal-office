@@ -12,11 +12,13 @@ use super::ooxml;
 /// The unit that stands for content without searchable text.
 pub const SENTINEL: u16 = 0xFFFF;
 
+/// One `w:t` of the paragraph: its node, where its text starts in [`ParagraphText::text`] and
+/// how many units it has.
 #[derive(Debug, Clone, Copy)]
-struct Segment {
-    t: NodeId,
-    start: usize,
-    len: usize,
+pub(crate) struct Segment {
+    pub(crate) t: NodeId,
+    pub(crate) start: usize,
+    pub(crate) len: usize,
 }
 
 /// The text of one paragraph and where each `w:t` sits in it.
@@ -24,11 +26,11 @@ struct Segment {
 pub struct ParagraphText {
     pub paragraph: NodeId,
     pub text: Vec<u16>,
-    segments: Vec<Segment>,
+    pub(crate) segments: Vec<Segment>,
 }
 
 const WALK_INTO: &[super::dom::Name] = &[n::hyperlink, n::smartTag, n::customXml, n::fldSimple, n::ins, n::moveTo, n::dir, n::bdo];
-const SENTINEL_IN_RUN: &[super::dom::Name] =
+pub(crate) const SENTINEL_IN_RUN: &[super::dom::Name] =
     &[n::tab, n::br, n::cr, n::sym, n::noBreakHyphen, n::ptab, n::drawing, n::pict, n::object, n::footnoteReference, n::endnoteReference];
 
 impl ParagraphText {
@@ -209,12 +211,12 @@ impl ParagraphText {
     }
 }
 
-fn i64_of(v: usize) -> i64 {
+pub(crate) fn i64_of(v: usize) -> i64 {
     i64::try_from(v).unwrap_or(i64::MAX)
 }
 
 /// `Math.Clamp(v, lo, hi)` to an index.
-fn clamp_i(v: i64, lo: usize, hi: usize) -> usize {
+pub(crate) fn clamp_i(v: i64, lo: usize, hi: usize) -> usize {
     let v = v.max(i64_of(lo)).min(i64_of(hi));
     usize::try_from(v).unwrap_or(lo)
 }

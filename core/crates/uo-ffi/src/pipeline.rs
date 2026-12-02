@@ -55,6 +55,8 @@ pub mod stage {
     pub const READ: i32 = 1;
     pub const LAYOUT: i32 = 2;
     pub const PDF: i32 = 3;
+    /// an Editing call refused by the edit cap before it changed the document (S7)
+    pub const EDIT: i32 = 4;
 }
 
 /// Why a job stopped.

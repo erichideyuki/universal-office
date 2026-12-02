@@ -10,8 +10,10 @@ use super::dom::{Dom, NodeId, n};
 use super::error::{ApiError, Result};
 use super::fields::{self, DEFAULT_ALLOWED_SCHEMES};
 use super::ooxml::{self, order, rel_types};
-use super::paragraph_text::{self as pt, ParagraphText};
+use super::paragraph_text as pt;
+use super::replace_engine;
 use super::styles;
+use super::text;
 
 /// One plugin inline (a view: the part and the node of its `w:sdt`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -162,23 +164,40 @@ pub fn replace_text_with_cancel(
     let tag = custom_tag::format(ty, json)?;
     let fallback = ooxml::remove_invalid_chars(fallback_text);
     doc.all_or_nothing_if(cancel, |doc| {
-        let mut count = 0;
-        for (_, root) in doc.stories(true, true)? {
-            let dom = doc.dom_mut();
-            for p in pt::paragraphs(dom, root) {
-                cancel.check()?;
-                let matches = ParagraphText::build_with_cancel(dom, p, cancel)?.find_with_cancel(marker, true, false, cancel)?;
-                for &(s, l) in matches.iter().rev() {
-                    cancel.check()?;
-                    ParagraphText::build_with_cancel(dom, p, cancel)?.replace_with_element_cancel(
-                        dom,
-                        s,
-                        l,
-                        |d, rpr| create(d, &tag, &fallback, rpr),
-                        cancel,
-                    )?;
-                    count += 1;
+        // S7 "Linear + Teto": the occurrences first, the edit cap, then one rewrite per paragraph
+        let plans = text::plan(doc, text::TextScope::Document, &[marker], true, false, cancel)?;
+        let one = {
+            let mut d = Dom::new();
+            let sdt = create(&mut d, &tag, &fallback, None);
+            replace_engine::subtree_size(&d, sdt)
+        };
+        let mut rpr_cache = std::collections::HashMap::new();
+        let growth: Vec<(String, replace_engine::Growth)> = plans
+            .iter()
+            .map(|s| {
+                let mut g = replace_engine::Growth::default();
+                for para in &s.paras {
+                    let matches = para.hits.first().map_or(&[][..], Vec::as_slice);
+                    g.add(replace_engine::element_growth(doc.dom(), &para.text, matches, one, &mut rpr_cache));
                 }
+                (s.part.clone(), g)
+            })
+            .collect();
+        doc.check_edit_growth(&growth)?;
+        let mut count = 0;
+        let mut make = |d: &mut Dom, rpr: Option<NodeId>| create(d, &tag, &fallback, rpr);
+        for story in &plans {
+            for para in &story.paras {
+                cancel.check()?;
+                let Some(matches) = para.hits.first().filter(|m| !m.is_empty()) else { continue };
+                replace_engine::replace_all(
+                    doc.dom_mut(),
+                    &para.text,
+                    matches,
+                    replace_engine::With::Element { extra: &fallback, create: &mut make },
+                    cancel,
+                )?;
+                count += matches.len();
             }
         }
         Ok(count)

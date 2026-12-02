@@ -51,7 +51,9 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   desconhecidos; hoje seguimos o Word). → **(3) e (4), 01/12:** o mantenedor pediu recomendações elaboradas, com o que outras
   bibliotecas fazem, antes de decidir. → (4) respondida "(b) lista fechada" e **feita em 01/12** (ver "SEC2 — S7 e S2:
   recomendações" › S2); (3) respondida "`CancellationToken` obrigatório, e medir as outras antes" e **feita em 02/12** (ver
-  › S7: a medição e a recomendação de tornar o algoritmo linear).
+  › S7: a medição e a recomendação de tornar o algoritmo linear) → respondida 02/12 "Linear + Teto, com configuração para
+  mudar o valor do teto" e **feita em 02/12** (mesmo resultado, linear; teto = os limites da abertura, configurável no
+  documento aberto; ver › S7).
 - **W3:** fazer a recriação do módulo, se for barato. — **feito em 01/12** (era barato): sem nenhum visualizador com documento
   aberto, o módulo é descartado e recriado no próximo uso (o módulo compilado fica em cache). Medido no Chromium: depois de
   fechar o documento de 500 páginas o processo da aba fica em 181 MiB, contra 367 MiB mantendo o módulo; a próxima abertura
@@ -273,6 +275,43 @@ memória**: com 20.000 marcadores no mesmo trecho o `Replace` chega a 2,7 GB em 
 token ainda pode ficar sem memória com um upload de 3 KB. Esperado depois da troca: os casos hostis na ordem do caso
 normal (dezenas a centenas de milissegundos). Custo: meio dia a um dia. A opção (d) (o resultado obedece aos tetos da
 abertura) continua valendo como segunda camada, para o caso "1 milhão de marcadores trocados por 1 KB cada".
+**Resposta (02/12):** "Linear + Teto, com configuração para mudar o valor do teto". — **feito em 02/12** (`uo-docx-d3.md`
+§9 "S7 as built — linear replace and the edit cap").
+**O que mudou para quem usa a API .NET:** as seis chamadas (`Replace`, `ReplaceParameter`, `ReplaceParameters`,
+`ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText`, `DocxTableRowTemplate.Append`) refazem cada parágrafo **uma vez só**,
+não uma vez por ocorrência; o documento salvo é **byte a byte o mesmo** de antes (conferido nos 2.802 documentos da paridade e
+em milhares de parágrafos sorteados contra o algoritmo antigo, inclusive onde o antigo falhava). E agora há um **teto**: antes
+de mexer em qualquer coisa, a chamada estima quanto vai acrescentar a cada parte (elementos e bytes do XML); se passar do que
+a abertura aceita para uma parte inteira — `MaxPartBytes` (256 MiB) ou o novo `MaxXmlElements` (20 milhões) por parte,
+`MaxTotalBytes` (512 MiB) no total —, lança `OfficeLimitExceededException` com `Stage = "edit"` e **não muda o documento**.
+Ex.: 300 mil marcadores trocados por 1 KB (300 MB) são recusados na hora. **Configuração:** os mesmos tetos da abertura
+(`DocxOpenOptions.Limits`) e, agora, `DocxDocument.Limits` também pode ser trocado com o documento aberto (vale dali em
+diante; o `Clone` herda). Decidi usar os tetos que já existem em vez de criar um "teto de crescimento" novo: é o que a opção
+(d) propunha, o host já configura esses números, e o custo de memória que eles limitam é o mesmo da abertura. O teto mede o
+que **uma chamada** acrescenta (saber o tamanho atual da parte exigiria percorrer a parte inteira a cada chamada, o que deixaria
+um laço de `Append` quadrático); muitas chamadas seguidas ainda podem passar do teto — quem precisa limitar o arquivo final
+confere o tamanho do `Save()`. Os padrões não recusam nenhum documento do corpus nem os modelos hostis da medição (20 mil
+imagens acrescentam ≈ 19 MB). Restam dois casos não lineares, raros, que dependem de caracteres que o Word nunca grava
+dentro de um `w:t`: um único trecho (run) com dezenas de milhares de `w:t` que tenham tabulação ou quebra de linha no
+texto; e imagens/inlines trocando muitos marcadores que vêm depois de um par `&#13;&#10;` no mesmo `w:t` (ali o algoritmo
+antigo erra a posição e, para dar o mesmo resultado, seguimos o caminho antigo). Nos dois o token para e o teto limita a
+saída.
+
+Antes e depois (build release, o mesmo executável .NET do relatório, mediana de 3; "uma por parágrafo" = o caso normal):
+
+| Operação | Forma | 20.000: antes → depois | 80.000: antes → depois |
+|---|---|---|---|
+| `Replace` (texto) | uma por trecho (run) | 202 ms → 23 ms | 3,39 s → 90 ms |
+| `Replace` (texto) | todas no mesmo `w:t` | 9,56 s (2,7 GB) → 5,1 ms (29 MB) | mais de 36 GB, morto → 18 ms (40 MB) |
+| `Replace` (texto) | uma por parágrafo | 28 ms → 41 ms | 113 ms → 161 ms |
+| `ReplaceTextWithImage` | uma por trecho | mais de 10 min → 120 ms | — → 512 ms |
+| `ReplaceTextWithImage` | todas no mesmo `w:t` | 6,6 min (4,8 GB) → 94 ms | mais de 8 GB, morto → 364 ms |
+| `ReplaceTextWithImage` | uma por parágrafo | 170 ms → 140 ms | 647 ms → 564 ms |
+
+(Com 80.000 imagens o processo fica em ~670 MB: é o próprio documento com as 80.000 imagens.) A linha "texto, uma por
+parágrafo" oscila entre passadas (28–39 ms antes); agora a busca é feita uma vez antes de mexer, por causa do teto.
+Relatório completo, com as duas variantes (com e sem token) e o cancelamento medido de novo: `core/target/tmp/s7lab/REPORT.md`
+› "Depois: linear + teto".
 
 #### S2 — Lista fechada de tipos de relacionamento do pacote (`_rels/.rels`)
 **O que é:** o `_rels/.rels` é o índice da raiz do pacote: diz onde está o documento principal e o que mais vem junto. Desde

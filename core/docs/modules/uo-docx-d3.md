@@ -174,7 +174,8 @@ Every row is measured by the harness (`semantics.capture`, site in brackets) or 
 
 `api::DocxLimits` = the C# `DocxLimits` (`max_part_bytes` 256 MiB, `max_total_bytes` 512 MiB, `max_xml_depth`
 256, `max_fields_per_story` 100,000, `max_field_nesting` 64) plus the uo-opc caps the C# does not have
-(`max_entries` 65,535, `max_xml_elements` 20,000,000; class `OfficeLimitExceededException` with Rust-only
+(`max_entries` 65,535, `max_xml_elements` 20,000,000 — settable from .NET since S7 as `DocxLimits.MaxXmlElements`; the same
+caps bound what one replace call may add to a part, §9 "S7 as built — linear replace and the edit cap"; class `OfficeLimitExceededException` with Rust-only
 limits `Entries`/`XmlElements`). Rust-only bounds where the C# recurses (§7 A6): style/numbering/note import
 depth 256 (`InvalidOperation`), part-copy chains iterative (140,000 frames).
 
@@ -223,7 +224,7 @@ only translates, the facade only adds the .NET types and the lock.
 - **Panics**: `with_doc` catches a panic inside the body, sets `poisoned` and answers INTERNAL; every later call on
   that handle is `InvalidOperation` ("poisoned by an earlier internal error"). Tested in `editing/tests.rs`.
 
-### 4.2 The exports (92 after fix round 2: 91 `unsafe extern "C"`, plus the pointer-free `uo_editing_error_clear`; `pure.rs` has 10, the two `uo_opc_*` included; the facade imports all 92, name sets diffed equal at merge)
+### 4.2 The exports (92 after fix round 2: 91 `unsafe extern "C"`, plus the pointer-free `uo_editing_error_clear`; `pure.rs` has 10, the two `uo_opc_*` included; the facade imports all 92, name sets diffed equal at merge; 93 since S7 "Teto" added `uo_docx_set_limits`, §9)
 
 | Family (file) | Exports |
 |---|---|
@@ -317,6 +318,7 @@ limits types and `OpcPartName`).
 | 4 | `DocxCustomInlines.Create(string, string, XElement?)` returning an `XElement` is removed (unused by clickCompliance and by the frozen tests; it would need an rPr fragment parser in Rust) | removed (D3A-2) |
 | 5 | `DocxText.Replace(doc, Regex, …)` is removed (§1.6) | removed |
 | 6 | S7 (§9 "S7 as built"): `CancellationToken ct = default` appended to `DocxText.Replace`, `ReplaceParameter`, `ReplaceParameters`, `DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText`, `DocxTableRowTemplate.Append` | 6 changed signatures (source compatible) |
+| 7 | S7 "Teto" (§9): `DocxDocument.Limits` gets a setter; `DocxLimits.MaxXmlElements` (default 20,000,000) added; `OfficeLimitExceededException.Stage` can be `"edit"` | 1 setter, 1 property added |
 
 Semantic differences that no signature shows: exception **messages are the Rust core's, in English** (0.9's were
 Portuguese; classes and properties are equal and nothing matches on messages, D3A-8); bad JSON throws the public
@@ -520,7 +522,7 @@ replays.
 | S4 | **Non-story parts are not scanned for active elements or fields**: the glossary document (`word/glossary/document.xml`, building blocks), comments (removed only by relationship) — `w:object`, `w:control`, `w:altChunk`, `DDEAUTO` fields stay in the glossary part (their relationships are dropped by the part walk, so the objects lose their targets). | low | `sanitizer-gaps.docx`. Recommend: include the glossary part in `Stories` for the sanitizer, or remove it |
 | S5 | **Unterminated complex fields are ignored**: a `begin` without `end` (any instruction, e.g. `DDEAUTO`) is neither replaced nor removed; its `w:instrText` stays. Word does not run a field without end, so the risk is low; a lenient consumer could. | low | `open-fields.docx`, the field scan (`fields::scan`). Recommend: drop the `instrText` of fields that never close |
 | S6 | **Stack exhaustion in the C# importer** (`ApplyContent`/`ImportBody` on untrusted content): `ImportStyle` ↔ `ImportNum`/`ImportAbstract` ↔ `ImportNote` and `CopyPart` recurse once per chained style, list, note or related part; a crafted content document with a few thousand chained `basedOn` (or part relationships) overflows the .NET stack, which terminates the server process (not catchable). | **high for the C# host** | fixed by name in the port (A6); the C# stays as is until 0.10 ships the Rust path. Recommend: if the C# 0.9 line gets a patch, bound the depth there too |
-| S7 | **Quadratic work on untrusted text**: `ParagraphText.Find` restarts `IndexOf` one unit after each rejected match (O(n·m) per call, n calls in the worst case); `ReplaceTextWithImage` recomputes `NextDocPrId` (a walk of every story) for each match. Both are linear in practice (short needles, trusted templates); with an adversarial template they are not. | low | port keeps them. Recommend: a work budget if templates can come from users |
+| S7 | **Quadratic work on untrusted text**: `ParagraphText.Find` restarts `IndexOf` one unit after each rejected match (O(n·m) per call, n calls in the worst case); `ReplaceTextWithImage` recomputes `NextDocPrId` (a walk of every story) for each match. Both are linear in practice (short needles, trusted templates); with an adversarial template they are not. | low | port keeps them. Recommend: a work budget if templates can come from users. **Done 2026-12-02**: cancellable, then linear with the same output plus the edit cap (§9 "S7 as built") |
 | S8 | **Encodings**: the Rust reader decodes a part declared `windows-1252` as UTF-8 where .NET decodes Latin-1 (A5): a host validator written in C# and the Rust sanitizer could read different text from the same bytes. The PDF path reads the sanitized bytes, so "checked ≠ opened" does not reach the output; noted for G27. | low | A5 |
 
 Two C# defects outside security, found by the harness and the fuzzer and kept for parity (decisions for the
@@ -592,7 +594,7 @@ the desktop app):
 | S3 | LibreOffice makes `href` a live link; no converter filters it | `href` is a live shape link, `o:href` is ignored | `href`/`o:href` on VML elements keep only allowed URLs and internal anchors (`#…`); the shape stays | n/a: the readers do not make VML `href` a link (no link box) | n/a (same) | yes |
 | S4 | passed through (LibreOffice), not covered (CDR) | not in the document until a user inserts the building block | the glossary document and the comments part are swept like the stories: objects/controls/altChunk removed, fields outside the allowlist replaced by their result, links scheme-checked (their relationships were already walked) | n/a (no Quick Parts gallery reads the glossary) | n/a | yes |
 | S5 | spec: no field; LibreOffice/Pandoc have had bugs on it | no field; the instruction becomes plain text, saved so | Word's result: the field characters go and each `instrText` becomes a `w:t` with the same text (no reader can take it for a field) | the readers already show no field for it | same | yes |
-| S7 | size caps (Open XML SDK `MaxCharactersInPart`, default unlimited), linear algorithms; no library budgets find/replace | linear open | caps at open already bound the input (part bytes, elements, depth); `ReplaceTextWithImage` finds the next `docPr` id once and counts up (was a walk of every story per match; same ids). Left: the per-match rebuild of the paragraph text in `ReplaceTextWithImage` (quadratic in matches per paragraph) — see below; since 2026-12-02 the replace calls take a `CancellationToken` and a cancel leaves the document unchanged ("S7 as built") | the session's own caps (W4) | same | partly (cancellable) |
+| S7 | size caps (Open XML SDK `MaxCharactersInPart`, default unlimited), linear algorithms; no library budgets find/replace | linear open | caps at open already bound the input (part bytes, elements, depth); `ReplaceTextWithImage` finds the next `docPr` id once and counts up (was a walk of every story per match; same ids). Left: the per-match rebuild of the paragraph text in `ReplaceTextWithImage` (quadratic in matches per paragraph) — see below; since 2026-12-02 the replace calls take a `CancellationToken` and a cancel leaves the document unchanged ("S7 as built") | the session's own caps (W4) | same | done (cancellable 12-02; linear + edit cap 12-02, "S7 as built — linear replace and the edit cap") |
 | S8 | OPC: only UTF-8/UTF-16; System.Xml refuses 1252, Latin-1 for 8859-1, throws on invalid UTF-8 | decodes 1252 as code page 1252, 8859-1 as Latin-1; refuses invalid UTF-8 | bytes that are not UTF-8 under a `windows-1252`/`ISO-8859-1` declaration are decoded as Word does (in `uo-opc`, so every reader agrees); the output is UTF-8. Invalid UTF-8 under a UTF-8 declaration: refused by default, `ReplaceInvalidUtf8` opens with U+FFFD, `TryOpen` answers false (round 2) | same decoding; damaged text opens with a recovery notice and `*-text-recovered` (round 2) | same | yes (round 2) |
 
 **Compatibility:** `SanitizeOptions::csharp_09` (hidden; ABI flag bit 31 `CSHARP_09`) keeps the C# 0.9 behaviour of S1-S5 for
@@ -615,7 +617,7 @@ instead of launched in the smoke run; the rest stays denied (`window-open-blocke
    the vector of Follina-style attacks (`ms-msdt:`, `search-ms:`). Recommendation: keep them closed.
 2. S8 refusal of invalid UTF-8 (Word and System.Xml refuse; the readers replace with U+FFFD): refusing in the viewer turns a
    damaged document that shows today into an error. Recommendation: refuse in the .NET Editing API only.
-3. S7 remaining: a work budget (matches per call) for `ReplaceTextWithImage`/`Replace` when templates come from users.
+3. S7 remaining: a work budget (matches per call) for `ReplaceTextWithImage`/`Replace` when templates come from users. (Answered and built: cancellation, then "Linear + Teto" — §9 below.)
 4. S2: an allow-list of root relationship types (as Office reads them) instead of the deny rules — Word itself keeps unknown root
    relationships on save, so the deny rules are what Word does.
 
@@ -852,6 +854,107 @@ editing tests with the new parameter (`editing_abi` 13 incl. `s7_replace_exports
 4, `editing_nopanic` 2); .NET `S7CancellationTests` 4. Runs on 2026-12-02: uo-docx `all` 451 passed (release, with
 `UO_D3_SEC2_EXPECT=4`: `parity_d3` unchanged — no flag, no journal), .NET `UniversalOffice.Docx.Tests` 62/62, clippy
 `-D warnings` native and wasm32 for `uo-docx`/`uo-ffi` (all targets, all features), rustfmt, `tests/grep-bans.sh` and
+`tests/float-casts.sh` clean.
+
+### S7 as built — linear replace and the edit cap (gate answer of 2026-12-02, Opus 5.5)
+
+The answer to the recommendation above: "Linear + Teto, com configuração para mudar o valor do teto" — make the replace
+linear with the same output, cap what a call may add (option (d) of the gate sheet), and let the host change the cap.
+
+**Linear, identical output** (`api::replace_engine`). The 0.9 path applied the occurrences of a paragraph one by one from the
+right, and each one cost the paragraph: the touched `w:t` were found by a filter over every segment, the `w:t` an occurrence
+starts in was read and rewritten whole (with `XElement.Value = s`, which also left the old text node in the arena: the
+memory blow-up), and an element occurrence rebuilt the paragraph text, scanned it for a free private-use marker (once per
+candidate) and inserted two runs into the run's container (a linear search and a splice). Now each call first finds the
+occurrences of every paragraph (`text::plan`, the 0.9 search; nothing changes yet), then rewrites each paragraph once:
+- the touched `w:t` of an occurrence come from a binary search over the segment offsets;
+- a `w:t` whose text has none of the characters the 0.9 step treats specially (tab, CR, LF, VT, the characters
+  `remove_invalid_chars` drops), in a call whose replacement has no tab or line break, is **virtual**: its successive values
+  are kept as pieces (slices of the paragraph text and the replacement) plus a summary of each value (length, first and last
+  unit, two spaces in a row, the latter by a prefix count), so the `xml:space="preserve"` the 0.9 `SetText` adds when ANY
+  intermediate value needs it is decided in O(1) per occurrence, and the final text is written once;
+- every other `w:t` takes the 0.9 step itself on the live tree (cost: its run), which keeps the 0.9 behaviour where it is
+  odd: a replacement with a tab or line break turns the `w:t` into run content, and a second occurrence in the same `w:t`
+  then fails with "The parent is missing" or is lost — same exception, same partial document;
+- an element occurrence splits its run without rebuilding anything (the marker's place is known; for a non-virtual `w:t`,
+  the run is searched for it), and the runs it would insert after its run, the runs left empty and the emptied `w:t` are
+  applied once per container at the end (`Dom::rebuild_children`; `Dom::take_elements_after` moves the elements after the
+  split point) — the tree the one-by-one insertions and removals give, `open` flags included;
+- a non-cancel failure flushes what was done, as the 0.9 path left it; a cancel is rolled back whole (unchanged).
+One 0.9 asymmetry is kept: the text path reuses the segments found at the start for every occurrence (a `w:t` replaced by
+run content is then "stale"), while the element path builds the paragraph text again for each occurrence; so in element
+mode a non-virtual `w:t` an occurrence changed is followed as what it became (the segments of what is left before the
+element, `Engine::subs`), as a new build would see it.
+Three shapes take the 0.9 path, because its exact result depends on something else: an occurrence over no `w:t`
+(cannot happen with the 0.9 search; a guard), an element occurrence in a paragraph whose text plus the element's text
+use all 6,400 private-use characters the 0.9 marker is taken from (the 0.9 call fails there or later), and — from that
+occurrence on — an element occurrence at or after a `w:t` that came out SHORTER than its text was (a `&#13;&#10;` pair
+turned into one `w:br`, a U+FFFE from a CDATA section dropped): past it the 0.9 positions no longer meet the text where
+they did, and the 0.9 path replaces whatever they now fall on (the remaining occurrences of that paragraph run the 0.9
+way, from the tree as it is). The paragraph text
+found by the plan is reused (a paragraph changes only when its turn comes; nested text-box paragraphs are not touched by
+their outer paragraph). `ReplaceParameters` reads the paragraphs once and searches again only those an earlier parameter
+changed. Remaining super-linear shapes (both need characters Word never writes inside a `w:t`; the token stops them, the
+cap bounds their output): the non-virtual steps cost their run, so ONE run with tens of thousands of `w:t` that hold tabs or
+line breaks, or a replacement with a line break into such a run, is quadratic in that run's size; and pictures/inlines
+for many markers that follow a `&#13;&#10;` (or a CDATA U+FFFE) in the same `w:t` take the 0.9 path (its cost).
+
+**The cap ("teto")** (`DocxDocument::check_edit_growth`). Before changing anything each of the six calls estimates what it
+would add to each part — elements, and bytes as serialized (UTF-8 with the writer's escapes; tags as `<p:name …>`) — and
+refuses with `LimitExceeded { edit: true }` (C# `OfficeLimitExceededException`, `Limit` = `PartBytes` / `XmlElements` /
+`TotalBytes`, `Stage = "edit"`, ABI stage 4) when that exceeds `max_part_bytes`, `max_xml_elements` (per part) or
+`max_total_bytes` (all parts): one call never adds to a part more than the open path accepts for a whole part, the
+`render_length_limit` of Liquid. Estimates: text — replacement bytes minus occurrence bytes, + 22 (an `xml:space`
+attribute), + 2 elements and 44 bytes per tab or line break of the replacement; a picture — the run `inline_drawing` builds
+(measured: 24 elements, ≈ 0.9 KB; with the tail, 26 elements and 939 bytes per picture) + the tail run and its `w:t` (2 elements, 40 bytes) + two copies of the first run's
+`w:rPr` (the 0.9 path clones it for the picture's run and for the tail: a hostile `w:rPr` is multiplied), minus the
+occurrence; an inline the same with `custom_inlines::create`; `Append` — the template row plus its values. Why the part
+caps and not a new `MaxEditGrowth…` field: they are what the gate sheet's option (d) proposed ("o resultado obedece aos
+MESMOS tetos da abertura"), the host already sets them, and the bound is the open path's own exposure (a part the open path
+accepts costs the same arena); a dedicated field would be a second number to tune for the same memory. Why growth and not
+the result size: the current size of a part is not known without a walk of the whole part on every call (an `Append` loop
+on a growing table would turn quadratic); the growth is known from the plan. Consequence: a part can still grow past the
+open cap over many calls (each one the host's own); a host that needs a bound on the saved size checks `Save().Length`.
+Defaults: 256 MiB per part, 20,000,000 elements, 512 MiB total — no document of the parity corpus and none of the lab's
+hostile templates is refused (20,000 pictures add ≈ 19 MB); 300,000 markers replaced by 1 KB each are refused at once.
+
+**The setting**: Rust `DocxDocument::set_limits(DocxLimits)` (and `limits()`); C ABI `uo_docx_set_limits(doc, const
+UoDocxLimits*)` (null = defaults; the `REPLACE_INVALID_UTF8` flag is ignored — the reading choice of the open stays) and
+`UoDocxLimits.max_xml_elements` (was `reserved2`; the elements cap was not settable from the ABI before); .NET
+`DocxDocument.Limits { get; set; }` (was get-only) and `DocxLimits.MaxXmlElements` (default 20,000,000). The new limits
+apply from then on: the edit cap, the field caps, parts read later, `Clone` (which reopens with them) and imported content.
+
+Measured (release, the lab's .NET runner over the shipped facade, median of 3; `core/target/tmp/s7lab/REPORT.md` "Depois:
+linear + teto"):
+
+| operation | shape | 20,000 before → after | 80,000 before → after |
+|---|---|---|---|
+| text | one per run | 202 ms → 23 ms | 3.39 s → 90 ms |
+| text | all in one `w:t` | 9.56 s (2,730 MB) → 5.1 ms (29 MB) | > 36 GB, killed → 18 ms (40 MB) |
+| text | one per paragraph | 28 ms → 41 ms | 113 ms → 161 ms |
+| picture | one per run | > 10 min → 120 ms | — → 512 ms (679 MB: the 80,000 pictures) |
+| picture | all in one `w:t` | 6.6 min (4,790 MB) → 94 ms | > 8 GB, killed → 364 ms (662 MB) |
+| picture | one per paragraph | 170 ms → 140 ms | 647 ms (716 MB) → 564 ms (699 MB) |
+
+Without a token (`ours-lin-0`) the same within noise (text one per run 16/67 ms). The "one per paragraph" text row moves
+28–39 ms between passes of the old build; it now also does the search once up front (for the cap) and reuses it. Cancel
+probes (flag 20 ms in, 80,000 markers): text one per run and both picture shapes stopped with the document intact; text in
+one `w:t` finished all 80,000 in 17 ms, before the flag.
+
+**Tests:** `tests/s7_linear.rs` 5 — the 0.9 algorithm against the new one on random paragraphs (4,000 text and 3,000 element
+cases by default; 84,000 more over three other seeds by hand with `UO_S7_SEED`/`UO_S7_SCALE`; about a third of the text
+cases fail in 0.9 and fail the same way), 80,000 markers in one `w:t` (debug 93–137 ms, arena +480 KB = the result text),
+20,000 pictures one per run and in one `w:t`, the cap (refusal leaves the saved parts equal, configurable at open and
+with `set_limits`, pictures by elements: 26 and 939 bytes per picture, inlines, `ReplaceParameters` checked before its
+first parameter, the row template, 300,000 × 1 KB refused), cancel on 400,000 markers (0.4–1.5 ms); `tests/s7_cancel.rs` adapted (the cancel probes ran on inputs the
+quadratic path took seconds over; the linear path finishes them before the flag is raised, so they now use 20 paragraphs
+of 20,000 markers and raise the flag after 30 ms; the assertions are unchanged); `uo-ffi` `editing_abi`
+`s7_edit_cap_and_set_limits` (stage 4, the limit detail, `uo_docx_set_limits` with null and a short struct); .NET
+`S7EditCapTests` 4 (the exception, `Stage = "edit"`, `Limits` set on the open document and kept by `Clone`, `MaxXmlElements`
+at open and in the cap, linear 80,000 markers) and `S7CancellationTests` adapted like the Rust probes. Runs on 2026-12-02: uo-docx `all` (debug, `--features editing-api`, `UO_D3_SEC2_EXPECT=4`) 456 passed, 2 ignored —
+`parity_d3` 100,872 equal, 0 mismatches (the 4 SEC2 sanitizing runs as before); `uo-ffi` `editing_abi` 14, `editing_memory`
+4, `editing_nopanic` 2; .NET `UniversalOffice.Docx.Tests` 66/66 (Release, native built from this tree); clippy `-D warnings`
+native and wasm32 for `uo-docx`/`uo-ffi` (all targets, all features), rustfmt, `tests/grep-bans.sh` and
 `tests/float-casts.sh` clean.
 
 ## 10. Files touched outside `src/api/`

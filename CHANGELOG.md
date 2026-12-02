@@ -473,6 +473,18 @@ engines) and the converter's own TS exporters and PDF writer are gone. `index.js
   `UoCancel*` parameter (null = not cancellable) in `uo_docx_text_replace`, `uo_docx_text_replace_parameter`,
   `uo_docx_text_replace_parameters`, `uo_docx_shapes_replace_text_with_image`, `uo_docx_inlines_replace_text` and
   `uo_row_template_append`.
+- **Linear replace, same output.** The same six calls rewrite each paragraph once instead of once per occurrence, so a
+  paragraph with many markers no longer costs time and memory with the square of their number: 20,000 markers in one
+  text went from 10–17 s and 2.7 GB to 5 ms and 29 MB, 80,000 (killed above 36 GB before) take 18 ms, and 20,000
+  pictures one per run went from over 10 minutes to 120 ms (release, through the .NET facade). The saved documents are byte for byte the 0.9 ones (2,802 parity
+  documents, and random paragraphs against the 0.9 algorithm, its failures included).
+- **Edit cap.** Before changing anything, those calls estimate what they would add to each part (elements and XML bytes);
+  above the document's caps — `DocxLimits.Package.MaxPartBytes` (256 MiB) or the new `DocxLimits.MaxXmlElements`
+  (20,000,000) per part, `MaxTotalBytes` in all — they throw `OfficeLimitExceededException` (`Limit` = `PartBytes`,
+  `XmlElements` or `TotalBytes`, the new `Stage = "edit"`) and leave the document as it was. One call never adds to a part
+  more than the open path accepts for a whole part; the defaults refuse no ordinary template. **`DocxDocument.Limits` is
+  now settable** on an open document (it applies from then on, `Clone` included). C ABI: `uo_docx_set_limits`,
+  `UoDocxLimits.max_xml_elements` (was `reserved2`), error stage 4 = edit.
 
 ### 0.9.4 on the Rust engine
 

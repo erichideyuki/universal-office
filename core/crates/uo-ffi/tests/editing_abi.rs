@@ -66,7 +66,7 @@ fn invalid_utf8_is_refused_unless_the_flag_replaces_it() {
             max_xml_depth: 256,
             max_fields_per_story: 100_000,
             max_field_nesting: 64,
-            reserved2: 0,
+            max_xml_elements: 20_000_000,
         };
         let d = open_with(&bad, &raw const l).unwrap();
         let mut out = std::ptr::null_mut();
@@ -145,7 +145,7 @@ fn error_classes_and_codes() {
             max_xml_depth: 256,
             max_fields_per_story: 100_000,
             max_field_nesting: 64,
-            reserved2: 0,
+            max_xml_elements: 20_000_000,
         };
         assert_eq!(open_with(&fixture("fields"), &raw const l).err(), Some(5));
         let (limit, max, part) = last_limit();
@@ -530,6 +530,65 @@ fn s7_replace_exports_honour_the_cancel_flag() {
         assert_eq!(c, 1);
         uo_ffi::uo_cancel_free(idle);
         uo_ffi::uo_cancel_free(k);
+        uo_docx_free(d);
+    }
+}
+
+/// S7 "Linear + Teto": a replace that would add more to a part than the limits allow fails with `LIMIT` (`PartBytes`,
+/// the part named, stage 4 = edit) and changes nothing; `uo_docx_set_limits` changes the limits of the open document
+/// (null = the defaults) and the same call then passes.
+#[test]
+fn s7_edit_cap_and_set_limits() {
+    let bytes = shape_docx();
+    // SAFETY: the handle comes from `open`, is used on this thread and freed once; every (ptr, len) points into a live
+    // string or slice; the limits struct lives across the calls.
+    unsafe {
+        let d = open(&bytes).unwrap();
+        let before = save(d).unwrap();
+        let small = UoDocxLimits {
+            size: size_of::<UoDocxLimits>() as u32,
+            flags: 0,
+            max_part_bytes: 1000,
+            max_total_bytes: u64::MAX,
+            max_xml_depth: 256,
+            max_fields_per_story: 100_000,
+            max_field_nesting: 64,
+            max_xml_elements: 20_000_000,
+        };
+        assert_eq!(uo_docx_set_limits(d, &raw const small), 0);
+        let big = "b".repeat(5000);
+        let (f, fl) = s("aaa");
+        let (r, rl) = s(&big);
+        let mut c = -1;
+        assert_eq!(uo_docx_text_replace(d, f, fl, r, rl, 0, 0, std::ptr::null(), &raw mut c), code::LIMIT_EXCEEDED);
+        let mut info = uo_ffi::pipeline::UoErrorInfo::default();
+        uo_ffi::pipeline::uo_last_error(&raw mut info);
+        assert_eq!((info.code, info.stage, info.max), (code::LIMIT_EXCEEDED, 4, 1000));
+        let (limit, max, part) = last_limit();
+        assert_eq!((limit, max, part.as_deref()), (0, 1000, Some("word/document.xml")));
+        assert_eq!(save(d).unwrap(), before);
+        // the elements cap goes through the struct too
+        let few = UoDocxLimits { max_part_bytes: u64::MAX, max_xml_elements: 10, ..small };
+        assert_eq!(uo_docx_set_limits(d, &raw const few), 0);
+        let png: &[u8] = &[
+            0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, 0x49, 0x48, 0x44, 0x52, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
+            0x1F, 0x15, 0xC4, 0x89, 0, 0, 0, 0x0A, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0, 1, 0, 0, 5, 0, 1, 0x0D, 0x0A, 0x2D, 0xB4,
+            0, 0, 0, 0, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+        ];
+        assert_eq!(
+            uo_docx_shapes_replace_text_with_image(d, f, fl, png.as_ptr(), png.len(), 0, 0.0, 0, 0.0, std::ptr::null(), &raw mut c),
+            code::LIMIT_EXCEEDED
+        );
+        assert_eq!(last_limit().0, 6);
+        assert_eq!(save(d).unwrap(), before);
+        // null = the defaults: the same calls pass
+        assert_eq!(uo_docx_set_limits(d, std::ptr::null()), 0);
+        assert_eq!(uo_docx_text_replace(d, f, fl, r, rl, 0, 0, std::ptr::null(), &raw mut c), 0);
+        assert_eq!(c, 1);
+        let mut short = small;
+        short.size = 8;
+        assert_eq!(uo_docx_set_limits(d, &raw const short), code::ARGUMENT);
+        assert_eq!(uo_docx_set_limits(std::ptr::null_mut(), std::ptr::null()), code::ARGUMENT);
         uo_docx_free(d);
     }
 }

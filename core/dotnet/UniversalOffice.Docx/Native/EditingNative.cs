@@ -22,7 +22,7 @@ internal static unsafe partial class NativeMethods
         /// <summary><c>Flags</c>: <see cref="DocxReplaceInvalidUtf8"/>.</summary>
         public uint Size, Flags;
         public ulong MaxPartBytes, MaxTotalBytes;
-        public uint MaxXmlDepth, MaxFieldsPerStory, MaxFieldNesting, Reserved2;
+        public uint MaxXmlDepth, MaxFieldsPerStory, MaxFieldNesting, MaxXmlElements;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -113,6 +113,9 @@ internal static unsafe partial class NativeMethods
 
     [LibraryImport(Library, EntryPoint = "uo_docx_save")]
     internal static partial int DocxSave(DocxHandle d, out BufferHandle bytes);
+
+    [LibraryImport(Library, EntryPoint = "uo_docx_set_limits")]
+    internal static partial int DocxSetLimits(DocxHandle d, UoDocxLimits* limits);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_clone")]
     internal static partial int DocxClone(DocxHandle d, out DocxHandle clone);

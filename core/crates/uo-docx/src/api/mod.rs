@@ -38,6 +38,7 @@ pub mod paragraph_text;
 pub mod pictures;
 pub mod properties;
 pub mod read;
+pub(crate) mod replace_engine;
 pub mod review;
 pub mod row_template;
 pub mod samples;

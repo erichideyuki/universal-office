@@ -71,17 +71,29 @@ relationship. Text, properties, the sensitivity label and the thumbnail are kept
 Untrusted input is bounded: package, XML depth, fields and layout limits throw `OfficeLimitExceededException`; damaged
 input is `InvalidDataException`; every long call takes a `CancellationToken`.
 
-Replacing markers in a template that came from a user: the work of `DocxText.Replace` / `ReplaceParameter(s)`,
-`DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText` and `DocxTableRowTemplate.Append` grows with the number
-of occurrences in one paragraph (a 3 KB upload with 20,000 markers in one paragraph takes seconds to minutes). Pass the
-request's token, with a timeout if you want one; a cancelled call throws `OperationCanceledException` within milliseconds and
-leaves the document exactly as it was before the call:
+Replacing markers in a template that came from a user: `DocxText.Replace` / `ReplaceParameter(s)`,
+`DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText` and `DocxTableRowTemplate.Append` are linear in the
+paragraph and its occurrences (20,000 markers in one paragraph take milliseconds), and each call is capped: before
+changing anything it estimates what it would add to each part, and above `DocxLimits.Package.MaxPartBytes` (256 MiB) or
+`DocxLimits.MaxXmlElements` (20,000,000) per part, or `MaxTotalBytes` in all, it throws `OfficeLimitExceededException`
+(`Stage` = `"edit"`, `PartName` = the part) and leaves the document as it was — a 3 KB upload with a million markers
+replaced by a 1 KB value would be a 1 GB document. The caps are those of the open options; change them on the open
+document with `Limits`. Pass the request's token too, with a timeout if you want one; a cancelled call throws
+`OperationCanceledException` within milliseconds and leaves the document exactly as it was before the call:
 
 ```csharp
 using var cts = CancellationTokenSource.CreateLinkedTokenSource(requestAborted);
 cts.CancelAfter(TimeSpan.FromSeconds(5));
-DocxText.ReplaceParameters(doc, values, cts.Token);      // all replaced, or none
-DocxShapes.ReplaceTextWithImage(doc, "#{Logo}", png, maxWidthPt: 120, ct: cts.Token);
+doc.Limits = doc.Limits with { Package = new OpcPackageLimits { MaxPartBytes = 32L << 20 }, MaxXmlElements = 2_000_000 };
+try
+{
+    DocxText.ReplaceParameters(doc, values, cts.Token);      // all replaced, or none
+    DocxShapes.ReplaceTextWithImage(doc, "#{Logo}", png, maxWidthPt: 120, ct: cts.Token);
+}
+catch (OfficeLimitExceededException e) when (e.Stage == "edit")
+{
+    // the template would grow past the caps: nothing was replaced by this call
+}
 ```
 
 An XML part that is not valid UTF-8 is damaged input: refused by default, as Word, System.Xml and the Open XML SDK refuse
