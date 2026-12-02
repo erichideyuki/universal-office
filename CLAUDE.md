@@ -43,6 +43,11 @@
   in `tools/build-pkg.mjs`, and `PackageProjectUrl`/`RepositoryUrl` of the NuGet packages from
   `core/dotnet/Directory.Build.props`. Sponsorship: GitHub Sponsors
   (`https://github.com/sponsors/erichideyuki`, `.github/FUNDING.yml`).
+- **GitHub issues in English**: issue titles and bodies (and comments on them) are written in English, like the
+  README and the site — the repository is public. Title with the product first (`Write: …`, `Sheet: …`, `Slides: …`),
+  body with what is missing, what Word/Excel/PowerPoint does and notes on where it goes in the code; label
+  `enhancement` for a feature, `bug` for a defect. Missing features not in the app's backlog become issues (the
+  Write's, already listed in `write/BACKLOG.md`, stay there).
 
 ## Proprietary fonts: NEVER commit
 
