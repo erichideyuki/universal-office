@@ -66,8 +66,39 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   Web Worker; o mesmo em `print`, `downloadPdf`, `exportPdf` do visualizador (passa a ser assíncrono) e `docxToPdf` do
   conversor; a barra mostra progresso com Cancelar depois de ~0,5 s. Documento com efeitos pesados: **medir e acelerar**
   (por que somos 5–8× mais lentos que o Word), sem limite que mude o desenho.
+  — **medido e acelerado em 02/12** (`modules/uo-bindings.md` "Gate W5 and W7"). Os 1,5–2,6 s da folha foram medidos ANTES
+  da correção "efeitos de texto escalam com o tamanho da fonte" (do mesmo dia), que deixou o brilho de um trecho de 12 pt
+  3,5 vezes menor; no estado de 02/12 a página de teste (600 trechos com brilho de 78,7 pt, uma cor cada) já levava ~110 ms
+  na tela a 96 dpi, 220 ms a 192 dpi e 111 ms no PDF (Chromium) — abaixo dos 0,33 s de tela e 1,2 s de PDF do Word. O que
+  sobrava: os 600 trechos têm o MESMO contorno, e cada um borrava o seu (desfoque e dilatação refeitos 600 vezes); e na
+  tela o cache de camadas guardava só 256 por documento, então uma página de 600 trechos refazia tudo a cada repintura.
+  Agora o motor guarda a máscara borrada pela entrada exata (cada bit do contorno e dos números do efeito; a cor entra
+  depois), com teto de memória, na tela e no PDF; e o cache da tela guarda até 4.096 camadas com um teto de pixels. O
+  desenho é o mesmo: pixels da página e bytes do PDF iguais antes e depois nos cinco documentos medidos, `viewer_switch`
+  sem diferença. Números (Chromium; antes → agora): tela 96 dpi 1ª pintura ~110 → 75 ms, repintura 111 → 32 ms; 192 dpi
+  220 → 170 ms, repintura 205 → 119 ms; PDF 111 → 70 ms (`exportPdf` no worker 119 → 75 ms). Word: 0,33 s na tela a 100 %,
+  0,15 s a 200 %, 1,2 s no PDF. Nativo: camadas da página 63 → 32 ms, PDF 99 → 61 ms. A 192 dpi o que resta é do próprio
+  navegador (~120 ms para desenhar 600 camadas ampliadas com suavização "high", que define os pixels; não mexi).
 - **W6:** anotado para depois — o fuzz do editor não impede a 0.10 (01/12).
-- **W7:** investigar.
+- **W7:** investigar. — **investigado e corrigido em 02/12** (`modules/uo-bindings.md` "Gate W5 and W7"). A causa NÃO era
+  o navegador: no Node o layout do Rust em wasm e o NATIVO eram igualmente lentos (documento de 500 páginas: TS 1,7 s,
+  wasm 2,8 s, nativo 2,9 s; em 10/11 o nativo empatava com o TS). Era uma regra do estudo WordCraft (campos C1/C6: "a fonte
+  pedida é Symbol ou Wingdings?") consultada a CADA caractere, convertendo o nome da fonte para minúsculas duas vezes por
+  caractere pelo caminho Unicode completo — 49 % do tempo do layout. Corrigido sem mudar o resultado (atalho ASCII na
+  conversão para minúsculas, com teste de que dá o mesmo; e a resposta da regra guardada enquanto a fonte pedida não muda):
+  500 páginas no Node, layout wasm 2,8 → 1,0 s, nativo 2,9 → 0,97 s (agora 0,57× e 0,52× do TS); 100 páginas 0,56 → 0,21 s;
+  PDFs iguais. No Chromium medi o "aquecimento" do wasm: a 1ª passada de layout numa página nova leva o mesmo que numa
+  página já aquecida, e forçar só o compilador otimizador não ajuda — **não é a otimização tardia do navegador**. O que ainda
+  deixa o visualizador atrás do TS no documento de 500 páginas (no Chromium, antes → agora: 1ª abertura 17,5 → 7,6 s, as
+  seguintes 6,4 → 3,0 s; o TS leva 5,5 s e 1,5 s) é que cada abertura faz o layout do documento INTEIRO duas vezes (três na 1ª, quando as fontes vêm da rede): a 1ª
+  passada só descobre quais fontes faltam e é descartada (desde o W3 o módulo é liberado quando nenhum visualizador está
+  aberto, então cada abertura começa sem fontes). Empurrar de antemão as fontes de documentos anteriores pode mudar qual
+  fonte substituta um documento escolhe, então não fiz; fica a pergunta abaixo. Barato e feito: o motor é compilado com
+  `WebAssembly.compileStreaming` quando servido como `application/wasm`, o que deixa o Chromium guardar o código já
+  otimizado; numa 2ª visita a 1ª passada de layout cai de ~265 ms para ~220 ms (abrir 100 páginas: 1,50 → 1,42 s).
+  **Pergunta para você:** vale fazer o motor listar as fontes que o documento pede, sem layout, para o visualizador
+  empurrá-las antes da 1ª passada (abrir documentos grandes ~2× mais rápido; sem mudar o resultado, mas mexe no protocolo de
+  fontes do visualizador)? Recomendo sim, depois da 0.10.
 - **W8:** manter como está.
 - **W10:** aceitar; anotar para comparar com o Word no futuro.
 - **W12:** toda mensagem para o programador (exceções, avisos) em inglês; se houver em pt-BR, acrescentar a localização en-US.
@@ -89,6 +120,22 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   aqui; medir exigiria baixar os pacotes de idioma da Microsoft (precisa do seu aval). **Decidido:** as medições (~2,7 MB, só palavras de listas
   públicas) ficam versionadas em `core/tools/hyphen/word-points/`; dados e padrões são MIT (as listas de palavras são
   creditadas nos avisos).
+  — **02/12 (W14b), com os pacotes de idioma instalados:** francês, alemão, italiano, holandês e português de Portugal agora
+  hifenizam como o Word. Medimos o Word palavra por palavra (300 mil em alemão, 180 mil em cada um dos outros, tiradas dos
+  dicionários abertos do LibreOffice, baixados só para escolher as palavras) e geramos padrões que dão exatamente os pontos dele.
+  O que o Word faz em cada idioma: alemão segue a ortografia nova ("zu-cker", "schiff-fahrt") e às vezes separa uma letra só
+  no começo ("e-le-na"); holandês tira o trema da letra que começa a linha seguinte ("be-|eindig") — só o desenho muda, as
+  linhas são as mesmas — e em 14 diminutivos tira uma letra ("omaatje" → "oma-|tje"; não reproduzido); em francês e italiano a
+  palavra depois de "l'", "dell'" etc. tem regra própria ("all'a-zio-nan-do"), que agora seguimos; português de Portugal tem
+  pontos próprios (4,6 % das palavras diferem do Brasil). O Word só hifeniza as regiões que o Windows conhece de fato (pt-PT sim,
+  pt-AO não; de-AT sim, de-BE não; en-NG e es-GQ também não) — passamos a fazer igual em todos os idiomas. As regras de fim de
+  linha medidas antes valem igual nesses idiomas. Linhas iguais às do Word em texto gerado (288 parágrafos por idioma, quase só
+  palavras não medidas): francês 182 → 284, alemão 201 → 275, italiano 282 → 287, holandês 244 → 285, português de Portugal
+  235 → 286; quantidade de linhas igual: 288, 286, 288, 288 e 287 de 288. As palavras medidas, sozinhas em seis larguras:
+  900 de 900 em todos. Depois da atualização do Office conferimos o que já existia: nada mudou no Word, mas achamos 1.049
+  palavras em espanhol medidas pela metade (um documento que o Word não exportou na 1ª rodada); corrigido, espanhol 283 → 285.
+  As medições novas somam ~3,8 MB versionados (alemão 1,1 MB). Atenção: as listas de alemão e italiano são só GPL (as do
+  português do Brasil e do espanhol tinham também opção MPL/LGPL); usamos só as palavras para escolher o que medir, como antes.
 - **P1:** decidir pelo comportamento do PowerPoint (medir). — **feito em 01/12** (`uo-pptx.md` "P1"): o PowerPoint guarda 20
   passos de desfazer por padrão, configurável de 3 a 150 ("Número máximo de ações desfeitas", valor `Number of Undos` no
   registro), sem teto de memória documentado, e desfazer continua valendo depois de salvar. O editor agora segue isso: 20 passos

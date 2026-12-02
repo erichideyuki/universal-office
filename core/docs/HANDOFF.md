@@ -50,6 +50,22 @@ products, the converter and the NuGet packages run on the core.
 | wasm2js fallback + wasm-opt, measured | `ba3e15b9` | `uo-bindings.md` "No-WebAssembly fallback" | works under strict CSP; 4–8× slower, 1.57 MB gzip |
 | wasm size items 1–3a (planner → Sonnet → reviewer) | `da31758d` | `size-optimization.md` §8 | raw −33.5%, gzip −4.1%, same output, same speed |
 
+## Update 2026-12-02 — W5, SEC2 round 2, S2/S7, W7, W14b
+
+- `33b85447`: W5 cancellable PDF (`{ signal, monitor }`, ProgressEvent, PDF in a module Web Worker, progress dialog) and SEC2
+  round 2 (desktop links like Word, invalid UTF-8 refused by .NET with `ReplaceInvalidUtf8`/`TryOpen`, components open with a
+  recovery notice). `224c5f87`: S2 closed allow-list at the package root, S7 `CancellationToken` on the replace calls.
+  `8da99eee`: linear replace + configurable edit cap (`DocxDocument.Limits`, `MaxXmlElements`). Lab: `core/target/tmp/s7lab`.
+- This update's commit: W5 heavy effects measured and sped up (text-effect memo, same pixels/bytes), W7 layout regression fixed
+  (case-folding per character in the symbol-font rule: 500 pages 2.83 → 1.04 s wasm, TS 1.68 s; a font-discovery call is
+  proposed for after 0.10 in the gate sheet), W14b (Word's hyphenation for fr/de/it/nl/pt-PT, record
+  `modules/uo-docx-layout.md` "W14b"; es re-measured), `paint_pixels` fixed (stale since 34caf5c0: strips `fxLayerSet` as
+  `paint_parity` does), the slides-viewer vitest config (its 0.9.4 test never loaded the engine: no alias), bundles rebuilt.
+- Verified: Rust/clippy/fmt/fuzz/bans/notices/.NET in an isolated snapshot; every browser harness `--mode all`, the vitests, the
+  uo-wasm node tests, converter package-smoke, desktop smoke 60/60, `dist/site` 5/5.
+- Open with the maintainer: font-discovery call (after 0.10), W6 fuzz (later), W10, S1 (after 0.10); the German and Italian word
+  lists are GPL-only (used only to choose the words measured in Word; gate sheet W14).
+
 ## Update 2026-12-01 (late) — gate answers committed, 0.9.4 merged
 
 - `7272010e`: W14 (hyphenation equal to Word: Word-measured patterns pt/es/en-us and four line-end rules, behind

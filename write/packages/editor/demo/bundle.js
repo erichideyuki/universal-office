@@ -593,7 +593,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     if (typeof WebAssembly === "undefined" && _UniversalWriteElement.engineSource?.js === void 0) throw new EngineStartError("no-webassembly", "<universal-write>: this browser has no WebAssembly (the editing engine needs it)");
     let m;
     try {
-      m = await import("./chunks/rust-engine-XRZXCLUH.js");
+      m = await import("./chunks/rust-engine-AVK6Y2KU.js");
       _UniversalWriteElement.rustStats = m.engineStats;
       const editor = await m.startRustEditor(this, () => _UniversalWriteElement.engineSource);
       this.rust = editor;
@@ -601,7 +601,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     } catch (error) {
       throw new EngineStartError("load", `<universal-write>: the editing engine could not be loaded: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
     }
-    const ck = await import("./chunks/rust-chrome-kit-EBINH3TH.js");
+    const ck = await import("./chunks/rust-chrome-kit-AKN73345.js");
     this.shellGlyphs = (bytes, cps) => ck.chromeBinding(this)?.glyphIds(bytes, cps) ?? null;
   }
   /** The engine did not start: the visible message, the `uw-engine-error` event, the waiters of `whenReady()`. */
@@ -651,8 +651,8 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
       return;
     }
     const req = ++this.chromeReq;
-    const { setupChrome, barKit } = await import("./chunks/chrome-TULJ2I67.js");
-    await (await import("./chunks/chrome-kit-OX2GBNBH.js")).prepareChromeKit(this);
+    const { setupChrome, barKit } = await import("./chunks/chrome-YGT7N7OT.js");
+    await (await import("./chunks/chrome-kit-LMQ5HCLX.js")).prepareChromeKit(this);
     if (req !== this.chromeReq) return;
     const lang = uiLang(this);
     const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, contributions: this.toolbarContributions(lang, barKit) });
@@ -704,7 +704,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     if (this.chromeSync) {
       this.chromeSync = null;
       this.chromeNotice = null;
-      void import("./chunks/chrome-TULJ2I67.js").then((m) => {
+      void import("./chunks/chrome-YGT7N7OT.js").then((m) => {
         if (!this.isConnected) m.teardownChrome(this);
       });
     }
@@ -4597,7 +4597,7 @@ function drawMention(context, options) {
 
 // src/index.ts
 async function openDocument(el, bytes, name, opts = {}) {
-  const { appFor } = await import("./chunks/chrome-app-OKS5CR5W.js");
+  const { appFor } = await import("./chunks/chrome-app-63PLJOAP.js");
   return appFor(el).openBytes(bytes, name, null, opts);
 }
 

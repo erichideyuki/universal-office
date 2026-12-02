@@ -4735,8 +4735,8 @@ raised English to 95.8 % on `hyphword1k`. The `ts_strict()` replays still give e
 ### Word facts measured (this work)
 
 - Proofing tools here: hyphenation dictionaries MSHY7EN (every English), MSHY7ES (every Spanish) and MSHY7PB (pt-BR
-  only; pt-PT has none); `Language.ActiveHyphenationDictionary` (`languages.ps1`). Other languages need Office language
-  accessory packs (a download; not installed).
+  only); `Language.ActiveHyphenationDictionary` (`languages.ps1`). Since W14b also French, German, Italian, Dutch and
+  Portugal's Portuguese (Office language accessory packs; below).
 - Word's points are its own (lexicon + rules): 93.1 % of 149,758 random pt-BR forms, 97.3 % of 120,150 es forms, 71.1 %
   of 74,245 en forms have hyph-utf8's points; e.g. pt "oxir-ri-n-quí-deo", "trofo-plás-mi-cas", es "compu-tado-ra", en
   "im-pas-si-bil-ity", "ge-o-graph-ical".
@@ -4782,9 +4782,10 @@ syllabification, not Word's lexicon. So the data is generated from Word's measur
 
 ### The engine (behind `ts_hyphenation_patterns`, wasm bit 16; `ts_strict()` keeps the frozen TS)
 
-- `uo_fonts::hyphen::word_pattern_id`: `en-us` → `en-us-word`, `pt` → `pt-word`, `es` → `es-word`
-  (`hyphenation_pattern_id_with`, `pattern_ids_to_load_with`: the bindings fetch only Word's data under Word's rules);
-  `HyphenSessions::session_with` takes it when loaded and registered, else the TS's set.
+- `uo_fonts::hyphen::word_hyphenation_pattern_id` (W14b; was `word_pattern_id` over the TS id): a tag → Word's data
+  under Word's own tag rules (below) (`hyphenation_pattern_id_with`, `pattern_ids_to_load_with`: the bindings fetch only
+  Word's data under Word's rules); `HyphenSessions::session_with` takes it when loaded and registered, else the TS's set;
+  a tag Word does not hyphenate gives no session.
 - `lines::WordLineRules::hyphenation`; `hyphenate.rs`: `HYPHEN_GAP15_FRAME_RATIO` (1/25.62, the best fit over the
   engine's gaps: 5,624 of 5,716 measured paragraphs, the rest within ±1.5 tw) × `HyphenUnit::frame_w` (frame + indents);
   the compound rule of modes ≤ 14; `Continuation` (after a hyphen: one-letter pieces; after a break by character:
@@ -4801,7 +4802,7 @@ syllabification, not Word's lexicon. So the data is generated from Word's measur
 | `hyphen` en-US (`hyphword1k`, 1,000 words × 6) | 6,000 | 5,303 → 5,994 | 5,831 → 6,000 |
 | `hyphpara` pt-BR (generated text, 12 settings × 24 ¶) | 288 | 246 → 286 | 285 → 288 |
 | `hyphpara` en-US | 288 | 168 → 287 | 274 → 288 |
-| `hyphpara` es | 288 | 248 → 283 | 284 → 287 |
+| `hyphpara` es | 288 | 248 → 285 (283 before the W14b fix of `es.txt.gz`) | 284 → 287 |
 
 The measured rule experiments (`rules.mjs`, `colw.mjs`: 11,504 paragraphs, each a word at the end of a line along a gap
 sweep) are equal except for the ±1.5 tw band around the mode-15 gap and `cell6000` (below).
@@ -4831,5 +4832,65 @@ captures) for the new ones are the coordinator's.
 
 Open: the minimal table of `colw.mjs` (`cell6000`, no `tblInd`/`tblCellMar`, mode 15) lays its text 216 tw right of
 Word's (a table-geometry difference, not hyphenation; not analysed). The .NET facade runs this engine (nothing to port).
-Languages without proofing tools here (fr, de, it, nl, pt-PT…) keep hyph-utf8 and cannot be measured until their
-Office language packs are installed.
+
+### W14b — French, German, Italian, Dutch and Portugal's Portuguese (2026-12-02)
+
+The maintainer installed the Office Language Accessory Packs (proofing tools MSHY7FR, MSHY7GE, MSHY7IT, MSHY7NL, MSHY7PT);
+Office went from 16.0.20625.20142 to .20174 with them. Same method as above; word lists: the forms of the LibreOffice
+Hunspell dictionaries (`github.com/LibreOffice/dictionaries` @79195b01, 2026-11-24: fr_FR, de_DE_frami, it_IT, nl_NL,
+pt_PT; downloaded only to choose the words, not shipped; `words.mjs --aff/--dic`, German nouns lower-cased, Dutch `ĳ` as
+`ij`), stems first, then random forms.
+
+- **Re-check after the Office update**: 2,000 random captured words per language re-measured — pt 2,000/2,000 and en
+  2,000/2,000 equal; es 1,985: NOT the update — one document of the first Spanish run (`es-15-014`) had never been exported
+  and `measure.mjs` kept only the mode-14 point of its 1,096 words (`esclarecimiento` … `eurodiputado`; 1,049 wrong). Fixed
+  (a document without lines marks its words unmatched), the words re-measured, `es.txt.gz` patched, `es-word` regenerated
+  (34,049 → 18,717 B; `hyphpara` es 283 → 285 equal). The 65 `hyphpara`/`hyphword`/`hyphen` documents re-exported with
+  the updated Word: every line identical.
+- **Which tags Word hyphenates** (`languages.ps1`, `probe.mjs` variants, `tagprobe`): the tags Windows gives a locale
+  id of their own — Word's languages list (de-DE/CH/AT/LU/LI → MSHY7GE; fr-FR/BE/CA/CH/LU/MC/029/RE/CD/SN/CM/CI/ML/MA/HT →
+  MSHY7FR; it-IT/CH → MSHY7IT; nl-NL/BE → MSHY7NL; pt-PT → MSHY7PT; pt-BR → MSHY7PB) plus `es-CU` and `en-AE` (real
+  locale ids outside the list), and the neutral tags (`de`, `fr`, `it`, `nl`, `en`, `es`; `pt` is Brazilian). A region
+  Windows only knows as a custom locale is NOT hyphenated (measured: de-BE, de-IT, fr-DZ, it-SM, nl-SR, pt-AO, pt-MZ,
+  en-NG, en-DE, es-GQ). Every tag of a hyphenator gives the same points (300 words each). `pt-PT` and `pt-BR` differ:
+  95.4 % of 32,198 shared words have the same points ("ab-jeto" / "ab-je-to").
+- **German**: the reformed orthography — "zu-cker", "schiff-fahrt", "kis-te"; the old spellings get no letters added
+  ("schif-fahrt", "ab-schluß"). No letter changes at all. Points after ONE letter exist (247 of 300,000 words: "e-le-na",
+  "e-ter-nit-plat-te", "a-na-d-rom"), measured with i = 1 (`gen.mjs --from 1`) and used in modes 15 and 14 (`hw-de-one*`);
+  one exception not modelled: in mode 14 a line two characters wide breaks such a word by character ("el|ena").
+- **Dutch**: the letter after the hyphen loses its diaeresis ("be-|eindig", "ski-|en", "paleozo-|en"), also after a
+  break by character ("fee|enland"); 1,482 of 179,986 words. Same advance, so the line breaks are the same: the drawing
+  is not modelled (our line shows "ën"). 14 diminutives lose a letter ("omaatje" → "oma-|tje", "kiwietje" → "kiwi-|tje"):
+  not measurable as points, left out (Word's line is one letter narrower there).
+- **French and Italian after an elision** (`elision.mjs`: 3,600 forms with l', d', qu', j', n', s' / l', dell', un',
+  all', nell', d', then "l'" + every word): the word keeps its points, except — Italian uses the word's point after ONE
+  letter, which the word alone never uses ("all'a-zio-nan-do", "un'e-pi-sco-pa-to": 1,146 of 3,600; 100 % of the 3,600
+  predicted); French keeps the point after two letters for some words only ("d'ex-trapolera", but "d'ammo-cète"; 46 % of
+  44,991 words; 3,581 of 3,600 predicted, the rest depend on the elided word). The data hold the apostrophe + the word
+  ("'azionando") for the vowel- and h-initial words; `mark_hyphenation` hyphenates a word after a letter and an apostrophe
+  (U+0027, U+2019) that way in `fr-word`/`it-word`. French "a-gnat" (1 of 180,000) is the only other point after one
+  letter there; left out (French measured from 2).
+- **Minimums and line-end rules**: right 3 in mode 15, 2 in modes ≤ 14 in every language (0 points before the last two
+  letters in mode 15 over 3,000 words each); left 2 except German (1). Capitalised words = lower-case points (300 each).
+  The line-end rules (gap = frame / 25.6, the compound rule of modes ≤ 14, one-letter continuation, fragment rule) were
+  not changed: the new `hyphpara` documents (gaps, justification, limits, zones, modes 14/15, three fonts) show no
+  difference other than points of words not measured.
+- **Data** (`gen_word_patterns.mjs`; captures `word-points/{fr,de,it,nl,pt-pt}.txt.gz`, 0.69 / 1.12 / 0.78 / 0.65 / 0.53
+  MB gzip): `fr-word` 180,000 words + 44,991 elided (2,972 patterns, 18,187 B), `de-word` 300,000 (25,853, 187,912 B,
+  `left 1`), `it-word` 180,000 + 50,586 elided (736, 4,534 B), `nl-word` 179,976 (12,750, 88,757 B), `pt-pt-word` 180,000
+  (2,932, 20,432 B). Out of sample (10 % held out): fr 99.6 %, it 99.9 %, pt-PT 99.1 %, de 95.8 %, nl 95.6 % of words
+  with Word's exact points (German and Dutch compounds).
+
+| corpus (W14b) | paragraphs | equal: before → Word's data | same line count: before → Word's data | ts_strict (equal / count) |
+|---|---|---|---|---|
+| `hyphpara` fr | 288 | 182 → 284 | 281 → 288 | 167 / 280 |
+| `hyphpara` de | 288 | 201 → 275 | 280 → 286 | 183 / 276 |
+| `hyphpara` it | 288 | 282 → 287 | 287 → 288 | 252 / 286 |
+| `hyphpara` nl | 288 | 244 → 285 | 283 → 288 | 221 / 281 |
+| `hyphpara` pt-PT | 288 | 235 → 286 | 283 → 287 | 212 / 283 |
+| `hyphword` fr / it / nl / pt-PT | 900 each | 820 / 898 / 880 / 866 → 900 each | 884 / 899 / 895 / 893 → 900 each | |
+| `hyphword` de (+ 48 `hw-de-one*`) | 948 | 888 → 931 | 940 → 948 | 888 / 940 |
+
+"Before" = Word's rules before W14b (hyph-utf8 for fr/de/it/nl, Brazil's `pt-word` for pt-PT; `UO_W14_BEFORE=1`). The
+`hyphpara` paragraphs that still differ are points of words not measured ("starkniederschläge", "Mindenerin",
+"Choramingavam", "éléphantesque", "Gorgheggiamoglieli"); 3 of the 1,440 new paragraphs differ in line count.

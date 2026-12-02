@@ -12,6 +12,7 @@ use crate::opt::OptF64;
 use crate::resources::Resources;
 use crate::sym::SymbolTable;
 use crate::types::{GradFill, Item, ResolvedFill, ResolvedTextFx, RunFlags};
+use rustc_hash::FxHashMap;
 use std::f64::consts::PI;
 use uo_drawingml::{Affine, Align, BoxF, Mask, PathSeg, Reflection, ShadowSpec, Subpaths};
 use uo_fonts::{Face, OutlineCmd};
@@ -232,6 +233,140 @@ fn over(rgba: &mut [f32], m: &Mask, hex: &[u16], alpha: f64) {
     }
 }
 
+/// The blurred masks of the effects already computed, by their exact input (gate W5, "medir e acelerar"). A page of many
+/// runs with the same text and effects (the 600 runs of `glow_dense_600`: one pooled silhouette for all of them, only the
+/// colour differs) blurs once: the shadow, glow and reflection masks depend only on the silhouette, the effect's numbers,
+/// the pixels per point and the limits, and the memo answers a mask only for a bit-identical silhouette (every `f32`
+/// compared) with bit-identical numbers, so the result is the one the computation gives. The colour is applied after.
+/// Bounded: masks over [`FxMemo::MAX_PX`] pixels are not kept, and the memo empties itself when its masks would pass
+/// [`FxMemo::MAX_BYTES`]. [`FxMemo::off`] keeps nothing (the one-call helpers).
+pub struct FxMemo {
+    map: FxHashMap<u64, MemoEntry>,
+    bytes: usize,
+    on: bool,
+}
+
+struct MemoEntry {
+    params: Vec<u64>,
+    input: Mask,
+    out: Mask,
+}
+
+impl Default for FxMemo {
+    fn default() -> Self {
+        FxMemo::new()
+    }
+}
+
+impl FxMemo {
+    /// The largest mask kept (pixels; a screen layer of 12 pt text is a few thousand).
+    pub const MAX_PX: usize = 1 << 20;
+    /// What the kept masks may weigh together (input and output, `f32`), bytes.
+    pub const MAX_BYTES: usize = 16 << 20;
+
+    /// An empty memo that keeps masks.
+    #[must_use]
+    pub fn new() -> FxMemo {
+        FxMemo { map: FxHashMap::default(), bytes: 0, on: true }
+    }
+
+    /// A memo that keeps nothing (every mask is computed).
+    #[must_use]
+    pub fn off() -> FxMemo {
+        FxMemo { on: false, ..FxMemo::new() }
+    }
+
+    /// The bytes of the kept masks.
+    #[must_use]
+    pub fn bytes(&self) -> usize {
+        self.bytes
+    }
+
+    /// The number of kept masks.
+    #[must_use]
+    pub fn len(&self) -> usize {
+        self.map.len()
+    }
+
+    /// Whether no mask is kept.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.map.is_empty()
+    }
+
+    /// Drops every kept mask.
+    pub fn clear(&mut self) {
+        self.map.clear();
+        self.bytes = 0;
+    }
+
+    /// `f(input)`, or the mask a previous call with the same `params` and a bit-identical `input` gave.
+    fn get_or(&mut self, params: &[u64], input: &Mask, f: impl FnOnce(&Mask) -> uo_drawingml::Result<Mask>) -> PaintResult<Mask> {
+        let n = input.data().len();
+        if !self.on || n == 0 || n > Self::MAX_PX {
+            return Ok(f(input)?);
+        }
+        let key = memo_hash(params, input);
+        if let Some(e) = self.map.get(&key)
+            && e.params == params
+            && e.input.w() == input.w()
+            && e.input.h() == input.h()
+            && e.input.data().iter().zip(input.data()).all(|(a, b)| a.to_bits() == b.to_bits())
+        {
+            return Ok(e.out.clone());
+        }
+        let out = f(input)?;
+        let add = (n + out.data().len()) * 4 + params.len() * 8;
+        if out.data().len() <= Self::MAX_PX && add <= Self::MAX_BYTES {
+            if self.bytes + add > Self::MAX_BYTES {
+                self.clear();
+            }
+            let entry = MemoEntry { params: params.to_vec(), input: input.clone(), out: out.clone() };
+            if let Some(old) = self.map.insert(key, entry) {
+                self.bytes = self.bytes.saturating_sub((old.input.data().len() + old.out.data().len()) * 4 + old.params.len() * 8);
+            }
+            self.bytes += add;
+        }
+        Ok(out)
+    }
+}
+
+/// The memo's key: the numbers, the size and every bit of the mask (FxHash-style mixing).
+fn memo_hash(params: &[u64], m: &Mask) -> u64 {
+    const K: u64 = 0xf135_7aea_2e62_a9c5;
+    let mut h: u64 = 0;
+    let mut mix = |v: u64| h = (h ^ v).wrapping_mul(K).rotate_left(26);
+    for &p in params {
+        mix(p);
+    }
+    mix(u64::from(m.w()) << 32 | u64::from(m.h()));
+    let (pairs, rest) = m.data().as_chunks::<2>();
+    for [a, b] in pairs {
+        mix(u64::from(a.to_bits()) << 32 | u64::from(b.to_bits()));
+    }
+    for a in rest {
+        mix(u64::from(a.to_bits()));
+    }
+    h
+}
+
+/// The limits a mask computation can fail on, as memo key numbers.
+fn limit_params(l: &uo_drawingml::Limits) -> [u64; 6] {
+    [
+        l.max_mask_pixels,
+        u64::from(l.max_kernel_radius),
+        l.max_path_points,
+        l.max_fill_work,
+        u64::from(l.max_custom_guides),
+        l.max_image_pixels,
+    ]
+}
+
+/// An optional number as two memo key numbers.
+fn opt_bits(v: Option<f64>) -> [u64; 2] {
+    v.map_or([0, 0], |x| [1, x.to_bits()])
+}
+
 /// `fxLayers(it, fx, ppt, textHex)` (textfx.ts:154): the effect layers behind the text on a grid
 /// of `ppt` pixels per point — the outer shadow, the glow and the reflection — from the run's
 /// silhouette (filled + outline); `x0`/`y0` = the grid corner in twips. `None` when the effects
@@ -269,6 +404,24 @@ pub fn fx_layers_pooled(
     pool: usize,
     text_hex: &[u16],
     lim: &PaintLimits,
+) -> PaintResult<Option<FxLayer>> {
+    fx_layers_memo(run, fx, syms, ppt, pool, text_hex, lim, &mut FxMemo::off())
+}
+
+/// [`fx_layers_pooled`] with the blurred masks taken from (and kept in) `memo`: the same layer.
+///
+/// # Errors
+/// As [`fx_layers`].
+#[allow(clippy::too_many_arguments)]
+pub fn fx_layers_memo(
+    run: &RunView<'_>,
+    fx: &ResolvedTextFx,
+    syms: &SymbolTable,
+    ppt: f64,
+    pool: usize,
+    text_hex: &[u16],
+    lim: &PaintLimits,
+    memo: &mut FxMemo,
 ) -> PaintResult<Option<FxLayer>> {
     if fx.shadow.is_none() && fx.glow.is_none() && fx.reflection.is_none() {
         return Ok(None);
@@ -338,7 +491,10 @@ pub fn fx_layers_pooled(
             }
         }
         if r.blur_pt > 0.0 {
-            m = uo_drawingml::gaussian_blur(&m, (r.blur_pt / 3.0) * ppt, &lim.draw)?;
+            let sigma = (r.blur_pt / 3.0) * ppt;
+            let mut params = vec![3, sigma.to_bits()];
+            params.extend(limit_params(&lim.draw));
+            m = memo.get_or(&params, &m, |m| uo_drawingml::gaussian_blur(m, sigma, &lim.draw))?;
         }
         over(&mut rgba, &m, text_hex, 1.0);
     }
@@ -354,11 +510,19 @@ pub fn fx_layers_pooled(
             ky_deg: Some(s.ky_deg),
             algn: Align::from_attr(Some(&algn)),
         };
-        let m = uo_drawingml::outer_shadow_mask(&sil, &bx, &spec, ppt, &lim.draw)?;
+        let mut params = vec![2, bx.x.to_bits(), bx.y.to_bits(), bx.w.to_bits(), bx.h.to_bits(), spec.blur_pt.to_bits()];
+        params.extend([spec.dist_pt.to_bits(), spec.dir_deg.to_bits(), align_code(spec.algn), ppt.to_bits()]);
+        for v in [spec.sx, spec.sy, spec.kx_deg, spec.ky_deg] {
+            params.extend(opt_bits(v));
+        }
+        params.extend(limit_params(&lim.draw));
+        let m = memo.get_or(&params, &sil, |sil| uo_drawingml::outer_shadow_mask(sil, &bx, &spec, ppt, &lim.draw))?;
         over(&mut rgba, &m, syms.get(s.hex), s.alpha);
     }
     if let Some(g) = &fx.glow {
-        let m = uo_drawingml::glow_mask(&sil, g.rad_pt, ppt, &lim.draw)?;
+        let mut params = vec![1, g.rad_pt.to_bits(), ppt.to_bits()];
+        params.extend(limit_params(&lim.draw));
+        let m = memo.get_or(&params, &sil, |sil| uo_drawingml::glow_mask(sil, g.rad_pt, ppt, &lim.draw))?;
         over(&mut rgba, &m, syms.get(g.hex), g.alpha);
     }
     let data = rgba
@@ -490,11 +654,27 @@ pub fn fx_layer_set(
     text_hex: &[u16],
     lim: &PaintLimits,
 ) -> PaintResult<Vec<(f64, FxLayer)>> {
+    fx_layer_set_memo(run, fx, syms, ppt, text_hex, lim, &mut FxMemo::off())
+}
+
+/// [`fx_layer_set`] with the blurred masks taken from (and kept in) `memo` ([`fx_layers_memo`]): the same layers.
+///
+/// # Errors
+/// As [`fx_layers`].
+pub fn fx_layer_set_memo(
+    run: &RunView<'_>,
+    fx: &ResolvedTextFx,
+    syms: &SymbolTable,
+    ppt: f64,
+    text_hex: &[u16],
+    lim: &PaintLimits,
+    memo: &mut FxMemo,
+) -> PaintResult<Vec<(f64, FxLayer)>> {
     let fx = &fx_for_word(fx, run.size_pt);
     let mut out = Vec::new();
     match fx_plan(fx, ppt) {
         FxPlan::One => {
-            if let Some(l) = fx_layers(run, fx, syms, ppt, text_hex, lim)? {
+            if let Some(l) = fx_layers_memo(run, fx, syms, ppt, 1, text_hex, lim, memo)? {
                 out.push((ppt, l));
             }
         }
@@ -505,13 +685,29 @@ pub fn fx_layer_set(
                 (fx.glow.is_some(), fx_only(fx, false, true, false), glow),
             ];
             for (present, part, k) in parts {
-                if present && let Some(l) = fx_layers_pooled(run, &part, syms, ppt / k, fx_pool(k), text_hex, lim)? {
+                if present && let Some(l) = fx_layers_memo(run, &part, syms, ppt / k, fx_pool(k), text_hex, lim, memo)? {
                     out.push((ppt / k, l));
                 }
             }
         }
     }
     Ok(out)
+}
+
+/// The alignment of a shadow as a memo key number.
+fn align_code(a: Align) -> u64 {
+    match a {
+        Align::Tl => 1,
+        Align::T => 2,
+        Align::Tr => 3,
+        Align::L => 4,
+        Align::Ctr => 5,
+        Align::R => 6,
+        Align::Bl => 7,
+        Align::B => 8,
+        Align::Br => 9,
+        Align::Other => 10,
+    }
 }
 
 /// `fine` (`w·k × h·k`) down to `w × h`: each cell the maximum or the mean of its `k × k` block.

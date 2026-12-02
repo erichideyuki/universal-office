@@ -110,12 +110,14 @@ function dashPattern(dash: string | undefined): number[] {
 }
 
 /** the effect layers of a run, painted at `ppt` (each layer with the pixels per point it was drawn at) */
-interface FxEntry { ppt: number; layers: { ppt: number; img: CanvasImageSource; x0: number; y0: number; w: number; h: number }[] }
+interface FxEntry { ppt: number; px: number; layers: { ppt: number; img: CanvasImageSource; x0: number; y0: number; w: number; h: number }[] }
 
 /** The per-layout caches (dropped with the layout: a WeakMap on the owner). */
 class OwnerCaches {
   /** text-effect layers by `page:item` */
   fx = new Map<string, FxEntry>();
+  /** the pixels of the layers in `fx` (for `capFxPx`) */
+  fxPx = 0;
   /** picture layers by image id, then the TS key */
   layers = new Map<number, Map<string, Layer>>();
   /** colour-adjusted bitmaps by image id, then the TS key */
@@ -131,6 +133,8 @@ export class PaintCaches {
   readonly capFillTiles: number;
   readonly capShape: number;
   readonly capFx: number;
+  /** gate W5: the pixels the effect layers of one layout may hold together (a page of 600 runs is about 10^6) */
+  readonly capFxPx: number;
   readonly capPictureImages: number;
   readonly capPicturePerImage: number;
   readonly capAdjustedPerImage: number;
@@ -140,10 +144,12 @@ export class PaintCaches {
   readonly shape = new Map<string, Layer>();
   #owners = new WeakMap<object, OwnerCaches>();
 
-  constructor(caps: { fillTiles?: number; shape?: number; fx?: number; pictureImages?: number; picturePerImage?: number; adjustedPerImage?: number } = {}) {
+  constructor(caps: { fillTiles?: number; shape?: number; fx?: number; fxPx?: number; pictureImages?: number; picturePerImage?: number; adjustedPerImage?: number } = {}) {
     this.capFillTiles = caps.fillTiles ?? 32;
     this.capShape = caps.shape ?? 32;
-    this.capFx = caps.fx ?? 256;
+    // gate W5: 256 layers was fewer than the runs of one page of effects (600 runs: every repaint built them all again)
+    this.capFx = caps.fx ?? 4096;
+    this.capFxPx = caps.fxPx ?? 16_000_000;
     this.capPictureImages = caps.pictureImages ?? 64;
     this.capPicturePerImage = caps.picturePerImage ?? 8;
     this.capAdjustedPerImage = caps.adjustedPerImage ?? 16;
@@ -454,9 +460,12 @@ function paintGlyphsFx(ctx: CanvasRenderingContext2D, p: PaintPage, index: numbe
         const img = rgbaCanvas(L.data, L.w, L.h);
         if (img) layers.push({ ppt: L.ppt, img, x0: L.x0, y0: L.y0, w: L.w, h: L.h });
       }
-      c = { ppt, layers };
-      if (!oc.fx.has(key) && oc.fx.size >= caches.capFx) oc.fx.clear();
+      c = { ppt, px: layers.reduce((n, l) => n + l.w * l.h, 0), layers };
+      const prev = oc.fx.get(key);
+      if (prev) { oc.fx.delete(key); oc.fxPx -= prev.px; }
+      if (oc.fx.size >= caches.capFx || oc.fxPx + c.px > caches.capFxPx) { oc.fx.clear(); oc.fxPx = 0; }
       oc.fx.set(key, c);
+      oc.fxPx += c.px;
     }
     if (c.layers.length) {
       ctx.globalAlpha = base;

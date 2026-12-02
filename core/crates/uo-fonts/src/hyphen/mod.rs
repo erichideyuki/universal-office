@@ -19,7 +19,7 @@ pub use cache::HyphenSession;
 pub use liang::{HyphenationPatterns, Hyphenator};
 pub use registry::{
     HYPHENATION_PATTERN_IDS, HyphenationRegistry, TS_HYPHENATION_PATTERN_IDS, hyphenation_pattern_id, hyphenation_pattern_id_with,
-    pattern_ids_to_load, pattern_ids_to_load_with, word_pattern_id,
+    pattern_ids_to_load, pattern_ids_to_load_with, word_hyphenation_pattern_id, word_pattern_id,
 };
 
 /// The patterns of a pattern file (see the module documentation), borrowing the text. `None` when
@@ -54,7 +54,7 @@ pub fn parse_patterns(text: &str) -> Option<HyphenationPatterns<'_>> {
 }
 
 #[cfg(feature = "hyphen-data")]
-const EMBEDDED: [(&str, &str); 10] = [
+const EMBEDDED: [(&str, &str); 15] = [
     ("pt", include_str!("../../data/hyphen/pt.txt")),
     ("en-us", include_str!("../../data/hyphen/en-us.txt")),
     ("es", include_str!("../../data/hyphen/es.txt")),
@@ -68,6 +68,13 @@ const EMBEDDED: [(&str, &str); 10] = [
     ("en-us-word", include_str!("../../data/hyphen/en-us-word.txt")),
     ("pt-word", include_str!("../../data/hyphen/pt-word.txt")),
     ("es-word", include_str!("../../data/hyphen/es-word.txt")),
+    // W14b: French, German, Italian, Dutch and Portugal's Portuguese under Word's rules, the same way (the Office
+    // language accessory packs; `de-word` has `left 1`: Word's German points after one letter, mode 15)
+    ("fr-word", include_str!("../../data/hyphen/fr-word.txt")),
+    ("de-word", include_str!("../../data/hyphen/de-word.txt")),
+    ("it-word", include_str!("../../data/hyphen/it-word.txt")),
+    ("nl-word", include_str!("../../data/hyphen/nl-word.txt")),
+    ("pt-pt-word", include_str!("../../data/hyphen/pt-pt-word.txt")),
 ];
 
 /// The shipped patterns of an id (`HYPHENATION_PATTERN_IDS`), own keys only.

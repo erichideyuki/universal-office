@@ -5,18 +5,20 @@
 //!
 //! Groups under `tests/oracle_wc/<group>` (`.docx` + the `.word.json` of Word's PDF, Word 365 pt-BR 16.0, invisible COM):
 //! - `hyphpara` — generated text (function words, frequent words of a real-document corpus, dictionary forms; numbers,
-//!   hyphenated compounds, apostrophes, capitals, soft hyphens) in pt-BR, en-US and es-ES; left and justified, widths
+//!   hyphenated compounds, apostrophes, capitals, soft hyphens) in pt-BR, en-US and es-ES, and (W14b, Word 16.0.20625 with
+//!   the Office language accessory packs, `paras.mjs --more`) fr-FR, de-DE, it-IT, nl-NL and pt-PT (`hp-pp-*`); left and justified, widths
 //!   120–482 pt, modes 15 and 14, zones, consecutive-hyphen limits, doNotHyphenateCaps, Liberation Sans/Serif, Carlito
 //!   (generator `write/tools/hyphen-lab/paras.mjs`, Word run `run-paras.mjs`);
-//! - `hyphword` — the wave-7c per-word measurement (150 long words per language, each alone at six widths);
+//! - `hyphword` — the wave-7c per-word measurement (150 long words per language, each alone at six widths; W14b: the same
+//!   for the five new languages, and `hw-de-one*`: German points after one letter, modes 15 and 14);
 //! - `hyphen` — the WordCraft study's English `hyphword1k` (1,000 words × 6 widths).
 //!
-//! Each document is laid out with the default options (Word's rules: `pt-word`/`en-us-word`/`es-word`, the patterns
+//! Each document is laid out with the default options (Word's rules: `<id>-word`, the patterns
 //! learned from Word's measured points) and with `ts_strict()` (the frozen TS's hyph-utf8 patterns); the counts are
 //! asserted exactly, so a change in either direction shows.
 //!
 //!   cargo test --release -p uo-docx-layout --test word_hyphen -- --nocapture
-//!   UO_W14_VERBOSE=1: every paragraph that differs (Word's lines | ours)
+//!   UO_W14_VERBOSE=1: every paragraph that differs (Word's lines | ours); UO_W14_BEFORE=1: the tallies before W14b
 
 #![cfg(not(target_family = "wasm"))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)] // test harness
@@ -43,12 +45,32 @@ fn opts() -> LayoutOptions {
 }
 
 /// A text as the comparison sees it: Word's PDF text and ours without spaces and hyphens (an automatic hyphen and a
-/// hyphen that ends a line are both dropped by the line readers; a soft hyphen is no character).
+/// hyphen that ends a line are both dropped by the line readers; a soft hyphen is no character). W14b: a vowel with a
+/// diaeresis is read as the plain vowel — Word's Dutch hyphenator drops the diaeresis of the letter that opens the next
+/// line ("be-|eindig", "ski-|en"), which only the drawing shows (the advance is the same).
 fn key(s: &str) -> Vec<char> {
     s.chars()
         .flat_map(|c| norm_char(u32::from(c)).chars().collect::<Vec<_>>())
         .filter(|c| !uo_jsnum::text::is_js_space(*c) && *c != '-')
+        .map(fold_diaeresis)
         .collect()
+}
+
+fn fold_diaeresis(c: char) -> char {
+    match c {
+        'ä' => 'a',
+        'ë' => 'e',
+        'ï' => 'i',
+        'ö' => 'o',
+        'ü' => 'u',
+        'ÿ' => 'y',
+        'Ä' => 'A',
+        'Ë' => 'E',
+        'Ï' => 'I',
+        'Ö' => 'O',
+        'Ü' => 'U',
+        c => c,
+    }
 }
 
 /// The lines of each paragraph: the paragraphs' texts consume the document's lines in order. `None` for a paragraph
@@ -158,7 +180,66 @@ fn run(group: &str) -> BTreeMap<String, (Tally, Tally)> {
             w.paragraphs, w.equal, w.same_count, w.lines_word, w.lines_ours, t.equal, t.same_count
         );
     }
+    if std::env::var_os("UO_W14_BEFORE").is_some() {
+        before(group);
+    }
     out
+}
+
+/// Lab helper (W14b): `UO_W14_BEFORE=1` also prints each group's tallies under Word's rules as they were BEFORE W14b —
+/// French, German, Italian and Dutch with the TS's hyph-utf8 sets and Portugal's Portuguese with Brazil's `pt-word`
+/// (the registry without the W14b data, `pt-word` registered again as `pt-pt-word`; the one-letter German minimum only
+/// comes with `de-word`). Not asserted.
+fn before(group: &str) {
+    let dir = oracle_dir(group);
+    let mut reg = uo_fonts::hyphen::HyphenationRegistry::new();
+    for id in uo_fonts::hyphen::HYPHENATION_PATTERN_IDS {
+        if ["fr-word", "de-word", "it-word", "nl-word", "pt-pt-word"].contains(&id) {
+            continue;
+        }
+        if let Some(p) = uo_fonts::embedded_patterns(id) {
+            reg.register(&p);
+        }
+    }
+    let pt = uo_fonts::embedded_patterns("pt-word").unwrap();
+    reg.register(&uo_fonts::hyphen::HyphenationPatterns { id: "pt-pt-word", ..pt });
+    let reg = std::sync::Arc::new(reg);
+    let fonts = OpenFonts::at(&common::repo());
+    let mut tally: BTreeMap<String, Tally> = BTreeMap::new();
+    let mut names: Vec<String> = std::fs::read_dir(&dir)
+        .unwrap()
+        .flatten()
+        .filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_suffix(".docx")).map(str::to_owned))
+        .collect();
+    names.sort();
+    for n in names {
+        let Ok(json) = std::fs::read_to_string(dir.join(format!("{n}.word.json"))) else { continue };
+        let bytes = std::fs::read(dir.join(format!("{n}.docx"))).unwrap();
+        let pkg = uo_opc::Package::open(&bytes, &Default::default(), &Default::default()).unwrap();
+        let doc = read_document(&pkg, &ReadOptions::default()).unwrap();
+        let paras: Vec<Vec<char>> = doc
+            .body
+            .paras
+            .iter()
+            .map(|p| key(&p.runs.iter().map(|r| String::from_utf16_lossy(r.text.units())).collect::<String>()))
+            .collect();
+        let word = paragraph_lines(&word_doc(&json), &paras);
+        let mut eng = LayoutEngine::with_hyphenation(reg.clone());
+        let ours = paragraph_lines(&engine_lines(eng.layout(DocView::new(&doc), &fonts, &opts()).unwrap()), &paras);
+        let t = tally.entry(n.split('-').nth(1).unwrap_or("?").to_owned()).or_default();
+        for (k, (w, o)) in word.iter().zip(&ours).enumerate() {
+            if paras[k].is_empty() {
+                continue;
+            }
+            t.paragraphs += 1;
+            let (Some(w), Some(o)) = (w, o) else { continue };
+            t.same_count += usize::from(w.len() == o.len());
+            t.equal += usize::from(w == o);
+        }
+    }
+    for (lang, t) in &tally {
+        println!("{group} {lang}: BEFORE W14b (Word's rules): equal {}, same line count {} of {}", t.equal, t.same_count, t.paragraphs);
+    }
 }
 
 /// `(paragraphs, equal, same line count)` per language: Word's rules, then `ts_strict()`.
@@ -192,9 +273,32 @@ fn hyphenation_words_1k_equal_word() {
 // The counts (W14, 2026-12-01; record "Hyphenation equal to Word (as built)"): `(paragraphs, equal, same line count)` under
 // Word's rules, `(equal, same line count)` under `ts_strict()` (the frozen TS's patterns and rules — the wave-7c numbers
 // pt 877, en 809, es 898 of 900 are the `hyphword` row). The `hyphpara` words are NOT among the captures the patterns
-// are generated from (out of sample); `hyphword`/`hyphen` words are.
-const HYPHPARA: &Expect = &[("en", (288, 287, 288), (168, 274)), ("es", (288, 283, 287), (248, 284)), ("pt", (288, 286, 288), (246, 285))];
-const HYPHWORD: &Expect = &[("en", (900, 900, 900), (809, 880)), ("es", (900, 900, 900), (898, 899)), ("pt", (900, 900, 900), (877, 888))];
+// are generated from (out of sample); `hyphword`/`hyphen` words are. W14b (2026-12-02): French, German, Italian, Dutch and
+// Portugal's Portuguese (`pp`) — `hp-<id>-*` with every 4th paragraph in a regional tag (de-AT/de-CH, fr-CA/fr-BE/fr-CH,
+// it-CH, nl-BE), `hw-<id>-*` 150 seeded dictionary words; `hw-de-one*` German points after one letter (Word breaks a
+// 2-character line of mode 14 by character, not modelled: the 16 `hw-de-one14*` paragraphs at i = 1 differ, their line
+// counts are equal). The differences left are points of words not measured ("starkniederschläge", "Choramingavam",
+// "éléphantesque", "Gorgheggiamoglieli").
+const HYPHPARA: &Expect = &[
+    ("de", (288, 275, 286), (183, 276)),
+    ("en", (288, 287, 288), (168, 274)),
+    ("es", (288, 285, 287), (248, 284)),
+    ("fr", (288, 284, 288), (167, 280)),
+    ("it", (288, 287, 288), (252, 286)),
+    ("nl", (288, 285, 288), (221, 281)),
+    ("pp", (288, 286, 287), (212, 283)),
+    ("pt", (288, 286, 288), (246, 285)),
+];
+const HYPHWORD: &Expect = &[
+    ("de", (948, 931, 948), (888, 940)),
+    ("en", (900, 900, 900), (809, 880)),
+    ("es", (900, 900, 900), (898, 899)),
+    ("fr", (900, 900, 900), (820, 884)),
+    ("it", (900, 900, 900), (898, 899)),
+    ("nl", (900, 900, 900), (880, 895)),
+    ("pp", (900, 900, 900), (868, 892)),
+    ("pt", (900, 900, 900), (877, 888)),
+];
 const HYPHEN: &Expect = &[("en", (6000, 5994, 6000), (5303, 5831))];
 
 /// Lab helper (W14): `UO_W14_DUMP=<dir>` lays out every `.docx` of the folder with Word's rules (and `UO_W14_STRICT=1`:

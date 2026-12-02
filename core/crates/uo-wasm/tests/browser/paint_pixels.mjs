@@ -82,7 +82,11 @@ export async function run({ wasmB64, specs, fonts, scales }) {
     const view = uo.render.newView(1);
     pushInto(view, a);
     const tables = newTables();
-    const rasters = uo.render.rasters(view.paint);
+    // the frozen painter's text effects: fxLayer (no font-size scale, one layer); fxLayerSet is the Word's way (34caf5c0,
+    // "text effects scale with the font size": Rust only, covered by render_native and the uo-render tests), so it is left out
+    // here as in paint_parity.test.mjs Part B — with it the D painter draws Word-scaled glows/shadows the frozen one cannot
+    // (this is inside the page script's template literal: no backticks)
+    const rasters = { ...uo.render.rasters(view.paint), fxLayerSet: undefined };
     // the table id of an image is its first use on the page stream, not its index in the spec: look it up by the bytes
     const byData = new Map(images.map((img) => [img.data, bitmaps.get(img) ?? null]));
     const fenv = { fontOf: (f) => ({ family: '"' + key(f) + '"', weight: f.bold ? 700 : 400, italic: !!f.italic }), image: (img) => bitmaps.get(img) ?? null, color: (h) => '#' + h };

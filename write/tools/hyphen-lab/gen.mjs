@@ -9,7 +9,10 @@
 // letters. The first line is narrowed by w:firstLine, the rest of the word goes on the (wide) second line, so every
 // paragraph is two lines; pages are 22 in square with 10 columns.
 //
-//   node write/tools/hyphen-lab/gen.mjs <lang> <words.txt> <outDir> [--per-doc 6000]
+//   node write/tools/hyphen-lab/gen.mjs <lang> <words.txt> <outDir> [--per-doc 6000] [--from 2]
+//
+// --from 1 (W14b, German): also i = 1 in mode 15 — Word's German hyphenator has points after ONE letter ("e-le-na"),
+// which i = 2 hides when the word also has a point after two.
 //
 // Writes <outDir>/docx/<lang>-<mode>-<k>.docx and <outDir>/manifest/<same>.json (the items in order).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -35,12 +38,12 @@ export function itemPara(word, i, lang) {
     + `<w:r><w:rPr><w:lang w:val="${lang}"/></w:rPr><w:t>${esc(word)}</w:t></w:r></w:p>`;
 }
 
-export function itemsOf(words, mode) {
+export function itemsOf(words, mode, from = 2) {
   const items = [];
   for (const w of words) {
     const n = [...w].length;
     if (n < 5 || n > MAX_LEN) continue;
-    if (mode === 15) for (let i = 2; i <= n - 3; i++) items.push({ w, i });
+    if (mode === 15) for (let i = from; i <= n - 3; i++) items.push({ w, i });
     else items.push({ w, i: n - 2 });
   }
   return items;
@@ -55,12 +58,13 @@ const argv = process.argv.slice(2);
 if (argv.length >= 3 && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
   const [lang, wordsFile, outDir] = argv;
   const per = argv.includes('--per-doc') ? +argv[argv.indexOf('--per-doc') + 1] : 6000;
+  const from = argv.includes('--from') ? +argv[argv.indexOf('--from') + 1] : 2;
   const words = readFileSync(wordsFile, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
   mkdirSync(join(outDir, 'docx'), { recursive: true });
   mkdirSync(join(outDir, 'manifest'), { recursive: true });
   let docs = 0;
   for (const mode of [15, 14]) {
-    const items = itemsOf(words, mode);
+    const items = itemsOf(words, mode, from);
     for (let k = 0; k * per < items.length; k++) {
       const chunk = items.slice(k * per, (k + 1) * per);
       const name = `${lang}-${mode}-${String(k).padStart(3, '0')}`;

@@ -1,18 +1,20 @@
 // The hyphenation data of the Rust layout under Word's rules (W14, maintainer decision 2026-12-01: line counts equal to
 // Word; record core/docs/modules/uo-docx-layout.md "Hyphenation equal to Word (as built)"): Liang patterns generated
 // (patgen.mjs) from the break points Microsoft Word itself uses, measured with Word 365 (16.0, pt-BR installation with the
-// pt-BR, English and Spanish proofing tools) by write/tools/hyphen-lab (measure.mjs: each word alone at the start of a
-// line in a monospaced font, one paragraph per possible point, modes 15 and 14).
+// pt-BR, English and Spanish proofing tools; W14b: 16.0.20625 with the French, German, Italian, Dutch and Portugal's
+// Portuguese language accessory packs) by write/tools/hyphen-lab (measure.mjs: each word alone at the start of a line in a
+// monospaced font, one paragraph per possible point, modes 15 and 14).
 //
 // Inputs (versioned): word-points/<id>.txt.gz — one word per line with Word's points as hyphens ("hy-phen-a-tion"),
-// points known from 2 letters before to 2 after (Word's minimums); built by write/tools/hyphen-lab/captures.mjs from the
-// measurements, ONLY words of public word lists (the repository's Hunspell dictionaries: pt-BR VERO, en-US SCOWL, es
-// RLA-ES; for English also the public-domain Moby Hyphenator II word list).
+// points known from 2 letters before (1 in German) to 2 after (Word's minimums); built by
+// write/tools/hyphen-lab/captures.mjs from the measurements, ONLY words of public word lists (the repository's Hunspell
+// dictionaries: pt-BR VERO, en-US SCOWL, es RLA-ES; for English also the public-domain Moby Hyphenator II word list; W14b:
+// the LibreOffice dictionaries fr_FR, de_DE_frami, it_IT, nl_NL, pt_PT).
 // Outputs: crates/uo-fonts/data/hyphen/<id>-word.txt (embedded with `hyphen-data`) and crates/uo-wasm/js/hyphen/<id>-word.mjs
 // (fetched by hyphen-patterns.mjs). Every input word must come out equal to Word (the script fails otherwise); the
 // uo-fonts test `word_patterns_equal_the_word_captures` checks the same over the shipped files.
 //
-//   node core/tools/hyphen/gen_word_patterns.mjs [en-us pt es]
+//   node core/tools/hyphen/gen_word_patterns.mjs [en-us pt es fr de it nl pt-pt]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync, brotliCompressSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
@@ -23,6 +25,14 @@ const LANGS = {
   'en-us': { name: 'English', words: 'en-US SCOWL forms (shared/spell/src/dicts/en-US.ts) and the Moby Hyphenator II word list (public domain, Project Gutenberg #3204)', proof: 'MSHY7EN' },
   pt: { name: 'Portuguese (Brazil)', words: 'pt-BR VERO forms (shared/spell/src/dicts/pt-BR.ts)', proof: 'MSHY7PB' },
   es: { name: 'Spanish', words: 'es RLA-ES forms (shared/spell/src/dicts/es.ts)', proof: 'MSHY7ES' },
+  // W14b: the Office language accessory packs; the word lists are the forms of the LibreOffice dictionaries
+  // (github.com/LibreOffice/dictionaries @79195b01, credited in data/hyphen/THIRD-PARTY-NOTICES.md)
+  fr: { name: 'French', words: 'fr_FR forms (Grammalecte 7.7, MPL-2.0)', proof: 'MSHY7FR' },
+  // German: Word's hyphenator has points after ONE letter in compatibility mode 15 ("E-le-na")
+  de: { name: 'German', words: 'de_DE_frami forms (igerman98/frami, GPL-2.0 or GPL-3.0)', proof: 'MSHY7GE', left: 1 },
+  it: { name: 'Italian', words: 'it_IT forms (LibreItalia 5.1.1, GPL-3.0)', proof: 'MSHY7IT' },
+  nl: { name: 'Dutch', words: 'nl_NL forms (OpenTaal, BSD-3-Clause / CC-BY-3.0)', proof: 'MSHY7NL' },
+  'pt-pt': { name: 'Portuguese (Portugal)', words: 'pt_PT forms (Universidade do Minho, GPL-2.0 / LGPL-2.1 / MPL-1.1)', proof: 'MSHY7PT' },
 };
 
 const wrap = (list) => {
@@ -39,15 +49,18 @@ for (const id of process.argv.slice(2).length ? process.argv.slice(2) : Object.k
   const meta = LANGS[id];
   const capFile = new URL(`tools/hyphen/word-points/${id}.txt.gz`, ROOT);
   const cap = gunzipSync(readFileSync(capFile));
-  const entries = cap.toString('utf8').split('\n').filter(Boolean).map(parseHyphenated);
+  const minLeft = meta.left ?? 2;
+  // a point before the language's minimum (French "a-gnat", 1 of 120,000 words measured from 2 letters) is left out
+  const entries = cap.toString('utf8').split('\n').filter(Boolean).map(parseHyphenated)
+    .map(([w, p]) => [w, p.filter((k) => k >= minLeft)]);
   const t0 = Date.now();
-  const { patterns, report, left } = generate(entries);
+  const { patterns, report, left } = generate(entries, undefined, minLeft);
   for (const r of report) console.log(`${id}: ${r}`);
   if (left !== 0) throw new Error(`${id}: ${left} slots still differ from Word`);
   const liang = new Liang(patterns);
   for (const [w, pts] of entries) {
     const n = [...w].length;
-    const got = liang.points(w).filter((k) => k >= 2 && k <= n - 2).join(',');
+    const got = liang.points(w).filter((k) => k >= minLeft && k <= n - 2).join(',');
     if (got !== pts.join(',')) throw new Error(`${id}: ${w} ${got} ≠ Word ${pts}`);
   }
   const outId = `${id}-word`;
@@ -59,7 +72,7 @@ for (const id of process.argv.slice(2).length ? process.argv.slice(2) : Object.k
     `# The patterns reproduce Word's points of every one of those words. Input: core/tools/hyphen/word-points/${id}.txt.gz`,
     `# (sha256 of the uncompressed text ${capSha}). Licence: MIT (measured break points; the word lists are credited in the notices).`,
     '# Notices: data/hyphen/THIRD-PARTY-NOTICES.md.',
-    `id ${outId}`, 'left 2', 'right 3', '[patterns]'];
+    `id ${outId}`, `left ${minLeft}`, 'right 3', '[patterns]'];
   const text = [...header, ...wrap(patterns), '[exceptions]', ''].join('\n');
   writeFileSync(new URL(`crates/uo-fonts/data/hyphen/${outId}.txt`, ROOT), text);
   const mjs = [
@@ -67,7 +80,7 @@ for (const id of process.argv.slice(2).length ? process.argv.slice(2) : Object.k
     ` * break points Microsoft Word uses, measured on ${entries.length} words of public word lists (${meta.words}).`,
     ' * Notices: core/crates/uo-fonts/data/hyphen/THIRD-PARTY-NOTICES.md. */',
     '// @generated by core/tools/hyphen/gen_word_patterns.mjs (W14) — do not edit.',
-    `export default { id: '${outId}', left: 2, right: 3, patterns: ${JSON.stringify(patterns.join(' '))}, exceptions: '' };`,
+    `export default { id: '${outId}', left: ${minLeft}, right: 3, patterns: ${JSON.stringify(patterns.join(' '))}, exceptions: '' };`,
     '',
   ].join('\n');
   writeFileSync(new URL(`crates/uo-wasm/js/hyphen/${outId}.mjs`, ROOT), mjs);

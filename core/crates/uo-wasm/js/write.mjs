@@ -482,6 +482,22 @@ const fetchBytes = async (src) => {
 };
 
 /**
+ * Gate W7: a URL or a `Response` served as `application/wasm` compiles with `WebAssembly.compileStreaming` (the same
+ * module): compiling overlaps the download, and Chromium caches the optimized (TurboFan) code of a streamed module in its
+ * code cache, so a later visit starts with the hot functions already optimized instead of re-optimizing them during the
+ * first layouts (`WebAssembly.compile` of bytes is never cached). Other MIME types and sources go through the bytes.
+ */
+const compileSource = async (src) => {
+  const r = await src;
+  const res = typeof r === 'string' || r instanceof URL ? await fetch(r) : r;
+  if (typeof Response === 'undefined' || !(res instanceof Response)) return WebAssembly.compile(await fetchBytes(res));
+  if (!res.ok) throw new Error(`${res.url || 'wasm'}: HTTP ${res.status}`);
+  const type = (res.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (typeof WebAssembly.compileStreaming === 'function' && type === 'application/wasm') return WebAssembly.compileStreaming(res);
+  return WebAssembly.compile(new Uint8Array(await res.arrayBuffer()));
+};
+
+/**
  * Gate W3: the compiled module of each source, kept for the page, so that a viewer module released while idle
  * (`ViewerModule.releaseIfIdle`) is instantiated again without fetching and compiling it again — and so that a source that
  * can be read only once (a `Response`, a promise of one) still works for the second instance. URL strings and `URL`s are
@@ -493,7 +509,7 @@ function compiled(src) {
   const url = typeof src === 'string' ? src : src instanceof URL ? src.href : null;
   const hit = url !== null ? compiledByUrl.get(url) : compiledByObject.get(src);
   if (hit) return hit;
-  const p = fetchBytes(src).then((bytes) => WebAssembly.compile(bytes));
+  const p = compileSource(src);
   if (url !== null) compiledByUrl.set(url, p); else compiledByObject.set(src, p);
   p.catch(() => { if (url !== null) { if (compiledByUrl.get(url) === p) compiledByUrl.delete(url); } else compiledByObject.delete(src); });
   return p;

@@ -345,3 +345,53 @@ fn text_fx_parity() {
     eprintln!("g_text_fx: {}", report.summary());
     report.assert_clean();
 }
+
+/// Gate W5: the memo of the blurred masks (`FxMemo`) changes nothing. Random runs and effects (each run painted twice and
+/// with its glyphs moved by whole and fractional twips, as equal runs along a line are) at the screen's and the PDF's
+/// resolutions: `fx_layer_set_memo` with one memo for everything gives byte for byte the layers (and the errors) of
+/// `fx_layer_set`, which keeps nothing; the repeated runs come from the memo; a memo that is off keeps nothing.
+#[test]
+fn the_fx_memo_changes_nothing() {
+    let fonts = fonts();
+    let mut r = Rng::new(4242);
+    let mut memo = tx::FxMemo::new();
+    let mut off = tx::FxMemo::off();
+    let (mut layers, mut repeats_kept) = (0usize, 0usize);
+    for _ in 0..300 {
+        let mut syms = SymbolTable::new();
+        let fx = gen_fx(&mut r, &mut syms);
+        let hex: Vec<u16> = "3366CC".encode_utf16().collect();
+        let base = gen_run(&mut r, fonts.len(), 6);
+        let ppt = pick(&mut r, &[96.0 / 72.0, 2.0, 192.0 / 72.0, 200.0 / 72.0]);
+        let shift = pick(&mut r, &[0.0, 1440.0, 333.25, 7.5]);
+        let moved = Run { xs: base.xs.iter().map(|x| x + shift).collect(), cps: base.cps.clone(), gids: base.gids.clone(), ..base };
+        for (k, run) in [&moved, &moved].into_iter().enumerate() {
+            let want = tx::fx_layer_set(&run.view(&fonts), &fx, &syms, ppt, &hex, &L);
+            let before = memo.len();
+            let got = tx::fx_layer_set_memo(&run.view(&fonts), &fx, &syms, ppt, &hex, &L, &mut memo);
+            let got_off = tx::fx_layer_set_memo(&run.view(&fonts), &fx, &syms, ppt, &hex, &L, &mut off);
+            match (&want, &got, &got_off) {
+                (Ok(a), Ok(b), Ok(c)) => {
+                    assert_eq!(a.len(), b.len());
+                    assert_eq!(a.len(), c.len());
+                    for ((pa, la), ((pb, lb), (pc, lc))) in a.iter().zip(b.iter().zip(c)) {
+                        assert!(pa.to_bits() == pb.to_bits() && pa.to_bits() == pc.to_bits());
+                        assert!(la.x0.to_bits() == lb.x0.to_bits() && la.y0.to_bits() == lb.y0.to_bits());
+                        assert!((la.w, la.h) == (lb.w, lb.h) && (la.w, la.h) == (lc.w, lc.h));
+                        assert!(la.data == lb.data && la.data == lc.data, "the memo changed a layer");
+                    }
+                    layers += a.len();
+                    if k == 1 && !a.is_empty() && memo.len() == before {
+                        repeats_kept += 1;
+                    }
+                }
+                (Err(a), Err(b), Err(c)) => assert!(a == b && a == c),
+                _ => panic!("the memo changed the outcome: {want:?} / {got:?} / {got_off:?}"),
+            }
+        }
+        assert!(memo.bytes() <= tx::FxMemo::MAX_BYTES);
+    }
+    assert!(layers > 200, "{layers} layers");
+    assert!(repeats_kept > 50, "the second paint of a run used the memo {repeats_kept} times");
+    assert!(off.is_empty() && off.bytes() == 0);
+}

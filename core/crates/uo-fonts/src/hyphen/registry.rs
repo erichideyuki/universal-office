@@ -8,39 +8,126 @@ use std::sync::Arc;
 use super::liang::{HyphenationPatterns, Hyphenator};
 use uo_jsnum::text::to_lowercase;
 
-/// The ids with patterns, in the TS order, then Word's data for the three languages Word hyphenates here (`en-us-word`,
-/// `pt-word`, `es-word`: patterns learned from Microsoft Word's measured break points, W14; record "Hyphenation equal to
-/// Word (as built)" in core/docs/modules/uo-docx-layout.md), which no language tag maps to by itself: the layout takes
-/// them under Word's rules (its strict TS switch off) when the data is loaded; see [`hyphenation_pattern_id_with`].
-pub const HYPHENATION_PATTERN_IDS: [&str; 10] = ["pt", "en-us", "es", "fr", "de-1996", "it", "nl", "en-us-word", "pt-word", "es-word"];
+/// The ids with patterns, in the TS order, then Word's data (patterns learned from Microsoft Word's measured break points;
+/// record "Hyphenation equal to Word (as built)" in core/docs/modules/uo-docx-layout.md): `en-us-word`, `pt-word`,
+/// `es-word` (W14), then `fr-word`, `de-word`, `it-word`, `nl-word` and `pt-pt-word` (W14b, the Office language accessory
+/// packs), which no language tag maps to by itself: the layout takes them under Word's rules (its strict TS switch off)
+/// when the data is loaded; see [`word_hyphenation_pattern_id`].
+pub const HYPHENATION_PATTERN_IDS: [&str; 15] = [
+    "pt",
+    "en-us",
+    "es",
+    "fr",
+    "de-1996",
+    "it",
+    "nl",
+    "en-us-word",
+    "pt-word",
+    "es-word",
+    "fr-word",
+    "de-word",
+    "it-word",
+    "nl-word",
+    "pt-pt-word",
+];
 
 /// The frozen TS's ids (`HYPHENATION_PATTERN_IDS` of hyphen/index.ts): what [`pattern_ids_to_load`] knows as ids and
 /// what the parity replays compare.
 pub const TS_HYPHENATION_PATTERN_IDS: [&str; 7] = ["pt", "en-us", "es", "fr", "de-1996", "it", "nl"];
 
-/// The id of Word's data for a TS pattern id (W14): `en-us` → `en-us-word`, `pt` → `pt-word`, `es` → `es-word`; the
-/// other ids (languages Word does not hyphenate on the measured installation) are unchanged.
+/// The id of Word's data for a TS pattern id (W14, W14b): `en-us` → `en-us-word`, `pt` → `pt-word` (the neutral `pt` is
+/// Brazilian in Word), `es` → `es-word`, `fr` → `fr-word`, `de-1996` → `de-word`, `it` → `it-word`, `nl` → `nl-word`; any
+/// other id is unchanged. Portugal's `pt-pt-word` has no TS id: see [`word_hyphenation_pattern_id`].
 #[must_use]
 pub fn word_pattern_id(id: &'static str) -> &'static str {
     match id {
         "en-us" => "en-us-word",
         "pt" => "pt-word",
         "es" => "es-word",
+        "fr" => "fr-word",
+        "de-1996" => "de-word",
+        "it" => "it-word",
+        "nl" => "nl-word",
         id => id,
     }
 }
 
-/// [`hyphenation_pattern_id`] with Word's data (W14; English since the WordCraft study, fields D1): English, Portuguese
-/// and Spanish give `en-us-word`, `pt-word` and `es-word` when `word_data`.
-pub fn hyphenation_pattern_id_with(lang: Option<&str>, word_data: bool) -> Option<&'static str> {
-    let id = hyphenation_pattern_id(lang)?;
-    Some(if word_data { word_pattern_id(id) } else { id })
+/// The regions Word hyphenates in English, Spanish, French and German (W14b, measured with Word 365 16.0.20625 and its
+/// proofing tools): the tags Windows gives a locale id of their own (`LocaleNameToLCID`) — Word's languages list
+/// (`Language.ActiveHyphenationDictionary`) plus `es-CU` and `en-AE` —, each with its language's hyphenator. A tag Windows
+/// only knows as a custom locale (`en-NG`, `de-BE`, `fr-DZ`, `it-SM`, `nl-SR`, `pt-AO`, `es-GQ`…) is NOT hyphenated.
+const WORD_REGIONS_EN: [&str; 19] =
+    ["us", "gb", "au", "ca", "nz", "ie", "za", "jm", "029", "bz", "tt", "zw", "ph", "id", "hk", "in", "my", "sg", "ae"];
+const WORD_REGIONS_ES: [&str; 23] = [
+    "es",
+    "es-tradnl",
+    "mx",
+    "gt",
+    "cr",
+    "pa",
+    "do",
+    "ve",
+    "co",
+    "pe",
+    "ar",
+    "ec",
+    "cl",
+    "uy",
+    "py",
+    "bo",
+    "sv",
+    "hn",
+    "ni",
+    "pr",
+    "us",
+    "419",
+    "cu",
+];
+const WORD_REGIONS_FR: [&str; 15] = ["fr", "be", "ca", "ch", "lu", "mc", "029", "re", "cd", "sn", "cm", "ci", "ml", "ma", "ht"];
+const WORD_REGIONS_DE: [&str; 5] = ["de", "ch", "at", "lu", "li"];
+
+/// Word's data for a language tag (W14, W14b; record "Hyphenation equal to Word (as built)"): the tag (case-insensitive,
+/// `_` read as `-`) is the language alone or the language and a region Word hyphenates (`WORD_REGIONS_*`); English →
+/// `en-us-word` (one hyphenator, MSHY7EN, for every English), Spanish → `es-word` (MSHY7ES), `pt-BR` and `pt` → `pt-word`
+/// (MSHY7PB), `pt-PT` → `pt-pt-word` (MSHY7PT), French → `fr-word` (MSHY7FR), German → `de-word` (MSHY7GE, the reformed
+/// orthography), `it`/`it-IT`/`it-CH` → `it-word` (MSHY7IT), `nl`/`nl-NL`/`nl-BE` → `nl-word` (MSHY7NL). `None`: Word does
+/// not hyphenate the tag (another language, or a region Word does not know).
+#[must_use]
+pub fn word_hyphenation_pattern_id(lang: Option<&str>) -> Option<&'static str> {
+    let lang = lang.filter(|l| !l.is_empty())?;
+    let lowered = to_lowercase(lang).replace('_', "-");
+    let (base, region) = match lowered.split_once('-') {
+        Some((b, r)) => (b, Some(r)),
+        None => (lowered.as_str(), None),
+    };
+    let known = |regions: &[&str]| region.is_none_or(|r| regions.contains(&r));
+    match base {
+        "en" if known(&WORD_REGIONS_EN) => Some("en-us-word"),
+        "es" if known(&WORD_REGIONS_ES) => Some("es-word"),
+        "pt" => match region {
+            None | Some("br") => Some("pt-word"),
+            Some("pt") => Some("pt-pt-word"),
+            Some(_) => None,
+        },
+        "fr" if known(&WORD_REGIONS_FR) => Some("fr-word"),
+        "de" if known(&WORD_REGIONS_DE) => Some("de-word"),
+        "it" if known(&["it", "ch"]) => Some("it-word"),
+        "nl" if known(&["nl", "be"]) => Some("nl-word"),
+        _ => None,
+    }
 }
 
-/// [`pattern_ids_to_load`] with Word's data (W14; English since the WordCraft study, fields D1): English, Portuguese and
-/// Spanish load `en-us-word`, `pt-word` and `es-word` when `word_data` (the layout under Word's rules), the TS's
-/// `en-us`, `pt` and `es` otherwise (under the frozen TS's switch `ts_hyphenation_patterns`, bit 16 of the bindings'
-/// layout flags): the bindings pass the bit, so the product never fetches the data it does not use.
+/// [`hyphenation_pattern_id`] with Word's data (W14; English since the WordCraft study, fields D1): when `word_data`,
+/// [`word_hyphenation_pattern_id`] (W14b: Word's own tags and data for every language it hyphenates).
+pub fn hyphenation_pattern_id_with(lang: Option<&str>, word_data: bool) -> Option<&'static str> {
+    if word_data { word_hyphenation_pattern_id(lang) } else { hyphenation_pattern_id(lang) }
+}
+
+/// [`pattern_ids_to_load`] with Word's data (W14; English since the WordCraft study, fields D1; W14b): when `word_data`
+/// (the layout under Word's rules) a tag loads Word's data ([`word_hyphenation_pattern_id`]: `en-us-word`, `pt-word`,
+/// `pt-pt-word`, `es-word`, `fr-word`, `de-word`, `it-word`, `nl-word`) and a TS id its Word data ([`word_pattern_id`]);
+/// otherwise (the frozen TS's switch `ts_hyphenation_patterns`, bit 16 of the bindings' layout flags) the TS's ids: the
+/// bindings pass the bit, so the product never fetches the data it does not use.
 pub fn pattern_ids_to_load_with<'a>(
     langs: impl IntoIterator<Item = Option<&'a str>>,
     loaded: &HyphenationRegistry,
@@ -216,7 +303,18 @@ mod tests {
     fn word_data_loads_en_us_word_or_en_us() {
         let mut registry = HyphenationRegistry::new();
         assert_eq!(pattern_ids_to_load_with([Some("en-GB"), Some("pt-BR")], &registry, true), ["en-us-word", "pt-word"]);
-        assert_eq!(pattern_ids_to_load_with([Some("es-MX"), Some("fr"), Some("pt-PT")], &registry, true), ["es-word", "fr", "pt-word"]);
+        assert_eq!(
+            pattern_ids_to_load_with([Some("es-MX"), Some("fr"), Some("pt-PT")], &registry, true),
+            ["es-word", "fr-word", "pt-pt-word"]
+        );
+        assert_eq!(
+            pattern_ids_to_load_with([Some("de-1996"), Some("de-CH"), Some("it"), Some("nl-BE"), Some("pt")], &registry, true),
+            ["de-word", "it-word", "nl-word", "pt-word"]
+        );
+        assert_eq!(
+            pattern_ids_to_load_with([Some("de-BE"), Some("pt-AO"), Some("en-NG"), Some("ja")], &registry, true),
+            Vec::<&str>::new()
+        );
         assert_eq!(pattern_ids_to_load_with([Some("es-MX"), Some("pt-BR")], &registry, false), ["es", "pt"]);
         assert_eq!(pattern_ids_to_load_with([Some("en-us")], &registry, true), ["en-us-word"]);
         assert_eq!(pattern_ids_to_load_with([Some("en-US"), Some("en-GB")], &registry, false), ["en-us"]);
@@ -227,8 +325,64 @@ mod tests {
         assert_eq!(hyphenation_pattern_id_with(Some("en-AU"), true), Some("en-us-word"));
         assert_eq!(hyphenation_pattern_id_with(Some("es"), true), Some("es-word"));
         assert_eq!(hyphenation_pattern_id_with(Some("es"), false), Some("es"));
-        assert_eq!(hyphenation_pattern_id_with(Some("de-AT"), true), Some("de-1996"));
+        assert_eq!(hyphenation_pattern_id_with(Some("de-AT"), true), Some("de-word"));
+        assert_eq!(hyphenation_pattern_id_with(Some("de-AT"), false), Some("de-1996"));
         assert_eq!(word_pattern_id("pt-word"), "pt-word");
+        assert_eq!(word_pattern_id("de-1996"), "de-word");
+    }
+
+    /// W14b: the tags Word hyphenates (Windows locale ids of their own) and the hyphenator of each; a custom-locale region
+    /// is not hyphenated (measured: en-NG, en-DE, es-GQ, de-BE, de-IT, fr-DZ, it-SM, nl-SR, pt-AO, pt-MZ).
+    #[test]
+    fn word_tags_map_to_word_data() {
+        for (tag, id) in [
+            ("en", "en-us-word"),
+            ("en-US", "en-us-word"),
+            ("EN_gb", "en-us-word"),
+            ("en-029", "en-us-word"),
+            ("en-AE", "en-us-word"),
+            ("es", "es-word"),
+            ("es-ES_tradnl", "es-word"),
+            ("es-419", "es-word"),
+            ("es-CU", "es-word"),
+            ("pt", "pt-word"),
+            ("pt-BR", "pt-word"),
+            ("pt-PT", "pt-pt-word"),
+            ("pt_pt", "pt-pt-word"),
+            ("fr", "fr-word"),
+            ("fr-CA", "fr-word"),
+            ("fr-HT", "fr-word"),
+            ("de", "de-word"),
+            ("de-CH", "de-word"),
+            ("de-LI", "de-word"),
+            ("it-CH", "it-word"),
+            ("nl-BE", "nl-word"),
+        ] {
+            assert_eq!(word_hyphenation_pattern_id(Some(tag)), Some(id), "{tag}");
+        }
+        for tag in [
+            "",
+            "en-NG",
+            "en-DE",
+            "es-GQ",
+            "de-BE",
+            "de-IT",
+            "fr-DZ",
+            "it-SM",
+            "nl-SR",
+            "pt-AO",
+            "pt-MZ",
+            "ja",
+            "sv-SE",
+            "en-US-x",
+            "de-1996",
+            "constructor",
+            "-en",
+            "\u{130}t",
+        ] {
+            assert_eq!(word_hyphenation_pattern_id(Some(tag)), None, "{tag:?}");
+        }
+        assert_eq!(word_hyphenation_pattern_id(None), None);
     }
 
     #[test]

@@ -62,7 +62,10 @@ assets; the `*-advances.json` table for the PDF, PQ1), `uo_write_env_clear_fonts
 Document: `uo_write_hyphenation_patterns(doc, env, app_langs, flags)` = the viewer's `hyphenationLangs(full)`
 (`documentHyphenationLanguages(full)` filtered by the app list, prefix match) → pattern ids **not yet registered**, so
 the host fetches only those; English is `en-us-word` (Word's data) unless `flags` has `LAYOUT_TS_HYPHENATION` (bit 16:
-the frozen TS's `en-us`) — WordCraft study, fields D1 (record uo-docx-layout.md "WordCraft study — fields").
+the frozen TS's `en-us`) — WordCraft study, fields D1 (record uo-docx-layout.md "WordCraft study — fields"); since W14/W14b
+every language Word hyphenates takes its Word data the same way (`pt-word`, `pt-pt-word`, `es-word`, `fr-word`, `de-word`,
+`it-word`, `nl-word`; a tag Word does not hyphenate, such as `pt-AO`, asks for nothing) — record uo-docx-layout.md
+"Hyphenation equal to Word (as built)".
 
 Layout: `uo_layout_page_count`, `uo_layout_page_info` (w, h, section, number, hf_items), `uo_layout_encode_page(page)` (the page message with the Write section as its `app`, G8), `uo_layout_annotations` (`collectAnnotations`), `uo_layout_view` (then every
 `uo_render_*` paint export of frontier E: `encode_page`, `fx_layers`, `pattern`, `rect_gradient`, `blip_tiles`,
@@ -9001,3 +9004,137 @@ start: the mode alone (`revisions`) gave other colours than the screen. Now:
   filter (one author hidden, formatting off) and under Simple Markup; the mode alone differs (the guard). `write_native`
   10/10 (`the_revision_view_of_the_document`: refusals, clearing, a filter that changes the PDF). Chromium on the package: the
   markup-filter scenario now goes through the worker.
+
+## Gate W5 and W7: heavy effects and the layout slower than the TS (as built) (2026-12-02, Opus 5.5)
+
+Measured on this machine with nothing else heavy running (Windows 11, headless Chromium `chromium_headless_shell-1248`,
+Node 24, release / `--profile wasm` builds). Scripts, raw outputs and the progress log are outside git
+(`core/target/tmp/perf/`: `w5_chromium.mjs`, `w7_chromium.mjs`, `w7_cache.mjs`, `w7_prof.mjs`, `prof_top.mjs`, `NOTES.md`).
+
+### W5 — a page of heavy text effects
+
+**The case.** `glow_dense_600` (600 runs `ab ` of a 78.7 pt `w14:glow`, a colour each; `glow79pt_600c` in the lab) and four
+variants: `mixed_600` (every third run also a 40 pt-blur shadow, every fifth a 10 pt glow), `shadow_600` (only a 40 pt-blur
+shadow), `glow79pt_600` (one colour: the runs merge into 16 line runs) and `glow18pt_600`.
+
+**What the gate's numbers were.** The 1.5 s / 2.6 s (96 / 192 dpi) of "Effect resolution as the Word" were measured before
+"Text effects scale with the font size" (same day), which made a 12 pt run's glow 3.5 times smaller. At HEAD `8da99eee` the
+page took about 110 ms at 96 dpi, 220 ms at 192 dpi and 111 ms for the PDF in Chromium — already under the Word's 0.33 s
+screen and 1.2 s PDF.
+
+**Where the rest went.** Native stage times of the 600 glow layers at 96 dpi (62 ms): the dilation (`morph`, an exact
+distance transform) 19 ms, the blur 9 ms, the colour and the bytes 7 ms, the silhouette fill 4–7 ms, the pooling 3–6 ms. The
+600 runs have one silhouette: after the fill and the pooling every run's mask is bit-identical (measured: 600 masks, 1
+distinct, at 96 and at 192 dpi; the polygon coordinates themselves differ in the last bits for 182–585 of them, so a key on
+the polygons would miss). And on screen the painter's per-layout cache of effect layers held 256 entries
+(`PaintCaches.capFx`), fewer than the runs of the page: every repaint built every layer again.
+
+**Done (no output change).**
+- uo-render `FxMemo` (`paint/text_fx.rs`): the glow, shadow and reflection masks by their exact input — every `f32` of the
+  silhouette compared bit for bit, the effect's numbers, the pixels per point and the limits as `f64`/`u64` bits — so an
+  answer from the memo is the computation's answer; the colour is applied after. A mask over 2^20 px is not kept; the memo
+  empties itself past 16 MiB. `fx_layers_memo` / `fx_layer_set_memo`; `fx_layers_pooled` and `fx_layer_set` keep their
+  signatures (a memo that keeps nothing). The screen's `RenderView` holds one (`fx_memo`, for `fx_layer_set`), the PDF's
+  `PainterCache` one across the pages of a render. The frozen-TS export `fx_layers` stays uncached.
+- `js/paint.ts`: `capFx` 256 → 4,096 layers per layout, plus a pixel budget `capFxPx` (16·10^6 px, `FxEntry.px`,
+  `OwnerCaches.fxPx`); over either, the layout's effect layers are dropped as before. The draw calls are the same.
+
+| Native (release; the page's effect layers / its PDF) | 96 dpi before → after | 192 dpi | PDF |
+|---|---|---|---|
+| `glow79pt_600c` (= `glow_dense_600`) | 62.7 → **31.8 ms** | 69.9 → **38.4 ms** | 98.7 → **61 ms** |
+| `mixed_600` | 61.5 → 32.3 | 79.5 → 43.7 | 114 → 73 |
+| `shadow_600` | 20.2 → 13.1 | 23.8 → 16.4 | 38 → 29 |
+| `glow79pt_600` (one colour) | 17.7 → 10.1 | 24.7 → 16.1 | 29.6 → 20.9 |
+| `glow18pt_600` | 19.0 → 11.1 | 64.6 → 34.9 | 82.9 → 44.5 |
+
+| Chromium (shipped `write` module; `drawPage` of page 1, flushed) | before | after | the Word |
+|---|---|---|---|
+| 96 dpi, first paint | ~110 ms | **73–76 ms** | 0.33 s (`ScreenRefresh`) |
+| 96 dpi, repaint | 111 ms (rebuilt) | **31–32 ms** | |
+| 192 dpi, first paint | 220 ms | **170 ms** | 0.15 s at 200 % (fewer runs in view) |
+| 192 dpi, repaint | 205 ms | **119 ms** | |
+| PDF on the page (`lay.pdf`) | 111 ms | **70 ms** | 1.2 s |
+| `exportPdf()` (worker: lays out again, then the PDF) | 119 ms | **75 ms** | |
+| `mixed_600`: 96 first / repaint, 192 first / repaint, PDF | ~110 / 111, 232 / 211, 128 | 77 / 31, 169 / 110, 84 | |
+
+The page pixels (`getImageData` of the whole page at 96 and 192 dpi, FNV) and the PDF bytes are the same before and after on
+all five documents. What is left at 192 dpi is the browser's own work: about 120 ms of the repaint is Chromium drawing 600
+upscaled layers with `imageSmoothingQuality = 'high'` (it defines the pixels; not touched); the wasm layers are 39 ms and the
+600 layer canvases 12 ms (`OffscreenCanvas`, `putImageData`).
+
+### W7 — the Rust layout slower than the frozen TS
+
+**Cause: a WordCraft rule, not the browser.** In Node (`tools/bench/speed/run.mjs`, the generated `pages100` / `pages500`,
+3 rounds) the wasm layout and the NATIVE layout were equally slow against the TS (pages500: TS 1,684 ms, wasm 2,831, native
+2,925; pages100: 356 / 556 / 582) — so not the browser's tier-up. The record of 2026-11-10 had native at 0.97 × TS: a
+regression since. Laying out with each area's frozen-TS rules (`tsWc*` flags) pointed at the fields area (all `ts_*` 1.50 s,
+`tsWcFields` alone 1.54 s, every other area unchanged), and a V8 profile of a wasm build that keeps its names found it:
+`uo_text::case::to_lowercase_str` 49 % of the layout, called per CHARACTER by `fonts::symbol_role` (the WordCraft rule
+fields C1/C6, "is the requested family Symbol or Wingdings", 36 %: two lowercased Strings per character, each through UTF-16)
+and by `FaceResolverCache::get` (27 %, the cache key).
+
+**Done (no output change).**
+- uo-text `case::to_lowercase_str` / `to_uppercase_str`: an ASCII string maps with `to_ascii_lowercase/uppercase` (ASCII has
+  no special casing; the UTF-16 path gives the same — new test `the_ascii_shortcut_of_the_str_variants_is_the_utf16_path`,
+  every ASCII character alone and together).
+- uo-docx-layout `Prep::symbol_role` (`para.rs`): a one-entry memo (family, charset rule → answer); the answer depends only on
+  the family and the document's font table.
+
+| Node, layout stage (median of 3) | TS | wasm before → after | native before → after |
+|---|---|---|---|
+| `pages500` (502 pages Rust, 500 TS: Word-authority rules) | 1,684–1,842 ms | 2,831 → **1,044 ms** (0.57 × TS) | 2,925 → **966 ms** (0.52 ×) |
+| `pages100` | 349–356 ms | 556 → **212 ms** | 582 → **190 ms** |
+| `pages500` total (open + layout + PDF) | 2,633–2,866 ms | 3,464 → 1,680 ms | 3,415 → 1,452 ms |
+
+The PDF digests of both documents are unchanged (native `pages500` 15,829,956 B `6ad672de`, `pages100` 3,402,978 B
+`9fc4dc19`; wasm = native).
+
+**The browser (Chromium, the viewer on `pages500`, the fixed module).** A fresh browser per row; "calls" are the wasm
+`uo_write_layout` calls of one `loadDocx`, ms:
+
+| | Rust: cold load (calls) | Rust: next loads | TS: cold / next |
+|---|---|---|---|
+| before the fix (HEAD module) | 17.5 s (3,076 + 3,163 + 2,683 + 2,715 + 2,686) | 6.4 s (3,017 + 2,671) | 5.5 s / 1.5 s |
+| default | 7.6 s (1,404 + 1,479 + 1,040 + 1,015) | 3.0–3.2 s (1,349 + 1,105) | 5.5 s / 1.5 s |
+| `--js-flags=--no-liftoff` | 8.4 s (1,893 + 1,443 + 1,014 + 986) | 3.0 s (1,338 + 978) | 5.5 s / 1.5 s |
+| `--js-flags=--liftoff-only` | 21.0 s (2,958 + 3,110 + 2,560 + …) | 6.5 s (2,934 + 2,551) | 5.6 s / 1.5 s |
+
+- **Tier-up is not the cause**: the first call of a cold page is as long as the first call of a warm one (1.40 s against
+  1.35–1.53 s) and TurboFan-only does not help; Liftoff alone is 2.5 × slower, so the optimized code is in use from the first
+  seconds.
+- **What remains against the TS in the viewer**: every load lays the whole document out TWICE (three times on the first
+  load, when fonts come over the network) with the same options (flags 768: print view): the first pass only discovers the
+  missing font families (since W3 the module and its page environment are released when no viewer holds a document, so
+  every load starts with an empty environment) and is discarded. Pre-pushing the families of earlier documents would remove
+  that pass, but a pushed non-stand-in family can change which face a later document's stand-in resolves to (fonts.rs
+  `lookup`), so it is not output-neutral as such — left as a design question (an engine call that lists the requested
+  families without a layout, or a cheap discovery pass).
+- **`WebAssembly.compileStreaming`** (`js/write.mjs` `compileSource`): a URL or a `Response` served as `application/wasm` now
+  compiles streaming (other MIME types and byte sources as before). Chromium caches the optimized code of a streamed module:
+  with a persistent profile and the module cacheable (`pages100`, 3 visits), the bytes path loads in 1,487–1,524 ms with a
+  first layout pass of 260–272 ms on every visit; the streamed one 1,563 ms on the first visit and 1,403–1,433 ms on the
+  next (first pass 218–225 ms).
+
+### Verification
+- Rust: uo-render release (16 binaries, incl. new `g_text_fx::the_fx_memo_changes_nothing`: 300 random runs × effects, each
+  twice and moved, 4 resolutions — layers and errors byte-equal with the memo, without it and with it off), uo-pdf release
+  (all), uo-text release (all, incl. the new test), uo-docx-layout release 164 passed (layout parity, F-captures, the Word
+  oracle families; `word_hyphen` 2 failures belong to the hyphenation work in progress in the same tree, "languages 8 vs 3"),
+  uo-ffi release 102 passed (`slides_abi` native digests fail at HEAD too: this machine's `site/assets/fonts` holds
+  `calibri*.ttf` from `fonts:sync`, so the Slides PDF takes Calibri — environment). clippy native and wasm32 `-D warnings`
+  (uo-text, uo-render, uo-pdf, uo-docx-layout, all targets and features), rustfmt, `float-casts.sh`, `grep-bans.sh`.
+- Node (the `count,write,render-fixture` module): `paint_parity` (Part A 74 documents / 579 pages, 0 mismatches; Part B 200
+  generated layouts, 0 log mismatches, the `fxLayers` facets equal), `render_paint` 9, `render_boundary` 7, `paint_memory` 4,
+  `write_api` 8, `write_cancel` 7, `write_section` 2, `write_hostile` 5, `write_queries` 3, `write_pdf_task` 10,
+  `viewer_trap` 1.
+- Chromium: `viewer_switch --mode all` (the `count,write` module, before and after both changes): 0 differences (74 fixtures
+  + 12 extras, 592 pages, 1,180 pixel renders, 54.5 MB of PDF, memory flat); `editor_switch --mode all` (`session,count`,
+  stride 6, soak 50): ok, 0 undeclared differences, memory flat. `paint_pixels` reports 244,604 differing pixels in 22
+  `textFx` renders — the SAME counts with the HEAD module: the generated pages' text effects go through `fxLayerSet` (the
+  Word's font-size scale) on the D side and through the frozen painter's unscaled layers on the other since "Text effects
+  scale with the font size"; `paint_parity` strips `fxLayerSet` from the D painter's source for that reason, `paint_pixels`
+  does not (open, not touched here).
+
+Not changed: the gate's "9.0 s against 7.1 s" (G30) was the SUM of the wasm layout over the 74-fixture corpus in
+`viewer_switch --mode speed` (S1), not the 500-page document; the per-character rule above weighs on every document with
+text, so that sum falls too (not re-measured).

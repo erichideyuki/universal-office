@@ -36,7 +36,13 @@ fn the_seven_files_have_the_ts_minimums_and_counts() {
         // W14: Liang patterns generated from Word's measured points (core/tools/hyphen/gen_word_patterns.mjs)
         ("en-us-word", 2, 3, 50_421, 0),
         ("pt-word", 2, 3, 11_655, 0),
-        ("es-word", 2, 3, 4_570, 0),
+        ("es-word", 2, 3, 2_962, 0),
+        // W14b: the same for the Office language accessory packs (German: points after one letter, left 1)
+        ("fr-word", 2, 3, 2_972, 0),
+        ("de-word", 1, 3, 25_853, 0),
+        ("it-word", 2, 3, 736, 0),
+        ("nl-word", 2, 3, 12_750, 0),
+        ("pt-pt-word", 2, 3, 2_932, 0),
     ];
     for (id, left, right, patterns, exceptions) in expected {
         let text = file(id);
@@ -47,7 +53,7 @@ fn the_seven_files_have_the_ts_minimums_and_counts() {
         assert!(text.starts_with('#'), "the notice of the source heads the file");
         assert!(!text.contains('\r'));
     }
-    assert_eq!(HYPHENATION_PATTERN_IDS.len(), 10);
+    assert_eq!(HYPHENATION_PATTERN_IDS.len(), 15);
     assert!(Path::new(env!("CARGO_MANIFEST_DIR")).join("data/hyphen/THIRD-PARTY-NOTICES.md").exists());
 }
 
@@ -91,6 +97,25 @@ fn word_data_hyphenates_as_word() {
     let h = hyphenator("es-word");
     assert_eq!(h.hyphenate("responsabilidad", 2, 2), [3, 6, 8, 10, 12], "res-pon-sa-bi-li-dad");
     assert_eq!(h.hyphenate("computadora", 2, 2), [5, 9], "compu-tado-ra (Word's own split)");
+    // W14b: the Office language accessory packs
+    let h = hyphenator("de-word");
+    assert_eq!(h.left(), 1, "Word's German points after one letter");
+    assert_eq!(h.hyphenate("zucker", 1, 2), [2], "zu-cker (reformed orthography, no k-k)");
+    assert_eq!(h.hyphenate("schifffahrt", 1, 2), [6], "schiff-fahrt");
+    assert_eq!(h.hyphenate("elena", 1, 2), [1, 3], "e-le-na");
+    assert_eq!(h.hyphenate("kiste", 1, 2), [3], "kis-te");
+    let h = hyphenator("fr-word");
+    assert_eq!(h.hyphenate("transatlantique", 2, 2), [4, 6, 10], "tran-sa-tlan-tique (Word's own split)");
+    assert_eq!(h.hyphenate("substance", 2, 2), [4], "subs-tance");
+    let h = hyphenator("it-word");
+    assert_eq!(h.hyphenate("transatlantico", 2, 2), [4, 7, 12], "tran-sat-lanti-co (Word's own split)");
+    assert_eq!(h.hyphenate("psicologia", 2, 2), [3, 5, 7], "psi-co-lo-gia");
+    let h = hyphenator("nl-word");
+    assert_eq!(h.hyphenate("beëindigen", 2, 2), [2, 5, 7], "be-ëin-di-gen (Word draws be-|eindigen)");
+    assert_eq!(h.hyphenate("fietsenstalling", 2, 2), [4, 7, 11], "fiet-sen-stal-ling");
+    let h = hyphenator("pt-pt-word");
+    assert_eq!(h.hyphenate("abjeto", 2, 2), [2], "ab-jeto (Brazil: ab-je-to)");
+    assert_eq!(hyphenator("pt-word").hyphenate("abjeto", 2, 2), [2, 4]);
 }
 
 #[test]
@@ -189,7 +214,17 @@ fn embedded_patterns_serve_exactly_the_files() {
 #[test]
 fn word_patterns_equal_the_word_captures() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/hyphen/word-points");
-    for (id, words) in [("en-us", 204_497usize), ("pt", 410_423), ("es", 178_120)] {
+    // W14b: German captures hold the points after one letter (Word's mode 15), the others start at 2
+    for (id, words, left) in [
+        ("en-us", 204_497usize, 2u32),
+        ("pt", 410_423, 2),
+        ("es", 178_120, 2),
+        ("fr", 224_991, 2),
+        ("de", 300_000, 1),
+        ("it", 230_586, 2),
+        ("nl", 179_976, 2),
+        ("pt-pt", 180_000, 2),
+    ] {
         let gz = std::fs::read(dir.join(format!("{id}.txt.gz"))).unwrap();
         // gzip: a 10-byte header without optional fields (Node's gzipSync), raw DEFLATE, 8-byte trailer
         assert_eq!((gz[0], gz[1], gz[2], gz[3]), (0x1f, 0x8b, 8, 0), "{id}: plain gzip header");
@@ -203,13 +238,14 @@ fn word_patterns_equal_the_word_captures() {
             let mut want = Vec::new();
             let mut k = 0u32;
             for c in line.chars() {
-                if c == '-' {
+                // a point before the language's minimum (French "a-gnat") is not in the data (gen_word_patterns.mjs)
+                if c == '-' && k >= left {
                     want.push(k);
                 } else {
                     k += 1;
                 }
             }
-            let got = h.hyphenate(&word, 2, 2);
+            let got = h.hyphenate(&word, left, 2);
             if got != want {
                 bad.push(format!("{line}: ours {got:?}"));
             }

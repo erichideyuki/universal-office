@@ -1715,3 +1715,12 @@ face, and that `same_font`/`rel` have a previous `CellText`. Slides producers ne
 `uo-pptx` got a skip arm. `sym::intern_str` encodes strings of ≤ 64 units on the stack (no allocation per interned font string).
 Effect (giant-1m, 1080p, native): message 198,561 B → 45,167 B median, allocations per warm frame 149,205 B → 12,374 B, emission
 1.148 ms → 0.842 ms (`uo-xlsx.md` "C4b — as built").
+
+## Text-effect mask memo (gate W5, 2026-12-02)
+
+`paint::text_fx::FxMemo`: the glow, shadow and reflection masks of a run's effect layers kept by their exact input (every
+`f32` of the silhouette, the effect's numbers, the pixels per point and the limits, compared bit for bit), so equal runs blur
+once; the colour is applied after. Bounded (2^20 px per mask, 16 MiB, emptied when full). `fx_layers_memo` /
+`fx_layer_set_memo`; `RenderView` keeps one for `fx_layer_set`, uo-pdf's `PainterCache` one per render; the old entry points
+keep nothing. Same layers byte for byte (`tests/g_text_fx.rs` `the_fx_memo_changes_nothing`). Numbers and the screen cache
+cap (`js/paint.ts` `capFx`/`capFxPx`): uo-bindings.md "Gate W5 and W7".

@@ -138,6 +138,9 @@ impl GlyphFlags {
     /// line of them without spaces spreads its slack over the character gaps (`m-kinsoku-hang-*`; not with Latin
     /// document defaults, `l-kinsoku-sw-latdef`)
     pub const EA_JUSTIFY: u16 = 128;
+    /// W14b: an automatic point (with HYPH) after the FIRST letter of its word — Word's German hyphenator in mode 15
+    /// (`hyphenate::session_mins`); it passes the 2-letter minimum of [`crate::hyphenate::hyphen_candidates_min`]
+    pub const HYPH_ONE: u16 = 256;
 
     #[must_use]
     pub fn has(self, f: u16) -> bool {
@@ -814,9 +817,25 @@ struct Prep<'p, 'c, 'a> {
     glyphs: Vec<Glyph>,
     math: Vec<MathBox>,
     cap: word::TextCap,
+    /// gate W7: the last `fonts::symbol_role` asked (requested family, charset rule, answer). The answer depends only on
+    /// the family and the document's font table, and a paragraph asks it per character with the same family
+    sym_role: Option<(Box<str>, bool, Option<&'static str>)>,
 }
 
 impl<'c, 'a> Prep<'_, 'c, 'a> {
+    /// `fonts::symbol_role` through the one-entry memo `sym_role`.
+    fn symbol_role(&mut self, requested: &str, charset_rule: bool) -> Option<&'static str> {
+        if let Some((r, c, role)) = &self.sym_role
+            && **r == *requested
+            && *c == charset_rule
+        {
+            return *role;
+        }
+        let role = crate::fonts::symbol_role(&self.fmt.font_table, requested, charset_rule);
+        self.sym_role = Some((requested.into(), charset_rule, role));
+        role
+    }
+
     fn style(&self, s: StyleIx) -> LResult<&RunStyle> {
         self.styles.get(s.0 as usize).ok_or(LayoutError::Internal("para: style"))
     }
@@ -906,7 +925,7 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
 
     /// WordCraft study (fields, C1): `m` with Symbol's or Wingdings' vertical metrics when the run asks for one of them
     /// (`w:sym` font, else the ascii/hAnsi slot) and a stand-in face draws it (`ts_symbol_font_metrics` keeps `m`).
-    fn symbol_metrics(&self, m: FaceMetrics, face: FaceId, rpr: &RPr, sym_font: Option<&str>) -> FaceMetrics {
+    fn symbol_metrics(&mut self, m: FaceMetrics, face: FaceId, rpr: &RPr, sym_font: Option<&str>) -> FaceMetrics {
         if self.cx.opts.ts_symbol_font_metrics {
             return m;
         }
@@ -920,7 +939,7 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         let Some(req) = req else { return m };
         let is_symbol = self.font(face).is_ok_and(crate::fonts::is_symbol_font);
         // (C6: a missing charset-02 font stands for Symbol or Wingdings)
-        let role = crate::fonts::symbol_role(&self.fmt.font_table, req, !self.cx.opts.ts_symbol_charset_fallback);
+        let role = self.symbol_role(req, !self.cx.opts.ts_symbol_charset_fallback);
         match role.and_then(|r| crate::fonts::symbol_stand_in_metrics(r, is_symbol)) {
             Some((a, d)) => FaceMetrics { ascent: a, descent: d, bare_ascent: a, ..m },
             None => m,
@@ -943,7 +962,7 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             word::font_of_slot(rf, FontSlot::Ascii, theme).or_else(|| word::font_of_slot(rf, FontSlot::HAnsi, theme))
         };
         let Some(req) = req else { return Ok(None) };
-        if crate::fonts::symbol_role(&self.fmt.font_table, req, true) != Some("Symbol") {
+        if self.symbol_role(req, true) != Some("Symbol") {
             return Ok(None);
         }
         let face = self.cx.face(Some(req), bold, italic)?;
@@ -2055,6 +2074,7 @@ pub fn para_visibility(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPara
         styles: Vec::new(),
         glyphs: Vec::new(),
         math: Vec::new(),
+        sym_role: None,
     };
     let hidden = |r: &RPr| r.vanish == Some(true) || r.spec_vanish == Some(true);
     let empty = RPr::default();
@@ -2109,8 +2129,18 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     if para_fill.as_deref().is_some_and(|f| !f.is_empty()) && is_dark(para_fill.as_deref()) && !env0.dark_background {
         env.dark_background = true;
     }
-    let mut p =
-        Prep { cap: word::text_cap(&cx.opts.limits), cx, flow, ldoc, fmt, env, styles: Vec::new(), glyphs: Vec::new(), math: Vec::new() };
+    let mut p = Prep {
+        cap: word::text_cap(&cx.opts.limits),
+        cx,
+        flow,
+        ldoc,
+        fmt,
+        env,
+        styles: Vec::new(),
+        glyphs: Vec::new(),
+        math: Vec::new(),
+        sym_role: None,
+    };
     let yen = settings.compat.get("doNotLeaveBackslashAlone") == Some(&true) && p.doc_east_asia_cjk()?;
     let empty = RPr::default();
     let mark_rpr = Arc::new(p.run_rpr(&style_rpr, ppr.r_pr.as_deref().unwrap_or(&empty)));
@@ -3016,6 +3046,7 @@ pub fn is_cjk_font(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, name: Option<&s
         styles: Vec::new(),
         glyphs: Vec::new(),
         math: Vec::new(),
+        sym_role: None,
     };
     p.is_cjk_font(name)
 }
