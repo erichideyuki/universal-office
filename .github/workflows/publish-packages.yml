@@ -22,7 +22,10 @@ name: Release
 #               tag v<version> on this commit.
 #   4. go-live  waits (up to ~6 h) until every npm package is approved and every
 #               NuGet package is listed, then makes the desktop release public.
-#   5. site     only then deploys universaloffice.org from this same commit.
+#   5. site     only then deploys universaloffice.org from this same commit (built
+#               early, in parallel with the packages; only the deployment waits).
+# The engine modules (WebAssembly) are built once (job engine) and shared with the
+# npm, desktop and site jobs.
 #
 # Versions already on a registry are skipped, so a failed run can be re-run
 # ("Re-run failed jobs" keeps the same commit; if go-live timed out waiting for
@@ -109,40 +112,15 @@ jobs:
           grep -q "^## $VERSION " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no '## $VERSION' section"; bad=1; }
           exit $bad
 
-  npm:
-    name: npm
+  # the engine modules (WebAssembly), built ONCE for the whole release: the npm packages ship all twelve, the
+  # desktop app's editor pages and the site's live examples load a subset of them (release-desktop.yml and
+  # pages.yml download this artifact instead of building their own)
+  engine:
+    name: Engine modules (WebAssembly)
     needs: check
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write   # Trusted Publishing and --provenance
     steps:
       - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
-
-      # Trusted Publishing needs npm 11.5.1 or later
-      - name: Update npm
-        run: npm install -g npm@latest
-
-      # the packages bundle the converter (converter/) and the shared packages
-      # from source: install each one, as install:all does (no desktop, no fonts:sync)
-      - name: Install
-        shell: bash
-        run: |
-          npm run install:converter
-          npm run install:fonts
-          npm run install:ui
-          npm run install:spell
-          npm install --prefix write
-          npm install --prefix sheet
-          npm install --prefix slides
-
-      - name: Build
-        run: npm run build
 
       # the engine modules of every product (docs/publishing.md step 2), one uo-wasm build per module,
       # never a test build (no `count`: build-pkg refuses one, S11). File name = the one build-pkg looks for in
@@ -183,6 +161,53 @@ jobs:
           # converter (rust-only plan Step 4): uo-docx-export.wasm, with uo-sheet-export.wasm and uo-slides-export.wasm above
           build uo-docx-export.wasm    docx-export
           ls -l target/pkg-wasm
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: engine-modules
+          path: core/target/pkg-wasm/*.wasm
+          if-no-files-found: error
+
+  npm:
+    name: npm
+    needs: [check, engine]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # Trusted Publishing and --provenance
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing needs npm 11.5.1 or later
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      # the packages bundle the converter (converter/) and the shared packages
+      # from source: install each one, as install:all does (no desktop, no fonts:sync)
+      - name: Install
+        shell: bash
+        run: |
+          npm run install:converter
+          npm run install:fonts
+          npm run install:ui
+          npm run install:spell
+          npm install --prefix write
+          npm install --prefix sheet
+          npm install --prefix slides
+
+      - name: Build
+        run: npm run build
+
+      # the engine modules: built once by the engine job (above)
+      - uses: actions/download-artifact@v7
+        with:
+          name: engine-modules
+          path: core/target/pkg-wasm
 
       # after the engine modules: the converter's tests run its three export modules from core/target/pkg-wasm
       - name: Test
@@ -418,7 +443,7 @@ jobs:
   # the installers of Windows, macOS and Linux; with dry_run off, a DRAFT release with the tag v<version> on this commit
   desktop:
     name: Desktop
-    needs: check
+    needs: [check, engine]
     permissions:
       contents: write
     uses: ./.github/workflows/release-desktop.yml
@@ -487,11 +512,11 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false
 
-  # the site of this same commit: deployed after go-live, only built in a dry run
+  # the site of this same commit, BUILT as soon as the engine modules exist (in parallel with the packages; it is
+  # only a few seconds of tools/site/build-dist.mjs) and kept as the Pages artifact of this run
   site:
     name: Site
-    needs: [npm, nuget, desktop, go-live]
-    if: ${{ !cancelled() && needs.npm.result == 'success' && needs.nuget.result == 'success' && needs.desktop.result == 'success' && (inputs.dry_run || needs.go-live.result == 'success') }}
+    needs: engine
     permissions:
       contents: read
       pages: write
@@ -500,4 +525,22 @@ jobs:
     with:
       ref: ${{ github.sha }}
       version: ${{ inputs.version }}
-      deploy: ${{ !inputs.dry_run }}
+
+  # ...and DEPLOYED last, once go-live made everything else public (never in a dry run)
+  site-deploy:
+    name: Site deploy
+    needs: [go-live, site]
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

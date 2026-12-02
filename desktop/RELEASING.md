@@ -98,8 +98,8 @@ creates it on the commit it releases, as a draft, and makes the release public
 only once the npm packages are approved and the NuGet packages listed; the site
 is deployed after it, with its download links on this release. The version in
 `desktop/package.json` must be the one released (the workflow fails otherwise).
-An `engine` job first builds the Rust engine modules (WebAssembly: the same
-on every OS, so built once) and hands them to the OS jobs. For each OS the
+The Release workflow's `engine` job builds the Rust engine modules once (WebAssembly: the same
+on every OS, and the same files the npm packages and the site use) and hands them to the OS jobs. For each OS the
 workflow installs the shared packages, the three product workspaces and
 `desktop/`, rebuilds the three editor pages with those modules next to their
 chunks (`npm --prefix desktop run build:demos`, `UO_REQUIRE_ENGINE_WASM=1`: a
