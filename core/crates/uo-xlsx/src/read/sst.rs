@@ -311,6 +311,8 @@ impl SstIndex {
     /// throws at `parseXml`.
     pub fn build(pkg: &Package, max_entries: u32) -> Result<Option<SstIndex>, ReadError> {
         let Some(bytes) = pkg.find("xl/sharedStrings.xml").map_err(xml_err)? else { return Ok(None) };
+        // the entries are decoded from these bytes (U+FFFD for invalid UTF-8): noted once here (gate SEC2 round 2)
+        pkg.check_text("xl/sharedStrings.xml", bytes);
         let bom = if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) { 3u64 } else { 0 };
         let mut idx = SstIndex { part: "xl/sharedStrings.xml".to_owned(), ..SstIndex::default() };
         let mut depth = 0u32;

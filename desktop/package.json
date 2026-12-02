@@ -48,6 +48,7 @@
       "preload.cjs",
       "editors.cjs",
       "i18n.cjs",
+      "links.cjs",
       "package.json"
     ],
     "extraResources": [

@@ -104,6 +104,7 @@ on top of it does not open.
 
 | Event | `detail` | When |
 |---|---|---|
+| `us-text-recovered` | `{ parts }` | Just before `us-loaded`: the presentation had damaged text (an XML part that is not valid UTF-8), read with U+FFFD for the bytes that could not be decoded (Word refuses such a file); `viewer.recovered` / `viewer.recoveredParts` say the same. |
 | `us-loaded` | `{ count }` | A presentation finished loading (`count` = visible slides). |
 | `us-error` | `{ src, error }` | `src` could not be fetched or read. |
 | `us-slide` | `{ index }` (`{ index, step, steps }` while presenting) | The slide changed. |

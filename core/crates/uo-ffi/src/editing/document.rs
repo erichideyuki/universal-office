@@ -56,6 +56,18 @@ pub unsafe extern "C" fn uo_docx_clone(d: *mut UoDocx, out: *mut *mut UoDocx) ->
     }
 }
 
+/// The XML parts whose invalid UTF-8 was replaced by U+FFFD at open (`DocxDocument.ReplacedTextParts`): their names
+/// separated by `\n`, empty unless the document was opened with `REPLACE_INVALID_UTF8` and had such parts.
+///
+/// # Safety
+/// The module contract: each `(ptr, len)` is null or readable for `len` bytes during the call, each handle is null
+/// or live and used by one thread at a time, each output slot is null or writable.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_docx_replaced_text_parts(d: *mut UoDocx, out: *mut *mut UoBuf) -> i32 {
+    // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
+    unsafe { with_doc(d, |u| out_buf(out, u.doc.replaced_text_parts().join("\n").into_bytes())) }
+}
+
 /// Bytes the document holds natively (for the host's GC pressure): the DOM plus the input kept.
 ///
 /// # Safety

@@ -186,8 +186,11 @@ UniversalSlidesElement.register(share); // every instance; or deck.use(share)</c
   closeWindow: () =&gt; bridge.close(),
   setTitleTheme: (dark) =&gt; bridge.setTitleTheme(dark),
   setTitle: (title) =&gt; { document.title = title; },
+  openLink: (url) =&gt; bridge.openLink(url),  // a hyperlink to file:, a path or a registered protocol (slide show)
   windowControlsOverlay: true, // frameless window: the title row reserves the OS controls and drags the window
 };</code></pre>
+
+<p><code>openLink(url)</code> receives the hyperlinks clicked in the slide show that the component does not open by itself (a scheme other than <code>http</code>, <code>https</code>, <code>mailto</code>; a file path). Without it they do not open. The desktop app shows Word's hyperlink security notice first. When a presentation had damaged text, <code>us-text-recovered</code> (from the viewer) also shows the recovery notice in the notice band, unless the host has its own notice there.</p>
 
 <h2 id="api">API</h2>
 

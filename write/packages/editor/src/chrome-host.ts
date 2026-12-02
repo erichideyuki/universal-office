@@ -50,6 +50,10 @@ export interface UniversalWriteHost {
   userName?(): string | Promise<string>;
   /** Título do documento mudou. */
   setTitle?(title: string): void;
+  /** Ctrl+clique num hiperlink que o editor não abre sozinho (esquema que não é http/https/mailto,
+   *  caminho de arquivo, endereço relativo): o host decide — o app desktop mostra o aviso de
+   *  segurança de hiperlink do Word antes de abrir. Sem ele, o link não abre. */
+  openLink?(url: string): unknown;
   /** Galeria de Caixas de Texto do usuário (Salvar Seleção na Galeria de Caixas de
    *  Texto): o JSON dos itens, guardado pelo host (como os blocos de construção do
    *  usuário no Word). Sem ele: localStorage da origem. */

@@ -19,7 +19,8 @@ internal static unsafe partial class NativeMethods
     [StructLayout(LayoutKind.Sequential)]
     internal struct UoDocxLimits
     {
-        public uint Size, Reserved;
+        /// <summary><c>Flags</c>: <see cref="DocxReplaceInvalidUtf8"/>.</summary>
+        public uint Size, Flags;
         public ulong MaxPartBytes, MaxTotalBytes;
         public uint MaxXmlDepth, MaxFieldsPerStory, MaxFieldNesting, Reserved2;
     }
@@ -121,6 +122,12 @@ internal static unsafe partial class NativeMethods
 
     [LibraryImport(Library, EntryPoint = "uo_docx_main_part_path")]
     internal static partial int DocxMainPartPath(DocxHandle d, out BufferHandle path);
+
+    /// <summary><c>docx_open_flag::REPLACE_INVALID_UTF8</c> of <c>UoDocxLimits.flags</c>.</summary>
+    internal const uint DocxReplaceInvalidUtf8 = 1;
+
+    [LibraryImport(Library, EntryPoint = "uo_docx_replaced_text_parts")]
+    internal static partial int DocxReplacedTextParts(DocxHandle d, out BufferHandle names);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_part_names")]
     internal static partial int DocxPartNames(DocxHandle d, out BufferHandle names);

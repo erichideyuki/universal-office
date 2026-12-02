@@ -34,6 +34,11 @@ byte[] pptx = deck.Save();
 A server keeps one `SlidesPdfConverter` (thread-safe; `SlidesPdfConverterOptions.FontDirectories` for extra fonts)
 and passes its request's `CancellationToken`.
 
+A deck whose XML is not valid UTF-8 is refused by `PptxDeck.Open` (`InvalidDataException`), as Word, System.Xml and the
+Open XML SDK refuse such a file; `PptxDeck.Open(bytes, new PptxOpenOptions { ReplaceInvalidUtf8 = true })` opens it with
+U+FFFD for the bytes that could not be read (`PptxDeck.ReplacedTextParts` names the parts), and `PptxDeck.TryOpen(bytes,
+out var deck)` answers `false` instead of throwing for an unreadable file.
+
 ## Upgrading from 0.9
 
 0.10 replaced the C#-only port with this facade over the Rust core: `PptxPdf.ToPdf` no longer needs fonts in the

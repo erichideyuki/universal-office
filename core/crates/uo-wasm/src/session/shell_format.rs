@@ -379,6 +379,17 @@ fn answer(s: &Session, what: u32, args: &[Vec<u16>]) -> Option<String> {
             push_string(&mut out, s.loaded_format());
             out.push_str(if s.odt_style_list() { ",\"odtStyles\":true}" } else { ",\"odtStyles\":false}" });
         }
+        // the parts whose damaged text (invalid UTF-8) was replaced by U+FFFD while read (gate SEC2 round 2): `{ parts }`
+        19 => {
+            out.push_str("{\"parts\":[");
+            for (i, p) in s.replaced_text_parts().iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                push_string(&mut out, p);
+            }
+            out.push_str("]}");
+        }
         _ => return None,
     }
     Some(out)
@@ -387,8 +398,8 @@ fn answer(s: &Session, what: u32, args: &[Vec<u16>]) -> Option<String> {
 /// A JSON answer for the shell over session `h` (UTF-8): `what` 1 `getParagraphFlow()`, 2 `getParagraphLayout()`,
 /// 3 `getParagraphBorders()`, 4 `getDefaultTabStop()`, 5 `documentThemeColors()`, 6 `hasExternalFields()`, 7
 /// `getLinks()`, 8 `getCustomInlines(type?)`, 9 `styleKeyOf(id)`, 10 the id of `ensureBuiltinStyle(name)`, 11 the
-/// drawing grid of a page, 12 a section's `sectPr` (13–17: see `answer`), 18 the loaded format (fix round 2). Status 1 for an
-/// unknown `what` or missing arguments.
+/// drawing grid of a page, 12 a section's `sectPr` (13–17: see `answer`), 18 the loaded format (fix round 2), 19 the parts
+/// whose damaged text was recovered (`{ parts }`, gate SEC2 round 2). Status 1 for an unknown `what` or missing arguments.
 ///
 /// # Safety
 /// `h` null or live; `(ptr, len)` a buffer of `uo_alloc_bytes` (or `0, 0`).

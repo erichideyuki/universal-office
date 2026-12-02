@@ -158,7 +158,8 @@ viewer on the page. The standalone `@universal-office/document-viewer` package c
 its own module and memory.
 
 **CSP.** The module needs `'wasm-unsafe-eval'` in a strict Content Security Policy; Safari 15 only knows
-`'unsafe-eval'` (see [Content Security Policy](../viewer/README.md#content-security-policy) of the viewer).
+`'unsafe-eval'` (see [Content Security Policy](../viewer/README.md#content-security-policy) of the viewer). The PDF is
+written by a same-origin module worker, `chunks/uo-pdf-worker.js` (`worker-src 'self'`; see [PDF](#pdf-cancel-and-progress)).
 
 The editing surface was checked against the 0.9 JavaScript editor (the frozen reference) over the fixture documents
 with scripted real input and by a harness per family; every remaining difference is declared in the repository's
@@ -298,9 +299,16 @@ editor.host = {
   setTitleTheme: (dark) => bridge.setTitleTheme(dark),
   setTitle: (title) => { document.title = title; },
   userName: () => bridge.userName(),        // author of tracked changes and comments
+  openLink: (url) => bridge.openLink(url),  // Ctrl+click on file:, a path or a registered protocol
   windowControlsOverlay: true, // frameless window: reserve the OS window buttons
 };
 ```
+
+`openLink(url)` receives the hyperlinks the editor does not open by itself: any
+scheme other than `http`, `https` and `mailto` (those open in a new tab), a
+file path, a relative address. Without it they do not open. The desktop app
+shows Word's hyperlink security notice first and refuses `javascript:`-like
+schemes.
 
 `openDocument(editor, bytes, name, { motw })` (exported) opens a document the
 way File › Open does: title, recent files and Word's Protected View rule.
@@ -492,6 +500,33 @@ refused, the engine runs on the page's thread (still WebAssembly); if
 WebAssembly is refused, there is no spell checking, as above. The rest of the
 editor needs neither.
 
+## PDF: cancel and progress
+
+`exportPdf`, `downloadPdf`, `print` and `save('pdf')` take `{ signal, monitor }` (`PdfExportOptions`), the pattern of the web
+platform (the `AbortSignal` of `fetch`, the `monitor` of the built-in AI APIs):
+
+- `signal` — an `AbortSignal`. Already aborted: the promise rejects at once with `signal.reason`. Aborted later: the work stops
+  and the promise rejects with `signal.reason` (an `AbortError` by default; `AbortSignal.timeout(ms)` gives a `TimeoutError`;
+  `controller.abort(x)` gives `x`).
+- `monitor(m)` — called once, synchronously, with an `EventTarget` that dispatches `progress` events (`ProgressEvent`:
+  `loaded` = pages done, `total` = pages, `lengthComputable` true; `loaded` 0 first, then after each page).
+
+```js
+const ac = new AbortController();
+const pdf = await editor.exportPdf({
+  signal: AbortSignal.any([ac.signal, AbortSignal.timeout(60_000)]),
+  monitor: (m) => m.addEventListener('progress', (e) => console.log(`${e.loaded}/${e.total}`)),
+});
+```
+
+The PDF is written in a Web Worker, `chunks/uo-pdf-worker.js` (loaded by URL next to the engine's code; it reuses the page's
+compiled module and fonts), so the editor stays responsive and an abort ends the worker at once. Where no worker can start
+(no `Worker`, a Content Security Policy that refuses it, the file not served, the wasm2js engine) the PDF is written on the
+main thread page by page, giving the browser a turn every few milliseconds; there the abort is seen between two pages. The
+bytes are the same. From the bars, File › Download as PDF and Print show a progress dialog with **Cancel** when they take
+longer than half a second. The PDF has the screen's tracked changes: the Display for Review mode, the Show Markup filters (types,
+people) and the colour of each author, which follow the editing session's author order.
+
 ## Track changes
 
 With **Track Changes** on (Review › Track Changes, Ctrl+Shift+E), typing,
@@ -525,8 +560,10 @@ and moves created by editing (cut and paste becomes a deletion plus an insertion
 |---|---|
 | `load(bytes, format = 'auto', { protected })` | Opens .docx, .doc (converted) or .odt; `'auto'` detects the format. The bytes come from the host, so the document opens **editable**; `protected: true` opens it in Protected View (the `src` attribute and File › Open keep deciding by Mark-of-the-Web / Trusted Documents). |
 | `newDocument()` | Empty A4 document with Word's blank-document styles, theme and settings (Normal, headings, quotes… and the built-in styles applied on first use). |
-| `save(format = 'auto', { images, title })` | `'docx'` · `'odt'` · `'pdf'` · `'xps'` → `Uint8Array`; `'html'` · `'markdown'` → `string`. `'auto'` = the format that was loaded. |
-| `print()` | Browser print dialog with the pages (call from a user gesture). |
+| `save(format = 'auto', { images, title })` | `'docx'` · `'odt'` · `'pdf'` · `'xps'` → `Uint8Array`; `'html'` · `'markdown'` → `string`. `'auto'` = the format that was loaded. `'pdf'` also takes `signal` and `monitor` (as `exportPdf`). |
+| `exportPdf(o?)` → `Promise<Uint8Array>` | The PDF of the document as it is now (with the edits: saved, laid out and painted; without edits, the original bytes), written in a Web Worker. `o` = `{ signal, monitor }`: see [PDF: cancel and progress](#pdf-cancel-and-progress). |
+| `downloadPdf(o?)` | Downloads `exportPdf(o)` as `<title>.pdf`; `uw-download-pdf` (cancelable, `detail: { pdf, filename }`) lets the host take the file instead. |
+| `print(o?)` | Browser print dialog with the pages (call from a user gesture); the host's `print` hook in the desktop app. The pages are painted one by one: `o` as `exportPdf` (the progress counts the pages; an abort closes the print window). |
 | `isProtected()` · `enableEditing()` | Protected View. `uw-protected` reports changes. |
 
 ### State and content
@@ -1104,8 +1141,10 @@ styles). Alt+Shift+O (Option+Shift+O on a Mac) marks an entry.
 | `uw-engine-error` | `{ reason, error }` | The engine could not start: `reason` `'no-webassembly'` or `'load'` (see [The engine](#the-engine-webassembly)). |
 | `uw-change` | — | The document changed (fired after the engine applied the edit). |
 | `uw-protected` | `{ active, hasFields }` | Protected View turned on or off. |
+| `uw-text-recovered` | `{ parts }` | The document opened had damaged text (an XML part that is not valid UTF-8), read with U+FFFD for the bytes that could not be decoded; Word refuses such a file. The notice band shows "This file had damaged text, which was recovered…" unless the host has its own notice there; `editor.recovered` / `editor.recoveredParts` say the same. |
 | `uw-blocked` | `{ reason: 'protected' }` | Header/footer editing was refused because the document is protected. |
 | `uw-zoom` | `{ zoom }` | Zoom changed. |
+| `uw-download-pdf` | `{ pdf, filename }` | `downloadPdf()` made the PDF; cancelable (`preventDefault()`: the host saves it, the browser does not download). |
 | `uw-styles-change` | — | The style sheet changed (create, modify, rename, delete, undo). |
 | `uw-hfmode` | `{ active, kind }` | Entered or left header/footer editing. |
 | `uw-cellmode` | `{ active }` | The caret entered or left a table cell. |

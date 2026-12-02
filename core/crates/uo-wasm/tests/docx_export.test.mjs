@@ -202,6 +202,14 @@ test('M4: handles and exports leave nothing', async () => {
     for (const f of fonts) doc.addFont(f.bytes, f);
     doc.export('md'); doc.export('html'); doc.export('html', { images: 'omit', fullDocument: false }); doc.export('pdf');
     try { doc.export('bad'); } catch { /* refused */ }
+    // gate W5: the PDF page by page, finished, dropped half-way, and left in progress when the handle is freed
+    const whole = doc.pdfSteps({ now: 0, tzOffsetMin: 0 });
+    while (whole.done < whole.pages) whole.step();
+    whole.finish();
+    const dropped = doc.pdfSteps();
+    dropped.step();
+    dropped.free();
+    doc.pdfSteps().step();
     doc.free();
   };
   for (let i = 0; i < 3; i++) round();
@@ -215,4 +223,22 @@ test('M4: handles and exports leave nothing', async () => {
   for (let i = 0; i < 2000; i++) ux.open(bytes);
   for (let i = 0; i < 20 && ux.liveBytes() !== start; i++) { gc(); await new Promise((r) => setTimeout(r, 50)); }
   assert.equal(ux.liveBytes(), start, 'handles through the FinalizationRegistry');
+});
+
+test('gate W5: the PDF page by page is the one-call PDF; a step past a refusal fails cleanly', () => {
+  const { ux } = fresh();
+  const doc = ux.open(read(join(repo, 'converter/packages/converter/test/fixtures/synthetic.docx')));
+  for (const f of fonts) doc.addFont(f.bytes, f);
+  const whole = doc.export('pdf', { now: 0, tzOffsetMin: 0 });
+  const steps = doc.pdfSteps({ now: 0, tzOffsetMin: 0 });
+  assert.ok(steps.pages >= 1);
+  const done = [];
+  while (steps.done < steps.pages) done.push(steps.step());
+  assert.deepEqual(done, Array.from({ length: steps.pages }, (_, i) => i + 1));
+  assert.deepEqual(Buffer.from(steps.finish()), Buffer.from(whole));
+  assert.throws(() => steps.step(), (e) => e.status === 5);
+  const cancelled = doc.pdfSteps();
+  cancelled.free();
+  assert.throws(() => cancelled.finish(), (e) => e.status === 5);
+  doc.free();
 });

@@ -70,7 +70,7 @@ public class EditingErrorTests
     public void Argument_errors_and_nulls()
     {
         Assert.Throws<ArgumentNullException>(() => DocxDocument.Open(null!));
-        Assert.Throws<ArgumentNullException>(() => DocxDocument.Open([], null!));
+        Assert.Throws<ArgumentNullException>(() => DocxDocument.Open([], (DocxLimits)null!));
         using var doc = DocxDocument.Open(Small());
         Assert.Throws<ArgumentNullException>(() => DocxText.Replace(doc, null!, "x"));
         Assert.Throws<ArgumentNullException>(() => DocxText.Replace(null!, "x", "y"));

@@ -258,6 +258,43 @@ tests. The .NET port and the 0.9 TS engine keep the 0.9 rules.
 - Same behaviour as the frozen 0.9 TS elements on every compared facet (the editor harnesses at their recorded counts, the
   viewer harness over the fixtures; see uo-bindings.md "Write Rust-only (as built)").
 
+### Cancellable PDF with progress (gate W5)
+
+Every PDF entry point takes the platform's options (the WHATWG DOM pattern for aborting an activity; the `monitor` of the
+built-in AI APIs): `{ signal, monitor }` (type `PdfExportOptions` in `write` and `document-viewer`).
+
+- `signal` (an `AbortSignal`): already aborted, the promise rejects at once with `signal.reason`; aborted later, the work stops
+  and the promise rejects with `signal.reason` — an `AbortError` `DOMException` by default, a `TimeoutError` from
+  `AbortSignal.timeout(ms)`, `x` from `controller.abort(x)`.
+- `monitor(m)`: called synchronously, once, with an `EventTarget` that dispatches `progress` events,
+  `ProgressEvent('progress', { lengthComputable: true, loaded: pagesDone, total: pages })` (`loaded` 0 when the page count is
+  known, then after each page).
+- The Write PDF is written in a **Web Worker** (`chunks/uo-pdf-worker.js`, a module worker loaded by URL: it works under
+  `script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'`; it instantiates the page's compiled module, so nothing is fetched
+  or compiled again): the page stays responsive, and an abort terminates the worker (a new one per PDF; its memory goes with
+  it). Where no worker can start (no `Worker`, a CSP that refuses it, a worker file that does not load, the wasm2js engine,
+  Node.js) the PDF is written on the main thread page by page, giving the event loop a turn every few milliseconds; the abort
+  is seen between two pages. The bytes are the same either way.
+- `<universal-document-viewer>` — **breaking**: `exportPdf(o?)` returns `Promise<Uint8Array>` (it was synchronous);
+  `print(o?)` and `downloadPdf(o?)` return promises and take the options. Migration: `await viewer.exportPdf()`.
+- `<universal-write>`: `exportPdf(o?)`, `save('pdf', { signal, monitor })`, `print(o?)` (the pages are painted one by one;
+  the progress counts them, an abort closes the print window) and the new `downloadPdf(o?)` (`uw-download-pdf`, cancelable,
+  `detail: { pdf, filename }`). The editor's PDF of an edited document is now the TS rule (the document saved, laid out and
+  painted), as the PDF without edits already was, with the screen's tracked changes (with or without edits): the Display for
+  Review mode, the Show Markup filters and the author colours, which follow the session's author order (a saved and reopened
+  document reads its authors in another order).
+- The bars: File › Download/Export as PDF and Print of both elements show a progress dialog when they take longer than half a
+  second, with a Cancel button (English, Portuguese, Spanish; part `progress-dialog`).
+- `@universal-office/converter`: `docxToPdf` writes the pages one by one on the calling thread (`signal` stops it between two
+  pages; `monitor` counts them); a pass that needs more open fonts no longer paints the pages before laying out again.
+  `xlsxToPdf`/`pptxToPdf` (one engine call each) and `<universal-sheet>`'s `exportAs('pdf', …)` take the same options: the abort
+  rejects with `signal.reason` at once (the running call cannot be interrupted, its result is dropped) and `monitor` gets one
+  event at the end (`loaded` = `total` = pages). An abort now rejects with `signal.reason` instead of the module's status 10.
+- Engine: `uo_pdf::PdfRender` (the PDF page by page, the bytes of `render_pdf_to`), the wasm exports `uo_layout_pdf_begin`,
+  `uo_pdf_job_step`, `uo_pdf_job_finish`, `uo_pdf_job_free`, `uo_write_document_revision_view` (an editor's revision view for
+  a document's layouts; JS `LayoutOptions.revisionView`) and `uo_docx_export_pdf_begin/step/finish/cancel`. .NET: the
+  `CancellationToken` of `ToPdf` was already checked before each page (and every 256 items, before each raster effect); unchanged.
+
 ### .NET (NuGet): facades over the Rust core
 
 The C#-only port of 0.9 (`dotnet/`, a second implementation of every format) is gone. The NuGet ids now belong to C#
@@ -385,6 +422,30 @@ engines) and the converter's own TS exporters and PDF writer are gone. `index.js
   browser, serve `@universal-office/font-files` and call `configureConverter({ fonts: '<its URL>' })` before a PDF (and
   `configureConverter({ wasm: '<folder>' })` if your bundler does not copy `new URL(…, import.meta.url)` assets); pass
   `pagination: 'converter'` for 0.9's spreadsheet PDF.
+
+### Damaged text and links to other programs (gate SEC2, round 2)
+
+- **.NET: a document whose XML is not valid UTF-8 is refused by default**, as Word, System.Xml and the Open XML SDK refuse
+  it: `InvalidDataException` naming the part. Opt in to open it with U+FFFD for the bytes that could not be read:
+  `DocxOpenOptions.ReplaceInvalidUtf8` (new `DocxDocument.Open(byte[], DocxOpenOptions)`; `DocxOpenOptions.Limits` carries the
+  caps), `XlsxOpenOptions.ReplaceInvalidUtf8`, `PptxOpenOptions.ReplaceInvalidUtf8` (new `PptxDeck.Open(byte[],
+  PptxOpenOptions)`); `ReplacedTextParts` on the opened object names the repaired parts. New `TryOpen` on the three
+  (`DocxDocument.TryOpen`, `XlsxWorkbook.TryOpen`, `PptxDeck.TryOpen`): `false` instead of an exception for a file that is not
+  readable (damaged, not the format, invalid UTF-8); limits, cancellation and null arguments still throw. Source break:
+  `DocxDocument.Open(bytes, null)` is ambiguous now (cast the `null`). C ABI: `UoDocxLimits.reserved` is `flags`
+  (`REPLACE_INVALID_UTF8` = 1), `XLSX_REPLACE_INVALID_UTF8` = 2, `DECK_REPLACE_INVALID_UTF8` = 4, and
+  `uo_{docx,xlsx,deck}_replaced_text_parts`.
+- **Web components: damaged text opens with a notice.** `<universal-write>`, `<universal-document-viewer>`,
+  `<universal-sheet>`, `<universal-slides-viewer>` and `<universal-slides>` keep opening such a file (the replacement happens
+  before the XML is read and cannot change the structure or make a link) and now say so: `recovered` / `recoveredParts` on the
+  element, the event `uw-text-recovered` / `udv-text-recovered` / `us-text-recovered` (`detail: { parts }`) before the
+  loaded/ready event, and in the three editors a notice in the notice band ("This file had damaged text, which was recovered…",
+  en/pt/es, with Dismiss) unless the host has its own notice there. `shared/ui`: `createRecoveryNotice`, `reportRecovery`.
+- **Links to files and other programs** (`file:`, paths, registered protocols): the three editors hand them to a new optional
+  host hook `openLink(url)` (`UniversalWriteHost`, `UniversalSheetHost`, `UniversalSlidesHost`); without it they do not open,
+  as before. The desktop app now does what Word does: Office's hyperlink security notice ("Universal Office has identified a
+  potential security concern… Do you want to continue?", default No; for a program or script the "Opening …" form with the virus
+  warning), then the system opens the target; `javascript:`, `vbscript:`, `data:`, `ms-msdt:` and the like are refused.
 
 ### 0.9.4 on the Rust engine
 

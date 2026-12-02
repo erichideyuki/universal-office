@@ -16,6 +16,7 @@ export {
 export { openPopover, closePopover } from './popover.js';
 export { createCompactBar, COMPACT_NARROW_WIDTH } from './compact.js';
 export { createNoticeRegion } from './notice.js';
+export { createRecoveryNotice, recoveryNoticeText, reportRecovery, type RecoveryHost } from './recovery-notice.js';
 export { createRibbon } from './ribbon.js';
 export {
   colorGrid, OFFICE_COLORS, HIGHLIGHT_COLORS, THEME_SLOTS, STANDARD_COLORS, themePaletteColors, themeVariants, themeTintHex, parseThemePick,

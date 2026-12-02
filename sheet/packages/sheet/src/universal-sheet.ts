@@ -1,6 +1,6 @@
 import { FontResolver, variantOf } from '@universal-office/fonts';
 import {
-  ColorSchemeWatcher, PluginRegistry, forceColorScheme, onBrowserLangChange, pickLabels, themeMode, uiLang,
+  ColorSchemeWatcher, PluginRegistry, forceColorScheme, onBrowserLangChange, pickLabels, reportRecovery, themeMode, uiLang,
   type BarContribution, type BarNoticeTone, type ColorScheme, type UiLang,
 } from '@universal-office/ui';
 import { pxToIndex, indexScreenPos, boundaryAt, MergeIndex, type MergeRect } from './grid-layout.js';
@@ -283,6 +283,16 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** The element of the current notice ({@link setNotice}), or null. */
   get notice(): HTMLElement | null { return this.noticeState?.el ?? null; }
+
+  /**
+   * The parts of the open workbook whose damaged text (invalid UTF-8) was read with U+FFFD (gate SEC2 round 2); [] for a sound
+   * file. Word and System.Xml refuse such a file; the sheet opens it, shows the recovery notice in the notice band (unless the
+   * host has its own notice there) and dispatches `us-text-recovered` (`detail: { parts }`, before `us-ready`).
+   */
+  recoveredParts: readonly string[] = [];
+
+  /** The open workbook had damaged text that was recovered ({@link recoveredParts}). */
+  get recovered(): boolean { return this.recoveredParts.length > 0; }
 
   // ── light/dark: the context's color-scheme (theme="light|dark" forces) ──
   private readonly colorScheme = new ColorSchemeWatcher(this.shadow, this, (scheme) => {
@@ -686,6 +696,9 @@ export class UniversalSheetElement extends HTMLElement {
     this.fontSig = this.fontSignature(session);
     this.emitSelection();
     this.paint();
+    // gate SEC2 round 2: damaged text read with U+FFFD — opened (the replacement cannot change the structure or the links)
+    this.recoveredParts = session.replacedTextParts();
+    reportRecovery(this, this.recoveredParts, 'us-text-recovered');
     this.dispatchEvent(new CustomEvent('us-ready'));
   }
 
@@ -826,11 +839,52 @@ export class UniversalSheetElement extends HTMLElement {
   /**
    * `xlsx` exported by `uo-sheet-export.wasm` (`kind`: pdf, ods, csv, tsv, html, md, xml; the text formats come back as text). PDF:
    * `fonts(fallback)` gives the TrueType faces; when the module refuses one, the fallback faces are tried. Rejects on any error.
+   * Gate W5 (the options of every PDF entry point): `signal` rejects with `signal.reason` (at once when already aborted or when it
+   * fires; the engine writes the file in one call, which cannot be interrupted: its result is dropped); `monitor(m)` is called
+   * synchronously, once, and `m` dispatches one `progress` event at the end (`ProgressEvent`: `loaded` = `total` = pages of
+   * the PDF; 1 for the other formats).
    */
-  async exportAs(kind: string, xlsx: Uint8Array, o: {
+  exportAs(kind: string, xlsx: Uint8Array, o: {
     fonts?: (fallback: boolean) => Promise<{ bytes: Uint8Array; bold?: boolean; italic?: boolean }[]>;
     fullDocument?: boolean; fileName?: string; filePath?: string;
+    signal?: AbortSignal | null; monitor?: ((monitor: EventTarget) => void) | null;
   } = {}): Promise<Uint8Array | string> {
+    const signal = o.signal ?? null;
+    if (signal?.aborted) return Promise.reject(signal.reason);
+    let target: EventTarget | null = null;
+    try {
+      if (o.monitor) { target = new EventTarget(); o.monitor(target); }
+    } catch (e) {
+      return Promise.reject(e);
+    }
+    return new Promise<Uint8Array | string>((resolve, reject) => {
+      let ended = false;
+      const onAbort = (): void => { if (!ended) { ended = true; reject(signal!.reason); } };
+      signal?.addEventListener('abort', onAbort, { once: true });
+      this.exportNow(kind, xlsx, o).then((out) => {
+        if (ended) return;
+        ended = true;
+        signal?.removeEventListener('abort', onAbort);
+        if (target) {
+          let n = 1;
+          if (out instanceof Uint8Array && kind === 'pdf') n = new TextDecoder('latin1').decode(out).match(/\/Type\s*\/Page(?![A-Za-z])/g)?.length ?? 0;
+          const init = { lengthComputable: true, loaded: n, total: n };
+          target.dispatchEvent(typeof ProgressEvent === 'function' ? new ProgressEvent('progress', init) : Object.assign(new Event('progress'), init));
+        }
+        resolve(out);
+      }, (e: unknown) => {
+        if (ended) return;
+        ended = true;
+        signal?.removeEventListener('abort', onAbort);
+        reject(e);
+      });
+    });
+  }
+
+  private async exportNow(kind: string, xlsx: Uint8Array, o: {
+    fonts?: (fallback: boolean) => Promise<{ bytes: Uint8Array; bold?: boolean; italic?: boolean }[]>;
+    fullDocument?: boolean; fileName?: string; filePath?: string;
+  }): Promise<Uint8Array | string> {
     const m = await (this.engineMod ??= import('./rust-engine.js'));
     const src = UniversalSheetElement.engineSource;
     const base = {
@@ -1422,13 +1476,19 @@ export class UniversalSheetElement extends HTMLElement {
   /**
    * Follows a hyperlink with Write's rule: the cancelable `us-link-click` first (`detail: { ref, address, location }`; the host may
    * handle any scheme); not cancelled → an `http:`, `https:` or `mailto:` address opens in a new window (`noopener,noreferrer`),
-   * other schemes do not open; an internal location ("Sheet!A1") selects that sheet and cell.
+   * other schemes go to the host's `openLink` (none: they do not open); an internal location ("Sheet!A1") selects that sheet and cell.
    */
   private followHyperlink(hl: SheetLink): void {
     const detail = { ref: hl.ref, address: hl.target ?? null, location: hl.location ?? null };
     if (!this.dispatchEvent(new CustomEvent('us-link-click', { detail, cancelable: true }))) return;
     if (hl.target) {
-      if (SAFE_LINK.test(hl.target.trim())) window.open(hl.target.trim(), '_blank', 'noopener,noreferrer');
+      const target = hl.target.trim();
+      if (SAFE_LINK.test(target)) window.open(target, '_blank', 'noopener,noreferrer');
+      else if (target) {
+        // file:, paths, registered protocols: the host's openLink (desktop: Word's hyperlink security notice), else nothing
+        const host = this.host;
+        try { if (host?.openLink) void Promise.resolve(host.openLink(target)).catch(() => undefined); } catch { /* host error */ }
+      }
       return;
     }
     if (!hl.location) return;
@@ -1763,6 +1823,8 @@ export class UniversalSheetElement extends HTMLElement {
       this.fileName = undefined;
       if (this.editing) this.cancelEdit();
       this.route('new_workbook', [], { select: false, structural: true, kind: 'new' });
+      this.recoveredParts = [];
+      reportRecovery(this, [], 'us-text-recovered');
       // a new workbook in the element (the bars rename the title on it), as a load
       this.dispatchEvent(new CustomEvent('us-load', { detail: { reload: this.reloading } }));
       return Promise.resolve();

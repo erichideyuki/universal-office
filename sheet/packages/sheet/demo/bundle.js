@@ -4,12 +4,13 @@ import {
   refToRowCol,
   rowColToRef,
   variantOf
-} from "./chunks/chunk-R4OQU36N.js";
+} from "./chunks/chunk-BPUCEOGK.js";
 import {
   onBrowserLangChange,
   pickLabels,
+  reportRecovery,
   uiLang
-} from "./chunks/chunk-TEX2SPSR.js";
+} from "./chunks/chunk-3MZY4VAO.js";
 
 // ../../../shared/ui/src/plugin-registry.ts
 var PluginRegistry = class {
@@ -62,7 +63,7 @@ var PluginRegistry = class {
     try {
       return fn() !== false;
     } catch (e) {
-      console.warn(`[${this.hooks.name}] plugin "${plugin.id}": ${what === "install" ? "instala\xE7\xE3o" : "remo\xE7\xE3o"} falhou`, e);
+      console.warn(`[${this.hooks.name}] plugin "${plugin.id}": ${what === "install" ? "install" : "uninstall"} failed`, e);
       return false;
     }
   }
@@ -1733,12 +1734,12 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
       if (this.chromeSync) {
         this.chromeSync = null;
         this.chromeNotice = null;
-        const { teardownChrome } = await import("./chunks/chrome-YFSAWLPM.js");
+        const { teardownChrome } = await import("./chunks/chrome-TJR2YGSD.js");
         if (req === this.chromeReq) teardownChrome(this);
       }
       return;
     }
-    const { setupChrome, barKit } = await import("./chunks/chrome-YFSAWLPM.js");
+    const { setupChrome, barKit } = await import("./chunks/chrome-TJR2YGSD.js");
     if (req !== this.chromeReq || !this.isConnected) return;
     const lang = uiLang(this);
     const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, contributions: this.toolbarContributions(lang, barKit) });
@@ -1772,6 +1773,16 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
   /** The element of the current notice ({@link setNotice}), or null. */
   get notice() {
     return this.noticeState?.el ?? null;
+  }
+  /**
+   * The parts of the open workbook whose damaged text (invalid UTF-8) was read with U+FFFD (gate SEC2 round 2); [] for a sound
+   * file. Word and System.Xml refuse such a file; the sheet opens it, shows the recovery notice in the notice band (unless the
+   * host has its own notice there) and dispatches `us-text-recovered` (`detail: { parts }`, before `us-ready`).
+   */
+  recoveredParts = [];
+  /** The open workbook had damaged text that was recovered ({@link recoveredParts}). */
+  get recovered() {
+    return this.recoveredParts.length > 0;
   }
   // ── light/dark: the context's color-scheme (theme="light|dark" forces) ──
   colorScheme = new ColorSchemeWatcher(this.shadow, this, (scheme) => {
@@ -1809,8 +1820,8 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
   }
   /** Installs a plugin on this instance (`setup` and, with bars, its `toolbar` contribution). */
   use(plugin) {
-    if (!plugin?.id) throw new Error("plugin sem id");
-    if (this.plugins.has(plugin.id)) throw new Error(`plugin "${plugin.id}" j\xE1 instalado`);
+    if (!plugin?.id) throw new Error("plugin without an id");
+    if (this.plugins.has(plugin.id)) throw new Error(`plugin "${plugin.id}" is already installed`);
     this.plugins.set(plugin.id, plugin);
     try {
       const cleanup = plugin.setup?.({ sheet: this });
@@ -1847,7 +1858,7 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
       try {
         out.push(plugin.toolbar({ sheet: this, lang, theme: this.effectiveTheme, ui: kit }));
       } catch (e) {
-        console.warn(`[universal-sheet] plugin "${plugin.id}": toolbar falhou`, e);
+        console.warn(`[universal-sheet] plugin "${plugin.id}": toolbar failed`, e);
       }
     }
     return out;
@@ -1951,7 +1962,7 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
     if (this.chromeSync) {
       this.chromeSync = null;
       this.chromeNotice = null;
-      void import("./chunks/chrome-YFSAWLPM.js").then((m) => {
+      void import("./chunks/chrome-TJR2YGSD.js").then((m) => {
         if (!this.isConnected) m.teardownChrome(this);
       });
     }
@@ -2166,7 +2177,7 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
     if (typeof WebAssembly === "undefined") throw this.fail("no-webassembly", new Error("WebAssembly is not available"));
     let session = null;
     try {
-      const m = await (this.engineMod ??= import("./chunks/rust-engine-ZSW5RT5Q.js"));
+      const m = await (this.engineMod ??= import("./chunks/rust-engine-IX36R7H4.js"));
       const src = _UniversalSheetElement.engineSource;
       const xlsx = m.isLegacyWorkbook(bytes) ? await m.xlsToXlsx(bytes, src) : bytes;
       if (gen !== this.openGen) return;
@@ -2195,6 +2206,8 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
     this.fontSig = this.fontSignature(session);
     this.emitSelection();
     this.paint();
+    this.recoveredParts = session.replacedTextParts();
+    reportRecovery(this, this.recoveredParts, "us-text-recovered");
     this.dispatchEvent(new CustomEvent("us-ready"));
   }
   /** `loadXlsx` from inside (newWorkbook when no session): the `reload` flag of `us-load`. */
@@ -2367,9 +2380,53 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
   /**
    * `xlsx` exported by `uo-sheet-export.wasm` (`kind`: pdf, ods, csv, tsv, html, md, xml; the text formats come back as text). PDF:
    * `fonts(fallback)` gives the TrueType faces; when the module refuses one, the fallback faces are tried. Rejects on any error.
+   * Gate W5 (the options of every PDF entry point): `signal` rejects with `signal.reason` (at once when already aborted or when it
+   * fires; the engine writes the file in one call, which cannot be interrupted: its result is dropped); `monitor(m)` is called
+   * synchronously, once, and `m` dispatches one `progress` event at the end (`ProgressEvent`: `loaded` = `total` = pages of
+   * the PDF; 1 for the other formats).
    */
-  async exportAs(kind, xlsx, o = {}) {
-    const m = await (this.engineMod ??= import("./chunks/rust-engine-ZSW5RT5Q.js"));
+  exportAs(kind, xlsx, o = {}) {
+    const signal = o.signal ?? null;
+    if (signal?.aborted) return Promise.reject(signal.reason);
+    let target = null;
+    try {
+      if (o.monitor) {
+        target = new EventTarget();
+        o.monitor(target);
+      }
+    } catch (e) {
+      return Promise.reject(e);
+    }
+    return new Promise((resolve, reject) => {
+      let ended = false;
+      const onAbort = () => {
+        if (!ended) {
+          ended = true;
+          reject(signal.reason);
+        }
+      };
+      signal?.addEventListener("abort", onAbort, { once: true });
+      this.exportNow(kind, xlsx, o).then((out) => {
+        if (ended) return;
+        ended = true;
+        signal?.removeEventListener("abort", onAbort);
+        if (target) {
+          let n = 1;
+          if (out instanceof Uint8Array && kind === "pdf") n = new TextDecoder("latin1").decode(out).match(/\/Type\s*\/Page(?![A-Za-z])/g)?.length ?? 0;
+          const init = { lengthComputable: true, loaded: n, total: n };
+          target.dispatchEvent(typeof ProgressEvent === "function" ? new ProgressEvent("progress", init) : Object.assign(new Event("progress"), init));
+        }
+        resolve(out);
+      }, (e) => {
+        if (ended) return;
+        ended = true;
+        signal?.removeEventListener("abort", onAbort);
+        reject(e);
+      });
+    });
+  }
+  async exportNow(kind, xlsx, o) {
+    const m = await (this.engineMod ??= import("./chunks/rust-engine-IX36R7H4.js"));
     const src = _UniversalSheetElement.engineSource;
     const base = {
       pagination: _UniversalSheetElement.exportPagination,
@@ -2926,13 +2983,21 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
   /**
    * Follows a hyperlink with Write's rule: the cancelable `us-link-click` first (`detail: { ref, address, location }`; the host may
    * handle any scheme); not cancelled → an `http:`, `https:` or `mailto:` address opens in a new window (`noopener,noreferrer`),
-   * other schemes do not open; an internal location ("Sheet!A1") selects that sheet and cell.
+   * other schemes go to the host's `openLink` (none: they do not open); an internal location ("Sheet!A1") selects that sheet and cell.
    */
   followHyperlink(hl) {
     const detail = { ref: hl.ref, address: hl.target ?? null, location: hl.location ?? null };
     if (!this.dispatchEvent(new CustomEvent("us-link-click", { detail, cancelable: true }))) return;
     if (hl.target) {
-      if (SAFE_LINK.test(hl.target.trim())) window.open(hl.target.trim(), "_blank", "noopener,noreferrer");
+      const target = hl.target.trim();
+      if (SAFE_LINK.test(target)) window.open(target, "_blank", "noopener,noreferrer");
+      else if (target) {
+        const host = this.host;
+        try {
+          if (host?.openLink) void Promise.resolve(host.openLink(target)).catch(() => void 0);
+        } catch {
+        }
+      }
       return;
     }
     if (!hl.location) return;
@@ -3225,12 +3290,12 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
     if (m) {
       const name = (m[1] ?? m[2] ?? "").replace(/''/g, "'");
       const idx = this.sheetNames.findIndex((s) => s.toLowerCase() === name.toLowerCase());
-      if (idx < 0) throw new Error(`Planilha inexistente: ${name}`);
+      if (idx < 0) throw new Error(`no such sheet: ${name}`);
       this.selectSheet(idx);
       ref = m[3];
     }
     const rg = parseRange(ref.replace(/\$/g, "").toUpperCase());
-    if (!rg) throw new Error(`Refer\xEAncia inv\xE1lida: ${ref}`);
+    if (!rg) throw new Error(`invalid reference: ${ref}`);
     if (this.editing) this.commitEdit();
     this.activate(rg.c1 === 0 ? 1 : rg.c1, rg.r1 === 0 ? 1 : rg.r1);
     if (rg.r1 === 0) this.selectLines("cols", rg.c1, rg.c2);
@@ -3346,6 +3411,8 @@ var UniversalSheetElement = class _UniversalSheetElement extends HTMLElement {
       this.fileName = void 0;
       if (this.editing) this.cancelEdit();
       this.route("new_workbook", [], { select: false, structural: true, kind: "new" });
+      this.recoveredParts = [];
+      reportRecovery(this, [], "us-text-recovered");
       this.dispatchEvent(new CustomEvent("us-load", { detail: { reload: this.reloading } }));
       return Promise.resolve();
     }
@@ -3977,7 +4044,7 @@ customElements.define("universal-sheet", UniversalSheetElement);
 
 // src/index.ts
 async function openWorkbook(el, bytes, name, opts = {}) {
-  const { appFor } = await import("./chunks/chrome-app-Z675RMMN.js");
+  const { appFor } = await import("./chunks/chrome-app-DN74DXHC.js");
   return appFor(el).openBytes(bytes, name, null, opts);
 }
 
@@ -4016,6 +4083,8 @@ if (bridge) {
     setDirty: bridge.setDirty ? (d, n) => bridge.setDirty(d, n) : void 0,
     onSaveBeforeClose: bridge.onSaveBeforeClose ? (cb) => bridge.onSaveBeforeClose(cb) : void 0,
     closeWindow: bridge.closeWindow ? () => bridge.closeWindow() : void 0,
+    // hyperlinks the component does not open itself: Word's hyperlink security notice in the main process
+    openLink: bridge.openLink ? (u) => bridge.openLink(u) : void 0,
     setTitle,
     // janela sem moldura (titleBarOverlay): a linha de título reserva os controles e arrasta a janela
     windowControlsOverlay: true

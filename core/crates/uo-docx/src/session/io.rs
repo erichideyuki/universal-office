@@ -181,6 +181,13 @@ impl Session {
         !self.loaded_odt
     }
 
+    /// The parts whose text had invalid UTF-8 replaced by U+FFFD when they were read (gate SEC2 round 2): Word refuses
+    /// such a file; the editor opens it and shows a recovery notice. Empty for a sound document.
+    #[must_use]
+    pub fn replaced_text_parts(&self) -> Vec<String> {
+        self.pkg.replaced_text_parts()
+    }
+
     fn from_package(pkg: Package, o: OpenOptions, env: Box<dyn Env>) -> Result<Session, OpenError> {
         let doc = read_document(&pkg, &ReadOptions { sources: true, limits: o.limits.clone() })?;
         let styles_path = part_by_rel_type(&pkg, "styles", "word/styles.xml")?;

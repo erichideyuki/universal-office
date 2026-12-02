@@ -34,6 +34,11 @@ pub struct DocxLimits {
     /// Rust-only caps (uo-opc): archive entries and elements of one XML part
     pub max_entries: u32,
     pub max_xml_elements: u32,
+    /// An XML part that is not valid UTF-8 (gate SEC2 round 2): `false` (the default) refuses the file with
+    /// `InvalidData`, as Word ("the file is corrupt") and System.Xml do; `true` opens it with the invalid bytes replaced by
+    /// U+FFFD, as the web components do ([`DocxDocument::replaced_text_parts`] names the parts). Kept by `try_clone` and
+    /// used for the content of `apply_content`.
+    pub replace_invalid_utf8: bool,
 }
 
 impl Default for DocxLimits {
@@ -46,6 +51,7 @@ impl Default for DocxLimits {
             max_field_nesting: 64,
             max_entries: 65_535,
             max_xml_elements: 20_000_000,
+            replace_invalid_utf8: false,
         }
     }
 }
@@ -119,6 +125,8 @@ pub struct DocxDocument {
     main_part: String,
     limits: DocxLimits,
     pub(crate) ids: Ids,
+    /// the XML parts whose invalid UTF-8 was replaced at open (only with `replace_invalid_utf8`)
+    replaced: Vec<String>,
 }
 
 impl std::fmt::Debug for DocxDocument {
@@ -150,6 +158,21 @@ impl DocxDocument {
         for d in dirs {
             pkg.remove_part(&d);
         }
+        // gate SEC2 round 2: Word refuses a part that is not UTF-8 (nor UTF-16 / a declared single-byte code page);
+        // every XML part is checked now, since the parts are parsed on first use
+        let replaced = pkg.invalid_text_parts().map_err(|e| match e {
+            e @ uo_opc::Error::Limit { .. } => ApiError::from(e),
+            other => ApiError::invalid_data(format!("not a valid OOXML package: {other}")),
+        })?;
+        if let Some(first) = replaced.first()
+            && !limits.replace_invalid_utf8
+        {
+            return Err(ApiError::invalid_data(format!(
+                "the document is damaged: part '{first}' is not valid UTF-8 text{} (Word refuses such a file); open it with \
+                 ReplaceInvalidUtf8 = true to replace the invalid bytes with U+FFFD",
+                if replaced.len() > 1 { format!(" (and {} more part(s))", replaced.len() - 1) } else { String::new() }
+            )));
+        }
         let mut doc = DocxDocument {
             pkg,
             dom: Dom::new(),
@@ -158,6 +181,7 @@ impl DocxDocument {
             main_part: String::new(),
             limits,
             ids: Ids::new(),
+            replaced,
         };
         doc.main_part =
             doc.resolve_main_part()?.ok_or_else(|| ApiError::invalid_data("the package has no main document part (officeDocument)"))?;
@@ -172,6 +196,12 @@ impl DocxDocument {
     /// The limits the document was opened with.
     pub fn limits(&self) -> DocxLimits {
         self.limits
+    }
+
+    /// The XML parts whose invalid UTF-8 was replaced by U+FFFD at open (empty unless the document was opened with
+    /// `replace_invalid_utf8` and had such parts; gate SEC2 round 2).
+    pub fn replaced_text_parts(&self) -> &[String] {
+        &self.replaced
     }
 
     /// The main part (normally `word/document.xml`).

@@ -39,7 +39,7 @@ import {  onBrowserLangChange, uiLang,  PluginRegistry, ColorSchemeWatcher, forc
 import type { FontVariant } from './write-types.js';
 
 
-import type { CustomInline, DocumentLink } from './write-types.js';
+import type { CustomInline, DocumentLink, PdfExportOptions } from './write-types.js';
 
 import {
   hfTemplates,      
@@ -1268,6 +1268,16 @@ export class UniversalWriteElement extends HTMLElement {
   get notice(): HTMLElement | null { return this.noticeState?.el ?? null; }
 
   /**
+   * As partes do documento aberto cujo texto danificado (UTF-8 inválido) foi lido com U+FFFD (gate SEC2, 2ª rodada); [] num
+   * arquivo são. O Word recusaria o arquivo; o editor abre, mostra o aviso de recuperação na faixa de avisos (se o host não
+   * tiver um aviso seu ali) e despacha `uw-text-recovered` (`detail: { parts }`).
+   */
+  recoveredParts: readonly string[] = [];
+
+  /** O documento aberto tinha texto danificado que foi recuperado ({@link recoveredParts}). */
+  get recovered(): boolean { return this.recoveredParts.length > 0; }
+
+  /**
    * Ids ocultos nas barras, menus, menu de contexto e atalhos — comandos
    * (`new`, `open`, `print`…), menus (`file`), grupos e guias. Atributo
    * `hidden-commands` (separado por vírgula ou espaço) ou esta propriedade.
@@ -1432,11 +1442,11 @@ export class UniversalWriteElement extends HTMLElement {
   /**
    * Salva/exporta o documento no formato pedido. Com format='auto' (padrão)
    * usa o formato originalmente carregado (docx ou odt). API única de saída —
-   * retorna Uint8Array (docx/odt/pdf/xps) ou string (html/markdown).
+   * retorna Uint8Array (docx/odt/pdf/xps) ou string (html/markdown). Gate W5: `pdf` takes `signal` and `monitor` (as `exportPdf`).
    */
   save(
     format: FileFormat = 'auto',
-    opts: { images?: boolean; title?: string } = {},
+    opts: { images?: boolean; title?: string } & PdfExportOptions = {},
   ): Promise<Uint8Array | string> { return this.ex('save', arguments); }
 
   // ───────────────────────── fontes no arquivo ─────────────────────────
@@ -2534,38 +2544,62 @@ export class UniversalWriteElement extends HTMLElement {
   /** Estatísticas para a barra de status (como a do app de referência). */
   stats(): { pages: number; words: number; chars: number; paragraph: number; page: number } { return this.ex('stats', arguments); }
 
-  /** Imprime: abre janela com as páginas como imagens (visão de impressão). */
-  async print(): Promise<void> {
+  /**
+   * Prints: the pages as images (print view) to the host's print dialog (`host.print`) or a print window. Gate W5: `o` =
+   * `{ signal, monitor }` (`PdfExportOptions`): the pages are painted one by one, an abort stops between two pages and
+   * rejects with `signal.reason` (the print window is closed), `progress` events count the pages.
+   */
+  async print(o: PdfExportOptions = {}): Promise<void> {
+    if (o.signal?.aborted) throw o.signal.reason;
     // host (Electron): diálogo de impressão do sistema com as páginas prontas —
     // o shell bloqueia janelas novas
     const host = (this as { host?: import('./chrome-host.js').UniversalWriteHost | null }).host;
     if (host?.print) {
-      await host.print({ pages: await this.printPages(), title: this.title || 'Write' });
+      await host.print({ pages: await this.printPages(o), title: this.title || 'Write' });
       return;
     }
     // a janela abre ANTES de qualquer await (bloqueador de pop-up exige o gesto)
     const win = window.open('', '_blank');
     if (!win) return;
-    const wasView = this.view;
-    if (wasView !== 'print') this.setView('print');
-    await this.ensureImagesDecoded();
-    // toda página é pintada aqui: com a virtualização, as fora da tela não têm buffer
-    const imgs = this.canvases.map((_, i) => `<img src="${this.pageImageForPrint(i)}" style="width:100%;page-break-after:always"/>`);
-    if (wasView !== 'print') this.setView(wasView);
+    let pages: string[];
+    try {
+      pages = await this.printPages(o);
+    } catch (e) {
+      win.close();
+      throw e;
+    }
+    const imgs = pages.map((src) => `<img src="${src}" style="width:100%;page-break-after:always"/>`);
     win.document.write(`<!doctype html><title>Write — imprimir</title><body style="margin:0">${imgs.join('')}</body>`);
     win.document.close();
     win.focus();
     setTimeout(() => win.print(), 200);
   }
 
-  /** Páginas "como impressas" (dataURLs PNG), uma por folha. */
-  async printPages(): Promise<string[]> {
+  /**
+   * Páginas "como impressas" (dataURLs PNG), uma por folha. Gate W5: `o` as `print(o)` (an abort rejects with
+   * `signal.reason` between two pages; `progress` counts the pages painted).
+   */
+  async printPages(o: PdfExportOptions = {}): Promise<string[]> {
+    if (o.signal?.aborted) throw o.signal.reason;
     const wasView = this.view;
-    if (wasView !== 'print') this.setView('print');
-    await this.ensureImagesDecoded();
-    const pages = this.canvases.map((_, i) => this.pageImageForPrint(i));
-    if (wasView !== 'print') this.setView(wasView);
-    return pages;
+    const rust = this.rust;
+    if (!rust) throw new Error('<universal-write>: printPages() was called before the editing engine is ready (await element.whenReady())');
+    // the monitor is called now (synchronously); the pages are painted after the images decode
+    return rust.printPagesSteps(o, async () => {
+      if (wasView !== 'print') this.setView('print');
+      try {
+        await this.ensureImagesDecoded();
+      } catch (e) {
+        if (wasView !== 'print') this.setView(wasView);
+        throw e;
+      }
+      // toda página é pintada aqui: com a virtualização, as fora da tela não têm buffer
+      return {
+        pages: this.canvases.length,
+        paint: (i: number) => this.pageImageForPrint(i),
+        release: () => { if (wasView !== 'print') this.setView(wasView); },
+      };
+    });
   }
 
   /** PNG (dataURL) da página `i` "como impressa" (sem adornos de tela) a
@@ -4207,15 +4241,29 @@ export class UniversalWriteElement extends HTMLElement {
 
 
   /**
-   * Gera o PDF pelo motor de layout do Word (@universal-office/docx-layout —
-   * o mesmo validado contra os PDFs do Word no corpus e no oráculo): o
-   * documento ATUAL (com as edições) é serializado, diagramado e pintado.
-   * Fontes: as que o editor já resolveu (arquivo da fonte; sem licença de
-   * incorporação, a substituta métrico-compatível), embutidas no documento e as
-   * que o motor pedir na 1ª passada (tema, padrão, substitutas do Word).
-   * Se o motor falhar, cai no PDF do layout do canvas (exportPdfCanvas).
+   * The PDF of the document as it is now: saved (with the edits; without edits, the original bytes), laid out and painted by
+   * the engine, with the fonts the editor resolved (the font file; without an embedding licence, the metric-compatible
+   * substitute) and those embedded in the document. Gate W5: written in a Web Worker (`chunks/uo-pdf-worker.js`; without one,
+   * on the main thread page by page); `o.signal` aborts it (the promise rejects with `signal.reason`), `o.monitor` receives
+   * `progress` events (`PdfExportOptions`).
    */
-  exportPdf(): Promise<Uint8Array> { return this.ex('exportPdf', arguments); }
+  exportPdf(o?: PdfExportOptions): Promise<Uint8Array> { return this.ex('exportPdf', arguments); }
+
+  /**
+   * Gate W5: downloads `exportPdf(o)` as `<title>.pdf` (`o` = `{ signal, monitor }`, `PdfExportOptions`); `uw-download-pdf`
+   * (cancelable: `detail` = `{ pdf, filename }`) lets the host take the file instead.
+   */
+  async downloadPdf(o: PdfExportOptions = {}): Promise<void> {
+    const pdf = await this.exportPdf(o);
+    const filename = `${(this.title || 'document').replace(/[\\/:*?"<>|]+/g, '_')}.pdf`;
+    if (!this.dispatchEvent(new CustomEvent('uw-download-pdf', { cancelable: true, detail: { pdf, filename } }))) return;
+    const url = URL.createObjectURL(new Blob([pdf as BlobPart], { type: 'application/pdf' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   /** Families whose resolver answer is already registered in the shell's registry. */
   private appliedFonts = new Set<string>();

@@ -722,12 +722,19 @@ jobs:
           cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-write.wasm
           cargo build -p uo-wasm --features session --target wasm32-unknown-unknown --profile wasm
           cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-write-editor.wasm
+          # the .doc converter (both packages) and the comparison (write): required by build-pkg too
+          cargo build -p uo-wasm --features write-doc --target wasm32-unknown-unknown --profile wasm
+          cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-doc.wasm
+          cargo build -p uo-wasm --features compare --target wasm32-unknown-unknown --profile wasm
+          cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-compare.wasm
           cd "$GITHUB_WORKSPACE"
           UO_WRITE_WASM="$PWD/core/target/pkg-wasm/uo-write.wasm" UO_WRITE_EDITOR_WASM="$PWD/core/target/pkg-wasm/uo-write-editor.wasm" \
             UO_REQUIRE_ENGINE_WASM=1 node tools/build-pkg.mjs font-files document-viewer write
-          test -f write/packages/editor/publish/chunks/uo-write-editor.wasm
-          test -f write/packages/editor/publish/chunks/uo-write.wasm
-          test "$(ls write/packages/viewer/publish/chunks/*.wasm | wc -l)" = 1
+          # what each package ships in chunks/: its engine modules exactly, and the PDF worker (gate W5) next to them
+          test "$(cd write/packages/editor/publish/chunks && LC_ALL=C ls *.wasm | tr '\n' ' ')" = "uo-compare.wasm uo-doc.wasm uo-write-editor.wasm uo-write.wasm "
+          test "$(cd write/packages/viewer/publish/chunks && LC_ALL=C ls *.wasm | tr '\n' ' ')" = "uo-doc.wasm uo-write.wasm "
+          test -s write/packages/editor/publish/chunks/uo-pdf-worker.js
+          test -s write/packages/viewer/publish/chunks/uo-pdf-worker.js
           test -f write/packages/editor/publish/licenses/uo-write-wasm/THIRD-PARTY-NOTICES.md
           grep -q 'class UniversalWriteElement' write/packages/editor/publish/index.d.ts
           grep -q 'class UniversalDocumentViewerElement' write/packages/editor/publish/viewer.d.ts

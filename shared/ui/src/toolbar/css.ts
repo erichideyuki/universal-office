@@ -94,6 +94,12 @@ export const BAR_CSS = /* css */ `
 }
 .uo-notice > * { min-width: 0; }
 .uo-notice a { color: inherit; font-weight: 600; }
+.uo-notice-body { display: flex; align-items: center; gap: 12px; flex: 1; }
+.uo-notice-text { flex: 1; }
+.uo-notice-close {
+  flex: none; font: inherit; font-weight: 600; color: inherit; background: none; cursor: pointer;
+  border: 1px solid currentColor; border-radius: 16px; padding: 4px 12px;
+}
 .uo-ribbon .uo-notice { border-top: 0; }
 
 /* ── botões ── */

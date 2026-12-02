@@ -151,6 +151,14 @@ pub struct Book {
 }
 
 impl Book {
+    /// The parts whose text had invalid UTF-8 replaced by U+FFFD when they were read (gate SEC2 round 2: Word refuses
+    /// such a file, and Excel repairs it at best; the component opens it with a recovery notice). Empty for a sound
+    /// workbook.
+    #[must_use]
+    pub fn replaced_text_parts(&self) -> Vec<String> {
+        self.pkg.replaced_text_parts()
+    }
+
     /// Opens a workbook: package, workbook, styles, theme, shared-string INDEX (entries decoded on demand) and
     /// the active sheet's cells.
     pub fn open(bytes: &[u8], limits: ReadLimits) -> Result<Self, ReadError> {

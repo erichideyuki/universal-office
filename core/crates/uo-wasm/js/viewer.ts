@@ -24,8 +24,12 @@ import { hyphenationPatternText } from './hyphen-patterns.mjs';
 import { convertDoc as convertDocModule } from './doc.mjs';
 import type { DocSource } from './doc.mjs';
 import type { CustomInlineValue, DocumentLink, InlineBox } from './write.mjs';
+import { runPdf } from './pdf-task.mjs';
+import type { PdfProgressOptions, PdfSteps, PdfWorkerSource } from './pdf-task.mjs';
 
 export { WriteError } from './write.mjs';
+export { abortReason, createMonitor, runPdf } from './pdf-task.mjs';
+export type { PdfPlan, PdfProgressOptions, PdfSteps, PdfWorkerLike, PdfWorkerSource } from './pdf-task.mjs';
 export { DocError, isCompoundFile } from './doc.mjs';
 export type { CustomInlineValue, DocSource, DocumentLink, InlineBox };
 export type { Annotations, FontSource, HostFaceInput, LayoutOptions, LoadWriteOptions, Navigation, RunBox, Variant };
@@ -89,11 +93,22 @@ function call<T>(inst: Instance, f: () => T): T {
   }
 }
 
+/**
+ * Gate W5: what was pushed into an environment, in order — the PDF worker (js/pdf-worker.mjs) replays it into its own
+ * environment, so its layout is the page's. The bytes are the caller's arrays (no copy); a later push of the same key replaces
+ * the earlier one and moves it to the end.
+ */
+export type EnvOp =
+  | { t: 'asset'; family: string; variant: Variant; bytes: Uint8Array; advances: string | undefined }
+  | { t: 'family'; family: string; source: FontSource | undefined; embeddable: boolean | undefined; faces: HostFaceInput[] | undefined }
+  | { t: 'hyph'; text: string };
+
 export class ViewerEnv {
   readonly inner: WriteEnv;
   readonly #inst: Instance;
   readonly #page: boolean;
   #freed = false;
+  readonly #ops = new Map<string, EnvOp>();
 
   constructor(inst: Instance, inner: WriteEnv, page = false) {
     this.inner = inner;
@@ -102,12 +117,19 @@ export class ViewerEnv {
     if (page) inst.pageEnvs++; else inst.handles++;
   }
 
+  #record(key: string, op: EnvOp): void {
+    this.#ops.delete(key);
+    this.#ops.set(key, op);
+  }
+
   pushAsset(family: string, variant: Variant, bytes: Uint8Array, advancesJson?: string): void {
     call(this.#inst, () => this.inner.pushAsset(family, variant, bytes, advancesJson));
+    this.#record(`\ta\t${family.toLowerCase()}\t${variant}`, { t: 'asset', family, variant, bytes, advances: advancesJson });
   }
 
   pushFamily(family: string, o?: { source?: FontSource; embeddable?: boolean; faces?: HostFaceInput[] }): void {
     call(this.#inst, () => this.inner.pushFamily(family, o));
+    this.#record(`\tf\t${family.toLowerCase()}`, { t: 'family', family, source: o?.source, embeddable: o?.embeddable, faces: o?.faces });
   }
 
   takeMissing(): { family: string; variants: Variant[] }[] {
@@ -116,10 +138,17 @@ export class ViewerEnv {
 
   registerHyphenation(patternText: string): void {
     call(this.#inst, () => this.inner.registerHyphenation(patternText));
+    this.#record(patternText, { t: 'hyph', text: patternText }); // the text is its own key (no copy; the font keys start with a tab)
   }
 
   clearFonts(): void {
     call(this.#inst, () => this.inner.clearFonts());
+    for (const [k, op] of this.#ops) if (op.t !== 'hyph') this.#ops.delete(k);
+  }
+
+  /** gate W5: the pushes of this environment, in order (`EnvOp`) */
+  ops(): EnvOp[] {
+    return [...this.#ops.values()];
   }
 
   /** freed, or its instance stopped after a trap (the caller makes a new environment on the fresh module) */
@@ -169,6 +198,11 @@ export class ViewerDocument {
   /** wave B (W2): the body block bookmark `name` starts in (`full.bookmarks.get(name)` of the TS), or null */
   bookmarkBlock(name: string): number | null {
     return call(this.#inst, () => this.inner.bookmarkBlock(name));
+  }
+
+  /** gate SEC2 round 2: the parts whose damaged text (invalid UTF-8) was read with U+FFFD; [] for a sound file */
+  replacedTextParts(): string[] {
+    return call(this.#inst, () => this.inner.replacedTextParts());
   }
 
   get freed(): boolean {
@@ -441,6 +475,21 @@ export class DecodedLayout {
     return out;
   }
 
+  /** Gate W5: the PDF of `pdf()` page by page (js/pdf-task.mjs runs it); the layout must stay alive until it is finished or freed. */
+  pdfJob(o: { compress?: boolean; untrusted?: boolean } = {}): PdfSteps {
+    const inst = this.#inst;
+    const job = call(inst, () => this.inner.pdfJob(o));
+    // an editor shell layout whose pages went back to the engine (a relayout between two pages) is stale: refused
+    const live = (): void => { if (this.freed) throw new Error('uo-wasm: the layout changed or was freed while its PDF was written'); };
+    return {
+      get pages() { return job.pages; },
+      get done() { return job.done; },
+      step: () => { live(); return call(inst, () => job.step()); },
+      finish: () => { live(); return call(inst, () => job.finish()); },
+      free: () => { if (!inst.dead) job.free(); },
+    };
+  }
+
   /** Frees the layout handle (idempotent); every paint call afterwards is a no-op. */
   free(): void {
     if (this.#freed) return;
@@ -489,6 +538,47 @@ export interface ViewerModule {
    * compiled module. `true` when it was released.
    */
   releaseIfIdle(): boolean;
+  /**
+   * Gate W5: the PDF of a document, cancellable and with progress (js/pdf-task.mjs `runPdf`): laid out and written in a Web
+   * Worker (a fresh instance of this module, with `src.env`'s fonts and patterns), or on this thread page by page when no
+   * worker starts (`src.layout`: the layout to write there, else one is made from `src.docx`). Rejects with `signal.reason`
+   * on an abort.
+   */
+  pdf(src: PdfSource, o?: PdfProgressOptions): Promise<Uint8Array>;
+}
+
+/** Gate W5: what `ViewerModule.pdf` writes. */
+export interface PdfSource {
+  /** the .docx bytes (the worker opens them), or what makes them (called after the entry checks: an editor's save) */
+  docx: Uint8Array | (() => Uint8Array | Promise<Uint8Array>);
+  /** the environment whose fonts and hyphenation patterns the layout uses (replayed in the worker) */
+  env: ViewerEnv;
+  /** the layout options (default `{ view: 'print' }`; `now` is fixed at the call so both paths lay out the same fields) */
+  layout?: LayoutOptions;
+  pdf?: { compress?: boolean; untrusted?: boolean };
+  /** the calling thread's layout when one exists already (not freed by the PDF) */
+  laidOut?: () => DecodedLayout | null;
+  /** false: no worker (the layout's options cannot carry what `laidOut` has: the PDF is written from it on this thread) */
+  worker?: boolean;
+}
+
+/**
+ * Gate W5: where the PDF worker comes from (js/pdf-task.mjs `PdfWorkerSource`): by default `uo-pdf-worker.js` next to the code of
+ * this module (the published packages ship it in `chunks/`, the demos and the site next to their bundle); `false` keeps every PDF
+ * on the calling thread.
+ */
+let pdfWorkerSource: PdfWorkerSource | null = null;
+export function setPdfWorker(src: PdfWorkerSource | null): void {
+  pdfWorkerSource = src;
+}
+const PDF_WORKER_FILE = 'uo-pdf-worker.js';
+function pdfWorker(): PdfWorkerSource {
+  if (pdfWorkerSource !== null) return pdfWorkerSource;
+  try {
+    return new URL(PDF_WORKER_FILE, import.meta.url);
+  } catch {
+    return false;
+  }
 }
 
 let loading: Promise<ViewerModule> | null = null;
@@ -507,11 +597,11 @@ export function viewerModuleLoaded(): boolean {
  */
 export function loadViewerModule(src: LoadWriteOptions = {}): Promise<ViewerModule> {
   if (!loading) {
-    const p = loadWrite(src).then(({ uo, engine, exports }): ViewerModule => {
+    const p = loadWrite(src).then(({ uo, engine, exports, module }): ViewerModule => {
       const inst = new Instance(exports);
       current = inst;
       loaded = true;
-      return makeModule(inst, uo, engine, exports);
+      return makeModule(inst, uo, engine, exports, module ?? null);
     });
     loading = p;
     p.catch(() => { if (loading === p) loading = null; });
@@ -519,9 +609,31 @@ export function loadViewerModule(src: LoadWriteOptions = {}): Promise<ViewerModu
   return loading;
 }
 
-function makeModule(inst: Instance, uo: WriteBinding, engine: 'wasm' | 'js', exports: WebAssembly.Exports): ViewerModule {
+function makeModule(inst: Instance, uo: WriteBinding, engine: 'wasm' | 'js', exports: WebAssembly.Exports, compiled: WebAssembly.Module | null): ViewerModule {
   const memory = exports['memory'] as WebAssembly.Memory;
   const live = exports['uo_memory_live_bytes'] as (() => bigint | number) | undefined;
+  const pdf = (src: PdfSource, o?: PdfProgressOptions): Promise<Uint8Array> => runPdf(o, async () => {
+    const docx = typeof src.docx === 'function' ? await src.docx() : src.docx;
+    const layout: LayoutOptions = { view: 'print', ...src.layout, now: src.layout?.now ?? Date.now() };
+    const owned: { free(): void }[] = [];
+    return {
+      // the wasm2js engine has no module to hand over: its PDF stays on this thread
+      request: compiled && !src.env.freed && src.worker !== false
+        ? { module: compiled, docx, ops: src.env.ops(), layout: { ...layout, cancelCheck: undefined }, ...(src.pdf ? { pdf: src.pdf } : {}) }
+        : null,
+      main: () => {
+        let dl = src.laidOut?.() ?? null;
+        if (!dl || dl.freed) {
+          const doc = new ViewerDocument(inst, call(inst, () => uo.open(docx)));
+          owned.push(doc);
+          dl = doc.layout(src.env, layout);
+          owned.push(dl);
+        }
+        return dl.pdfJob(src.pdf);
+      },
+      release: () => { for (const h of owned.reverse()) h.free(); },
+    };
+  }, pdfWorker());
   return {
     engine,
     get dead() { return inst.dead; },
@@ -548,6 +660,7 @@ function makeModule(inst: Instance, uo: WriteBinding, engine: 'wasm' | 'js', exp
       kill(inst);
       return true;
     },
+    pdf,
   };
 }
 

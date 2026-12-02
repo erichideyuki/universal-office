@@ -211,9 +211,17 @@ deck.appHost = {
   closeWindow: () => bridge.close(),
   setTitleTheme: (dark) => bridge.setTitleTheme(dark),
   setTitle: (title) => { document.title = title; },
+  openLink: (url) => bridge.openLink(url),  // a hyperlink to file:, a path or a registered protocol (slide show)
   windowControlsOverlay: true, // frameless window: the title row reserves the OS controls and drags the window
 };
 ```
+
+`openLink(url)` receives the hyperlinks clicked in the slide show that the
+component does not open by itself (a scheme other than `http`, `https`,
+`mailto`; a file path). Without it they do not open. The desktop app shows
+Word's hyperlink security notice first. When a presentation had damaged text,
+`us-text-recovered` (from the viewer) also shows the recovery notice in the
+notice band, unless the host has its own notice there.
 
 ## API
 

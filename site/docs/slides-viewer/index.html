@@ -152,6 +152,7 @@
 <table>
 <thead><tr><th>Event</th><th><code>detail</code></th><th>When</th></tr></thead>
 <tbody>
+<tr><td><code>us-text-recovered</code></td><td><code>{ parts }</code></td><td>Just before <code>us-loaded</code>: the presentation had damaged text (an XML part that is not valid UTF-8), read with U+FFFD for the bytes that could not be decoded (Word refuses such a file); <code>viewer.recovered</code> / <code>viewer.recoveredParts</code> say the same.</td></tr>
 <tr><td><code>us-loaded</code></td><td><code>{ count }</code></td><td>A presentation finished loading (<code>count</code> = visible slides).</td></tr>
 <tr><td><code>us-error</code></td><td><code>{ src, error }</code></td><td><code>src</code> could not be fetched or read.</td></tr>
 <tr><td><code>us-slide</code></td><td><code>{ index }</code> (<code>{ index, step, steps }</code> while presenting)</td><td>The slide changed.</td></tr>

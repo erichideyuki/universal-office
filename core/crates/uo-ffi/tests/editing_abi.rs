@@ -26,6 +26,66 @@ fn shape_docx() -> Vec<u8> {
     .unwrap()
 }
 
+/// [`shape_docx`] with an invalid UTF-8 byte (0xE9 under a UTF-8 declaration) in the text of `word/document.xml`.
+fn invalid_utf8_docx() -> Vec<u8> {
+    let pkg = uo_opc::Package::open(&shape_docx(), &uo_opc::Limits::DEFAULT, &uo_opc::package::OpenOptions::default()).unwrap();
+    let doc = String::from_utf8(pkg.part("word/document.xml").unwrap().unwrap().to_vec()).unwrap();
+    let mut bytes = Vec::new();
+    for (i, piece) in doc.split("aaa").enumerate() {
+        if i > 0 {
+            bytes.extend_from_slice(b"caf\xE9");
+        }
+        bytes.extend_from_slice(piece.as_bytes());
+    }
+    let ct = pkg.part("[Content_Types].xml").unwrap().unwrap().to_vec();
+    let rels = pkg.part("_rels/.rels").unwrap().unwrap().to_vec();
+    uo_opc::zip::write(
+        [("[Content_Types].xml", &ct[..]), ("_rels/.rels", &rels[..]), ("word/document.xml", &bytes[..])],
+        uo_opc::zip::WriteOptions::default(),
+    )
+    .unwrap()
+}
+
+#[test]
+fn invalid_utf8_is_refused_unless_the_flag_replaces_it() {
+    // SAFETY: every pointer passed is null with a null/zero length, a live buffer of this test, or a handle this test created and still owns; outs are writable locals.
+    unsafe {
+        let bad = invalid_utf8_docx();
+        // default (null limits, flags 0): refused as invalid data, naming the part and the option
+        assert_eq!(open(&bad).err(), Some(3));
+        let (code, msg) = last();
+        assert_eq!(code, 3);
+        assert!(msg.contains("word/document.xml") && msg.contains("UTF-8") && msg.contains("ReplaceInvalidUtf8"), "{msg}");
+        uo_editing_error_clear();
+        // the flag opens it with U+FFFD and names the part
+        let l = UoDocxLimits {
+            size: size_of::<UoDocxLimits>() as u32,
+            flags: docx_open_flag::REPLACE_INVALID_UTF8,
+            max_part_bytes: u64::MAX,
+            max_total_bytes: u64::MAX,
+            max_xml_depth: 256,
+            max_fields_per_story: 100_000,
+            max_field_nesting: 64,
+            reserved2: 0,
+        };
+        let d = open_with(&bad, &raw const l).unwrap();
+        let mut out = std::ptr::null_mut();
+        assert_eq!(uo_docx_replaced_text_parts(d, &raw mut out), 0);
+        assert_eq!(take_str(out), "word/document.xml");
+        // the clone keeps the mode (its untouched part still carries the bytes)
+        let mut c = std::ptr::null_mut();
+        assert_eq!(uo_docx_clone(d, &raw mut c), 0);
+        uo_docx_free(c);
+        uo_docx_free(d);
+        // a sound document: nothing replaced
+        let d = open(&shape_docx()).unwrap();
+        let mut out = std::ptr::null_mut();
+        assert_eq!(uo_docx_replaced_text_parts(d, &raw mut out), 0);
+        assert_eq!(take_str(out), "");
+        uo_docx_free(d);
+    }
+}
+
 fn expect(name: &str) -> Result<Vec<u8>, ()> {
     DocxDocument::open(&fixture(name)).and_then(|mut d| d.save()).map_err(|_| ())
 }
@@ -79,7 +139,7 @@ fn error_classes_and_codes() {
         // part bytes
         let l = UoDocxLimits {
             size: size_of::<UoDocxLimits>() as u32,
-            reserved: 0,
+            flags: 0,
             max_part_bytes: 100,
             max_total_bytes: u64::MAX,
             max_xml_depth: 256,

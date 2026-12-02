@@ -11,6 +11,8 @@ internal static unsafe partial class SlidesNative
     internal const uint DeckTrusted = 1;
     /// <summary>`DECK_TS_STRICT`: a .ppt converted as the frozen TS did (parity tests only).</summary>
     internal const uint DeckTsStrict = 2;
+    /// <summary>`DECK_REPLACE_INVALID_UTF8`: open a deck whose XML parts are not valid UTF-8 with U+FFFD.</summary>
+    internal const uint DeckReplaceInvalidUtf8 = 4;
     internal const uint JobCompress = 1;
     /// <summary>`SLIDES_JOB_TS_STRICT`: the frozen TS Slides for this PDF (parity tests only).</summary>
     internal const uint JobTsStrict = 2;
@@ -49,6 +51,9 @@ internal static unsafe partial class SlidesNative
 
     [LibraryImport(Library, EntryPoint = "uo_deck_is_legacy")]
     internal static partial int DeckIsLegacy(DeckHandle deck);
+
+    [LibraryImport(Library, EntryPoint = "uo_deck_replaced_text_parts")]
+    internal static partial int DeckReplacedTextParts(DeckHandle deck, out BufferHandle names);
 
     [LibraryImport(Library, EntryPoint = "uo_deck_info")]
     internal static partial int DeckInfo(DeckHandle deck, uint* count, double* widthEmu, double* heightEmu);

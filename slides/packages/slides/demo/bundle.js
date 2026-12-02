@@ -1,14 +1,15 @@
 import {
   onBrowserLangChange,
   pickLabels,
+  reportRecovery,
   uiLang,
   uiLocale
-} from "./chunks/chunk-TEX2SPSR.js";
+} from "./chunks/chunk-ES5UAS3F.js";
 import {
   DEFAULT_EMBEDDING,
   FontResolver,
   variantOf
-} from "./chunks/chunk-PVVTCEPO.js";
+} from "./chunks/chunk-AKENYVP7.js";
 
 // ../viewer/src/media-math.ts
 function mediaFadeAlpha(fade, playedMs, lenMs) {
@@ -613,7 +614,7 @@ var PluginRegistry = class {
     try {
       return fn() !== false;
     } catch (e) {
-      console.warn(`[${this.hooks.name}] plugin "${plugin.id}": ${what === "install" ? "instala\xE7\xE3o" : "remo\xE7\xE3o"} falhou`, e);
+      console.warn(`[${this.hooks.name}] plugin "${plugin.id}": ${what === "install" ? "install" : "uninstall"} failed`, e);
       return false;
     }
   }
@@ -1051,7 +1052,7 @@ var usefulAlt = (d) => d && !/^[\w .()-]+\.(png|jpe?g|gif|svg|emf|wmf|bmp|tiff?|
 var norm = (t) => t.replace(/\s+/g, " ").trim();
 function slideTitle(shapes) {
   if (!shapes) return "";
-  const own = shapes.filter((s) => !s.inherited);
+  const own = shapes.filter((s) => !s.inherited && !s.hidden);
   const t = own.find((s) => s.phType && TITLE_PH.has(s.phType) && s.hasText);
   const text = t?.paragraphs.map(norm).filter(Boolean).join(" ");
   if (text) return text;
@@ -1115,12 +1116,12 @@ var SlideA11y = class {
     const h = document.createElement("h2");
     h.textContent = label;
     this.content.appendChild(h);
-    this.skipText = slide.some((s) => !s.inherited && s.phType && TITLE_PH.has(s.phType) && s.hasText) ? null : title;
+    this.skipText = slide.some((s) => !s.inherited && !s.hidden && s.phType && TITLE_PH.has(s.phType) && s.hasText) ? null : title;
     for (const s of slide) this.appendShape(s);
     if (announce && !first) this.live.announce(label);
   }
   appendShape(s) {
-    if (s.inherited || s.phType && (SKIP_PH.has(s.phType) || TITLE_PH.has(s.phType))) return;
+    if (s.inherited || s.hidden || s.phType && (SKIP_PH.has(s.phType) || TITLE_PH.has(s.phType))) return;
     const alt = usefulAlt(s.descr);
     if (alt && (s.image || s.media || !s.paragraphs.some((p) => norm(p)))) {
       const img = document.createElement("div");
@@ -1240,6 +1241,11 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
   wrap = document.createElement("div");
   index = 0;
   /**
+   * The clickable areas of the last frame painted on the canvas (0.9.4 `linkAreas`): each text hyperlink where it was drawn
+   * (rotated, animated…) and the boxes of the shapes that take the click, which hide the links under them. Canvas pixels.
+   */
+  linkAreas = [];
+  /**
    * Decoded pictures (`<p:pic>`, backgrounds, fills…). Key = the part name. Shared between slides (a logo on every slide decodes
    * ONCE); a paint never waits: a picture still decoding is skipped and its `onload` paints again.
    */
@@ -1275,6 +1281,14 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
   static configureEngine(source) {
     _UniversalSlidesViewerElement.engineSource = source;
   }
+  /**
+   * The TS-parity harnesses' mode (`configureEngine({ tsStrict: true })`, every `SlidesRules::ts_*` switch): the viewer also
+   * keeps the frozen 0.9.2 TS viewer's rules of 0.9.4's changes — every slide (no hidden one skipped) and the shape-wide link
+   * hit-test of the read model. No product path sets it.
+   */
+  static tsStrict() {
+    return _UniversalSlidesViewerElement.engineSource?.tsStrict === true;
+  }
   /** Resolves when the open of the deck in the engine finished (with or without success: `us-loaded` / `us-engine-error`). */
   rustReady() {
     return this.rustOpening;
@@ -1282,7 +1296,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
   /** The engine's JS side (imported on demand, shared with the editor). */
   loadRustEngine() {
     const V = _UniversalSlidesViewerElement;
-    return V.rustMod ??= import("./chunks/rust-engine-PN6J4QGZ.js").then(
+    return V.rustMod ??= import("./chunks/rust-engine-KJGQGGXF.js").then(
       (m) => {
         V.rustModShared = m;
         return m;
@@ -1584,11 +1598,11 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
    * Paints the STILL slide `i` (navigation, thumbnail, export). The inline text editor's shape (`suppress`) goes to the engine; a
    * stopped module is the trap path (`rustFailed`).
    */
-  paintStill(ctx, i, scale, ox, oy, suppress) {
+  paintStill(ctx, i, scale, ox, oy, suppress, linkAreas) {
     const rs = this.rust;
     if (!rs) return;
     try {
-      const r = rs.paint(ctx, i, scale, ox, oy, suppress);
+      const r = rs.paint(ctx, i, scale, ox, oy, suppress, linkAreas);
       if (r.status === 11) this.rustFailed(stopped());
     } catch (error) {
       this.engineFault(error);
@@ -1991,8 +2005,22 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     }
     this.openRustLater(bytes);
   }
+  /**
+   * Hidden slides (`show="0"`) stay out of the viewer: navigation, counter, thumbnails, screen-reader text, `getSlideCount()` and
+   * `us-loaded` see only the visible ones (as PowerPoint's slide show; every slide hidden = all shown). The slide-show range
+   * (`sldRg`) still counts by the position in the file. The editor keeps them all (`false`).
+   */
+  skipHiddenSlides() {
+    return true;
+  }
   /** Switches the state to the new deck, already open in `rs`. `quiet` (an editor's recovery): no `us-loaded`, `index` kept. */
   installDeck(bytes, rs, quiet = false, index = 0) {
+    if (this.skipHiddenSlides() && !_UniversalSlidesViewerElement.tsStrict()) {
+      try {
+        rs.document?.setSkipHidden(true);
+      } catch {
+      }
+    }
     this.loadSeq++;
     this.srcUrl = this.getAttribute("src");
     this.stopPresentation();
@@ -2028,7 +2056,25 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     this.paint();
     this.controls?.renderThumbs();
     this.a11y?.setName(this.fileName());
+    if (!quiet) {
+      try {
+        this.recoveredParts = this.rustDoc()?.replacedTextParts() ?? [];
+      } catch {
+        this.recoveredParts = [];
+      }
+      reportRecovery(this, this.recoveredParts, "us-text-recovered");
+    }
     if (!quiet) this.dispatchEvent(new CustomEvent("us-loaded", { detail: { count: this.slideCount() } }));
+  }
+  /**
+   * The parts of the open presentation whose damaged text (invalid UTF-8) is read with U+FFFD; [] for a sound file. Word and
+   * System.Xml refuse such a file; the component opens it and dispatches `us-text-recovered` (`detail: { parts }`); the
+   * editor (`<universal-slides>`) also shows the recovery notice in its notice band.
+   */
+  recoveredParts = [];
+  /** The open presentation had damaged text that was recovered ({@link recoveredParts}). */
+  get recovered() {
+    return this.recoveredParts.length > 0;
   }
   /** The families the deck names. */
   deckFamilies() {
@@ -2411,7 +2457,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
    * the read model (the shape's media, its timing entry) and by the media states the engine computes for the same instant.
    * `media = false`: video/GIF stay on their poster (frozen picture).
    */
-  paintStageSlide(ctx, index, fit, media, stage, which) {
+  paintStageSlide(ctx, index, fit, media, stage, which, linkAreas) {
     const rs = this.rust, doc = this.rustDoc();
     if (!rs || !doc || !stage) return;
     let assets = null;
@@ -2438,7 +2484,8 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
       const r = rs.paintStage(ctx, stage.h, stage.at, which, fit.scale, fit.ox, fit.oy, {
         media: hasMedia,
         clock: this.media.clock,
-        mediaFrame: (i) => hasMedia ? frameOf(i) : null
+        mediaFrame: (i) => hasMedia ? frameOf(i) : null,
+        ...linkAreas ? { linkAreas } : {}
       });
       if (r.status === 11) this.rustFailed(stopped());
     } catch (error) {
@@ -2522,7 +2569,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     if (!slide || !fit || !z) return;
     this.media.fullScreen = null;
     if (progress >= 1) {
-      this.paintStageSlide(ctx, slide.index, fit, true, rstage, 0);
+      this.paintStageSlide(ctx, slide.index, fit, true, rstage, 0, this.linkAreas);
       this.paintFullScreenVideo(ctx, fit);
       if (this.media.mode === "realtime") this.media.syncRealtime();
       return;
@@ -2634,14 +2681,21 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
       e.preventDefault();
     }
   };
+  /**
+   * A hyperlink the viewer does not open by itself (a scheme other than http/https/mailto, a file path): nothing here; the
+   * editor hands it to its host's `openLink` (the desktop app shows Word's hyperlink security notice first).
+   */
+  openOtherLink(_url) {
+  }
   /** A hyperlink at the position: opens the address, or jumps to the slide / the position of the show. */
   onClick = (e) => {
     if (this.isEditing()) return;
     const hit = this.hitTestLink(e);
     if (hit) {
       if ("url" in hit) {
-        if (this.getAttribute("link-schemes") === "any") window.open(hit.url, "_blank", "noopener");
+        if (this.getAttribute("link-schemes") === "any") window.open(hit.url, "_blank", "noopener,noreferrer");
         else if (SAFE_LINK.test(hit.url.trim())) window.open(hit.url.trim(), "_blank", "noopener,noreferrer");
+        else this.openOtherLink(hit.url.trim());
       } else this.followJump(hit);
       e.preventDefault();
       return;
@@ -2671,36 +2725,65 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     return h && "url" in h ? h.url : null;
   }
   /**
-   * The hyperlink under the pointer: the boxes of the read model (`SlidesDocument.links`: the run's address, the shape's click and
-   * the jumps), from the top shape down, the run's address first in a shape.
+   * The hyperlink under the pointer (0.9.4): the clickable areas of the last frame painted (`linkAreas`) — each text hyperlink
+   * where it was drawn, the area on top winning, so a shape that takes the click (a fill, a picture, a table, a chart) hides the
+   * links under it and answers with its own click action, if any. Where no area is, the click action of a shape without a fill
+   * (the read model's boxes, `SlidesDocument.links`).
    */
   hitTestLink(e) {
     if (this.show?.ss.ended) return null;
     const fit = this.fit();
     if (!fit || this.index < 0 || this.index >= this.slideCount()) return null;
+    const doc = this.rustDoc();
+    if (!doc) return null;
     const rect = this.canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const doc = this.rustDoc();
-    if (!doc) return null;
     let boxes;
     try {
       boxes = doc.links(this.index, fit.scale, fit.ox, fit.oy);
     } catch {
       boxes = [];
     }
+    if (_UniversalSlidesViewerElement.tsStrict()) return this.hitModelBoxes(boxes, x, y);
+    const dpr = window.devicePixelRatio || 1;
+    const area = this.linkAreas.length ? this.rustModLoaded?.hitLinkArea(this.linkAreas, x * dpr, y * dpr) ?? null : null;
+    if (area?.target) return this.linkHit(area.target);
+    const clicks = boxes.filter((b) => b.source === "shape");
+    if (area) {
+      const own = clicks.find((b) => b.shape === area.shape);
+      return own ? this.linkHit(own.target) : null;
+    }
+    for (let k = clicks.length - 1; k >= 0; k--) {
+      const b = clicks[k];
+      if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) continue;
+      const hit = this.linkHit(b.target);
+      if (hit) return hit;
+    }
+    return null;
+  }
+  /**
+   * The TS-parity hit-test (`tsStrict`): the read model's boxes (the run's address, the shape's click and the jumps), from the
+   * top shape down, the run's address first in a shape — the frozen 0.9.2 viewer's shape-wide rule.
+   */
+  hitModelBoxes(boxes, x, y) {
     let hit = null;
     for (let k = boxes.length - 1; k >= 0; k--) {
       const b = boxes[k];
       if (hit && b.shape !== hit.shape) break;
       if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) continue;
-      const t2 = b.target;
-      if ("show" in t2 && (t2.show === "lastViewed" || t2.show === "end" && !this.show)) continue;
+      const t = b.target;
+      if ("show" in t && (t.show === "lastViewed" || t.show === "end" && !this.show)) continue;
       hit = b;
     }
-    if (!hit) return null;
-    const t = hit.target;
-    return "url" in t ? { url: t.url } : "slide" in t ? { slide: t.slide } : { show: t.show };
+    return hit ? this.linkHit(hit.target) : null;
+  }
+  /** A link target the viewer follows: an address, a slide (-1: one the viewer does not show), or a show jump that means something here. */
+  linkHit(t) {
+    if ("url" in t) return { url: t.url };
+    if ("slide" in t) return { slide: t.slide };
+    if (t.show === "lastViewed" || t.show === "end" && !this.show) return null;
+    return { show: t.show };
   }
   resize() {
     const dpr = window.devicePixelRatio || 1;
@@ -2743,6 +2826,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
     }
   }
   paintFrame() {
+    this.linkAreas = [];
     const ctx = this.canvas.getContext("2d");
     if (!ctx) return;
     if (this.auto) {
@@ -2771,7 +2855,7 @@ var UniversalSlidesViewerElement = class _UniversalSlidesViewerElement extends H
       this.badge.textContent = "";
       return;
     }
-    this.paintStill(ctx, this.index, fit.scale, fit.ox, fit.oy, this.suppressTextIdx());
+    this.paintStill(ctx, this.index, fit.scale, fit.ox, fit.oy, this.suppressTextIdx(), this.linkAreas);
     if (!this.controlsBuiltIn()) {
       ctx.strokeStyle = "rgba(0,0,0,.35)";
       ctx.lineWidth = 1;
@@ -2796,7 +2880,7 @@ function unrotate(r, px, py) {
   return [cx + dx * Math.cos(a) - dy * Math.sin(a), cy + dx * Math.sin(a) + dy * Math.cos(a)];
 }
 function selectable(sh) {
-  return !sh.inherited && !sh.dgmId && !sh.dgmTextOf && !!sh.xfrm;
+  return !sh.inherited && !sh.hidden && !sh.dgmId && !sh.dgmTextOf && !!sh.xfrm;
 }
 function hitShape(slide, px, py, fit) {
   for (let i = slide.shapes.length - 1; i >= 0; i--) {
@@ -2874,7 +2958,7 @@ function drawSelection(ctx, r, color, handles) {
 var TEXT_TYPES = /* @__PURE__ */ new Set([void 0, "title", "ctrTitle", "subTitle", "body", "obj"]);
 var FOOTER_TYPES = /* @__PURE__ */ new Set(["dt", "ftr", "sldNum", "hdr"]);
 function isEmptyPlaceholder(sh) {
-  if (sh.inherited || sh.phType === void 0 && sh.phIdx === void 0 || FOOTER_TYPES.has(sh.phType ?? "")) return false;
+  if (sh.inherited || sh.hidden || sh.phType === void 0 && sh.phIdx === void 0 || FOOTER_TYPES.has(sh.phType ?? "")) return false;
   if (sh.image || sh.table || sh.chartXml) return false;
   return !(sh.txBody?.paragraphs ?? []).some((p) => p.runs.some((r) => r.text.trim() !== ""));
 }
@@ -2916,6 +3000,7 @@ function slideFromWire(s) {
   const shapes = s.shapes.map((w) => {
     const sh = { id: w.id, name: w.name };
     if (w.inherited) sh.inherited = true;
+    if (w.hidden) sh.hidden = true;
     if (w.textBox) sh.isTextBox = true;
     if (w.media) sh.media = true;
     if (w.image) sh.image = true;
@@ -3020,6 +3105,8 @@ var EditJournal = class {
   base;
   /** the session was dirty at the checkpoint (a fresh session opens clean) */
   baseDirty = false;
+  /** the "Maximum number of undos" in force at the base (the replay sets it before the recorded calls) */
+  baseLevels = null;
   entries = [];
   payload = 0;
   /** Recorded payload (bytes). */
@@ -3042,9 +3129,10 @@ var EditJournal = class {
     return this.payload > this.limits.maxBytes || this.entries.length > this.limits.maxEntries;
   }
   /** A new base: the session's package now (`save()`), and whether it was dirty; the recorded calls go. */
-  checkpoint(base, dirty) {
+  checkpoint(base, dirty, levels = this.baseLevels) {
     this.base = base;
     this.baseDirty = dirty;
+    this.baseLevels = levels;
     this.entries.length = 0;
     this.payload = 0;
   }
@@ -3060,6 +3148,13 @@ var EditJournal = class {
    */
   replay(s, count = this.entries.length) {
     let sid = -1;
+    if (this.baseLevels !== null) {
+      try {
+        s.setUndoLevels(this.baseLevels);
+      } catch (cause) {
+        throw new JournalReplayError(0, cause);
+      }
+    }
     for (let i = 0; i < count; i++) {
       const e = this.entries[i];
       try {
@@ -3088,6 +3183,9 @@ var EditJournal = class {
           case "fonts":
             s.setFontEmbedding(e.o);
             break;
+          case "levels":
+            s.setUndoLevels(e.n);
+            break;
         }
       } catch (cause) {
         throw new JournalReplayError(i, cause);
@@ -3111,6 +3209,8 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
   /** Opção "incorporar fontes no arquivo" desta apresentação (lida do
    *  presentation.xml ao abrir; padrões do PowerPoint num deck sem a opção). */
   fontEmbedding = { ...DEFAULT_EMBEDDING.slides };
+  /** PowerPoint's "Maximum number of undos" (gate P1): 20 by default, 3 to 150. */
+  undoLevelsValue = 20;
   /** Forma selecionada (índice no slide atual) — só com a interface embutida. */
   selected = null;
   /** Interface embutida ligada: seleção por clique, arrastar, alças, teclas. */
@@ -3125,6 +3225,15 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
   documentPath = null;
   /** Integração opcional com o app hospedeiro (Electron/PWA) — ver UniversalSlidesHost. */
   appHost = null;
+  /** A link the viewer does not open itself (file:, paths, registered protocols): the host's openLink, else nothing. */
+  openOtherLink(url) {
+    const host = this.appHost;
+    if (!host?.openLink || !url) return;
+    try {
+      void Promise.resolve(host.openLink(url)).catch(() => void 0);
+    } catch {
+    }
+  }
   // ───────────────────────── the engine session ─────────────────────────
   // The PACKAGE is the engine's: every edit, undo/redo and the save (with fonts) go through the editing session of the wasm module
   // (`uo-slides-editor.wasm`) over the SAME deck the viewer paints (thumbnails, still slide, presentation). The answers name the
@@ -3191,7 +3300,7 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
   /** The editor's and the viewer's engine code (dynamic import; once). */
   rxLoad() {
     const E = _UniversalSlidesElement;
-    return E.rxMod ??= import("./chunks/rust-editor-UJ35HJT4.js").then(async (lib) => {
+    return E.rxMod ??= import("./chunks/rust-editor-Q2TGJXV2.js").then(async (lib) => {
       E.rxVmShared = await this.loadRustEngine();
       E.rxLibShared = lib;
       return lib;
@@ -3258,6 +3367,7 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
     if (!journal) {
       s.setTextLang(lang);
       s.setRandomSeed(seed);
+      s.setUndoLevels(this.undoLevelsValue);
     }
     const rs = new vm.RustSlides({
       fontStack: this.fontStackFor,
@@ -3277,6 +3387,7 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
     this.rxState = s.state().state;
     this.rxSlides = [];
     this.journal = journal ?? new EditJournal(bytes, seed, lang);
+    if (!journal) this.journal.baseLevels = this.undoLevelsValue;
     if (!journal) {
       this.fontEmbedding = { ...DEFAULT_EMBEDDING.slides };
       this.selected = null;
@@ -3295,7 +3406,7 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
     j.record(e);
     if (!j.full) return;
     try {
-      j.checkpoint(s.save(), !!this.rxState?.dirty);
+      j.checkpoint(s.save(), !!this.rxState?.dirty, this.undoLevelsValue);
     } catch {
     }
   }
@@ -3499,7 +3610,7 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
     _UniversalSlidesElement.registry.disconnect(this);
     this.unsubscribeChromeLang?.();
     this.unsubscribeChromeLang = null;
-    if (this.chromeLoaded) void import("./chunks/chrome-YVWXXV6H.js").then((m) => {
+    if (this.chromeLoaded) void import("./chunks/chrome-6ANCJREE.js").then((m) => {
       if (!this.isConnected) m.teardownChrome(this);
     });
   }
@@ -3529,11 +3640,11 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
     const req = ++this.chromeReq;
     if (!this.chromeActive()) {
       if (!this.chromeLoaded) return;
-      const m2 = await import("./chunks/chrome-YVWXXV6H.js");
+      const m2 = await import("./chunks/chrome-6ANCJREE.js");
       if (req === this.chromeReq) m2.teardownChrome(this);
       return;
     }
-    const m = await import("./chunks/chrome-YVWXXV6H.js");
+    const m = await import("./chunks/chrome-6ANCJREE.js");
     if (req !== this.chromeReq || !this.isConnected) return;
     this.chromeLoaded = true;
     const lang = uiLang(this);
@@ -3673,7 +3784,7 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
       try {
         out.push(plugin.toolbar({ editor: this, lang, theme: this.effectiveTheme, ui: kit }));
       } catch (e) {
-        console.warn(`[universal-slides] plugin "${plugin.id}": toolbar falhou`, e);
+        console.warn(`[universal-slides] plugin "${plugin.id}": toolbar failed`, e);
       }
     }
     return out;
@@ -3787,6 +3898,23 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
   textLang() {
     return uiLocale(uiLang(this));
   }
+  /**
+   * PowerPoint's "Maximum number of undos" (File > Options > Advanced): how many steps Undo can walk back. 20 by default, as
+   * PowerPoint; clamped to PowerPoint's range 3-150. Lowering it drops the oldest steps at once. Kept across presentations.
+   */
+  get undoLevels() {
+    return this.undoLevelsValue;
+  }
+  set undoLevels(n) {
+    const v = Math.min(150, Math.max(3, Math.trunc(Number(n)) || 20));
+    this.undoLevelsValue = v;
+    const s = this.rxLive();
+    if (s) {
+      this.rxState = this.rxCall(s, () => s.setUndoLevels(v)).state;
+      this.journalRecord({ k: "levels", n: v });
+      this.notifyDirty();
+    }
+  }
   // ───────────────────────── fontes no arquivo ─────────────────────────
   /** Opção "incorporar fontes no arquivo" desta apresentação. */
   getFontEmbedding() {
@@ -3830,6 +3958,10 @@ var UniversalSlidesElement = class _UniversalSlidesElement extends UniversalSlid
   }
   /** O editor tem a própria interface: sem a barra de controles do viewer. */
   controlsBuiltIn() {
+    return false;
+  }
+  /** O editor mostra os slides ocultos (miniatura esmaecida, Slide › Mostrar). */
+  skipHiddenSlides() {
     return false;
   }
   isEditing() {
@@ -4797,6 +4929,8 @@ if (bridge) {
     setDirty: bridge.setDirty ? (d, n) => bridge.setDirty(d, n) : void 0,
     onSaveBeforeClose: bridge.onSaveBeforeClose ? (cb) => bridge.onSaveBeforeClose(cb) : void 0,
     closeWindow: bridge.closeWindow ? () => bridge.closeWindow() : void 0,
+    // hyperlinks the component does not open itself: Word's hyperlink security notice in the main process
+    openLink: bridge.openLink ? (u) => bridge.openLink(u) : void 0,
     setTitleTheme: bridge.setTitleTheme ? (d) => bridge.setTitleTheme(d) : void 0,
     setTitle,
     // janela sem moldura (titleBarOverlay): a linha de título reserva os controles e arrasta a janela

@@ -36,10 +36,17 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
   ocorrência (S7, mesmo resultado). No corpus de paridade (2.802 documentos) só o documento de teste das falhas muda. No app
   desktop, links http/https/mailto do Write passam a abrir no navegador, como no Word (antes eram bloqueados); no editor,
   `HTTPS://` também abre. **Ficam com você:** (1) no desktop, outros esquemas (`file:`, protocolos registrados): o Word abre
-  depois de pedir confirmação; nós não abrimos — recomendo manter fechado (é o caminho de ataques como o `ms-msdt:`) → **resposta 01/12: igual ao Word** (confirmação e abre);
+  depois de pedir confirmação; nós não abrimos — recomendo manter fechado (é o caminho de ataques como o `ms-msdt:`) → **resposta 01/12: igual ao Word** (confirmação e abre)
+  — **feito em 01/12** (2ª rodada, `uo-docx-d3.md` §9 "SEC2 round 2"): o app mostra o aviso de segurança de hiperlink do Word
+  (padrão Não; para programa/script, o aviso "Abrindo…" com o alerta de vírus) e só então o sistema abre; `javascript:`,
+  `data:`, `ms-msdt:` e afins são recusados; os editores entregam esses links ao host por `openLink`;
   (2) UTF-8 inválido: o Word recusa, nós mostramos com `�` — recomendo recusar só na API .NET → **resposta 01/12:** recusar
   na API .NET com opção de desligar a recusa e um método `Try…` que devolve `false` em vez de lançar, embasado no que outras
-  bibliotecas fazem; nos componentes pode abrir, se abrir não for risco, mostrando um aviso de recuperação como o do Word; (3) S7: limite de trabalho por
+  bibliotecas fazem; nos componentes pode abrir, se abrir não for risco, mostrando um aviso de recuperação como o do Word — **feito
+  em 01/12** (2ª rodada): nenhuma biblioteca conserta por padrão (Open XML SDK/System.Xml, POI/NPOI e python-docx lançam; só o
+  lxml tem `recover` opcional); no .NET, `ReplaceInvalidUtf8` (padrão: recusar com `InvalidDataException`), `TryOpen` nos três
+  e `ReplacedTextParts`; nos componentes abre (a troca por U+FFFD não muda estrutura nem cria link), com aviso na faixa,
+  `recovered` e o evento `*-text-recovered`; (3) S7: limite de trabalho por
   chamada para modelos vindos de usuários; (4) S2: lista fechada de tipos de relacionamento do pacote (o Word guarda tipos
   desconhecidos; hoje seguimos o Word). → **(3) e (4), 01/12:** o mantenedor pediu recomendações elaboradas, com o que outras
   bibliotecas fazem, antes de decidir.
@@ -158,7 +165,138 @@ causar trabalho quadrático, lento (S7); parte em `windows-1252` é lida como UT
 **Opções:** a) corrigir todas na 0.10 (o resultado do sanitizador muda em relação à 0.9 — mais seguro); b) manter igual
 ao C# 0.9; c) corrigir só algumas [quais].
 **Recomendo:** (a). A 0.10 já quebra API; não há motivo para manter falhas de segurança por compatibilidade.
-**Resposta:**
+**Resposta:** (a), 01/12 — feito (1º e 2º turnos; ver os itens no topo).
+
+### SEC2 — S7 e S2: recomendações
+(Pesquisa de 01/12 pedida na resposta do SEC2, pontos (3) e (4); nada foi implementado. Medições nesta máquina, build
+release, com um teste descartável sobre a API pública `editing-api`, já apagado.)
+
+#### S7 — Limite de trabalho no `Replace` e no `ReplaceTextWithImage` com modelos vindos de usuários
+**O que é:** o host abre um modelo .docx (que pode ter sido enviado por um usuário) e troca marcadores como `#{Nome}` por
+texto (`Replace`) ou por imagem (`ReplaceTextWithImage`). Quando um parágrafo tem MUITAS ocorrências, cada troca refaz um
+trabalho do tamanho do parágrafo inteiro, então o tempo cresce com o quadrado do número de ocorrências (ou pior). Medido:
+
+| Ocorrências num só parágrafo | 1.000 | 5.000 | 20.000 | 80.000 |
+|---|---|---|---|---|
+| `Replace`, uma ocorrência por trecho (run) | 0,9 ms | 13 ms | 0,32 s | 10,5 s |
+| `Replace`, todas no mesmo trecho de texto | 7 ms | 0,38 s | 6,1 s | 105 s |
+| `ReplaceTextWithImage`, uma por trecho | 0,19 s | 8,9 s | **312 s** | — |
+| `ReplaceTextWithImage`, todas no mesmo trecho | 0,14 s | 6,8 s | **262 s** | — |
+| as duas, uma ocorrência por parágrafo (caso normal) | ≤ 6,1 ms | ≤ 49 ms | ≤ 0,65 s | ≤ 0,8 s |
+
+O parágrafo de 20.000 trechos tem 900 KB de XML e **2,7 KB compactado**: um upload minúsculo prende um núcleo do servidor
+por 5 minutos. Os tetos de abertura (256 MiB por parte, 20 milhões de elementos) deixam passar parágrafos muito maiores:
+1 MB de texto num trecho só (≈ 500 mil ocorrências) daria ≈ 1 h no `Replace`; 100 mil trechos (13 KB compactado), de 2 a 5 h
+no `ReplaceTextWithImage`. A busca em si NÃO é o problema: o "recomeça uma posição depois" do registro (§9) é linear na
+prática — 4 milhões de caracteres "aaaa…" levam 35 ms buscando "aab", 116 ms quando todo acerto é recusado por não ser
+palavra inteira, 58 ms com um termo de 64 caracteres. O custo está em refazer o texto do parágrafo a cada troca (na imagem,
+duas reconstruções por ocorrência) e em reescrever o trecho inteiro a cada troca quando várias caem no mesmo trecho.
+**O que outras bibliotecas fazem:** nenhuma põe orçamento de trabalho no localizar/substituir. O padrão é teto na ENTRADA
++ algoritmo linear: Open XML SDK `OpenSettings.MaxCharactersInPart` (0 = sem limite; a documentação diz que é contra
+negação de serviço); Apache POI `ZipSecureFile` (taxa mínima de compressão, tamanho máximo de entrada e de texto).
+OpenXmlPowerTools (`TextReplacer`, `OpenXmlRegex.Replace`), docx4j (`VariablePrepare` + `variableReplace`), NPOI (não tem
+substituir; o host percorre os trechos) e docxtemplater não documentam limite; o `OpenXmlRegex` só herda o `matchTimeout`
+do `Regex` que o chamador passa (o .NET: padrão infinito, `RegexMatchTimeoutException`). O Aspose.Words (`Range.Replace` +
+`FindReplaceOptions`) não tem tempo máximo nem contagem; o host pode parar devolvendo `ReplaceAction.Stop` no
+`IReplacingCallback` — e o que já foi trocado fica trocado. Motores de modelo: o `SandboxedEnvironment` do Jinja2 (usado pelo
+python-docx-template quando o host pede) bloqueia acesso perigoso e limita `range()` a 100.000 itens, e a documentação manda
+limitar CPU e memória do processo; o Liquid (Shopify) é o único com orçamento de verdade — contadores, não relógio
+(`render_length_limit` = bytes de saída, `render_score_limit`, `assign_score_limit` → erro "Memory limits exceeded").
+**Opções:**
+a) como está — os tetos de abertura não bastam (tabela acima);
+b) tornar linear, com o MESMO resultado: montar o texto do parágrafo uma vez e trocar de trás para frente sem remontar (o
+`Replace` de texto já faz assim; falta o de imagem), reescrever cada trecho de texto uma vez só com todas as suas trocas e
+achar o trecho por busca binária. Esperado: as linhas de 20.000/80.000 caem para a ordem de 0,1–1 s, como a linha "uma por
+parágrafo". Conferido pelos 100.872 itens do `parity_d3` e pelos testes do `sec2_sanitizer`;
+c) orçamento por contagem: `DocxLimits.MaxReplacementsPerCall` (novo `OfficeLimit.Replacements`). Com o algoritmo
+quadrático o teto teria de ser ~2.000 por chamada para ficar seguro, o que recusa modelos legítimos com milhares de
+parágrafos de um marcador cada (que são lineares e rápidos) — contagem por chamada mede a coisa errada;
+d) o resultado obedece aos MESMOS tetos da abertura: antes de mexer, contar as ocorrências (a busca é linear) e estimar o
+crescimento da parte (elementos e bytes da troca × ocorrências; uma imagem acrescenta ≈ 25 elementos); se passar de
+`MaxXmlElements`/`MaxPartBytes`, lançar `OfficeLimitExceededException` (o tipo único da D3A-1, `Limit` = `XmlElements` ou
+`PartBytes`, `Stage = "edit"`, um valor novo ao lado de "read"/"layout"/"pdf") SEM ter alterado o documento. É a ideia do
+`render_length_limit` do Liquid, sem opção nova. Protege do outro lado do problema, que (b) não resolve: trocar um
+marcador repetido 1 milhão de vezes por um texto de 1 KB gera 1 GB;
+e) tempo máximo ou `CancellationToken`: é o idioma do .NET, mas o resultado depende da máquina, exige um sinal de
+cancelamento atravessando a fronteira nativa em cada laço e, como no Aspose, deixa o documento meio trocado.
+**Custo:** (b) meio dia a um dia, com a paridade como rede; (d) algumas horas (um valor novo de `Stage`, uma linha no
+CHANGELOG); (c) e (e) mais caros e piores.
+**Risco:** (b) baixo — o resultado é o mesmo, conferido pela paridade; (d) só afeta quem geraria uma parte acima dos tetos
+que a própria abertura já recusaria.
+**Recomendo:** (b) + (d). Para quem usa a API: modelos normais dão o mesmo documento, mais rápido; um modelo hostil que
+faria o documento explodir passa a dar `OfficeLimitExceededException` — a mesma exceção que o host já trata na abertura —
+antes de qualquer mudança. Sem opção nova, sem relógio. Corrigir a frase do §9 (a busca não é quadrática).
+**Fontes:** [OpenSettings.MaxCharactersInPart](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.packaging.opensettings.maxcharactersinpart) ·
+[POI ZipSecureFile](https://poi.apache.org/apidocs/dev/org/apache/poi/openxml4j/util/ZipSecureFile.html) ·
+[Aspose ReplaceAction](https://reference.aspose.com/words/net/aspose.words.replacing/replaceaction/) e
+[FindReplaceOptions](https://reference.aspose.com/words/net/aspose.words.replacing/findreplaceoptions/) ·
+[OpenXmlRegex.cs](https://github.com/OfficeDev/Open-Xml-PowerTools/blob/vNext/OpenXmlPowerTools/OpenXmlRegex.cs) ·
+[.NET: tempo máximo em regex](https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-regex#use-time-out-values) ·
+[Jinja sandbox](https://jinja.palletsprojects.com/en/stable/sandbox/) ·
+[Liquid resource_limits.rb](https://github.com/Shopify/liquid/blob/master/lib/liquid/resource_limits.rb).
+**Resposta (01/12):** `CancellationToken` obrigatório no `Replace`/`ReplaceTextWithImage`; ter tempo máximo ou não fica
+com quem programa. Antes de fechar o resto, medir como as outras bibliotecas se comportam com o mesmo modelo hostil (no
+trial, se der).
+
+#### S2 — Lista fechada de tipos de relacionamento do pacote (`_rels/.rels`)
+**O que é:** o `_rels/.rels` é o índice da raiz do pacote: diz onde está o documento principal e o que mais vem junto. Desde
+01/12 o sanitizador limpa ali o mesmo que nas partes (tipos perigosos como macros e OLE, relacionamentos externos que não
+são link, links com esquema proibido); o resto fica — inclusive faixa de opções personalizada (`customUI`), painel de
+suplemento que abre com o documento (`webextensiontaskpanes`), assinatura digital e tipos desconhecidos, com as partes a
+que apontam. A alternativa é uma lista fechada: só ficam os tipos que o Office lê e que são inofensivos.
+**Onde isso chega no nosso código (a superfície real):** os leitores do Write, Sheet e Slides (visualizadores, editores, PDF,
+conversor) NUNCA leem o `_rels/.rels`: abrem `word/document.xml`, `xl/workbook.xml`, `ppt/presentation.xml` e
+`docProps/core.xml` por caminho fixo — um relacionamento estranho na raiz não faz nada na tela nem no PDF. Só a API .NET de
+edição lê a raiz: para achar a parte principal (`officeDocument` interno; senão `word/document.xml`), as propriedades
+(core/app/custom) e, ao salvar, para decidir o que guardar: toda parte alcançável a partir do `_rels/.rels` sobrevive à
+coleta de lixo. Ou seja: o risco é o que o documento "limpo" CARREGA para o próximo programa (o Word do usuário final,
+outra ferramenta, um arquivo guardado como seguro), não o que nós fazemos com ele.
+**O que o Word faz** (medido no 1º turno + documentação): lê só documento principal, propriedades, miniatura, assinatura,
+`customUI`, painéis de suplemento e rótulo de confidencialidade (`classificationlabels` → `docMetadata/LabelInfo.xml`);
+ignora e GUARDA tipos desconhecidos ao salvar; ignora e descarta link na raiz; recusa o arquivo com link interno
+`javascript:`. Risco de cada um no documento limpo aberto no Word: `customUI` num .docx sem macros (o sanitizador já tira)
+não roda código, mas pode desenhar uma guia falsa ("Habilitar conteúdo") — engenharia social; painel de suplemento faz o
+Word oferecer/abrir um suplemento web escolhido pelo autor do arquivo (com pedido de confiança) — é o único item ativo;
+assinatura deixa de ser válida depois da limpeza (os bytes mudam) e só gera aviso; miniatura é uma imagem mostrada pelo
+Explorer; tipo desconhecido não faz nada no Word, mas leva bytes arbitrários dentro de um documento que o host considera
+limpo. O rótulo de confidencialidade é legítimo e precisa FICAR: tirá-lo apaga a classificação da empresa sem aviso.
+**O que outras bibliotecas fazem:** as que PRESERVAM o pacote guardam tudo — System.IO.Packaging aceita qualquer tipo na
+raiz (só recusa alvo interno absoluto); o Open XML SDK carrega tipo desconhecido como `ExtendedPart` e o salva, e o
+validador não reclama de `ExtendedPart` (só de parte CONHECIDA fora do lugar, `PartIsNotAllowed`;
+`MarkupCompatibilityProcessSettings` trata marcação `mc:` dentro do XML, não relacionamentos); Apache POI (`OPCPackage`) e
+docx4j (carrega como `BinaryPart`, com aviso) também guardam e regravam. O LibreOffice lê só o que conhece e, ao salvar,
+monta um pacote novo a partir do próprio modelo — o desconhecido some (lista fechada "por reconstrução"). As ferramentas
+de SEGURANÇA usam lista fechada: OWASP (validação por lista permitida, não por lista proibida), os sanitizadores de HTML
+(tags, atributos e esquemas permitidos) e os produtos de "desarmar e reconstruir" documentos. Nenhum sanitizador de OOXML
+documenta a raiz. No corpus de paridade (2.802 documentos) os tipos na raiz são só `officeDocument` (2.799), propriedades
+core/app (15), custom (1) e o link do documento de teste das falhas — a lista fechada não mudaria nenhum outro.
+**Opções:**
+a) como está: regras de exclusão (= o Word, que guarda o desconhecido);
+b) lista fechada: ficam `officeDocument`, propriedades core/app/custom, miniatura e rótulo de confidencialidade (também
+nas grafias do OOXML Strict); sai todo o resto — `customUI`, painéis de suplemento, assinatura, desconhecidos — e as
+partes deles somem no salvar (ficam inalcançáveis);
+c) meio-termo: (a) + tirar os conhecidos ativos ou inúteis (`customUI`, painéis de suplemento, assinatura); desconhecido
+fica, como no Word;
+d) (b) com uma opção para o host manter tipos a mais (`SanitizeOptions`), para quem precisar levar algo próprio.
+**Custo:** pequeno em todas — uma lista, testes no `sec2_sanitizer`; o `csharp_09` continua igual (paridade com o C#
+intacta) e no corpus só o documento de teste muda.
+**Risco:** (b) pode tirar um tipo novo que um Office futuro venha a ler; como nada do conteúdo visível depende da raiz além
+do `officeDocument`, o pior caso é perder esse extra no documento limpo. (a)/(c) deixam passar o que não conhecemos.
+**Recomendo:** (b), sem a opção de (d) por enquanto (entra se um host pedir). O sanitizador é a fronteira de segurança do
+host, e fronteira de segurança usa lista fechada; a raiz tem poucos tipos legítimos, e o que sai não aparece no documento.
+Para quem usa a API: o documento limpo perde personalizações de faixa de opções, painéis de suplemento, assinatura (que já
+estaria inválida) e extras desconhecidos do pacote; texto, propriedades, rótulo de confidencialidade e miniatura ficam. Os
+componentes web e o app desktop não mudam (não leem a raiz).
+**Fontes:** [Open XML SDK PackageValidator.cs](https://github.com/dotnet/Open-XML-SDK/blob/main/src/DocumentFormat.OpenXml.Framework/Validation/PackageValidator.cs) ·
+[ExtendedPart](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.packaging.extendedpart) ·
+[POI OPCPackage](https://poi.apache.org/apidocs/dev/org/apache/poi/openxml4j/opc/OPCPackage.html) ·
+[docx4j Load3.java](https://github.com/plutext/docx4j/blob/master/docx4j-core/src/main/java/org/docx4j/openpackaging/io3/Load3.java) ·
+[LibreOffice oox xmlfilterbase.cxx](https://git.libreoffice.org/core/+/refs/heads/master/oox/source/core/xmlfilterbase.cxx) ·
+[Suplemento que abre com o documento](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/automatically-open-a-task-pane-with-a-document) e
+[avisos de confiança](https://learn.microsoft.com/en-us/office/dev/add-ins/publish/manage-trust-options) ·
+[rótulo de confidencialidade na raiz (exemplo)](https://github.com/catamphetamine/write-excel-file/blob/master/README_FEATURE_SENSITIVITY_LABEL.md) ·
+[OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html).
+**Resposta (01/12):** (b) lista fechada.
 
 ## Write — decisões de verdade
 

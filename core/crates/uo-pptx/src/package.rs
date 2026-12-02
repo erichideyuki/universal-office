@@ -35,6 +35,8 @@ pub struct PartStore {
     entries: Vec<PartEntry>,
     index: FxHashMap<Box<str>, u32>,
     next_gen: u64,
+    /// the XML parts of the file whose text is not valid UTF-8 (decoded with U+FFFD; gate SEC2 round 2)
+    replaced_text: Vec<String>,
 }
 
 impl PartStore {
@@ -66,6 +68,13 @@ impl PartStore {
     /// The parts in store (ZIP) order.
     pub fn entries(&self) -> &[PartEntry] {
         &self.entries
+    }
+
+    /// The XML parts of the opened file whose text is not valid UTF-8, read with U+FFFD for the invalid bytes (gate
+    /// SEC2 round 2: Word refuses such a file; the components open it with a recovery notice, the .NET API refuses it
+    /// unless asked to replace). Empty for a sound file and for a store not loaded from a ZIP.
+    pub fn replaced_text_parts(&self) -> &[String] {
+        &self.replaced_text
     }
 
     /// `partNames()`.
@@ -171,5 +180,16 @@ pub fn load(bytes: &[u8], opc: &uo_opc::Limits) -> Result<PartStore, PptxError> 
     if store.get("ppt/presentation.xml").is_none() {
         return Err(PptxError::NoPresentation);
     }
+    // every part is in memory: the check is a UTF-8 validation of the XML ones (the Slides readers decode them as
+    // UTF-8 with U+FFFD, a windows-1252 declaration included)
+    store.replaced_text = store
+        .entries
+        .iter()
+        .filter(|e| {
+            uo_opc::package::is_text_part_name(&e.name)
+                && std::str::from_utf8(e.bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&e.bytes)).is_err()
+        })
+        .map(|e| e.name.to_string())
+        .collect();
     Ok(store)
 }

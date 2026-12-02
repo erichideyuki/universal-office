@@ -404,6 +404,18 @@ pub unsafe extern "C" fn uo_slides_size(deck: *const UoSlidesDeck) -> *mut UoBuf
     buf(OK, o.0)
 }
 
+/// The XML parts of the opened file whose damaged text (invalid UTF-8) is read with U+FFFD: UTF-8 lines, empty for a sound
+/// file (gate SEC2 round 2: the component shows a recovery notice).
+///
+/// # Safety
+/// `deck` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_replaced_text(deck: *const UoSlidesDeck) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `deck` is null or a live handle.
+    let Some(d) = (unsafe { deck.as_ref() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, d.deck.parts().replaced_text_parts().join("\n").into_bytes())
+}
+
 /// The speaker notes of slide `index` (UTF-8; empty when there are none).
 ///
 /// # Safety

@@ -707,6 +707,13 @@ impl Session {
         self.dirty
     }
 
+    /// The parts whose text had invalid UTF-8 replaced by U+FFFD when they were read ([`Book::replaced_text_parts`];
+    /// gate SEC2 round 2).
+    #[must_use]
+    pub fn replaced_text_parts(&self) -> Vec<String> {
+        self.book.replaced_text_parts()
+    }
+
     /// `setDirty(v)` (the host clears it after saving).
     pub fn set_dirty(&mut self, v: bool) {
         self.dirty = v;

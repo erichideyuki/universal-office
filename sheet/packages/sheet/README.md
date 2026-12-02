@@ -215,9 +215,15 @@ sheet.host = {
   closeWindow: () => bridge.close(),
   setTitleTheme: (dark, barColor) => bridge.setTitleTheme(dark, barColor),  // window buttons
   setTitle: (title) => { document.title = title; },
+  openLink: (url) => bridge.openLink(url),  // a hyperlink to file:, a path or a registered protocol
   windowControlsOverlay: true, // frameless window: reserve the OS window buttons, drag by the title row
 };
 ```
+
+`openLink(url)` receives, after a `us-link-click` nobody cancelled, the
+hyperlinks the sheet does not open by itself (a scheme other than `http`,
+`https`, `mailto`; a file path). Without it they do not open. The desktop app
+shows Word's hyperlink security notice first.
 
 `openWorkbook(sheet, bytes, name, { path })` (exported) opens a workbook the
 way File › Open does: title, file name and, with `path`, where Save writes.
@@ -259,6 +265,7 @@ sheet.use({
 | `loadXlsx(bytes: Uint8Array): Promise<void>` | Opens .xlsx or .xls on the workbook's active sheet; resolves when it is open, rejects on an invalid file. Workbooks whose saved values are out of date are recalculated on open, as Excel does in automatic mode. |
 | `newWorkbook(): Promise<void>` | A blank workbook (one sheet, `Sheet1`/`Planilha1`, Aptos Narrow 11). |
 | `saveXlsx(): Uint8Array` | Commits any edit in progress and returns the .xlsx. Parts that were not edited are kept as they were. |
+| `exportAs(kind, xlsx, { fonts, signal, monitor }): Promise<Uint8Array \| string>` | Exports .xlsx bytes (usually `saveXlsx()`) as `'pdf'` (paginated as Excel prints; `fonts(fallback)` gives the TrueType faces), `'ods'`, `'csv'`, `'tsv'`, `'html'`, `'md'` or `'xml'` (text formats as a string). `signal` (an `AbortSignal`) rejects with `signal.reason`, at once when it is already aborted or when it fires (the engine writes the file in one call, which finishes in the background; its result is dropped); `monitor(m)` is called once, synchronously, and `m` dispatches one `progress` event at the end (`loaded` = `total` = the pages of the PDF). |
 | `UniversalSheetElement.configureEngine({ wasm, xlsWasm, exportWasm })` | Where the WebAssembly modules come from (see [WebAssembly is required](#webassembly-is-required)). |
 | `isDirty()` · `setDirty(v)` | Changed since loading (or since `setDirty(false)`, which the bars call after saving). |
 | `getSheetNames()` · `selectSheet(i)` · `activeSheet` | Sheets (tabs). |
@@ -306,6 +313,7 @@ bar.addEventListener('keydown', (e) => {
 | `us-edit` | `{ ref, text }` | A cell was written. |
 | `us-change` | `{ kind }` | The workbook changed (edit, format, resize, merge, view, undo…) — once per task. |
 | `us-load` | `{ reload }` | A workbook is being loaded (`loadXlsx`, `newWorkbook`). |
+| `us-text-recovered` | `{ parts }` | Just before `us-ready`: the workbook had damaged text (an XML part that is not valid UTF-8), read with U+FFFD for the bytes that could not be decoded (Word and System.Xml refuse such a file). The notice band shows the recovery notice unless the host has its own notice there; `sheet.recovered` / `sheet.recoveredParts` say the same. |
 | `us-ready` | — | The loaded workbook is open in the engine (`ready` resolved). |
 | `us-error` | `{ code, message }` | Something failed: `no-webassembly`, `open` (the workbook could not be opened), `engine` (the engine stopped; open the workbook again), `command` (one operation failed and changed nothing). |
 | `us-link-click` | `{ ref, address, location }` | Cancelable: a hyperlink was clicked. Not cancelled, an `http:`, `https:` or `mailto:` address opens in a new window and an internal location selects its sheet and cell; other schemes open only if the page handles the event. |

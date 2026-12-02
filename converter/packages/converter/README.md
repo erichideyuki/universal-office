@@ -95,6 +95,14 @@ Each pair is also exported as a function, with typed options:
 - PPTX: `images`, `fullDocument` (HTML); for the PDF `fonts`, `compress`.
 - Every Office format: `trusted` (input you trust: the engine's default limits
   instead of the caps for untrusted uploads), `signal` (an `AbortSignal`).
+- Every PDF: `signal` and `monitor`, the pattern of the web platform. An aborted `signal` rejects with
+  `signal.reason` (at once when it is already aborted; an `AbortError` by default, a `TimeoutError` from
+  `AbortSignal.timeout(ms)`). `monitor(m)` is called once, synchronously, with an `EventTarget` that dispatches
+  `progress` events (`loaded` = pages written, `total` = pages). `docxToPdf` writes the pages one by one on the calling
+  thread, giving the event loop a turn every few milliseconds: the abort stops it between two pages, and `progress` comes
+  after each page. The XLSX and PPTX PDFs are one engine call: the abort rejects at once (the call finishes in the
+  background and its result is dropped) and `monitor` gets one event at the end. In Node.js, run long conversions in a
+  `worker_threads` Worker to keep the main thread free.
 
 Errors from the engine carry a `status` (3 unreadable, 5 invalid argument, 6 no
 such sheet, 7 a limit, 13 no font for a PDF…) and are exported as

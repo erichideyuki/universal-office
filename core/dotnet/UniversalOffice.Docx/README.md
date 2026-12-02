@@ -64,6 +64,21 @@ byte[] result = doc.Save();
 Untrusted input is bounded: package, XML depth, fields and layout limits throw `OfficeLimitExceededException`; damaged
 input is `InvalidDataException`; every long call takes a `CancellationToken`.
 
+An XML part that is not valid UTF-8 is damaged input: refused by default, as Word, System.Xml and the Open XML SDK refuse
+it. To open such a file anyway, with U+FFFD for the bytes that could not be read, opt in; `TryOpen` answers `false` instead
+of throwing for any unreadable file (limits and null arguments still throw):
+
+```csharp
+var options = new DocxOpenOptions { Limits = DocxLimits.Default, ReplaceInvalidUtf8 = true };
+if (DocxDocument.TryOpen(bytes, options, out var doc))
+{
+    using (doc)
+    {
+        if (doc.ReplacedTextParts.Count > 0) Console.WriteLine($"recovered: {string.Join(", ", doc.ReplacedTextParts)}");
+    }
+}
+```
+
 ## Upgrading from 0.9
 
 0.10 replaced the C#-only port with this facade over the Rust core. The Editing API and `DocxLayoutPipeline.ToPdf` are

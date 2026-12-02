@@ -117,6 +117,13 @@ writeFileSync(join(T, 'probe.js'), `(() => {
       const px = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
       log({ print: await w.print({ pages: [px, px], silent: true, deviceName: '__smoke_no_printer__' }) });
       await w.print({ html: '<img src="file:///C:/Windows/win.ini"><img src="https://example.com/x.png">', silent: true, deviceName: '__smoke_no_printer__' });
+      // document hyperlinks handed to the host (gate SEC2 round 2): Word's notice, nothing launched in the smoke run
+      const linkCases = ${JSON.stringify(WIN
+    ? ['https://example.com/doc', 'file:///C:/Windows/win.ini', 'uo-lab-scheme:x', 'uo-lab-scheme:smoke-no', 'javascript:alert(1)', 'JavaScript:alert(1)', 'ms-msdt:/id PCWDiagnostic', 'C:\\Windows\\System32\\calc.exe', 'notes.txt']
+    : ['https://example.com/doc', 'file:///etc/hosts', 'uo-lab-scheme:x', 'uo-lab-scheme:smoke-no', 'javascript:alert(1)', 'JavaScript:alert(1)', 'ms-msdt:/id PCWDiagnostic', '/usr/bin/env.sh', 'notes.txt'])};
+      const links = {};
+      for (const u of linkCases) links[u] = await w.openLink(u);
+      log({ links });
       log({ popup: window.open('https://example.com/') === null ? 'blocked' : 'opened' });
       const before = location.href;
       location.href = 'https://example.com/';
@@ -150,6 +157,29 @@ const fails = [];
 const check = (ok, msg) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (!ok) fails.push(msg); };
 const windowsOf = (kind) => all((e) => e.event === 'window-created' && e.kind === kind);
 
+// Política de hiperlinks (links.cjs, sem Electron): o que abre direto, o que pede o aviso, o que é recusado
+{
+  const req = createRequire(import.meta.url);
+  const { classifyLink, linkPrompt, displayAddress } = req(join(appDir, 'links.cjs'));
+  const i18n = req(join(appDir, 'i18n.cjs'));
+  const act = (u, ctx) => classifyLink(u, { platform: 'win32', ...ctx }).action;
+  check(['https://x.test/', 'HTTP://x.test/', 'mailto:a@b.test'].every((u) => act(u) === 'open'), 'links.cjs: http/https/mailto abrem sem aviso (esquema sem diferenciar maiúsculas)');
+  check(['file:///C:/x.txt', 'C:\\x\\y.docx', '\\\\server\\share\\a.docx', 'ftp://x.test/', 'notes:x', 'search-ms:query=x', 'tel:123'].every((u) => act(u) === 'ask'),
+    'links.cjs: file:, caminhos, UNC e protocolos registrados pedem o aviso');
+  check(['javascript:alert(1)', ' JAVASCRIPT:x', 'vbscript:x', 'data:text/html,x', 'blob:x', 'about:blank', 'ms-msdt:/id x', 'MS-MSDT:x', 'https://x.test/\u0000', 'a\nb:x', '', 'https://x.test/' + 'x'.repeat(40000)]
+    .every((u) => act(u) === 'refuse'), 'links.cjs: esquemas de script/navegador, ms-msdt:, controles e endereços longos recusados');
+  check(act('notes.txt') === 'refuse' && act('notes.txt', { docPath: 'C:\\docs\\a.docx' }) === 'ask' && act('#bookmark', { docPath: 'C:\\docs\\a.docx' }) === 'refuse',
+    'links.cjs: relativo só com documento salvo (resolvido na pasta dele)');
+  const exe = classifyLink('file:///C:/Windows/System32/cmd.EXE', { platform: 'win32' });
+  check(exe.executable === true && classifyLink('C:\\x\\report.pdf', { platform: 'win32' }).executable === false, 'links.cjs: executável reconhecido pela extensão');
+  for (const lang of i18n.LANGS) {
+    const p = linkPrompt(classifyLink('uo-lab:x', { platform: 'win32' }), i18n.messages(lang), i18n.fill);
+    check(p.defaultId === 1 && p.cancelId === 1 && p.buttons.length === 2 && p.detail.includes('uo-lab:x') && !/undefined|\{path\}/.test(p.message + p.detail + p.title),
+      `links.cjs: aviso em ${lang} ("${p.message}"), padrão ${p.buttons[1]}`);
+  }
+  check(displayAddress('a\u202Eexe.txt') === 'a\\u202eexe.txt', 'links.cjs: caracteres bidi aparecem escapados no aviso');
+}
+
 const primary = run(['a.docx']); // caminho relativo ao cwd
 primary.stderr.on('data', (d) => process.env.UO_SMOKE_VERBOSE && process.stderr.write(d));
 try {
@@ -177,6 +207,28 @@ try {
   check(blocked.some((u) => u.startsWith('file:///')) && blocked.some((u) => u.startsWith('https://example.com')),
     'impressão de html: file:// local e rede bloqueados');
   check(popup === 'blocked' && all((e) => e.event === 'window-open-blocked').length > 0, 'pop-up para fora da origem negado (Write)');
+  {
+    const { links } = await waitR('links', 'hiperlinks do documento (openLink)');
+    const v = Object.values(links);
+    const [web, file, scheme, schemeNo, js, jsUpper, msdt, exe, rel] = Object.keys(links);
+    check(links[web] === 'opened' && links[file] === 'opened' && links[scheme] === 'opened' && links[schemeNo] === 'declined'
+      && links[js] === 'refused' && links[jsUpper] === 'refused' && links[msdt] === 'refused' && links[exe] === 'opened' && links[rel] === 'opened',
+    `openLink: http abre, file:/protocolo/executável/relativo depois do aviso, "Não" não abre, javascript:/ms-msdt: recusados (${v.join(', ')})`);
+    const prompts = all((e) => e.event === 'link-prompt');
+    const external = all((e) => e.event === 'link-external');
+    check(prompts.length === 5 && prompts.every((p) => p.defaultId === 1 && p.buttons.length === 2)
+      && !prompts.some((p) => /^https?:/i.test(p.url)),
+    `aviso de segurança só para os esquemas que não são http/https/mailto, padrão Não (${prompts.length} avisos)`);
+    const exePrompt = prompts.find((p) => p.executable);
+    check(!!exePrompt && /calc\.exe|env\.sh/.test(exePrompt.message) && prompts.filter((p) => p.executable).length === 1,
+      `executável: aviso "Abrindo/Opening" com o caminho (${exePrompt?.message})`);
+    const relPrompt = prompts.find((p) => p.url.endsWith('/notes.txt'));
+    check(!!relPrompt && relPrompt.detail.includes(join(T, 'notes.txt')), 'link relativo: resolvido na pasta do documento salvo');
+    check(external.some((e) => e.url === 'https://example.com/doc' && e.asked === false) && external.filter((e) => e.asked).length === 4
+      && !external.some((e) => /smoke-no|javascript|ms-msdt/i.test(e.url)),
+    `link-external registrado em vez de abrir (${external.length}), nunca para recusados ou "Não"`);
+    check(all((e) => e.event === 'link-refused').length === 3, 'link-refused: javascript:, JavaScript: e ms-msdt:');
+  }
   check(stayed && all((e) => e.event === 'navigation-blocked').length > 0, 'navegação para fora da origem bloqueada');
 
   // b.docx: 2ª instância, janela nova, MOTW lido e preservado ao salvar

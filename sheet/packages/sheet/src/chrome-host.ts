@@ -45,6 +45,10 @@ export interface UniversalSheetHost {
   setTitleTheme?(dark: boolean, barColor?: string): void;
   /** Título da pasta mudou. */
   setTitle?(title: string): void;
+  /** A hyperlink the sheet does not open by itself (a scheme other than http/https/mailto, a file path, a relative
+   *  address), after a `us-link-click` nobody cancelled: the host decides — the desktop app shows Word's hyperlink security
+   *  notice first. Without it the link does not open. */
+  openLink?(url: string): unknown;
   /**
    * O componente ocupa o topo de uma janela SEM MOLDURA cujos controles do SO
    * ficam sobrepostos (Electron `titleBarOverlay`, PWA window-controls-overlay):

@@ -40,7 +40,8 @@ impl Str {
 #[derive(Debug, Clone, Copy)]
 pub struct UoDocxLimits {
     pub size: u32,
-    pub reserved: u32,
+    /// [`docx_open_flag`] bits (was `reserved`, always 0: old callers keep the refusal of invalid UTF-8)
+    pub flags: u32,
     pub max_part_bytes: u64,
     pub max_total_bytes: u64,
     pub max_xml_depth: u32,
@@ -67,10 +68,18 @@ impl UoDocxLimits {
                 max_xml_depth: l.max_xml_depth,
                 max_fields_per_story: l.max_fields_per_story,
                 max_field_nesting: l.max_field_nesting,
+                replace_invalid_utf8: l.flags & docx_open_flag::REPLACE_INVALID_UTF8 != 0,
                 ..DocxLimits::default()
             })
         }
     }
+}
+
+/// `UoDocxLimits.flags`.
+pub mod docx_open_flag {
+    /// Open a document whose XML parts are not valid UTF-8 with the bytes replaced by U+FFFD (default: refused with
+    /// status 3, invalid data, as Word refuses the file; gate SEC2 round 2).
+    pub const REPLACE_INVALID_UTF8: u32 = 1;
 }
 
 /// `UoSanitizeOptions.flags`.

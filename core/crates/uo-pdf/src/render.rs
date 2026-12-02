@@ -108,49 +108,141 @@ pub fn render_pdf(pages: &[Page], res: &Resources, nav: Option<&Navigation>, o: 
 /// # Errors
 /// As [`render_pdf`].
 pub fn render_pdf_to<S: PdfSink>(pages: &[Page], res: &Resources, nav: Option<&Navigation>, o: &PdfOptions, sink: S) -> Result<S> {
-    let mut doc = PdfDocument::with_limits(sink, o.compress, o.limits);
-    let mut painter = Painter::new(res, o);
-    let links = nav.map(|n| links_by_page(n, pages.len())).unwrap_or_default();
-    for (page_index, lp) in pages.iter().enumerate() {
-        painter.check_cancel()?;
-        let mut page = doc.add_page(lp.w / T, lp.h / T);
-        for &li in links.get(page_index).map(Vec::as_slice).unwrap_or_default() {
-            if let Some(l) = nav.and_then(|n| n.links.get(li)) {
-                page.add_link(&pdf_link(&l.link));
-            }
-        }
-        if let Some(bg) = lp.background.map(|s| res.sym(s)).filter(|b| !b.is_empty()) {
-            page.fill_rect(0.0, 0.0, lp.w / T, lp.h / T, &hex_color_units(bg));
-        }
-        if let Some(f) = lp.background_fill.and_then(|id| res.page_fill(id)) {
-            painter.paint_fill(&mut page, lp, f);
-        }
-        let mut spaces = WordSpaceCursor::default();
-        for (n, it) in lp.list.items.iter().enumerate() {
-            if n % 256 == 255 {
-                painter.check_cancel()?;
-            }
-            painter.paint_item(&mut page, &lp.list, it, Some(&mut spaces));
-            if page.failure().is_some() || painter.fatal.is_some() {
-                break;
-            }
-        }
-        page.finish()?;
-        if let Some(e) = painter.fatal {
-            return Err(e);
+    let mut render = PdfRender::new(pages, nav, o, sink);
+    while !render.is_done() {
+        render.render_next(pages, res, nav)?;
+    }
+    render.finish(nav)
+}
+
+/// [`render_pdf_to`] one page at a time (gate W5, the cancellable PDF of the products): the caller
+/// paints page after page with [`PdfRender::render_next`] and may stop between two pages (a host
+/// that has to give its event loop a turn to see an abort, or reports progress), then writes the
+/// rest of the file with [`PdfRender::finish`]. The bytes are those of [`render_pdf_to`] (which is
+/// this loop). Every call takes the same `pages`, `res` and `nav` as [`PdfRender::new`]; a page
+/// count that changed is refused. After an error the render is spent: every later call fails.
+pub struct PdfRender<S: PdfSink> {
+    doc: PdfDocument<S>,
+    opts: PdfOptions,
+    cache: PainterCache,
+    links: Vec<Vec<usize>>,
+    pages: usize,
+    next: usize,
+    failed: bool,
+}
+
+impl<S: PdfSink> PdfRender<S> {
+    /// A render of `pages` (their links from `nav`) into `sink`; nothing is painted yet.
+    pub fn new(pages: &[Page], nav: Option<&Navigation>, o: &PdfOptions, sink: S) -> Self {
+        PdfRender {
+            doc: PdfDocument::with_limits(sink, o.compress, o.limits),
+            opts: o.clone(),
+            cache: PainterCache::default(),
+            links: nav.map(|n| links_by_page(n, pages.len())).unwrap_or_default(),
+            pages: pages.len(),
+            next: 0,
+            failed: false,
         }
     }
-    if let Some(n) = nav {
-        for e in &n.outline {
-            doc.add_outline(PdfOutlineItem {
-                title: String::from_utf16_lossy(&e.title),
-                level: e.level,
-                page_index: i64::from(e.page_index),
-                top_pt: e.top_pt,
-            });
+
+    /// The pages of the file.
+    pub fn page_count(&self) -> usize {
+        self.pages
+    }
+
+    /// The pages painted so far.
+    pub fn pages_done(&self) -> usize {
+        self.next
+    }
+
+    /// Every page is painted ([`PdfRender::finish`] is next).
+    pub fn is_done(&self) -> bool {
+        self.next >= self.pages
+    }
+
+    /// Paints the next page (nothing when every page is done).
+    ///
+    /// # Errors
+    /// As [`render_pdf`], and [`PdfError::Invalid`] when `pages` is not the list the render was made
+    /// for or an earlier call failed.
+    pub fn render_next(&mut self, pages: &[Page], res: &Resources, nav: Option<&Navigation>) -> Result<()> {
+        if self.failed || pages.len() != self.pages {
+            self.failed = true;
+            return Err(PdfError::Invalid("the PDF render was given other pages or failed before"));
+        }
+        let Some(lp) = pages.get(self.next) else { return Ok(()) };
+        let r = self.paint_page(self.next, lp, res, nav);
+        if r.is_err() {
+            self.failed = true;
+        }
+        self.next += 1;
+        r
+    }
+
+    fn paint_page(&mut self, page_index: usize, lp: &Page, res: &Resources, nav: Option<&Navigation>) -> Result<()> {
+        let PdfRender { doc, opts, cache, links, .. } = self;
+        let mut painter = Painter::with_cache(res, opts, std::mem::take(cache));
+        let r = paint_page(&mut painter, doc, links.get(page_index).map(Vec::as_slice).unwrap_or_default(), lp, nav);
+        *cache = painter.into_cache();
+        r
+    }
+
+    /// Writes the outline and the rest of the file and hands the sink back.
+    ///
+    /// # Errors
+    /// As [`render_pdf`], and [`PdfError::Invalid`] when pages are left or a call failed.
+    pub fn finish(mut self, nav: Option<&Navigation>) -> Result<S> {
+        if self.failed || !self.is_done() {
+            return Err(PdfError::Invalid("the PDF render failed or has pages left"));
+        }
+        if let Some(n) = nav {
+            for e in &n.outline {
+                self.doc.add_outline(PdfOutlineItem {
+                    title: String::from_utf16_lossy(&e.title),
+                    level: e.level,
+                    page_index: i64::from(e.page_index),
+                    top_pt: e.top_pt,
+                });
+            }
+        }
+        self.doc.build()
+    }
+}
+
+/// One page of the file: its links (`links`: indexes into `nav.links`), background, page fill and items.
+fn paint_page<S: PdfSink>(
+    painter: &mut Painter<'_>,
+    doc: &mut PdfDocument<S>,
+    links: &[usize],
+    lp: &Page,
+    nav: Option<&Navigation>,
+) -> Result<()> {
+    let res = painter.res;
+    painter.check_cancel()?;
+    let mut page = doc.add_page(lp.w / T, lp.h / T);
+    for &li in links {
+        if let Some(l) = nav.and_then(|n| n.links.get(li)) {
+            page.add_link(&pdf_link(&l.link));
         }
     }
-    doc.build()
+    if let Some(bg) = lp.background.map(|s| res.sym(s)).filter(|b| !b.is_empty()) {
+        page.fill_rect(0.0, 0.0, lp.w / T, lp.h / T, &hex_color_units(bg));
+    }
+    if let Some(f) = lp.background_fill.and_then(|id| res.page_fill(id)) {
+        painter.paint_fill(&mut page, lp, f);
+    }
+    let mut spaces = WordSpaceCursor::default();
+    for (n, it) in lp.list.items.iter().enumerate() {
+        if n % 256 == 255 {
+            painter.check_cancel()?;
+        }
+        painter.paint_item(&mut page, &lp.list, it, Some(&mut spaces));
+        if page.failure().is_some() || painter.fatal.is_some() {
+            break;
+        }
+    }
+    page.finish()?;
+    painter.fatal.take().map_or(Ok(()), Err)
 }
 
 /// The links of each page, in the order of the navigation (`for (l of links) if (l.page === i)`),
@@ -348,17 +440,22 @@ pub(crate) struct Painter<'r> {
     pub(crate) fatal: Option<PdfError>,
 }
 
+/// The caches of a [`Painter`] between the pages of a [`PdfRender`] (they cross pages, never renders).
+#[derive(Default)]
+struct PainterCache {
+    fonts: FxHashMap<(Sym, bool), Option<FontId>>,
+    images: FxHashMap<ImageId, Option<PdfImage>>,
+    adjusted: FxHashMap<(ImageId, String), Option<PdfImage>>,
+    bg_images: FxHashMap<String, PdfImage>,
+}
+
 impl<'r> Painter<'r> {
-    fn new(res: &'r Resources, opts: &'r PdfOptions) -> Self {
-        Painter {
-            res,
-            opts,
-            fonts: FxHashMap::default(),
-            images: FxHashMap::default(),
-            adjusted: FxHashMap::default(),
-            bg_images: FxHashMap::default(),
-            fatal: None,
-        }
+    fn with_cache(res: &'r Resources, opts: &'r PdfOptions, c: PainterCache) -> Self {
+        Painter { res, opts, fonts: c.fonts, images: c.images, adjusted: c.adjusted, bg_images: c.bg_images, fatal: None }
+    }
+
+    fn into_cache(self) -> PainterCache {
+        PainterCache { fonts: self.fonts, images: self.images, adjusted: self.adjusted, bg_images: self.bg_images }
     }
 
     /// Checks the cancel flag before a raster effect (the unbudgeted cost of a page): on a raised

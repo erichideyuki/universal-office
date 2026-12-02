@@ -131,13 +131,13 @@ export function fileHandlers(c: FormatCtx, prev: Record<string, unknown>): Handl
       base('load', [bytes, format === 'auto' ? 'docx' : format, opts]);
     }) as never,
     loadOdt: loadOdt as never,
-    save: (async (format = 'auto', opts: { images?: boolean; title?: string } = {}) => {
+    save: (async (format = 'auto', opts: { images?: boolean; title?: string; signal?: AbortSignal | null; monitor?: ((m: EventTarget) => void) | null } = {}) => {
       const embed = opts.images !== false;
       const fmt = format === 'auto' ? c.loaded : format;
-      const el = c.el as unknown as { exportPdf(): Promise<Uint8Array>; saveDocxWithFonts(): Promise<Uint8Array> };
+      const el = c.el as unknown as { exportPdf(o?: { signal?: AbortSignal | null; monitor?: ((m: EventTarget) => void) | null }): Promise<Uint8Array>; saveDocxWithFonts(): Promise<Uint8Array> };
       switch (fmt) {
         case 'odt': return exportOdt({ images: embed ? 'embed' : 'omit' });
-        case 'pdf': return el.exportPdf();
+        case 'pdf': return el.exportPdf({ signal: opts.signal ?? null, monitor: opts.monitor ?? null }); // gate W5
         case 'html': return exportText(false, opts.title, { images: embed ? 'data' : 'omit' });
         case 'markdown': return exportText(true, opts.title, { images: embed ? 'data' : 'omit' });
         case 'xps': return exportXps();

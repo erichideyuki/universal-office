@@ -21,6 +21,18 @@ export interface CustomInline {
   fallbackText: string;
 }
 
+/**
+ * The options of the PDF methods (`exportPdf`, `downloadPdf`, `print`; gate W5), platform style:
+ * - `signal`: aborts the work; the promise rejects with `signal.reason` (an `AbortError` `DOMException` by default, a
+ *   `TimeoutError` from `AbortSignal.timeout(ms)`, `x` from `controller.abort(x)`), at once when it is already aborted.
+ * - `monitor(m)`: called synchronously, once, with an `EventTarget` that dispatches `progress` events
+ *   (`ProgressEvent`: `lengthComputable` true, `loaded` = pages done, `total` = pages).
+ */
+export interface PdfExportOptions {
+  signal?: AbortSignal | null;
+  monitor?: ((monitor: EventTarget) => void) | null;
+}
+
 /** A link of the document: `address` (external: http, mailto…) or `anchor` (an internal bookmark). */
 export interface DocumentLink {
   address?: string;

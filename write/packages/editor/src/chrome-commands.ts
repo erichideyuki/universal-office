@@ -137,7 +137,7 @@ export function registerWriteCommands(reg: CommandRegistry, ed: UniversalWriteEl
     { id: 'export:html', label: { en: 'Web page (.html)', pt: 'Página da Web (.html)', es: 'Página web (.html)' }, icon: 'html', run: () => app.export('html') },
     { id: 'export:md', label: { en: 'Markdown (.md)', pt: 'Markdown (.md)', es: 'Markdown (.md)' }, icon: 'markdown', run: () => app.export('md') },
     { id: 'export:xps', label: { en: 'XPS document (.xps)', pt: 'Documento XPS (.xps)', es: 'Documento XPS (.xps)' }, icon: 'draft', run: () => app.export('xps') },
-    { id: 'print', label: { en: 'Print', pt: 'Imprimir', es: 'Imprimir' }, icon: 'print', shortcut: 'Ctrl+P', run: () => ed.print(), isEnabled: notComparing },
+    { id: 'print', label: { en: 'Print', pt: 'Imprimir', es: 'Imprimir' }, icon: 'print', shortcut: 'Ctrl+P', run: () => app.print(), isEnabled: notComparing },
     { id: 'compare', label: { en: 'Compare with…', pt: 'Comparar com…', es: 'Comparar con…' }, tip: { en: 'Compare the current document with another .docx', pt: 'Compara o documento atual com outro .docx', es: 'Compara el documento actual con otro .docx' }, icon: 'compare', run: () => ctl.compare(), isEnabled: notComparing },
 
     // ── Editar ──

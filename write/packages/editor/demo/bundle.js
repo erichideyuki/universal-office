@@ -17,22 +17,23 @@ import {
 import {
   configureSpellcheck,
   registerDictionary,
-  registerSpellcheck
+  registerSpellcheck,
+  spellcheckAvailable
 } from "./chunks/chunk-3C5HC2QA.js";
-import {
-  COMPACT_NARROW_WIDTH
-} from "./chunks/chunk-TK4VF7TA.js";
 import {
   ColorSchemeWatcher,
   PluginRegistry,
   forceColorScheme,
   themeMode
-} from "./chunks/chunk-RLURGIKY.js";
+} from "./chunks/chunk-ZDDXQ6FN.js";
 import {
   FontResolver,
   METRIC_SUBSTITUTES,
   isFontFile
-} from "./chunks/chunk-3E4D3TT7.js";
+} from "./chunks/chunk-YYO3O35S.js";
+import {
+  COMPACT_NARROW_WIDTH
+} from "./chunks/chunk-AJWW33KP.js";
 import {
   onBrowserLangChange,
   pickLabels,
@@ -61,6 +62,85 @@ var ShellFont = class {
     return g;
   }
 };
+
+// ../../../shared/ui/src/link-address.ts
+var MAX_LINK_ADDRESS_LENGTH = 2048;
+var MAX_INPUT_LENGTH = MAX_LINK_ADDRESS_LENGTH * 4;
+var BLOCKED_SCHEMES = /* @__PURE__ */ new Set(["javascript", "vbscript", "data", "blob"]);
+var TLD = [
+  "com|org|net|gov|edu|mil|int|info|biz|io|dev|app|ai|co|me|tv|eu",
+  "br|pt|us|uk|de|fr|es|it|nl|be|ch|at|ie|pl|se|no|dk|fi|ru",
+  "mx|ar|cl|pe|uy|py|bo|ec|ve|gt|cr|pa|do|hn|sv|ni|cu|pr|ca",
+  "jp|cn|in|kr|au|nz|za"
+].join("|");
+var SCHEME_RE = /^([a-z][a-z0-9+.-]+):(.?)/i;
+var WEB_RE = /^https?:\/\/[^\s/?#\\]+(?:[/?#]\S*)?$/i;
+var MAILTO_RE = /^mailto:[^\s?@]+@[^\s?@]+(?:\?\S*)?$/i;
+var EMAIL_RE = /^[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+$/u;
+var WWW_RE = /^www\.\S+$/i;
+var DOMAIN_RE = new RegExp(String.raw`^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.(?:${TLD})(?::\d{1,5})?(?:[/?#]\S*)?$`, "iu");
+var NEWLINE_TAB_RE = /[\t\n\r]/g;
+var CONTROL_RE = /[\u0000-\u001F\u007F]/;
+var LONE_SURROGATE_RE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+var accepted = (address) => ({ ok: true, address });
+var rejected = (reason) => ({ ok: false, reason });
+function trimEdges(input) {
+  let start = 0;
+  let end = input.length;
+  while (start < end && input.charCodeAt(start) <= 32) start++;
+  while (end > start && input.charCodeAt(end - 1) <= 32) end--;
+  return input.slice(start, end);
+}
+function clean(input) {
+  return trimEdges(input).replace(NEWLINE_TAB_RE, "");
+}
+function validWeb(address) {
+  if (!WEB_RE.test(address)) return false;
+  try {
+    return new URL(address).hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+function wellFormed(address) {
+  return address.length <= MAX_LINK_ADDRESS_LENGTH && !CONTROL_RE.test(address) && !LONE_SURROGATE_RE.test(address);
+}
+function schemeOf(address) {
+  const m = SCHEME_RE.exec(address);
+  if (!m) return void 0;
+  const [, scheme = "", next = ""] = m;
+  return scheme.includes(".") && /\d/.test(next) ? void 0 : scheme.toLowerCase();
+}
+function withScheme(address, scheme, schemes) {
+  if (BLOCKED_SCHEMES.has(scheme)) return rejected("scheme");
+  if (!schemes) return accepted(address);
+  if (!schemes.includes(scheme)) return rejected("scheme");
+  if (scheme === "http" || scheme === "https") return validWeb(address) ? accepted(address) : rejected("invalid");
+  if (scheme === "mailto") return MAILTO_RE.test(address) ? accepted(address) : rejected("invalid");
+  return accepted(address);
+}
+function withoutScheme(address, schemes) {
+  if (!schemes) return accepted(WWW_RE.test(address) ? `http://${address}` : address);
+  if (EMAIL_RE.test(address)) return schemes.includes("mailto") ? accepted(`mailto:${address}`) : rejected("scheme");
+  if (!WWW_RE.test(address) && !DOMAIN_RE.test(address)) return rejected("invalid");
+  const web = schemes.includes("http") ? "http" : schemes.includes("https") ? "https" : null;
+  if (!web) return rejected("scheme");
+  const full = `${web}://${address}`;
+  return validWeb(full) ? accepted(full) : rejected("invalid");
+}
+function normalizeLinkAddress(input, schemes) {
+  if (input.length > MAX_INPUT_LENGTH) return rejected("invalid");
+  const address = clean(input);
+  if (!address) return rejected("empty");
+  if (!wellFormed(address)) return rejected("invalid");
+  if (address.startsWith("#")) return address.length > 1 && !/\s/.test(address) ? accepted(address) : rejected("invalid");
+  const scheme = schemeOf(address);
+  return scheme ? withScheme(address, scheme, schemes) : withoutScheme(address, schemes);
+}
+function parseLinkSchemes(attr) {
+  if (attr === null) return null;
+  return attr.split(/[\s,]+/).map((s) => s.replace(/:$/, "").toLowerCase()).filter(Boolean);
+}
 
 // ../viewer/src/engine-error.ts
 var EngineStartError = class extends Error {
@@ -447,7 +527,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
   }
   // ─────────────────────── chrome (barras) ───────────────────────
   static get observedAttributes() {
-    return ["topbar", "bottombar", "toolbar", "lang", "nospellcheck", "spellcheck-url", "spellcheck-languages", "spellcheck-default-lang", "hidden-commands", "theme", "formatting-policy"];
+    return ["topbar", "bottombar", "toolbar", "lang", "nospellcheck", "spellcheck-url", "spellcheck-languages", "spellcheck-default-lang", "hidden-commands", "theme", "formatting-policy", "link-schemes"];
   }
   // ─────────── the engine (Rust only; record core/docs/modules/uo-bindings.md "Write Rust-only (as built)") ───────────
   static engineSource;
@@ -513,7 +593,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     if (typeof WebAssembly === "undefined" && _UniversalWriteElement.engineSource?.js === void 0) throw new EngineStartError("no-webassembly", "<universal-write>: this browser has no WebAssembly (the editing engine needs it)");
     let m;
     try {
-      m = await import("./chunks/rust-engine-NLSZ3IXE.js");
+      m = await import("./chunks/rust-engine-XRZXCLUH.js");
       _UniversalWriteElement.rustStats = m.engineStats;
       const editor = await m.startRustEditor(this, () => _UniversalWriteElement.engineSource);
       this.rust = editor;
@@ -521,7 +601,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     } catch (error) {
       throw new EngineStartError("load", `<universal-write>: the editing engine could not be loaded: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
     }
-    const ck = await import("./chunks/rust-chrome-kit-WHT5OP3I.js");
+    const ck = await import("./chunks/rust-chrome-kit-EBINH3TH.js");
     this.shellGlyphs = (bytes, cps) => ck.chromeBinding(this)?.glyphIds(bytes, cps) ?? null;
   }
   /** The engine did not start: the visible message, the `uw-engine-error` event, the waiters of `whenReady()`. */
@@ -536,6 +616,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
   attributeChangedCallback(name) {
     if (name === "theme") this.applyColorScheme();
     if (name === "formatting-policy" && !this.policyFromProperty) this.policyChanged();
+    if (name === "link-schemes" && this.linkSchemeList === void 0) this.exq("syncLinkSchemes", []);
     if ((name === "topbar" || name === "bottombar" || name === "toolbar" || name === "lang" || name === "hidden-commands") && this.initialized) void this.updateChrome();
     if (name === "spellcheck-url" || name === "spellcheck-languages") this.applySpellcheckUrl();
   }
@@ -570,8 +651,8 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
       return;
     }
     const req = ++this.chromeReq;
-    const { setupChrome, barKit } = await import("./chunks/chrome-K2RGFDHP.js");
-    await (await import("./chunks/chrome-kit-D2F524T5.js")).prepareChromeKit(this);
+    const { setupChrome, barKit } = await import("./chunks/chrome-TULJ2I67.js");
+    await (await import("./chunks/chrome-kit-OX2GBNBH.js")).prepareChromeKit(this);
     if (req !== this.chromeReq) return;
     const lang = uiLang(this);
     const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, contributions: this.toolbarContributions(lang, barKit) });
@@ -623,7 +704,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     if (this.chromeSync) {
       this.chromeSync = null;
       this.chromeNotice = null;
-      void import("./chunks/chrome-K2RGFDHP.js").then((m) => {
+      void import("./chunks/chrome-TULJ2I67.js").then((m) => {
         if (!this.isConnected) m.teardownChrome(this);
       });
     }
@@ -801,7 +882,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
       try {
         out.push(plugin.toolbar({ editor: this, lang, theme: this.effectiveTheme, ui: kit }));
       } catch (e) {
-        console.warn(`[universal-write] plugin "${plugin.id}": toolbar falhou`, e);
+        console.warn(`[universal-write] plugin "${plugin.id}": toolbar failed`, e);
       }
     }
     return out;
@@ -824,6 +905,16 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
   /** Elemento do aviso atual ({@link setNotice}), ou null. */
   get notice() {
     return this.noticeState?.el ?? null;
+  }
+  /**
+   * As partes do documento aberto cujo texto danificado (UTF-8 inválido) foi lido com U+FFFD (gate SEC2, 2ª rodada); [] num
+   * arquivo são. O Word recusaria o arquivo; o editor abre, mostra o aviso de recuperação na faixa de avisos (se o host não
+   * tiver um aviso seu ali) e despacha `uw-text-recovered` (`detail: { parts }`).
+   */
+  recoveredParts = [];
+  /** O documento aberto tinha texto danificado que foi recuperado ({@link recoveredParts}). */
+  get recovered() {
+    return this.recoveredParts.length > 0;
   }
   /**
    * Ids ocultos nas barras, menus, menu de contexto e atalhos — comandos
@@ -905,6 +996,25 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     this.dispatchEvent(new CustomEvent("uw-formatting-policy-change", { detail: { policy: this.formattingPolicy } }));
   }
   policyVersion = 0;
+  /** The `linkSchemes` property's list (undefined = the attribute rules). */
+  linkSchemeList;
+  /**
+   * The schemes allowed in the hyperlinks inserted by the Link dialog, by the API or pasted (`http`, `https`, `mailto`…):
+   * the `link-schemes` attribute (comma- or space-separated) or this property. Null/absent = no restriction (as always, links
+   * to files too); with a list, an address without a scheme becomes `mailto:` (e-mail) or `http://` (web address) and the rest
+   * is refused. `javascript:`, `vbscript:`, `data:` and `blob:` never go in.
+   */
+  get linkSchemes() {
+    return this.linkSchemeList !== void 0 ? this.linkSchemeList : parseLinkSchemes(this.getAttribute("link-schemes"));
+  }
+  set linkSchemes(schemes) {
+    this.linkSchemeList = schemes ? parseLinkSchemes(schemes.join(" ")) : null;
+    this.exq("syncLinkSchemes", []);
+  }
+  /** The address of a link under `link-schemes` (ready to store) or why it is refused. */
+  checkLinkAddress(address) {
+    return normalizeLinkAddress(address, this.linkSchemes);
+  }
   /** Chave de comparação (formatting-policy.ts) de um estilo do documento: pelo w:name
    *  interno em inglês ("heading 1" → heading1), senão pelo id. */
   styleKeyOf(id) {
@@ -958,7 +1068,7 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
   /**
    * Salva/exporta o documento no formato pedido. Com format='auto' (padrão)
    * usa o formato originalmente carregado (docx ou odt). API única de saída —
-   * retorna Uint8Array (docx/odt/pdf/xps) ou string (html/markdown).
+   * retorna Uint8Array (docx/odt/pdf/xps) ou string (html/markdown). Gate W5: `pdf` takes `signal` and `monitor` (as `exportPdf`).
    */
   save(format = "auto", opts = {}) {
     return this.ex("save", arguments);
@@ -1221,9 +1331,15 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
   setAlignment(a) {
     return this.ex("setAlignment", arguments);
   }
-  /** Aplica hyperlink à seleção; sem seleção e com url, insere a url já linkada. */
+  /**
+   * Aplica hyperlink à seleção; sem seleção e com url, insere a url já linkada. Falso (sem efeito) quando o endereço é
+   * recusado pela lista `link-schemes` (ver `checkLinkAddress`).
+   */
   setLink(url) {
-    return this.ex("setLink", arguments);
+    if (!url) return this.ex("setLink", [void 0]);
+    const checked = this.checkLinkAddress(url);
+    if (!checked.ok) return false;
+    return this.ex("setLink", [checked.address, url.trim()]);
   }
   // ───────────────────────── listas (Marcadores, Numeração, Vários Níveis) ─────────────────────────
   // O word/numbering.xml é editado sem perdas por DocNumbering (numbering-store.ts); as regras
@@ -1963,9 +2079,15 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
    * Inserir/editar hiperlink (diálogo Link): endereço (web, arquivo, mailto:) ou
    * destino no documento (indicador; título = _Toc oculto nele; "_top" = início),
    * Dica de Tela (w:tooltip) e texto para exibição. Os runs levam o estilo
-   * Hyperlink, como o Word grava (oráculo hl-*).
+   * Hyperlink, como o Word grava (oráculo hl-*). Falso (sem efeito) quando o
+   * endereço é recusado pela lista `link-schemes` (ver `checkLinkAddress`).
    */
   insertHyperlink(opts) {
+    if (opts?.address?.trim()) {
+      const checked = this.checkLinkAddress(opts.address);
+      if (!checked.ok) return false;
+      return this.ex("insertHyperlink", [{ ...opts, address: checked.address }]);
+    }
     return this.ex("insertHyperlink", arguments);
   }
   /** Remover Hiperlink: tira o link e o estilo Hyperlink (o texto fica — oráculo hl-remove). */
@@ -2184,33 +2306,58 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
   stats() {
     return this.ex("stats", arguments);
   }
-  /** Imprime: abre janela com as páginas como imagens (visão de impressão). */
-  async print() {
+  /**
+   * Prints: the pages as images (print view) to the host's print dialog (`host.print`) or a print window. Gate W5: `o` =
+   * `{ signal, monitor }` (`PdfExportOptions`): the pages are painted one by one, an abort stops between two pages and
+   * rejects with `signal.reason` (the print window is closed), `progress` events count the pages.
+   */
+  async print(o = {}) {
+    if (o.signal?.aborted) throw o.signal.reason;
     const host = this.host;
     if (host?.print) {
-      await host.print({ pages: await this.printPages(), title: this.title || "Write" });
+      await host.print({ pages: await this.printPages(o), title: this.title || "Write" });
       return;
     }
     const win = window.open("", "_blank");
     if (!win) return;
-    const wasView = this.view;
-    if (wasView !== "print") this.setView("print");
-    await this.ensureImagesDecoded();
-    const imgs = this.canvases.map((_, i) => `<img src="${this.pageImageForPrint(i)}" style="width:100%;page-break-after:always"/>`);
-    if (wasView !== "print") this.setView(wasView);
+    let pages;
+    try {
+      pages = await this.printPages(o);
+    } catch (e) {
+      win.close();
+      throw e;
+    }
+    const imgs = pages.map((src) => `<img src="${src}" style="width:100%;page-break-after:always"/>`);
     win.document.write(`<!doctype html><title>Write \u2014 imprimir</title><body style="margin:0">${imgs.join("")}</body>`);
     win.document.close();
     win.focus();
     setTimeout(() => win.print(), 200);
   }
-  /** Páginas "como impressas" (dataURLs PNG), uma por folha. */
-  async printPages() {
+  /**
+   * Páginas "como impressas" (dataURLs PNG), uma por folha. Gate W5: `o` as `print(o)` (an abort rejects with
+   * `signal.reason` between two pages; `progress` counts the pages painted).
+   */
+  async printPages(o = {}) {
+    if (o.signal?.aborted) throw o.signal.reason;
     const wasView = this.view;
-    if (wasView !== "print") this.setView("print");
-    await this.ensureImagesDecoded();
-    const pages = this.canvases.map((_, i) => this.pageImageForPrint(i));
-    if (wasView !== "print") this.setView(wasView);
-    return pages;
+    const rust = this.rust;
+    if (!rust) throw new Error("<universal-write>: printPages() was called before the editing engine is ready (await element.whenReady())");
+    return rust.printPagesSteps(o, async () => {
+      if (wasView !== "print") this.setView("print");
+      try {
+        await this.ensureImagesDecoded();
+      } catch (e) {
+        if (wasView !== "print") this.setView(wasView);
+        throw e;
+      }
+      return {
+        pages: this.canvases.length,
+        paint: (i) => this.pageImageForPrint(i),
+        release: () => {
+          if (wasView !== "print") this.setView(wasView);
+        }
+      };
+    });
   }
   /** PNG (dataURL) da página `i` "como impressa" (sem adornos de tela) a
    *  96 dpi × devicePixelRatio. Aloca o buffer só durante a captura. */
@@ -3243,6 +3390,18 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     return this.ex("addToDictionary", arguments);
   }
   /**
+   * Estado da revisão ortográfica: `off` sem motor/dicionário registrado (sem `spellcheck-url` nem registro), `unavailable`
+   * quando o motor não subiu (até `retrySpelling()`), senão o do motor (`idle` antes de ele ser pedido).
+   */
+  get spellingState() {
+    if (!spellcheckAvailable()) return "off";
+    return this.exq("spellEngineState", []) ?? "idle";
+  }
+  /** Nova chance ao motor da revisão que falhou (o F7 chama antes de revisar). */
+  retrySpelling() {
+    this.exq("retrySpelling", []);
+  }
+  /**
    * Próxima palavra errada a partir do cursor (diálogo Ortografia): revisa os
    * parágrafos na hora, seleciona a palavra e a traz para a vista. `skip`: as
    * "ignorar uma vez" do diálogo. null = nada mais (dá a volta no documento).
@@ -4032,16 +4191,29 @@ var UniversalWriteElement = class _UniversalWriteElement extends HTMLElement {
     return this.exq("paint", arguments);
   }
   /**
-   * Gera o PDF pelo motor de layout do Word (@universal-office/docx-layout —
-   * o mesmo validado contra os PDFs do Word no corpus e no oráculo): o
-   * documento ATUAL (com as edições) é serializado, diagramado e pintado.
-   * Fontes: as que o editor já resolveu (arquivo da fonte; sem licença de
-   * incorporação, a substituta métrico-compatível), embutidas no documento e as
-   * que o motor pedir na 1ª passada (tema, padrão, substitutas do Word).
-   * Se o motor falhar, cai no PDF do layout do canvas (exportPdfCanvas).
+   * The PDF of the document as it is now: saved (with the edits; without edits, the original bytes), laid out and painted by
+   * the engine, with the fonts the editor resolved (the font file; without an embedding licence, the metric-compatible
+   * substitute) and those embedded in the document. Gate W5: written in a Web Worker (`chunks/uo-pdf-worker.js`; without one,
+   * on the main thread page by page); `o.signal` aborts it (the promise rejects with `signal.reason`), `o.monitor` receives
+   * `progress` events (`PdfExportOptions`).
    */
-  exportPdf() {
+  exportPdf(o) {
     return this.ex("exportPdf", arguments);
+  }
+  /**
+   * Gate W5: downloads `exportPdf(o)` as `<title>.pdf` (`o` = `{ signal, monitor }`, `PdfExportOptions`); `uw-download-pdf`
+   * (cancelable: `detail` = `{ pdf, filename }`) lets the host take the file instead.
+   */
+  async downloadPdf(o = {}) {
+    const pdf = await this.exportPdf(o);
+    const filename = `${(this.title || "document").replace(/[\\/:*?"<>|]+/g, "_")}.pdf`;
+    if (!this.dispatchEvent(new CustomEvent("uw-download-pdf", { cancelable: true, detail: { pdf, filename } }))) return;
+    const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
   }
   /** Families whose resolver answer is already registered in the shell's registry. */
   appliedFonts = /* @__PURE__ */ new Set();
@@ -4425,7 +4597,7 @@ function drawMention(context, options) {
 
 // src/index.ts
 async function openDocument(el, bytes, name, opts = {}) {
-  const { appFor } = await import("./chunks/chrome-app-6QL4BAYM.js");
+  const { appFor } = await import("./chunks/chrome-app-OKS5CR5W.js");
   return appFor(el).openBytes(bytes, name, null, opts);
 }
 
@@ -4473,6 +4645,8 @@ if (bridge) {
     setDirty: bridge.setDirty ? (d, n) => bridge.setDirty(d, n) : void 0,
     onSaveBeforeClose: bridge.onSaveBeforeClose ? (cb) => bridge.onSaveBeforeClose(cb) : void 0,
     closeWindow: bridge.closeWindow ? () => bridge.closeWindow() : void 0,
+    // hyperlinks the component does not open itself: Word's hyperlink security notice in the main process
+    openLink: bridge.openLink ? (u) => bridge.openLink(u) : void 0,
     setTitle: (t) => {
       document.title = `${t} \u2014 Write`;
     },

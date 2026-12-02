@@ -28,6 +28,7 @@ interface WordNextBridge {
   setDirty?(dirty: boolean, name: string): void;
   onSaveBeforeClose?(cb: () => void): void;
   closeWindow?(): void;
+  openLink?(url: string): Promise<string>;
   userName?(): Promise<string>;
   loadUserWords?(): Promise<string[]>;
   saveUserWords?(words: string[]): Promise<void>;
@@ -74,6 +75,8 @@ if (bridge) {
     setDirty: bridge.setDirty ? (d, n) => bridge.setDirty!(d, n) : undefined,
     onSaveBeforeClose: bridge.onSaveBeforeClose ? (cb) => bridge.onSaveBeforeClose!(cb) : undefined,
     closeWindow: bridge.closeWindow ? () => bridge.closeWindow!() : undefined,
+    // hyperlinks the component does not open itself: Word's hyperlink security notice in the main process
+    openLink: bridge.openLink ? (u: string) => bridge.openLink!(u) : undefined,
     setTitle: (t) => { document.title = `${t} — Write`; },
     userName: bridge.userName ? () => bridge.userName!() : undefined,
     userDictionary: bridge.loadUserWords && bridge.saveUserWords

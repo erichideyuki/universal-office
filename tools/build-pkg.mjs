@@ -80,6 +80,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { verifyNotices } from '../core/tools/licenses/gen-notices.mjs';
+import { PDF_WORKER_FILE, PDF_WORKER_HOLDER, buildPdfWorker } from './lib/pdf-worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...s) => path.join(ROOT, ...s);
@@ -700,6 +701,13 @@ async function buildProduct(id) {
     const shipped = kind === 'slides' ? shipSlidesWasm(id, dist) : kind === 'slidesEditor' ? shipSlidesWasm(id, dist, 'editor') : kind === 'slidesExport' ? shipSlidesWasm(id, dist, 'export') : kind === 'sheet' ? shipSheetWasm(id, dist) : kind === 'compare' ? shipCompareWasm(id, dist) : shipEngineWasm(id, dist, kind);
     if (shipped) withLicenses = true;
   }
+  // 1d. Gate W5: the PDF worker (core/crates/uo-wasm/js/pdf-worker.mjs, one self-contained file) next to the chunk that holds
+  //     js/viewer.ts, which starts it with `new URL('uo-pdf-worker.js', import.meta.url)` (CSP `worker-src 'self'`, no blob:)
+  const workerHolders = Object.entries(built.metafile.outputs).filter(([, o]) => Object.keys(o.inputs).some((f) => path.resolve(pkgDir, f) === p(PDF_WORKER_HOLDER)));
+  for (const [o] of workerHolders) {
+    if (path.posix.dirname(o) !== `${outDir}/chunks`) throw new Error(`build-pkg: ${id}: ${o} starts the PDF worker but is not in chunks/`);
+  }
+  if (workerHolders.length) await buildPdfWorker(esbuild, path.join(dist, 'chunks', PDF_WORKER_FILE), { label: id });
   // fase 0: o import estático da entrada principal não traz o lado JS do motor (nem o wasm: só com engine="rust")
   const phase0 = staticClosure(built.metafile, `${outDir}/index.js`).flatMap((o) => Object.keys(built.metafile.outputs[o].inputs))
     .map((f) => path.resolve(pkgDir, f)).filter((f) => Object.values(ENGINE_SOURCES).some((e) => f === p(e)) || f.startsWith(p('core/crates/uo-wasm/js') + path.sep));

@@ -3,7 +3,7 @@ import { isFontFile, type FontResolver, type FontVariant } from '@universal-offi
 import {
   WriteError, convertDoc, isCompoundFile, loadViewerModule,
   type DecodedLayout, type DocSource, type Face, type FontSource, type InlineBox, type LayoutOptions, type LoadWriteOptions, type PaintEnv,
-  type ViewerEnv, type ViewerModule,
+  type PdfProgressOptions, type ViewerEnv, type ViewerModule,
 } from '@universal-office/write-engine';
 import { ADVANCES_FAMILIES, ASSET_FILES, advancesFile } from './font-assets.js';
 import { decodeImage } from './image-decode.js';
@@ -73,6 +73,8 @@ export interface EngineDocument {
   links(): DocumentLink[];
   customInlines(type?: string): CustomInline[];
   bookmarkBlock(name: string): number | null;
+  /** gate SEC2 round 2: the parts whose damaged text was read with U+FFFD (absent: none) */
+  replacedTextParts?(): string[];
 }
 
 /** wave B (W2): a plugin inline's box of the Rust path: the TS `RunBox<CustomInline>` plus what the renderer reads of the page. */
@@ -150,6 +152,8 @@ export class RustSession {
   private mod: ViewerModule | null = null;
   private page: PageFonts | null = null;
   private doc: EngineDocument | null = null;
+  /** gate W5: the .docx bytes of the open document (what the PDF worker opens); null for an adopted session */
+  private docx: Uint8Array | null = null;
   private readonly layouts = new Set<DecodedLayout>();
   private disposed = false;
   private readonly envs = new WeakMap<DecodedLayout, PaintEnv>();
@@ -207,7 +211,24 @@ export class RustSession {
     this.releaseLayouts();
     this.doc?.free();
     this.doc = doc;
+    this.docx = docx;
     return true;
+  }
+
+  /**
+   * Gate W5: the PDF of the print layout (`ViewerModule.pdf`: in a Web Worker, or on this thread page by page), cancellable,
+   * with progress. `docx`: the bytes to write (default: the open document's); `laidOut`: the layout of the calling-thread path
+   * when one exists. Rejects without a document.
+   */
+  pdf(o: PdfProgressOptions | undefined, src: { docx?: Uint8Array | (() => Uint8Array | Promise<Uint8Array>) | null; laidOut?: () => DecodedLayout | null; now?: Date | number; revisionView?: LayoutOptions['revisionView']; worker?: boolean } = {}): Promise<Uint8Array> {
+    const docx = src.docx ?? this.docx;
+    const page = this.ensurePage();
+    if (!this.mod || !page || !docx) {
+      if (o?.signal?.aborted) return Promise.reject(o.signal.reason);
+      return Promise.reject(new Error('document not loaded'));
+    }
+    const layout: LayoutOptions = { hyphenationLanguages: LANGS, view: 'print', ...(src.now !== undefined ? { now: src.now } : {}), ...(src.revisionView ? { revisionView: src.revisionView } : {}) };
+    return this.mod.pdf({ docx, env: page.env, layout, ...(src.laidOut ? { laidOut: src.laidOut } : {}), ...(src.worker === false ? { worker: false } : {}) }, o);
   }
 
   /**
@@ -219,6 +240,7 @@ export class RustSession {
     this.doc?.free();
     this.mod = mod;
     this.doc = doc;
+    this.docx = null;
   }
 
   /** wave B (W2): `getLinks()` from the engine (`documentLinks(full.blocks)` of the TS); [] without a document */
@@ -234,6 +256,11 @@ export class RustSession {
   /** wave B (W2): the body block a bookmark starts in (`full.bookmarks.get(name)` of the TS), or null */
   bookmarkBlock(name: string): number | null {
     return this.doc?.bookmarkBlock(name) ?? null;
+  }
+
+  /** gate SEC2 round 2: the parts of the open document whose damaged text (invalid UTF-8) was read with U+FFFD */
+  replacedTextParts(): string[] {
+    try { return this.doc?.replacedTextParts?.() ?? []; } catch { return []; }
   }
 
   /** Libera um layout (idempotente). */
@@ -257,6 +284,7 @@ export class RustSession {
     this.releaseLayouts();
     this.doc?.free();
     this.doc = null;
+    this.docx = null;
     this.page = null;
     // the page environments belong to the released instance: dropped with it (the fetched asset bytes stay, `assetFiles`)
     if (this.mod?.releaseIfIdle()) pageFonts.clear();

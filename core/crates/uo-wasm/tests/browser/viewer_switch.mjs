@@ -676,9 +676,10 @@ const driverFn = () => {
           el.goToBookmark('nao-existe');
           clicks(el);
           for (let i = 0; i < el.getPageCount(); i++) { await render(el, i, 1 / 15); textOf(el, i); pages++; }
-          if (el.exportPdf().length < 100) errors.push(`${n}: empty PDF`);
+          // gate W5: exportPdf/downloadPdf are promises (the PDF in a worker or page by page)
+          if ((await el.exportPdf()).length < 100) errors.push(`${n}: empty PDF`);
           el.addEventListener('udv-download', (e) => e.preventDefault()); el.addEventListener('udv-download-pdf', (e) => e.preventDefault());
-          el.download(); el.downloadPdf();
+          el.download(); await el.downloadPdf();
           el.setAttribute('view', 'web'); await settle(el); el.setAttribute('view', 'print'); await settle(el);
         } catch (e) { errors.push(`${n}: ${String(e?.stack ?? e).slice(0, 300)}`); } finally { el.remove(); }
       }
