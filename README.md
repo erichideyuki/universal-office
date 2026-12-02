@@ -15,12 +15,12 @@
   Try it live: <a href="https://universaloffice.org/live.html">Write</a>,
   <a href="https://universaloffice.org/live-sheet.html">Sheet</a>,
   <a href="https://universaloffice.org/live-slides.html">Slides</a> ·
-  <a href="https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4">Download the desktop app (Beta)</a>
+  <a href="https://universaloffice.org/#download">Download the desktop app (Beta)</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/erichideyuki/universal-office/actions/workflows/ci.yml"><img src="https://github.com/erichideyuki/universal-office/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="https://github.com/erichideyuki/universal-office/actions/workflows/pages.yml"><img src="https://github.com/erichideyuki/universal-office/actions/workflows/pages.yml/badge.svg?branch=main" alt="Site" /></a>
+  <a href="https://github.com/erichideyuki/universal-office/actions/workflows/publish-packages.yml"><img src="https://github.com/erichideyuki/universal-office/actions/workflows/publish-packages.yml/badge.svg?branch=main" alt="Release" /></a>
   <a href="https://github.com/erichideyuki/universal-office/releases"><img src="https://img.shields.io/github/v/release/erichideyuki/universal-office?include_prereleases&amp;label=desktop%20app" alt="Desktop app release" /></a>
   <a href="https://www.npmjs.com/package/@universal-office/write"><img src="https://img.shields.io/npm/v/@universal-office/write?label=npm" alt="npm" /></a>
   <a href="https://www.nuget.org/packages/UniversalOffice.Docx"><img src="https://img.shields.io/nuget/v/UniversalOffice.Docx?label=NuGet" alt="NuGet" /></a>
@@ -219,8 +219,8 @@ machine.
 
 - **Windows** (installer), **macOS** (dmg, Apple Silicon and Intel) and
   **Linux** (AppImage, deb, rpm, tar.gz and Snap; Flathub planned)
-- [Download for Windows](https://github.com/erichideyuki/universal-office/releases/download/v0.9.4/Universal-Office-0.9.4-beta-Setup.exe)
-  · [all platforms](https://github.com/erichideyuki/universal-office/releases/tag/v0.9.4)
+- [Download for Windows, macOS and Linux](https://universaloffice.org/#download) (the latest release)
+  · [all releases](https://github.com/erichideyuki/universal-office/releases)
 
 The builds are not signed yet, so SmartScreen and Gatekeeper warn on install.
 

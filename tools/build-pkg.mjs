@@ -77,6 +77,7 @@
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { pointToRelease } from './lib/release-links.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { verifyNotices } from '../core/tools/licenses/gen-notices.mjs';
@@ -283,6 +284,8 @@ function writeReadme(pkgDir, dist, src) {
     return `](https://cdn.jsdelivr.net/npm/${src.name}@${src.version}/media/${gif})`;
   });
   md = md.replace(/\[([^\]]+)\]\((?:\.\.\/)+[^)]*README\.md[^)]*\)/g, '$1');
+  // the desktop app's download link: the release of this version (they go out together, tools/lib/release-links.mjs)
+  md = pointToRelease(md, src.version);
   writeFileSync(path.join(dist, 'README.md'), md);
   return media;
 }

@@ -29,12 +29,17 @@
 - **Repository, site and README**: the repository is
   `https://github.com/erichideyuki/universal-office` (it left the
   `tools-universal` organization). The format converter, which was the
-  `tools-universal/office-converter` submodule, now lives in `converter/` (see below). Desktop releases are published on this repository's
-  Releases by `.github/workflows/release-desktop.yml`, and the desktop IDs use the
+  `tools-universal/office-converter` submodule, now lives in `converter/` (see below). **A version goes out whole, from one
+  commit of main, through ONE workflow**: Release (`.github/workflows/publish-packages.yml`, run by hand from main, dry run
+  first) stages the npm packages (`npm stage publish`, approved with 2FA), pushes the NuGet packages, builds the desktop app
+  (`release-desktop.yml`, called by it) into a draft release with the `v<version>` tag, waits for the npm approvals and the
+  NuGet listing, makes the release public and only then deploys the site (`pages.yml`, called by it, with every desktop
+  download link pointed at that release — `tools/lib/release-links.mjs`). Nothing deploys the site or releases the app on
+  its own: a push to main does not, and a tag is never pushed by hand (`docs/publishing.md`). The desktop IDs use the
   project's domain: app ID and Flatpak ID `org.universaloffice.UniversalOffice`
   (Windows AppUserModelIDs `<appId>.write`/`.sheet`/`.slides`). The site is
   `https://universaloffice.org/` (the content of `site/`, in English), deployed to GitHub
-  Pages by `.github/workflows/pages.yml` (`dist/site` from `tools/site/build-dist.mjs`). The root
+  Pages by `.github/workflows/pages.yml` within a release (`dist/site` from `tools/site/build-dist.mjs`). The root
   `README.md` is the public SHOWCASE, in English (products, quick start,
   packages, desktop app, sponsorship); maintenance material (structure,
   commands, the desktop app in detail) lives in `docs/development.md`. All
@@ -286,7 +291,7 @@ exports, no test build, the third-party notices of its crates from `core/license
 `index.js` = editor, `viewer.js` = only `<universal-document-viewer>`). The only dependency of the products with fonts is
 `@universal-office/font-files` at the EXACT version; the converter also depends on `pdfjs-dist`. The spell checking engine
 and dictionaries never go into a product (the build fails). Publish from inside `publish/` (`npm pack` there, `npm publish
-<tgz> --access public`; `docs/publishing.md`, preferably the `publish-packages.yml` workflow). All packages, npm and NuGet,
+<tgz> --access public`; `docs/publishing.md`; for a release, only the Release workflow `publish-packages.yml`). All packages, npm and NuGet,
 share ONE version; `write`/`document-viewer` and `slides`/`slides-viewer` always go together, and `font-files` is published
 BEFORE the products that require its version. The `dist/` of each package is only the tsc output the monorepo packages
 consume among themselves (build order: write → slides → sheet).
