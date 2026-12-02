@@ -154,8 +154,8 @@ that is a member of the `@universal-office` organization on npmjs.com, with 2FA 
    third-party notices of its Rust crates (`core/licenses`, `licenses/uo-*-wasm/` in the package); stale notices fail the
    build (`node core/tools/licenses/gen-notices.mjs` regenerates them). A missing module is only a warning unless
    `UO_REQUIRE_ENGINE_WASM=1`; the converter always fails without its three modules (`npm run build:converter-wasm`
-   builds those). The `publish-packages.yml` workflow builds every module (step "Engine modules") before "Test" and
-   "Build the publishable folders", which runs with `UO_REQUIRE_ENGINE_WASM=1`.
+   builds those). The `publish-packages.yml` workflow builds every module ONCE (job "Engine modules"), and the npm, desktop and site
+   jobs download them; the npm job runs "Test" and "Build the publishable folders" with `UO_REQUIRE_ENGINE_WASM=1`.
 3. Generate the publishable folder of each package (or of all of them, with no arguments):
 
    ```bash

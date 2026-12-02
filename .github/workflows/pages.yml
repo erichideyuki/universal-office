@@ -15,7 +15,9 @@ name: Site
 # main does not deploy it. By hand (Actions → Site → Run workflow, from main)
 # it redeploys the site of a release TAG (e.g. v0.10.0), for when a deployment
 # failed or Pages lost it. The run's ref is always main: the github-pages
-# environment only accepts deployments from main. The desktop download links
+# environment only accepts deployments from main. Inside a release this file
+# only BUILDS (the Pages artifact of the run, with the release's engine modules);
+# the Release workflow deploys it after go-live. The desktop download links
 # of the pages always point at the release being published (build-dist
 # --release), so the site never names an older or unpublished release.
 
@@ -30,10 +32,6 @@ on:
         description: 'Version being released: the desktop download links point at its release (v<version>)'
         type: string
         required: true
-      deploy:
-        description: 'Deploy to GitHub Pages (false: build only, for a dry run)'
-        type: boolean
-        default: true
   workflow_dispatch:
     inputs:
       ref:
@@ -72,10 +70,13 @@ jobs:
       # same release builds as publish-packages.yml "Engine modules"; build-dist
       # copies the ones site/assets/engine-modules.json lists and fails if one is
       # missing or its exports changed since the bundles were built
+      # by hand the modules are built here; inside a release they come from its engine job (below)
       - name: Rust toolchain
+        if: github.workflow == 'Site'
         run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
 
       - name: Engine modules of the live examples
+        if: github.workflow == 'Site'
         working-directory: core
         shell: bash
         run: |
@@ -98,6 +99,13 @@ jobs:
           build uo-slides-export.wasm  slides-export
           ls -l target/pkg-wasm
 
+      - name: Engine modules of the release (publish-packages.yml, job engine)
+        if: github.workflow != 'Site'
+        uses: actions/download-artifact@v7
+        with:
+          name: engine-modules
+          path: core/target/pkg-wasm
+
       # the download badges and links go to the desktop release of this version (tools/lib/release-links.mjs)
       - name: Build the site (dist/site)
         shell: bash
@@ -116,7 +124,7 @@ jobs:
   deploy:
     name: Deploy
     needs: build
-    if: github.workflow == 'Site' || inputs.deploy
+    if: github.workflow == 'Site'
     runs-on: ubuntu-latest
     # one deployment at a time; a newer run does not cancel one in progress
     concurrency:

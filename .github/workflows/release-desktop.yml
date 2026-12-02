@@ -68,52 +68,9 @@ jobs:
           fi
           { echo "tag=$tag"; echo "version=$version"; } >> "$GITHUB_OUTPUT"
 
-  # The Rust engine modules of the three editors (0.10: Rust is the only
-  # engine). WebAssembly is the same on every platform: built once here, the
-  # release builds of publish-packages.yml "Engine modules" (only the modules
-  # the editor pages load), and handed to the three build jobs.
-  engine:
-    name: Engine modules (WebAssembly)
-    needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Rust toolchain
-        run: rustup toolchain install stable --profile minimal -t wasm32-unknown-unknown && rustup default stable
-
-      - name: Engine modules (no test features)
-        working-directory: core
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p target/pkg-wasm
-          build() {
-            cargo build -p uo-wasm --features "$2" --target wasm32-unknown-unknown --profile wasm
-            cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm "target/pkg-wasm/$1"
-          }
-          build uo-write.wasm          write
-          build uo-write-editor.wasm   session
-          build uo-doc.wasm            write-doc
-          build uo-compare.wasm        compare
-          build uo-sheet-editor.wasm   sheet,sheet-edit
-          build uo-xls.wasm            sheet-xls
-          build uo-sheet-export.wasm   sheet-export
-          build uo-slides.wasm         slides
-          build uo-slides-editor.wasm  slides,slides-edit
-          build uo-slides-ppt.wasm     slides-ppt
-          build uo-slides-export.wasm  slides-export
-          ls -l target/pkg-wasm
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: engine-modules
-          path: core/target/pkg-wasm/*.wasm
-          if-no-files-found: error
-
   build:
     name: Build (${{ matrix.os }})
-    needs: [setup, engine]
+    needs: setup
     strategy:
       fail-fast: false
       matrix:
@@ -149,7 +106,8 @@ jobs:
           npm install --prefix slides
           npm ci --prefix desktop
 
-      # the engine modules where the demo builds look for them (tools/lib/engine-wasm.mjs)
+      # the engine modules where the demo builds look for them (tools/lib/engine-wasm.mjs): built once by the
+      # Release workflow's engine job (publish-packages.yml), the artifact of this same run
       - uses: actions/download-artifact@v7
         with:
           name: engine-modules
