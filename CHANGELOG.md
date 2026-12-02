@@ -27,6 +27,8 @@ are not published: their APIs are internal until the npm, wasm and NuGet APIs of
   "Try it live" with a menu of the three editors — on a phone, only "Try it live". The hero now also
   speaks to developers: "Embed it in your product", the web components on npm and the NuGet packages
   over the same Rust core.
+- Landing order: the hero, "Why Universal Office?", the desktop app ("Three editors, one install"), the developers
+  ("Embed the editors in your product"); the tested browsers as cards with a device icon (Material Symbols).
 
 ### Compare (`@universal-office/compare`): on the Rust engine
 
