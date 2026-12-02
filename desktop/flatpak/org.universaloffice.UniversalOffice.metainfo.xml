@@ -62,6 +62,11 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.10.0" date="2026-12-02">
+      <description>
+        <p>One engine for the three editors: Universal Write, Sheet and Slides now run the same Rust core as the web components and the .NET packages.</p>
+      </description>
+    </release>
     <release version="0.9.4" date="2026-11-12">
       <description>
         <p>Faster opening of documents, hyperlink addresses checked in Write, hidden slides and shapes respected in Slides, and spell checking that keeps working under strict security policies.</p>

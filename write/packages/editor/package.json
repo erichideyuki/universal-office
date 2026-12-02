@@ -1,6 +1,6 @@
 {
   "name": "@universal-office/write",
-  "version": "0.9.4",
+  "version": "0.10.0",
   "type": "module",
   "description": "Webcomponent <universal-write> com renderização em canvas (fase 3 — ver ARCHITECTURE.md)",
   "scripts": {
