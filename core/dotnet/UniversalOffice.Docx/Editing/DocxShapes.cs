@@ -99,17 +99,24 @@ public static unsafe class DocxShapes
     /// inline picture of its physical size, shrunk to fit <paramref name="maxWidthPt"/> ×
     /// <paramref name="maxHeightPt"/> (points) when given. The image is stored once per part. Returns how many.
     /// </summary>
-    public static int ReplaceTextWithImage(DocxDocument doc, string text, byte[] image, float? maxWidthPt = null, float? maxHeightPt = null)
+    /// <remarks><paramref name="ct"/> stops the work (S7): checked by the native core at every occurrence and every 256 items of the
+    /// walks inside one, so a cancel takes effect within milliseconds even on a hostile template. A cancelled call
+    /// throws <see cref="OperationCanceledException"/> (with the token) and leaves the document exactly as it was
+    /// before the call (no picture inserted, no image part added); without a token the call runs as in 0.9.</remarks>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled (nothing was replaced)</exception>
+    public static int ReplaceTextWithImage(DocxDocument doc, string text, byte[] image, float? maxWidthPt = null, float? maxHeightPt = null,
+        CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(doc);
         ArgumentNullException.ThrowIfNull(text);
         ArgumentNullException.ThrowIfNull(image);
         using var t = Arg.Of(text);
         using var i = Arg.Of(image);
+        using var cancel = new EditingCancel(ct);
         return doc.With(h =>
         {
-            EditingErrors.Check(NativeMethods.ShapesReplaceTextWithImage(h, t.Ptr, t.Len, i.Ptr, i.Len,
-                maxWidthPt.HasValue ? 1 : 0, maxWidthPt ?? 0f, maxHeightPt.HasValue ? 1 : 0, maxHeightPt ?? 0f, out int n));
+            cancel.Check(NativeMethods.ShapesReplaceTextWithImage(h, t.Ptr, t.Len, i.Ptr, i.Len,
+                maxWidthPt.HasValue ? 1 : 0, maxWidthPt ?? 0f, maxHeightPt.HasValue ? 1 : 0, maxHeightPt ?? 0f, cancel.Handle, out int n));
             return n;
         });
     }

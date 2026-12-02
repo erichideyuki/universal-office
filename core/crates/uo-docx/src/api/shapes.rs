@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 
+use super::cancel::Cancel;
 use super::document::DocxDocument;
 use super::dom::{Dom, NS_A, NS_V, NodeId, n};
 use super::error::{ApiError, ErrorKind, Result};
@@ -325,6 +326,31 @@ pub fn replace_text_with_image(
     max_width_pt: Option<f32>,
     max_height_pt: Option<f32>,
 ) -> Result<usize> {
+    replace_text_with_image_with_cancel(doc, text, image, max_width_pt, max_height_pt, Cancel::NONE)
+}
+
+/// [`replace_text_with_image`] that stops when `cancel` is raised (S7): checked before each
+/// paragraph and each occurrence and inside the walks of one occurrence; a cancelled call fails
+/// with `ErrorKind::Cancelled` and leaves the document as it was (no picture, no image part).
+pub fn replace_text_with_image_with_cancel(
+    doc: &mut DocxDocument,
+    text: &str,
+    image: &[u8],
+    max_width_pt: Option<f32>,
+    max_height_pt: Option<f32>,
+    cancel: Cancel,
+) -> Result<usize> {
+    doc.all_or_nothing_if(cancel, |doc| replace_text_with_image_in(doc, text, image, max_width_pt, max_height_pt, cancel))
+}
+
+fn replace_text_with_image_in(
+    doc: &mut DocxDocument,
+    text: &str,
+    image: &[u8],
+    max_width_pt: Option<f32>,
+    max_height_pt: Option<f32>,
+    cancel: Cancel,
+) -> Result<usize> {
     let mut count = 0;
     let mut rel_by_part: HashMap<String, (String, super::image_info::ImageInfo)> = HashMap::new();
     #[allow(clippy::cast_precision_loss)]
@@ -334,8 +360,10 @@ pub fn replace_text_with_image(
     let mut doc_pr_next: Option<i32> = None;
     for (part, root) in doc.stories(true, true)? {
         for p in pt::paragraphs(doc.dom(), root) {
-            let matches = ParagraphText::build(doc.dom(), p).find(text, false, true);
+            cancel.check()?;
+            let matches = ParagraphText::build_with_cancel(doc.dom(), p, cancel)?.find_with_cancel(text, false, true, cancel)?;
             for &(s, l) in matches.iter().rev() {
+                cancel.check()?;
                 let key = net::fold_key(&part);
                 if !rel_by_part.contains_key(&key) {
                     let added = pictures::add_image(doc, &part, image)?;
@@ -354,15 +382,21 @@ pub fn replace_text_with_image(
                 };
                 doc_pr_next = Some(doc_pr.wrapping_add(1));
                 let dom = doc.dom_mut();
-                ParagraphText::build(dom, p).replace_with_element(dom, s, l, |d, rpr| {
-                    let run = d.new_element(n::r);
-                    if let Some(r) = rpr {
-                        d.append(run, r);
-                    }
-                    let drawing = pictures::inline_drawing(d, &rel, cx, cy, doc_pr, "Picture");
-                    d.append(run, drawing);
-                    run
-                })?;
+                ParagraphText::build_with_cancel(dom, p, cancel)?.replace_with_element_cancel(
+                    dom,
+                    s,
+                    l,
+                    |d, rpr| {
+                        let run = d.new_element(n::r);
+                        if let Some(r) = rpr {
+                            d.append(run, r);
+                        }
+                        let drawing = pictures::inline_drawing(d, &rel, cx, cy, doc_pr, "Picture");
+                        d.append(run, drawing);
+                        run
+                    },
+                    cancel,
+                )?;
                 count += 1;
             }
         }

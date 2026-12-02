@@ -40,6 +40,9 @@ pub enum ErrorKind {
     Overflow,
     /// `JsonReaderException` (System.Text.Json: the `CustomInlineTag.Format` payload)
     Json,
+    /// `OperationCanceledException`: the caller's cancellation flag was raised (S7; the operations
+    /// that take a [`super::cancel::Cancel`] leave the document as it was before the call)
+    Cancelled,
 }
 
 /// An error of the Editing API: its class and an English message (never compared).
@@ -65,6 +68,9 @@ impl ApiError {
     pub fn xml(message: impl Into<String>) -> Self {
         ApiError::new(ErrorKind::Xml, message)
     }
+    pub fn cancelled() -> Self {
+        ApiError::new(ErrorKind::Cancelled, "The operation was canceled.")
+    }
     pub fn limit(limit: Limit, max: u64, part: Option<&str>) -> Self {
         let message = match part {
             Some(p) => format!("limit {limit:?} exceeded (max {max}) in {p}"),
@@ -86,6 +92,7 @@ impl ApiError {
             ErrorKind::Format => "FormatException".to_owned(),
             ErrorKind::Overflow => "OverflowException".to_owned(),
             ErrorKind::Json => "JsonReaderException".to_owned(),
+            ErrorKind::Cancelled => "OperationCanceledException".to_owned(),
         }
     }
 
@@ -101,6 +108,8 @@ impl ApiError {
             ErrorKind::Overflow => 7,
             ErrorKind::Json => 8,
             ErrorKind::ArgumentOutOfRange => 9,
+            // the same number as the PDF pipeline's `CANCELLED`
+            ErrorKind::Cancelled => 10,
         }
     }
 }

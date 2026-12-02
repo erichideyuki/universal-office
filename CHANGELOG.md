@@ -447,6 +447,33 @@ engines) and the converter's own TS exporters and PDF writer are gone. `index.js
   potential security concern… Do you want to continue?", default No; for a program or script the "Opening …" form with the virus
   warning), then the system opens the target; `javascript:`, `vbscript:`, `data:`, `ms-msdt:` and the like are refused.
 
+### Sanitizer: a closed list at the package root (gate SEC2, S2)
+
+- **.NET: `DocxSanitizer.RemoveUnsafeContent`** (on in `DocxSanitizeOptions.Content` and `.Output`) keeps at the package
+  root (`_rels/.rels`) only the main document, the core, extended (app) and custom properties, the thumbnail and the
+  sensitivity label (`docMetadata/LabelInfo.xml`), in their Transitional and Strict spellings and with internal targets.
+  Everything else at the root is removed, and the parts only it reached are dropped at save: ribbon customizations
+  (`customUI`, both versions), add-in task panes that open with the document, the digital signature (invalid anyway once the
+  bytes change), unknown relationship types and every external relationship. Before, the root went through the same deny
+  rules as the parts only (unsafe types, external non-hyperlinks, disallowed link schemes), so unknown types and their parts
+  were carried along. No new option. Text, properties, the sensitivity label and the thumbnail are kept, and Word opens the
+  result without repair (measured). The web components and the desktop app never read the package root and do not change.
+
+### Cancellable replace (gate SEC2, S7)
+
+- **.NET: `CancellationToken ct = default`** (last optional parameter) on `DocxText.Replace`, `DocxText.ReplaceParameter`,
+  `DocxText.ReplaceParameters`, `DocxShapes.ReplaceTextWithImage`, `DocxCustomInlines.ReplaceText` and
+  `DocxTableRowTemplate.Append` — the calls whose work grows with the occurrences of a marker, which a template sent by a
+  user can make take minutes. The native core checks the token at every occurrence and every 256 items of the work inside
+  one (stop measured at 2–21 ms on templates of 20,000 and 80,000 markers in one paragraph), throws `OperationCanceledException` with the token,
+  and leaves the document **exactly as it was before the call** (no partial replace, no image part added; a cancelled
+  `ReplaceParameters` undoes the parameters it had already replaced; a cancelled `Append` adds no row). Without a token the
+  calls work as before; with a token that is never cancelled they cost 0–6 % more on hostile templates and up to ~25 % on
+  a plain one (an undo journal of the nodes they change). Source compatible; binary break for callers compiled against the old signatures. C ABI: a
+  `UoCancel*` parameter (null = not cancellable) in `uo_docx_text_replace`, `uo_docx_text_replace_parameter`,
+  `uo_docx_text_replace_parameters`, `uo_docx_shapes_replace_text_with_image`, `uo_docx_inlines_replace_text` and
+  `uo_row_template_append`.
+
 ### 0.9.4 on the Rust engine
 
 Everything 0.9.4 added (below) is in 0.10 too, on the Rust engine:

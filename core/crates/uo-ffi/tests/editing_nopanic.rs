@@ -91,9 +91,9 @@ fn hammer(d: *mut UoDocx, rng: &mut Rng) {
         free_buf(std::mem::replace(&mut b, std::ptr::null_mut()));
         ok(uo_docx_get_content_type(d, sp, sl, &raw mut b));
         free_buf(std::mem::replace(&mut b, std::ptr::null_mut()));
-        ok(uo_docx_text_replace(d, sp, sl, tp, tl, rng.next() as u32, rng.below(4) as u32, &raw mut c));
-        ok(uo_docx_text_replace_parameter(d, sp, sl, tp, tl, &raw mut c));
-        ok(uo_docx_text_replace_parameters(d, lp, ll, &raw mut c));
+        ok(uo_docx_text_replace(d, sp, sl, tp, tl, rng.next() as u32, rng.below(4) as u32, std::ptr::null(), &raw mut c));
+        ok(uo_docx_text_replace_parameter(d, sp, sl, tp, tl, std::ptr::null(), &raw mut c));
+        ok(uo_docx_text_replace_parameters(d, lp, ll, std::ptr::null(), &raw mut c));
         ok(uo_docx_text_contains(d, sp, sl, rng.next() as u32, rng.below(4) as u32, &raw mut c));
         ok(uo_docx_text_remove_paragraphs_containing(d, lp, ll, rng.next() as u32, rng.below(4) as u32, &raw mut c));
         ok(uo_docx_fields_replace_disallowed(d, lp, ll, lp, ll, &raw mut c));
@@ -105,11 +105,11 @@ fn hammer(d: *mut UoDocx, rng: &mut Rng) {
         ok(uo_docx_shapes_find_containing(d, sp, sl, &raw mut b));
         free_buf(std::mem::replace(&mut b, std::ptr::null_mut()));
         ok(uo_docx_shapes_remove_containing(d, sp, sl, &raw mut c));
-        ok(uo_docx_shapes_replace_text_with_image(d, sp, sl, tp, tl, 1, f32::NAN, 1, -3.0, &raw mut c));
+        ok(uo_docx_shapes_replace_text_with_image(d, sp, sl, tp, tl, 1, f32::NAN, 1, -3.0, std::ptr::null(), &raw mut c));
         ok(uo_docx_shapes_clear_header_footer(d, rng.below(2) as i32, rng.below(4) as u32, &raw mut c));
         ok(uo_docx_inlines_find(d, sp, sl, &raw mut b));
         free_buf(std::mem::replace(&mut b, std::ptr::null_mut()));
-        ok(uo_docx_inlines_replace_text(d, sp, sl, tp, tl, sp, sl, tp, tl, &raw mut c));
+        ok(uo_docx_inlines_replace_text(d, sp, sl, tp, tl, sp, sl, tp, tl, std::ptr::null(), &raw mut c));
         ok(uo_docx_inlines_unwrap_where(d, lp, ll, sp, sl, &raw mut c));
         ok(uo_docx_paragraph_style_name(d, sp, sl, &raw mut b));
         free_buf(std::mem::replace(&mut b, std::ptr::null_mut()));
@@ -236,7 +236,7 @@ fn hammer(d: *mut UoDocx, rng: &mut Rng) {
         }
         let mut t = std::ptr::null_mut();
         if uo_row_template_take(d, sp, sl, &raw mut t) == 0 && !t.is_null() {
-            ok(uo_row_template_append(t, d, lp, ll, 1));
+            ok(uo_row_template_append(t, d, lp, ll, 1, std::ptr::null()));
             uo_row_template_free(t);
         }
         ok(uo_docx_save(d, &raw mut b));

@@ -149,6 +149,16 @@ pub unsafe extern "C" fn uo_cancel_raise(c: *const UoCancel) {
     }
 }
 
+/// The flag of a `UoCancel` for one call of an Editing export (S7: `Replace` and its kin), as the
+/// `uo_docx::api::Cancel` the operation checks; null = cannot be cancelled.
+///
+/// # Safety
+/// `c` must be null or a live flag that stays alive during the call.
+pub(crate) unsafe fn editing_cancel<'a>(c: *const UoCancel) -> uo_docx::api::Cancel<'a> {
+    // SAFETY: the caller guarantees `c` is null or live for the call.
+    uo_docx::api::Cancel::new(unsafe { c.as_ref() }.map(|k| &*k.flag))
+}
+
 /// # Safety
 /// `c` must be null or a live flag, released only once (a job holding it keeps its own reference).
 #[unsafe(no_mangle)]

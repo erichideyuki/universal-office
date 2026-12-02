@@ -7,7 +7,9 @@
 //!   the same arena. Slots are never reused, so a [`NodeId`] never names another node; it
 //!   carries the arena's stamp (a process-wide serial), so an id of another document is
 //!   refused. Detached nodes stay alive until the document is dropped (the C# GC frees them at
-//!   some point; nothing observable depends on when).
+//!   some point; nothing observable depends on when). The one exception is an all-or-nothing
+//!   operation that fails (S7, a cancelled `Replace`): its journal puts back the slots it changed
+//!   and frees the ones it allocated, whose ids never left the failed call.
 //! - **Names** are interned `(namespace, local)` pairs ([`Name`], [`Ns`]); the vocabulary of
 //!   the API ([`n`]) is pre-seeded in a fixed order so every arena gives it the same ids.
 //!   Namespace declarations are attributes, as in XLinq: `xmlns:p` is `(XMLNS, "p")`, the
@@ -332,6 +334,19 @@ pub struct Dom {
     stamp: u32,
     slots: Vec<Slot>,
     names: Names,
+    /// S7: the undo journal of an all-or-nothing operation (see [`Dom::begin_journal`])
+    journal: Option<Box<Journal>>,
+}
+
+/// The undo journal of an all-or-nothing operation: the arena length when it began and the
+/// first-touch copy of every older slot changed since. Rolling back restores those slots and
+/// frees the slots allocated since (no id allocated inside a rolled-back call escapes it: the
+/// call fails). `touched` is a bit per older slot (one test per write, no hashing).
+#[derive(Debug, Clone)]
+struct Journal {
+    base: usize,
+    touched: Vec<u64>,
+    saved: Vec<(u32, Slot)>,
 }
 
 impl Default for Dom {
@@ -342,7 +357,7 @@ impl Default for Dom {
 
 impl Dom {
     pub fn new() -> Self {
-        Dom { stamp: STAMPS.fetch_add(1, Ordering::Relaxed), slots: Vec::new(), names: Names::new() }
+        Dom { stamp: STAMPS.fetch_add(1, Ordering::Relaxed), slots: Vec::new(), names: Names::new(), journal: None }
     }
 
     // ─────────────────────────────── names ───────────────────────────────
@@ -413,7 +428,55 @@ impl Dom {
         if id.stamp != self.stamp {
             return None;
         }
-        self.slots.get_mut(id.index as usize).map(|s| &mut s.data)
+        self.slot_mut(id.index as usize).map(|s| &mut s.data)
+    }
+
+    /// Every write to a slot goes through here: under a journal, an older slot is copied once
+    /// before its first change.
+    fn slot_mut(&mut self, index: usize) -> Option<&mut Slot> {
+        if let Some(j) = self.journal.as_deref_mut()
+            && index < j.base
+            && let Some(word) = j.touched.get_mut(index / 64)
+            && *word & (1u64 << (index % 64)) == 0
+            && let Ok(k) = u32::try_from(index)
+            && let Some(s) = self.slots.get(index)
+        {
+            *word |= 1u64 << (index % 64);
+            j.saved.push((k, s.clone()));
+        }
+        self.slots.get_mut(index)
+    }
+
+    // ─────────────────────────────── journal (S7) ───────────────────────────────
+
+    /// Starts recording what the next changes overwrite, so that [`Dom::rollback_journal`] can
+    /// put the arena back as it is now. The cost is a copy of each slot the operation changes
+    /// (once), not of the document. Not nested: a running journal is kept.
+    pub(crate) fn begin_journal(&mut self) {
+        if self.journal.is_none() {
+            let base = self.slots.len();
+            self.journal = Some(Box::new(Journal { base, touched: vec![0; base.div_ceil(64)], saved: Vec::new() }));
+        }
+    }
+
+    /// Keeps the changes and drops the journal.
+    pub(crate) fn commit_journal(&mut self) {
+        self.journal = None;
+    }
+
+    /// Restores every slot changed since [`Dom::begin_journal`] and frees the slots allocated
+    /// since; the arena is then what it was (ids allocated before stay valid).
+    pub(crate) fn rollback_journal(&mut self) {
+        let Some(j) = self.journal.take() else { return };
+        self.slots.truncate(j.base);
+        if self.slots.capacity() > 2 * self.slots.len() {
+            self.slots.shrink_to_fit();
+        }
+        for (k, s) in j.saved {
+            if let Some(slot) = self.slots.get_mut(k as usize) {
+                *slot = s;
+            }
+        }
     }
 
     fn alloc(&mut self, data: Data) -> NodeId {
@@ -447,6 +510,7 @@ impl Dom {
             };
         }
         total
+            + self.journal.as_ref().map_or(0, |j| j.touched.capacity() * 8 + j.saved.capacity() * std::mem::size_of::<(u32, Slot)>())
             + self.names.names.iter().map(|(_, l)| l.len() + 24).sum::<usize>()
             + self.names.ns.iter().map(|s| s.len() + 16).sum::<usize>()
     }
@@ -863,7 +927,7 @@ impl Dom {
     fn detach_children(&mut self, id: NodeId) {
         let kids: Vec<NodeId> = self.children(id).to_vec();
         for k in kids {
-            if let Some(s) = self.slots.get_mut(k.index as usize) {
+            if let Some(s) = self.slot_mut(k.index as usize) {
                 s.parent = NO_PARENT;
             }
         }
@@ -888,7 +952,7 @@ impl Dom {
             return true;
         }
         let t = self.alloc(Data::Text(s.to_owned()));
-        if let Some(slot) = self.slots.get_mut(t.index as usize) {
+        if let Some(slot) = self.slot_mut(t.index as usize) {
             slot.parent = parent.index;
         }
         if let Some(Data::Element { children, .. }) = self.data_mut(parent) {
@@ -927,7 +991,7 @@ impl Dom {
             return Vec::new();
         }
         for &x in &ids {
-            if let Some(s) = self.slots.get_mut(x.index as usize) {
+            if let Some(s) = self.slot_mut(x.index as usize) {
                 s.parent = parent.index;
             }
         }
@@ -982,7 +1046,7 @@ impl Dom {
         if let Some(Data::Element { children, .. } | Data::Document { children, .. }) = self.data_mut(p) {
             children.remove(k);
         }
-        if let Some(s) = self.slots.get_mut(node.index as usize) {
+        if let Some(s) = self.slot_mut(node.index as usize) {
             s.parent = NO_PARENT;
         }
         self.changed(p);
@@ -1094,7 +1158,7 @@ impl Dom {
             for k in kids {
                 let Some(d) = self.data(k).cloned() else { continue };
                 let c = self.alloc(shallow(d));
-                if let Some(s) = self.slots.get_mut(c.index as usize) {
+                if let Some(s) = self.slot_mut(c.index as usize) {
                     s.parent = dst.index;
                 }
                 copies.push(c);
@@ -1121,7 +1185,7 @@ impl Dom {
                 let Some(d) = src.data(k).cloned() else { continue };
                 let d = self.translate(src, d);
                 let c = self.alloc(d);
-                if let Some(slot) = self.slots.get_mut(c.index as usize) {
+                if let Some(slot) = self.slot_mut(c.index as usize) {
                     slot.parent = dst.index;
                 }
                 copies.push(c);

@@ -9,7 +9,7 @@ use super::error::with_doc;
 use super::handles::{UoDocx, ViewKind};
 use super::options::UoInlineRef;
 use super::wire::{Reader, Writer, count_i32, list_opt, out_buf, out_str_opt, put, raw, utf8, utf8_opt};
-use crate::UoBuf;
+use crate::{UoBuf, UoCancel, editing_cancel};
 
 fn header_type(ty: u32) -> Result<HeaderFooterType, ApiError> {
     match ty {
@@ -75,17 +75,20 @@ pub unsafe extern "C" fn uo_docx_shapes_replace_text_with_image(
     max_w: f32,
     has_h: i32,
     max_h: f32,
+    cancel: *const UoCancel,
     out: *mut i32,
 ) -> i32 {
     // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
     unsafe {
+        let cancel = editing_cancel(cancel);
         with_doc(d, |u| {
-            let n = shapes::replace_text_with_image(
+            let n = shapes::replace_text_with_image_with_cancel(
                 &mut u.doc,
                 utf8(text, tlen)?,
                 raw(img, ilen)?,
                 (has_w != 0).then_some(max_w),
                 (has_h != 0).then_some(max_h),
+                cancel,
             )?;
             put(out, count_i32(n))
         })
@@ -242,13 +245,15 @@ pub unsafe extern "C" fn uo_docx_inlines_replace_text(
     jlen: usize,
     fallback: *const u8,
     flen: usize,
+    cancel: *const UoCancel,
     out: *mut i32,
 ) -> i32 {
     // SAFETY: the caller upholds the export contract (# Safety), which is what the wire helpers rely on.
     unsafe {
+        let cancel = editing_cancel(cancel);
         with_doc(d, |u| {
-            let n =
-                custom_inlines::replace_text(&mut u.doc, utf8(marker, mlen)?, utf8(ty, tlen)?, utf8(json, jlen)?, utf8(fallback, flen)?)?;
+            let (marker, ty, json, fallback) = (utf8(marker, mlen)?, utf8(ty, tlen)?, utf8(json, jlen)?, utf8(fallback, flen)?);
+            let n = custom_inlines::replace_text_with_cancel(&mut u.doc, marker, ty, json, fallback, cancel)?;
             put(out, count_i32(n))
         })
     }

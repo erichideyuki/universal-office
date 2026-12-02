@@ -28,42 +28,61 @@ public static unsafe class DocxText
     private static uint Flags(bool caseSensitive, bool wholeWord) => (caseSensitive ? 1u : 0u) | (wholeWord ? 2u : 0u);
 
     /// <summary>Replaces every occurrence of <paramref name="find"/> (null replacement = empty). Returns how many.</summary>
-    public static int Replace(DocxDocument doc, string find, string? replacement, bool caseSensitive = false, bool wholeWord = true, DocxTextScope scope = DocxTextScope.Document)
+    /// <remarks><paramref name="ct"/> stops the work (S7): checked by the native core at every occurrence and every 256 items of the
+    /// walks inside one, so a cancel takes effect within milliseconds even on a hostile template. A cancelled call
+    /// throws <see cref="OperationCanceledException"/> (with the token) and leaves the document exactly as it was
+    /// before the call; without a token the call runs as in 0.9.</remarks>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled (nothing was replaced)</exception>
+    public static int Replace(DocxDocument doc, string find, string? replacement, bool caseSensitive = false, bool wholeWord = true,
+        DocxTextScope scope = DocxTextScope.Document, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(doc);
         ArgumentNullException.ThrowIfNull(find);
         using var f = Arg.Of(find);
         using var r = Arg.Of(replacement);
+        using var cancel = new EditingCancel(ct);
         return doc.With(h =>
         {
-            EditingErrors.Check(NativeMethods.TextReplace(h, f.Ptr, f.Len, r.Ptr, r.Len, Flags(caseSensitive, wholeWord), (uint)scope, out int n));
+            cancel.Check(NativeMethods.TextReplace(h, f.Ptr, f.Len, r.Ptr, r.Len, Flags(caseSensitive, wholeWord), (uint)scope, cancel.Handle, out int n));
             return n;
         });
     }
 
     /// <summary>Replaces the parameter <c>#{name}</c> (case-insensitive, whole word).</summary>
-    public static int ReplaceParameter(DocxDocument doc, string name, string? value)
+    /// <remarks><paramref name="ct"/> stops the work (S7): checked by the native core at every occurrence and every 256 items of the
+    /// walks inside one, so a cancel takes effect within milliseconds even on a hostile template. A cancelled call
+    /// throws <see cref="OperationCanceledException"/> (with the token) and leaves the document exactly as it was
+    /// before the call; without a token the call runs as in 0.9.</remarks>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled (nothing was replaced)</exception>
+    public static int ReplaceParameter(DocxDocument doc, string name, string? value, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(doc);
         ArgumentNullException.ThrowIfNull(name);
         using var n = Arg.Of(name);
         using var v = Arg.Of(value);
+        using var cancel = new EditingCancel(ct);
         return doc.With(h =>
         {
-            EditingErrors.Check(NativeMethods.TextReplaceParameter(h, n.Ptr, n.Len, v.Ptr, v.Len, out int c));
+            cancel.Check(NativeMethods.TextReplaceParameter(h, n.Ptr, n.Len, v.Ptr, v.Len, cancel.Handle, out int c));
             return c;
         });
     }
 
     /// <summary>Replaces several parameters, in order.</summary>
-    public static int ReplaceParameters(DocxDocument doc, IEnumerable<KeyValuePair<string, string?>> parameters)
+    /// <remarks><paramref name="ct"/> stops the work (S7): checked by the native core at every occurrence and every 256 items of the
+    /// walks inside one, so a cancel takes effect within milliseconds even on a hostile template. A cancelled call
+    /// throws <see cref="OperationCanceledException"/> (with the token) and leaves the document exactly as it was
+    /// before the call (the parameters already replaced by this call are undone too); without a token the call runs as in 0.9.</remarks>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled (nothing was replaced)</exception>
+    public static int ReplaceParameters(DocxDocument doc, IEnumerable<KeyValuePair<string, string?>> parameters, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(doc);
         ArgumentNullException.ThrowIfNull(parameters);
         using var p = Arg.Pairs(parameters, nameof(parameters));
+        using var cancel = new EditingCancel(ct);
         return doc.With(h =>
         {
-            EditingErrors.Check(NativeMethods.TextReplaceParameters(h, p.Ptr, p.Len, out int c));
+            cancel.Check(NativeMethods.TextReplaceParameters(h, p.Ptr, p.Len, cancel.Handle, out int c));
             return c;
         });
     }

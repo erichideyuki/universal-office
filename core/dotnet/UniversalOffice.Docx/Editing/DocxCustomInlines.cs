@@ -135,7 +135,12 @@ public static unsafe class DocxCustomInlines
     /// Replaces each occurrence of the text <paramref name="marker"/> (even split across runs) by a plugin
     /// inline with the given fallback text, in the formatting of the occurrence's first run. Returns how many.
     /// </summary>
-    public static int ReplaceText(DocxDocument doc, string marker, string type, string json, string fallbackText)
+    /// <remarks><paramref name="ct"/> stops the work (S7): checked by the native core at every occurrence and every 256 items of the
+    /// walks inside one, so a cancel takes effect within milliseconds even on a hostile template. A cancelled call
+    /// throws <see cref="OperationCanceledException"/> (with the token) and leaves the document exactly as it was
+    /// before the call; without a token the call runs as in 0.9.</remarks>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled (nothing was replaced)</exception>
+    public static int ReplaceText(DocxDocument doc, string marker, string type, string json, string fallbackText, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(doc);
         ArgumentNullException.ThrowIfNull(marker);
@@ -146,9 +151,10 @@ public static unsafe class DocxCustomInlines
         using var t = Arg.Of(type);
         using var j = Arg.Of(json);
         using var f = Arg.Of(fallbackText);
+        using var cancel = new EditingCancel(ct);
         return doc.With(h =>
         {
-            EditingErrors.Check(NativeMethods.InlinesReplaceText(h, m.Ptr, m.Len, t.Ptr, t.Len, j.Ptr, j.Len, f.Ptr, f.Len, out int n));
+            cancel.Check(NativeMethods.InlinesReplaceText(h, m.Ptr, m.Len, t.Ptr, t.Len, j.Ptr, j.Len, f.Ptr, f.Len, cancel.Handle, out int n));
             return n;
         });
     }

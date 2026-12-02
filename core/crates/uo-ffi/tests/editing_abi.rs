@@ -419,8 +419,8 @@ fn properties_text_and_pure_exports() {
         assert_eq!(uo_docx_text_contains(d, f, fl, 0, 0, &raw mut c), 0);
         assert_eq!(uo_docx_text_contains(d, f, fl, 0, 7, &raw mut c), code::ARGUMENT_OUT_OF_RANGE);
         let pr = pairs(&[("Nome", Some("Ana")), ("x", None)]);
-        assert_eq!(uo_docx_text_replace_parameters(d, pr.as_ptr(), pr.len(), &raw mut c), 0);
-        assert_eq!(uo_docx_text_replace_parameters(d, pr.as_ptr(), pr.len() - 3, &raw mut c), code::ARGUMENT);
+        assert_eq!(uo_docx_text_replace_parameters(d, pr.as_ptr(), pr.len(), std::ptr::null(), &raw mut c), 0);
+        assert_eq!(uo_docx_text_replace_parameters(d, pr.as_ptr(), pr.len() - 3, std::ptr::null(), &raw mut c), code::ARGUMENT);
         // pure
         let (tp, tn) = s("t");
         let (jp, jn) = s("{\"a\":1}");
@@ -479,6 +479,57 @@ fn style_name_samples_and_rows() {
         let (mp, mn) = s("NoSuchMarker");
         assert_eq!(uo_row_template_take(d, mp, mn, &raw mut t), 0);
         assert!(t.is_null());
+        uo_docx_free(d);
+    }
+}
+
+/// S7: a raised `UoCancel` stops the replace exports with `CANCELLED` and the document as it was; a null flag and a
+/// flag never raised run as before.
+#[test]
+fn s7_replace_exports_honour_the_cancel_flag() {
+    let bytes = shape_docx();
+    let before = {
+        let d = open(&bytes).unwrap();
+        let b = save(d).unwrap();
+        // SAFETY: `d` came from `open` and is freed once.
+        unsafe { uo_docx_free(d) };
+        b
+    };
+    // SAFETY: the handles come from their constructors, are used on this thread and freed once; every (ptr, len) points
+    // into a live string or slice.
+    unsafe {
+        let k = uo_ffi::uo_cancel_new();
+        let d = open(&bytes).unwrap();
+        let (f, fl) = s("aaa");
+        let (r, rl) = s("bbb");
+        let mut c = -1;
+        uo_ffi::uo_cancel_raise(k);
+        assert_eq!(uo_docx_text_replace(d, f, fl, r, rl, 0, 0, k, &raw mut c), code::CANCELLED);
+        assert_eq!(last().0, code::CANCELLED);
+        assert_eq!(uo_docx_text_replace_parameter(d, f, fl, r, rl, k, &raw mut c), code::CANCELLED);
+        let pr = pairs(&[("aaa", Some("x"))]);
+        assert_eq!(uo_docx_text_replace_parameters(d, pr.as_ptr(), pr.len(), k, &raw mut c), code::CANCELLED);
+        let png: &[u8] = &[
+            0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, 0x49, 0x48, 0x44, 0x52, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
+            0x1F, 0x15, 0xC4, 0x89, 0, 0, 0, 0x0A, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0, 1, 0, 0, 5, 0, 1, 0x0D, 0x0A, 0x2D, 0xB4,
+            0, 0, 0, 0, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+        ];
+        assert_eq!(
+            uo_docx_shapes_replace_text_with_image(d, f, fl, png.as_ptr(), png.len(), 0, 0.0, 0, 0.0, k, &raw mut c),
+            code::CANCELLED
+        );
+        let (t, tl) = s("t");
+        let (j, jl) = s("{}");
+        assert_eq!(uo_docx_inlines_replace_text(d, f, fl, t, tl, j, jl, r, rl, k, &raw mut c), code::CANCELLED);
+        assert_eq!(save(d).unwrap(), before);
+        // a flag never raised, then none: the work is done
+        let idle = uo_ffi::uo_cancel_new();
+        assert_eq!(uo_docx_text_replace(d, f, fl, r, rl, 1, 0, idle, &raw mut c), 0);
+        assert_eq!(c, 1);
+        assert_eq!(uo_docx_text_replace(d, r, rl, f, fl, 1, 0, std::ptr::null(), &raw mut c), 0);
+        assert_eq!(c, 1);
+        uo_ffi::uo_cancel_free(idle);
+        uo_ffi::uo_cancel_free(k);
         uo_docx_free(d);
     }
 }

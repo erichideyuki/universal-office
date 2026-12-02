@@ -198,13 +198,13 @@ internal static unsafe partial class NativeMethods
     internal static partial int FieldsInstructions(DocxHandle d, out BufferHandle list);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_text_replace")]
-    internal static partial int TextReplace(DocxHandle d, byte* find, nuint flen, byte* repl, nuint rlen, uint flags, uint scope, out int count);
+    internal static partial int TextReplace(DocxHandle d, byte* find, nuint flen, byte* repl, nuint rlen, uint flags, uint scope, CancelHandle cancel, out int count);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_text_replace_parameter")]
-    internal static partial int TextReplaceParameter(DocxHandle d, byte* name, nuint nlen, byte* value, nuint vlen, out int count);
+    internal static partial int TextReplaceParameter(DocxHandle d, byte* name, nuint nlen, byte* value, nuint vlen, CancelHandle cancel, out int count);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_text_replace_parameters")]
-    internal static partial int TextReplaceParameters(DocxHandle d, byte* pairs, nuint plen, out int count);
+    internal static partial int TextReplaceParameters(DocxHandle d, byte* pairs, nuint plen, CancelHandle cancel, out int count);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_text_contains")]
     internal static partial int TextContains(DocxHandle d, byte* find, nuint flen, uint flags, uint scope, out int has);
@@ -239,7 +239,7 @@ internal static unsafe partial class NativeMethods
     internal static partial int ShapesRemoveContaining(DocxHandle d, byte* text, nuint tlen, out int count);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_shapes_replace_text_with_image")]
-    internal static partial int ShapesReplaceTextWithImage(DocxHandle d, byte* text, nuint tlen, byte* img, nuint ilen, int hasW, float maxW, int hasH, float maxH, out int count);
+    internal static partial int ShapesReplaceTextWithImage(DocxHandle d, byte* text, nuint tlen, byte* img, nuint ilen, int hasW, float maxW, int hasH, float maxH, CancelHandle cancel, out int count);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_shapes_first_in")]
     internal static partial int ShapesFirstIn(DocxHandle d, int footer, uint type, out uint view, out int found);
@@ -269,7 +269,7 @@ internal static unsafe partial class NativeMethods
     internal static partial int InlinesFind(DocxHandle d, byte* type, nuint tlen, out BufferHandle list);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_inlines_replace_text")]
-    internal static partial int InlinesReplaceText(DocxHandle d, byte* marker, nuint mlen, byte* type, nuint tlen, byte* json, nuint jlen, byte* fallback, nuint flen, out int count);
+    internal static partial int InlinesReplaceText(DocxHandle d, byte* marker, nuint mlen, byte* type, nuint tlen, byte* json, nuint jlen, byte* fallback, nuint flen, CancelHandle cancel, out int count);
 
     [LibraryImport(Library, EntryPoint = "uo_docx_inlines_unwrap_where")]
     internal static partial int InlinesUnwrapWhere(DocxHandle d, byte* records, nuint rlen, byte* verdicts, nuint n, out int count);
@@ -322,7 +322,7 @@ internal static unsafe partial class NativeMethods
     internal static partial int RowTemplateTake(DocxHandle d, byte* marker, nuint mlen, out RowTemplateHandle template);
 
     [LibraryImport(Library, EntryPoint = "uo_row_template_append")]
-    internal static partial int RowTemplateAppend(RowTemplateHandle t, DocxHandle d, byte* pairs, nuint plen, int removeRemaining);
+    internal static partial int RowTemplateAppend(RowTemplateHandle t, DocxHandle d, byte* pairs, nuint plen, int removeRemaining, CancelHandle cancel);
 
     [LibraryImport(Library, EntryPoint = "uo_row_template_appended_rows")]
     internal static partial int RowTemplateAppendedRows(RowTemplateHandle t, out int rows);
