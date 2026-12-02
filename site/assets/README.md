@@ -50,16 +50,24 @@ Liberation Serif/Mono). Without them the demos fall back to the open fonts.
 
 ## `downloads.js` (hand-written)
 
-The download badges of the desktop app, Universal Office (Beta), which ships
-Universal Write, Sheet and Slides together: every editor's badges point to the
-same installers (tag `v<version>`, set by `VERSION`). It is the
-**one place** with their links: pages only put
-`<div class="downloads" data-downloads="write|sheet|slides">` (with a
-`<noscript>` link to the releases page) and load the script with `defer`. A
-store that is not published yet (`url: null`) shows as "coming soon", not as a
-link. Styles: `.downloads` / `.dl-badge` in `style.css`.
+The downloads of the desktop app, Universal Office (Beta), which ships Universal Write, Sheet and Slides
+together — so ONE set of installers. It is the **one place** with their links, and fills two kinds of
+markup: the landing's panel (`<div class="get" data-download-panel>`, in `index.html` #download: the
+version, a primary button for the visitor's OS — hidden on a phone, where "Try it live" is the main
+action —, every file per platform, the release page, and the "Try it live" editor menu), and the compact
+badges of the documentation pages (`<div class="downloads" data-downloads="write|sheet|slides">`). A
+store that is not published yet (`url: null`) shows as "soon", not as a link. The deployed site points
+every link at the release going out with it: the site build sets `VERSION` (`build-dist --release`,
+`tools/lib/release-links.mjs`). Styles: `.get`, `.platforms`, `.live-pick` and `.dl-badge` in `style.css`.
 
 ## Icons
+
+`browsers/`: the logos of the browsers the editors were tested in (the landing's "Tested in the browsers
+you use"), unmodified SVGs from [alrra/browser-logos](https://github.com/alrra/browser-logos) (MIT; the
+license and the origin are in `browsers/LICENSE.txt`). The logos stay trademarks of their owners and are
+used only to name the tested browsers. Each card's device icons are Material Symbols Rounded (Apache 2.0),
+inline in `index.html`.
+
 
 The demo button icons are **inline Material Symbols SVGs** (Rounded, 400 weight)
 embedded directly in `docs/write/examples.html` — no icon font is shipped. They

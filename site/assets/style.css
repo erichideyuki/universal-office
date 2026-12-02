@@ -363,20 +363,24 @@ html.live-page body { display: flex; flex-direction: column; overflow: hidden; }
 .browsers-sub { margin: 0 0 14px; color: var(--text-soft); font-size: 14.5px; }
 .browsers {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
 }
-@media (max-width: 640px) { .browsers { grid-template-columns: repeat(2, 1fr); } }
-.browsers li {
-  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
-  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg);
+@media (max-width: 860px) { .browsers { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .browsers { grid-template-columns: 1fr; } }
+.browsers > li {
+  padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg);
+  display: flex; flex-direction: column; gap: 10px;
 }
-.browsers li svg {
-  grid-row: 1 / 3; width: 34px; height: 34px; padding: 6px; border-radius: 8px;
-  fill: var(--accent); background: var(--accent-soft);
+.browser-head { display: flex; align-items: center; gap: 10px; }
+.browser-head img { width: 32px; height: 32px; display: block; }
+.browser-head strong { font-size: 16px; color: var(--text); }
+.browsers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.browsers ul li { white-space: nowrap; display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-soft); }
+.browsers ul li svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+.browsers ul li em {
+  margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px;
 }
-.browsers li strong { font-size: 15px; color: var(--text); white-space: nowrap; }
-.browsers li strong em { font-style: normal; font-weight: 500; color: var(--text-soft); }
-.browsers li span { font-size: 12.5px; color: var(--text-soft); }
 
 /* the landing's download panel, under the three editors' cards: one app, so one set of
    installers (filled in by assets/downloads.js) and one "Try it live" with an editor menu */
