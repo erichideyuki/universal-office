@@ -6,7 +6,7 @@ Record of the rust-port workflow (hybrid mode). Status: **architecture pass done
 Companion records: `uo-dml-render.md` (the shape renderer that calls this crate, the measurement protocol),
 `uo-render.md` "Slides extensions" (the display list), `uo-numfmt.md` (labels format through it), `uo-pptx.md`.
 
-Behaviour source: the frozen TS at `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` (`b92b60fa`, 0.9.2):
+Behaviour source: the frozen TS at `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` (`5332dbfa`, 0.9.2):
 `shared/charts/src` (line numbers below are of its files), the host bridges
 `slides/packages/slides-core/src/chart-engine.ts` (205) and `sheet/packages/sheet-core/src/chart.ts` (145), the call
 sites `slides-core/src/render.ts:760–800` and `sheet/src/universal-sheet.ts:3528–3645`. Repository rule

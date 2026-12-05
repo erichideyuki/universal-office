@@ -1,7 +1,7 @@
 // Memory benchmark main x rust-core, orchestrator (record core/docs/modules/uo-docx-layout.md,
 // "Benchmarks main x rust-core - memory (measured)"). ONE measurement process at a time, never overlapping.
 //
-//   export UO_TS_ROOT=<frozen TS checkout, dist built>      (d0f45bc5: write/packages/docx-layout, docx-core)
+//   export UO_TS_ROOT=<frozen TS checkout, dist built>      (6c69a5a9: write/packages/docx-layout, docx-core)
 //   export CARGO_TARGET_DIR=<own target dir>
 //   node core/tools/bench/memory/run.mjs [--classes small,typical,tables,images,pages100,pages500]
 //        [--no-build] [--skip ts,native,wasm,phone] [--out <dir>] [--tag <name>]

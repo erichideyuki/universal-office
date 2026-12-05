@@ -9,7 +9,7 @@ Rust port's milestones.
 Reviewer: security specialist (Opus), 2026-11-10. Scope: the milestone-1 read path for untrusted documents — uo-docx
 model + reader, uo-docx-layout, uo-render (display list, TS painter `js/paint.ts`), uo-pdf, the wasm Write viewer
 binding (`uo-wasm` feature `write`, `js/write.mjs`, `js/viewer.ts`), the viewer switch `engine="rust"`
-(`write/packages/viewer/src/rust-engine.ts`), `uo-ffi` (C ABI) and the C# facade. Tree: HEAD `ec66f1a1` plus the
+(`write/packages/viewer/src/rust-engine.ts`), `uo-ffi` (C ABI) and the C# facade. Tree: HEAD `039af0a3` plus the
 uncommitted stage-1 work of 2026-11-10 (speed, ship and w2js frontiers). Read-only review: no source was changed; the
 probes below live in `core/target/agent-sec/` (ignored) and are not committed.
 

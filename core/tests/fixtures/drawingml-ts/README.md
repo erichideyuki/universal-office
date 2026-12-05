@@ -1,7 +1,7 @@
 # Frozen DrawingML tables of the TS engine (data)
 
 Byte-identical copies of five data modules of `shared/drawingml/src` from the frozen TS
-reference (the same files at `clickcompliance-docx` commit d0f45bc5 and at `ts-ref-092`,
+reference (the same files at `clickcompliance-docx` commit 6c69a5a9 and at `ts-ref-092`,
 tag v0.9.2), kept as test data when `shared/drawingml` left the repository with the other TS
 engines (`core/docs/rust-only-plan.md` Step 3). They are not built, bundled or shipped: no
 product imports them.

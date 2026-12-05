@@ -1,7 +1,7 @@
 # uo-opc parity capture (rust-port stage 4): the frozen TS container layer over the repository corpus and the quirk corpus.
 # Written by core/crates/uo-opc/tests/parity_support/capture_opc.mjs; replayed by core/crates/uo-opc/tests/opc_parity.rs.
 # Facets: in = input digest; load/xml/rels/save/g5 .w (Write) .s (Sheet) .p (Slides); cfb.doc/.xls/.ppt (the three CFB readers).
-@ts-commit d0f45bc54c05fb026475d7b229efa498af8423c6
+@ts-commit 6c69a5a9d7521398ffeadc9d40eba6377180391d
 @inputs 2819 ooxml, 36 cfb, 239 quirk archives
 converter/packages/converter/test/fixtures/reference.pptx	in=5e0a810628875c8dd550838a7380f271	load.p=ok:43:d276f30ee8484b79f350463ca3886165	xml.p=42:0:e5ce76440ad779fbbd81e70d34788ca9	rels.p=18:40:1d7952ebd69dbfae448d32134a15c166	save.p=43:5636accb3e69826b0ad81ad5b9abea87:5fd97b4a632cf6d5517f8765cbb573f5	edit.p=45:8d4b480ca72f1aa3b1d0fbd207392f9b:3ee61ae66dd5af95322d87fd1af05d64
 converter/packages/converter/test/fixtures/showcase.xlsx	in=ce1bab6c8f027c523d9d95b5ee14cda1	load.s=ok:35:cbc9765c077c749fe8202c58f12e97ee	xml.s=41:0:d82e6b78c7fa95a7da219f4b67afa82e	rels.s=6:28:2e96e21a524acfdf6756f79796a4602c	save.s=35:ef361e20afa28b4a0fa1fe0b09a2d95a:4bd6b131cff209ea1ebf15d3dfdfbf89	edit.s=37:5c044aad8829137742dba48d808874ac:cda06738fd263ba9b717eacbf2cd096f

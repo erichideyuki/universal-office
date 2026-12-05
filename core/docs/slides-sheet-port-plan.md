@@ -36,7 +36,7 @@ animation slots widened (§4.2); `cf-formula` ported 1:1 instead of merged; edit
    - a new real-document corpus is OPTIONAL and the maintainer's call (it needs downloads); without it the "unknown
      real-world feature" risk is covered only by the generators and fuzzing — stated in each gate.
 3. **Pin the TS reference** for Slides and Sheet: a frozen checkout with `dist` built (Write uses
-   `clickcompliance-docx` at `d0f45bc5`, not an ancestor of `main`; name the commit used for Slides/Sheet — the 0.9.2
+   `clickcompliance-docx` at `6c69a5a9`, not an ancestor of `main`; name the commit used for Slides/Sheet — the 0.9.2
    `main` head is the natural choice) and its capability set (Chromium version, `ctx.filter`, conic gradients,
    `letterSpacing`, `fontKerning`).
 4. **Decisions needed before day 1** (§13 list A): text parity design, regex engine, locale scope, PDF scope.

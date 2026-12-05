@@ -1,7 +1,7 @@
 # uo-docx-layout F1 resolver sweep: written by core/crates/uo-docx-layout/tools/capture-f1-resolver.mjs, replayed by tests/f1_parity.rs (record "Wave 1 — F1").
 # p3.faces: FaceResolver.get per distinct request (tools/lib/facets-f1.mjs); p2first: the first provider request per lower-case key (tools/lib/transcript.mjs).
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-commit d0f45bc54c05fb026475d7b229efa498af8423c6
+@ts-commit 6c69a5a9d7521398ffeadc9d40eba6377180391d
 @seed 1
 @count 40
 @throws 0

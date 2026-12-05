@@ -1,6 +1,6 @@
 # Slides draw-op streams of animated frames (B4b): the frozen TS painter with the viewer's hooks at sampled times of the default timeline; see js/capture-anim.mjs
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @stream record-ctx.mjs canonical op stream in the DRAW form (lib/opstream.mjs); per frame `lines:sha1[0..16]`
 gen/b6a/0001	f1=3908:8ebc33a747ab8382	f2=3916:5d840d423ac27a49	f3=3912:6ad4d2b497c3e75f
 gen/b6a/0002	f1=2729:04cc378246b992cd	f2=2732:73122751f61f7eb0	f3=2732:87e19b666dc2d19d	f4=1298:7f89a228bca9af12	f5=1392:e52fd51f45aade66	f6=3105:079b4e62c0ae6fe1	f7=3453:7857aa958780dfd6	f8=3450:1b9167294510b050

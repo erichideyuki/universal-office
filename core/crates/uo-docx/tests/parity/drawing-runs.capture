@@ -1,6 +1,6 @@
 # uo-docx R4b drawing-runs facet: the object runs of w:drawing/w:pict/w:object/mc:AlternateContent, readPictureFormat, syncImageFromXml/syncShapeFromXml
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-commit d0f45bc54c05fb026475d7b229efa498af8423c6
+@ts-commit 6c69a5a9d7521398ffeadc9d40eba6377180391d
 @corpus 2767 docx, 2214 quirk cases, 3712 records
 converter/packages/converter/test/fixtures/synthetic.docx	targets=0
 converter/packages/docs-processing/test/fixtures/synthetic.docx	targets=0

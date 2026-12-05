@@ -1,6 +1,6 @@
 # Slides draw-op streams of the frozen TS painter (R-S4); see js/capture-drawops.mjs and core/docs/modules/uo-render.md "R-S3/R-S4"
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @stream record-ctx.mjs canonical op stream in the DRAW form (lib/opstream.mjs); per slide `lines:sha1[0..16]` of the draw-form text; views a/b per capture-drawops.mjs
 @caps layers=true,patternTransform=true,letterSpacing=true,fontKerning=true
 @measure record-ctx.mjs stubMeasure (deterministic advance table); measureText answers are in the .measures.tsv.gz file

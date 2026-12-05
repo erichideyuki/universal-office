@@ -7,7 +7,7 @@ media, slot evaluation) ported 2026-11-17** (see "B6 — timing and playback"). 
 The milestone-4 gate (plan §11) approves it together with `uo-dml-render.md` and the "Slides extensions"
 section of `uo-render.md`.
 
-Behaviour source (frozen, never edited): `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` at `b92b60fa`
+Behaviour source (frozen, never edited): `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` at `5332dbfa`
 (0.9.2, `dist` built), called **TS** below. Line counts are **raw** lines of that checkout (the plan's 19,250
 for slides-core is non-blank non-comment; raw is 24,595). Line numbers are of
 `slides/packages/slides-core/src` unless a path is given.
@@ -1146,7 +1146,7 @@ changed.
 
 The rules, their measurements and numbers are in `uo-dml-render.md` "PowerPoint rules (wave 5)"; what the deck adds:
 
-- `Deck::rules()/set_rules()` (the skeleton of `1526ea3f`) now reach the reads: `DeckSource` answers `PartSource::rules()` (and
+- `Deck::rules()/set_rules()` (the skeleton of `e2a02133`) now reach the reads: `DeckSource` answers `PartSource::rules()` (and
   `field_clock()`), so the theme, the colours, the text cascade and the model's date fields follow them; a change empties the caches.
 - `Deck::field_clock()/set_field_clock(Option<FieldClock>)`: the clock of the date/time fields (`!ts_date_locale`). `read_slide`
   rewrites the text of every `datetime*` field of the slide's shapes and table cells (`read.rs` `datetime_fields`, beside the slide-number

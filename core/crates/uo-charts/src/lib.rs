@@ -12,7 +12,7 @@
 //! Architecture record: `core/docs/modules/uo-charts.md` (data model, host interface, measurement
 //! sites, emission and schema additions, frontiers C-0..C-7, parity, oracle, memory, fuzz, JS traps).
 //!
-//! Behaviour source: the frozen TS `shared/charts/src` (0.9.2, `b92b60fa`, worktree `ts-ref-092`):
+//! Behaviour source: the frozen TS `shared/charts/src` (0.9.2, `5332dbfa`, worktree `ts-ref-092`):
 //! `model.ts`, `parse.ts`, `chartex.ts`, `scale.ts`, `trend.ts`, `color.ts`, `dml-color.ts`,
 //! `image.ts` (`imageDpi`; `tilePattern` moves to the shell painter), `render.ts`; the host bridge
 //! `slides/packages/slides-core/src/chart-engine.ts` (`chartPartBounds`). `numfmt.ts` is `uo-numfmt`.

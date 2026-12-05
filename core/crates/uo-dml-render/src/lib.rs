@@ -8,7 +8,7 @@
 //! decisions T1/T2/P1: `core/docs/modules/uo-pptx.md`; the display-list items:
 //! `core/docs/modules/uo-render.md` "Slides extensions (plan §4.2) — design".
 //!
-//! Behaviour source: the frozen TS `slides/packages/slides-core/src` (0.9.2, `b92b60fa`):
+//! Behaviour source: the frozen TS `slides/packages/slides-core/src` (0.9.2, `5332dbfa`):
 //! `model.ts`, the shape half of `read.ts`, `theme.ts`, `text-style.ts`, `table-style*.ts`,
 //! `symbol-fonts.ts`, `text-layout.ts`, `render.ts` (minus the pixel-reading effects, which stay in
 //! the shell painter), `raster.ts`, `chart-engine.ts`, `diagram-*.ts`, `metafile.ts`, `emfplus.ts`,

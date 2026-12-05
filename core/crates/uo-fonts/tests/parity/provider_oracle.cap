@@ -1,7 +1,7 @@
 # the `oracle` provider policy: createNodeFontProvider of write/tools/corpus-lab/node-fonts.mjs; digests only
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
 @ts-source write/tools/corpus-lab/node-fonts.mjs
-@ts-commit d0f45bc5
+@ts-commit 6c69a5a9
 @inputs 41 scenarios
 oracle/families	list=23:0c59e6496f58a25403714c3409fdd2cb
 oracle/0	stream=88:61f89050a41982fff765678a60171ca6

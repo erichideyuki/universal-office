@@ -1,6 +1,6 @@
 # Slides draw-op streams of animated frames (B4b): the frozen TS painter with the viewer's hooks at sampled times of the default timeline; see js/capture-anim.mjs
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @stream record-ctx.mjs canonical op stream in the DRAW form (lib/opstream.mjs); per frame `lines:sha1[0..16]`
 samples/playback/pb-365.pptx	f1=20:ba665d099bd72b10	f2=20:ba665d099bd72b10	f3=27:197388edf919433b	f4=27:1b91825e4c224da8	f5=24:6d0ac983cf0b83eb	f6=20:2e13451a781cbf4d	f7=24:e1ef7ade45de4cd1	f8=24:bd0eaf1aa136914d	f9=28:d42f8cadb724fa9f	f10=28:a4f074140ad504b6	f11=28:ae68787ba8f85c6a
 samples/playback/pb-config.pptx	f1=23:db0632501d611b36	f2=41:d2f74b84aba2debd	f3=41:b3c8c84c2cfcc93f	f4=62:a8d2c48778eb54fd	f5=62:c5afe9c3ad2fccf8	f6=20:1fbc24f59ff0cec1	f7=20:1fbc24f59ff0cec1	f8=41:02a57aa2a5ae8b57	f9=41:7472096daa10bd79	f10=38:789611d80949cfe1

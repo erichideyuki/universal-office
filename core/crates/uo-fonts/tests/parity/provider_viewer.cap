@@ -1,7 +1,7 @@
 # the `viewer` provider policy: ViewerFonts of write/packages/viewer over a stub resolver; digests only
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
 @ts-source write/packages/viewer/src/fonts.ts
-@ts-commit d0f45bc5
+@ts-commit 6c69a5a9
 @inputs 600 scenarios
 viewer/0	stream=30:607ebc3d6d6aafe223ac96d2735ec808
 viewer/1	stream=14:4ba69f4f639ee0c85854209ccfaa6d7e

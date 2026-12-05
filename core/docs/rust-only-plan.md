@@ -14,7 +14,7 @@ disappears; the old C#-only port in `dotnet/` goes too (the NuGet ids move to th
 - The parity reference stays the FROZEN TS outside the repo (`UO_TS_ROOT` = `clickcompliance-docx`, `ts-ref-092`) and
   the frozen C#; nothing in the repo may depend on the in-repo TS engines afterwards.
 
-The inventory (2026-11-25, worktree at `fde84f7b`) that this plan follows is summarised per step; line counts are
+The inventory (2026-11-25, worktree at `435f44d2`) that this plan follows is summarised per step; line counts are
 non-test TS lines.
 
 ## Step 0 — move what the Rust side reads from the TS packages
@@ -173,7 +173,7 @@ The fonts shell keeps `resolver`, `catalog`, `environment`, `types`, `embedding`
   `core/tests/fixtures/docx/doc` (serve the repository root). `tools/build-pkg.mjs`: `INTERNAL` without the engines, exports
   `ENGINE`/`INTERNAL`/`productAliases()` for the labs; `ENGINE_MODULES` stays as the bundle guard.
 - **CI**: `ci.yml` and the npm job of `publish-packages.yml` (and `release-desktop.yml`) install without charts/drawingml;
-  `rust-core.yml` `viewer`/`editor` check out and build the frozen references (`ts-main` = d0f45bc5, `ts-ref-092` = b92b60fa)
+  `rust-core.yml` `viewer`/`editor` check out and build the frozen references (`ts-main` = 6c69a5a9, `ts-ref-092` = 5332dbfa)
   and point every harness's `UO_TS_ROOT` there (they pointed at the checkout itself); the viewer job runs the viewer's own vitest
   with `UO_WRITE_WASM` (its `engine-switch.test.ts` was gone since C1).
 - **Harnesses (core)**: the in-repo alias tables of `editor_switch_lib/_tsc/_vitest`, `viewer_switch`, `slides_switch`,
@@ -346,9 +346,9 @@ frozen roots), READMEs (`engine="rust"` text), `docs/`, `CLAUDE.md` (package map
 
 ## 0.9.4 brought into 0.10 (2026-12-01, gate X1)
 
-The maintainer's answer to X1: merge `origin/main` (0.9.4, `82aa20bc`; `rust-core` branched at `d0f45bc5` before it) and do
+The maintainer's answer to X1: merge `origin/main` (0.9.4, `d67463a4`; `rust-core` branched at `6c69a5a9` before it) and do
 on the Rust path what the deleted TS engines did. Prepared in a scratch worktree (`.claude/worktrees/merge-094`, a real
-`git merge --no-commit --no-ff origin/main` on `c781b8a1`), transferred to the `rust-core` worktree as a staged merge.
+`git merge --no-commit --no-ff origin/main` on `67ed5ba6`), transferred to the `rust-core` worktree as a staged merge.
 
 | 0.9.4 change | Class | Done |
 |---|---|---|
@@ -363,7 +363,7 @@ on the Rust path what the deleted TS engines did. Prepared in a scratch worktree
 | Slides: hidden shapes (`cNvPr hidden`, groups, layout/master) | engine (TS deleted) | `uo-dml-render` `Shape::hidden` + `is_hidden_drawing` (marked, not pruned); the emitter skips them (screen, thumbnails, PDF export), layout/master decorations dropped, `links.rs` gives them no box, the outline flag bit 6 (a11y), the editor's wire `EdShape.hidden` (schema `slides_edit.uos`) for `selectable`/`isEmptyPlaceholder`; `SlidesRules::ts_hidden_shapes` (in `ts_strict`) keeps the 0.9.2 reading for the parity replays |
 | Slides: one link per run where painted, covered by filled shapes, hand only over a link, `noopener,noreferrer` | engine + shell | `Emission::covers` (`LinkCover`: list item + box) next to the existing `RunLink`s; `uo_slides_view_link_marks` (still emission or stage); `paint-slides.ts` collects the areas as it draws (the transform of each run and cover; replacement lists collect none); the viewer's `hitTestLink` = area on top (a covering shape answers with its own click action, kept from 0.10), shape clicks of unfilled shapes from the read model; `noreferrer` also with `link-schemes="any"`. Under `configureEngine({ tsStrict: true })` (the parity harnesses only) the viewer keeps the 0.9.2 rules: every slide, the shape-wide hit-test |
 | `ribbon.trailing`, Help › About only with `about` (three editors), demos set `about` | shell | merged as is |
-| "Opening documents on slower machines" (TS layout debounce, embedded fonts measured first, GPOS cache) | obsolete | already in the branch's base (`d0f45bc5`); the TS layout is gone (the Rust engine measures embedded fonts itself) |
+| "Opening documents on slower machines" (TS layout debounce, embedded fonts measured first, GPOS cache) | obsolete | already in the branch's base (`6c69a5a9`); the TS layout is gone (the Rust engine measures embedded fonts itself) |
 | Deleted TS trees touched by 0.9.4 (`slides-core`, `docx-core`, `converter/*-processing`, `dotnet/`) | — | stay deleted (`git rm`) |
 
 - **Declared differences** (CHANGELOG 0.10 "0.9.4 on the Rust engine"): a refused pasted link does not define the Hyperlink

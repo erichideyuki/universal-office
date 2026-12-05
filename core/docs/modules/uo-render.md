@@ -680,7 +680,7 @@ types of frontier T; no painter, encoder or wasm export here (frontiers E, D, V;
 
 ### Parity evidence (R-P3)
 
-`tools/capture-g.mjs` runs the frozen TS (`UO_TS_ROOT` = the clickcompliance-docx checkout, d0f45bc5, built `dist`) and writes
+`tools/capture-g.mjs` runs the frozen TS (`UO_TS_ROOT` = the clickcompliance-docx checkout, 6c69a5a9, built `dist`) and writes
 five captures; `tests/g_*.rs` regenerate every input with the testkit `Rng` and the same pools (hostile values — NaN, ±∞, −0, 1e308 —
 in every number pool, malformed colour strings, unknown preset names) and compare digest by digest (exact f64 bits, −0
 distinguished, NaN canonicalized, pixel buffers as bytes). The functions that are private in the TS (`arcTo`, `rotatePath`,
@@ -1206,7 +1206,7 @@ implementation is the next wave, sub-frontiers R-S1–R-S5 below.)* Producers: `
 Slides and Sheet drawings), `uo-pptx` (slide frame, slots), `uo-charts`. Decisions applied (T1, T2, P1, W0)
 and the Slides model are in `uo-pptx.md`; the shape boundary and the measurement protocol in
 `uo-dml-render.md`. TS line numbers are of `slides/packages/slides-core/src` in the frozen
-`ts-ref-092` (`b92b60fa`).
+`ts-ref-092` (`5332dbfa`).
 
 ### S1. Why a second list type (and not new `Item` variants)
 
@@ -1511,7 +1511,7 @@ About 90 tool calls (reading the record, the schema grammar and the generator, t
 
 Sonnet, 2026-11-17, one session, TypeScript/JavaScript only (no Rust, schema or generator change; `uo-pptx/src` and
 `uo-dml-render` untouched). Built: the TS interpreter of the Slides list with the shell code moved from the frozen TS
-(`ts-ref-092` `b92b60fa`, `slides/packages/slides-core/src`), the recording context and canonical op stream, the draw-op
+(`ts-ref-092` `5332dbfa`, `slides/packages/slides-core/src`), the recording context and canonical op stream, the draw-op
 captures of the frozen TS, a self-test, and the Rust-list-vs-TS comparison script (waits for the B4 producer).
 
 ### Files

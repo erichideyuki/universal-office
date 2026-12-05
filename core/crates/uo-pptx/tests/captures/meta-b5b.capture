@@ -1,6 +1,6 @@
 # B5b: TS picture rasterizers over the recording context (raster.ts rasterizeSpecialImage); see js/capture-meta.mjs
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @stream record-ctx.mjs full text of the layer canvas and its offscreen canvases, measureText answered by the stub; EMF+ compressed bitmaps are not decoded (Node has no createImageBitmap)
 emf/0000	d.-=canvas 2268x53:43:f6a1951fb6e1b759	d.1200x40=canvas 2400x56:43:f9fe56ead415e138
 emf/0001	d.-=canvas 907x53:20:648f0fba6cfc0409	d.300x40=canvas 907x53:20:abbe83ebde1615c9

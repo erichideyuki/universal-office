@@ -908,9 +908,9 @@ evidence; none is applied.
   `sw-16-8.docx` and on the giant (the 31.7 MB sheet deflated again). Every runner reports the
   same parts, elements and bytes as the TS (checked in the tables).
 - Machine: Intel i5-14600KF, Windows 11, node 24.15, rustc 1.97.1; the native runner carries the
-  counting allocator. Results: `tools/bench/results/2026-11-01-9ac45738-dirty-baseline.md`
-  (the source of 9ac45738 with the bench tooling added) and
-  `2026-11-01-122ead8e-dirty-stage5.md` (with the changes below).
+  counting allocator. Results: `tools/bench/results/2026-11-01-b8a5ce72-dirty-baseline.md`
+  (the source of b8a5ce72 with the bench tooling added) and
+  `2026-11-01-42c0ed72-dirty-stage5.md` (with the changes below).
 
 ### Baseline (before any change)
 
@@ -1063,7 +1063,7 @@ with `boundary.test.mjs` and `opc_memory.test.mjs`; WebKit 26.5 (`browser/run.mj
 
 ## Stage 6 — final review (implementation skeptic, 2026-11-01)
 
-The whole crate at 36c1f83d (`src/` 6,589 lines, the tests, `core/fuzz`), read against G1–G7,
+The whole crate at 7b38644b (`src/` 6,589 lines, the tests, `core/fuzz`), read against G1–G7,
 D1–D8, the D5 follow-up and the stage-5 changes C1–C8. Every finding below was checked in the
 code and, where marked, measured (scratch crate outside the repository,
 `CARGO_TARGET_DIR=core/target/review`).
@@ -1142,7 +1142,7 @@ before those crates start is cheaper than after.
   `cfb.rs` `u16_le`/`u32_at` and `flate.rs` `crc32_update`; `Cell::update` for the produced
   counter. Optional.
 
-### Benchmarks main × rust-core (`tools/bench/results/2026-11-01-36c1f83d-stage6.md`)
+### Benchmarks main × rust-core (`tools/bench/results/2026-11-01-7b38644b-stage6.md`)
 
 Native numbers match stage 5 (oracle 260 ms vs TS 561 ms; giant open + parse 172 vs 686 ms;
 inflate 1,175 vs 539 MB/s; docx edit + save 0.6 vs 2.4 ms). Slower than the TS: **giant edit +

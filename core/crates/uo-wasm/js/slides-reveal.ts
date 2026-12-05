@@ -1,4 +1,4 @@
-// MOVED CODE (Slides port R-S3): reveal.ts of the frozen TS (`slides/packages/slides-core/src/reveal.ts`, ts-ref-092 b92b60fa),
+// MOVED CODE (Slides port R-S3): reveal.ts of the frozen TS (`slides/packages/slides-core/src/reveal.ts`, ts-ref-092 5332dbfa),
 // copied verbatim for the shell side of the Slides display list; the list of adaptations is in core/docs/modules/uo-render.md
 // "R-S3/R-S4". The comments below are the frozen TS's own (Portuguese): kept untouched so the file diffs against its source.
 // Adaptations: none (the module has no imports).

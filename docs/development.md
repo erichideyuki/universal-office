@@ -94,7 +94,7 @@ desktop app serve the modules next to their bundles.
 
 Parity with 0.9 is measured against the **frozen** TS engines, a checkout of the last TS
 release outside this repository: `tools/lib/frozen-ts.mjs` (`frozenRoot(app)` =
-`UO_TS_ROOT`, else the Write reference `clickcompliance-docx` at `d0f45bc5` or the
+`UO_TS_ROOT`, else the Write reference `clickcompliance-docx` at `6c69a5a9` or the
 Sheet/Slides reference `ts-ref-092` at `v0.9.2`; `frozenPath`/`frozenImport`,
 `frozenAliases` for esbuild/vite, `@frozen-ts/<path>` for TS lab scripts). Nothing else
 may import the deleted trees: `tools/check-no-ts-engine.mjs` (`npm run check:ts-engine`,

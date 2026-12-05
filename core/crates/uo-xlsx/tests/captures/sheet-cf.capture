@@ -1,6 +1,6 @@
 # Sheet conditional formats (frontier C3b): see core/crates/uo-xlsx/js/capture-cf.mjs
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @ts-root-state clean
 @tz UTC
 @clock 2025-01-15T12:00:00Z (todaySerial 45672)

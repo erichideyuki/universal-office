@@ -1,6 +1,6 @@
 # Slides text layout of the frozen TS (B3); see js/capture-textlayout.mjs and core/docs/modules/uo-dml-render.md "B3 — text layout"
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @caps fontKerning=true,segmenter=true
 @measure real advance widths (hmtx) and GPOS/kern pairs of the open fonts, units * px / upem; substitutes: calibri->carlito, cambria->caladea, times->liberation serif, courier->liberation mono, else liberation sans
 samples/gaps-smoke.pptx	read=ok	slides=1	s0.calls=5	t0.0.in=w=8229600,h=1143000,m=ppt,sz=40,a=ctr,s=1	t0.0.ask=12:a154d4bd64c37568	t0.0=255:3f9579a7b7edc8ce2ef68406bd6fad0a	t0.0.x.in=w=8229600,h=1143000,m=ppt,sz=40,a=ctr,s=1.5	t0.0.x.ask=12:a154d4bd64c37568	t0.0.x=256:32f31dc352d43ce468815c8d4284104c	t0.1.in=w=8229600,h=3000000,m=ppt,sz=18,a=t,s=1	t0.1.ask=16:c0a3369a5631a26e	t0.1=708:d9751c6b50be27b36afee89064e91237	t0.5.in=w=1143000,h=1143000,m=ppt,sz=18,a=t,s=1	t0.5.ask=7:0285b60cf94aeec8	t0.5=238:548a20f035c0fe672a966a62ea1d9e52	t0.5.x.in=w=1143000,h=1143000,m=ppt,sz=18,a=t,s=1.5	t0.5.x.ask=7:0285b60cf94aeec8	t0.5.x=443:3a4020746c1d46d354e2d2ccf124ea1c

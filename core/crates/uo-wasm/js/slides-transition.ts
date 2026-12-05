@@ -1,5 +1,5 @@
 // MOVED CODE (Slides P5, record core/docs/modules/uo-bindings.md "Slides without the TS model (as built)"): transition.ts of the
-// frozen TS (`slides/packages/slides-core/src/transition.ts`, ts-ref-092 b92b60fa, identical in this repo), copied verbatim for
+// frozen TS (`slides/packages/slides-core/src/transition.ts`, ts-ref-092 5332dbfa, identical in this repo), copied verbatim for
 // the Rust path of the viewer, which paints the slide-show transitions with it and imports no slides-core engine module. The
 // comments below are the frozen TS's own (Portuguese). Adaptations: (1) `./reveal.js` is `./slides-reveal.ts` (its own verbatim
 // copy); (2) `SlideTransitionInfo` of `./timing.js` is the local `TransitionInfo` (the fields the painter reads).

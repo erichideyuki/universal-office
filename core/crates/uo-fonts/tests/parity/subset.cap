@@ -1,7 +1,7 @@
 # shared/fonts/src/subset.ts subsetTrueType over tests/frontier_d_support/subset_cases.rs; digests only
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
 @ts-source shared/fonts/src/subset.ts
-@ts-commit d0f45bc5
+@ts-commit 6c69a5a9
 plain/none/0	in=1128:4dadfa4ead14bd08c152eedac733b146	subset=out:780:3d70972fc4e8bb3f21b480519beb3901	eot0=1340:7948460f3c4442ae25f26dd90be36e86	eot1=1340:b20748b07b637de01346c3958201524f
 plain/none/1	in=1128:4dadfa4ead14bd08c152eedac733b146	subset=out:988:b79f21982b7b716e4cc8861350b15f72	eot0=1340:7948460f3c4442ae25f26dd90be36e86	eot1=1340:b20748b07b637de01346c3958201524f
 plain/zero/0	in=1128:4dadfa4ead14bd08c152eedac733b146	subset=out:780:3d70972fc4e8bb3f21b480519beb3901	eot0=1340:7948460f3c4442ae25f26dd90be36e86	eot1=1340:b20748b07b637de01346c3958201524f

@@ -1,6 +1,6 @@
 # Sheet paint layers (frontier C3c): see core/crates/uo-xlsx/js/capture-paint.mjs
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @ts-root-state clean
 @tz UTC
 gen/paint1/0000	open=ok	b0=13 100	sp0=10665:50afed5e5a70307c46e5b8c1a45dc808	t0=35184:56e28ab058f4009cd444caf0a71784d5	f0=165:392dc731c974800b59fbe591ca785fe9	s0=45180:7dd5d42b195987c7704a7927df0636d6	p0=13919:e4f89930b3c462dd43ebb0ea4ec022e5	dg0=0:e3b0c44298fc1c149afbf4c8996fb924	bd0@0=23274:782001d6e3278a2ef0e76e8278bef0d9	bd0@1=24158:5505ea121910bddc7ad260c784266dda	d0=5775:0e1c10f8120b30c4742c7fe756af9145

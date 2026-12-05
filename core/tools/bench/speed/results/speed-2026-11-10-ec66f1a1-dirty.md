@@ -1,4 +1,4 @@
-# Speed 2026-11-10-ec66f1a1-dirty
+# Speed 2026-11-10-039af0a3-dirty
 
 | class | docs | pages | stage | ts (ms, sum of medians) | wasm (ms, sum of medians) | native (ms, sum of medians) | wasm / ts | native / ts |
 |---|---|---|---|---|---|---|---|---|

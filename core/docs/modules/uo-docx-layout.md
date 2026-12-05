@@ -917,7 +917,7 @@ wasm2js speed rows). Open: the Rust server PDF against the frozen C#, WebKit tim
 
 Measured 2026-11-06 on the milestone-1 tree (branch `rust-core`, Rust release / wasm `--profile wasm`, Node 24.15.0,
 Chromium (build 1248) and WebKit (build 2311) from the local Playwright, Windows 11, a contended 20-thread machine; one measurement process at a
-time). TS side: the frozen `d0f45bc5` (`UO_TS_ROOT`, `docx-core` + `docx-layout` dist) and the published TS viewer 0.9.0.
+time). TS side: the frozen `6c69a5a9` (`UO_TS_ROOT`, `docx-core` + `docx-layout` dist) and the published TS viewer 0.9.0.
 Harness: `core/tools/bench/memory/` (results of this run in `results/memory-2026-11-06.{json,md}` and
 `results/browser-2026-11-06.json`), the Rust side in `crates/uo-docx-layout/examples/bench_memory.rs`.
 
@@ -1053,11 +1053,11 @@ Playwright package comes from `UO_PLAYWRIGHT`, default the `sheet/node_modules` 
 
 ### Benchmarks main × rust-core — speed (measured 2026-11-10)
 
-Measured on HEAD `ec66f1a1` plus the uncommitted stage-1 work (tree of 2026-11-10), Node 24.15.0, Windows 11, a 20-thread
+Measured on HEAD `039af0a3` plus the uncommitted stage-1 work (tree of 2026-11-10), Node 24.15.0, Windows 11, a 20-thread
 machine that was quiet during the runs (3 % CPU before each; other agents compile on it at other times, so absolute
 milliseconds move by up to 2× between sessions and only the interleaved ratios are used). TS side: the frozen
-`d0f45bc5` (`UO_TS_ROOT`; `main`'s own `dist` is stale, HANDOFF F2-20, as in the earlier runs). Harness: `core/tools/bench/speed/run.mjs`
-(results `results/speed-2026-11-10-ec66f1a1-dirty.{md,json}`), the native side in `crates/uo-ffi/examples/bench_speed.rs`.
+`6c69a5a9` (`UO_TS_ROOT`; `main`'s own `dist` is stale, HANDOFF F2-20, as in the earlier runs). Harness: `core/tools/bench/speed/run.mjs`
+(results `results/speed-2026-11-10-039af0a3-dirty.{md,json}`), the native side in `crates/uo-ffi/examples/bench_speed.rs`.
 
 **Method.** ONE Node process drives three engines over the same documents, **interleaved per document and per round** (the engine
 that starts rotates every round), after one untimed warm-up iteration per engine and document (faces parsed, JIT warm, caches filled):
@@ -1958,7 +1958,7 @@ and 16 instructions), **1,485 equal**; the rule's offset equals V8's at all 1,38
 | F2-17 | docx-core `table-formula.ts` `formatFormulaResult`/`formatPicture` and docx-layout `refs.ts` `cellAtGrid`/`paragraphAtPath` are ported here | the layout and the editor need them; one implementation |
 | F2-18 | New dependency uo-docx → uo-text (UTF-16 case mapping with SpecialCasing, JS white space over units); uo-docx-layout dev-dependencies: uo-docx with `canon`, uo-opc (the F2 replay) | LQ11/K10 |
 | F2-19 | Harness: `uo-docx/js/capture-word.mjs` (unit differential, São Paulo facet with `--tz`), `tools/lib/facets-f2.mjs`, `tools/gen-f2-docs.mjs`; shared edits additive: `facets.mjs` imports and chains the F2 recorder after the F1/F3/F5 hooks (the pre-hook carries the formula callback rewiring), `capture-layout.mjs` passes the three TS classes it patches | the corpus has no DATE/formula field |
-| F2-20 | **The TS checkout of the captures**: `.claude/worktrees/clickcompliance-docx` at `d0f45bc5` (= this branch's frozen `write/`; its dist built after `field-formula.ts`). The main checkout (`b92b60fa`) has a **stale dist** (built 2026-10-23, before `field-formula.ts`/`numpages.ts` were added on 10-30): no `dist/field-formula.js`, `numpages.js`, `run-boxes.js`, `pdf-navigation.js`, `pdf-word-spaces.js`, `inline-renderer.js`, `docx-core/dist/inspect.js`, `style-names-es.js`, and different `engine.js`, `para.js`, `pdf.js`, `document.js`, `fulldoc.js`, `xml.js`. The captures naming `@ts-commit b92b60fa` (F0, F1, F5 `layout-ci`, F1 `resolver`) come from that older engine | **Done (2026-11-10, gate fixes).** The four were recaptured with the frozen `d0f45bc5` (`capture-layout.mjs --mode ci --count 7 --seed 1 --accept-stale typography/font/sfnt.ts`; `capture-f1-resolver.mjs --count 40 --seed 1`). The digests of every record differed from the old ones (content, not only the header: p1, p2, p2first and the p3 facets), so the record lines (same facets per key), the dumps (`p1.bin`, `f1.tsv`, `f5.bin`, `transcript.tsv`) and the headers were replaced; the f1 resolver capture was replaced whole. Replays: `adapter` 2 equal, `f1_parity` 10 + 80 equal (40 resolver documents), `f5_parity` 2 equal, `layout_parity` 5 tests, 0 mismatches; `grep -rl b92b60fa core/crates/*/tests` is empty |
+| F2-20 | **The TS checkout of the captures**: `.claude/worktrees/clickcompliance-docx` at `6c69a5a9` (= this branch's frozen `write/`; its dist built after `field-formula.ts`). The main checkout (`5332dbfa`) has a **stale dist** (built 2026-10-23, before `field-formula.ts`/`numpages.ts` were added on 10-30): no `dist/field-formula.js`, `numpages.js`, `run-boxes.js`, `pdf-navigation.js`, `pdf-word-spaces.js`, `inline-renderer.js`, `docx-core/dist/inspect.js`, `style-names-es.js`, and different `engine.js`, `para.js`, `pdf.js`, `document.js`, `fulldoc.js`, `xml.js`. The captures naming `@ts-commit 5332dbfa` (F0, F1, F5 `layout-ci`, F1 `resolver`) come from that older engine | **Done (2026-11-10, gate fixes).** The four were recaptured with the frozen `6c69a5a9` (`capture-layout.mjs --mode ci --count 7 --seed 1 --accept-stale typography/font/sfnt.ts`; `capture-f1-resolver.mjs --count 40 --seed 1`). The digests of every record differed from the old ones (content, not only the header: p1, p2, p2first and the p3 facets), so the record lines (same facets per key), the dumps (`p1.bin`, `f1.tsv`, `f5.bin`, `transcript.tsv`) and the headers were replaced; the f1 resolver capture was replaced whole. Replays: `adapter` 2 equal, `f1_parity` 10 + 80 equal (40 resolver documents), `f5_parity` 2 equal, `layout_parity` 5 tests, 0 mismatches; `grep -rl 5332dbfa core/crates/*/tests` is empty |
 | F2-21 | **Deliberate divergence from the TS (security; same output)**: `document_hyphenation_languages` visits each paragraph once. The TS `visit` (`hyphenate.ts:65`, faithfully ported in F2-16) walks a text box's `paras` view and then its `blocks` view, and a cell's `paragraphs`/`tables` and then its `blocks`: the same subtree twice per level, **2^depth visits** for nested text boxes or tables (the TS has the same bug; not edited here). A repeated visit adds nothing to the `Set` (the walk is pure and the subtree's languages are already in the set after its first visit), so the single visit gives the same list in the same order. The F2 port already visited a cell once; the text box's `blocks` view is now skipped too (`paras` holds every paragraph of the blocks, cells included). Proof: `parity_full` (facet `hyphlangs`, 2,753 corpus documents and 771 synthetic packages: 16,518 + 4,506 facets equal, 0 mismatches) and `f2_parity` (`p3.hyphlangs`) unchanged; `tests/r5_followups.rs` compares the single visit with the TS double visit (`hyphlangs::document_hyphenation_languages_ts_walk`, feature `canon`, test-only) on 7 nesting patterns (VML, DrawingML, `wpg` group, `mc:AlternateContent`, tables, the five in turn, text box/table alternating) × depth 0–14 × sources off/on × `force` (420 equal lists, every language of every level in first-appearance order), and runs 30, 64, 65 and 80 levels of each pattern in under 2 s (measured, release, nested `wps` boxes: the single visit 26–38 µs at depths 10–24; the TS double visit takes 2.2 ms at depth 10, 1.43 s at 20, 23.9 s at 24, ×2 per level: ≈ 25 min at 30) | a document with 30 nested text boxes stalls any open with automatic hyphenation (and Manual Hyphenation's `force`); listed for the security review below |
 
 **Limits** (LQ14): `max_parse_depth` (formula nesting, F2-6) and `max_field_text` (F2-4); every
@@ -1984,12 +1984,12 @@ F5 (0). Next: wave 2 (F4 paragraph preparation, hyphenation, math; then F6 table
 
 Open:
 - **Stale TS build in some committed captures (F2-20)**: the main checkout `D:/Projects/OfficeNext`
-  (b92b60fa) has a `dist` built 2026-10-23, older than its sources (missing `field-formula.js`,
+  (5332dbfa) has a `dist` built 2026-10-23, older than its sources (missing `field-formula.js`,
   `numpages.js`, `run-boxes.js`; `engine.js`, `para.js`, `pdf.js`, docx-core `document.js`,
-  `fulldoc.js`, `xml.js` differ). Captures stamped `@ts-commit b92b60fa` came from it: the F0, F1 and
+  `fulldoc.js`, `xml.js` differ). Captures stamped `@ts-commit 5332dbfa` came from it: the F0, F1 and
   F5 `layout-ci` fixtures and F1's `resolver`. Recapture them from the frozen build
-  (`.claude/worktrees/clickcompliance-docx`, d0f45bc5) before the gate, and make the capture tools
-  refuse a `dist` older than its sources. The oracle runs that used d0f45bc5 are unaffected.
+  (`.claude/worktrees/clickcompliance-docx`, 6c69a5a9) before the gate, and make the capture tools
+  refuse a `dist` older than its sources. The oracle runs that used 6c69a5a9 are unaffected.
 - F1's `note_mark` should take `word::format_number`; F7c calls `date_field_value` with
   `Clock::local` and the text cap; F7b owns the four `paint_inline_object` ends (246 pending oracle
   paint calls); the "font budget" warning needs a registry signal.
@@ -2002,7 +2002,7 @@ call was equal at its first replay. The F0 types were changed where the TS neede
 
 ### Brief (written from the frozen TS before porting)
 
-**F4 — paragraph preparation** (≈ 1,650 lines). TS (d0f45bc5): `para.ts` minus F1's width model —
+**F4 — paragraph preparation** (≈ 1,650 lines). TS (6c69a5a9): `para.ts` minus F1's width model —
 `resolveRunStyle` 206 (colour cascade `w14:textFill` → `w:color` → `env.defaultColor` → black/white,
 underline colour, shading, `w14` solid fill and `resolveTextFx` + `fxKey = JSON.stringify(fx)`,
 superscript/subscript raise by the run's own face), `faceFor` 266 (slot by Unicode range,
@@ -2205,7 +2205,7 @@ F4 closed green in this session; F6 was **not started** (no file of F6 was touch
 keeps its F0 stubs `Unported(F6, …)`), because a faithful port of `table.ts` and its facet harness
 (which must replay the `CellLayouter` callback with whole item lists) does not fit in what was left
 of the session without leaving a half-ported module. The brief below was written from the frozen TS
-(d0f45bc5) for the next session.
+(6c69a5a9) for the next session.
 
 **F6 — tables** (`table.ts`, 1,406 lines; Opus). TS, in file order:
 - `splitContent` 91 (cut a cell's content at a vertical position: `lastOf` by line object — K2e:
@@ -2275,7 +2275,7 @@ succeed in Rust (accepted, LQ14); `max_table_cells` checked when the slot grid i
 Opus, 2026-11-05, hybrid mode, one session (≈ 2 h 15 min), in parallel with F7a (engine core, same
 crate) and the uo-docx session work. **0 port parity rounds**: every `layoutTable` call, row split
 and content split of every corpus was equal at its first replay; the two harness rounds are below.
-Built from the brief above, against the frozen TS (d0f45bc5).
+Built from the brief above, against the frozen TS (6c69a5a9).
 
 ### Ported (TS → Rust, TS operation order)
 
@@ -2455,7 +2455,7 @@ to F7a (derived paragraphs, the engine `PrepFlow`), F7b (picture-bullet painting
 
 Opus, 2026-11-05, hybrid mode, in parallel with F6 (tables, same crate) and uo-docx session work.
 
-### Brief (written from the frozen TS d0f45bc5 before porting)
+### Brief (written from the frozen TS 6c69a5a9 before porting)
 
 **F7a — engine core** (`engine.ts` ≈ 1,900 of 4,183 lines, `frames.ts`, `chain.ts`). TS, in file
 order: `layoutDocument` 188 (the ≤ 5-pass loop with its stability test over NUMPAGES,
@@ -2625,7 +2625,7 @@ every-path document runs ≈ 30), and each pass prepares every paragraph again, 
 | F7a-11 | `{ ...st.footnotePr, ...sp.footnotePr }` merged per field (`sp.x ?? st.x` by presence) | the reader writes no key with an `undefined` value |
 | F7a-12 | `Layout.missing_faces` stays empty and the `"font budget"` warning is not raised | the registry policies do not report misses yet (F1 hand-on; binding work, F8) |
 | F7a-13 | Item moves of the assembly and `paintBox`'s `splice` copy items exactly (`push_copy`, no `+ 0`) | `-0` coordinates stay `-0` (the TS moves objects) |
-| F7a-14 | Harness: `layout_parity` through the engine (P1 + `pages` + `p2first`; `p2` skipped, LQ19), the `--gen f7a` generator (`tools/lib/gen-f7a.mjs`), the stale-build refusal of `capture-layout.mjs` with `--accept-stale` (F2-20: the frozen d0f45bc5 `dist` is older than `typography/font/sfnt.ts`, whose last edit is a GPOS cache with the same results — accepted by name), the committed fixture, the CI step (strict) | the gate needs end-to-end parity; the old fixtures need no recapture for F7a (its replay uses fresh captures and its own fixture) |
+| F7a-14 | Harness: `layout_parity` through the engine (P1 + `pages` + `p2first`; `p2` skipped, LQ19), the `--gen f7a` generator (`tools/lib/gen-f7a.mjs`), the stale-build refusal of `capture-layout.mjs` with `--accept-stale` (F2-20: the frozen 6c69a5a9 `dist` is older than `typography/font/sfnt.ts`, whose last edit is a GPOS cache with the same results — accepted by name), the committed fixture, the CI step (strict) | the gate needs end-to-end parity; the old fixtures need no recapture for F7a (its replay uses fresh captures and its own fixture) |
 | F7a-15 | `LayoutEngine::with_hyphenation(registry)` (the F0 `new()` has no patterns); `clear_caches` clears the sessions and keeps the registry | the public path must hyphenate as the replay does; M1 after `clear_caches` |
 
 **Limits** (LQ14): `max_pages` (`makePage`), `MAX_COLUMNS` (F7a-6), the work budget (F7a-9),
@@ -2671,7 +2671,7 @@ owned by F7a and rewritten: `engine/mod.rs`, `engine/page.rs` (`SectGeom.blocks`
   P1 where F7a makes them (joined copies in the `mk-*`/hidden-mark documents) and stay pending for
   the frames, slices and note separator (F7b/F7c).
 - M3 is over the §6 target (57–76 B per laid-out character retained, target ≤ 48): stage 5.
-- The F0/F1/F5 `layout-ci` fixtures stamped `b92b60fa` (F2-20) are not recaptured: nothing of
+- The F0/F1/F5 `layout-ci` fixtures stamped `5332dbfa` (F2-20) are not recaptured: nothing of
   F7a reads them; the capture tool now refuses such a build.
 
 ## Stage 3 — F7c (notes, headers/footers, fields) and `layoutStatic`
@@ -2680,7 +2680,7 @@ Opus, 2026-11-05, hybrid mode, one session (≈ 4 h), in parallel with F7b (tabl
 objects, textboxes, chains, the engine's `CellLayouter`) in the same crate and with the uo-docx
 session work. **0 port parity rounds**: every generated document and every oracle document that
 needs nothing of F7b was equal at its first replay. Built from the F7a hand-ons against the
-frozen TS (d0f45bc5).
+frozen TS (6c69a5a9).
 
 ### Ported (TS → Rust, TS operation order)
 
@@ -2837,7 +2837,7 @@ field` sources, `geoms[g.index + 1]` bounded), `engine/fields.rs` (signature, di
 
 Opus, 2026-11-05, hybrid mode, one session (≈ 2 h 45 min), in parallel with F7c (notes,
 headers/footers, fields, `layoutStatic`) and the uo-docx session work. Built from the F6/F7a
-hand-offs against the frozen TS (d0f45bc5). **2 port parity rounds** (below).
+hand-offs against the frozen TS (6c69a5a9). **2 port parity rounds** (below).
 
 ### Ported (TS → Rust, TS operation order)
 
@@ -2987,7 +2987,7 @@ picture-bullet guard), `model.rs`, `output.rs` (`LineStory::InlineTextbox`/`Grou
 
 Opus, 2026-11-05, hybrid mode, one session (≈ 2 h 15 min), in parallel with F8 (editor-facing
 API) in the same crate and with the uo-docx D2b session work. Built from the F7b/F7c hand-offs
-against the frozen TS (d0f45bc5). **0 port parity rounds**: the 14 `txbxlink` oracle documents,
+against the frozen TS (6c69a5a9). **0 port parity rounds**: the 14 `txbxlink` oracle documents,
 every generated document and the fixture were equal at their first replay.
 
 ### Ported (TS → Rust, TS operation order)
@@ -3130,7 +3130,7 @@ replay step), this record. Owned: `engine/chain.rs`, `tests/f7d.rs`, `tests/capt
 ## Stage 3 — F8 (the editor-facing API and the layout oracle)
 
 Opus, 2026-11-05, hybrid mode, one session, in parallel with F7d (chains, endnote tables) in the
-same crate and with the uo-docx D2b frontiers. Behaviour source: the frozen TS d0f45bc5 —
+same crate and with the uo-docx D2b frontiers. Behaviour source: the frozen TS 6c69a5a9 —
 `refs.ts`, `run-boxes.ts`, `pdf-navigation.ts`, `inline-renderer.ts` (`paintCustomInlines`), the
 editor's `engine-doc.ts` (`caretXIn`, `offsetAtX`, `isSortedByX`, `locateRef`, `resolveCell`,
 `hfBlocksFor`), `notes.ts` (`noteBlocks`, `flattenBlocks`), the viewer's `views.ts`
@@ -3315,10 +3315,10 @@ record. Owned: `refs.rs`, `hit.rs`, `run_boxes.rs`, `navigation.rs`, `oracle.rs`
 
 ## Stage 3 — G8 (the Write page section)
 
-Opus WIP (commit 6471786d, 2026-11-05: schema, section/annotations code, facets, wasm export) finished
+Opus WIP (commit 9df09610, 2026-11-05: schema, section/annotations code, facets, wasm export) finished
 by Sonnet 5.5 on 2026-11-07 (parity, memory and robustness tests, size, CI, records). **SKILL.md assigns every role of
 uo-docx-layout to Opus; the maintainer asked for a Sonnet implementation in this run.** Behaviour source: the frozen TS
-d0f45bc5 — `universal-document-viewer.ts` `para(ref)` (the text layer's paragraph), `text-layer.ts`, `annotations.ts`
+6c69a5a9 — `universal-document-viewer.ts` `para(ref)` (the text layer's paragraph), `text-layer.ts`, `annotations.ts`
 (`collectAnnotations`, `levelResolver`).
 
 Record anchor: **"Write page section (G8)"** (the code comments cite it).
@@ -3410,7 +3410,7 @@ G8-8).
   1.405 MB). G8 is already inside it; its share by name (`tools/size/wasm-share.mjs`, names kept): `section` 12,921 B raw /
   5,184 gzip, `annotations` 7,929 / 2,877, `codec` 2,906 / 917, the two exports 2,595 / 371; **all 26 functions: 26,351 B raw,
   9,364 B gzip (brotli 6,475)**.
-- JS: `js/gen/write.ts` 19,110 B (5,061 gzip) vs 16,601 (4,304) before 6471786d; `js/write.mjs` 18,347 (6,080) vs 13,449 (4,519).
+- JS: `js/gen/write.ts` 19,110 B (5,061 gzip) vs 16,601 (4,304) before 9df09610; `js/write.mjs` 18,347 (6,080) vs 13,449 (4,519).
 - **Wire size (maintainer decision G8-W):** the section is 1.9–2.2× the render message (f7a: 4.18 MB vs 2.24 MB over 151 pages;
   oracle: 70.3 MB vs 29.3 MB over 4,629 pages; ≈ 28–34 KB per page on the fixtures). The chars are o/x/w columns with f64 x
   and w, and the paragraph texts are repeated per page. Options, each a schema change with its own TS-equality check: the
@@ -3429,10 +3429,10 @@ G8-8).
   which the viewer build does not enable. `section::RunNames` and the test-only `run_names` of `layout_parity.rs` /
   `f8_parity.rs` stay two implementations (those suites pass; refactoring them is out of scope).
 - **G8-5** `MAX_NAME_DEPTH` 64: deeper nesting is not named (no `run`); the walk is recursive and the depth is the reader's.
-- **G8-6** `annotations` sorts through `js_sort_by` (da31758d's one sort core) and keys by `NumKey`; the TS `!(x2 > x1)` carries
+- **G8-6** `annotations` sorts through `js_sort_by` (11c2fd2c's one sort core) and keys by `NumKey`; the TS `!(x2 > x1)` carries
   `#[expect(clippy::neg_cmp_op_on_partial_ord)]`, as in `run_boxes.rs`.
-- **G8-7** The adapter test failed on any fresh `--dump` capture since 5cfa71d9 (not since 6471786d): it skipped a fixed list of
-  facets (`p2`, `p2first`, `p3.prepare`, `p3.lines`, `pages`), so the P3 facets that 5cfa71d9 added (14 per document) were
+- **G8-7** The adapter test failed on any fresh `--dump` capture since 15d493fb (not since 9df09610): it skipped a fixed list of
+  facets (`p2`, `p2first`, `p3.prepare`, `p3.lines`, `pages`), so the P3 facets that 15d493fb added (14 per document) were
   "not replayed" (840 for 60 documents; 96 on a 6-document `--g8` capture = 14 + the 2 g8 facets per document). It now skips
   every facet but `p1` (fresh ci capture: 100 equal, 0 mismatches, 0 not replayed). Other replays with fixed skip lists may
   have the same latent issue on fresh captures: audit before the first CI run.
@@ -3457,7 +3457,7 @@ Owned: `section.rs`, `annotations.rs`, `tests/g8.rs`, `tests/captures/g8/`, `too
 
 | Stage | Agent (model) | Notes |
 |---|---|---|
-| schema, section, annotations, facets, wasm export | Opus (WIP 6471786d) | stopped mid-frontier, nothing run |
+| schema, section, annotations, facets, wasm export | Opus (WIP 9df09610) | stopped mid-frontier, nothing run |
 | finish: clippy fix, `NumKey`/`js_sort_by`, adapter and `f8_parity` fixes, memory and no-panic tests, heading unit test, parity (8 corpora), wasm and Node, size, CI, records | Sonnet 5.5 (maintainer's request; SKILL.md says Opus) | one session, 2026-11-07 |
 
 Parity rounds: 0 G8 mismatches. Rework: `--gen f8` needs `--f8` too (the first capture crashed in the harness);
@@ -3888,7 +3888,7 @@ went from 8 to 4 steps per document (`UO_LA7_NOPANIC_STEPS=8` = the 252 relayout
   f4_parity 2, f5 14, f5_parity 2, f6 4, f6_parity 2, f7a 7, f7b 7, f7c 6, f7d 6, f8 6, f8_parity 2, g4_cancel 6,
   g8 4, la7 10, layout_parity 5, doc-tests 0. (`g4_cancel`, `la7` and the bench now share
   `tests/common/{open_fonts,docgen,hyph}.rs`; `hyph.rs` = `hyph_registry` + `hyph_opts`, fix round 1.)
-- (b) same-run generated captures (`capture-layout.mjs --mode ci --count 100 --seed 11`, frozen TS `d0f45bc5`),
+- (b) same-run generated captures (`capture-layout.mjs --mode ci --count 100 --seed 11`, frozen TS `6c69a5a9`),
   strict replay: f7a 100 documents / 994 pages, f7b 100 / 1,295, f7c 100 / 588, f7d 100 / 306 — each **300 facets
   equal, 0 mismatches, 0 pending**.
 - (c) f8 (`--gen f8 --f8`, `f8_parity`): **1,500 facets equal**, 100/100 documents, 0 mismatches (and the committed
@@ -4724,9 +4724,9 @@ output to build our own data is allowed). Word 365 16.0 pt-BR on the lab machine
 ### History: were we closer before?
 
 No. The pattern sets of the Rust layout are byte-for-byte the frozen TS's (`uo-wasm/js/hyphen/<id>.ts` against
-`f7b09a54^:write/packages/docx-layout/src/typography/hyphen/patterns/<id>.ts`: only the header comment and the TS type
+`94cecaac^:write/packages/docx-layout/src/typography/hyphen/patterns/<id>.ts`: only the header comment and the TS type
 annotation differ) and the line-end rules are its faithful port (the parity replays are equal). The two numbers that
-look far apart measure different things: the TS commit `f00cdd12` (2026-10-11) reported "words with the same points"
+look far apart measure different things: the TS commit `04b82d2b` (2026-10-11) reported "words with the same points"
 (pt-BR 98.8 % of 7,463, es 98.6 %, en 82.1 %) over an unrecorded sample of mostly short, frequent words; wave 7c
 measured "paragraphs equal" (each word alone at six widths) over 150 LONG dictionary words per language (pt 877/900, en
 809/900, es 898/900), where a word has more points to get wrong. The WordCraft study's `en-us-word` (D1) had already

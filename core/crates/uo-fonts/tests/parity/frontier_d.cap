@@ -1,7 +1,7 @@
 # shared/fonts + docx-core + docx-layout small facets of uo-fonts frontier D; digests and short values only
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
 @ts-source shared/fonts/src/{types,ooxml}.ts write/packages/docx-core/src/fonts.ts write/packages/docx-layout/src/typography/hyphen
-@ts-commit d0f45bc5
+@ts-commit 6c69a5a9
 odttf/0	in=7b,30,30,31,31,32,32,33,33,2d,34,34,35,35,2d,36,36,37,37,2d,38,38,39,39,2d,41,41,42,42,43,43,44,44,45,45,46,46,7d	ob=2ce86f2cc5ec6048955d1fdd2d64ed69	de=2ce86f2cc5ec6048955d1fdd2d64ed69
 odttf/1	in=30,30,31,31,32,32,33,33,2d,34,34,35,35,2d,36,36,37,37,2d,38,38,39,39,2d,41,41,42,42,43,43,44,44,45,45,46,46	ob=2ce86f2cc5ec6048955d1fdd2d64ed69	de=2ce86f2cc5ec6048955d1fdd2d64ed69
 odttf/2	in=7b,30,30,31,31,32,32,33,33,2d,34,34,35,35,2d,36,36,37,37,2d,38,38,39,39,2d,61,61,62,62,63,63,64,64,65,65,66,66,7d	ob=2ce86f2cc5ec6048955d1fdd2d64ed69	de=2ce86f2cc5ec6048955d1fdd2d64ed69

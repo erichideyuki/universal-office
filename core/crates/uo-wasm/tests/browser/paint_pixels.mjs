@@ -82,7 +82,7 @@ export async function run({ wasmB64, specs, fonts, scales }) {
     const view = uo.render.newView(1);
     pushInto(view, a);
     const tables = newTables();
-    // the frozen painter's text effects: fxLayer (no font-size scale, one layer); fxLayerSet is the Word's way (34caf5c0,
+    // the frozen painter's text effects: fxLayer (no font-size scale, one layer); fxLayerSet is the Word's way (074a1e55,
     // "text effects scale with the font size": Rust only, covered by render_native and the uo-render tests), so it is left out
     // here as in paint_parity.test.mjs Part B — with it the D painter draws Word-scaled glows/shadows the frozen one cannot
     // (this is inside the page script's template literal: no backticks)

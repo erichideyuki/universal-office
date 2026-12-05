@@ -343,7 +343,7 @@ scrolling, the canvas painter of the engine's display list, and the JS glue of t
 - No WebAssembly = no engine: every component shows an error (`*-engine-error` / `us-error`) and there is no JS fallback
   (except the viewer's optional `wasm2js` build). A strict CSP needs `'wasm-unsafe-eval'`.
 - **The frozen reference**: parity with 0.9 is measured against the last TS release OUTSIDE the repository, only through
-  `tools/lib/frozen-ts.mjs` (`UO_TS_ROOT`; Write `clickcompliance-docx` at `d0f45bc5`, Sheet/Slides `ts-ref-092` at
+  `tools/lib/frozen-ts.mjs` (`UO_TS_ROOT`; Write `clickcompliance-docx` at `6c69a5a9`, Sheet/Slides `ts-ref-092` at
   `v0.9.2`). `tools/check-no-ts-engine.mjs` (`npm run check:ts-engine`, CI) fails when a deleted tree is tracked again or any
   file imports it otherwise.
 - **New rules**: measured in Word/Excel/PowerPoint (the COM labs, through `tools/parallel/word-lock.mjs`), implemented in the

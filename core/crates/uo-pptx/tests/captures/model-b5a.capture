@@ -1,6 +1,6 @@
 # Slides read path (B1): canonical JSON of the TS Presentation / Slide models per deck; see js/capture-model.mjs and core/docs/modules/uo-pptx-captures.md
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @canon canon-json.mjs: sorted keys (UTF-16), shortest round-trip numbers, -0 kept, non-finite as {"$num"}, bytes as {"$bytes","sha256"}, strings over 4096 units as {"$text","sha256"}, undefined/function keys omitted
 @group-b5a seeds 500000..500149 decks 150
 @coverage b5a:chevron1=35;b5a:cycle2=43;b5a:default=34;b5a:drawing=54;b5a:emptyDrawing=22;b5a:fallback=60;b5a:guess=25;b5a:hList1=45;b5a:hierarchy=39;b5a:matrix1=30;b5a:nodata=10;b5a:nolayout=12;b5a:process1=46;b5a:pyramid1=44;b5a:radial1=31;b5a:regen=122;b5a:vList2=38;clr:alpha=6;clr:alphaMod=6;clr:alphaOff=8;clr:blue=1;clr:blueMod=9;clr:comp=10;clr:gray=10;clr:green=7;clr:greenMod=6;clr:hue=13;clr:hueMod=4;clr:hueOff=5;clr:inv=16;clr:lum=15;clr:lumMod=10;clr:lumOff=8;clr:red=9;clr:redMod=10;clr:sat=14;clr:satMod=11;clr:satOff=9;clr:shade=9;clr:tint=11;fill:grad=22;fill:grad-lin=14;fill:grad-path=8;fill:solid=81

@@ -4,8 +4,8 @@
 // load it from a checkout of the last TS release OUTSIDE the repository, through this one helper:
 //
 //   UO_TS_ROOT=<checkout>   overrides; otherwise the default per app (the parity references of the port):
-//     write  → clickcompliance-docx (commit d0f45bc5, dist built)
-//     sheet, slides → ts-ref-092 (tag v0.9.2, commit b92b60fa, dist built)
+//     write  → clickcompliance-docx (commit 6c69a5a9, dist built)
+//     sheet, slides → ts-ref-092 (tag v0.9.2, commit 5332dbfa, dist built)
 //
 // Nothing else in the repository may import the deleted trees (tools/check-no-ts-engine.mjs, run by CI, enforces it).
 import { existsSync, mkdirSync } from 'node:fs';

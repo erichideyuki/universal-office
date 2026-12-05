@@ -1,5 +1,5 @@
 // MOVED CODE (Slides port R-S3): the shell-executed `Effect` code of the frozen TS `slides/packages/slides-core/src/render.ts`
-// (ts-ref-092 b92b60fa): `fxImage` (448-503), `applyBevel` with `edt1d` and the sRGB tables (1295-1382), the PATINVERT
+// (ts-ref-092 5332dbfa): `fxImage` (448-503), `applyBevel` with `edt1d` and the sRGB tables (1295-1382), the PATINVERT
 // rectangle of `metafile.ts` (`xorRect`, 307-330), the canvas-size helpers `imgW`/`imgH`/`scratchCanvas` (406-446).
 // The comments are the frozen TS's own (Portuguese), kept so the bodies diff against the source; the list of adaptations
 // is in core/docs/modules/uo-render.md "R-S3/R-S4". Erasable TypeScript only (the generated codec's flags).

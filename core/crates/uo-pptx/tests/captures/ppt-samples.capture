@@ -1,6 +1,6 @@
 # TS .ppt -> .pptx converter (B2): parts of convertPptToPptx per tracked .ppt sample; see js/capture-ppt.mjs and core/docs/modules/uo-pptx-captures.md
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @small-part-bytes 8192
 @today 2026-11-17
 @counter a:fld GUID counter (ppt/textconv.ts fieldSeq) starts at 0 for every deck (fresh worker per deck)

@@ -1,7 +1,7 @@
 // The shared part of the `<universal-sheet>` element harnesses (`sheet_edit_element.mjs`, `sheet_export_element.mjs`; records
 // core/docs/modules/uo-xlsx.md "Sheet without the TS mirror (as built)" and "Sheet Rust-only (as built)"): two bundles on ONE fake
 // DOM — the TS side is the FROZEN reference element (`UO_TS_ROOT`, default the frozen worktree `clickcompliance-docx`, whose sheet
-// packages equal `ts-ref-092`'s apart from the export fixes of `d0f45bc5`), the Rust side is this repository's element with its
+// packages equal `ts-ref-092`'s apart from the export fixes of `6c69a5a9`), the Rust side is this repository's element with its
 // engine glue — and the guard of step 2: the Rust bundle carries NO module of the TS engines (the esbuild metafile against
 // `ENGINE_MODULES` of tools/build-pkg.mjs plus `sheet-core` and `calc`; the frozen TS bundle is the self-check: it carries them).
 //

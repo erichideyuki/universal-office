@@ -566,7 +566,7 @@ From the other crates, as the hand-off of uo-render G asked: `geom::shape_parts(
 
 ### Parity evidence (PP0 of the painter)
 
-`capture_painter.mjs` drives the frozen TS `renderPdf` (UO_TS_ROOT d0f45bc5, built `dist`) and writes, per input, the `spec` (the LayoutResult in the shape of
+`capture_painter.mjs` drives the frozen TS `renderPdf` (UO_TS_ROOT 6c69a5a9, built `dist`) and writes, per input, the `spec` (the LayoutResult in the shape of
 `tree.ts`, faces and images by index), `raw` (length:sha256 of the `compress: false` file), `norm` (objects:digest of the `compress: true` file, the structural
 form of section 6) and `deflated`. The Rust side decodes the spec into uo-render types (`tests/support/pages.rs`) and calls `render_pdf`. Decision: the planned
 TS adapter of uo-render C (`encodePage` then Rust decode) was **not used**: the Rust conversion from the generated wire types to the hand-written types is

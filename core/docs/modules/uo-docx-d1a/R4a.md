@@ -128,7 +128,7 @@ No change to a model type and no change of arithmetic semantics. The choices, fo
 ## Parity and memory results
 
 **Parity** (facet `props-map`, `tests/parity_props_map.rs`, capture `tests/parity/props-map.capture`
-by `js/capture-props-map.mjs`, Node 24.15 x64, frozen TS `d0f45bc5`): every `w:rPr`
+by `js/capture-props-map.mjs`, Node 24.15 x64, frozen TS `6c69a5a9`): every `w:rPr`
 (`runPropsFromRPr` and `editBaseProps` over four runs: link, note reference, symbol font, all three),
 `w:pPr` (`paraPropsFromPPr`), `w:sectPr` (`readSectPr`) and paragraph-border edge (`readBorderEdge`,
 children of `w:pBdr`) of the `word/*.xml` parts of every git-tracked `.docx` (2,767 files: the 2,742

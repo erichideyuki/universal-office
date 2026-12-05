@@ -13,7 +13,7 @@ not ported yet.
 The M3 gate (plan §11)
 approves it together with the track C section of `uo-xlsx.md` ("Track C architecture").
 
-Behaviour source (frozen, never edited): `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` at `b92b60fa` (0.9.2,
+Behaviour source (frozen, never edited): `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` at `5332dbfa` (0.9.2,
 `dist` built), called **TS** below. Paths are under `sheet/packages/` unless given; line numbers are raw lines of that
 checkout; sizes are non-blank non-comment lines. **Every role of this crate runs on Opus** (`SKILL.md` "Models":
 the Sheet calc engine), the store frontier S0 included (the engine's hot path lives in it).
@@ -1809,7 +1809,7 @@ regression > 10% against the previous rust-core record fails (M3 rule).
 ### TS baseline (measured 2026-11-24, the numbers to beat)
 
 `node core/tools/bench/speed/sheet.mjs` (beside `run.mjs`: the Write runner is docx-specific; the Rust engines join
-this suite per frontier), frozen TS `b92b60fa`, Node 24.15, this machine (i5-14600KF), each scenario in its own
+this suite per frontier), frozen TS `5332dbfa`, Node 24.15, this machine (i5-14600KF), each scenario in its own
 `--expose-gc` process, 1 warm-up + 3 rounds, medians; retained = heap after GC with the result alive minus before.
 Results: `core/tools/bench/speed/results/sheet-ts-2026-11-24.{json,md}`. Calc classes from
 `core/crates/uo-xlsx/js/lib/gen-workbook.mjs` `CALC_CLASSES` (one sheet, no cached values).

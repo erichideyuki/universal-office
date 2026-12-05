@@ -4,7 +4,7 @@ Plan of the rust-port workflow, stage 5 ("Evolution", `simplification-algorithms
 (`cargo build -p uo-wasm --features write --target wasm32-unknown-unknown --profile wasm`) by removing duplicated
 monomorphised code, **without changing any result** and **without slowing the hot paths** (layout, pages, PDF).
 Parity is the safety net; the two changes that could alter a result or cost speed are separate decisions (D-1, D-2)
-for the maintainer. Written 2026-11-06 against `ba3e15b9`; every "measured" number below comes from a throwaway build
+for the maintainer. Written 2026-11-06 against `c58e45a0`; every "measured" number below comes from a throwaway build
 of that commit plus the stated patch, in `core/target/plan-size` (reverted; the tree was left as found).
 
 Implementer: Sonnet for items 0–3a and 4; **items 3b and D-1 touch `uo-docx-layout` and run on Opus**
@@ -14,7 +14,7 @@ Implementer: Sonnet for items 0–3a and 4; **items 3b and D-1 touch `uo-docx-la
 
 | Step | Raw | gzip -9 | brotli 11 | Speed | Basis |
 |---|---|---|---|---|---|
-| baseline `ba3e15b9` | 5,960,000 | 1,465,195 | 1,055,236 | — | measured |
+| baseline `c58e45a0` | 5,960,000 | 1,465,195 | 1,055,236 | — | measured |
 | item 1 — one signature-member sort | 4,281,147 (−28.2%) | 1,445,881 (−1.3%) | 1,047,542 | unchanged | measured |
 | item 2 — one JSON walker | 4,017,179 (−32.6%) | 1,425,281 (−2.7%) | 1,036,706 | unchanged (layout +0.7%, noise) | measured (prototype) |
 | item 3 — one sort core for cold sorts | ≈ 3,960,000 (−34%) | ≈ 1,408,000 (−3.9%) | ≈ 1,027,000 | cold paths only | estimated (marginal shares) |
@@ -27,7 +27,7 @@ copies; the transfer-size levers are D-2 (speed trade) and the "not now" splits 
 
 ## 1. What the module is made of (measured, corrected)
 
-Baseline `ba3e15b9`: **5,960,000 B raw / 1,465,195 B gzip -9 (CLI) / 1,055,236 B brotli 11** (as in `uo-bindings.md`,
+Baseline `c58e45a0`: **5,960,000 B raw / 1,465,195 B gzip -9 (CLI) / 1,055,236 B brotli 11** (as in `uo-bindings.md`,
 G7). Code 5.52 MB, data 0.42 MB (161 KB of the gzip).
 
 **Finding: the earlier attribution was shifted by one function.** `core/target/size/wasm-size.mjs` and
@@ -390,7 +390,7 @@ digest of the 12 fixtures was `cca8d8794ec4bfe0` for all four modules.
 
 | Step | Raw | gzip | brotli | Speed vs previous (min) |
 |---|---|---|---|---|
-| baseline `ba3e15b9` | 5,960,000 | 1,465,192 | 1,050,575 | - |
+| baseline `c58e45a0` | 5,960,000 | 1,465,192 | 1,050,575 | - |
 | item 1 (`sort_members`) | 4,281,155 (-1,678,845) | 1,445,744 (-19,448) | 1,046,845 (-3,730) | open -0.7%, layout +0.1%, pages -1.2%, PDF +0.5%, total +0.1% |
 | item 2 (`JsObjectDyn`, J4 variant) | 4,014,011 (-267,144) | 1,422,858 (-22,886) | 1,034,548 (-12,297) | open -2.1%, layout -0.2%, pages -0.5%, PDF +0.3%, total 0.0% |
 | item 3a (shared sort core, 6 sites + `js_sort`) | 3,960,432 (-53,579) | 1,405,088 (-17,770) | 1,023,890 (-10,658) | open +0.2%, layout 0.0%, pages -2.0%, PDF +0.1%, total -0.5% |

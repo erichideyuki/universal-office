@@ -6,19 +6,19 @@ in `core/docs/modules/`.
 
 ## Where things are
 
-State of 2026-12-01 (after Steps 0–5 of `core/docs/rust-only-plan.md`, `f7b09a54`, and Step 6 in progress):
+State of 2026-12-01 (after Steps 0–5 of `core/docs/rust-only-plan.md`, `94cecaac`, and Step 6 in progress):
 **Rust is the only engine.** The TS engines (`docx-core`, `docx-layout`, `sheet-core`, `calc`, `slides-core`,
 `shared/charts`, `shared/drawingml`), the converter's processing packages and the old `dotnet/` are deleted; the
 products, the converter and the NuGet packages run on the core.
 
 - **Worktree** `D:\Projects\OfficeNext\.claude\worktrees\rust-core`, **branch `rust-core`**. Workspace `core/`
   (crates, `core/dotnet` facades, `core/tests/fixtures`, fuzz; map in `core/README.md`).
-- **Pushed**: the last remote-tracking ref seen here is `origin/rust-core` = `a0dcced7` (2026-11-24); later commits
+- **Pushed**: the last remote-tracking ref seen here is `origin/rust-core` = `6e00010a` (2026-11-24); later commits
   (waves A–D of the rust-only plan) exist only on this disk until the maintainer pushes (`git fetch` first). `<u-grid>`'s
   `grid-xlsx` and `grid-pdf` pin `uo-xlsx`/`uo-opc`/`uo-fonts` by git `rev`.
 - **Frozen TS reference** (behaviour source, never edit; outside the repository): through `tools/lib/frozen-ts.mjs`
   (`UO_TS_ROOT`, else per app): Write `D:/Projects/OfficeNext/.claude/worktrees/clickcompliance-docx` (commit
-  `d0f45bc5`, `dist` built), Sheet/Slides `D:/Projects/OfficeNext/.claude/worktrees/ts-ref-092` (v0.9.2, `b92b60fa`).
+  `6c69a5a9`, `dist` built), Sheet/Slides `D:/Projects/OfficeNext/.claude/worktrees/ts-ref-092` (v0.9.2, `5332dbfa`).
   Never the main checkout (its `dist` is stale, F2-20). Layout captures need `--accept-stale typography/font/sfnt.ts`
   (F7a-14) and `node --max-old-space-size=8192` past 300 documents. CI checks the same commits out (`rust-core.yml`
   `layout-parity`, `painter`, `viewer`, `editor`).
@@ -30,7 +30,7 @@ products, the converter and the NuGet packages run on the core.
 - **.NET**: `core/dotnet` (`UniversalOffice.Docx` with the native library of six RIDs, `.Xlsx`, `.Pptx`, `.Converter`;
   `UniversalOffice.Core` deprecated); tests `dotnet test core/dotnet/UniversalOffice.<X>.Tests`. API shape pending gate N1.
 - **Open gates**: `core/docs/gate-0.10-decisions.md` (the maintainer's answers).
-- Port status in lines: `core/docs/port-status.md` (historical: measured 49% of Write at `c3f95ae5`, not re-measured;
+- Port status in lines: `core/docs/port-status.md` (historical: measured 49% of Write at `0f2db0e0`, not re-measured;
   with the TS engines deleted the port is complete by construction — what is left is the per-product records' "Left"
   items and the gates).
 
@@ -38,28 +38,28 @@ products, the converter and the NuGet packages run on the core.
 
 | Area | Commit(s) | Record | Result |
 |---|---|---|---|
-| D1b writer (core + W1–W6), D4 `.doc` (F0–F6), D5 export/ODF/compare, R5 follow-ups, `odraw` | `c3f95ae5`, `82c756c6`, `3d7312ef`, `ea62b4bb` | `uo-docx.md`, `uo-docx-d1b/`, `uo-docx-d5/` | parity 100%; `.doc` 179,929 equal |
-| Layout F4, F6, F7a–F7d, F8 | `a7fd7d5d`, `06c22a51`, `81a4c5ef`, `4199fd8e` | `uo-docx-layout.md` | **Word oracle 2,742/2,742 documents equal end to end**, 0 mismatches; F8 41,130 facets equal |
-| uo-render G (geometry, paint helpers) and E (canvas encoder, wasm paint exports) | `8ff85d49`, `2ce56e90` | `uo-render.md` | 100% facets |
-| uo-pdf P (the PDF painter) | `bc62a847` | `uo-pdf.md` | byte-equal to TS `renderPdf` (300 oracle docs locally) |
-| D2a session core + D2b families F1, F2, F3, F5, F6, F9, F4 (partial) | `2447379a`, `a936cdbb`, `bfb56594`, `c61f647a` | `uo-docx.md` "D2a — session (architecture)", `uo-docx-d2b/F*.md` | both harnesses (Node + Chromium) 0 mismatches |
-| D3 Editing API (C# → Rust) with a C# differential harness | `54129cd7` | `uo-docx-d3.md` | 100,872 facets equal to the frozen C# |
-| Milestone-1 bindings: wasm `write` viewer API, `uo-ffi` C ABI, C# facade (`core/dotnet/UniversalOffice.Docx`), server path S | `4bcf5504` | `uo-bindings.md` | first end-to-end Rust PDF byte-equal to the TS (68/68 fixtures, 211/211 oracle docs locally) |
-| Docs: untrusted documents, CSP | `ff9053cc`, `9fa066ad` | `docs/security.md` | — |
-| Memory benchmark `main × rust-core` | `01c72ab5` | `uo-docx-layout.md` "Benchmarks … memory" | Rust layout = **0.23–0.41×** the TS memory |
-| wasm2js fallback + wasm-opt, measured | `ba3e15b9` | `uo-bindings.md` "No-WebAssembly fallback" | works under strict CSP; 4–8× slower, 1.57 MB gzip |
-| wasm size items 1–3a (planner → Sonnet → reviewer) | `da31758d` | `size-optimization.md` §8 | raw −33.5%, gzip −4.1%, same output, same speed |
+| D1b writer (core + W1–W6), D4 `.doc` (F0–F6), D5 export/ODF/compare, R5 follow-ups, `odraw` | `0f2db0e0`, `db86de76`, `222b3086`, `9e822880` | `uo-docx.md`, `uo-docx-d1b/`, `uo-docx-d5/` | parity 100%; `.doc` 179,929 equal |
+| Layout F4, F6, F7a–F7d, F8 | `20d789bd`, `5e3e3884`, `d08bcfa0`, `049f8122` | `uo-docx-layout.md` | **Word oracle 2,742/2,742 documents equal end to end**, 0 mismatches; F8 41,130 facets equal |
+| uo-render G (geometry, paint helpers) and E (canvas encoder, wasm paint exports) | `f519aae2`, `8709798f` | `uo-render.md` | 100% facets |
+| uo-pdf P (the PDF painter) | `7a56b40f` | `uo-pdf.md` | byte-equal to TS `renderPdf` (300 oracle docs locally) |
+| D2a session core + D2b families F1, F2, F3, F5, F6, F9, F4 (partial) | `eae4760c`, `180fed03`, `bb7c7857`, `636b1701` | `uo-docx.md` "D2a — session (architecture)", `uo-docx-d2b/F*.md` | both harnesses (Node + Chromium) 0 mismatches |
+| D3 Editing API (C# → Rust) with a C# differential harness | `31cb39cd` | `uo-docx-d3.md` | 100,872 facets equal to the frozen C# |
+| Milestone-1 bindings: wasm `write` viewer API, `uo-ffi` C ABI, C# facade (`core/dotnet/UniversalOffice.Docx`), server path S | `3bd62900` | `uo-bindings.md` | first end-to-end Rust PDF byte-equal to the TS (68/68 fixtures, 211/211 oracle docs locally) |
+| Docs: untrusted documents, CSP | `92616c3a`, `e711b7cf` | `docs/security.md` | — |
+| Memory benchmark `main × rust-core` | `16664ab8` | `uo-docx-layout.md` "Benchmarks … memory" | Rust layout = **0.23–0.41×** the TS memory |
+| wasm2js fallback + wasm-opt, measured | `c58e45a0` | `uo-bindings.md` "No-WebAssembly fallback" | works under strict CSP; 4–8× slower, 1.57 MB gzip |
+| wasm size items 1–3a (planner → Sonnet → reviewer) | `11c2fd2c` | `size-optimization.md` §8 | raw −33.5%, gzip −4.1%, same output, same speed |
 
 ## Update 2026-12-02 — W5, SEC2 round 2, S2/S7, W7, W14b
 
-- `33b85447`: W5 cancellable PDF (`{ signal, monitor }`, ProgressEvent, PDF in a module Web Worker, progress dialog) and SEC2
+- `f000087c`: W5 cancellable PDF (`{ signal, monitor }`, ProgressEvent, PDF in a module Web Worker, progress dialog) and SEC2
   round 2 (desktop links like Word, invalid UTF-8 refused by .NET with `ReplaceInvalidUtf8`/`TryOpen`, components open with a
-  recovery notice). `224c5f87`: S2 closed allow-list at the package root, S7 `CancellationToken` on the replace calls.
-  `8da99eee`: linear replace + configurable edit cap (`DocxDocument.Limits`, `MaxXmlElements`). Lab: `core/target/tmp/s7lab`.
+  recovery notice). `a5afb3ef`: S2 closed allow-list at the package root, S7 `CancellationToken` on the replace calls.
+  `2961b4d3`: linear replace + configurable edit cap (`DocxDocument.Limits`, `MaxXmlElements`). Lab: `core/target/tmp/s7lab`.
 - This update's commit: W5 heavy effects measured and sped up (text-effect memo, same pixels/bytes), W7 layout regression fixed
   (case-folding per character in the symbol-font rule: 500 pages 2.83 → 1.04 s wasm, TS 1.68 s; a font-discovery call is
   proposed for after 0.10 in the gate sheet), W14b (Word's hyphenation for fr/de/it/nl/pt-PT, record
-  `modules/uo-docx-layout.md` "W14b"; es re-measured), `paint_pixels` fixed (stale since 34caf5c0: strips `fxLayerSet` as
+  `modules/uo-docx-layout.md` "W14b"; es re-measured), `paint_pixels` fixed (stale since 074a1e55: strips `fxLayerSet` as
   `paint_parity` does), the slides-viewer vitest config (its 0.9.4 test never loaded the engine: no alias), bundles rebuilt.
 - Verified: Rust/clippy/fmt/fuzz/bans/notices/.NET in an isolated snapshot; every browser harness `--mode all`, the vitests, the
   uo-wasm node tests, converter package-smoke, desktop smoke 60/60, `dist/site` 5/5.
@@ -68,13 +68,13 @@ products, the converter and the NuGet packages run on the core.
 
 ## Update 2026-12-01 (late) — gate answers committed, 0.9.4 merged
 
-- `7272010e`: W14 (hyphenation equal to Word: Word-measured patterns pt/es/en-us and four line-end rules, behind
+- `bb84ff9d`: W14 (hyphenation equal to Word: Word-measured patterns pt/es/en-us and four line-end rules, behind
   `ts_hyphenation_patterns`; record `modules/uo-docx-layout.md` "Hyphenation equal to Word (as built)"), SEC2 (`uo-docx-d3.md`
   §9), P1 (`undoLevels`, 20 by default), P10 (unknown latin → Calibri/Carlito; `PP_LINKS` re-pinned), N1 (`UniversalOffice.Native`),
   G14 (linux-musl-x64), W3 (viewer module released when idle), W12 (developer messages in English), the Safari fixes. Harness
   declarations "Word manda sobre o TS (W14, Word's hyphenation)" in viewer/editor/review/format switch harnesses; Manual
   Hyphenation looks up Word's pattern ids when loaded.
-- `b8224845`: 0.9.4 merged (X1, via `095a6505`); `PP_LINKS` = (11629, 9059, 1474, 14) (P10 + hidden shapes); site bundles and
+- `c05055a6`: 0.9.4 merged (X1, via `77e39ff0`); `PP_LINKS` = (11629, 9059, 1474, 14) (P10 + hidden shapes); site bundles and
   `engine-modules.json` rebuilt; the last 8 spell developer messages in English.
 - Verified: Rust crate tests/clippy (native + wasm32)/rustfmt/fuzz check/bans/notices in isolated snapshots, C# facade tests,
   every browser harness (`--mode all`), vitest of all packages, the uo-wasm node tests, `dist/site` headless 5/5.
@@ -93,17 +93,17 @@ writers in the same files, commit per verified wave). Records: `uo-calc.md` (S0,
 
 | Frontier | Commit | Headline (native, vs the frozen TS) |
 |---|---|---|
-| S0 store, A1, A2 | `d137c2b0`, `c5c597fd`, `06244cbf` | one store per workbook; parse 0.42×, eval 0.57× |
-| A3 engine | `32913ad1` | shared-1m recalc 0.24×, 50 B/formula (TS 636); edit p95 5.7 ms (TS 1,340) |
-| C1a reader | `bc7b799f` | giant-1m open 162 ms (TS 994), 4.5 MB retained |
-| A4a, A4b | `e5b0633a`, `f68daf4a` | math 0.35×, stats 0.05× |
-| C2 `.xls`, C3a grid, C3b CF | `d727ef7b` | `.xls` 8,705 files byte-equal, 0.24×; fit 1.7 ms (TS 138); CF scroll 0.07–0.2 ms |
-| C3c table/pivot styles, borders | `3733ece0` | frame 6–14× faster, 0 B/frame |
-| A4c–A4f, A5 | `6afe09d3` | every function family; lookup 0.04×; i18n 0.1–0.23×; open-recalc 0.35× |
-| C1b save, C4 viewport, C5a edit captures | `335d0eb0` | save giant-1m 164 ms (TS 1,081); emission 8–13× faster |
-| calc captures on the reference platform | `80a19deb` | WSL Node 24.15 (G1 (a)), frozen clock: the 11 capture-only diffs gone |
-| C4b drawings/charts/budgets, C5b editor session, .NET `UniversalOffice.Xlsx` | `d921447e` | see below |
-| writer requests from the data-grid (`grid-xlsx`) | `784b3031`, `842f5b2d` | `Style::builtin_num_fmt`; `set_auto_filter` (sortState + `_xlnm._FilterDatabase`) |
+| S0 store, A1, A2 | `d8fd7ad3`, `4110b8ad`, `e70831a9` | one store per workbook; parse 0.42×, eval 0.57× |
+| A3 engine | `14cbf8c6` | shared-1m recalc 0.24×, 50 B/formula (TS 636); edit p95 5.7 ms (TS 1,340) |
+| C1a reader | `29339c03` | giant-1m open 162 ms (TS 994), 4.5 MB retained |
+| A4a, A4b | `f4cb48ef`, `b8811c19` | math 0.35×, stats 0.05× |
+| C2 `.xls`, C3a grid, C3b CF | `306532a4` | `.xls` 8,705 files byte-equal, 0.24×; fit 1.7 ms (TS 138); CF scroll 0.07–0.2 ms |
+| C3c table/pivot styles, borders | `ee0a8f9d` | frame 6–14× faster, 0 B/frame |
+| A4c–A4f, A5 | `d4fc7307` | every function family; lookup 0.04×; i18n 0.1–0.23×; open-recalc 0.35× |
+| C1b save, C4 viewport, C5a edit captures | `804ec589` | save giant-1m 164 ms (TS 1,081); emission 8–13× faster |
+| calc captures on the reference platform | `a3d323b1` | WSL Node 24.15 (G1 (a)), frozen clock: the 11 capture-only diffs gone |
+| C4b drawings/charts/budgets, C5b editor session, .NET `UniversalOffice.Xlsx` | `e3eba57e` | see below |
+| writer requests from the data-grid (`grid-xlsx`) | `2085cff7`, `1dbc77ae` | `Style::builtin_num_fmt`; `set_auto_filter` (sortState + `_xlnm._FilterDatabase`) |
 
 - **C4b**: drawings, charts (`chart-data.ts` ported), form controls, chart sheets, RTL region render, list dropdowns,
   `CellText` item; `uo-sheet.wasm` 1.39 MB gzip + lazily loaded `uo-sheet-calc.wasm` 2.04 MB gzip (SH3: the file's
@@ -129,18 +129,18 @@ repairs (drops) a `<c r>` naming another row, non-increasing columns and back-nu
 Excel has its own case table (1,031 classes, generated in `session/excel_case.rs`); multi-cell operations recalc once
 (Fill Down calc-heavy 7.3 s → 278 ms); host date separator accepted in entry (de-DE `15.01.2025`). The .NET facade
 formats/parses with the host `CultureInfo` (`uo-bindings.md` "Host culture"); its 147 C# ↔ native digests re-blessed
-under the Excel rules (62 changed, all explained). Second Excel pass (`188f80a0`): Find/Replace wildcards and Excel's
+under the Excel rules (62 changed, all explained). Second Excel pass (`a1fa0bf4`): Find/Replace wildcards and Excel's
 circular-reference rule ported and measured; the uo-wasm element harness runs `ts-strict` (491/491) plus an
 Excel-rules run (12/12).
 
 **SH3–SH6, decided by the maintainer (2026-11-24/25) and built** — the reference is Excel, measured with
 `tools/excel-perf.ps1` (`tests/oracle/excel-perf/`, Excel on 1 thread):
-- **SH3** (`781e2009`): the first frame shows recalculated values, as Excel in automatic mode. A probe reads
+- **SH3** (`75cef645`): the first frame shows recalculated values, as Excel in automatic mode. A probe reads
   `workbook.xml` + the first 256 KiB of each sheet: no recalc needed → `uo-sheet.wasm`; recalc needed →
   `uo-sheet-editor.wasm` (now carries the calc); `calcMode="manual"` → the file's values. Open: workbooks with only
   `ca="1"` volatiles (partial plans) still pay the slow path.
-- **SH6** (`781e2009`): `uo-xls.wasm` (314 KB gzip, `uo_xls_convert`) loaded only for `.xls`.
-- **SH5** (`bf750e55`): compact undo, ≈ 5 B/cell (was 134; Excel ≈ 12), 100 steps, cap 1 GiB native / 64 MiB wasm,
+- **SH6** (`75cef645`): `uo-xls.wasm` (314 KB gzip, `uo_xls_convert`) loaded only for `.xls`.
+- **SH5** (`eaf78e6d`): compact undo, ≈ 5 B/cell (was 134; Excel ≈ 12), 100 steps, cap 1 GiB native / 64 MiB wasm,
   the newest step kept even alone above the cap (as Excel). Follow-ups (`uo-xlsx.md` "SH5 follow-ups"): undo
   restores the stored content bit for bit as Excel (measured, `excel-m3/undo-restore`; `ts_undo_reenters_text` in
   `ts_strict`), multi-cell ops and undo/redo through the deferred bulk path (1M Fill Down undo 470 → 209 ms, Excel
@@ -154,7 +154,7 @@ Excel-rules run (12/12).
   the two chain workloads needs a different full-recalc design (precomputed calc chain keeping the TS order, value kept
   with the record, per-run chunk resolution) — proposal in the record.
 
-**Still the maintainer's**: push of `rust-core` (the data-grid uses `784b3031`/`842f5b2d`); real Safari; the SH4
+**Still the maintainer's**: push of `rust-core` (the data-grid uses `2085cff7`/`1dbc77ae`); real Safari; the SH4
 full-recalc redesign for chain/shared.
 
 - **Stage 5b** (`uo-calc.md` "Stage 5b — formatting without allocation"): `uo-numfmt` `FormatBuf`/`Format` (`_into`),
@@ -234,7 +234,7 @@ engine's paste (Left 1 closed; `rust-engine.ts` was wiped by a process restart a
 byte-identical to the original build). Sheet: one open in `uo-sheet-editor.wasm` (giant-1m editable 1.9 s, was 4.0),
 `ready` promise, link scheme filter. Slides: journal-based recovery after a trap; the 15 animation frames were a
 `fontsReady()` race (fixed: 7,221/7,221). Harnesses vs the frozen TS at their recorded counts. Gate decisions sheet:
-`core/docs/gate-0.10-decisions.md`. `rust-core.yml` never ran (job-level `runner.temp`): fixed in `0f71b929`.
+`core/docs/gate-0.10-decisions.md`. `rust-core.yml` never ran (job-level `runner.temp`): fixed in `e62b5de4`.
 
 Steps 3–5 (next commit; "as built" notes in `rust-only-plan.md`, records in `uo-bindings.md`):
 - **Step 3**: the TS engines are deleted (docx-core, docx-layout, sheet-core, calc, slides-core, charts, drawingml, the
@@ -266,7 +266,7 @@ The maintainer said "continue the Sheet migration, one task at a time". Order: 0
 bank) → 3 track A (calc, M3) → 4 C1/C2 (`uo-xlsx` reader + surgical save, `.xls`) → 5 C3/C4 (grid model, viewport,
 `engine="rust"`, M5) → 6 C5 + .NET `UniversalOffice.Xlsx` (M6).
 
-- **Backup**: none needed — `origin/rust-core` = HEAD `8d0d0004`.
+- **Backup**: none needed — `origin/rust-core` = HEAD `e16b550e`.
 - **Disk**: 25 GB free on D: (plan asks ≥ 40). Cleared the `uo-xlsx` build outputs (`core/target/xlsx/{debug,release,
   wasm32-unknown-unknown}`, `xlsx-wasm*`, 3.6 GB) → 29 GB. `core/target` keeps ≈ 4.5 GB of old-wave scratch and
   `w4-oracle` (PowerPoint oracle cache, keep).
@@ -374,7 +374,7 @@ and benchmarks, then a fix chain; every reviewer accepted). Items above, now:
   `NaN`. `OptF64` is now an integer (0 = absent, bits + 1; still 8 B) — this settles **G22**; uo-image TIFF
   `UNDEF_BITS` is a plain NaN; `build-wasm2js.mjs` fails on NaN-payload constants. 5/5 on O3 and z.
 - **WebKit** — painter Part A in Playwright WebKit (Windows WebKit 26.5); real Safari 15 still open.
-- **F2-20** — the stale-stamped captures were recaptured against the frozen root (`d0f45bc5`).
+- **F2-20** — the stale-stamped captures were recaptured against the frozen root (`6c69a5a9`).
 - **Security review** (`core/docs/security.md`, new) — blocker fixed: 56+ nested tables overflowed the native stack
   in layout (kills the .NET server); `uo_docx_to_pdf` now converts on its own 16 MiB thread
   (`hostile_inputs.rs`, `write_hostile.test.mjs`). Untrusted documents open with the C# package limits (256 MiB per
@@ -395,11 +395,11 @@ and benchmarks, then a fix chain; every reviewer accepted). Items above, now:
   (uo-pdf `fx_downscale`). `glow_dense_600` (now generated with a colour per run, as its record said): 44 s → 1.3 s
   wasm (Word 1.2 s); viewer parity on every fixture unchanged (0 differences). Record: `uo-bindings.md` "Effect
   resolution as the Word".
-- **The screen too** (`9b7edbeb`, maintainer: "the PDF rule, smoothed"): uo-render `fx_plan`/`fx_layer_set`, export
+- **The screen too** (`c196636a`, maintainer: "the PDF rule, smoothed"): uo-render `fx_plan`/`fx_layer_set`, export
   `uo_render_fx_layer_set`, `paint.ts` draws coarse layers with smoothing; coarse layers pool a finer silhouette (a
   150 pt glow had vanished at 25 dpi). That page: 6.2 s → 1.5 s at 96 dpi, 39.7 s → 2.6 s at 192 dpi (Word 0.33 s).
-  The Word's screen measured by PrintWindow (`1b6dd8c7`): fast, smooth, same size at every zoom.
-- **Text effects scale with the font size** (`34caf5c0`): the Word sizes a run's glow radius, shadow blur and shadow
+  The Word's screen measured by PrintWindow (`2bc556f7`): fast, smooth, same size at every zoom.
+- **Text effects scale with the font size** (`074a1e55`): the Word sizes a run's glow radius, shadow blur and shadow
   distance by `(size/72)^ln 2` (measured 6–200 pt, within 2 %); the TS (and we) applied the picture-effect model
   unscaled, right at 72 pt only (3.5× too large at 12 pt). uo-render `word_fx_scale`/`fx_for_word`, screen and PDF;
   `fx_layers` and `PdfOptions::frozen_text_fx` keep the parity tests on the TS path. Record: `uo-bindings.md` "Text
@@ -431,7 +431,7 @@ and benchmarks, then a fix chain; every reviewer accepted). Items above, now:
 | Sheet M3 — calc (track A) | not started (`uo-numfmt` and the BIFF8 chart converter `uo_charts::biff` already reusable) | everything | — |
 | Sheet M5 / M6 — viewer, editor | not started | everything | — |
 
-Cross-cutting: the `rust-core` branch was pushed once (`62b381d7`, for the grid); no CI run exists for any of the above.
+Cross-cutting: the `rust-core` branch was pushed once (`7ca5bd02`, for the grid); no CI run exists for any of the above.
 
 **How much is left (2026-11-10; TS lines = non-blank non-comment source of the frozen checkout, an indication of
 size, not of effort):**
@@ -439,7 +439,7 @@ size, not of effort):**
 | Product | Done in Rust | Left | TS still to port |
 |---|---|---|---|
 | Write, milestone 1 (viewer + PDF + server) | everything: reader, writer, `.doc`, export/ODF/compare, layout, render, PDF, C# Editing API, viewer/FFI/C# bindings | the gate: push + first green CI, decisions G23–G31, D2a | — |
-| Write, milestone 2 (editor) | session core D2a, every D2b family F1–F10 (wave 1 `4c003113`), incremental relayout LA7, the session in wasm, the D3 C ABI + C# facade (wave 2, 2026-11-11) | the editor switch (every family routed behind `engine="rust"`, waves 4–6, layout parity and Word oracle kept); left: the milestone-2 gate and 0.10 | editor package 36.8k (most of it stays as the TS shell) |
+| Write, milestone 2 (editor) | session core D2a, every D2b family F1–F10 (wave 1 `e910ef08`), incremental relayout LA7, the session in wasm, the D3 C ABI + C# facade (wave 2, 2026-11-11) | the editor switch (every family routed behind `engine="rust"`, waves 4–6, layout parity and Word oracle kept); left: the milestone-2 gate and 0.10 | editor package 36.8k (most of it stays as the TS shell) |
 | Slides | the shared parts only (fonts, drawingml) | everything else: `slides-core` (reader, model, layout, render), the editor, the viewer; charts | 25.9k + charts 5.2k |
 | Sheet | the shared parts only | everything: calc engine, `sheet-core`, the editor; charts (shared with Slides) | 34.7k |
 
@@ -450,7 +450,7 @@ of both trust levels, G26 wasm2js trap detection, G27/G28 page environment rebui
 Chromium/500-page wasm layout and server PDF vs C# untimed, G31 G5 caps on the corpus and the deferred bounds); then
 the gate itself.
 
-## M4 gate (Slides viewer) — checklist (state after wave 5, `b457f372`)
+## M4 gate (Slides viewer) — checklist (state after wave 5, `80ed4f83`)
 
 "M4" here is the **milestone** of `slides-sheet-port-plan.md` §11 (Slides viewer: B1–B7, `uo-charts`, `uo-dml-render`,
 Slides PDF in the §9 M4 scope). Do not confuse it with the **memory-gate step M4** of SKILL.md (10,000 create/drop per
@@ -487,7 +487,7 @@ Real Safari runs (2026-11-18; record `uo-bindings.md` "First real-Safari run (Br
   everywhere; left over 1–2 px pictures (and one 22 px slide) where both TS elements agree and both Rust elements agree, classed
   variance in other runs of the same device. The iOS 15.4 `.ppt` trap: fixed by the other agent (heap reserve, WebKit 238302).
   Results: `core/target/ss-pixel/slides-viewer/serve-results.jsonl`, BrowserStack build `slides-m4-pixels`.
-- Final consolidated run (orchestrator, commit `9ed4275f`, 4 devices at once, build `slides-m4-final`; harness verdict FAIL on
+- Final consolidated run (orchestrator, commit `d032b342`, 4 devices at once, build `slides-m4-final`; harness verdict FAIL on
   all four only by small unclassified leftovers): Safari 26.4 — 1 slide 26 px (b1a/0032), anim 178/178; Safari 15.6 — b6a/0022
   56 + 6 px and one main canvas (b1a/0012), anim 178/178, 9 known b5b; iOS 26.2 (iPhone 17) — every slide diff same-engine
   variance, 5 animated frames unclassified; iOS 15.5 (iPhone 13, `elw=640`) — b6a/0037 12 px and one main canvas, 0 traps,
@@ -516,7 +516,7 @@ report with the numbers above, and a Safari script for the maintainer (commands,
 
 ## Update 2026-11-18 (wave 5) — PowerPoint rules measured and switched (`SlidesRules` / `ChartRules` / `PdfOptions`)
 
-- **Switches** (skeleton `1526ea3f`): `uo_dml_render::rules::SlidesRules` (`ts_sys_clr`, `ts_first_baseline`,
+- **Switches** (skeleton `e2a02133`): `uo_dml_render::rules::SlidesRules` (`ts_sys_clr`, `ts_first_baseline`,
   `ts_fallback_fonts`, `ts_date_locale`, `ts_warp` (unread — no rule found), `ts_links`, `charts`),
   `uo_charts::rules::ChartRules` (`ts_insets`, `ts_auto_title`, `ts_pie_size`, `ts_err_bars`), `PdfOptions::{
   ts_hidden_slides, ts_link_rects}`, `ConvertOptions::ts_ppt_charts`. Default = PowerPoint everywhere (viewer, editor,
@@ -644,7 +644,7 @@ report with the numbers above, and a Safari script for the maintainer (commands,
   `uo-bindings.md` "Slides .NET facade" (the old project is untouched; the switch is a later step). Not covered: editor
   session ABI, read-model ABI, Markdown/HTML export, typed container-limit code.
 - Orchestrator: the facade's PDF cancel wired to `PdfOptions::cancel`; **`UniversalOffice.Docx.Tests` had been failing
-  2/43 since 8f53340f** (the facade could not ask for `ts_strict`): `JOB_TS_STRICT = 8` + internal
+  2/43 since 5e36243a** (the facade could not ask for `ts_strict`): `JOB_TS_STRICT = 8` + internal
   `LayoutOptions.TsStrict` → 43/43; `slides-native.tsv` re-blessed after the PDF changes.
 - **Next**: editor routing (`engine="rust"` in `<universal-slides>`: `Editor` exports, `Op` codec, clips, fonts) +
   editor harness; PDF hyperlinks (`Emission.links`); drop the TS model in rust mode (read-model queries for a11y,
@@ -681,7 +681,7 @@ Records have every number; summary (all parity against the frozen TS 0.9.2 in `t
   no font fallback for glyphs missing in the face (≈ 327k chars over the generated decks: CJK/Arabic/emoji on Latin
   fonts). PowerPoint-PDF oracle not built yet.
 - Verification fixes by the orchestrator: float casts in `uo-fonts/src/mtx.rs` and `uo-image/src/tiff_slides.rs`
-  through `uo_jsnum::conv`; the CI tsc line was failing on `editor.check.ts` since 8f53340f (missing
+  through `uo_jsnum::conv`; the CI tsc line was failing on `editor.check.ts` since 5e36243a (missing
   `write-session-{completion,format}.d.ts`) — fixed, plus `meta-player.ts`.
 - **Next**: B4b (slots) → viewer animations; editor routing (`engine="rust"` in `<universal-slides>`) + editor harness;
   PDF effects + font fallback + links; memory compaction (`SlideModel` 0.95× TS, target 0.5×; `Shape` 408 B); .NET
@@ -693,7 +693,7 @@ The maintainer said "Vamos continuar a migração para rust, faça o slides". Tr
 runs on autopilot (memory `rust-core-autopilot`), at most 3 agents at once.
 
 - **Preconditions (§0)**: frozen TS reference for Slides/Sheet = worktree `.claude/worktrees/ts-ref-092` (detached at
-  `b92b60fa` = 0.9.2, `dist` built for write/slides/sheet; its `slides/node_modules/@universal-office/slides-viewer`
+  `5332dbfa` = 0.9.2, `dist` built for write/slides/sheet; its `slides/node_modules/@universal-office/slides-viewer`
   junction was added by hand — the main checkout still has the stale `presentation-viewer` link). Bundle backup of
   `rust-core` (before this wave) in `E:\Backups\rust-core-2026-11-17.bundle`. Old target caches cleared (63 GB free).
 - **§13 A decisions applied with the plan's recommended option** (the maintainer may revisit at the M4 gate): T1 text
@@ -868,7 +868,7 @@ Three frontiers in parallel over per-front files (`engine-routes-<front>.ts`, `r
   8/8, API, hostile (1.17 M calls), replay. D: ended with 46 GB free; `core/target/m2-*` hold ≈ 36 GB of caches.
 - CI not wired yet (`rust-core.yml`): a release `la7` line, the session wasm tests, the uo-ffi `editing-api` tests.
 
-## Update 2026-11-11 — milestone 2, wave 1 (queue item 6) committed `4c003113`
+## Update 2026-11-11 — milestone 2, wave 1 (queue item 6) committed `e910ef08`
 
 - F4 remainder (watermark, cover pages, header/footer galleries), F8 clipboard (paste-tree boundary v1 with limits,
   Paste Special/Link, the ring priced by what a clip really keeps) and F10 (fields, TOC, table of figures, captions,
@@ -882,7 +882,7 @@ Three frontiers in parallel over per-front files (`engine-routes-<front>.ts`, `r
   during the verification: the milestone-1 `core/target/agent-*` caches were removed (79 GB). Watch `df -h /d`
   before launching a wave; each front's target is 4–10 GB.
 
-## Work in progress — commit `6471786d` (historical: finished, see the update above)
+## Work in progress — commit `9df09610` (historical: finished, see the update above)
 
 It compiles (`cargo check --workspace --all-features --tests`) but was **not verified**:
 
@@ -895,7 +895,7 @@ It compiles (`cargo check --workspace --all-features --tests`) but was **not ver
   `uo-docx-layout` declares its codec, `section.rs`/`annotations.rs`, `tests/g8.rs`, `tools/lib/facets-g8.mjs`, the wasm
   `UoLayout` section export and `uo-wasm/tests/write_section.test.mjs`. Parity, sizes and the record sections not
   done. Known: clippy error at `uo-docx-layout/src/annotations.rs:127`; the layout `adapter` test reports "840 not
-  replayed" (`p3.*` facets) — confirm whether that predates `6471786d`.
+  replayed" (`p3.*` facets) — confirm whether that predates `9df09610`.
 - Also seen at HEAD: clippy on wasm32 fails in `uo-fonts/tests/registry_nopanic.rs` (unresolved `uo_fonts::system`
   import, a native-only module used by a test); `cargo fmt --all --check` hits a Windows "file name too long" error
   (run `rustfmt` per file instead).
@@ -916,12 +916,12 @@ Milestone 1 (viewer and PDF in Rust):
    on GitHub (never run)**, then the maintainer's milestone-1 gate.
 
 Milestone 2 (editor in Rust):
-6. ~~D2b~~ done (`4c003113`). Was: finish F7; F4 remainder (watermark, cover pages, header/footer galleries, `insertDateTime`,
+6. ~~D2b~~ done (`e910ef08`). Was: finish F7; F4 remainder (watermark, cover pages, header/footer galleries, `insertDateTime`,
    `insertDocumentInfo`, `insertAlignmentTab`); **F8 clipboard** (Opus for the paste-tree boundary); **F10** the layout
    family (fields, TOC, captions, manual hyphenation, galleries — needs F8 of the layout, done).
 7. ~~Incremental relayout~~ done (wave 2).
 8. ~~Editor bindings~~ done (wave 2): the session in wasm (`UoWriteSession`, session codec G15) and the D3 C ABI + C# facade.
-9. ~~The editor switch~~ done (waves 4–6, `d4279c16` and the wave-6 commit).
+9. ~~The editor switch~~ done (waves 4–6, `53f7b169` and the wave-6 commit).
 10. Milestone-2 gate, `CHANGELOG.md` (API breaks: `uo-bindings.md` §4), docs, publish 0.10.
 
 Later: Sheet (calc engine on Opus, `sheet-core`), Slides (`slides-core`), charts, the converter — 0% today.

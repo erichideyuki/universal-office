@@ -241,7 +241,7 @@ every page of every pass was a smaller cost (about 4 % of the total).
 round, round 1 not counted; "S1" = a new element per document, "S2" = one element per engine for all documents, "S0" = cold first load).
 
 ```
-                                   before (HEAD ec66f1a1)            after (this frontier)
+                                   before (HEAD 039af0a3)            after (this frontier)
 S1 Rust loadDocx total / median    23.2-23.3 s / 172-173 ms          9.4-9.5 s / 44-47 ms
 S1 TS   loadDocx total / median     9.3 s /  70-75 ms                 8.9 s / 62-72 ms (TS code unchanged: machine noise)
 S1 Rust layout passes (74 docs)     148                                77
@@ -391,14 +391,14 @@ provider, opts)` → `doc.layout(env, opts)` with fonts pushed to an environment
 
 | Comparison | Corpus | Result |
 |---|---|---|
-| **Rust server path = frozen TS** (`renderPdf(layoutDocument(full, withEmbeddedFonts(nodeFonts)), { compress: false, navigation: pdfNavigation })`), byte for byte | the 68 committed layout fixtures (`uo-docx-layout/tests/captures/f7a..f8/docs`, open fonts), TS d0f45bc5 captured with uo-pdf's harness (`capture_painter.mjs --docs --open-fonts`) into `uo-ffi/tests/parity/server-<family>.cap` | **68/68 with the `oracle` policy and 68/68 with the shipped `server-substitute`** (43.4 MB of uncompressed PDF) |
+| **Rust server path = frozen TS** (`renderPdf(layoutDocument(full, withEmbeddedFonts(nodeFonts)), { compress: false, navigation: pdfNavigation })`), byte for byte | the 68 committed layout fixtures (`uo-docx-layout/tests/captures/f7a..f8/docs`, open fonts), TS 6c69a5a9 captured with uo-pdf's harness (`capture_painter.mjs --docs --open-fonts`) into `uo-ffi/tests/parity/server-<family>.cap` | **68/68 with the `oracle` policy and 68/68 with the shipped `server-substitute`** (43.4 MB of uncompressed PDF) |
 | same, installed fonts (local, opt-in `UO_SERVER_ORACLE_DIR`) | the Word oracle (`write/packages/docx-layout/test/oracle`), every 13th group: 19 groups, **211 documents**, Office fonts | **211/211** equal |
 | C# facade = Rust native, compressed (shipped options) | the 68 fixtures (`server-native.tsv`, blessed by the Rust test) | **68/68** |
 | C# facade = TS, uncompressed | the 68 fixtures | **68/68** |
 | C# facade = Rust native, installed fonts (opt-in) | the 211 oracle documents | **211/211** |
 | wasm = native | 3 fixture documents: page messages, navigation, link boxes, PDF compressed and not (FNV-1a pinned by `write_native.rs`, checked by `write_api.test.mjs`) | equal in **Node 24.15 and WebKit 26.5** |
 
-Fix of 2026-11-17 (orchestrator): since 8f53340f (Word rules by default) the native `server_parity` replays with
+Fix of 2026-11-17 (orchestrator): since 5e36243a (Word rules by default) the native `server_parity` replays with
 `LayoutOptions::ts_strict()`, but the facade had no way to ask for it, so the two C# parity tests failed (3/68). The job
 flag `JOB_TS_STRICT = 8` (no struct change) and the internal `LayoutOptions.TsStrict` (visible to the tests only) restore
 **43/43** in `UniversalOffice.Docx.Tests`; no product path sets it.
@@ -563,7 +563,7 @@ canonical f32 and **1 `f64.const nan:0x8deadbeef0001`** (the second marker, `UND
 modules had none of the `OptF64` marker (it stayed an `i64.const`) but held the TIFF one (`nan:0x8deadbeef0001`). wasm2js prints every NaN constant as the JS literal
 `NaN` (the raw JS of the `3` module has 1,099 `NaN` and no payload), and JavaScript cannot carry a payload, so `get()`
 saw a present NaN instead of "absent". **The hazard was in the Rust source, not in wasm2js's arithmetic or V8.** There was
-no regression: the `3` path never passed (`ba3e15b9`, the commit that added the test, already recorded it); the G4 reviewer's
+no regression: the `3` path never passed (`c58e45a0`, the commit that added the test, already recorded it); the G4 reviewer's
 "fails on the previous base too" is the same failure, and the z build passed all along.
 
 **Fix (2026-11-10).** (1) `OptF64` is an integer, **0 = absent, a value = its canonical bits + 1** (never a NaN payload; a
@@ -577,7 +577,7 @@ on the optimised module (`wasm-dis`) and exits 2 on anything but the canonical `
 `nan:0x4000000000001` and the 1 `nan:0x8deadbeef0001`; on the new `3` module the census is 1,061 canonical f64 + 15 canonical
 f32, on the new `z` module 135 + 4.
 
-Evidence after the fix (HEAD ec66f1a1 + this change, `--features write`): modules `3` 3,967,023 -> 3,962,975 B, `z`
+Evidence after the fix (HEAD 039af0a3 + this change, `--features write`): modules `3` 3,967,023 -> 3,962,975 B, `z`
 3,125,747 -> 3,123,638 B; wasm2js (default pipeline, minified) `3` 7,293,236 -> **7,290,722 B**, `z` 5,240,248 ->
 **5,235,996 B** (the old `3` JS was built with `--allow-nan-payload`). `write_wasm2js.test.mjs`: **5/5 on both** (`3`: 38.5 s;
 `z`: 45.8 s; before, `3` failed after 2.2 s with the f8__7__0 lengths above). `core/tools/size/wasm-ab.mjs --runs 9` on
@@ -725,7 +725,7 @@ Size: 401,593 B (392 KiB, 27 files; 279 KB of it the Rust std copyright page) un
 The blocker and major findings of the milestone-1 security review, the skeptic and the benchmarks that are code, test or record defects
 inside the approved design. Whatever needs a maintainer decision (an API shape, a result that differs from the frozen TS, a budget) is NOT
 implemented: it is a row G23-G30 of "For the milestone-1 gate" with its evidence. Frozen TS: `UO_TS_ROOT` = `clickcompliance-docx` at
-`d0f45bc5`; `CARGO_TARGET_DIR` = `core/target/agent-gatefix`; cargo `-j 4`, tests `--test-threads=3`.
+`6c69a5a9`; `CARGO_TARGET_DIR` = `core/target/agent-gatefix`; cargo `-j 4`, tests `--test-threads=3`.
 
 | Finding | Done | Evidence |
 |---|---|---|
@@ -735,7 +735,7 @@ implemented: it is a row G23-G30 of "For the milestone-1 gate" with its evidence
 | Security review, major: a trap leaves the viewer's single module usable | **Fixed.** `viewer.ts` keeps an `Instance` (dead flag, handles, page environments) per loaded module; every call goes through `call(inst, f)`: on `WebAssembly.RuntimeError` the instance is **dead**, `loading`/`loaded` are reset and the next `loadViewerModule` instantiates a fresh module; objects of a dead instance read as freed, their `free()` is a no-op, any other call throws "the engine instance stopped after a trap"; `ViewerModule.dead`; `rust-engine.ts` drops a dead module in `open()` and `pageFontsFor` replaces the freed page environment. Count build only: export `uo_test_trap` (`unreachable`) and the test hook `__trapForTest`. **Not detected: the wasm2js engine** (its traps are plain JS errors; G26) | `viewer_trap.test.mjs`: trap throws `RuntimeError`, `mod.dead`, frees do not throw, `open`/`newEnv`/`pdf` refuse, a second `loadViewerModule` is a different live module whose PDF is byte-equal (245,286 B), 0 handles after the frees, a second trap on the fresh module works the same way. `viewer_switch --mode faults` (Chromium): element A (12 pages) survives the trap, reloads another document (`udv-loaded`, 12 pages = TS), a new element B opens, 0 handles after removal |
 | Security review, major: a full page environment fails every later document | **Fixed (fallback, G27).** `RustSession.push()` catches `WriteError` (OverBudget, an unreadable face): the family stays on the substitute, one `console.warn`, the answer is not retried; anything else (a trap) still rises. The page environment stays full until reload | `write_hostile.test.mjs` M5: 8 MiB faces with distinct content keys fill the 128 MiB ledger, **the push of face #15 fails with `WriteError` code 5**; the environment still lays the fixture out to a PDF byte-equal to a fresh environment's; after `free()` live bytes are back at the baseline. `viewer_switch --mode faults`: `pushFamily` made to throw `WriteError(5)` 10 times; the document still loads (`udv-loaded`, no `udv-error`; 18 pages against the TS's 17, because every family is the substitute), and the next document loads |
 | G21 / security review: no fuzz target over the pipeline | **Done.** `core/fuzz` target `ffi_docx_to_pdf` (`fuzz/src/pipeline.rs`): the whole server pipeline through the C ABI `uo_docx_to_pdf` (selector: trusted, `max_pages`), a 3 s watchdog raises the cancel flag, invariants: no `INTERNAL`, `uo_last_error` equals the status, an OK output is a PDF. Seeds: the 6 smallest layout fixtures and the hostile fixtures | Stable driver, 120 s: **96,040 executions (796/s), 0 crashes**, slowest 924 ms; fuzz crate `clippy -D warnings` clean (`Cargo.lock` gained uo-ffi's dependency set, offline). CI runs every file of `fuzz_targets` (`cargo fuzz run`, 60 s, `-timeout=10`) |
-| F2-20 (S4): four captures stamped with the stale engine `b92b60fa` | **Done.** `f0`, `f1` and `f5` `layout-ci` and `f1/resolver` recaptured with the frozen `d0f45bc5` (`capture-layout.mjs --mode ci --count 7 --seed 1 --accept-stale typography/font/sfnt.ts`, `capture-f1-resolver.mjs --count 40 --seed 1`). The digests of **every** record differed from the old ones (the old p1, p2, p2first and p3 values came from the older engine; the facet set per key was kept): the record lines, the dump files (`p1.bin`, `f1.tsv`, `f5.bin`, `transcript.tsv`) and the headers were replaced | `adapter` 2 equal; `f1_parity` committed 10 equal, resolver sweep 40 documents / 80 equal; `f5_parity` 2 equal (lines 21, paint 21); `layout_parity` 5 tests (f7a 48, f7b 36, f7c 48, f7d 36 equal): **0 mismatches**. `grep -rl b92b60fa core/crates/*/tests` is empty. CI: the `layout-parity` and `painter` jobs now pin `ref: d0f45bc5` instead of `main` (S10) |
+| F2-20 (S4): four captures stamped with the stale engine `5332dbfa` | **Done.** `f0`, `f1` and `f5` `layout-ci` and `f1/resolver` recaptured with the frozen `6c69a5a9` (`capture-layout.mjs --mode ci --count 7 --seed 1 --accept-stale typography/font/sfnt.ts`, `capture-f1-resolver.mjs --count 40 --seed 1`). The digests of **every** record differed from the old ones (the old p1, p2, p2first and p3 values came from the older engine; the facet set per key was kept): the record lines, the dump files (`p1.bin`, `f1.tsv`, `f5.bin`, `transcript.tsv`) and the headers were replaced | `adapter` 2 equal; `f1_parity` committed 10 equal, resolver sweep 40 documents / 80 equal; `f5_parity` 2 equal (lines 21, paint 21); `layout_parity` 5 tests (f7a 48, f7b 36, f7c 48, f7d 36 equal): **0 mismatches**. `grep -rl 5332dbfa core/crates/*/tests` is empty. CI: the `layout-parity` and `painter` jobs now pin `ref: 6c69a5a9` instead of `main` (S10) |
 | M3 (retained memory after close) of the page environment | Measured, **approval is G29** | See below |
 | Speed sentence (S3) | **Fixed** in "Open speed" (the rows slower than TS are G30) | Text only |
 | Record and code minors (S5 and the skeptic's list) | Applied here: "16/16" (now 17/17), the `z` modules sentence, the licence size, the `pageHeads` sentence, the sizes and the G7 row, `NO_PAGE` frozen, the `build-wasm2js` usage string, the stage `rust.layout+decode` renamed `rust.layout`. The other minors are the orchestrator's | |
@@ -943,7 +943,7 @@ sentence of "Open speed" is only backed as "as fast on the corpus sum" (skeptic 
 - Within owned crates, shared test infrastructure: `uo-wasm/tests/browser/run.mjs` forwards `UO_WRITE_M4`,
   `UO_WRITE_SOAK`; `uo-wasm/tests/browser/shims/assert.mjs` accepts a validation function in `throws` (Node semantics);
   `uo-wasm/src/render.rs` helpers made `pub(crate)` (`buf`, `Out`, `take_bytes`, view accessors).
-- Read only: the frozen TS checkout `D:\Projects\OfficeNext\.claude\worktrees\clickcompliance-docx` (d0f45bc5, built
+- Read only: the frozen TS checkout `D:\Projects\OfficeNext\.claude\worktrees\clickcompliance-docx` (6c69a5a9, built
   `dist`) for the captures; the main checkout's `dist` is older (no `pdf-navigation.js`).
 
 ## Not done (handed on)
@@ -972,7 +972,7 @@ cargo test -p uo-ffi --release --all-features --test cancel_layout -- --nocaptur
 UO_WASM_PATH=<.wasm> UO_PLAYWRIGHT=<playwright> node crates/uo-wasm/tests/browser/run.mjs --browser webkit crates/uo-wasm/tests/write_api.test.mjs
 dotnet test dotnet/UniversalOffice.Docx.Tests -m:2 [--artifacts-path <dir>]       # UO_DOTNET_M4, UO_DOTNET_CONVERSIONS, UO_DOTNET_THREADS, UO_DOTNET_SOAK
 dotnet run --project dotnet/UniversalOffice.Docx.Smoke -- <in.docx> <out.pdf> [--font-dir <d>]... [--no-system-fonts]
-UO_TS_ROOT=<built d0f45bc5> node crates/uo-pdf/tests/parity_support/capture_painter.mjs --docs <dir> [--open-fonts] --dump <tmp> --out <cap>
+UO_TS_ROOT=<built 6c69a5a9> node crates/uo-pdf/tests/parity_support/capture_painter.mjs --docs <dir> [--open-fonts] --dump <tmp> --out <cap>
 ```
 
 ## Process metrics
@@ -983,7 +983,7 @@ SW (the viewer TS/Rust switch, 2026-11-10): planner Opus, implementer Sonnet 5.5
 
 G4 (cancellation inside the layout): planner Opus, implementer Sonnet 5.5 (the maintainer's request; SKILL.md assigns the layout crate to Opus), see uo-docx-layout.md "Stage 3 — G4".
 
-G8 (the Write section of the page message): Opus WIP 6471786d + Sonnet 5.5 finish (the maintainer's request; SKILL.md assigns the layout crate to Opus), see uo-docx-layout.md "Stage 3 — G8".
+G8 (the Write section of the page message): Opus WIP 9df09610 + Sonnet 5.5 finish (the maintainer's request; SKILL.md assigns the layout crate to Opus), see uo-docx-layout.md "Stage 3 — G8".
 
 GATEFIX (milestone-1 gate fixes, 2026-11-10): planner (measured the code), implementer Sonnet 5.5; wall time and tool-call counts were not recorded per step (estimates: about 3 h wall, much of it release builds and the 600 MiB bomb runs on a shared machine; about 150 tool calls). Parity rounds: 0 (every parity comparison equal on the first run). Rework: the leak window of `cancel_layout` (-24 B from the raiser thread, found by the first global M1 run), the first M5 baseline taken before the module warmed up, the first PDF-cancel fixture too light (the 100-run page takes 0.46 s: the 600-run one is the 60 s case), the first M3 version used the untrusted converter (changed bytes by 28), and two edit scripts that wrote CRLF into LF files or were eaten by the shell.
 
@@ -1003,7 +1003,7 @@ script that missed a CRLF file (`uo-wasm/src/lib.rs`).
 
 ## Milestone-1 skeptic review (2026-11)
 
-Opus implementation skeptic, 2026-11-10, over HEAD `ec66f1a1` plus the uncommitted stage-1 work of the SPEED, Shipping/CI/
+Opus implementation skeptic, 2026-11-10, over HEAD `039af0a3` plus the uncommitted stage-1 work of the SPEED, Shipping/CI/
 WebKit and G22 (wasm2js) frontiers. The claim attacked: "milestone 1 is ready for the maintainer's gate". Read-only on source.
 
 **Verdict: not ready yet.** The code of the read path is in good shape. Parity is exact wherever it was measured, every
@@ -1023,7 +1023,7 @@ state.
   "wasm"))]`).
 - `cargo test -p uo-render --lib` (the new `OptF64` test) and `cargo test -p uo-image --release`: green.
 - Read through: the OptF64 and TIFF changes, the `rust-engine.ts` and `viewer.ts` diffs, the switch commit's TS diff
-  (`1b585623`), the `rust-core.yml` diff, `build-pkg.mjs`, `deny.toml` and the `Cargo.lock` registry set.
+  (`fc9a206b`), the `rust-core.yml` diff, `build-pkg.mjs`, `deny.toml` and the `Cargo.lock` registry set.
 
 ### Findings
 
@@ -1032,13 +1032,13 @@ state.
 | S1 | blocker (process) | The branch has never been pushed, so **no CI job has ever run**. That includes the new `painter` and `viewer` jobs, `cargo deny check bans licenses`, the `dotnet` matrix (the facade has only been tested on Windows), LeakSanitizer (G19) and the Linux WebKit painter. Every "CI covers it" in this record is still unproven. | Push (or bundle and push), get one green run, and record it before the gate. |
 | S2 | blocker (process) | **The milestone security review has not been done.** SKILL "Hybrid mode" step 3 requires it once per milestone, and HANDOFF queue item 5 lists it. The records carry items deferred to it: uo-drawingml blur, fill and morph time bounds; uo-docx limits F21/I2; layout F2-21; G5 caps that were never measured on the corpus. | Run the review (Opus). It decides G5 and G21. |
 | S3 | blocker (measurement) | **Speed benchmarks main × rust-core are missing.** The `uo-docx-layout.md` "Final review and benchmarks" section says "Pending" (oracle corpus, the 500-page document, Node and WebKit), and there are no server-PDF timings of the Rust facade against the frozen C#. The SPEED section also claims that "natively and in Node the same Rust layout is as fast or faster than TS", but no record contains a TS-vs-Rust layout timing that supports it. What *is* measured is worse than TS: the wasm layout in Chromium takes 9.0–9.1 s against 7.1–7.2 s (+27%), the S2 total is 9.4 s against 7.6 s, and the S0 cold open is about 2× (median 131–146 ms against 70–80 ms). | Finish the `tools/bench/speed` work now in flight. Either back the "as fast natively" sentence with numbers or delete it. Present every row slower than TS to the maintainer. |
-| S4 | blocker (process) | **F2-20 is still open.** Four committed captures are stamped with the stale TS engine `b92b60fa`: `uo-docx-layout/tests/captures/f0/layout-ci.capture`, `f1/layout-ci.capture`, `f1/resolver.capture` and `f5/layout-ci.capture`. | Recapture them with the frozen `d0f45bc5` build (HANDOFF queue 5). |
+| S4 | blocker (process) | **F2-20 is still open.** Four committed captures are stamped with the stale TS engine `5332dbfa`: `uo-docx-layout/tests/captures/f0/layout-ci.capture`, `f1/layout-ci.capture`, `f1/resolver.capture` and `f5/layout-ci.capture`. | Recapture them with the frozen `6c69a5a9` build (HANDOFF queue 5). |
 | S5 | blocker (process) | The stage-1 work (G22, SPEED, shipping/licences) is uncommitted, and none of the 15 minor items its reviewers raised has been applied. Examples: line 290 still says "16/16, one new test", line 702 still says "457 KB", line 706 still reports a pageHeads failure that no longer reproduces, line 550 still says "z modules had 0 such constants", `NO_PAGE` is not frozen, and the build-wasm2js usage string still omits the new flag. | The orchestrator applies the record fixes, verifies and commits. |
 | S6 | major (memory, unrecorded) | **SPEED-1 raised the retained memory after close, and M3 does not record it.** The SW memory mode showed 4,850,392 B live and a 17,039,360 B buffer after every close. The section-8 viewer run (tree with SPEED-1) shows 16,577,181 B live and a 24,969,216 B buffer. The SPEED record says "1 distinct value" but gives no number. That is over the 10% M3 rule unless approved (it may be partly a different document set, which nobody reconciled). | Re-run `--mode memory` on the same 10 documents and record before/after. The maintainer approves the new page-lifetime baseline (Liberation assets, pushed families, patterns). |
 | S7 | major (robustness) | **A page-lifetime environment that fills up stays full.** SPEED-1 notes that the 128 MiB FaceLedger is shared, but not the consequence. `RustSession.push()` calls `pushFamily` without a `catch`, in `pushNow` and `fetchLater` and in the re-push loop of `relayout`. An `OverBudget` (`WriteError` 5) therefore escapes `relayout`, and the document fails to load (`udv-error`). Nothing is ever evicted from the page env, so every later document on the page that needs a new family fails the same way, until the page reloads. With Local Font Access, a few CJK families are enough. There is no M5 test that fills the page env past its cap. | Catch the error per family (fall back to the substitute, as TS does when a face is missing), or rebuild the page env when it is full. Add an M5 test. |
 | S8 | major (maintainer decision) | **The viewer's wasm memory never shrinks for the life of the page.** There is one memoized module per page (SW-10), and the page env is never freed (SPEED-1). After one 500-page document the buffer stays near 192 MiB until reload, where TS memory is collected. The viewer also always uses the desktop font profile (SW-11). The baseline includes iOS 15, whose tabs die far below desktop limits. No record states this as a consequence. | Decide: drop and re-instantiate the module when no viewer holds a document, or the phone profile on touch devices, or accept and document it. |
 | S9 | minor (reuse) | **Word-only rules are hard-wired into the shared `uo_pdf::render_pdf`.** Space glyphs are always inserted (`word_spaces`, called with `Some(&mut spaces)` for every top-level item, `render.rs:115-120`), the font size is quantized to 1/600" (0.12 pt, `render.rs:825`), and the text-effect layer is fixed at 200 dpi (`FX_PPT`). These are measured Word behaviours. A Slides or Sheet producer of uo-render pages gets them with no option. Twips as the display-list unit and the `page_fill` effects are Word-flavoured too, but they are documented and generic enough. | Add a `PdfProfile` (or per-page flags) in `PdfOptions` before Slides or Sheet become producers. Record it as a reuse constraint in `uo-pdf.md`. Not for the M1 gate. |
-| S10 | minor (CI) | The `layout-parity` and `painter` jobs check out `ref: main` as the frozen reference. Locally `main` is the stale `b92b60fa`. On GitHub `origin/main` is `d0f45bc5`. If the security fixes listed for the published product (S1, S6 of D3) land on `main`, the parity reference moves silently. | Pin `ref: d0f45bc54c05fb026475d7b229efa498af8423c6` in both jobs. |
+| S10 | minor (CI) | The `layout-parity` and `painter` jobs check out `ref: main` as the frozen reference. Locally `main` is the stale `5332dbfa`. On GitHub `origin/main` is `6c69a5a9`. If the security fixes listed for the published product (S1, S6 of D3) land on `main`, the parity reference moves silently. | Pin `ref: 6c69a5a9d7521398ffeadc9d40eba6377180391d` in both jobs. |
 | S11 | minor (shipping) | `shipEngineWasm` ships whatever module sits at `core/target/wasm32-unknown-unknown/wasm/uo_wasm.wasm`. Locally that is often a `count,write,render-fixture` build, which has the counting allocator and test exports. Only the notices are verified, not the module. | Fail the build when the module exports fixture or self-test symbols or reports counting, or have build-pkg build the module itself. |
 | S12 | minor (coverage) | `uo_write_env_push_asset` (the success path with an advance table) and `uo_write_env_clear_fonts` are not in the native M1 test `write_native.rs`. They are covered only at crate level (uo-fonts `registry_memory`) and on the error path in `write_api`. `uo_layout_page_heads` has the null-handle case only, and its empty case is not declared. | Add both exports to `write_native` M1, or state that the crate-level M1 covers them. |
 | S13 | minor (record) | Stale numbers. Section 6 "Sizes" (5,915,444 B, 1.45 MB gzip) and the G7 row ("5.9 MB") predate the size work. The module is now 3,962,975 B raw and about 1.405 MB gzip (`size-optimization.md`). | Update both lines. |
@@ -1089,7 +1089,7 @@ same `compare` (page count and sizes, headings, comments, link boxes, text layer
 `NOW` (as `page.clock.setFixedTime` does in Chromium), releases each comparison canvas after reading it, and resumes
 after a tab crash (the document that was running is recorded with its last step). Only git-tracked (open) fonts are
 served. BrowserStack cannot reach localhost: the port was exposed for the run with a temporary anonymous dev tunnel,
-deleted after. Count build (`count,write,render-fixture`, 4,266 KB), the HEAD `e2b52827` tree.
+deleted after. Count build (`count,write,render-fixture`, 4,266 KB), the HEAD `f7535fc0` tree.
 
 | Browser (device) | wasm SIMD | OffscreenCanvas | Documents / pages | Differences | Soak (30 cycles) | CSP `'self'` | `+'wasm-unsafe-eval'` | `+'unsafe-eval'` |
 |---|---|---|---|---|---|---|---|---|
@@ -1131,11 +1131,11 @@ measured first, cold, so the medians favour Rust and are not a speed comparison)
 | Criterion | Status |
 |---|---|
 | Parity 100% on the captured corpora (layout, PDF, painter, switch) | met where measured; scope limits above |
-| Parity reference fresh (F2-20) | met (recaptured against `d0f45bc5`, commit `e2b52827`) |
+| Parity reference fresh (F2-20) | met (recaptured against `6c69a5a9`, commit `f7535fc0`) |
 | Memory gate M1–M5, every crate on the path | met, except the page-env M5 and M3 baseline (S6, S7) |
 | M4, every boundary handle (wasm, C ABI, .NET) | met |
 | M6: Miri on all unsafe | met locally; LSan CI never run |
-| Lint: clippy native + wasm32, bans | met (`check-changed.mjs --all` green at `e2b52827`) |
+| Lint: clippy native + wasm32, bans | met (`check-changed.mjs --all` green at `f7535fc0`) |
 | CI green on GitHub | **never run** (S1) |
 | Security review of the milestone | done (`core/docs/security.md`); its blocker and two majors fixed, the rest in G23–G31 |
 | Benchmarks main × rust-core (speed) accepted | measured (`uo-docx-layout.md`); acceptance is the maintainer's (G30: Chromium total and the 500-page wasm layout slower than TS) |
@@ -1144,7 +1144,7 @@ measured first, cold, so the medians favour Rust and are not a speed comparison)
 | TS default path untouched | met |
 | Reuse: no Word-only rules in shared crates | minor finding S9 (uo-pdf) |
 | Records honest and complete (numbers, decisions, process metrics) | partly: S5, S6, S13, the unsupported speed sentence (S3); the ship frontier has no wall time; SW wall time is an estimate |
-| Stage-1 work committed | yes (`e2b52827`) |
+| Stage-1 work committed | yes (`f7535fc0`) |
 
 Process metrics (this review): one Opus agent, about 1 h 10 min wall time (estimated), about 45 tool calls. Builds: clippy of
 6 crates native + wasm32 (about 30 s each, warm) and two small test runs. Rework: none.
@@ -1408,7 +1408,7 @@ dir (`core/target/m2-wsession`).
 ### Wave-2 follow-ups
 
 The wave-2 reviewer accepted the session in wasm with eight minor findings and asked for CI lines. Measured at HEAD
-27f395db plus this frontier, one target dir (`core/target/m2-wsfollow`), `-j 4`, tests at most 3 threads.
+f78c549f plus this frontier, one target dir (`core/target/m2-wsfollow`), `-j 4`, tests at most 3 threads.
 
 1. **Bind exhaustiveness (uo-schema `rust_bind.rs`).** The `default` struct modifier is gone (a parse error that names
    the replacement); a struct bind now lists its Rust-only fields with `skip=a,b` (raw identifiers as `r#type`; repeatable).
@@ -1636,7 +1636,7 @@ uo-docx.md "Stays in the TS shell" lists. The default (`engine` absent or any va
 unchanged: no wasm request, no engine code in the entry's static closure (phase 0). Plan by the planner of the wave
 (Opus); implementation and verification in this section.
 
-### Inventory of `universal-write.ts` (measured at 27f395db, unchanged since)
+### Inventory of `universal-write.ts` (measured at f78c549f, unchanged since)
 
 23,473 lines; class `UniversalWriteElement` at 1231–23295: **511 public methods** (+ 11 getters/setters, 3 statics),
 ≈ 600 private ones. References: `this.model` 596, `this.selection` 298, `this.fullDoc` 153, `this.eng` 110,
@@ -2476,7 +2476,7 @@ Frontier O of wave 5 (2026-11-11, implementer Opus, plan by the wave's planner):
 objects, the page (setup, columns, breaks, line numbers, hyphenation, page color/fill, watermark, cover page, page borders),
 the Read view and the context menu of `<universal-write engine="rust">` routed to the session (uo-docx's F7 drawing and
 picture commands, F4 sections, the page and text-layout commands, all ported in milestone 2 waves 1–2). The TS editor at
-`d0f45bc5` is the behaviour reference; every difference below is declared.
+`6c69a5a9` is the behaviour reference; every difference below is declared.
 
 #### Routes (`engine-routes-objects.ts`, handlers in `rust-engine-objects.ts`)
 
@@ -3139,7 +3139,7 @@ copy-adapted (declared P-3) from `editor_switch_lib.mjs`.
 **Declarations.** P-1 the default source of both modules is `core/target/pkg-wasm/` (not the cargo output). P-2 the `uo-write.wasm` guard
 (no `uo_session_open`) assumes decision 1(a); drop it if the maintainer ships the session build for both. P-3 `pkg_smoke.mjs` copies the
 server and browser launch of `editor_switch_lib.mjs` instead of importing it (the lib is not P's). P-4 `UO_TOOLS_ROOT` is a dev
-override, documented only in the build-pkg header. P-5 the README counts are those of HEAD d4279c16; fronts C and L may route more.
+override, documented only in the build-pkg header. P-5 the README counts are those of HEAD 53f7b169; fronts C and L may route more.
 P-6 `pkg_smoke.mjs` types through `insertText` when the element exposes it, else a real click and the key `x`; either path ends in
 `isDirty() === true`.
 
@@ -3148,7 +3148,7 @@ P-6 `pkg_smoke.mjs` types through `insertText` when the element exposes it, else
 `core/crates/uo-wasm/tests/browser/pkg_smoke.mjs` (new), this record. No .rs/.ts edited; `core/deny.toml` unchanged.
 
 **Fix round 1 (reviewer).** README/CHANGELOG: text boxes are claimed only for the page's top-level boxes (S ED-102: boxes in cells,
-inside boxes and in groups are not entered at HEAD d4279c16; the claim comes back at the merge only if front C's work lands with the harness
+inside boxes and in groups are not entered at HEAD 53f7b169; the claim comes back at the merge only if front C's work lands with the harness
 proof, a C-dependent line of Wanted (3)); the disabled lists are rebuilt from `routes-probe.mjs` (re-run: 511 = 381 + 26 + 65 + 41) and now name
 the Font dialog, the ruler indent drags, gridlines, list styles, Change List Level, Select Similar Formatting, the gallery previews, and say that
 the public `findNext`/`replaceAll`/`countMatches`/`getLinks` do nothing (the Find pane's `findNextMatch`/`replaceAllMatches` work); the
@@ -3162,7 +3162,7 @@ not re-run (no wasm rebuild; docs/CI/test-wait edits only).
 **Fix round 2 (reviewer).** The README and CHANGELOG disabled lists were checked only against the PUBLIC METHOD tables; the bar grays out by
 `ROUTED_COMMAND_IDS` (`chrome.ts`, engine="rust" loop). New probe `core/target/m2-pkg/probe/cmds-probe.mjs` (esbuild bundle of
 `registerWriteCommands` + `engine-routes.ts`, a Proxy registry and universal stubs for ed/app/ctl, no DOM) registers the bar commands
-and diffs them against the table. Measured at HEAD d4279c16 plus the uncommitted fronts: **462 commands declared by
+and diffs them against the table. Measured at HEAD 53f7b169 plus the uncommitted fronts: **462 commands declared by
 `registerWriteCommands`, 381 routed, 81 NOT routed** (`ROUTED_COMMAND_IDS` has 434 ids; the other 53 are registered by the panes: style,
 navigation, table menus, underline styles). The 81: `fontsInFile`, `export:odt/html/md/xps`, `print`, `compare`, `painter`,
 `view:web/outline/draft/ruler/gridlines/bookmarks`, `color`, `dlg:font`, `borders`, `dlg:paragraph`, `dlg:tabs`, `enableEditing`,
@@ -3200,11 +3200,11 @@ Windows temp path lost its backslashes (the check pipes the script on stdin as b
 ### Wave 6 — L: typing latency of the Rust editor
 
 Goal: bring a typed key of `<universal-write engine="rust">` under the TS fast path WITHOUT changing a result (layout
-bit-equal to a full layout, the same pixels, the same saved file). Measured first (the planner's profile, at d4279c16),
+bit-equal to a full layout, the same pixels, the same saved file). Measured first (the planner's profile, at 53f7b169),
 then steps 0–8 and, in the review's fix round, step 10 (D-L4, the band repaint) and ED-315 removed. Every change is exact
 by construction or checked against the unchanged path after every step (below).
 
-**What a key cost and why (baseline, d4279c16, real clock).** Of 54 ms per typed key on 50 pages, 13–14 ms were the O(i)
+**What a key cost and why (baseline, 53f7b169, real clock).** Of 54 ms per typed key on 50 pages, 13–14 ms were the O(i)
 `Story::block_at` (`blocks().nth(i)`) called once per LINE by the whole-layout walks (Write section, annotations, run
 boxes, navigation, `EditLines::new`) — quadratic, 93% of the 3.1 s key on 500 pages —; the rest was the per-key
 navigation/run boxes/annotations/`SectionModel` of the whole layout, the `Layout` clone (ED-2), `EditLines` rebuilt for
@@ -3326,7 +3326,7 @@ wave 5 (ED-315's `shell.clear()` on every `formatting` ChangeSet; Enter sets `tx
 Same machine, real clock, TS and Rust in the same invocation (`editor_switch --mode latency`, count build; the machine was
 shared with two other agents, so compare within a column). Median / p95 ms.
 
-| | baseline (d4279c16) TS | baseline Rust | after steps 1–6 Rust | round 1 TS | round 1 Rust | fix round TS (3 rounds) | fix round Rust (3 rounds) |
+| | baseline (53f7b169) TS | baseline Rust | after steps 1–6 Rust | round 1 TS | round 1 Rust | fix round TS (3 rounds) | fix round Rust (3 rounds) |
 |---|---|---|---|---|---|---|---|
 | pages50 type | 7.4 / 11.6 | 54.3 / 65.7 | 27.3 / 35.4 | 6.6 / 9.2 | 10.1 / 18.2 | 7.2 · 6.4 · 6.2 / 9.9–11.3 | 6.9 · 6.7 · 6.5 / 8.5–8.9 |
 | pages50 Enter | 196.5 / 217.8 | 452.6 / 476.2 | 217.3 / 232.6 | 129.0 / 183.6 | 66.1 / 91.2 | 192.6–196.9 / 216–225 | 98.7–101.6 / 117–125 |
@@ -3467,7 +3467,7 @@ decision stays open).
 
 ### Wave 6 — C: clicks, keys and caret (the remaining parity causes of the editor switch)
 
-Frontier C of wave 6 (plan of the wave's planner, measured at `d4279c16`; builds of `$T/m2-wsession/wave6-c`, which also
+Frontier C of wave 6 (plan of the wave's planner, measured at `53f7b169`; builds of `$T/m2-wsession/wave6-c`, which also
 hold frontier L's in-progress code). Every cause below was measured first; each closed one is a port of the TS rule, and
 its DECLARED entries are removed (not widened). ED numbers of this frontier: ED-600.. (decision D-C1).
 
@@ -3602,13 +3602,13 @@ the cause. Two harness runs were lost to frontier L's in-progress `js/session.mj
 
 Frontier A2 of wave 7 (the maintainer: "do everything that is missing"): the A2 families of the README's "What stays
 disabled" list (lists, paste, tables, objects and the page), routed to the wasm session, 1:1 with the frozen TS
-(`clickcompliance-docx` d0f45bc5). Plan: `core/target/m2-latency/a2-plan` (outside git). Front name `completion`. Two
+(`clickcompliance-docx` 6c69a5a9). Plan: `core/target/m2-latency/a2-plan` (outside git). Front name `completion`. Two
 implementer sessions: the first routed the families and wrote a first record (blockers: the previews, the text box gallery
 save, the OLE edit, the cross-session Paste Link, ED-202/204/208/213/215, the picture bullet); the second ("tente
 novamente") closed every one of them. This section replaces the first record.
 
 **Routing result** (`node core/target/m2-latency/a2-plan/routes-probe.mjs`, all routing tables of the tree): public methods
-511 — routed 494, shell 26, **disabled mutators 0, disabled queries 0** (8bf0d483: 65 + 41). Of the plan's 51 A2 names: 49
+511 — routed 494, shell 26, **disabled mutators 0, disabled queries 0** (1eb6f637: 65 + 41). Of the plan's 51 A2 names: 49
 routed by A2, `ensureBuiltinStyle` and `paintTocTemplate` by A1. A2 also routed the two queries no frontier had
 (`headerFooterTemplateXml`, `sectPrAt`) and front S's `paintHeaderFooterTemplate` (decision 5, ED-106 closed).
 
@@ -3844,7 +3844,7 @@ wave (B: `tableMouseMove`'s TS gate in rust-completion-tables.ts); A2 kept their
 ### Wave 7 — A1: File, View, Font and Paragraph
 
 Frontier A1 of wave 7 (the maintainer: "do everything that is missing"): the File, View, Font and Paragraph families of the
-README's "What stays disabled" list, routed to the wasm session, 1:1 with the frozen TS (`clickcompliance-docx` d0f45bc5).
+README's "What stays disabled" list, routed to the wasm session, 1:1 with the frozen TS (`clickcompliance-docx` 6c69a5a9).
 Plan and probes: `core/target/m2-wsession/plan-a1` (outside git). Front name `format`. The first implementer was cut off by a
 usage limit; the second one kept its tree, fixed what the verification found (below) and verified everything.
 
@@ -4119,7 +4119,7 @@ the interval together). `editor_switch --mode all/parity` and `viewer_switch` we
 - ~~`engine-switch.test.ts` 141–144 name A2's `setTableTool`/`startEditWrapPoints` as disabled examples~~: replaced by A2's
   fix round 1 (two synthetic unclassified mutators probe the fail-closed path).
 - ~~`check-changed` stops on the Rust 1.100 lints~~ (fix rounds 1–2 above): fixed in code at the merge (F3), no allowance.
-- rustfmt: `ops/text.rs` and `io.rs` were already unformatted at HEAD 8bf0d483 (`insert_typed`, the page-colour condition);
+- rustfmt: `ops/text.rs` and `io.rs` were already unformatted at HEAD 1eb6f637 (`insert_typed`, the page-colour condition);
   A1 did not reformat lines it did not write.
 
 **Merge fixer F2 (print/picture/TOC divergences found by A1, and the A1 harness gaps)** — scratch in
@@ -4239,7 +4239,7 @@ scratch: `core/target/m2-w7b` (outside git: `tools/` with the Word export script
 viewer module over any bytes, `lines.py`/`colors.py`/`order.py` over PDFs, `routes-probe.mjs`; `harn.sh` = the module builds
 plus every front harness; `lp.sh` = the seven layout parity groups; `verify.sh` = the merge script with this wave's lines).
 Two implementers (the first was cut off by a usage limit; the second resumed from its tree and verified it). Frozen TS:
-`clickcompliance-docx` d0f45bc5.
+`clickcompliance-docx` 6c69a5a9.
 
 #### Measurements (Word)
 
@@ -6621,7 +6621,7 @@ There were five causes.
      35,474 px. That is this case. The TS element that rendered first differs from a second TS element by the same count, and
      Rust equals that second element.
 4. **Measurements were kept after a face took effect late.** This was a product race and it is fixed.
-   - The Rust engine keeps its text measurements; the TS engine measures again at every paint. Since 35d179bd the Rust engine
+   - The Rust engine keeps its text measurements; the TS engine measures again at every paint. Since 064b9a97 the Rust engine
      measures again for 1 s after a font change.
    - On iOS 26 a face could take effect later than that, with no event. The ink box of a WordArt kept the fallback face's
      metrics: b1a/0032 slide 0 (`textFadeUp`) differed by 39 px in every run from 4 to 8.
@@ -6829,7 +6829,7 @@ grows memory. The M4 run showed no trap there, but nothing prevents one. The sam
 ### M4 Safari criterion: accepted with pending items (maintainer, 2026-11-18)
 
 The maintainer accepted the Safari criterion of the M4 gate **for this version** with the final consolidated run's leftovers
-(HANDOFF "M4 gate" — final run, BrowserStack build `slides-m4-final`, commit `9ed4275f`), and asked that the following stay
+(HANDOFF "M4 gate" — final run, BrowserStack build `slides-m4-final`, commit `d032b342`), and asked that the following stay
 recorded as **pending, to continue later** (not closed, not declared differences):
 
 1. **Unclassified TS × Rust leftovers on real Safari.** 1–56 px on a slide or a main canvas per device (Safari 26.4 b1a/0032
@@ -8090,7 +8090,7 @@ viewer_switch --mode guard: 25 documents (11 .doc, the plugin document), 126 pag
 
 | Module (`--profile wasm`, gzip = Node zlib level 9) | Raw | Gzip |
 |---|---|---|
-| `uo-write.wasm` (`write`) before (HEAD `e029cf73`) | 4,440,994 | 1,589,138 |
+| `uo-write.wasm` (`write`) before (HEAD `79654164`) | 4,440,994 | 1,589,138 |
 | `uo-write.wasm` after | 4,455,549 (+14,555, +0.33 %) | 1,593,461 (+4,323, +0.27 %) |
 | `uo-doc.wasm` (`write-doc`, new) | 604,225 | 239,208 |
 
@@ -8435,7 +8435,7 @@ required; the editor's adapter answers `[]`/`null` (the element answers those qu
 
 Sizes (esbuild with build-pkg's settings: splitting, minify; bytes of JS):
 
-| Package | Before (HEAD `b0d71843`) | After |
+| Package | Before (HEAD `89d147bd`) | After |
 |---|---|---|
 | `write` total JS | 6,044,056 (54 chunks) | **2,951,406** (37 chunks; 965,489 gzip -9) |
 | `write/index.js` | 659,951 | **74,475** |
@@ -8443,7 +8443,7 @@ Sizes (esbuild with build-pkg's settings: splitting, minify; bytes of JS):
 | `document-viewer` total JS | 3,287,448 (19 chunks) | **1,215,014** (10 chunks; 469,688 gzip -9) |
 | `document-viewer/index.js` | 870,399 | **70,332** |
 
-No Rust source changed (the wasm builds are those of `b0d71843`'s sources: `session` 10,764,283 B, `write` 4,455,549 B,
+No Rust source changed (the wasm builds are those of `89d147bd`'s sources: `session` 10,764,283 B, `write` 4,455,549 B,
 `write-doc` 604,225 B).
 
 ### Tests
@@ -9018,7 +9018,7 @@ variants: `mixed_600` (every third run also a 40 pt-blur shadow, every fifth a 1
 shadow), `glow79pt_600` (one colour: the runs merge into 16 line runs) and `glow18pt_600`.
 
 **What the gate's numbers were.** The 1.5 s / 2.6 s (96 / 192 dpi) of "Effect resolution as the Word" were measured before
-"Text effects scale with the font size" (same day), which made a 12 pt run's glow 3.5 times smaller. At HEAD `8da99eee` the
+"Text effects scale with the font size" (same day), which made a 12 pt run's glow 3.5 times smaller. At HEAD `2961b4d3` the
 page took about 110 ms at 96 dpi, 220 ms at 192 dpi and 111 ms for the PDF in Chromium — already under the Word's 0.33 s
 screen and 1.2 s PDF.
 

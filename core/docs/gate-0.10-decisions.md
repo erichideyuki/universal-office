@@ -1,6 +1,6 @@
 # Portão da 0.10 (Rust como único motor) — folha de decisões
 
-Estado em 2026-12-01, branch `rust-core` (HEAD `bb665f16`, todo o plano só-Rust commitado). Fontes: `core/docs/HANDOFF.md`,
+Estado em 2026-12-01, branch `rust-core` (HEAD `5491dadc`, todo o plano só-Rust commitado). Fontes: `core/docs/HANDOFF.md`,
 `core/docs/rust-only-plan.md`, os registros em `core/docs/modules/` e `docs/security.md`.
 
 **Como ler:** cada decisão diz o que muda para quem USA o produto (ou para a manutenção), o que cada opção causa e o que eu
@@ -9,7 +9,7 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
 
 ## Respostas do mantenedor (2026-12-01)
 
-- **X1:** trazer a 0.9.4 agora (juntar a main e refazer no Rust o que faltar). — **feito em 01/12** (merge `b8224845`):
+- **X1:** trazer a 0.9.4 agora (juntar a main e refazer no Rust o que faltar). — **feito em 01/12** (merge `c05055a6`):
   filtro de esquemas de link do Write (`link-schemes`, `checkLinkAddress`, links colados), revisão ortográfica com CSP
   estrita, Slides sem slides e formas ocultas e com links por trecho, `ribbon.trailing`, Ajuda › Sobre, versões 0.9.4 — tudo
   no caminho Rust; os harnesses dos três produtos e o site passam na árvore juntada (`rust-only-plan.md` "0.9.4 brought into 0.10").
@@ -162,11 +162,11 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
 
 ## Ações só suas
 
-- [ ] **Push do `rust-core`**: o `origin/rust-core` está em `a0dcced7` (24/11); o local está em `b8224845` (01/12), com todo o plano só-Rust, as respostas de 01/12 e a 0.9.4 commitados.
-- [ ] **1ª execução verde do `rust-core.yml`**: nunca rodou (o arquivo era recusado pelo GitHub; corrigido em `0f71b929`). Vem com o seu push. As 5 plataformas da biblioteca nativa além de win-x64 também compilam pela 1ª vez no CI.
+- [ ] **Push do `rust-core`**: o `origin/rust-core` está em `6e00010a` (24/11); o local está em `c05055a6` (01/12), com todo o plano só-Rust, as respostas de 01/12 e a 0.9.4 commitados.
+- [ ] **1ª execução verde do `rust-core.yml`**: nunca rodou (o arquivo era recusado pelo GitHub; corrigido em `e62b5de4`). Vem com o seu push. As 5 plataformas da biblioteca nativa além de win-x64 também compilam pela 1ª vez no CI.
 - [x] **Teste em Safari real** (01/12, BrowserStack + devtunnel; os três achados — aviso falso de hifenização, `favicon.ico` e
   `apple-touch-icon` ausentes, 404 de `liberationsans-*-advances.json` — corrigidos em 01/12): Safari 27 e 16.5 no macOS, iPhone e iPad com iOS 27 — Write, Sheet, Slides, diff e os dois visualizadores abrem, desenham, editam e exportam, sem erro; CSP estrita com `wasm-unsafe-eval` ok no Safari 16.5. Não coberto: digitação real no iOS, Safari/iOS 15. Evidências em `core/target/tmp/safari/`.
-- [ ] **Merge da 0.10 na `main`** (a 0.9.4 do `origin/main` já está no `rust-core` desde `b8224845`: o merge na `main` é direto).
+- [ ] **Merge da 0.10 na `main`** (a 0.9.4 do `origin/main` já está no `rust-core` desde `c05055a6`: o merge na `main` é direto).
 - [ ] **Publicar** na ordem font-files → npm → NuGet pelo `publish-packages.yml`, primeiro com `dry_run`.
 - [ ] **Trusted Publishing no nuget.org** para os ids que a 0.10 publicar.
 - [ ] **`smoke:packaged` do app desktop** à mão (abre janelas de verdade; o smoke com janelas ocultas passou 45/45).
@@ -184,7 +184,7 @@ TS não existe mais, essas novidades precisam ser refeitas no caminho Rust; algu
 **Opções:** a) trazer agora: juntar a `main` no `rust-core` e refazer no Rust o que faltar, antes de lançar a 0.10;
 b) lançar a 0.10 sem elas e listar no CHANGELOG o que a 0.9.4 tinha e a 0.10 ainda não.
 **Recomendo:** (a). Quem atualizar da 0.9.4 para a 0.10 perderia recursos se for (b). É trabalho meu, não seu.
-**Resposta:** (a), 01/12 — feito (`b8224845`).
+**Resposta:** (a), 01/12 — feito (`c05055a6`).
 
 ### N1 — Como os pacotes NuGet ficam organizados
 **O que é:** no .NET o motor é uma biblioteca nativa (o Rust compilado, um arquivo por sistema operacional). Hoje ela vai

@@ -10,7 +10,7 @@
 //! two folders, and the `server-substitute` policy that ships — over these documents the two answer
 //! the same faces, so the shipped policy is compared too.
 //!
-//!   UO_TS_ROOT=<built d0f45bc5> node crates/uo-pdf/tests/parity_support/capture_painter.mjs \
+//!   UO_TS_ROOT=<built 6c69a5a9> node crates/uo-pdf/tests/parity_support/capture_painter.mjs \
 //!     --docs crates/uo-docx-layout/tests/captures/<family>/docs --open-fonts --dump <tmp> \
 //!     --out crates/uo-ffi/tests/parity/server-<family>.cap
 

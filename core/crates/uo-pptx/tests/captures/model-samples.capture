@@ -1,6 +1,6 @@
 # Slides read path (B1): canonical JSON of the TS Presentation / Slide models per deck; see js/capture-model.mjs and core/docs/modules/uo-pptx-captures.md
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @canon canon-json.mjs: sorted keys (UTF-16), shortest round-trip numbers, -0 kept, non-finite as {"$num"}, bytes as {"$bytes","sha256"}, strings over 4096 units as {"$text","sha256"}, undefined/function keys omitted
 @corpus slides/samples tracked files: 53
 samples/gaps-smoke.pptx	input=5666:331e752992c22ae8	read=ok	pres=129:c2ad9ff3cd4de07d46ab5fe25fcbf9c8	slides=1	s0=1824:d8b2b250fd7b82c70a727a35709ce17b	model=b3ec58da72987964a5a95a1b16a940fa	dropped=none	n0=1770:527563b67af90bdd6722057efddd066f	nmodel=08e3f9cb878d5ae35b7629342941bd59

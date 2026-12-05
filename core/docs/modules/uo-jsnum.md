@@ -934,7 +934,7 @@ None in the crate. Notes for the maintainer:
 
 ## Stage 4 — parity (increment A)
 
-Parity verifier: Sonnet 5.5 (general-purpose agent), 2026-11-02, worktree `rust-core` (HEAD a1f07b9c plus the uncommitted work of the other stage 4 agents),
+Parity verifier: Sonnet 5.5 (general-purpose agent), 2026-11-02, worktree `rust-core` (HEAD 2b100dce plus the uncommitted work of the other stage 4 agents),
 Windows x64 (i5-14600KF, FMA), Node v24.15.0 / V8 13.6.233.17-node.48, WSL Ubuntu-24.04 (glibc 2.39), rustc 1.97.1, Playwright WebKit 26.5.
 `CARGO_TARGET_DIR=core/target/jsnum-parity`. **Result: 0 mismatches between the Rust port and V8 on everything the porter captured and on everything added
 here; 0 port bugs, so 0 parity rounds.** Two verifier-side findings (a coverage gap and one bug of the verifier's own test model) are listed below.

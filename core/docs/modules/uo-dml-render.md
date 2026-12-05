@@ -6,7 +6,7 @@ the measurement protocol, `text`; parity 100 % over 12,396 layout calls, see "B3
 decisions T1/T2/P1/C0/W0, traps, memory) and `uo-render.md` "Slides extensions (plan §4.2) — design" (the
 display-list items this crate emits).
 
-Behaviour source: the frozen TS at `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` (`b92b60fa`, 0.9.2).
+Behaviour source: the frozen TS at `D:\Projects\OfficeNext\.claude\worktrees\ts-ref-092` (`5332dbfa`, 0.9.2).
 Line counts are raw; line numbers are of `slides/packages/slides-core/src` unless a path is given.
 
 ## Why a crate (reuse rule)

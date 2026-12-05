@@ -1,7 +1,7 @@
 # uo-docx-layout layout parity capture: written by core/crates/uo-docx-layout/tools/capture-layout.mjs, replayed by tests/layout_parity.rs (record §5, "Milestone 1 — F0").
 # p1: the canonical stream of the LayoutResult (tools/lib/canon.mjs = src/canon.rs); p2/p2first: the provider transcript (tools/lib/transcript.mjs); p3.*: per-stage facets (tools/lib/facets.mjs); error: the TS exception, if the layout threw.
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-commit d0f45bc54c05fb026475d7b229efa498af8423c6
+@ts-commit 6c69a5a9d7521398ffeadc9d40eba6377180391d
 @mode ci
 @canon-version 1
 @now 2026-01-15T12:00:00.000Z

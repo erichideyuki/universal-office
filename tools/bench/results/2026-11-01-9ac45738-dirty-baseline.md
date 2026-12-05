@@ -1,6 +1,6 @@
 # Benchmarks 2026-11-01
 
-main d0f45bc5 × rust-core 9ac45738 (with uncommitted changes)
+main 6c69a5a9 × rust-core b8a5ce72 (with uncommitted changes)
 
 ### uo-opc: open + read + parse of the oracle (2742 docx, 17798 parts, 729760 elements; Write preset with positions; memory per document)
 

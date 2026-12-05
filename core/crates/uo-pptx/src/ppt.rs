@@ -3,7 +3,7 @@
 //! pipeline (the package, `read_presentation`/`read_slide`, painting, timing and playback) runs
 //! unchanged over the result.
 //!
-//! Port of `slides/packages/slides-core/src/ppt/*` (frozen 0.9.2, `b92b60fa`): same algorithm, same
+//! Port of `slides/packages/slides-core/src/ppt/*` (frozen 0.9.2, `5332dbfa`): same algorithm, same
 //! order of operations, same bytes per part (`core/crates/uo-pptx/tests/captures/ppt-samples.capture`).
 //! Built on `uo_opc::cfb` (Slides' `cfb.ts` is Write's with other comments) and on
 //! `uo_drawingml::odraw` (`Flavor::Slides`, the msospt preset map). Record of the module:

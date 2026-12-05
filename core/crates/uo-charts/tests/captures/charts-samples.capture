@@ -1,6 +1,6 @@
 # Chart parity capture of the frozen TS charts engine (C-0); see js/capture-charts.mjs and core/docs/modules/uo-charts.md "C-0 — harness"
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @views a=0,0,480x300@4/3 ppt; b=17.5,9.25,360.5x240.25@0.8833
 @measure real advance widths (hmtx) and GPOS/kern pairs of the open fonts, units * px / upem; font box hhea ascender/descender; substitutes calibri->carlito, cambria->caladea, times->liberation serif, courier->liberation mono, else liberation sans
 @stream record-ctx.mjs draw form (caps roundRect + strictFont); fonts: ppt stack `'F', 'Aptos', Calibri, 'Liberation Sans', Arial, sans-serif`, xl stack `'F', Calibri, 'Liberation Sans', Arial, sans-serif`

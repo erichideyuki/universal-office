@@ -1,7 +1,7 @@
 # Port status — 2026-11-03 (updated after the shared/fonts and shared/drawingml completion)
 
 > **Latest state (2026-11-07): `core/docs/HANDOFF.md`** — what is done since, the WIP commit, the queue and the
-> decisions waiting. The line counts below were last measured at `c3f95ae5` and have not been re-measured.
+> decisions waiting. The line counts below were last measured at `0f2db0e0` and have not been re-measured.
 
 > **Slides/Sheet track (2026-11-17):** `uo-numfmt` (plan `slides-sheet-port-plan.md` §4.1, the port of `shared/charts/src/numfmt.ts`)
 > is ported and verified: record `core/docs/modules/uo-numfmt.md`.
@@ -54,7 +54,7 @@ Update: `shared/drawingml` `contour.ts` and `shape-styles.ts` ported into `uo_do
 first piece of D1b; corpus 27,530 facets equal, 0 parity rounds). Both shared packages are now
 complete for Write; the pptx half of `ooxml.ts` waits for uo-pptx.
 
-## Update (2026-11-05, state of commit c3f95ae5)
+## Update (2026-11-05, state of commit 0f2db0e0)
 
 Same method as above (non-blank, non-comment TS lines per area, `grep -cvE '^\s*(//|\*|/\*|$)'`; a file counts as
 ported when its frontier passed its parity facets; partial files marked). The commit holds the D1b writer (core

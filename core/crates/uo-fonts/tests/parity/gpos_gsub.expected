@@ -1,6 +1,6 @@
 # uo-fonts gpos.rs / gsub.rs differential check (rust-port stage 3, frontier C): digests of canonical streams from the frozen TS SfntFont.
 # Written by core/crates/uo-fonts/tests/gpos_support/capture_gpos_gsub.mjs over the fonts of the gpos_gsub_fonts example; replayed by tests/gpos_gsub_parity.rs.
-@ts-commit d0f45bc54c05fb026475d7b229efa498af8423c6
+@ts-commit 6c69a5a9d7521398ffeadc9d40eba6377180391d
 @node v24.15.0
 @fonts 62
 g_class0_only_legacy_zero	font	b6999ab8772058f06d40032d466208f3	480

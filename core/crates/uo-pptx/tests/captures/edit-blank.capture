@@ -1,6 +1,6 @@
 # Slides editing session (B8): the frozen TS deck-edit operations under the edit()/undo()/redo() protocol of universal-slides.ts, driven by seeded scripts; see js/capture-edit.mjs and core/docs/modules/uo-pptx.md "B8"
 @platform node=v24.15.0 v8=13.6.233.17-node.48 os=win32 arch=x64 cpu=Intel(R)_Core(TM)_i5-14600KF features=n/a glibc=none tunables=none flags=none
-@ts-root-commit b92b60fae4c1c612de1de3174c199052d43b9230
+@ts-root-commit 5332dbfa72065eb5c790ee98d066119deb24930d
 @random Math.random = xorshift32 seed 1 at the start of every script; Date fixed 2026-01-02T03:04:00Z
 @scripts 12
 @steps 1440

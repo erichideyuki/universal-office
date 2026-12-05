@@ -122,7 +122,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           # pinned to the frozen TS commit (the parity reference): main moves on and its dist was stale (F2-20)
-          ref: d0f45bc54c05fb026475d7b229efa498af8423c6
+          ref: 6c69a5a9d7521398ffeadc9d40eba6377180391d
           path: ts-main
       - uses: actions/setup-node@v7
         with:
@@ -488,7 +488,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           # pinned to the frozen TS commit (the parity reference): main moves on and its dist was stale (F2-20)
-          ref: d0f45bc54c05fb026475d7b229efa498af8423c6
+          ref: 6c69a5a9d7521398ffeadc9d40eba6377180391d
           path: ts-main
       - uses: actions/setup-node@v7
         with:
@@ -542,14 +542,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # the TS side of the harnesses is the FROZEN TS (the TS engines left this repository, rust-only plan Step 3): the Write
-      # reference (clickcompliance-docx, d0f45bc5) and the Slides reference (ts-ref-092, v0.9.2), each built in the same run
+      # reference (clickcompliance-docx, 6c69a5a9) and the Slides reference (ts-ref-092, v0.9.2), each built in the same run
       - uses: actions/checkout@v7
         with:
-          ref: d0f45bc54c05fb026475d7b229efa498af8423c6
+          ref: 6c69a5a9d7521398ffeadc9d40eba6377180391d
           path: ts-main
       - uses: actions/checkout@v7
         with:
-          ref: b92b60fae4c1c612de1de3174c199052d43b9230
+          ref: 5332dbfa72065eb5c790ee98d066119deb24930d
           path: ts-ref-092
       - uses: actions/setup-node@v7
         with:
@@ -643,11 +643,11 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
-      # the TS side of the harnesses is the FROZEN Write reference (clickcompliance-docx, d0f45bc5), built in the same run: the TS
+      # the TS side of the harnesses is the FROZEN Write reference (clickcompliance-docx, 6c69a5a9), built in the same run: the TS
       # engines left this repository (rust-only plan Step 3)
       - uses: actions/checkout@v7
         with:
-          ref: d0f45bc54c05fb026475d7b229efa498af8423c6
+          ref: 6c69a5a9d7521398ffeadc9d40eba6377180391d
           path: ts-main
       - uses: actions/setup-node@v7
         with:

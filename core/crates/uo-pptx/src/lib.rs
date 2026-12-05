@@ -7,7 +7,7 @@
 //!
 //! Architecture: `core/docs/modules/uo-pptx.md` (data model P1–P7, frontiers B1–B8, parity, traps,
 //! memory, decisions T1/T2/P1). Behaviour source: the frozen TS `slides/packages/slides-core/src`
-//! (0.9.2, `b92b60fa`) and the editor model `slides/packages/slides/src/{deck-edit,xml-edit,
+//! (0.9.2, `5332dbfa`) and the editor model `slides/packages/slides/src/{deck-edit,xml-edit,
 //! history,blank-deck}.ts`.
 //!
 //! **B6** (timing, animation, playback, show, media): `timing`/`timing_parse`/`timing_eval` (the `p:timing` model),

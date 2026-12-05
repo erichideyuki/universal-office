@@ -6,7 +6,7 @@ recorder wait for the display-list design (see "Next wave").
 
 Everything is Node under `core/crates/uo-pptx/js/`, fixtures under `core/crates/uo-pptx/tests/captures/`.
 The TS reference is the frozen 0.9.2 checkout (`UO_TS_ROOT` or `--ts-root`, default
-`D:/Projects/OfficeNext/.claude/worktrees/ts-ref-092`, commit `b92b60fae4c1c612de1de3174c199052d43b9230`, `dist` built for
+`D:/Projects/OfficeNext/.claude/worktrees/ts-ref-092`, commit `5332dbfa72065eb5c790ee98d066119deb24930d`, `dist` built for
 slides-core). The scripts import `slides/packages/slides-core/dist/index.js` and need no DOM, canvas or npm install:
 the readers run in plain Node (a slide reads in 3–40 ms).
 

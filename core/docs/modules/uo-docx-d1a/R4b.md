@@ -218,7 +218,7 @@ Needs an Opus check before landing (rows 1, 3, 4, 5 especially). No change of ar
 ## Parity and memory results
 
 **Parity** (facet `drawing-runs`, `tests/parity_drawing_runs.rs`, capture `tests/parity/drawing-runs.capture`
-by `js/capture-drawing-runs.mjs`, Node 24.15 x64, frozen TS `d0f45bc5`): every `w:drawing`, `w:pict`,
+by `js/capture-drawing-runs.mjs`, Node 24.15 x64, frozen TS `6c69a5a9`): every `w:drawing`, `w:pict`,
 `w:object` and `mc:AlternateContent` of the `word/*.xml` parts of the 2,767 git-tracked docx (1,268
 targets; 608 pictures, 553 text boxes, 81 shapes, 24 groups read) and of the seeded quirk corpus
 `js/quirk-objects.mjs` (`tests/parity/drawing-runs.quirks.txt`: 2,214 cases, 2,444 targets: DrawingML

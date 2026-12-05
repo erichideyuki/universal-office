@@ -188,7 +188,7 @@ function, item 1). Rows 1–3, 9, 11, 16 need the Opus check.
 ## Parity and memory results
 
 **Parity** (`tests/parity_paragraph.rs`, capture `tests/parity/paragraph.capture` by
-`js/capture-paragraph.mjs`, Node 24.15 x64, frozen TS `d0f45bc5`): every paragraph that is not inside
+`js/capture-paragraph.mjs`, Node 24.15 x64, frozen TS `6c69a5a9`): every paragraph that is not inside
 another paragraph of every story part (`word/document.xml`, `header*`, `footer*`, `footnotes`, `endnotes`,
 `comments`) of the 2,742 oracle documents of docx-layout and the docx-core fixtures (2,866 parts), and of
 the paragraph quirk corpus (`js/quirk-paragraph.mjs`, `tests/parity/paragraph.quirks.txt`, 817 cases:

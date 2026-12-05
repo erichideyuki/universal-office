@@ -170,7 +170,7 @@ strict XML mode, every part has its content-type override). The fuzz crate did n
 Architecture pass for plan §4.0/§7 (record of the store and the calc: `uo-calc.md`; plan §16). Decisions applied:
 T2, R1, C1 (HANDOFF 2026-11-24) and the maintainer's PERF rule (performance and memory first-class; internal
 representation may differ from the TS when the observable output is equal). Behaviour source: the frozen TS
-(`ts-ref-092` at `b92b60fa`), paths under `sheet/packages/`, raw line numbers, sizes in non-blank lines.
+(`ts-ref-092` at `5332dbfa`), paths under `sheet/packages/`, raw line numbers, sizes in non-blank lines.
 **The writer above is untouched**: everything below is behind features (`read`, `save`, `xls`, `grid`, `edit`;
 `Cargo.toml`), the default build is the writer that `grid-xlsx` pins. Skeleton: `src/book.rs` (`read`),
 `src/grid.rs` (`grid`), `src/session.rs` (`edit`).
@@ -452,7 +452,7 @@ results in this record per frontier; a frontier does not close with a failing ro
 
 **TS baseline, sheet suite (measured 2026-11-24, the numbers to beat).** `node core/tools/bench/speed/sheet.mjs`
 (built beside `run.mjs`, which is docx-specific; TS only today, the rust-core engines join per frontier), frozen TS
-`b92b60fa`, Node 24.15, each scenario in its own `--expose-gc` process, 1 warm-up + 3 rounds, medians; retained = heap
+`5332dbfa`, Node 24.15, each scenario in its own `--expose-gc` process, 1 warm-up + 3 rounds, medians; retained = heap
 after GC with the result alive minus before. Results: `core/tools/bench/speed/results/sheet-ts-2026-11-24.{json,md}`;
 the calc classes are in `uo-calc.md` "TS baseline".
 
@@ -516,7 +516,7 @@ drawing objects, history bytes. Fuzz: `xlsx_read` (built in C1a, `core/fuzz/src/
 Frontier C1a of T9: the reader (feature `read`) and its two shared pieces in `uo-opc`. The default build (no feature) is the
 writer, byte for byte as before (`grid-xlsx` pins it: the four writer files are untouched; `lib.rs` gains one `cfg`ed
 module line, `Cargo.toml` the features and an example with `required-features`). Everything below was verified against the
-frozen TS (`ts-ref-092` at `b92b60fa`) through the captures of T10a.
+frozen TS (`ts-ref-092` at `5332dbfa`) through the captures of T10a.
 
 ### Code
 
@@ -746,7 +746,7 @@ Environment: the C: volume was full once (the tool temp directory), a machine re
 Frontier C3a of T9: the grid model (feature `grid`, `src/grid/`): the Excel metric tables, the displayed text of a cell for
 a width, typed text → value/format/formula, geometry, resolved styles, the row auto-fit at open. The default build is the
 writer as before (the module is behind the feature; `Cargo.toml` gains the optional `uo-text` and an example with
-`required-features`). Verified against the frozen TS (`ts-ref-092` at `b92b60fa`) through the captures below.
+`required-features`). Verified against the frozen TS (`ts-ref-092` at `5332dbfa`) through the captures below.
 
 ### Code
 
@@ -904,7 +904,7 @@ the C2 agent's `xls_dump` example has no `required-features`, so `cargo test -p 
 Frontier C3b of T9: the conditional formats (feature `grid`, `src/grid/cf/`): `cond-format.ts` (the engine),
 `cf-formula.ts` (its OWN formula evaluator, ported 1:1 — merging it into the calc is evolution after M5) and `cf-icons.ts`.
 Declared with one line in `src/grid/mod.rs`; the default build is the writer as before. Verified against the frozen TS
-(`ts-ref-092` at `b92b60fa`) through the captures below.
+(`ts-ref-092` at `5332dbfa`) through the captures below.
 
 ### Code
 
@@ -1074,7 +1074,7 @@ guards). Environment: the fuzz crate's `fallback.exe` was locked by another sess
 
 Frontier C3c of T9: table and pivot styles, the cell's paint layers, borders, fills, the spill border and the rest of
 `grid-layout.ts` (feature `grid`, `src/grid/`). The default build is the writer as before. Verified against the frozen TS
-(`ts-ref-092` at `b92b60fa`) through the captures below. Closes C3a open item 2 (the table layer of the displays) and C3b
+(`ts-ref-092` at `5332dbfa`) through the captures below. Closes C3a open item 2 (the table layer of the displays) and C3b
 open item 4 (CF sheets with tables/pivots).
 
 ### Code
@@ -1404,7 +1404,7 @@ Two runs (separate processes) give byte-identical `.capture` and `.side.gz` (che
 
 Frontier C2 of T9: the `.xls` converter (feature `xls` = `read` + `uo-drawingml` with its `legacy` feature). A `.xls` (BIFF8, and BIFF5/7
 inside a Compound File) becomes, in memory, **the same OOXML parts, byte for byte, as the frozen TS converter**
-(`sheet-core/src/xls/*`, `ts-ref-092` at `b92b60fa`: 17 files, 5,542 lines), which then go through the normal reader (`Book::from_package`).
+(`sheet-core/src/xls/*`, `ts-ref-092` at `5332dbfa`: 17 files, 5,542 lines), which then go through the normal reader (`Book::from_package`).
 The default build is unchanged: the new dependency is optional, `lib.rs` gains one `cfg`ed line, `Cargo.toml` the dependency, the feature
 edge and two `required-features` examples.
 
@@ -1548,7 +1548,7 @@ mid-edit by other agents (see Lint and files); a bash heredoc eats double backsl
 
 Frontier C4 of T9: the viewport display list of the Sheet viewer (feature `view`, `src/view/`), the two Sheet items of the
 Slides list (`SheetFont`, `GlyphRun`), `uo-sheet.wasm` (`uo-wasm` feature `sheet`) and the read path of
-`<universal-sheet engine="rust">`. Verified against the frozen TS (`ts-ref-092` at `b92b60fa`) with a recording 2D context over
+`<universal-sheet engine="rust">`. Verified against the frozen TS (`ts-ref-092` at `5332dbfa`) with a recording 2D context over
 the real element's `paint()` on the fake DOM (T10a).
 
 ### Code map
@@ -1577,7 +1577,7 @@ asks for advances, whole strings of complex scripts and `'Hg'` boxes; the shell 
 `#ref` for a location), `uo_sheet_recalc_plan` (open-recalc decision). JS: `sheet.mjs` `bindSheet` (explicit `free()` + a
 `FinalizationRegistry`), `sheet-engine.ts` (loader, `SheetBook.paint`).
 
-### Emission order (the TS line numbers are `universal-sheet.ts` of `b92b60fa`)
+### Emission order (the TS line numbers are `universal-sheet.ts` of `5332dbfa`)
 
 | Step | TS | Rust |
 |---|---|---|
@@ -1696,7 +1696,7 @@ argument counts); (4) bash heredocs eat quotes and backslashes: scripts with quo
 Completion of C4 (T9): nothing of the viewer stays switched off. Drawings, charts, form controls and chart sheets in the viewport; the
 open-recalc in the module (a second, lazily loaded module: SH3); the 1080p budgets; the RTL camera render, the list-validation dropdown
 and the font alt-name in the canon; a headless browser check of `engine="rust"` against the TS. Verified against the frozen TS
-(`ts-ref-092` at `b92b60fa`), as C4.
+(`ts-ref-092` at `5332dbfa`), as C4.
 
 ### Code map
 
@@ -1874,7 +1874,7 @@ this session's): outputs went to D:. Environment: `core/target/sheet-c4` only; i
 
 Frontier C5b of T9: the editor session of `<universal-sheet>` on the Rust store and engine (feature `edit`, `src/session/`), the
 change-set undo/redo, the save through C1b, `uo-sheet-editor.wasm` (`uo-wasm` features `sheet` + `sheet-edit`) and the routing of
-the element's edit paths behind `engine="rust"`. Behaviour source: the frozen TS (`ts-ref-092` at `b92b60fa`), `universal-sheet.ts`
+the element's edit paths behind `engine="rust"`. Behaviour source: the frozen TS (`ts-ref-092` at `5332dbfa`), `universal-sheet.ts`
 (the 47 operations of the C5a inventory) and `sheet-calc.ts`. Verified against `sheet-edit.capture` (C5a) and the `sheet-x1` edit
 steps C1b deferred.
 
@@ -2344,7 +2344,7 @@ a lone `~`), the case table (`i̇`, `ISTANBUL` vs `İstanbul`), a circular `=B1+
 Recalculate and on a 10-cell paste (one calculation) — **12/12 as Excel**. Build: `cargo build -p uo-wasm --no-default-features --features
 sheet,sheet-edit,count --target wasm32-unknown-unknown --profile wasm` (6,718,152 B with `count`). `tests/sheet_edit.test.mjs`: 5 of 7
 pass; "the viewport shows the edit" (the frame after typing into A1 of `showcase.xlsx` lacks the text) and, as its consequence, the
-M4 finalizer count (that test's editor is never freed) fail **on HEAD 7cd5d95d as well** (built from `git archive HEAD` and run with
+M4 finalizer count (that test's editor is never freed) fail **on HEAD 3c00b821 as well** (built from `git archive HEAD` and run with
 the same test file): not this pass's, left for the C4b/C5b owners.
 
 #### Tests
@@ -2768,7 +2768,7 @@ leave the live bytes exactly where they were (every `UoBuf` freed by `take()`).
 | `uo-wasm/tests/sheet_route.test.mjs` (new; Node, the viewer + the editor module as the calc module): 7 generated workbooks (full by `fullCalcOnLoad`, not Excel, an old `calcId`; partial by an uncached formula; Excel's current file; manual with `fullCalcOnLoad`; no formula) × the 4 routes — the frame shows the recalculated B1 exactly when the plan changes it and the file's B1 otherwise (manual included); the probe's answers; the probe without `DecompressionStream`; no calc module → refused (status 14), never the file's values; the viewer's exact plan and the probe on the committed `x1`/`cf1`/`dr1`/`paint1` workbooks (the probe never says `calc` for a workbook that needs none); a second sheet that reads the first and has no cached value: shown later → status 15 in the viewer, the recalculated value in the calc module | **5/5** |
 | `uo-wasm/tests/sheet_xls.test.mjs` (new; `UO_XLS_WASM` = the `count` build): parts of the 14 committed `.xls` = `xls.capture`, a frame of each in the viewer; errors; the heap reserve (+ `UO_XLS_HEAVY` = the 9.9 MB benchmark workbook); **M4** | **4/4** |
 | `uo-wasm/tests/sheet_api.test.mjs` on `uo-sheet.wasm` (`count`) / on `uo-sheet-editor.wasm` (`count`, the calc test runs: the editor module is a calc module now) | 4/4 + 1 skipped / **5/5** (M4 10,000 create/drop both) |
-| `uo-wasm/tests/sheet_edit.test.mjs` (the editor module, `count`) | **7/7** (the two failures C5b's second pass noted on 7cd5d95d pass now) |
+| `uo-wasm/tests/sheet_edit.test.mjs` (the editor module, `count`) | **7/7** (the two failures C5b's second pass noted on 3c00b821 pass now) |
 | `uo-wasm/tests/sheet_edit_element.mjs` (the worktree element on the fake DOM; `configureEngine({ wasm, calcWasm: wasm })` added) | **491/491 facets, 0 fall-backs**; Excel rules 12/12 |
 | `viewport_parity` (`--features view,xls,facet`): `ci_viewport` / `ci_viewport_xls` (new) / `local_viewport` | 973 streams, 391,378 ops, **0 mismatches** / 14 `.xls`, 125 streams, 44,021 ops, **0 mismatches** / ok |
 | `compare-drawings.mjs`: the main capture / the `.xls` capture through `uo-xls.wasm` | **473/473 frames** (142,047 draw lines) / **30/30 frames** (39,053 lines) |
@@ -2793,7 +2793,7 @@ js/{sheet.mjs, sheet-engine.ts, sheet-editor-engine.ts}, tests/sheet_edit_elemen
 examples/view_dump.rs, js/{capture-viewport,compare-drawings,browser-pixels}.mjs}`, `sheet/packages/sheet/src/{rust-engine.ts,
 universal-sheet.ts, sheet-engine.d.ts}`, `tools/build-pkg.mjs` (`shipSheetWasm`), `core/tools/licenses/gen-notices.mjs`,
 `core/licenses/{THIRD-PARTY-NOTICES.md, notices.json}`. **Outside the two items**: `examples/view_dump.rs` opened with the default
-rules since the Excel-rules pass (7cd5d95d), so `compare-drawings.mjs` found 13 frames of `gen/x1/0004` different (a hostile cell
+rules since the Excel-rules pass (3c00b821), so `compare-drawings.mjs` found 13 frames of `gen/x1/0004` different (a hostile cell
 order moved by SH1/SH7); it now opens with `SheetRules::ts_strict()` like every TS replay (473/473 again).
 
 ### Items of earlier sections closed here
@@ -3186,7 +3186,7 @@ stays equal to Excel.
 The last Sheet TS code without a Rust counterpart: the exporters of `sheet-core/src/export` (CSV/TSV, ODS, SpreadsheetML
 2003) and the converter's `xlsx/` behind its adapters (HTML, Markdown, PDF). Feature `export` of `uo-xlsx` (`read` +
 `uo-pdf` + `uo-fonts`), module `src/export/`; a `.xls` input is accepted when `xls` is also on. Opt-in: no viewer or editor
-wasm enables it (see "Wasm"). Behaviour source: the frozen TS `clickcompliance-docx` (`d0f45bc5`, `dist` built), whose
+wasm enables it (see "Wasm"). Behaviour source: the frozen TS `clickcompliance-docx` (`6c69a5a9`, `dist` built), whose
 `@universal-office/converter` resolves to `converter/packages/converter` (the same `xlsx/` code as `vendor/office-converter`
 but for the package scope of its imports).
 
@@ -3294,7 +3294,7 @@ formats × both reading rules = 2,016 exports: 510 exported, 1,506 refused, no p
 Fuzz target `xlsx_export` (`core/fuzz/src/xlsx_export.rs`: byte 0 the format, byte 1 the package or one XML part as
 `xlsx_read`, bit 7 the TS rules; grid cap 2^18; the PDF with a font built in code; seeds = `xlsx_read`'s under each format
 byte, 890): the stable fallback driver ran 2,123,650 executions in 90 s, 0 crashes (libFuzzer not run here). The fuzz crate
-did not compile at HEAD (`ParseOptions::ts_table_colon`, added by `b901c676`, was missing in `fuzz/src/calc.rs`): fixed,
+did not compile at HEAD (`ParseOptions::ts_table_colon`, added by `eae7786f`, was missing in `fuzz/src/calc.rs`): fixed,
 the `formula_parse` target reads it from flag bit 16.
 
 ### Benchmarks (i5-14600KF, Windows, one process per workbook × format × side, min of 5 runs (giants 3), open + export)
@@ -3804,7 +3804,7 @@ stream generation, which renumbers the media). `sheet.mjs` exports the layouts (
 | viewer budgets (`js/bench-wasm.mjs`, `uo-sheet.wasm` before → after; the emission code is untouched) | giant-1m 1080p frame 0.836 → 0.815 ms, message 42,963 B (unchanged); giant-200k 0.962 → 0.966 ms, 48,529 B |
 | open (`tests/sheet_open_bench.mjs`, fake DOM, Node 24, giant-1m, medians of 3, HEAD element and modules vs now) | `loadXlsx` blocks **1,723.6 → 0.0 ms**; editor session ready (views built from it) **2,248.3 → 487.3 ms** |
 
-### Wasm sizes (`--profile wasm`, no `wasm-opt`, gzip -9; before = `fde84f7b`)
+### Wasm sizes (`--profile wasm`, no `wasm-opt`, gzip -9; before = `435f44d2`)
 
 | Module | Raw before → after | Gzip before → after |
 |---|---|---|
@@ -3907,7 +3907,7 @@ Kept and converted to the Rust element (vitest over the fake DOM, `uo-sheet-edit
 
 ### Double open: the numbers (giant-1m; Node 24, i5-14600KF shared with the two other C1 frontiers' builds, so absolute times are high)
 
-| | Before (`b0d71843` element: viewer, then the editor) | Now (the editor module only) |
+| | Before (`89d147bd` element: viewer, then the editor) | Now (the editor module only) |
 |---|---|---|
 | `tests/sheet_open_bench.mjs` (fake DOM, 3 runs, medians): `loadXlsx` blocks / editor ready | 0.1 / 3,973.8 ms | 0.1 / **1,893.6 ms** |
 | wasm linear memory after the open | 19.1 MiB in 2 instances | **9.9 MiB in 1** |

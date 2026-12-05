@@ -60,7 +60,7 @@ const mode = opt('--mode', 'ci');
 
 // F2-20 (added by F7a): refuse a stale TS build — a source module without its dist module, or a
 // dist module older than its source. `--accept-stale a.ts,b.ts` names sources whose newer edit is
-// known not to change results (the frozen d0f45bc5 build: typography/font/sfnt.ts, a GPOS cache).
+// known not to change results (the frozen 6c69a5a9 build: typography/font/sfnt.ts, a GPOS cache).
 {
   const { statSync, readdirSync } = await import('node:fs');
   const { relative } = await import('node:path');
