@@ -4334,8 +4334,8 @@ New into the Office cloud-font cache (Word then split the run by script); now Wo
   `DocxBodyWriter`, `DocxLayoutPipeline.ToPdf` with `SubstituteFontProvider.Shared`) and the Sicoob policy template
   (bullets Symbol F0B7, Courier New "o", Wingdings F0A7): `UniversalOffice.Docx` 0.9.4 draws Carlito's missing glyph
   for both symbol bullets; this build draws • and ▪ and copies them as such.
-- Open in `uo-pdf`: every missing glyph shares glyph 0, and ToUnicode maps glyph 0 to the first code point that used it,
-  so the copied text of all missing glyphs repeats one character (seen before and after this change).
+- The copied text of the glyphs still missing (every one sharing glyph 0, ToUnicode keeping the first) was fixed in
+  `uo-pdf` on 2026-12-11 (record `uo-pdf.md`, "Missing glyphs keep their text").
 
 ### C4 — a missing Thai font; A2 aside — the East Asian document default language (the Segoe UI CJK line height)
 

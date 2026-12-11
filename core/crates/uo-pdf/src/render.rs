@@ -78,6 +78,9 @@ pub struct PdfOptions {
     /// (the parity tests against the TS); default false, the Word's way (uo-render `fx_for_word`,
     /// `fx_plan`)
     pub frozen_text_fx: bool,
+    /// every character a font lacks on CID 0, as the frozen TS (one ToUnicode entry for all of them: the parity tests
+    /// against the TS); default false, each its own CID drawing `.notdef` (`EmbeddedFont::encode`)
+    pub frozen_notdef: bool,
 }
 
 impl Default for PdfOptions {
@@ -89,6 +92,7 @@ impl Default for PdfOptions {
             image: ImageLimits::DEFAULT,
             cancel: None,
             frozen_text_fx: false,
+            frozen_notdef: false,
         }
     }
 }
@@ -398,8 +402,9 @@ impl<'a> Run<'a> {
 }
 
 /// The font program the writer embeds: the face, with the symbol-font fallback of `fontFor` (an
-/// F0xx code the font lacks in its cmap takes the glyph of the code minus 0xF000 in a symbol font).
-struct SymbolFallback(Face);
+/// F0xx code the font lacks in its cmap takes the glyph of the code minus 0xF000 in a symbol font). The flag gives the
+/// glyph count (`!PdfOptions::frozen_notdef`).
+struct SymbolFallback(Face, bool);
 
 impl FontProgram for SymbolFallback {
     fn units_per_em(&self) -> f64 {
@@ -421,6 +426,10 @@ impl FontProgram for SymbolFallback {
 
     fn descender(&self) -> Option<f64> {
         Some(f64::from(self.0.metrics().descender))
+    }
+
+    fn num_glyphs(&self) -> Option<u32> {
+        self.1.then(|| u32::from(self.0.num_glyphs()))
     }
 }
 
@@ -537,7 +546,7 @@ impl<'r> Painter<'r> {
                 if fr.italic {
                     name.push_str("-Italic");
                 }
-                Some(page.document().embed_font(&name, Arc::clone(bytes), SymbolFallback(sf.clone())))
+                Some(page.document().embed_font(&name, Arc::clone(bytes), SymbolFallback(sf.clone(), !self.opts.frozen_notdef)))
             }
             _ => None,
         };

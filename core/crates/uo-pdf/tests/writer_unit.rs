@@ -383,6 +383,76 @@ fn text_runs_and_the_to_unicode_map_of_a_font() {
     assert!(t.contains("/Length1 10 "), "the bytes of a font that cannot be subset go whole: {t}");
 }
 
+/// A program with a glyph count: glyphs only for `!`..=`~` (glyph = code point - 0x20), 0x60 glyphs.
+struct Counted;
+
+impl FontProgram for Counted {
+    fn units_per_em(&self) -> f64 {
+        1000.0
+    }
+
+    fn glyph_id(&self, cp: u32) -> u32 {
+        if (0x21..=0x7e).contains(&cp) { cp - 0x20 } else { 0 }
+    }
+
+    fn advance_width(&self, gid: u32) -> f64 {
+        f64::from(500 + gid)
+    }
+
+    fn num_glyphs(&self) -> Option<u32> {
+        Some(0x60)
+    }
+}
+
+#[test]
+fn each_missing_character_keeps_its_text() {
+    let mut d = doc(false);
+    let font = d.embed_font("Counted", Arc::from(b"not a font".as_slice()), Counted);
+    let f = d.font_mut(font).unwrap();
+    assert_eq!(f.encode(0x41).gid, 0x21);
+    // two characters the font lacks: a CID each past the glyphs, the advance of .notdef
+    let check = f.encode(0x2713);
+    let cross = f.encode(0x2717);
+    assert_eq!((check.gid, cross.gid), (0x60, 0x61));
+    assert_eq!(check.advance_width, 500.0);
+    assert_eq!(f.encode(0x2713).gid, 0x60, "the same character, the same CID");
+    assert_eq!(f.used_glyphs(), 3);
+    assert_eq!(f.width_thousandths(0x61), 500.0, "a missing character's CID measures as .notdef");
+    {
+        let mut p = d.add_page(100.0, 100.0);
+        let placed: Vec<PlacedGlyph> = [(0x41, 0x21), (0x2713, 0x60), (0x2717, 0x61)]
+            .iter()
+            .enumerate()
+            .map(|(i, &(cp, gid))| PlacedGlyph { gid, code_point: cp, x_pt: 10.0 + 6.0 * i as f64, baseline_from_top_pt: 20.0 })
+            .collect();
+        p.glyphs(font, 12.0, &RED, &placed, &GlyphOptions::default());
+        p.finish().unwrap();
+    }
+    let t = text(&d.build().unwrap());
+    assert!(t.contains("<0060> <2713>\n<0061> <2717>\n"), "each missing character its own ToUnicode entry: {t}");
+    assert!(t.contains("3 beginbfchar\n<0021> <0041>\n"), "no entry for .notdef itself (only the codespace range names 0000): {t}");
+    assert!(t.contains("/W [33 [533] 96 [500] 97 [500]]"), "{t}");
+    let at = t.find("/CIDToGIDMap ").unwrap();
+    assert!(!t[at..].starts_with("/CIDToGIDMap /Identity"), "the map is a stream: {t}");
+    // 0x62 CIDs, two bytes each: identity below 0x60, .notdef from there
+    assert!(t.contains("/Length 196"), "{t}");
+    assert!(t.contains("\u{0}\u{1e}\u{0}\u{1f}\u{0}\u{20}\u{0}\u{21}"), "identity below the glyph count");
+    assert!(t.contains("\u{0}\u{5e}\u{0}\u{5f}\u{0}\u{0}\u{0}\u{0}"), "glyph 0 for the missing characters' CIDs");
+}
+
+#[test]
+fn a_font_with_no_missing_character_keeps_the_identity_map() {
+    let mut d = doc(false);
+    let font = d.embed_font("Counted", Arc::from(b"not a font".as_slice()), Counted);
+    d.font_mut(font).unwrap().encode(0x41);
+    {
+        let p = d.add_page(100.0, 100.0);
+        p.finish().unwrap();
+    }
+    let t = text(&d.build().unwrap());
+    assert!(t.contains("/CIDToGIDMap /Identity /DW 1000 /W [33 [533]]"), "{t}");
+}
+
 #[test]
 fn symbol_fonts_get_the_word_unicode_equivalents() {
     for (name, cp, want) in [

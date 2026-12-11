@@ -20,6 +20,12 @@ Changes per version of the published UniversalOffice packages (npm
 - The symbol-font tables are one module, `uo_fonts::symbol`, shared by Write, Slides and Sheet (they were in
   `uo-dml-render`); the third-party notice of `dingbat-to-unicode` moves with them (`texts/uo-fonts/`).
 
+### PDF (Write, Slides, Sheet, converter): missing glyphs keep their text
+
+- A character the font lacks (drawn as the font's missing glyph) now copies as itself. Before, all of a font's
+  missing characters shared one ToUnicode entry, so copying the PDF repeated the first one for all of them; each now
+  gets its own CID mapped to `.notdef` (`/CIDToGIDMap` is a stream only in a font with missing characters).
+
 ## 0.10.0 — 2026-12-02
 
 All npm and NuGet packages ship as 0.10.0 (the products depend on

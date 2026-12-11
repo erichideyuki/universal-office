@@ -41,6 +41,11 @@ pub trait FontProgram {
     fn italic_angle(&self) -> Option<f64> {
         None
     }
+    /// The number of glyphs (`maxp.numGlyphs`): the CIDs from there on are free for the characters the font
+    /// lacks ([`EmbeddedFont::encode`]); `None` keeps every missing character on CID 0.
+    fn num_glyphs(&self) -> Option<u32> {
+        None
+    }
 }
 
 /// The face of the layout (hhea ascender and descender, no bounding box and no angle: what the
@@ -64,6 +69,10 @@ impl FontProgram for uo_fonts::Face {
 
     fn descender(&self) -> Option<f64> {
         Some(f64::from(self.metrics().descender))
+    }
+
+    fn num_glyphs(&self) -> Option<u32> {
+        Some(u32::from(uo_fonts::Face::num_glyphs(self)))
     }
 }
 
@@ -97,11 +106,17 @@ impl FontProgram for uo_fonts::FontProgram {
     fn italic_angle(&self) -> Option<f64> {
         Some(uo_fonts::FontProgram::italic_angle(self))
     }
+
+    fn num_glyphs(&self) -> Option<u32> {
+        uo_fonts::FontProgram::num_glyphs(self).map(u32::from)
+    }
 }
 
 /// The glyph and advance [`EmbeddedFont::encode`] found for a code point.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Encoded {
+    /// the CID to write: the glyph id, or for a character the font lacks a CID of its own past the font's glyphs
+    /// that draws `.notdef` (see [`EmbeddedFont::encode`])
     pub gid: u32,
     /// the advance in font units
     pub advance_width: f64,
@@ -116,13 +131,31 @@ pub struct EmbeddedFont {
     program: Box<dyn FontProgram + Send>,
     /// glyph id → the first code point that used it (for ToUnicode)
     used: FxHashMap<u32, u32>,
+    /// the characters the font lacks: code point → its own CID (`num_glyphs..next_cid`), drawn with glyph 0
+    missing: FxHashMap<u32, u32>,
+    /// the first CID past the font's glyphs (`maxp.numGlyphs`), when known
+    num_glyphs: Option<u32>,
+    /// the next free CID for a missing character
+    next_cid: u32,
     scale: f64,
 }
 
 impl EmbeddedFont {
     pub(crate) fn new(index: u32, base_name: &str, bytes: Arc<[u8]>, program: Box<dyn FontProgram + Send>) -> Self {
         let scale = 1000.0 / program.units_per_em();
-        EmbeddedFont { index, base_name: base_name.into(), bytes, program, used: FxHashMap::default(), scale }
+        // CID 0 stays .notdef itself; a font without glyphs (or a bogus count) gets no CIDs of its own
+        let num_glyphs = program.num_glyphs().filter(|&n| (1..=0xffff).contains(&n));
+        EmbeddedFont {
+            index,
+            base_name: base_name.into(),
+            bytes,
+            program,
+            used: FxHashMap::default(),
+            missing: FxHashMap::default(),
+            num_glyphs,
+            next_cid: num_glyphs.unwrap_or(0),
+            scale,
+        }
     }
 
     /// The resource name in the content stream, `F<index>`.
@@ -134,23 +167,59 @@ impl EmbeddedFont {
         self.index
     }
 
-    /// The glyphs recorded so far (the ones `/W` and ToUnicode will list).
+    /// The CIDs recorded so far (the ones `/W` and ToUnicode will list): the glyphs used, plus one per missing character.
     pub fn used_glyphs(&self) -> usize {
-        self.used.len()
+        self.used.len() + self.missing.len()
     }
 
     /// Maps a code point to its glyph and advance and records the use. Identity-H has 2 bytes per
     /// glyph: an id outside 0..=0xFFFF (an invalid font or cmap) becomes `.notdef`.
+    ///
+    /// A character the font lacks (glyph 0) gets a CID of its own past the font's glyphs, which the CIDToGIDMap
+    /// sends to `.notdef`: the page draws the same missing glyph, and ToUnicode keeps each character, so the copied
+    /// text is not the first missing character repeated (the frozen TS's one entry for glyph 0). Without the glyph
+    /// count, once the 0xFFFF CIDs run out, or for a code point past U+10FFFF, the character stays on CID 0.
     pub fn encode(&mut self, code_point: u32) -> Encoded {
         let g0 = self.program.glyph_id(code_point);
         let gid = if g0 <= 0xffff { g0 } else { 0 };
+        if gid == 0
+            && let Some(cid) = self.missing_cid(code_point)
+        {
+            return Encoded { gid: cid, advance_width: self.program.advance_width(0) };
+        }
         self.used.entry(gid).or_insert(code_point);
         Encoded { gid, advance_width: self.program.advance_width(gid) }
     }
 
-    /// The advance of a glyph in thousandths of an em (the text space of the PDF), as a JS number.
+    /// The own CID of a missing character (allocated on first use).
+    fn missing_cid(&mut self, code_point: u32) -> Option<u32> {
+        self.num_glyphs?;
+        if code_point > 0x10ffff {
+            return None;
+        }
+        if let Some(&cid) = self.missing.get(&code_point) {
+            return Some(cid);
+        }
+        if self.next_cid > 0xffff {
+            return None;
+        }
+        let cid = self.next_cid;
+        self.next_cid += 1;
+        self.missing.insert(code_point, cid);
+        Some(cid)
+    }
+
+    /// The glyph a CID draws: a missing character's CID draws `.notdef`.
+    fn glyph_of(&self, cid: u32) -> u32 {
+        match self.num_glyphs {
+            Some(n) if cid >= n && cid < self.next_cid => 0,
+            _ => cid,
+        }
+    }
+
+    /// The advance of a CID's glyph in thousandths of an em (the text space of the PDF), as a JS number.
     pub fn width_thousandths(&self, gid: u32) -> f64 {
-        math::round(self.program.advance_width(gid) * self.scale)
+        math::round(self.program.advance_width(self.glyph_of(gid)) * self.scale)
     }
 
     /// `BaseFont` cannot hold spaces: only `[A-Za-z0-9+-]` is kept.
@@ -203,6 +272,9 @@ impl EmbeddedFont {
         // /Length1 is the uncompressed length of the subset
         let mut gids: Vec<u32> = self.used.keys().copied().collect();
         gids.sort_unstable();
+        // the missing characters' CIDs (all past the glyphs, so after them) draw .notdef, which the subset keeps
+        let mut extra: Vec<(u32, u32)> = self.missing.iter().map(|(&cp, &cid)| (cid, cp)).collect();
+        extra.sort_unstable();
         let subset = subset_true_type(&self.bytes, gids.iter().copied(), false, &limits.font);
         let mut dict = String::new();
         let _ = write!(dict, "/Length1 {}", subset.len());
@@ -231,18 +303,25 @@ impl EmbeddedFont {
             dict,
             "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{name} \
              /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> \
-             /FontDescriptor {descriptor} 0 R /CIDToGIDMap /Identity /DW 1000 /W ["
+             /FontDescriptor {descriptor} 0 R /CIDToGIDMap {} /DW 1000 /W [",
+            match self.cid_to_gid_map() {
+                // CID = glyph id, except the missing characters' CIDs (→ 0)
+                Some(map) => format!("{} 0 R", w.add_stream("", &map, true)?),
+                None => "/Identity".to_owned(),
+            }
         );
-        for (i, gid) in gids.iter().enumerate() {
+        for (i, cid) in gids.iter().copied().chain(extra.iter().map(|&(cid, _)| cid)).enumerate() {
             if i > 0 {
                 dict.push(' ');
             }
-            let _ = write!(dict, "{gid} [{}]", Js(self.width_thousandths(*gid)));
+            let _ = write!(dict, "{cid} [{}]", Js(self.width_thousandths(cid)));
         }
         dict.push_str("] >>");
         let cid_font = w.add_dict(&dict)?;
 
-        let to_unicode = self.build_to_unicode(&gids)?;
+        let cids: Vec<(u32, u32)> =
+            gids.iter().map(|&gid| (gid, self.used.get(&gid).copied().unwrap_or(0))).chain(extra.iter().copied()).collect();
+        let to_unicode = self.build_to_unicode(&cids)?;
         let to_unicode = w.add_stream("", &to_unicode, true)?;
 
         dict.clear();
@@ -254,8 +333,23 @@ impl EmbeddedFont {
         w.add_dict(&dict)
     }
 
-    /// The ToUnicode CMap: each CID (= glyph id) used to its code point, in chunks of 100.
-    fn build_to_unicode(&self, gids: &[u32]) -> Result<Vec<u8>> {
+    /// The CIDToGIDMap stream when some character the font lacks has a CID of its own (two bytes per CID, big
+    /// endian: CID = glyph id below the font's glyph count, 0 past it); `None` is `/Identity`.
+    fn cid_to_gid_map(&self) -> Option<Vec<u8>> {
+        if self.missing.is_empty() {
+            return None;
+        }
+        let mut map = Vec::with_capacity(self.next_cid as usize * 2);
+        for cid in 0..self.next_cid {
+            let gid = u16::try_from(self.glyph_of(cid)).unwrap_or(0);
+            map.extend_from_slice(&gid.to_be_bytes());
+        }
+        Some(map)
+    }
+
+    /// The ToUnicode CMap: each CID used (a glyph id, or a missing character's own CID) to its code point, in chunks
+    /// of 100.
+    fn build_to_unicode(&self, cids: &[(u32, u32)]) -> Result<Vec<u8>> {
         let mut b = Vec::new();
         latin1(
             &mut b,
@@ -266,11 +360,10 @@ impl EmbeddedFont {
         );
         let table = self.symbol_table();
         let mut line = String::new();
-        for chunk in gids.chunks(100) {
+        for chunk in cids.chunks(100) {
             line.clear();
             let _ = writeln!(line, "{} beginbfchar", chunk.len());
-            for gid in chunk {
-                let cp0 = self.used.get(gid).copied().unwrap_or(0);
+            for &(gid, cp0) in chunk {
                 // symbol font (private area F020-F0FF): the Word writes the Unicode equivalent of
                 // some codes only (the bullet, the minus, the arrows...); the rest keep the private code
                 let sym = table.filter(|_| (0xf020..=0xf0ff).contains(&cp0)).and_then(|t| lookup(t, cp0 - 0xf000));

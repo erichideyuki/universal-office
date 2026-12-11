@@ -1239,3 +1239,23 @@ line on pages the baseline class owned before).
 (new; `text/mod.rs` one line), `uo-pptx/tests/{pdf_ppt_rules,pdf_slides,links}.rs`, `tests/oracle_ppt/{main.rs,synthetic/}` (`main.rs`:
 `UO_PPT_ORACLE_DECKS` for another deck list, `UO_PPT_ORACLE_HIDDEN=omit`; the oracle keeps hidden slides because its PowerPoint side
 shows them). Write PDF bytes: `uo-pdf` untouched.
+
+## Missing glyphs keep their text (2026-12-11)
+
+- Before (the frozen TS's writer, kept by the port): CID = glyph id, so every character a font lacks shares glyph 0, and
+  ToUnicode maps glyph 0 to the first code point that used it — the copied text of all missing characters of a font
+  repeats one character (a server PDF of a Wingdings document without Wingdings copied five symbols as five U+2713).
+- Now (`font.rs` `EmbeddedFont::encode`): a character whose glyph is 0 gets a CID of its own past the font's glyphs
+  (`FontProgram::num_glyphs`, `maxp.numGlyphs`; added to the trait with a `None` default, read by `uo_fonts::Face`
+  and `uo_fonts::FontProgram`), allocated on first use; the CIDFont's `/CIDToGIDMap` becomes a stream (two bytes per
+  CID: identity below the glyph count, 0 past it), `/W` lists those CIDs with the width of `.notdef`, and ToUnicode
+  maps each to its own code point. The page draws the same missing glyph; copying gives the real characters.
+- Unchanged output when no character is missing: `/CIDToGIDMap /Identity`, the same objects and bytes, so the writer
+  parity captures (TS) replay as before. Without a glyph count (a host `FontProgram` that does not give it), past
+  0xFFFF CIDs or for a code point past U+10FFFF, the character stays on CID 0 as before.
+- The render (`render.rs` `SymbolFallback`, the face plus the symbol-font fallback) gives the count, so Write's,
+  Slides' and Sheet's PDFs all take the rule; `PdfOptions::frozen_notdef` keeps the TS's CID 0 for the painter parity
+  replays (`painter_parity.rs`: the generated pages have characters the fonts lack).
+- Not measured in Word: Word substitutes fonts per character and does not write `.notdef` in its PDFs (the Wingdings
+  test document, 2026-12-10, had none).
+- Tests: `writer_unit.rs` `each_missing_character_keeps_its_text`, `a_font_with_no_missing_character_keeps_the_identity_map`.

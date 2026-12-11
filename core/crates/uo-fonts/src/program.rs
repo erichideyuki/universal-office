@@ -26,6 +26,8 @@ struct ProgramData {
     descender: i16,
     font_bbox: [i16; 4],
     italic_angle: f64,
+    /// `maxp.numGlyphs`, when the table is there (not part of the TS program: the PDF writer's free CIDs)
+    num_glyphs: Option<u16>,
     number_of_h_metrics: u16,
     hmtx_offset: u32,
     cmap: Cmap,
@@ -62,6 +64,7 @@ impl FontProgram {
             None => 0.0,
         };
         let cmap = Cmap::parse(view, u64::from(req(Tag::CMAP)?), CmapScoring::Program, limits)?;
+        let num_glyphs = last(Tag::MAXP).and_then(|maxp| view.u16(u64::from(maxp) + 4).ok());
         Ok(FontProgram(Arc::new(ProgramData {
             bytes,
             units_per_em,
@@ -69,6 +72,7 @@ impl FontProgram {
             descender,
             font_bbox,
             italic_angle,
+            num_glyphs,
             number_of_h_metrics,
             hmtx_offset,
             cmap,
@@ -92,6 +96,11 @@ impl FontProgram {
 
     pub fn font_bbox(&self) -> [i16; 4] {
         self.0.font_bbox
+    }
+
+    /// `maxp.numGlyphs`; `None` without a readable `maxp`.
+    pub fn num_glyphs(&self) -> Option<u16> {
+        self.0.num_glyphs
     }
 
     pub fn italic_angle(&self) -> f64 {
