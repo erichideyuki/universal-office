@@ -4299,9 +4299,43 @@ New into the Office cloud-font cache (Word then split the run by script); now Wo
 - Word: a missing font with charset 02 is Symbol when its `w:family` is roman (whatever the PANOSE) or its PANOSE is
   Symbol's (`0505…`) with no family, Wingdings otherwise (`fonts::symbol_charset_stand_in`, before `generic_for`). Its
   text is drawn and measured with that face. When Symbol itself is missing (open fonts), the run shows the Unicode
-  equivalents of the Symbol encoding (`symbol_map.rs`, written by hand from the public Adobe Symbol encoding) and takes
+  equivalents of the Symbol encoding (`uo_fonts::symbol::adobe`, formerly `symbol_map.rs`, written by hand from the public Adobe Symbol encoding) and takes
   the C1 vertical constants. Switch `ts_symbol_charset_fallback`. The `c6` group checks the baselines only (the stand-in
   draws other glyphs).
+
+### Symbol fonts without the font (2026-12-10, extends C6)
+
+- Our rule, not Word's: Word without Wingdings draws the missing glyph; the server PDF stands for Word WITH the font, so a
+  run or list bullet in Wingdings, Wingdings 2, Wingdings 3 or Webdings (by name, or a missing charset-02 font C6 maps to
+  Wingdings) shows the Unicode equivalent of its code, as Symbol already did (`para.rs` `symbol_stand_in_char`, now also
+  called for the bullet of a list level). Not when the face is a symbol-encoded font (the font is there, or embedded in
+  the document). The name is tested before C6's charset rule: Wingdings 2/3 and Webdings are charset 02 with a roman
+  family, which C6 would read as Symbol.
+- The tables are `uo_fonts::symbol` (moved from `uo-dml-render`, which keeps its own behaviour on top of them):
+  `SymbolFont` (the `dingbat-to-unicode` tables of the five fonts) and `adobe_symbol_unicode` (the former
+  `symbol_map.rs`). Write keeps Adobe for Symbol; the two Symbol tables differ on 0x27 (∋ U+220B / ∍ U+220D), 0x2A
+  (∗ U+2217 / *), 0x7E (∼ U+223C / ~), 0xE1/0xF1 (〈〉 U+2329/U+232A / U+3008/U+3009) and 0xF0 (none / U+F8FF):
+  open decision, one table for both apps.
+- After Word's fallback families, `OPEN_SYMBOL_FALLBACKS` (Noto Sans Symbols 2, Noto Sans Symbols, DejaVu Sans,
+  OpenSymbol): only reached when every earlier family lacks the glyph, so a Windows layout is unchanged. Coverage of the
+  mapped characters measured on the Windows fonts (`cmap`): Wingdings 223/224 in Segoe UI Symbol, 84 in DejaVu Sans,
+  41 in OpenSymbol, 6 in Liberation Sans; Symbol 187/185/163/133 of 190; Noto Sans Symbols 2 not measured.
+- Found on the way (Word 365, COM, 2026-12-10): "Embed fonts in the file" with "Do not embed common system fonts" (the
+  default) leaves Wingdings and Symbol out (and Times New Roman); unchecked, Word embeds them (fsType 8). The Write
+  "fonts in the file" list (`shared/fonts/src/embedding.ts` `COMMON_FONTS`) has only Arial, Times New Roman and
+  Courier New: to be measured and corrected. With the fonts embedded, the server PDF equals Word's.
+- Server check (`UniversalOffice.Docx.Smoke --no-system-fonts`, a Word-made document: a ▪ list, Wingdings `w:sym`
+  ✓ ✗ ☺ ☎ 🡒, Symbol α ∑ ∞, text typed in Wingdings): before, Carlito's missing glyph for every Wingdings code and the raw
+  letters for the typed text; with the repository's open fonts only, ▪ ☺ α ∑ ∞ are right and the rest is the
+  substitute's (blank) missing glyph; with DejaVu Sans added, ✓ 😐 ☹ too. The characters Unicode 7 added for Wingdings
+  (U+1F5xx, U+1F8xx) need Noto Sans Symbols 2. `tests/symbol_fonts.rs` covers runs, `w:sym` and bullets.
+- clickCompliance check (2026-12-11): its API base image (Ubuntu 24.04, .NET 10, DejaVu/Free/Liberation/Carlito/
+  Caladea, no Wingdings or Symbol), its flow (the template's `#{BulletList}` sample through `DocxParagraphSamples`,
+  `DocxBodyWriter`, `DocxLayoutPipeline.ToPdf` with `SubstituteFontProvider.Shared`) and the Sicoob policy template
+  (bullets Symbol F0B7, Courier New "o", Wingdings F0A7): `UniversalOffice.Docx` 0.9.4 draws Carlito's missing glyph
+  for both symbol bullets; this build draws • and ▪ and copies them as such.
+- Open in `uo-pdf`: every missing glyph shares glyph 0, and ToUnicode maps glyph 0 to the first code point that used it,
+  so the copied text of all missing glyphs repeats one character (seen before and after this change).
 
 ### C4 — a missing Thai font; A2 aside — the East Asian document default language (the Segoe UI CJK line height)
 

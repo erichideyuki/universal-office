@@ -37,6 +37,7 @@ pub mod read;
 pub mod registry;
 pub mod sfnt;
 pub mod subset;
+pub mod symbol;
 #[cfg(all(feature = "system", not(target_family = "wasm")))]
 pub mod system;
 pub mod ttc;

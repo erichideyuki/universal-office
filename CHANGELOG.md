@@ -4,6 +4,22 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
+## Unreleased
+
+### Write layout: symbol fonts without the font (server PDF, open-font viewer)
+
+- A run or a list bullet in Wingdings, Wingdings 2, Wingdings 3 or Webdings, when the machine does not have the font
+  (a Linux server, a browser outside Windows), is drawn as the Unicode character its code stands for (U+F0A7 → ▪,
+  U+F0D8 → ⮚, U+F0FC → ✓…), as Symbol already was — before, it was the substitute's missing glyph (Carlito's box with a
+  "?") or the raw letter. List bullets in Symbol (U+F0B7 → •) now take the same rule; before, only text runs did. The
+  document is unchanged (the `.docx` keeps `w:sym`/the PUA codes); the PDF's text is the Unicode character.
+- Where Word's fallback fonts (Segoe UI Symbol and the rest, proprietary) are missing, the layout now also tries the open
+  `Noto Sans Symbols 2`, `Noto Sans Symbols`, `DejaVu Sans` and `OpenSymbol` when installed; Word's choices are
+  unchanged (they come after Word's list). On a Linux server install `fonts-dejavu-core` (the common bullets and
+  marks) or `fonts-noto-core` for these symbols.
+- The symbol-font tables are one module, `uo_fonts::symbol`, shared by Write, Slides and Sheet (they were in
+  `uo-dml-render`); the third-party notice of `dingbat-to-unicode` moves with them (`texts/uo-fonts/`).
+
 ## 0.10.0 — 2026-12-02
 
 All npm and NuGet packages ship as 0.10.0 (the products depend on

@@ -227,8 +227,8 @@ cache (32) — `uo-pptx.md` M5 table. `clear_caches()` empties them (M1). M1 cov
 Ported 1:1 into `core/crates/uo-dml-render`: `theme.rs` (`readTheme`, `applyClrMap`, `clrMapAttrs`, `colorFromDml` — the PowerPoint
 profile —, `textFillColor`, `solidFillColor`, `lumHsl`), `text_style.rs` (`parseTxStyleLevels`, `parsePPrLevel`,
 `mergeStyleLevels`, `applyTextStyles`, `applyShapeTextCascade`, `readRunExtras`), `table_style.rs` + `table_styles_data.rs` (the 74
-embedded styles, generated from the TS file; `readTableStyle`, `applyTableStyle`, `mergeOrigins`, `cellLine`), `symbol.rs` +
-`symbol_data.rs` (Symbol/Wingdings/Webdings tables, generated; BSD-2 notice in the header), `read.rs`/`read_dml.rs`/`read_text.rs`
+embedded styles, generated from the TS file; `readTableStyle`, `applyTableStyle`, `mergeOrigins`, `cellLine`), `symbol.rs`
+(on the Symbol/Wingdings/Webdings tables of `uo_fonts::symbol`, moved there 2026-12-10 to share them with Write), `read.rs`/`read_dml.rs`/`read_text.rs`
 (the shape half of `read.ts`: `readShapes`, `readGroup`, `readGraphicFrame`, `readTable`, `readShape`, `readPic`, `readTxBody`,
 `readParagraph`, `readRun`, `readEffects`, `readBevel`, `readPicMedia`, `parseCustGeom`, fills/gradients/patterns, blips and image
 effects, OLE preview from VML, chart theme/images/format, SmartArt drawing, `readDrawingElements` with the `xdr:` prefix), `source.rs`

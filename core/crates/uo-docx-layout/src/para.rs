@@ -27,6 +27,7 @@ use crate::model::DocFormatting;
 use crate::model::{JsNumber, NumKey, PPr, ParaProps, Paragraph, RPr, Run};
 use crate::output::{TabAlign, TabStop};
 use crate::word::{self, ColorRef, FontSlot, LevelSrc, NumberMarker};
+use uo_fonts::symbol::SymbolFont;
 use uo_jsnum::math as jm;
 use uo_render::{FaceId, ImageId, OptF64, TextFxId};
 
@@ -525,6 +526,11 @@ const MATH_FONT: &str = "Cambria Math";
 /// `FALLBACK_FAMILIES` (para.ts:186).
 const FALLBACK_FAMILIES: [&str; 7] =
     ["Segoe UI Symbol", "Segoe UI Emoji", "Arial Unicode MS", "MS Gothic", "Cambria Math", "Segoe UI", "Arial"];
+/// After Word's (all proprietary, absent on a Linux server): open fonts with the symbols and dingbats, so a character
+/// none of the above has — above all the Unicode equivalent of a missing Wingdings/Symbol code (C6, extended) — is drawn
+/// when the machine has one of them (`fonts-noto-core`, `fonts-dejavu-core`, LibreOffice's OpenSymbol) instead of the
+/// missing glyph. Only reached when every family before it lacks the glyph, so Word's choices are unchanged.
+const OPEN_SYMBOL_FALLBACKS: [&str; 4] = ["Noto Sans Symbols 2", "Noto Sans Symbols", "DejaVu Sans", "OpenSymbol"];
 
 /// `NO_LINE_END` (para.ts:616), kinsoku.
 const NO_LINE_END: &str = "$([{\u{a3}\u{a5}\u{2018}\u{201c}\u{3008}\u{300a}\u{300c}\u{300e}\u{3010}\u{3014}\u{3016}\u{301d}\u{fe59}\u{fe5b}\u{fe5d}\u{ff04}\u{ff08}\u{ff3b}\u{ff5b}\u{ff62}\u{ffe1}\u{ffe5}\u{ffe6}";
@@ -946,10 +952,14 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         }
     }
 
-    /// WordCraft study (fields, C6): the character a Symbol run shows when Symbol is missing — the Unicode equivalent of
-    /// its code (`crate::symbol_map`) — for a run whose requested family stands for Symbol (by name, or a missing
-    /// charset-02 font Word maps to Symbol) and is not drawn by a symbol-encoded face; `None` otherwise or under
-    /// `ts_symbol_charset_fallback`.
+    /// WordCraft study (fields, C6), extended to the other symbol fonts: the character a run in a symbol font shows when
+    /// that font is missing (the server and the open-font viewer) — the Unicode equivalent of its code. Symbol (by name,
+    /// or a missing charset-02 font Word maps to Symbol) takes the Adobe Symbol encoding
+    /// (`uo_fonts::symbol::adobe_symbol_unicode`); Wingdings (likewise, or by name), Wingdings 2, Wingdings 3 and
+    /// Webdings take their tables (`uo_fonts::symbol::SymbolFont`, shared with Slides and Sheet). `None` when the run's
+    /// face is a symbol-encoded font (the font is there), for a code without an equivalent, or under
+    /// `ts_symbol_charset_fallback`. Not Word's behaviour without the font (it shows the missing glyph): what Word shows
+    /// WITH the font, which is what the server's PDF stands for.
     fn symbol_stand_in_char(&mut self, rpr: &RPr, sym_font: Option<&str>, cp: u32, bold: bool, italic: bool) -> LResult<Option<u32>> {
         if self.cx.opts.ts_symbol_charset_fallback || !(cp < 0x100 || (0xf000..=0xf0ff).contains(&cp)) || cp <= 0x20 {
             return Ok(None);
@@ -962,14 +972,23 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             word::font_of_slot(rf, FontSlot::Ascii, theme).or_else(|| word::font_of_slot(rf, FontSlot::HAnsi, theme))
         };
         let Some(req) = req else { return Ok(None) };
-        if self.symbol_role(req, true) != Some("Symbol") {
-            return Ok(None);
-        }
+        // the name first: Wingdings 2/3 and Webdings are charset-02 fonts too, which C6 would take for Symbol/Wingdings
+        let font = match SymbolFont::of_name(req) {
+            Some(f) => f,
+            None => match self.symbol_role(req, true) {
+                Some("Symbol") => SymbolFont::Symbol,
+                Some("Wingdings") => SymbolFont::Wingdings,
+                _ => return Ok(None),
+            },
+        };
         let face = self.cx.face(Some(req), bold, italic)?;
         if crate::fonts::is_symbol_font(self.font(face)?) {
             return Ok(None);
         }
-        Ok(crate::symbol_map::symbol_unicode(cp))
+        Ok(match font {
+            SymbolFont::Symbol => uo_fonts::symbol::adobe_symbol_unicode(cp),
+            f => f.unicode(cp),
+        })
     }
 
     /// WordCraft study (fields, A2 aside): the document default language (`w:docDefaults` `w:lang w:val`) is Japanese,
@@ -1619,7 +1638,7 @@ fn class_fallback(font: &uo_fonts::Face) -> &'static str {
 
 /// `fallbackOrder(cp, font)` (para.ts:200).
 fn fallback_order(cp: u32, font: &uo_fonts::Face, word: (bool, bool)) -> Vec<&'static str> {
-    let mut out = Vec::with_capacity(11);
+    let mut out = Vec::with_capacity(15);
     // WordCraft study (fields): Word's fallbacks — Thai to Leelawadee UI (C4), a CJK character of a Latin-font run to MS
     // Mincho, Hangul to Malgun Gothic (A2 aside; measured)
     if word.1 && (0x0e00..=0x0e7f).contains(&cp) {
@@ -1636,6 +1655,7 @@ fn fallback_order(cp: u32, font: &uo_fonts::Face, word: (bool, bool)) -> Vec<&'s
         out.push("Cambria Math");
     }
     out.extend(FALLBACK_FAMILIES);
+    out.extend(OPEN_SYMBOL_FALLBACKS);
     out
 }
 
@@ -2739,7 +2759,15 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
                 w += w_tw;
             } else {
                 for (s, n, cp) in code_points(&text) {
-                    let ch = text.get(s..s + n).unwrap_or(&[]);
+                    let mut ch: Cow<'_, [u16]> = Cow::Borrowed(text.get(s..s + n).unwrap_or(&[]));
+                    let mut cp = cp;
+                    // a bullet in a missing symbol font (C6, extended): its Unicode equivalent, as in a run
+                    if cp > 0x20
+                        && let Some(u) = p.symbol_stand_in_char(&mrpr, None, cp, msb, msi)?
+                    {
+                        cp = u;
+                        ch = Cow::Owned(from_code_point(u)?);
+                    }
                     let face = p.face_for(&mrpr, cp, msb, msi, None)?;
                     let m = if p.notdef_pua(face, cp)? {
                         let f2 = p.face_for(&mrpr, 0x41, msb, msi, None)?;
@@ -2758,7 +2786,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
                     if num_truthy(mrpr.spacing) {
                         adv += spacing_twips(mrpr.spacing.map_or(0.0, JsNumber::to_number));
                     }
-                    let mut g = Glyph::new(GlyphKind::Char, Ch::of(ch), cp, face, ms);
+                    let mut g = Glyph::new(GlyphKind::Char, Ch::of(&ch), cp, face, ms);
                     g.adv = adv;
                     g.asc = m.ascent * ms_size * 20.0;
                     g.desc = m.descent * ms_size * 20.0;

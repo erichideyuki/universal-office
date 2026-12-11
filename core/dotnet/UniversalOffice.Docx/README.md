@@ -41,7 +41,9 @@ var pdf2 = DocxLayoutPipeline.ToPdf(docx, SubstituteFontProvider.Shared,
 Fonts: the machine's fonts with the metric-compatible substitutes (Calibri → Carlito, Cambria → Caladea, Arial →
 Liberation Sans, Times New Roman → Liberation Serif, Courier New → Liberation Mono). On a Linux server install them
 (`apt-get install fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea`) or pass folders in
-`DocxPdfConverterOptions.FontDirectories`. Fonts embedded in the document come first.
+`DocxPdfConverterOptions.FontDirectories`. Fonts embedded in the document come first. Text and bullets in Symbol,
+Wingdings or Webdings (proprietary, never on a Linux server) are drawn as the Unicode characters their codes stand for,
+with an open font that has them: also install `fonts-dejavu-core` (the common bullets and marks) or `fonts-noto-core`.
 
 ## Markdown, HTML, .doc
 

@@ -142,7 +142,7 @@ The engine is a native library that comes with the package (`UniversalOffice.Nat
 Windows, Linux — glibc and Alpine's musl — and macOS, x64 and arm64). `SubstituteFontProvider.Shared` uses the fonts embedded in the
 document, then the installed ones, then installed metric-compatible open fonts —
 on Linux servers, install `fonts-liberation`, `fonts-crosextra-carlito` and
-`fonts-crosextra-caladea`. Workbooks and presentations: `UniversalOffice.Xlsx`
+`fonts-crosextra-caladea` (and `fonts-dejavu-core` for the bullets and symbols of Wingdings and Symbol). Workbooks and presentations: `UniversalOffice.Xlsx`
 (`XlsxWorkbook`, `XlsxExport`) and `UniversalOffice.Pptx` (`PptxPdf`, `PptxExport`,
 `PptxDeck`).
 

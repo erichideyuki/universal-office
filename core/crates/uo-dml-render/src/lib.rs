@@ -36,7 +36,6 @@ pub mod rules;
 pub mod smartart;
 pub mod source;
 pub mod symbol;
-mod symbol_data;
 pub mod table_style;
 mod table_styles_data;
 pub mod text;

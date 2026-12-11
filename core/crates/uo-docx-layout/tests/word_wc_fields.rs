@@ -52,8 +52,9 @@ struct Doc {
     pages: Vec<Vec<Line>>,
 }
 
-/// `normChar` (oracle-compare.ts); `symbols`: a character of the Symbol encoding's image drawn by a stand-in face
-/// (`symbol_map`, C6) reads as Word's PUA code does ("•").
+/// `normChar` (oracle-compare.ts); `symbols`: a character of a symbol font's image drawn by a stand-in face (the Symbol
+/// encoding `uo_fonts::symbol::adobe`, C6, and the Wingdings/Webdings tables, C6 extended) reads as Word's PUA code
+/// does ("•").
 fn norm_char(cp: u32, symbols: bool) -> String {
     const PUA: [u32; 9] = [0xf0b7, 0xf0a7, 0xf0d8, 0xf0fc, 0xf076, 0xf0a8, 0xf06e, 0xf0e0, 0xf0a1];
     const BUL: [u32; 19] = [
@@ -63,7 +64,13 @@ fn norm_char(cp: u32, symbols: bool) -> String {
     if PUA.contains(&cp) || BUL.contains(&cp) || (0xf020..=0xf0ff).contains(&cp) {
         return "•".into();
     }
-    if symbols && cp > 0x7f && (0x20..=0xfe).any(|c| uo_docx_layout::symbol_map::symbol_unicode(c) == Some(cp)) {
+    use uo_fonts::symbol::SymbolFont;
+    let in_table = |f: SymbolFont| f.table().contains(&cp);
+    if symbols
+        && cp > 0x7f
+        && ((0x20..=0xfe).any(|c| uo_fonts::symbol::adobe_symbol_unicode(c) == Some(cp))
+            || [SymbolFont::Wingdings, SymbolFont::Wingdings2, SymbolFont::Wingdings3, SymbolFont::Webdings].into_iter().any(in_table))
+    {
         return "•".into();
     }
     match cp {

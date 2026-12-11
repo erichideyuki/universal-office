@@ -3,14 +3,8 @@
 //! Wingdings/Symbol are the Office default; those fonts only exist on Windows, elsewhere the glyph
 //! would be the raw letter, so the equivalent Unicode symbol is drawn instead.
 
-use uo_jsnum::text::{is_js_space, to_lowercase};
-
-use crate::symbol_data::{SYMBOL, WEBDINGS, WINGDINGS, WINGDINGS2, WINGDINGS3};
-
-/// `norm` (`symbol-fonts.ts:417`): lower case without white space, `_` and `-`.
-fn norm(face: &str) -> String {
-    to_lowercase(face).chars().filter(|c| !is_js_space(*c) && *c != '_' && *c != '-').collect()
-}
+use uo_fonts::symbol::{SymbolFont, norm};
+use uo_jsnum::text::is_js_space;
 
 /// Symbol fonts that do NOT ship with Windows/Office (Monotype Sorts, Zapf Dingbats): the
 /// application has no glyph and draws the "missing glyph" box (measured in gd-676970).
@@ -18,15 +12,9 @@ fn is_missing(n: &str) -> bool {
     matches!(n, "monotypesorts" | "monotypesorts2" | "zapfdingbats" | "itczapfdingbats")
 }
 
+/// The table of a normalized name (the tables are `uo_fonts::symbol`, shared with Write).
 fn table(n: &str) -> Option<&'static [u32; 224]> {
-    Some(match n {
-        "symbol" => &SYMBOL,
-        "webdings" => &WEBDINGS,
-        "wingdings" => &WINGDINGS,
-        "wingdings2" => &WINGDINGS2,
-        "wingdings3" => &WINGDINGS3,
-        _ => return None,
-    })
+    SymbolFont::of_name(n).map(SymbolFont::table)
 }
 
 /// `isSymbolFont`: a symbol font with a known table (or one missing in the application)?

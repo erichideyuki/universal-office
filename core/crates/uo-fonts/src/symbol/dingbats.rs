@@ -1,5 +1,5 @@
 //! Symbol fonts (Symbol, Wingdings 1/2/3, Webdings) to Unicode (`symbol-fonts.ts`): codes 0x20-0xFF (the same
-//! in U+F020-F0FF); 0 = no mapping. Generated from the TS tables; do not edit by hand.
+//! in U+F020-F0FF); 0 = no mapping. Generated from the TS tables (moved from uo-dml-render); do not edit by hand.
 //!
 //! Data generated from dingbats.csv (mwilliamson/dingbat-to-unicode, from the Unicode document
 //! L2/12-368):
