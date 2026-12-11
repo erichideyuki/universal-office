@@ -177,11 +177,7 @@ impl<'a> Builder<'a> {
                 self.textbox(tb, depth)?;
             }
             if let Some(g) = r.ext().and_then(|e| e.group.as_deref()) {
-                for it in &g.items {
-                    if let Some(tb) = it.run.ext().and_then(|e| e.textbox.as_deref()) {
-                        self.textbox(tb, depth)?;
-                    }
-                }
+                self.group_textboxes(g, depth)?;
             }
         }
         let id = LParaId(u32_of(self.ldoc.paras.len())?);
@@ -198,6 +194,24 @@ impl<'a> Builder<'a> {
         });
         self.ldoc.by_para.insert(p.id, id);
         Ok(id)
+    }
+
+    /// The textboxes of a group's members, nested groups included (a `wpg:grpSp` inside a group: the `.doc` converter
+    /// and Word write them; the layout draws every level, `drawing::group_child`, so each box needs its story).
+    fn group_textboxes(&mut self, g: &'a uo_docx::model::run::DrawingGroup, depth: u32) -> LResult<()> {
+        if depth >= self.max_depth {
+            return Err(LayoutError::Limit(LimitKind::Depth));
+        }
+        for it in &g.items {
+            let Some(e) = it.run.ext() else { continue };
+            if let Some(tb) = e.textbox.as_deref() {
+                self.textbox(tb, depth)?;
+            }
+            if let Some(inner) = e.group.as_deref() {
+                self.group_textboxes(inner, depth + 1)?;
+            }
+        }
+        Ok(())
     }
 
     fn textbox(&mut self, tb: &'a uo_docx::model::run::DrawingTextbox, depth: u32) -> LResult<()> {

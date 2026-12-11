@@ -247,6 +247,23 @@ fn grouped(id: u32, at: (i64, i64), size: (u32, u32), story: Result<(&str, &str)
     )
 }
 
+/// A floating group whose box sits in a NESTED group (`wpg:grpSp` inside `wpg:wgp`, as the `.doc` converter and Word
+/// write a grouped group), `depth` levels down.
+fn nested_grouped(id: u32, at: (i64, i64), size: (u32, u32), depth: u32, content: &str) -> String {
+    let (cx, cy) = (u64::from(size.0) * 635, u64::from(size.1) * 635);
+    let xfrm = format!(r#"<a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/><a:chOff x="0" y="0"/><a:chExt cx="{cx}" cy="{cy}"/></a:xfrm>"#);
+    let mut inner = wsp(size, Ok(("1", content)), "");
+    for _ in 0..depth {
+        inner = format!(r#"<wpg:grpSp><wpg:cNvGrpSpPr/><wpg:grpSpPr>{xfrm}</wpg:grpSpPr>{inner}</wpg:grpSp>"#);
+    }
+    format!(
+        r#"<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="{}" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{}</wp:posOffset></wp:positionV><wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="{id}" name="g{id}"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup"><wpg:wgp><wpg:cNvGrpSpPr/><wpg:grpSpPr>{xfrm}</wpg:grpSpPr>{inner}</wpg:wgp></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>"#,
+        251_658_240 + id,
+        at.0 * 635,
+        at.1 * 635,
+    )
+}
+
 fn endnote_ref(id: u32) -> String {
     format!(r#"<w:r><w:rPr><w:rStyle w:val="ER"/></w:rPr><w:endnoteReference w:id="{id}"/></w:r>"#)
 }
@@ -394,6 +411,26 @@ fn the_every_path_document_lays_out() {
     assert!(with_content >= 4, "{with_content} boxes with content");
     assert!(l.pages.len() >= 2, "{} pages", l.pages.len());
     assert!(l.pages.iter().skip(1).any(|p| p.cells.as_ref().is_some_and(|c| !c.is_empty())));
+}
+
+/// A textbox inside a nested group (one and three levels down, and the plain group for reference) has its story derived
+/// and drawn: before 2026-12-11 the derive walk stopped at the group's own members and the layout failed with
+/// `Internal("textbox not derived")` (two `.doc` documents of the private corpus). A group member's text goes to the
+/// page's glyphs (not to an object's content lines), so the box's words are counted there: with content against empty.
+#[test]
+fn a_textbox_in_a_nested_group_lays_out() {
+    let (fonts, reg) = (OpenFonts::new(), hyph_registry());
+    let glyphs = |depth: u32, content: &str| {
+        let body = para("", &format!("{}{}", nested_grouped(1, (1440, 2000), (3000, 1200), depth, content), run(20, 1)));
+        let l = layout_bytes(&docx(&body, None, None, ""), &fonts, &reg, &opts()).unwrap();
+        check_indices(&l);
+        l.pages[0].page.list.glyphs.cp.len()
+    };
+    for depth in [0, 1, 3] {
+        let with = glyphs(depth, &para("", &run(6, 40)));
+        let without = glyphs(depth, &para("", ""));
+        assert!(with > without + 20, "depth {depth}: the nested box draws its words ({with} glyphs, {without} without them)");
+    }
 }
 
 #[test]

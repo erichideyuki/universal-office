@@ -4928,3 +4928,15 @@ pt_PT; downloaded only to choose the words, not shipped; `words.mjs --aff/--dic`
 "Before" = Word's rules before W14b (hyph-utf8 for fr/de/it/nl, Brazil's `pt-word` for pt-PT; `UO_W14_BEFORE=1`). The
 `hyphpara` paragraphs that still differ are points of words not measured ("starkniederschläge", "Mindenerin",
 "Choramingavam", "éléphantesque", "Gorgheggiamoglieli"); 3 of the 1,440 new paragraphs differ in line count.
+
+## Textboxes in nested groups (2026-12-11)
+
+- Defect: `derive.rs` derived the story of a group's own members only; a textbox in a group INSIDE a group
+  (`wpg:grpSp` in `wpg:wgp`, which the `.doc` converter writes for Word's grouped groups and Word writes itself) had no
+  `tb_of_drawing` entry, and the layout, which draws every level (`drawing::group_child`), failed with
+  `Internal("textbox not derived")` (`engine/floats.rs` `tb_blocks`). The chain walk (`collect_run_textboxes`) already
+  recursed.
+- Fix: `Deriver::group_textboxes` walks nested groups (depth-bounded by the derive's `max_depth`, `Limit(Depth)`).
+- Found by the corpus run in the clickCompliance API container (2026-12-11): two `.doc` documents (ids `t15-f82b1c84`,
+  `t70-bac737a9`) failed; both lay out now. Test: `tests/f7d.rs` `a_textbox_in_a_nested_group_lays_out` (synthetic,
+  one and three levels; fails with the old walk).

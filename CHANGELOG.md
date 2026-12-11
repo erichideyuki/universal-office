@@ -26,6 +26,11 @@ Changes per version of the published UniversalOffice packages (npm
   missing characters shared one ToUnicode entry, so copying the PDF repeated the first one for all of them; each now
   gets its own CID mapped to `.notdef` (`/CIDToGIDMap` is a stream only in a font with missing characters).
 
+### Write layout: textboxes in nested groups
+
+- A document with a textbox inside a group that is itself inside a group (common in `.doc` files with grouped
+  drawings) failed to lay out ("textbox not derived"); the box's text is now laid out and drawn.
+
 ## 0.10.0 — 2026-12-02
 
 All npm and NuGet packages ship as 0.10.0 (the products depend on
