@@ -165,7 +165,8 @@ fn each_script_asks_for_the_substitute_of_words_font_and_is_drawn_by_it() {
         by_sub.entry(sub).or_default().extend(cps(text));
     }
     for (sub, points) in &by_sub {
-        reg.push_family(sub, FontSource::Bundled, true, vec![HostFace::new(Variant::Regular, Arc::from(synth_font(sub, points, 1)))]).unwrap();
+        reg.push_family(sub, FontSource::Bundled, true, vec![HostFace::new(Variant::Regular, Arc::from(synth_font(sub, points, 1)))])
+            .unwrap();
     }
     let got = drawn(&layout(&reg, &doc, &o));
     for (font, ea, text, sub) in CASES {
@@ -247,7 +248,8 @@ fn sliced_mode_asks_for_the_slices_the_text_uses() {
     assert_eq!(got.get(&u32::from('日')), Some(&cjk_slices::slice_family("Noto Sans JP", jp('日'))));
     assert_eq!(got.get(&u32::from('한')), Some(&cjk_slices::slice_family("Noto Serif KR", kr)));
     // the bold run is drawn by the slice's bold face, not a synthetic bold
-    let bold_faces: Vec<_> = l.resources.faces.iter().filter(|f| f.bold && String::from_utf16_lossy(l.resources.sym(f.family)).contains('#')).collect();
+    let bold_faces: Vec<_> =
+        l.resources.faces.iter().filter(|f| f.bold && String::from_utf16_lossy(l.resources.sym(f.family)).contains('#')).collect();
     assert!(!bold_faces.is_empty() && bold_faces.iter().all(|f| !f.synth_bold));
 }
 
@@ -260,7 +262,8 @@ fn the_table_arriving_invalidates_the_incremental_layout() {
     let doc = document(&[("Calibri", None, false, "日本"), ("Calibri", None, false, "Latin text"), ("Calibri", None, false, "本日")]);
     let o = common::hyph::hyph_opts();
     let p = provider(&reg, PolicyName::Viewer).unwrap();
-    let mut eng = LayoutEngine::with_hyphenation(common::hyph::hyph_registry()).with_incremental(uo_docx_layout::incr::IncrConfig::default());
+    let mut eng =
+        LayoutEngine::with_hyphenation(common::hyph::hyph_registry()).with_incremental(uo_docx_layout::incr::IncrConfig::default());
     for _ in 0..2 {
         let _ = eng.relayout(DocView::new(&doc), &[], p.as_ref(), &o).unwrap();
     }
@@ -286,7 +289,8 @@ fn a_native_index_with_the_whole_family_draws_it() {
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("NotoSansJP-Regular.ttf"), synth_font("Noto Sans JP", &cps("日本語"), 0x2_0000)).unwrap();
     let cache = Arc::new(FaceCache::new(FontBudget::of(FontProfile::Desktop), FontLimits::default()));
-    let index = uo_fonts::system::SystemFontIndex::with_roots(vec![dir.clone(), common::repo().join("shared/fonts/files")], Arc::clone(&cache));
+    let index =
+        uo_fonts::system::SystemFontIndex::with_roots(vec![dir.clone(), common::repo().join("shared/fonts/files")], Arc::clone(&cache));
     let reg = Arc::new(FontRegistry::new(FontBudget::of(FontProfile::Desktop), cache).with_source(Arc::new(index)));
     let p = provider(&reg, PolicyName::ServerSubstitute).unwrap();
     assert!(p.cjk_slices().is_none(), "natively the CJK substitutes are whole");
@@ -297,4 +301,69 @@ fn a_native_index_with_the_whole_family_draws_it() {
     for cp in cps("日本語") {
         assert_eq!(got.get(&cp).map(String::as_str), Some("Noto Sans JP"), "U+{cp:04X}");
     }
+}
+
+/// Simplified Chinese in a Calibri run with a theme eastAsia slot and `zh-CN` (the A2 rule's MS Mincho, Word's Han face
+/// under a named slot): the simplified-only ideographs MS Mincho (and Noto Serif JP) lack go on down Word's measured Han
+/// order (`word-han.json`: Microsoft JhengHei draws them) to JhengHei's substitutes — Noto Sans TC lacks them too, Noto
+/// Sans SC (`cjk_coverage_substitutes`) has them; the ideograph Noto Serif JP has stays there.
+fn simplified_doc() -> uo_docx::Document {
+    let body = r#"<w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsiaTheme="minorEastAsia"/><w:lang w:eastAsia="zh-CN"/></w:rPr><w:t>测简试这漢</w:t></w:r></w:p>"#;
+    let bytes = common::docgen::docx(body, "", "");
+    let pkg = uo_opc::Package::open(&bytes, &Default::default(), &Default::default()).unwrap();
+    read_document(&pkg, &ReadOptions::default()).unwrap()
+}
+
+#[test]
+fn simplified_ideographs_go_on_to_the_next_family_that_has_them() {
+    let reg = browser();
+    for (fam, text) in [("Noto Serif JP", "漢"), ("Noto Sans TC", "漢"), ("Noto Sans SC", "测简试这漢")] {
+        reg.push_family(
+            fam,
+            FontSource::Bundled,
+            true,
+            vec![HostFace::new(Variant::Regular, Arc::from(synth_font(fam, &cps(text), 0x2_0000)))],
+        )
+        .unwrap();
+    }
+    let got = drawn(&layout(&reg, &simplified_doc(), &common::hyph::hyph_opts()));
+    for c in "测简试这".chars() {
+        assert_eq!(got.get(&u32::from(c)).map(String::as_str), Some("Noto Sans SC"), "{c}");
+    }
+    assert_eq!(got.get(&u32::from('漢')).map(String::as_str), Some("Noto Serif JP"));
+}
+
+/// The same in sliced mode: a code point no slice of Noto Serif JP (nor of Noto Sans TC) maps moves on — the slices of
+/// Noto Sans SC are asked for, and draw it.
+#[test]
+fn sliced_mode_moves_past_a_family_whose_slices_lack_the_character() {
+    let reg = sliced_browser();
+    let doc = simplified_doc();
+    let o = common::hyph::hyph_opts();
+    for c in "测简试这".chars() {
+        assert_eq!(cjk_slices::slice_of("Noto Serif JP", u32::from(c)), None, "{c}");
+        assert_eq!(cjk_slices::slice_of("Noto Sans TC", u32::from(c)), None, "{c}");
+    }
+    let _ = layout(&reg, &doc, &o);
+    let miss = missing(&reg);
+    let sc = |c: char| cjk_slices::slice_family("Noto Sans SC", cjk_slices::slice_of("Noto Sans SC", u32::from(c)).unwrap());
+    let jp = cjk_slices::slice_family("Noto Serif JP", cjk_slices::slice_of("Noto Serif JP", u32::from('漢')).unwrap());
+    for c in "测简试这".chars() {
+        assert!(miss.contains_key(&sc(c)), "{}: {miss:?}", sc(c));
+    }
+    assert!(miss.contains_key(&jp), "{jp}: {miss:?}");
+    let mut pushed = BTreeSet::new();
+    for c in "测简试这".chars() {
+        pushed.insert(sc(c));
+    }
+    pushed.insert(jp.clone());
+    for fam in &pushed {
+        let faces = vec![HostFace::new(Variant::Regular, Arc::from(synth_font(fam, &cps("测简试这漢"), 0x2_0000)))];
+        reg.push_family(fam, FontSource::Bundled, true, faces).unwrap();
+    }
+    let got = drawn(&layout(&reg, &doc, &o));
+    for c in "测简试这".chars() {
+        assert_eq!(got.get(&u32::from(c)), Some(&sc(c)), "{c}");
+    }
+    assert_eq!(got.get(&u32::from('漢')), Some(&jp));
 }

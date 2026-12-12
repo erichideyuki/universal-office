@@ -1352,3 +1352,13 @@ a multi-code-point ToUnicode entry, no `/ActualText`, no `/ReversedChars`.
 - **Tests**: `uo-pptx` `tests/pdf_script_substitutes.rs` (the oracle's `pp-fallback.pptx`: what is asked, the
   substitutes drawing Han, Arabic and Thai — 29 fewer missing glyphs, 3 more fonts — and the slices of Noto Sans JP
   asked and drawn per slice); `uo-xlsx` `tests/pdf_script_fallback.rs` (below, the Sheet PDF).
+
+## The symbol stand-ins copy Word's text (2026-12-12)
+
+The corpus verification after the symbol substitutes (uo-fonts "Symbol font substitutes") found the copied text of a
+Wingdings `l` (t278) and a Symbol `-` (t20) wrong: Word's PDF has ⚫ and − (its ToUnicode equivalents,
+`WORD_WINGDINGS_UNICODE`/`WORD_SYMBOL_UNICODE`), ours the private code, because the tables are chosen by the font name
+and the embedded font is now Countersign or Shearwater (`Shearwater-Bold` for Word's synthetic bold). `font.rs`
+`symbol_table`: Countersign → the Symbol table, Shearwater → the Wingdings table (the name followed by nothing or `-…`;
+Shearwater 2/3 and Skein keep the private codes, as Wingdings 2/3 and Webdings in Word). Test: `writer_unit.rs`
+`symbol_fonts_get_the_word_unicode_equivalents` (six more rows).

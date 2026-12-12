@@ -4998,11 +4998,8 @@ Word's — which family draws a character is the measured table (`uo_fonts::cata
   the whole substitute is absent, the slice of the character is asked as `"<Family>#<slice id>"` (bold → the slice's 700
   file), so the existing missing → fetch → push → relayout loop downloads exactly the slices the text uses. The table's
   identity is part of the incremental relayout's base and of the paragraph memo key.
-- **Metrics (declared difference)**: the substitute's own metrics are used where Word uses the fallback font's — the
-  line height and advances of the character's run are Noto's, not MS Gothic's or Arial's. The 1.3× East Asian line rule
-  still applies (the CJK substitutes carry the CJK code page bits, the slices too since this step); the CJK advances are
-  1 em in both. Arabic, Hebrew, Thai and the Indic scripts take Noto's taller ascent/descent, so their lines can be
-  taller than Word's with the Microsoft font; not measurable against Word (Word always has its fonts).
+- **Metrics**: superseded on 2026-12-12 ("Fallback line height" below): the line takes the Microsoft font's vertical
+  metrics, measured in Word; the substitute's advances stay its own (the CJK advances are 1 em in both).
 - **Side effects**: on a machine with the Office fonts nothing changes unless Word's font lacks a character (a rare
   ideograph in MS Gothic): then its substitute is asked too (a provider miss when it is not installed). The substitute of
   the run's own CJK/Indic font is asked before the chain's families when the run's font lacks the character.
@@ -5016,3 +5013,69 @@ Word's — which family draws a character is the measured table (`uo_fonts::cata
   family and draws with them (bold from the 700 face, no synthetic bold); the table arriving between two relayouts of the
   same engine and provider lays the text out again (`FallbackReason::Provider`); the server policy over a font folder
   with a whole Noto Sans JP draws it, and has no table.
+
+## Fallback line height; the Han continuation (2026-12-12)
+
+The corpus verification of the script substitutes (993 documents against Word's PDFs, `compare.py`): 24 documents got
+worse, all from the line height of a substitute (☐ in Noto Sans Symbols 2, 1.699 em; ・ in Noto Serif/Sans JP, ~1.44 em;
+several gained a page), and simplified Chinese under MS Mincho lost 测简试这 (.notdef). Measured in Word
+(`write/tools/fallback-lab/lines.mjs`; numbers and the Han faces in uo-fonts.md "Office fallback metrics and Word's Han
+continuation"): a fallback character grows the line exactly as a run in Word's fallback font does — that font's own
+ascent/descent (with the East Asian 15 % rule of a CJK font), under single, multiple and at-least spacing; an exact
+spacing keeps the line. ☐ in a Calibri line: Segoe UI Symbol, 14.78 pt against 13.44 (the substitute's own: 18.7; DejaVu
+Sans before the substitutes: 13.44, i.e. too short).
+
+- **Rule** (`para.rs` `face_for_drawn`, `Drawn { face, office }`; the glyph's metrics through `drawn_metrics` →
+  `fonts::office_face_metrics`): a face drawing a character in place of the Microsoft font Word draws it with takes that
+  font's ascent, descent, bare ascent and line height (`uo_fonts::catalog::office_metrics`, the numbers of the Windows
+  files run through the same `face_metrics`); underline, superscript offset and advances stay the face's. Word's font is:
+  1. the run's own font (by slot, or MS Mincho of the A2 rule) when the face standing in for it draws a character of a
+     script (`script_of`) or the A2 rule applies, and the face is not that font or its metric stand-in (`draws_as`);
+  2. the script substitute of the run's font (step 1 of "Script substitutes") — that font;
+  3. in Word's measured order of the script, the family whose substitute draws it; or the first family this host lacks
+     whose substitute is not here to say it lacks the character (`Sub::Absent`): whatever face then draws it (the chain's
+     stand-in, a later family) is measured as that family;
+  4. for the symbols, arrows and operators Word's table leaves to the general tail (`measured == 0`), the tail's first
+     missing Microsoft font with numbers (Segoe UI Symbol for ☐ ⮚ ★): the open symbol fonts after it (Noto Sans Symbols 2,
+     DejaVu Sans) are measured as Segoe UI Symbol — unless
+  5. the run's own font is not here (nor its metric stand-in): whether it has the symbol is unknown and Word draws it
+     with that font when it does (corpus: Aptos draws ☐ itself, t88; the ☐ of a check box content control is a run in
+     MS Gothic, `w:hint="eastAsia"`, t12/t165/t43 — Word's PDF has it in MS Gothic): the symbol is measured as the run's
+     font, its numbers when measured (`LineOf::Office`), else its stand-in's (`LineOf::Face`: no growth). A Calibri or
+     Arial run (Carlito, Liberation Sans) keeps rule 4: their coverage is the Microsoft font's.
+  Not when Word's font is here (its own numbers are the same anyway), not for the symbol-font codes (the C1 metrics of
+  Wingdings/Symbol still apply after), and never under `ts_script_fallbacks` (`ts_strict()`, the parity replays, the wasm
+  TS flag): no substitute and no Microsoft numbers there.
+- **Han continuation** (defect 2): Word's Han row is now `MS Mincho|MS Gothic, Microsoft JhengHei, Yu Gothic, Malgun
+  Gothic, MingLiU-ExtB` (uo-fonts). `script_substitute_face` returns `Found` / `Lacks` (a substitute is here — whole, or
+  the slice table knows the family and no slice maps the code point) / `Absent` (none here, or the slice that maps it is
+  not here yet), and after the regional substitute tries `cjk_coverage_substitutes` (Microsoft JhengHei → Noto Sans SC).
+  `Lacks` = Word's font lacks it too: the order goes on (Noto Serif JP lacks 测 → JhengHei → Noto Sans TC lacks it → Noto
+  Sans SC draws it, with JhengHei's numbers, as Word: 18.96 pt). `Absent` stops asking the later families' substitutes
+  (`pending`): a host still fetching the first one (the browser's missing → fetch loop, a slice on its way) does not
+  download the others. In sliced mode a code point absent from every slice of a family moves on to the next family's
+  slices.
+- **Results against Word** (`tests/fallback_line_height.rs`, the lab's documents laid out with Carlito/Liberation Serif
+  and synthetic substitutes 2 em tall, Word's heights read from `word-lines.json`): 200 lines (13 characters × 2 fonts ×
+  2 slot set-ups × 4 spacings, less 测 in a Times New Roman run without a slot) within 0.21 pt of Word (its 0.12 pt XPS
+  steps on two baselines); `ts_strict` keeps the substitute's own 22 pt; a ☐ of an absent Aptos run keeps the run's line
+  and of an absent MS Gothic run takes MS Gothic's ascent (`a_symbol_of_a_missing_run_font_is_measured_as_that_font`). Declared: Word drew 测 of a Times New Roman run
+  without a slot with SimSun in the lines lab and with JhengHei in the Han lab; the layout follows the latter.
+  `tests/script_substitutes.rs`: simplified ideographs go on to Noto Sans SC with whole fonts and in sliced mode (the SC
+  slices asked, the JP and TC tables lacking them), the slices of the first family only while it is pending.
+- **Corpus** (the 28 documents that got worse with the substitutes, the 19 that got better and 20 seeded unchanged
+  controls, re-exported in the clickCompliance API image with `UniversalOffice.Docx` + `.Fonts`, `compare.py` against
+  Word's PDFs; before = the build before the script substitutes, `rust-net`): of the 28, 15 are now better than before
+  (t15-e0e434f4 pix 0.610 → 0.967, t165-c4c018d0 0.318 → 0.966 and back to 3 pages, t165-d25f9705 0.585 → 0.995,
+  t12-47b59e7b 0.756 → 0.951, t20-edb51326 lines 0.926 → 0.985 and 6 pages as Word…), 10 the same, 3 below on one metric:
+  t165-d25f9705 and t169-67f9cded break one line differently (the advances: ☐ is 1 em in MS Gothic and 0.821 em in Noto
+  Sans Symbols 2; ➢ 0.960 em in Segoe UI Symbol, 1.012 in Noto) while their pixels went up; t43-a9057023 keeps the 19th
+  page of the substitutes (the ☐ lines now 14.27/14.82 pt against Word's 14.16/14.64 and the 13.43 before; the document
+  was already a page long, 18 against 17). Every one of the 19 better documents stays better; the 20 controls are
+  unchanged.
+- **Open**: the substitutes' advances are their own (☐ ➢ above, and every script); Word's would need the Microsoft
+  advances per character (as the symbol stand-ins have them) — a table of Segoe UI Symbol's (1,581 code points of the
+  symbol ranges, 550 runs) or a metric-compatible open stand-in; not done. Localized font names (ＭＳ 明朝) do not reach
+  `script_substitute`/`office_vertical` (the raw name is looked up), as before.
+- **Also**: uo-pdf writes Word's ToUnicode of Symbol and Wingdings codes for their open stand-ins (record `uo-pdf.md`):
+  the copied text of a Countersign `-` is − and of a Shearwater (synthetic bold too) `l` is ⚫, as in Word's PDF.

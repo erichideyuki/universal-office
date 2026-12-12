@@ -127,6 +127,16 @@ const OPEN_DESTS = [
   'slides/packages/slides/demo/fonts',
   'site/assets/fonts',
 ];
+/** `dest` already holds `src`: the same file (a hard link) or the same bytes. A regenerated file of the same size (the
+ * CJK slices, rebuilt with new tables) is NOT unchanged. */
+function unchanged(src, dest) {
+  if (!existsSync(dest)) return false;
+  const a = statSync(src), b = statSync(dest);
+  if (a.size !== b.size) return false;
+  if (a.ino && a.ino === b.ino && a.dev === b.dev) return true;
+  return readFileSync(src).equals(readFileSync(dest));
+}
+
 let openCopied = 0;
 if (existsSync(OPEN_SRC)) {
   const files = readdirSync(OPEN_SRC).filter((f) => /\.ttf$|^LICENSE-/.test(f));
@@ -134,7 +144,7 @@ if (existsSync(OPEN_SRC)) {
     mkdirSync(join(root, dir), { recursive: true });
     for (const f of files) {
       const src = join(OPEN_SRC, f), dest = join(root, dir, f);
-      if (!force && existsSync(dest) && statSync(dest).size === statSync(src).size) continue;
+      if (!force && unchanged(src, dest)) continue;
       copyFileSync(src, dest);
       openCopied++;
     }
@@ -144,7 +154,7 @@ console.log(`fonts:sync — substitutas abertas: ${openCopied} copiada(s) para $
 
 /**
  * Copies the files of `src` that pass `keep` into `<dest>/<sub>` of each base (hard link when the volume allows, else
- * a copy); an unchanged file (same size) stays. Returns how many were written, or -1 when `src` does not exist.
+ * a copy); an unchanged file (the same link, or the same bytes) stays. Returns how many were written, or -1 when `src` does not exist.
  */
 function mirror(src, keep, sub = '') {
   if (!existsSync(src)) return -1;
@@ -155,7 +165,7 @@ function mirror(src, keep, sub = '') {
     mkdirSync(to, { recursive: true });
     for (const f of files) {
       const from = join(src, f), dest = join(to, f);
-      if (!force && existsSync(dest) && statSync(dest).size === statSync(from).size) continue;
+      if (!force && unchanged(from, dest)) continue;
       rmSync(dest, { force: true });
       try { linkSync(from, dest); } catch { copyFileSync(from, dest); }
       n++;

@@ -18,6 +18,7 @@ pub struct BundledFamily {
 
 include!("catalog_tables.rs");
 
+pub mod office_metrics;
 pub mod script_fallbacks;
 
 /// The bundled family for a lowercase family key.
@@ -75,6 +76,23 @@ pub fn script_substitute_for(family: &str, script: script_fallbacks::Script) -> 
             .iter()
             .any(|(fam, tag, o)| *o == open && (*tag == script.tag() || (tag.is_empty() && office_falls_back_to(fam))));
     serves.then_some(open)
+}
+
+/// Open families that draw what a Microsoft CJK font has beyond its regional substitute: (lower-case Microsoft family,
+/// first and last code point, open family). Word draws the simplified-only ideographs a Japanese face lacks with
+/// Microsoft JhengHei (2026-12-12, `core/tests/fixtures/fallback-oracle/word-han.json`), whose substitute Noto Sans TC
+/// does not map them; Noto Sans SC is the same design (Source Han Sans) with the simplified forms. Malgun Gothic has
+/// extension A, Noto Sans KR does not.
+pub const CJK_COVERAGE_SUBSTITUTES: &[(&str, u32, u32, &str)] = &[
+    ("microsoft jhenghei", 0x2e80, 0x3_ffff, "Noto Sans SC"),
+    ("microsoft jhenghei ui", 0x2e80, 0x3_ffff, "Noto Sans SC"),
+    ("malgun gothic", 0x3400, 0x4dbf, "Noto Sans SC"),
+];
+
+/// The open families for `cp` of the Microsoft CJK font `family` (a lower-case key) beyond [`script_substitute`]
+/// ([`CJK_COVERAGE_SUBSTITUTES`]), in order.
+pub fn cjk_coverage_substitutes(family: &str, cp: u32) -> impl Iterator<Item = &'static str> + '_ {
+    CJK_COVERAGE_SUBSTITUTES.iter().filter(move |(f, lo, hi, _)| *f == family && (*lo..=*hi).contains(&cp)).map(|(_, _, _, o)| *o)
 }
 
 #[cfg(test)]
@@ -198,6 +216,15 @@ mod tests {
         let expected_probes: Vec<String> = probes_block.lines().flat_map(quoted).collect();
         let actual: Vec<String> = PROBE_FAMILIES.iter().map(|f| (*f).to_owned()).collect();
         assert_eq!(actual, expected_probes);
+    }
+
+    #[test]
+    fn cjk_coverage_beyond_the_regional_substitute() {
+        assert_eq!(cjk_coverage_substitutes("microsoft jhenghei", 0x6d4b).collect::<Vec<_>>(), ["Noto Sans SC"]);
+        assert_eq!(cjk_coverage_substitutes("malgun gothic", 0x3400).collect::<Vec<_>>(), ["Noto Sans SC"]);
+        assert_eq!(cjk_coverage_substitutes("malgun gothic", 0x6d4b).count(), 0);
+        assert_eq!(script_substitute("mingliu-extb", "hani"), Some("Noto Serif TC"));
+        assert_eq!(cjk_coverage_substitutes("ms mincho", 0x6d4b).count(), 0);
     }
 
     #[test]

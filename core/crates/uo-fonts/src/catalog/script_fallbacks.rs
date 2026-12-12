@@ -229,8 +229,13 @@ pub struct FallbackStyle {
     pub slot_named: bool,
 }
 
-const MS_MINCHO: &[&str] = &["MS Mincho"];
 const MS_GOTHIC: &[&str] = &["MS Gothic"];
+// Word's Han after the Japanese face (2026-12-12, `word-han.json`): the simplified-only ideographs in Microsoft JhengHei
+// (门 too, which Yu Gothic has), 說 in Yu Gothic, extension A in Malgun Gothic, extension B in MingLiU-ExtB — whatever
+// the run's language. Taken as "the first that has the glyph" in this order, the Windows fonts give Word's face for
+// every simplified ideograph and extension B; 說 and extension A go to Microsoft JhengHei (declared).
+const MS_MINCHO_HAN: &[&str] = &["MS Mincho", "Microsoft JhengHei", "Yu Gothic", "Malgun Gothic", "MingLiU-ExtB"];
+const MS_GOTHIC_HAN: &[&str] = &["MS Gothic", "Microsoft JhengHei", "Yu Gothic", "Malgun Gothic", "MingLiU-ExtB"];
 const BATANG: &[&str] = &["Batang"];
 const MALGUN: &[&str] = &["Malgun Gothic"];
 const PMINGLIU: &[&str] = &["PMingLiU"];
@@ -269,12 +274,13 @@ const SIMSUN: &[&str] = &["SimSun"];
 pub fn script_fallbacks(app: OfficeApp, script: Script, style: FallbackStyle) -> &'static [&'static str] {
     let s = style.serif;
     match (app, script) {
-        // Word: a named (or theme-referenced) eastAsia slot gives MS Mincho; a missing one follows the ascii face
+        // Word: a named (or theme-referenced) eastAsia slot gives MS Mincho; a missing one follows the ascii face; what
+        // the Japanese face lacks continues in Word's measured Han faces
         (OfficeApp::Word, Script::Hani) => {
             if style.slot_named || s {
-                MS_MINCHO
+                MS_MINCHO_HAN
             } else {
-                MS_GOTHIC
+                MS_GOTHIC_HAN
             }
         }
         (OfficeApp::Word, Script::Hang) => pick(s, BATANG, MALGUN),
@@ -484,6 +490,9 @@ mod tests {
         assert_eq!(first(Word, '漢', SANS), Some("MS Gothic"));
         assert_eq!(first(Word, '漢', SERIF), Some("MS Mincho"));
         assert_eq!(first(Word, '漢', NAMED), Some("MS Mincho"));
+        // what the Japanese face lacks (word-han.json): Microsoft JhengHei, Yu Gothic, Malgun Gothic, MingLiU-ExtB
+        assert_eq!(script_fallbacks(Word, Script::Hani, NAMED)[1..], ["Microsoft JhengHei", "Yu Gothic", "Malgun Gothic", "MingLiU-ExtB"]);
+        assert_eq!(script_fallbacks(Word, Script::Hani, SANS)[1..], script_fallbacks(Word, Script::Hani, SERIF)[1..]);
         assert_eq!(first(Word, '한', SANS), Some("Malgun Gothic"));
         assert_eq!(first(Word, '한', SERIF), Some("Batang"));
         assert_eq!(first(Word, 'ㄅ', SERIF), Some("PMingLiU"));

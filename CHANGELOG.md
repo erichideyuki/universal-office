@@ -32,7 +32,20 @@ Changes per version of the published UniversalOffice packages (npm
   components (fetched from the fonts folder like Carlito), the desktop app, and the server PDF/NuGet (found in the
   `UniversalOffice.Fonts` folder or the OS). A metric-compatible stand-in of Word's font that has the script keeps its
   place (Arial → Liberation Sans for Hebrew). On a machine with the Office fonts nothing changes. The lines of such text
-  take the open font's metrics.
+  take the line height Word gives them with Office's font, measured in Word (`write/tools/fallback-lab/lines.mjs`): a
+  character drawn by a fallback font grows the line exactly as a run in that font, so the open substitute lends its
+  glyphs and the line is measured with the Microsoft font's ascent and descent (`uo_fonts::catalog::office_metrics`, the
+  numbers of 60 fonts): ☐ in a Calibri line is Segoe UI Symbol's 14.8 pt at 11 pt (Noto Sans Symbols 2 alone gave
+  18.7 and added pages), ・ MS Mincho's. A symbol of a run whose own font is absent (Aptos, the MS Gothic of a check
+  box) is measured as that font.
+- Simplified Chinese no longer loses characters in a Japanese-font run: Word draws what MS Mincho/MS Gothic lack with
+  Microsoft JhengHei, then Yu Gothic, Malgun Gothic and MingLiU-ExtB (measured, whatever the run's language), and the
+  layout now continues down that order to the next font that has the character — with the open fonts, Noto Sans SC for
+  the simplified ideographs JhengHei's substitute Noto Sans TC lacks; in the browser, a code point absent from every
+  slice of a family moves on to the next family's slices. New substitutes: MingLiU-ExtB, PMingLiU-ExtB,
+  MingLiU_HKSCS-ExtB → Noto Serif TC.
+- PDF: text copied from Symbol and Wingdings codes drawn with their open stand-ins (Countersign, Shearwater) is Word's
+  (− for Symbol `-`, ⚫ for Wingdings `l`), as with the Microsoft fonts.
 - In the browser the CJK families come from `@universal-office/font-files-cjk` in slices: only when a document has CJK
   text the fonts lack does the component fetch the slice table (`<fonts>/cjk/cjk-slices.bin`, 137 KB, generated with the
   slices) and then exactly the slices the text uses (`<fonts>/cjk/<file>-400-<id>.ttf`, the 700 file for bold), from

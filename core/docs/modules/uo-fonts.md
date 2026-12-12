@@ -2436,3 +2436,71 @@ character), so the measured fallback reaches the screen as the TAIL of those sta
   keep the per-script order (Windows with Segoe UI Symbol installed draws arrows in it before Cambria Math; Excel/
   PowerPoint pick per script). On a machine without the Office fonts every family of the tail is an open substitute
   with its script's range, so the pick is the table's. Bidi and shaping on screen are front D.
+
+## Office fallback metrics and Word's Han continuation (2026-12-12)
+
+Two defects of the corpus verification of "every script" (993 documents, Word's PDFs as reference): 24 documents grew
+lines or pages because an open substitute drew a fallback character with its OWN line height (Noto Sans Symbols 2 for ☐
+1.699 em against Segoe UI Symbol's 1.330; Noto Serif JP for ・ ~1.44 em), and simplified Chinese in a Japanese-face run
+lost 测简试这 (.notdef: only MS Mincho's substitute, Noto Serif JP, was asked). Ground rule (maintainer): behaviour is
+measured in Word; only the delivery of fonts is ours — a substitute reproduces what Word does with the Office font.
+
+**Lab** `write/tools/fallback-lab/lines.mjs` (Word 365 16.0.20625, pt-BR, COM through `word-lock.mjs`, XPS in
+`%TEMP%/uo-fallback-lab`, origins in pt under Word's 4/3 page transform):
+- `lines`: Calibri and Times New Roman 11 pt × slots `unset`/`theme` × spacing single, multiple 1.15, exactly 15 pt, at
+  least 14 pt; per test a line `#n Abc <T> def` between plain lines, the test line's height above/below its baseline from
+  the neighbours' baselines (the plain split from the first baseline and the top margin), and Word's face for T. 28 tests:
+  ☐ ☒ ⮚ ・ 漢 测 (with and without zh-CN) あ 한 ก ع א ह ★ ✓ ⇒ 𝐀 😀, Wingdings `l` (regular, bold, `w:sym`), Symbol `-`/`a`
+  (run and `w:sym`), and the same characters in the fallback family BY NAME (Segoe UI Symbol, MS Gothic, MS Mincho,
+  Cambria Math). Fixture `core/tests/fixtures/fallback-oracle/word-lines.json`.
+- `han`: per run font and slot set-up, 13 configurations (no slot / zh-CN / zh-TW / ja-JP / ko-KR; eastAsia SimSun,
+  Microsoft YaHei, MS Mincho, MS Gothic, the run's own font; with and without zh-CN) over 测简试这们说门东车 (simplified
+  only), 們這說爲會國 (traditional), 㐀㑇 (extension A), 𠀀𠂇 (extension B), 漢字: the face of every character, .notdef
+  per glyph. Fixture `word-han.json`.
+
+**Measured** (Calibri 11, single; above + below the baseline, pt; Word's positions come in 0.12 pt steps):
+
+| Line | Word's face | Height | Same text in that face by name |
+|---|---|---|---|
+| plain | Calibri | 10.44 + 3.00 = 13.44 | — |
+| ☐ ⮚ ★ ✓ | Segoe UI Symbol | 11.76–11.88 + 3.00 = 14.76–14.88 | 14.76 |
+| ・ 漢 あ (no slot / theme slot) | MS Gothic / MS Mincho | 11.16 + 3.12 = 14.28 | 14.28 / 14.28 |
+| 测 | Microsoft JhengHei | 13.92 + 5.04 = 18.96 | — |
+| 한 | Malgun Gothic | 14.28 + 4.80 = 19.08 | — |
+| ก / ह | Leelawadee UI / Nirmala UI | 14.76 / 14.88 | — |
+| 😀 | Segoe UI Emoji | 14.91 | — |
+| ⇒ 𝐀 | Cambria Math | 13.32–13.44 (no growth: its typo metrics) | 13.35 |
+| ع א | Calibri itself | 13.46 / 13.32 | — |
+| Wingdings `l` (bold: Word's `BoldSimulation`, as our synthetic bold of Shearwater) / Symbol | the font | 13.44 / 14.04 (C1 rule) | — |
+
+Exactly 15 pt: every line 15.00 (±0.02). At least 14 pt: max(14, the line above). Multiple 1.15: the C1b rule over the
+fallback face's own height (☐: 16.94). Times New Roman alike (plain 12.60; ☐ 14.78; 漢 14.28). So **Word grows the line by
+the fallback font's own metrics, exactly as a run in that font** — the engine's `face_metrics` of the Microsoft file
+(win or typo by fsSelection bit 7, the East Asian 15 % rule by the CJK code page bits) gives every row within 0.21 pt.
+
+Han (`word-han.json`), every language and both run fonts: no slot / a slot naming MS Mincho or MS Gothic → the Japanese
+face for what it has, then 测简试这们说门东车 in **Microsoft JhengHei** (门 too, which Yu Gothic has), 說 in **Yu Gothic**,
+㐀㑇 in **Malgun Gothic**, 𠀀𠂇 in **MingLiU-ExtB**; eastAsia SimSun or Microsoft YaHei → that font for everything but
+extension B (PMingLiU-ExtB / MingLiU-ExtB). The language never changes it. Coverage on this machine (cmap): JhengHei has
+all of the simplified and traditional samples and extension A; Yu Gothic only 门 of the simplified; Malgun none of them;
+the Google Fonts Noto CJK: SC has all simplified + traditional + 㐀㑇 + 𠂇; TC lacks 测简试这们说 (has 门东车), JP/KR lack
+测简试这们说东.
+
+**Code.**
+- `catalog::office_metrics` (new): `OfficeVertical` (unitsPerEm, hhea, OS/2 typo and win, fsSelection,
+  ulCodePageRange1 of the regular face) for 60 Microsoft families — every Word fallback family with an open substitute,
+  the CJK/Indic/Thai families a document names, Arial and Times New Roman (their Arabic/Hebrew substitutes) — and
+  `office_vertical(key)`; `OfficeVertical::metrics()` is a `FontMetrics` the layouts compute the line from. Numbers only,
+  printed by `write/tools/fallback-lab/office-metrics.mjs` from `C:\Windows\Fonts` and the Office cloud cache (bold faces
+  equal where Windows has them; Angsana New bold differs slightly, the regular is kept; Lao UI not on the machine).
+- `script_fallbacks`: Word's Han row continues after the Japanese face — `MS Mincho|MS Gothic, Microsoft JhengHei, Yu
+  Gothic, Malgun Gothic, MingLiU-ExtB`, taken as "the first that has the glyph": with the Windows fonts it gives Word's
+  face for every simplified ideograph and extension B; 說 and extension A go to JhengHei (Word: Yu Gothic / Malgun
+  Gothic — declared, same scripts, near metrics). PowerPoint/Excel rows unchanged (not measured here).
+- `SCRIPT_SUBSTITUTES` (catalog.ts → catalog_tables.rs): MingLiU-ExtB, PMingLiU-ExtB, MingLiU_HKSCS-ExtB → Noto Serif TC.
+- `CJK_COVERAGE_SUBSTITUTES` / `cjk_coverage_substitutes(family, cp)` (Rust only): open families for what a Microsoft CJK
+  font has beyond its regional substitute — Microsoft JhengHei (UI) → Noto Sans SC (same design, the simplified forms),
+  Malgun Gothic extension A → Noto Sans SC.
+- Tests: `office_metrics` unit tests (keys, the families of Word's chains), `script_fallbacks` (the Han row),
+  `catalog` (coverage substitutes, ExtB rows, every chain family has a substitute). The layout's tests are in
+  `uo-docx-layout.md` "Fallback line height".

@@ -1,0 +1,6238 @@
+{
+ "app": "word",
+ "measured": "2026-12-12",
+ "office": {
+  "build": "16.0.20625",
+  "version": "16.0",
+  "install": 1046,
+  "ui": 1046
+ },
+ "sizePt": 11,
+ "note": "above/below: the test line's height over and under its baseline (pt), from the baselines of the plain lines around it",
+ "results": [
+  {
+   "font": "Calibri",
+   "config": "unset",
+   "spacing": "single",
+   "plain": {
+    "above": 10.44,
+    "below": 3,
+    "height": 13.44
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 11.76,
+     "below": 3.024,
+     "height": 14.784,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 3,
+     "height": 14.876,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 13.92,
+     "below": 5.04,
+     "height": 18.96,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.04,
+     "below": 5.07,
+     "height": 19.11,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.04,
+     "below": 3.12,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.28,
+     "below": 4.8,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.44,
+     "below": 3.024,
+     "height": 13.464,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.316,
+     "below": 3,
+     "height": 13.316,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 3,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 3,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.44,
+     "below": 2.88,
+     "height": 13.32,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.44,
+     "below": 3,
+     "height": 13.44,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.91,
+     "below": 3,
+     "height": 14.91,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.44,
+     "below": 3,
+     "height": 13.44,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.32,
+     "below": 3,
+     "height": 13.32,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.44,
+     "below": 3.024,
+     "height": 13.464,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 10.916,
+     "below": 3,
+     "height": 13.916,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.47,
+     "below": 2.88,
+     "height": 13.35,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "unset",
+   "spacing": "m115",
+   "plain": {
+    "above": 10.44,
+    "below": 5.04,
+    "height": 15.48
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 11.76,
+     "below": 5.184,
+     "height": 16.944,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 5.16,
+     "height": 17.036,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.76,
+     "below": 5.16,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.16,
+     "below": 5.28,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.04,
+     "below": 5.28,
+     "height": 16.32,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 14.04,
+     "below": 7.8,
+     "height": 21.84,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.07,
+     "below": 7.8,
+     "height": 21.87,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.16,
+     "below": 5.16,
+     "height": 16.32,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.16,
+     "below": 7.68,
+     "height": 21.84,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 11.88,
+     "below": 5.16,
+     "height": 17.04,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.32,
+     "below": 5.064,
+     "height": 15.384,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.436,
+     "below": 4.92,
+     "height": 15.356,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 5.16,
+     "height": 17.04,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 5.16,
+     "height": 17.04,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.44,
+     "below": 4.92,
+     "height": 15.36,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.47,
+     "below": 5.04,
+     "height": 15.51,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.76,
+     "below": 5.16,
+     "height": 16.92,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.44,
+     "below": 5.04,
+     "height": 15.48,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.32,
+     "below": 5.04,
+     "height": 15.36,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.32,
+     "below": 5.064,
+     "height": 15.384,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.036,
+     "below": 4.92,
+     "height": 15.956,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 5.04,
+     "height": 16.08,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 10.92,
+     "below": 5.04,
+     "height": 15.96,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 5.28,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.19,
+     "below": 5.16,
+     "height": 16.35,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.44,
+     "below": 5.04,
+     "height": 15.48,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "unset",
+   "spacing": "exact15",
+   "plain": {
+    "above": 12,
+    "below": 3,
+    "height": 15
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "unset",
+   "spacing": "atLeast14",
+   "plain": {
+    "above": 11.04,
+    "below": 2.88,
+    "height": 13.92
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 3,
+     "height": 14.876,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 3,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 14.16,
+     "below": 4.92,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.16,
+     "below": 4.95,
+     "height": 19.11,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.4,
+     "below": 4.68,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 11.16,
+     "below": 3.024,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.036,
+     "below": 3,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 11.16,
+     "below": 2.88,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12.03,
+     "below": 2.88,
+     "height": 14.91,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 11.16,
+     "below": 3,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 11.16,
+     "below": 3.024,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.036,
+     "below": 3,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.16,
+     "below": 3,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 11.19,
+     "below": 3,
+     "height": 14.19,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "theme",
+   "spacing": "single",
+   "plain": {
+    "above": 10.44,
+    "below": 3,
+    "height": 13.44
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 11.76,
+     "below": 3.024,
+     "height": 14.784,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 3,
+     "height": 14.876,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 13.92,
+     "below": 5.04,
+     "height": 18.96,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.04,
+     "below": 5.07,
+     "height": 19.11,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.04,
+     "below": 3.12,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.28,
+     "below": 4.8,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.44,
+     "below": 3.024,
+     "height": 13.464,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.316,
+     "below": 3,
+     "height": 13.316,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 3,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 3,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.44,
+     "below": 2.88,
+     "height": 13.32,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.44,
+     "below": 3,
+     "height": 13.44,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.91,
+     "below": 3,
+     "height": 14.91,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.44,
+     "below": 3,
+     "height": 13.44,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.32,
+     "below": 3,
+     "height": 13.32,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.44,
+     "below": 3.024,
+     "height": 13.464,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 10.916,
+     "below": 3,
+     "height": 13.916,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 11.76,
+     "below": 3,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.47,
+     "below": 2.88,
+     "height": 13.35,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "theme",
+   "spacing": "m115",
+   "plain": {
+    "above": 10.44,
+    "below": 5.04,
+    "height": 15.48
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 11.76,
+     "below": 5.184,
+     "height": 16.944,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 5.16,
+     "height": 17.036,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.76,
+     "below": 5.16,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.16,
+     "below": 5.28,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.04,
+     "below": 5.28,
+     "height": 16.32,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 14.04,
+     "below": 7.8,
+     "height": 21.84,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.07,
+     "below": 7.8,
+     "height": 21.87,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.16,
+     "below": 5.16,
+     "height": 16.32,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.16,
+     "below": 7.68,
+     "height": 21.84,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 11.88,
+     "below": 5.16,
+     "height": 17.04,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.32,
+     "below": 5.064,
+     "height": 15.384,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.436,
+     "below": 4.92,
+     "height": 15.356,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 5.16,
+     "height": 17.04,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 5.16,
+     "height": 17.04,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.44,
+     "below": 4.92,
+     "height": 15.36,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.47,
+     "below": 5.04,
+     "height": 15.51,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.76,
+     "below": 5.16,
+     "height": 16.92,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.44,
+     "below": 5.04,
+     "height": 15.48,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.32,
+     "below": 5.04,
+     "height": 15.36,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.32,
+     "below": 5.064,
+     "height": 15.384,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.036,
+     "below": 4.92,
+     "height": 15.956,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 5.04,
+     "height": 16.08,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 10.92,
+     "below": 5.04,
+     "height": 15.96,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 5.28,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.19,
+     "below": 5.16,
+     "height": 16.35,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.44,
+     "below": 5.04,
+     "height": 15.48,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "theme",
+   "spacing": "exact15",
+   "plain": {
+    "above": 12,
+    "below": 3,
+    "height": 15
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "theme",
+   "spacing": "atLeast14",
+   "plain": {
+    "above": 11.04,
+    "below": 2.88,
+    "height": 13.92
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 3,
+     "height": 14.876,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 3,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 14.16,
+     "below": 4.92,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.16,
+     "below": 4.95,
+     "height": 19.11,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.4,
+     "below": 4.68,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 11.16,
+     "below": 3.024,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.036,
+     "below": 3,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": "Calibri",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 11.16,
+     "below": 2.88,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12.03,
+     "below": 2.88,
+     "height": 14.91,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 11.16,
+     "below": 3,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 11.16,
+     "below": 3.024,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.036,
+     "below": 3,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.16,
+     "below": 3,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.04,
+     "below": 3,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 2.88,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 11.19,
+     "below": 3,
+     "height": 14.19,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "unset",
+   "spacing": "single",
+   "plain": {
+    "above": 10.2,
+    "below": 2.4,
+    "height": 12.6
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 2.784,
+     "height": 14.784,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 2.76,
+     "height": 14.636,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.19,
+     "below": 3.12,
+     "height": 14.31,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 11.04,
+     "below": 3.24,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "Batang",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.32,
+     "below": 2.424,
+     "height": 12.744,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.32,
+     "below": 2.396,
+     "height": 12.716,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.44,
+     "below": 2.52,
+     "height": 12.96,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.44,
+     "below": 2.52,
+     "height": 12.96,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.88,
+     "below": 2.79,
+     "height": 14.67,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.32,
+     "below": 2.4,
+     "height": 12.72,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.2,
+     "below": 2.52,
+     "height": 12.72,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.32,
+     "below": 2.424,
+     "height": 12.744,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.16,
+     "below": 2.396,
+     "height": 13.556,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 2.52,
+     "height": 13.56,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.04,
+     "below": 2.4,
+     "height": 13.44,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.56,
+     "below": 2.43,
+     "height": 12.99,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "unset",
+   "spacing": "m115",
+   "plain": {
+    "above": 10.32,
+    "below": 4.2,
+    "height": 14.52
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 11.88,
+     "below": 5.064,
+     "height": 16.944,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 4.92,
+     "height": 16.796,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.16,
+     "below": 5.16,
+     "height": 16.32,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.28,
+     "below": 5.16,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 11.28,
+     "below": 5.16,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 11.31,
+     "below": 5.16,
+     "height": 16.47,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.16,
+     "below": 5.28,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 11.04,
+     "below": 5.52,
+     "height": 16.56,
+     "faces": [
+      {
+       "family": "Batang",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.32,
+     "below": 4.344,
+     "height": 14.664,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.316,
+     "below": 4.2,
+     "height": 14.516,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.68,
+     "below": 4.2,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.56,
+     "below": 4.35,
+     "height": 14.91,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.44,
+     "below": 4.2,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.32,
+     "below": 4.2,
+     "height": 14.52,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.32,
+     "below": 4.344,
+     "height": 14.664,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.036,
+     "below": 4.44,
+     "height": 15.476,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 4.44,
+     "height": 15.48,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.16,
+     "below": 4.44,
+     "height": 15.6,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 5.28,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.16,
+     "below": 5.31,
+     "height": 16.47,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.56,
+     "below": 4.32,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "unset",
+   "spacing": "exact15",
+   "plain": {
+    "above": 12,
+    "below": 3,
+    "height": 15
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Batang",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "unset",
+   "spacing": "atLeast14",
+   "plain": {
+    "above": 11.64,
+    "below": 2.28,
+    "height": 13.92
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 2.784,
+     "height": 14.784,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.996,
+     "below": 2.76,
+     "height": 14.756,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "SimSun",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.31,
+     "below": 3.12,
+     "height": 14.43,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 11.16,
+     "below": 3.24,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "Batang",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 2.64,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 11.76,
+     "below": 2.424,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.636,
+     "below": 2.4,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 2.64,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 11.64,
+     "below": 2.4,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 11.76,
+     "below": 2.28,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12.03,
+     "below": 2.76,
+     "height": 14.79,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 11.76,
+     "below": 2.28,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 11.76,
+     "below": 2.4,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 11.76,
+     "below": 2.424,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.636,
+     "below": 2.4,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.76,
+     "below": 2.28,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.76,
+     "below": 2.4,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 2.64,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 11.79,
+     "below": 2.4,
+     "height": 14.19,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "theme",
+   "spacing": "single",
+   "plain": {
+    "above": 10.2,
+    "below": 2.4,
+    "height": 12.6
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 2.784,
+     "height": 14.784,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 2.76,
+     "height": 14.636,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 14.04,
+     "below": 5.04,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.04,
+     "below": 5.04,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.19,
+     "below": 3.12,
+     "height": 14.31,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.28,
+     "below": 4.8,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.32,
+     "below": 2.424,
+     "height": 12.744,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.32,
+     "below": 2.396,
+     "height": 12.716,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.44,
+     "below": 2.52,
+     "height": 12.96,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.44,
+     "below": 2.52,
+     "height": 12.96,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.88,
+     "below": 2.79,
+     "height": 14.67,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.32,
+     "below": 2.4,
+     "height": 12.72,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.2,
+     "below": 2.52,
+     "height": 12.72,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.32,
+     "below": 2.424,
+     "height": 12.744,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.16,
+     "below": 2.396,
+     "height": 13.556,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 2.52,
+     "height": 13.56,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.04,
+     "below": 2.4,
+     "height": 13.44,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.56,
+     "below": 2.43,
+     "height": 12.99,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "theme",
+   "spacing": "m115",
+   "plain": {
+    "above": 10.32,
+    "below": 4.2,
+    "height": 14.52
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 11.88,
+     "below": 5.064,
+     "height": 16.944,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.876,
+     "below": 4.92,
+     "height": 16.796,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.16,
+     "below": 5.16,
+     "height": 16.32,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.28,
+     "below": 5.16,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 14.16,
+     "below": 7.8,
+     "height": 21.96,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.07,
+     "below": 7.8,
+     "height": 21.87,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.28,
+     "below": 5.16,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.28,
+     "below": 7.68,
+     "height": 21.96,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 10.32,
+     "below": 4.344,
+     "height": 14.664,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 10.316,
+     "below": 4.2,
+     "height": 14.516,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 11.88,
+     "below": 5.04,
+     "height": 16.92,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 10.68,
+     "below": 4.2,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 10.56,
+     "below": 4.35,
+     "height": 14.91,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 10.44,
+     "below": 4.2,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 10.32,
+     "below": 4.2,
+     "height": 14.52,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 10.32,
+     "below": 4.344,
+     "height": 14.664,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.036,
+     "below": 4.44,
+     "height": 15.476,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.04,
+     "below": 4.44,
+     "height": 15.48,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.16,
+     "below": 4.44,
+     "height": 15.6,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 11.88,
+     "below": 4.92,
+     "height": 16.8,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.16,
+     "below": 5.28,
+     "height": 16.44,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.16,
+     "below": 5.31,
+     "height": 16.47,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 10.56,
+     "below": 4.32,
+     "height": 14.88,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "theme",
+   "spacing": "exact15",
+   "plain": {
+    "above": 12,
+    "below": 3,
+    "height": 15
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 12,
+     "below": 3.024,
+     "height": 15.024,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.996,
+     "below": 3,
+     "height": 14.996,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 12,
+     "below": 3.03,
+     "height": 15.03,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 12,
+     "below": 3,
+     "height": 15,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "theme",
+   "spacing": "atLeast14",
+   "plain": {
+    "above": 11.64,
+    "below": 2.28,
+    "height": 13.92
+   },
+   "tests": [
+    {
+     "id": "box",
+     "text": "☐",
+     "above": 12,
+     "below": 2.784,
+     "height": 14.784,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "box-x",
+     "text": "☒",
+     "above": 11.996,
+     "below": 2.76,
+     "height": 14.756,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☒"
+      }
+     ]
+    },
+    {
+     "id": "arrow-2b9a",
+     "text": "⮚",
+     "above": 11.88,
+     "below": 2.76,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "⮚"
+      }
+     ]
+    },
+    {
+     "id": "kata-dot",
+     "text": "・",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "han",
+     "text": "漢",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "漢"
+      }
+     ]
+    },
+    {
+     "id": "han-sc",
+     "text": "测",
+     "above": 14.16,
+     "below": 4.92,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "han-sc-zhcn",
+     "text": "测",
+     "lang": "zh-CN",
+     "above": 14.16,
+     "below": 5.07,
+     "height": 19.23,
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "text": "测"
+      }
+     ]
+    },
+    {
+     "id": "hira",
+     "text": "あ",
+     "above": 11.16,
+     "below": 3.12,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "あ"
+      }
+     ]
+    },
+    {
+     "id": "hang",
+     "text": "한",
+     "above": 14.4,
+     "below": 4.68,
+     "height": 19.08,
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "text": "한"
+      }
+     ]
+    },
+    {
+     "id": "thai",
+     "text": "ก",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "text": "ก"
+      }
+     ]
+    },
+    {
+     "id": "arab",
+     "text": "ع",
+     "above": 11.76,
+     "below": 2.424,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "ع"
+      }
+     ]
+    },
+    {
+     "id": "hebr",
+     "text": "א",
+     "above": 11.636,
+     "below": 2.4,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "text": "א"
+      }
+     ]
+    },
+    {
+     "id": "deva",
+     "text": "ह",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "text": "ह"
+      }
+     ]
+    },
+    {
+     "id": "star",
+     "text": "★",
+     "above": 12,
+     "below": 2.64,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "★"
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "text": "✓",
+     "above": 12,
+     "below": 2.76,
+     "height": 14.76,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "✓"
+      }
+     ]
+    },
+    {
+     "id": "dbl-arrow",
+     "text": "⇒",
+     "above": 11.64,
+     "below": 2.4,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    },
+    {
+     "id": "math-a",
+     "text": "𝐀",
+     "above": 11.76,
+     "below": 2.28,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "𝐀"
+      }
+     ]
+    },
+    {
+     "id": "emoji",
+     "text": "😀",
+     "above": 12.03,
+     "below": 2.76,
+     "height": 14.79,
+     "faces": []
+    },
+    {
+     "id": "wd-run",
+     "text": "l",
+     "font": "Wingdings",
+     "above": 11.76,
+     "below": 2.28,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-run-bold",
+     "text": "l",
+     "font": "Wingdings",
+     "bold": true,
+     "above": 11.76,
+     "below": 2.4,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "wd-sym",
+     "text": null,
+     "sym": [
+      "Wingdings",
+      "F06C"
+     ],
+     "above": 11.76,
+     "below": 2.424,
+     "height": 14.184,
+     "faces": [
+      {
+       "family": null,
+       "text": "l"
+      }
+     ]
+    },
+    {
+     "id": "sym-run",
+     "text": "-",
+     "font": "Symbol",
+     "above": 11.636,
+     "below": 2.4,
+     "height": 14.036,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "sym-run-a",
+     "text": "a",
+     "font": "Symbol",
+     "above": 11.76,
+     "below": 2.28,
+     "height": 14.04,
+     "faces": [
+      {
+       "family": null,
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "id": "sym-sym",
+     "text": null,
+     "sym": [
+      "Symbol",
+      "F02D"
+     ],
+     "above": 11.76,
+     "below": 2.4,
+     "height": 14.16,
+     "faces": [
+      {
+       "family": null,
+       "text": "-"
+      }
+     ]
+    },
+    {
+     "id": "x-segoe-symbol",
+     "text": "☐",
+     "font": "Segoe UI Symbol",
+     "above": 12,
+     "below": 2.64,
+     "height": 14.64,
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "text": "☐"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-gothic",
+     "text": "・",
+     "font": "MS Gothic",
+     "above": 11.28,
+     "below": 3.12,
+     "height": 14.4,
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-ms-mincho",
+     "text": "・",
+     "font": "MS Mincho",
+     "above": 11.28,
+     "below": 3,
+     "height": 14.28,
+     "faces": [
+      {
+       "family": "MS Mincho",
+       "text": "・"
+      }
+     ]
+    },
+    {
+     "id": "x-cambria-math",
+     "text": "⇒",
+     "font": "Cambria Math",
+     "above": 11.79,
+     "below": 2.4,
+     "height": 14.19,
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "text": "⇒"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

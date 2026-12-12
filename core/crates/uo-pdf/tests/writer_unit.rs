@@ -726,6 +726,13 @@ fn symbol_fonts_get_the_word_unicode_equivalents() {
         ("SymbolMTx", 0xf0b7, "f0b7"),
         ("Carlito", 0xf0b7, "f0b7"),
         ("Symbol", 0x41, "0041"),
+        // the open stand-ins of Symbol and Wingdings (uo-fonts "Symbol font substitutes"), synthetic bold included
+        ("Countersign", 0xf02d, "2212"),
+        ("Countersign-Bold", 0xf0b7, "2022"),
+        ("Shearwater", 0xf06c, "26ab"),
+        ("Shearwater-Bold", 0xf06c, "26ab"),
+        ("Shearwater2", 0xf06c, "f06c"),
+        ("Shearwater3", 0xf06c, "f06c"),
     ] {
         let mut d = doc(false);
         let font = d.embed_font(name, Arc::from(b"x".as_slice()), Mock);

@@ -174,6 +174,9 @@ export const SCRIPT_SUBSTITUTES: readonly (readonly [string, string, string])[] 
   ['pmingliu', '', 'Noto Serif TC'],
   ['mingliu', '', 'Noto Serif TC'],
   ['mingliu_hkscs', '', 'Noto Serif TC'],
+  ['mingliu-extb', '', 'Noto Serif TC'],
+  ['pmingliu-extb', '', 'Noto Serif TC'],
+  ['mingliu_hkscs-extb', '', 'Noto Serif TC'],
   ['microsoft jhenghei', '', 'Noto Sans TC'],
   ['microsoft jhenghei ui', '', 'Noto Sans TC'],
   // Korean

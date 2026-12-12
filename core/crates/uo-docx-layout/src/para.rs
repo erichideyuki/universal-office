@@ -27,7 +27,10 @@ use crate::model::DocFormatting;
 use crate::model::{JsNumber, NumKey, PPr, ParaProps, Paragraph, RPr, Run};
 use crate::output::{TabAlign, TabStop};
 use crate::word::{self, ColorRef, FontSlot, LevelSrc, NumberMarker};
-use uo_fonts::catalog::script_fallbacks::{FallbackStyle, OfficeApp, Script, WordChain, panose_serif, script_fallbacks, script_of, word_chain};
+use uo_fonts::catalog::office_metrics::OfficeVertical;
+use uo_fonts::catalog::script_fallbacks::{
+    FallbackStyle, OfficeApp, Script, WordChain, panose_serif, script_fallbacks, script_of, word_chain,
+};
 use uo_fonts::symbol::SymbolFont;
 use uo_jsnum::math as jm;
 use uo_render::{FaceId, ImageId, OptF64, TextFxId};
@@ -811,6 +814,53 @@ struct DRun<'r> {
 
 // ───────────────────────── the preparation ─────────────────────────
 
+/// The face [`Prep::face_for_drawn`] draws a character with and, when it stands in for the Microsoft font Word draws the
+/// character with, that font's vertical numbers.
+#[derive(Clone, Copy)]
+struct Drawn {
+    face: FaceId,
+    line: LineOf,
+}
+
+/// Whose vertical metrics a drawn character gives its line.
+#[derive(Clone, Copy)]
+enum LineOf {
+    /// the face's own
+    Own,
+    /// the Microsoft font Word draws the character with, which this host lacks
+    Office(&'static OfficeVertical),
+    /// another face's: the stand-in of a run font this host lacks, whose coverage is unknown
+    Face(FaceId),
+}
+
+impl Drawn {
+    fn own(face: FaceId) -> Drawn {
+        Drawn { face, line: LineOf::Own }
+    }
+
+    fn office(face: FaceId, family: Option<&str>) -> Drawn {
+        Drawn { face, line: family.and_then(office_vertical_of).map_or(LineOf::Own, LineOf::Office) }
+    }
+}
+
+/// What [`Prep::script_substitute_face`] found.
+#[derive(Clone, Copy)]
+enum Sub {
+    /// a substitute (whole, a slice, or the substitution chain's answer for an absent one) draws the character
+    Found(FaceId),
+    /// a substitute is here and lacks the character (its family, or every slice of it)
+    Lacks,
+    /// no substitute is here (or the family has none), or the slice that has the character is not here yet
+    Absent,
+}
+
+/// The vertical numbers of the Microsoft font `family` (any case), when measured (`uo_fonts::catalog::office_metrics`).
+fn office_vertical_of(family: &str) -> Option<&'static OfficeVertical> {
+    let family = uo_jsnum::text::trim(family);
+    // the keys are ASCII lower case: no allocation per glyph
+    uo_fonts::catalog::office_metrics::OFFICE_VERTICAL.iter().find(|v| v.family.eq_ignore_ascii_case(family))
+}
+
 /// The state of one `prepareParagraph` call.
 struct Prep<'p, 'c, 'a> {
     cx: &'p mut Cx<'c, 'a>,
@@ -859,6 +909,16 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         self.cx.fonts.metrics(face).ok_or(LayoutError::Internal("para: face not in the layout"))
     }
 
+    /// The metrics of a drawn face: a stand-in's with the vertical numbers of the Microsoft font it stands in for.
+    fn drawn_metrics(&self, d: Drawn) -> LResult<FaceMetrics> {
+        let m = self.metrics(d.face)?;
+        Ok(match d.line {
+            LineOf::Own => m,
+            LineOf::Office(o) => crate::fonts::office_face_metrics(m, o),
+            LineOf::Face(f) => crate::fonts::with_vertical(m, &self.metrics(f)?),
+        })
+    }
+
     fn family(&self, face: FaceId) -> LResult<&str> {
         self.cx.fonts.entry(face).map(|e| &*e.answer.family).ok_or(LayoutError::Internal("para: face not in the layout"))
     }
@@ -884,6 +944,12 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
 
     /// `faceFor(ctx, rpr, cp, style, symFont)` (para.ts:266).
     fn face_for(&mut self, rpr: &RPr, cp: u32, bold0: bool, italic0: bool, sym_font: Option<&str>) -> LResult<FaceId> {
+        Ok(self.face_for_drawn(rpr, cp, bold0, italic0, sym_font)?.face)
+    }
+
+    /// [`Self::face_for`] with the Microsoft font the face stands in for, when Word would draw `cp` with a font this host
+    /// lacks (record `uo-docx-layout.md` "Fallback line height"): the line is then measured with that font's numbers.
+    fn face_for_drawn(&mut self, rpr: &RPr, cp: u32, bold0: bool, italic0: bool, sym_font: Option<&str>) -> LResult<Drawn> {
         let theme = &self.fmt.theme;
         let rf = rpr.r_fonts.as_deref();
         let (mut bold, mut italic) = (bold0, italic0);
@@ -912,15 +978,22 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             face = self.cx.face(Some("MS Mincho"), bold, italic)?;
             drawn_by = Some("MS Mincho");
         }
+        let measured_rules = !self.cx.opts.ts_script_fallbacks;
         if cp <= 32 || space_width_known(cp) || self.glyph_id(face, cp)? != 0 {
-            return Ok(face);
+            // the run's own Microsoft font (a CJK/Indic/symbol face) stood in for by another: Word's line is that font's
+            return Ok(
+                match drawn_by.filter(|_| measured_rules && (ea_all || script_of(cp).is_some())).map(|f| (f, office_vertical_of(f))) {
+                    Some((fam, Some(v))) if !self.draws_as(face, fam)? => Drawn { face, line: LineOf::Office(v) },
+                    _ => Drawn::own(face),
+                },
+            );
         }
         let drawn_by: Option<Box<str>> = drawn_by.map(Box::from);
         if (0xf000..=0xf0ff).contains(&cp) {
             if crate::fonts::is_symbol_font(self.font(face)?) && self.glyph_id(face, cp - 0xf000)? != 0 {
-                return Ok(face);
+                return Ok(Drawn::own(face));
             }
-            return self.cx.face(Some("Calibri"), false, false);
+            return Ok(Drawn::own(self.cx.face(Some("Calibri"), false, false)?));
         }
         let word_fb = (!self.cx.opts.ts_east_asian_default_lang, !self.cx.opts.ts_thai_fallback);
         let scripts = if self.cx.opts.ts_script_fallbacks { None } else { Some(self.fallback_style(rpr, cp, face)?) };
@@ -929,14 +1002,31 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         // with — the run's own (a CJK or Indic Office font named by the document) or one of Word's measured fallbacks —
         // that this host lacks is stood in for by its open substitute, at its place in the order
         if let (Some(sc), Some(fam)) = (script, drawn_by.as_deref())
-            && let Some(f) = self.script_substitute_face(fam, sc, cp, bold, italic)?
+            && let Sub::Found(f) = self.script_substitute_face(fam, sc, cp, bold, italic)?
         {
-            return Ok(f);
+            return Ok(Drawn::office(f, Some(fam)));
         }
         let measured = match (scripts, script) {
             (Some(st), Some(sc)) => script_fallbacks(OfficeApp::Word, sc, st).len(),
             _ => 0,
         };
+        // Fallback line height (2026-12-12): the first family of Word's order this host lacks — one of the script's
+        // measured families whose substitute is not here to say it lacks the glyph too, or, for the symbols, arrows and
+        // operators Word's table leaves to the general tail, the tail's first missing Microsoft font (Segoe UI Symbol) —
+        // is the font Word draws `cp` with: whatever face draws it here is measured with that font's numbers
+        let mut word_family: Option<&'static str> = None;
+        // ...unless the run's own font is not here (nor its metric stand-in): whether it has `cp` is unknown, and Word
+        // draws a symbol, arrow or operator with it when it does (Aptos ☐, the MS Gothic ☐ of a check box — corpus t88,
+        // t12): such a character is measured as that font, its numbers when measured, else its stand-in's
+        let run_line = match drawn_by.as_deref() {
+            Some(fam) if measured_rules && measured == 0 && !self.draws_as(face, fam)? => {
+                Some(office_vertical_of(fam).map_or(LineOf::Face(face), LineOf::Office))
+            }
+            _ => None,
+        };
+        // a substitute that may still arrive (absent, or its slice not here yet): the families after it are not asked for
+        // theirs, so a host fetches only what Word's own family would draw
+        let mut pending = false;
         for (i, fb) in fallback_order(cp, self.font(face)?, word_fb, scripts).into_iter().enumerate() {
             let f = self.cx.face(Some(fb), bold, italic)?;
             let has = self.glyph_id(f, cp)? != 0;
@@ -946,23 +1036,53 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                 // Word's family itself (or its metric stand-in) first; when the host lacks it, its open substitute comes
                 // before whatever the substitution chain put in its place
                 if has && self.draws_as(f, fb)? {
-                    return Ok(f);
+                    return Ok(Drawn::own(f));
                 }
-                if let Some(s) = self.script_substitute_face(fb, sc, cp, bold, italic)? {
-                    return Ok(s);
+                if !pending {
+                    match self.script_substitute_face(fb, sc, cp, bold, italic)? {
+                        Sub::Found(s) => return Ok(Drawn::office(s, Some(fb))),
+                        // its substitute is here and lacks the character: so does Word's font (Word goes on)
+                        Sub::Lacks => {}
+                        Sub::Absent => {
+                            pending = true;
+                            if word_family.is_none() && !self.draws_as(f, fb)? {
+                                word_family = Some(fb);
+                            }
+                        }
+                    }
                 }
+            } else if measured == 0
+                && script.is_some()
+                && word_family.is_none()
+                && office_vertical_of(fb).is_some()
+                && !self.draws_as(f, fb)?
+            {
+                word_family = Some(fb);
             }
             if has {
-                return Ok(f);
+                // a Microsoft font itself (or its metric stand-in) keeps its own numbers; an open font after a missing
+                // Microsoft one (Noto Sans Symbols 2 after Segoe UI Symbol), or the stand-in of a missing one, takes Word's
+                if let Some(line) = run_line {
+                    return Ok(Drawn { face: f, line });
+                }
+                let word = if self.draws_as(f, fb)? {
+                    if office_vertical_of(fb).is_some() { None } else { word_family }
+                } else {
+                    word_family.or(Some(fb))
+                };
+                return Ok(Drawn::office(f, word));
             }
         }
-        Ok(face)
+        Ok(Drawn::own(face))
     }
 
     /// `face`, what the resolver gave for `family`, is that family or its metric-compatible stand-in (Arial → Liberation
     /// Sans), not a family the substitution chain put in place of a missing one.
     fn draws_as(&self, face: FaceId, family: &str) -> LResult<bool> {
         let a = &self.cx.fonts.entry(face).ok_or(LayoutError::Internal("para: face not in the layout"))?.answer;
+        if a.family.eq_ignore_ascii_case(uo_jsnum::text::trim(family)) {
+            return Ok(true);
+        }
         let want = uo_text::case::to_lowercase_str(uo_jsnum::text::trim(family));
         let got = uo_text::case::to_lowercase_str(&a.family);
         Ok(got == want
@@ -973,25 +1093,42 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
     /// MS Gothic → Noto Sans JP, Nirmala UI in Tamil → Noto Sans Tamil, Arial in Arabic → Noto Sans Arabic…) when it has
     /// `cp`, asked like any family (a host without it notes it missing; a native index finds an installed one). A host
     /// that delivers the CJK substitutes in slices (the provider's `cjk_slices` table, the browser's Write module) is then
-    /// asked for the slice of `cp`, `"<Family>#<slice id>"` (bold: its 700 file). `None`: no substitute has the glyph.
-    fn script_substitute_face(&mut self, family: &str, script: Script, cp: u32, bold: bool, italic: bool) -> LResult<Option<FaceId>> {
+    /// asked for the slice of `cp`, `"<Family>#<slice id>"` (bold: its 700 file). After the regional substitute, the
+    /// open families of what the Microsoft font has beyond it (`cjk_coverage_substitutes`: Microsoft JhengHei's simplified
+    /// ideographs in Noto Sans SC), the same way: a code point no slice of a family has moves on to the next.
+    /// `Found`: a substitute draws it; `Lacks`: one is here (whole) and none has the glyph; `Absent`: none is here.
+    fn script_substitute_face(&mut self, family: &str, script: Script, cp: u32, bold: bool, italic: bool) -> LResult<Sub> {
         let key = uo_text::case::to_lowercase_str(uo_jsnum::text::trim(family));
-        let Some(sub) = uo_fonts::catalog::script_substitute(&key, script.tag()) else { return Ok(None) };
-        let f = self.cx.face(Some(sub), bold, italic)?;
-        let has = self.glyph_id(f, cp)? != 0;
-        if has && self.draws_as(f, sub)? {
-            return Ok(Some(f));
-        }
-        if let Some(table) = self.cx.provider.cjk_slices()
-            && let Some(id) = table.slice_of(sub, cp)
-        {
-            let s = self.cx.face(Some(&uo_fonts::cjk_slices::slice_family(sub, id)), bold, italic)?;
-            if self.glyph_id(s, cp)? != 0 {
-                return Ok(Some(s));
+        let primary = uo_fonts::catalog::script_substitute(&key, script.tag());
+        let more = uo_fonts::catalog::cjk_coverage_substitutes(&key, cp);
+        let mut out = Sub::Absent;
+        for sub in primary.into_iter().chain(more) {
+            let f = self.cx.face(Some(sub), bold, italic)?;
+            let has = self.glyph_id(f, cp)? != 0;
+            let here = self.draws_as(f, sub)?;
+            if has && here {
+                return Ok(Sub::Found(f));
+            }
+            if here {
+                out = Sub::Lacks;
+            } else if let Some(table) = self.cx.provider.cjk_slices()
+                && table.has_family(sub)
+            {
+                let Some(id) = table.slice_of(sub, cp) else {
+                    // no slice of the family maps it: the substitute lacks it
+                    out = Sub::Lacks;
+                    continue;
+                };
+                let s = self.cx.face(Some(&uo_fonts::cjk_slices::slice_family(sub, id)), bold, italic)?;
+                // the slice draws it, or is on its way to
+                return Ok(if self.glyph_id(s, cp)? != 0 { Sub::Found(s) } else { Sub::Absent });
+            } else {
+                // a whole substitute this host lacks (and may still get: the browser's missing → fetch loop): what the
+                // substitution chain put in its place, when that has the glyph
+                return Ok(if has { Sub::Found(f) } else { Sub::Absent });
             }
         }
-        // the substitute is absent too: what the substitution chain put in its place, when that has the glyph
-        Ok(has.then_some(f))
+        Ok(out)
     }
 
     /// Script fallbacks measured in Word (2026-12, record `uo-fonts.md`): what decides among the Word families of `cp`'s
@@ -1357,12 +1494,13 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                 shown_cp = u;
                 shown_ch = Cow::Owned(from_code_point(u)?);
             }
-            let face = self.face_for(rpr, if kind == GlyphKind::Lb { 0x20 } else { shown_cp }, bold, italic, sym_font)?;
+            let drawn = self.face_for_drawn(rpr, if kind == GlyphKind::Lb { 0x20 } else { shown_cp }, bold, italic, sym_font)?;
+            let face = drawn.face;
             let m = if self.notdef_pua(face, shown_cp)? {
                 let f2 = self.face_for(rpr, 0x41, bold, italic, None)?;
                 self.metrics(f2)?
             } else {
-                self.metrics(face)?
+                self.drawn_metrics(drawn)?
             };
             let m = self.symbol_metrics(m, face, rpr, sym_font); // WordCraft study (fields, C1)
             let mut adv = 0.0;
@@ -2821,12 +2959,13 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
                         cp = u;
                         ch = Cow::Owned(from_code_point(u)?);
                     }
-                    let face = p.face_for(&mrpr, cp, msb, msi, None)?;
+                    let drawn = p.face_for_drawn(&mrpr, cp, msb, msi, None)?;
+                    let face = drawn.face;
                     let m = if p.notdef_pua(face, cp)? {
                         let f2 = p.face_for(&mrpr, 0x41, msb, msi, None)?;
                         p.metrics(f2)?
                     } else {
-                        p.metrics(face)?
+                        p.drawn_metrics(drawn)?
                     };
                     let m = p.symbol_metrics(m, face, &mrpr, None); // WordCraft study (fields, C1)
                     // the level's scale (w:w) and spacing (w:spacing) apply to the number too

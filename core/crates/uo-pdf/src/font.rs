@@ -406,6 +406,14 @@ impl EmbeddedFont {
         {
             return Some(WORD_WINGDINGS_UNICODE);
         }
+        // the open stand-ins of the two (uo-fonts "Symbol font substitutes": Countersign for Symbol, Shearwater for
+        // Wingdings — not Shearwater 2/3) draw the same codes: the text copied is what Word's PDF has with the font
+        if strip_prefix_ignore_ascii_case(&squeezed, "countersign").is_some_and(ends) {
+            return Some(WORD_SYMBOL_UNICODE);
+        }
+        if strip_prefix_ignore_ascii_case(&squeezed, "shearwater").is_some_and(ends) {
+            return Some(WORD_WINGDINGS_UNICODE);
+        }
         None
     }
 

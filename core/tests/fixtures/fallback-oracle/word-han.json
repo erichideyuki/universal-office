@@ -1,0 +1,1269 @@
+{
+ "app": "word",
+ "measured": "2026-12-12",
+ "text": {
+  "simplified": "测简试这们说门东车",
+  "traditional": "們這說爲會國",
+  "extA": "㐀㑇",
+  "extB": "𠀀𠂇",
+  "japanese": "漢字"
+ },
+ "results": [
+  {
+   "font": "Calibri",
+   "config": "unset",
+   "rows": [
+    {
+     "id": "none",
+     "ea": null,
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "漢字"
+      }
+     ]
+    },
+    {
+     "id": "zh-CN",
+     "ea": null,
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "漢字"
+      }
+     ]
+    },
+    {
+     "id": "zh-TW",
+     "ea": null,
+     "lang": "zh-TW",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "漢字"
+      }
+     ]
+    },
+    {
+     "id": "ja-JP",
+     "ea": null,
+     "lang": "ja-JP",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "漢字"
+      }
+     ]
+    },
+    {
+     "id": "ko-KR",
+     "ea": null,
+     "lang": "ko-KR",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "漢字"
+      }
+     ]
+    },
+    {
+     "id": "simsun",
+     "ea": "SimSun",
+     "lang": null,
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "simsun-zh-CN",
+     "ea": "SimSun",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei",
+     "ea": "Microsoft YaHei",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei-zh-CN",
+     "ea": "Microsoft YaHei",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho",
+     "ea": "MS Mincho",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho-zh-CN",
+     "ea": "MS Mincho",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "gothic-zh-CN",
+     "ea": "MS Gothic",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "same-zh-CN",
+     "ea": "self",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Calibri",
+   "config": "theme",
+   "rows": [
+    {
+     "id": "none",
+     "ea": null,
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "zh-CN",
+     "ea": null,
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "zh-TW",
+     "ea": null,
+     "lang": "zh-TW",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "ja-JP",
+     "ea": null,
+     "lang": "ja-JP",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "ko-KR",
+     "ea": null,
+     "lang": "ko-KR",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "simsun",
+     "ea": "SimSun",
+     "lang": null,
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "simsun-zh-CN",
+     "ea": "SimSun",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei",
+     "ea": "Microsoft YaHei",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei-zh-CN",
+     "ea": "Microsoft YaHei",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho",
+     "ea": "MS Mincho",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho-zh-CN",
+     "ea": "MS Mincho",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "gothic-zh-CN",
+     "ea": "MS Gothic",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "same-zh-CN",
+     "ea": "self",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "unset",
+   "rows": [
+    {
+     "id": "none",
+     "ea": null,
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "zh-CN",
+     "ea": null,
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "zh-TW",
+     "ea": null,
+     "lang": "zh-TW",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "ja-JP",
+     "ea": null,
+     "lang": "ja-JP",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "ko-KR",
+     "ea": null,
+     "lang": "ko-KR",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "simsun",
+     "ea": "SimSun",
+     "lang": null,
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "simsun-zh-CN",
+     "ea": "SimSun",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei",
+     "ea": "Microsoft YaHei",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei-zh-CN",
+     "ea": "Microsoft YaHei",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho",
+     "ea": "MS Mincho",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho-zh-CN",
+     "ea": "MS Mincho",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "gothic-zh-CN",
+     "ea": "MS Gothic",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "same-zh-CN",
+     "ea": "self",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "font": "Times New Roman",
+   "config": "theme",
+   "rows": [
+    {
+     "id": "none",
+     "ea": null,
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "zh-CN",
+     "ea": null,
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "zh-TW",
+     "ea": null,
+     "lang": "zh-TW",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "ja-JP",
+     "ea": null,
+     "lang": "ja-JP",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "ko-KR",
+     "ea": null,
+     "lang": "ko-KR",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "simsun",
+     "ea": "SimSun",
+     "lang": null,
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "simsun-zh-CN",
+     "ea": "SimSun",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "SimSun",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "PMingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei",
+     "ea": "Microsoft YaHei",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "yahei-zh-CN",
+     "ea": "Microsoft YaHei",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft YaHei",
+       "chars": "测简试这们说门东车們這說爲會國㐀㑇漢字"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho",
+     "ea": "MS Mincho",
+     "lang": null,
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "mincho-zh-CN",
+     "ea": "MS Mincho",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "gothic-zh-CN",
+     "ea": "MS Gothic",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Gothic",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    },
+    {
+     "id": "same-zh-CN",
+     "ea": "self",
+     "lang": "zh-CN",
+     "faces": [
+      {
+       "face": "Microsoft JhengHei",
+       "chars": "测简试这们说门东车"
+      },
+      {
+       "face": "MS Mincho",
+       "chars": "們這爲會國漢字"
+      },
+      {
+       "face": "Yu Gothic",
+       "chars": "說"
+      },
+      {
+       "face": "Malgun Gothic",
+       "chars": "㐀㑇"
+      },
+      {
+       "face": "MingLiU-ExtB",
+       "chars": "𠀀𠂇"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

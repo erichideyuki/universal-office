@@ -370,7 +370,24 @@ pub fn device_em_pt(size_pt: f64) -> f64 {
 /// Asian 1.3× rule, the post-table underline and the OS/2 superscript offset.
 #[must_use]
 pub fn face_metrics(font: &uo_fonts::Face) -> FaceMetrics {
-    let fm = font.metrics();
+    metrics_of(font.metrics())
+}
+
+/// `m`, the metrics of a face standing in for the Microsoft font `office` (an open substitute of Word's fallback
+/// family), with that font's vertical metrics: Word's line takes the ascent and descent of the font that draws the
+/// character (2026-12-12, record `uo-docx-layout.md` "Fallback line height"), so the substitute lends its glyphs only.
+#[must_use]
+pub fn office_face_metrics(m: FaceMetrics, office: &uo_fonts::catalog::office_metrics::OfficeVertical) -> FaceMetrics {
+    with_vertical(m, &metrics_of(&office.metrics()))
+}
+
+/// `m` with the vertical metrics (ascent, descent, bare ascent, line height) of `v`.
+#[must_use]
+pub fn with_vertical(m: FaceMetrics, v: &FaceMetrics) -> FaceMetrics {
+    FaceMetrics { ascent: v.ascent, descent: v.descent, line_height: v.line_height, bare_ascent: v.bare_ascent, ..m }
+}
+
+fn metrics_of(fm: &uo_fonts::face::FontMetrics) -> FaceMetrics {
     let u = if fm.units_per_em == 0 { 1000.0 } else { f64::from(fm.units_per_em) };
     let hhea_total = f64::from(fm.ascender) - f64::from(fm.descender) + f64::from(fm.line_gap);
     let (mut asc, mut desc, mut gap);
