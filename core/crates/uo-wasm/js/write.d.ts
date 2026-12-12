@@ -231,6 +231,9 @@ export declare class WriteEnv {
   clearFonts(): void;
   takeMissing(): { family: string; variants: Variant[] }[];
   registerHyphenation(patternText: string): void;
+  /** the CJK slice table (`cjk-slices.bin` of @universal-office/font-files-cjk): the layouts then ask for the synthetic
+   *  families `"<Family>#<slice id>"` of the slices the CJK text needs; an empty buffer turns it off */
+  setCjkSlices(bytes: Uint8Array): void;
 }
 
 export declare class WriteLayout {

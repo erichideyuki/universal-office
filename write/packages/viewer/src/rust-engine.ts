@@ -1,5 +1,5 @@
 import type { CustomInline, DocumentLink, InlineRenderer } from '../../editor/src/write-types.js';
-import { isFontFile, type FontResolver, type FontVariant } from '@universal-office/fonts';
+import { CJK_SLICED, isFontFile, type FontResolver, type FontVariant } from '@universal-office/fonts';
 import {
   WriteError, convertDoc, isCompoundFile, loadViewerModule,
   type DecodedLayout, type DocSource, type Face, type FontSource, type InlineBox, type LayoutOptions, type LoadWriteOptions, type PaintEnv,
@@ -124,6 +124,8 @@ interface PageFonts {
   patterns: Map<string, Promise<void>>;
   /** the Liberation assets push, in flight or done */
   assets: Promise<void> | null;
+  /** the CJK slice table was given to the environment (`setCjkSlices`): the engine asks for the slices themselves */
+  cjk: boolean;
 }
 const pageFonts = new Map<string, PageFonts>();
 
@@ -131,7 +133,7 @@ function pageFontsFor(mod: ViewerModule, base: string | null): PageFonts {
   const key = String(base);
   let p = pageFonts.get(key);
   if (!p || p.env.freed) {
-    p = { env: mod.newEnv({ page: true }), pushed: new Map(), pushedNames: new Map(), patterns: new Map(), assets: null };
+    p = { env: mod.newEnv({ page: true }), pushed: new Map(), pushedNames: new Map(), patterns: new Map(), assets: null, cjk: false };
     pageFonts.set(key, p);
   }
   return p;
@@ -359,6 +361,9 @@ export class RustSession {
     let any = false;
     const later: MissingFont[] = [];
     for (const m of missing) {
+      // a sliced CJK substitute (Noto Sans JP…) the fonts lack: the slice table comes first (fetchLater), then the engine
+      // asks for the slices its text needs ("Noto Sans JP#12"), one small file each
+      if (!page.cjk && CJK_SLICED[m.family.toLowerCase()]) later.push({ family: m.family, variants: [] });
       if (!this.push(page, m.family)) { later.push(m); continue; }
       any = true;
       // wave 7 (B, gate-O5): what was pushed may still lack a requested face (the resolver had only the regular one). The
@@ -387,6 +392,16 @@ export class RustSession {
   private async fetchLater(page: PageFonts, later: MissingFont[]): Promise<boolean> {
     let any = false;
     const resolver = this.host.resolver;
+    if (!page.cjk && later.some((m) => CJK_SLICED[m.family.toLowerCase()])) {
+      const table = await resolver.cjkSliceTable().catch(() => undefined);
+      if (table && !page.cjk && !page.env.freed) {
+        try {
+          page.env.setCjkSlices(table);
+          page.cjk = true;
+          any = true;
+        } catch { /* not a table this engine reads: the CJK text keeps the fallback */ }
+      }
+    }
     try {
       const want = new Map(later.map((m) => [m.family, new Set(m.variants)]));
       const rs = await resolver.resolveWithFile(want.keys());

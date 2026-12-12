@@ -253,3 +253,72 @@ describe('FontResolver — lista para o seletor', () => {
     expect(await r.listFamilies()).toEqual(expect.arrayContaining(['Aptos', 'Zapfino', 'Carlito']));
   });
 });
+
+describe('FontResolver — CJK slices and script substitutes (record uo-fonts.md, "CJK slices in the browser")', () => {
+  it('"<Family>#<id>" is the slice file under <base>/cjk/, 400 for regular and 700 for bold, each fetched once', async () => {
+    const { env, added } = fakeEnv({ files: ['cjk/notosansjp-400-12.ttf', 'cjk/notosansjp-700-12.ttf', 'cjk/cjk-slices.bin'] });
+    const fetched: string[] = [];
+    const fetch0 = env.fetchBytes;
+    env.fetchBytes = async (u) => { fetched.push(u); return fetch0(u); };
+    const host = { list: async () => [], resolve: vi.fn(async () => []) };
+    const r = new FontResolver(env);
+    r.configure({ baseUrl: '/fonts/', host });
+    const [s] = await r.resolveWithFile(['Noto Sans JP#12']);
+    expect(s).toMatchObject({ family: 'Noto Sans JP#12', source: 'bundled', embeddable: true });
+    expect(Object.keys(s!.faces)).toEqual(['regular']);
+    expect(host.resolve).not.toHaveBeenCalled(); // a slice is ours, never the host's
+    expect(added).toEqual([]); // no FontFace: the painters register the engine's bytes
+    expect(await r.loadFace(s!, 'italic')).toBeUndefined(); // no italic cut (the engine slants)
+    expect(await r.loadFace(s!, 'bold')).toBeInstanceOf(Uint8Array);
+    expect(await r.loadFace(s!, 'boldItalic')).toBeUndefined(); // the bold stands in
+    await r.resolveWithFile(['noto sans jp#12']);
+    expect(fetched).toEqual(['/fonts/cjk/notosansjp-400-12.ttf', '/fonts/cjk/notosansjp-700-12.ttf']);
+    expect(Object.keys(r.getWithFile('Noto Sans JP#12')!.faces).sort()).toEqual(['bold', 'regular']);
+  });
+
+  it('the npm layout: the slices and the table from the font-files-cjk package next to font-files', async () => {
+    const { env } = fakeEnv({ files: ['/npm/@universal-office/font-files-cjk/notoserifkr-400-x0.ttf', '/npm/@universal-office/font-files-cjk/cjk-slices.bin'] });
+    const fetched: string[] = [];
+    const fetch0 = env.fetchBytes;
+    env.fetchBytes = async (u) => { fetched.push(u); return fetch0(u); };
+    const r = new FontResolver(env);
+    r.configure({ baseUrl: '/npm/@universal-office/font-files' });
+    expect(await r.cjkSliceTable()).toBeInstanceOf(Uint8Array);
+    expect(await r.cjkSliceTable()).toBeInstanceOf(Uint8Array); // once
+    const [s] = await r.resolveWithFile(['Noto Serif KR#x0']);
+    expect(s!.source).toBe('bundled');
+    expect(fetched).toEqual([
+      '/npm/@universal-office/font-files/cjk/cjk-slices.bin',
+      '/npm/@universal-office/font-files-cjk/cjk-slices.bin',
+      // the folder that served the table is tried first
+      '/npm/@universal-office/font-files-cjk/notoserifkr-400-x0.ttf',
+    ]);
+  });
+
+  it('nothing is fetched until asked; a slice without its file is the default; an unknown family is no slice', async () => {
+    const { env } = fakeEnv({ files: ALL_BUNDLED });
+    const fetched: string[] = [];
+    const fetch0 = env.fetchBytes;
+    env.fetchBytes = async (u) => { fetched.push(u); return fetch0(u); };
+    const r = new FontResolver(env);
+    r.configure({ baseUrl: '/f' });
+    await r.resolveWithFile(['Calibri']);
+    expect(fetched.some((u) => u.includes('cjk'))).toBe(false);
+    const [s, x] = await r.resolveWithFile(['Noto Sans JP#999', 'Carlito#1']);
+    expect(s!.source).toBe('default');
+    expect(x!.family).toBe('Carlito#1');
+    // both places of the slices are tried, nothing else
+    expect(fetched.filter((u) => u.includes('cjk'))).toEqual(['/f/cjk/notosansjp-400-999.ttf', '/font-files-cjk/notosansjp-400-999.ttf']);
+    expect(await r.cjkSliceTable()).toBeUndefined();
+  });
+
+  it('the font picker lists no script substitute nor slice; the original open fonts stay', async () => {
+    const { env } = fakeEnv({ files: [...ALL_BUNDLED, 'notosansarabic-regular.ttf', 'cjk/notosansjp-400-1.ttf'] });
+    const r = new FontResolver(env);
+    r.configure({ baseUrl: '/f' });
+    await r.resolveWithFile(['Noto Sans Arabic', 'Noto Sans JP#1']);
+    const list = await r.listFamilies({ withFile: true });
+    for (const f of ['Carlito', 'Caladea', 'Liberation Sans', 'Liberation Serif', 'Liberation Mono', 'Shearwater']) expect(list).toContain(f);
+    for (const f of ['Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Emoji', 'Noto Sans JP', 'Noto Sans JP#1']) expect(list).not.toContain(f);
+  });
+});

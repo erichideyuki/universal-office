@@ -250,3 +250,50 @@ export function scriptSubstitute(family: string, script: string): string | undef
   return SCRIPT_SUBSTITUTES.find(([k, sc]) => k === f && sc === s)?.[2]
     ?? SCRIPT_SUBSTITUTES.find(([k, sc]) => k === f && sc === '')?.[2];
 }
+
+/**
+ * The CJK open substitutes delivered in SLICES like Google Fonts (tools/fonts/cjk, `@universal-office/font-files-cjk`,
+ * served as `<base>/cjk/`): family (lower case) → its file stem. A slice is `<file>-<weight>-<id>.ttf`, weight 400 or
+ * 700; the engine asks for the synthetic family `"<Family>#<id>"` of each slice the text needs (`parseSliceFamily`)
+ * once it has the slice table `cjk-slices.bin` (record core/docs/modules/uo-fonts.md, "CJK slices in the browser").
+ * The manifest tools/fonts/cjk/cjk-slices.json is the source (checked by catalog.test.ts).
+ */
+export const CJK_SLICED: Readonly<Record<string, { family: string; file: string }>> = {
+  'noto sans jp': { family: 'Noto Sans JP', file: 'notosansjp' },
+  'noto serif jp': { family: 'Noto Serif JP', file: 'notoserifjp' },
+  'noto sans sc': { family: 'Noto Sans SC', file: 'notosanssc' },
+  'noto serif sc': { family: 'Noto Serif SC', file: 'notoserifsc' },
+  'noto sans tc': { family: 'Noto Sans TC', file: 'notosanstc' },
+  'noto serif tc': { family: 'Noto Serif TC', file: 'notoseriftc' },
+  'noto sans kr': { family: 'Noto Sans KR', file: 'notosanskr' },
+  'noto serif kr': { family: 'Noto Serif KR', file: 'notoserifkr' },
+};
+
+/** The table of the slices (`<base>/cjk/cjk-slices.bin`), read by the engine (`uo_fonts::cjk_slices::CjkSliceTable`). */
+export const CJK_SLICE_TABLE = 'cjk-slices.bin';
+
+/** A synthetic slice family `"<Family>#<id>"` of a sliced CJK family (`uo_fonts::cjk_slices::split_slice_family`). */
+export function parseSliceFamily(name: string): { family: string; file: string; id: string } | undefined {
+  const at = name.lastIndexOf('#');
+  if (at <= 0) return undefined;
+  const id = name.slice(at + 1);
+  const sliced = CJK_SLICED[name.slice(0, at).toLowerCase()];
+  if (!sliced || !/^[A-Za-z0-9-]+$/.test(id)) return undefined;
+  return { family: sliced.family, file: sliced.file, id };
+}
+
+/** `<file>-<weight>-<id>.ttf`: bold (and bold italic) is the 700 cut, the rest the 400 one (there is no italic cut). */
+export function sliceFileName(file: string, id: string, v: FontVariant): string {
+  return `${file}-${v === 'bold' || v === 'boldItalic' ? 700 : 400}-${id}.ttf`;
+}
+
+const SUBSTITUTE_ONLY = new Set(SCRIPT_SUBSTITUTES.map(([, , open]) => open.toLowerCase()));
+
+/**
+ * The family is one of the open script substitutes (the 34 bundled Noto families and the 8 sliced CJK ones) or a slice
+ * of one: what the engine draws a script with where Office's font is absent, not a font the user picks.
+ */
+export function isScriptSubstituteFamily(family: string): boolean {
+  const k = family.toLowerCase();
+  return SUBSTITUTE_ONLY.has(k) || !!CJK_SLICED[k] || !!parseSliceFamily(family);
+}

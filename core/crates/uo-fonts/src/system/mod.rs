@@ -110,6 +110,7 @@ impl SystemFontIndex {
     /// catalog's substitute is found without a font folder; without the feature the index is unchanged. Their entries
     /// have a path under a folder name that is not a real path (`<uo-fonts symbol-fonts>/<file>`).
     #[must_use]
+    #[cfg_attr(not(feature = "symbol-fonts"), allow(unused_mut, reason = "only the symbol-fonts feature adds entries"))]
     pub fn with_bundled_fonts(mut self) -> SystemFontIndex {
         #[cfg(feature = "symbol-fonts")]
         for (name, bytes) in bundled::FILES {

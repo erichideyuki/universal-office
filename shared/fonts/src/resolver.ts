@@ -10,7 +10,8 @@
 // no Firefox privado/ETP estrito, as que não são do sistema base); só o
 // Chromium enumera e dá os bytes (queryLocalFonts, com permissão).
 import {
-  BUNDLED, DEFAULT_FAMILY, METRIC_SUBSTITUTES, PROBE_FAMILIES, bundledFileName,
+  BUNDLED, CJK_SLICE_TABLE, DEFAULT_FAMILY, METRIC_SUBSTITUTES, PROBE_FAMILIES, bundledFileName, isScriptSubstituteFamily,
+  parseSliceFamily, sliceFileName,
 } from './catalog.js';
 import { browserEnvironment, type FontEnvironment } from './environment.js';
 import { isEmbeddable, standaloneFace } from './sfnt.js';
@@ -56,6 +57,11 @@ export class FontResolver {
   private fileFallbacks = new Map<string, ResolvedFont>();
   private pendingFile = new Map<string, Promise<ResolvedFont>>();
   private hostList: Promise<string[]> | null = null;
+  /** The CJK slice table, fetched once (`cjkSliceTable`), and the folder that served it. */
+  private cjkTable: Promise<Uint8Array | undefined> | null = null;
+  private cjkDir: string | null = null;
+  /** Slice files being fetched or fetched (file name → bytes; one download per file for the page). */
+  private sliceLoads = new Map<string, Promise<Uint8Array | undefined>>();
 
   constructor(private readonly env: FontEnvironment) {}
 
@@ -170,6 +176,18 @@ export class FontResolver {
    */
   async loadFace(r: ResolvedFont, v: FontVariant): Promise<Uint8Array | undefined> {
     if (r.faces[v]) return r.faces[v];
+    const slice = r.source === 'bundled' ? parseSliceFamily(r.family) : undefined;
+    if (slice) {
+      // a CJK slice has a 400 and a 700 cut and no italic: bold italic fetches the bold (the engine slants it)
+      if (v === 'italic' || (v === 'boldItalic' && r.faces.bold)) return undefined;
+      const bytes = await this.loadSlice(slice.file, slice.id, 'bold');
+      if (!bytes) return undefined;
+      if (!r.faces.bold) {
+        r.faces.bold = bytes;
+        this.emit([r.family]);
+      }
+      return v === 'bold' ? bytes : undefined;
+    }
     if (r.source !== 'bundled' && r.source !== 'substitute' && r.source !== 'default') return undefined;
     const b = BUNDLED[r.cssFamily.toLowerCase()];
     if (!b) return undefined;
@@ -205,12 +223,18 @@ export class FontResolver {
   async listFamilies(opts: { withFile?: boolean } = {}): Promise<string[]> {
     const names = new Map<string, string>();
     const add = (n: string) => { if (n && !names.has(n.toLowerCase())) names.set(n.toLowerCase(), n); };
-    for (const b of Object.values(BUNDLED)) add(b.family);
+    // the open script substitutes (Noto Arabic, Devanagari…, the CJK slices) draw a script where Office's font is
+    // absent: they are not fonts to pick (one the host or the machine offers is still listed below)
+    for (const b of Object.values(BUNDLED)) if (!isScriptSubstituteFamily(b.family)) add(b.family);
     for (const k of Object.keys(METRIC_SUBSTITUTES)) {
       const r = PROBE_FAMILIES.find((p) => p.toLowerCase() === k);
       if (r) add(r);
     }
-    for (const r of this.resolved.values()) if (r.source !== 'default' && !(opts.withFile && needsFile(r))) add(r.family);
+    for (const r of this.resolved.values()) {
+      if (r.source === 'default' || (opts.withFile && needsFile(r))) continue;
+      if (r.source === 'bundled' && isScriptSubstituteFamily(r.family)) continue;
+      add(r.family);
+    }
     if (!opts.withFile) for (const n of this.env.pageFamilies(this.own).values()) add(n);
     if (this.host) {
       try { for (const n of await (this.hostList ??= this.host.list())) add(n); } catch { /* host sem lista */ }
@@ -239,7 +263,73 @@ export class FontResolver {
     return true;
   }
 
+  /**
+   * The CJK slice table (`cjk-slices.bin` of `@universal-office/font-files-cjk`) for the engine's `setCjkSlices`, fetched
+   * ONCE for the page and only when asked — the Write engine asks when a document's CJK text names a sliced substitute
+   * (Noto Sans JP…) the fonts lack, never on a page without CJK. From `<base>/cjk/`, else (the npm layout, the package
+   * next to font-files) `<base>/../font-files-cjk/`. undefined: no table (the CJK text keeps the missing glyph).
+   */
+  cjkSliceTable(): Promise<Uint8Array | undefined> {
+    if (!this.cjkTable) {
+      const p = (async () => {
+        for (const dir of this.cjkDirs()) {
+          const bytes = await this.env.fetchBytes(`${dir}/${CJK_SLICE_TABLE}`);
+          if (bytes) {
+            this.cjkDir = dir;
+            return bytes;
+          }
+        }
+        return undefined;
+      })();
+      this.cjkTable = p;
+      // no base yet or nothing served: asked again later
+      void p.then((b) => { if (!b && this.cjkTable === p) this.cjkTable = null; });
+    }
+    return this.cjkTable;
+  }
+
   // ───────────────────────── internos ─────────────────────────
+
+  /** Where the CJK slices may be served: the folder that served the table first, else `<base>/cjk`, `<base>/../font-files-cjk`. */
+  private cjkDirs(): string[] {
+    if (!this.baseUrl) return [];
+    const parent = this.baseUrl.includes('/') ? this.baseUrl.slice(0, this.baseUrl.lastIndexOf('/')) : '.';
+    const dirs = [`${this.baseUrl}/cjk`, `${parent}/font-files-cjk`];
+    return this.cjkDir ? [this.cjkDir, ...dirs.filter((d) => d !== this.cjkDir)] : dirs;
+  }
+
+  /** The bytes of one slice file (400 or 700 by `v`), fetched once for the page. */
+  private loadSlice(file: string, id: string, v: FontVariant): Promise<Uint8Array | undefined> {
+    const name = sliceFileName(file, id, v);
+    let p = this.sliceLoads.get(name);
+    if (!p) {
+      p = (async () => {
+        for (const dir of this.cjkDirs()) {
+          const bytes = await this.env.fetchBytes(`${dir}/${name}`);
+          if (bytes) {
+            this.cjkDir ??= dir;
+            return bytes;
+          }
+        }
+        return undefined;
+      })();
+      const q = p;
+      this.sliceLoads.set(name, q);
+      void q.then((b) => { if (!b && this.sliceLoads.get(name) === q) this.sliceLoads.delete(name); });
+    }
+    return p;
+  }
+
+  /**
+   * A slice family `"<Family>#<id>"` (the engine's request for one CJK slice): its 400 file as the regular face (the 700
+   * comes with `loadFace` bold), as a bundled family the engine measures, embeds and paints from the bytes. No FontFace
+   * is registered (the painters register the engine's bytes). Without the file: the default, as any family.
+   */
+  private async resolveSlice(family: string, slice: { file: string; id: string }): Promise<ResolvedFont> {
+    const bytes = await this.loadSlice(slice.file, slice.id, 'regular');
+    if (bytes) return { family, cssFamily: family, source: 'bundled', faces: { regular: bytes }, embeddable: true };
+    return { family, cssFamily: DEFAULT_FAMILY, source: 'default', faces: await this.loadBundled(DEFAULT_FAMILY), embeddable: true };
+  }
 
   private emit(families: string[]): void {
     if (!families.length) return;
@@ -292,10 +382,11 @@ export class FontResolver {
   }
 
   private async resolveBatch(families: string[]): Promise<ResolvedFont[]> {
-    // host: UMA ida só para o lote (IPC no Electron)
+    // host: UMA ida só para o lote (IPC no Electron); the CJK slices are ours, never the host's
     let hostFaces: HostFontFace[] = [];
-    if (this.host) {
-      try { hostFaces = await this.host.resolve(families); } catch { hostFaces = []; }
+    const asked = families.filter((f) => !parseSliceFamily(f));
+    if (this.host && asked.length) {
+      try { hostFaces = await this.host.resolve(asked); } catch { hostFaces = []; }
     }
     const byFamily = new Map<string, HostFontFace[]>();
     for (const f of hostFaces) {
@@ -311,6 +402,8 @@ export class FontResolver {
   }
 
   private async resolveOne(family: string, hostFaces: HostFontFace[], hasLocal: boolean): Promise<ResolvedFont> {
+    const slice = parseSliceFamily(family);
+    if (slice) return this.resolveSlice(family, slice);
     const key = family.toLowerCase();
     const result = (source: FontSource, cssFamily: string, faces: Faces = {}, embeddable = true): ResolvedFont =>
       ({ family, cssFamily, source, faces, embeddable });

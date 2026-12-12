@@ -154,6 +154,12 @@ pub trait FontProvider: Send + Sync {
     fn full_name_face(&self, _name: &str, _ui_lcid: u16) -> Option<(String, bool, bool)> {
         None
     }
+
+    /// The CJK slice table when the host delivers the CJK substitutes in slices ([`super::FontRegistry::set_cjk_slices`]):
+    /// the layout then asks for `"<Family>#<slice id>"` families. Providers of a host with whole fonts answer `None`.
+    fn cjk_slices(&self) -> Option<Arc<crate::cjk_slices::CjkSliceTable>> {
+        None
+    }
 }
 
 /// A face picked from a font index for a request, before a policy gives it an identity.

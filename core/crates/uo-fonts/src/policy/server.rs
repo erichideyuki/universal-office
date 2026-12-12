@@ -96,6 +96,10 @@ impl FontProvider for SubstituteFontProvider {
         self.inner.full_name_face(name, ui_lcid)
     }
 
+    fn cjk_slices(&self) -> Option<Arc<crate::cjk_slices::CjkSliceTable>> {
+        self.inner.cjk_slices()
+    }
+
     fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<FontAnswer>> {
         if let Some(face) = self.inner.face(family, bold, italic) {
             return Some(face);

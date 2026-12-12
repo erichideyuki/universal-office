@@ -158,6 +158,10 @@ export function bindWrite(w, host) {
     registerHyphenation(patternText) {
       check(w.uo_write_env_register_hyphenation(this.#live(), ...text(patternText)), 'registerHyphenation');
     }
+    /** the CJK slice table (`cjk-slices.bin`): the layouts then ask for `"<Family>#<slice id>"` families; empty turns it off */
+    setCjkSlices(bytes) {
+      check(w.uo_write_env_set_cjk_slices(this.#live(), ...arg(bytes ?? new Uint8Array(0))), 'setCjkSlices');
+    }
   }
 
   class WriteDocument {

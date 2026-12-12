@@ -23,6 +23,29 @@ Changes per version of the published UniversalOffice packages (npm
   fonts to an open TrueType substitute (MS Mincho → Noto Serif JP, Malgun Gothic → Noto Sans KR, Nirmala UI in Tamil →
   Noto Sans Tamil, …); delivering those fonts is a later step.
 
+### Fonts: Write draws every script with the open fonts when Office's font is absent
+
+- Where Word draws a character with a font the machine or the browser does not have (MS Gothic, Malgun Gothic, SimSun,
+  Arial for Arabic, Leelawadee UI, Nirmala UI…: the run's own CJK/Indic font, or Word's measured fallback of the script),
+  the Write layout now uses that font's open substitute (`SCRIPT_SUBSTITUTES`: Noto Sans JP, Noto Sans KR, Noto Serif
+  SC, Noto Sans Arabic, Noto Sans Thai, Noto Sans Devanagari…) instead of leaving the missing glyph — in the browser
+  components (fetched from the fonts folder like Carlito), the desktop app, and the server PDF/NuGet (found in the
+  `UniversalOffice.Fonts` folder or the OS). A metric-compatible stand-in of Word's font that has the script keeps its
+  place (Arial → Liberation Sans for Hebrew). On a machine with the Office fonts nothing changes. The lines of such text
+  take the open font's metrics.
+- In the browser the CJK families come from `@universal-office/font-files-cjk` in slices: only when a document has CJK
+  text the fonts lack does the component fetch the slice table (`<fonts>/cjk/cjk-slices.bin`, 137 KB, generated with the
+  slices) and then exactly the slices the text uses (`<fonts>/cjk/<file>-400-<id>.ttf`, the 700 file for bold), from
+  `<fonts>/cjk/` or, in the npm layout, `<fonts>/../font-files-cjk/`. The table is not compiled into the engine module.
+  Write engine binding: `WriteEnv.setCjkSlices(bytes)`; the PDF worker receives it with the other fonts.
+- `@universal-office/font-files-cjk`: the slices now keep the whole font's OS/2 code page ranges, so every slice gives
+  CJK text the same line height as the whole font (they were pruned: most slices measured shorter lines). Every slice
+  file changed (the manifest's sha256 column); the slice ids and ranges did not.
+- The font pickers no longer list the open script substitutes (the 34 Noto script families and the CJK ones): they draw
+  a script where Office's font is absent, they are not fonts to pick. `@universal-office/fonts` exports
+  `scriptSubstitute`, `SCRIPT_SUBSTITUTES`, `CJK_SLICED`, `parseSliceFamily`, `sliceFileName` and
+  `isScriptSubstituteFamily`; `FontResolver` resolves the slice families `"<Family>#<id>"` and gains `cjkSliceTable()`.
+
 ### Fonts: the open fonts of every other script in `@universal-office/font-files`
 
 - `@universal-office/font-files` now also carries the 34 open Noto families the catalog names outside CJK: Noto Sans
@@ -31,7 +54,8 @@ Changes per version of the published UniversalOffice packages (npm
   Canadian Aboriginal, Mongolian, Yi, Noto Sans Math, Noto Sans Symbols 2 and Noto Emoji (monochrome) — 62 static
   TrueType files, regular and bold where the family has a weight axis, 13 MB (the tarball grows from about 4 to 10 MB).
   They are in the catalog's `BUNDLED` table (`<file>-regular.ttf`, `<file>-bold.ttf`, the stem the family name in lower
-  case without spaces), so the resolver serves them from the fonts folder like Carlito; the font pickers list them.
+  case without spaces), so the resolver serves them from the fonts folder like Carlito (the font pickers do not list
+  them: see above).
 - They are generated, not versioned: `npm run fonts:scripts` (`tools/fonts/scripts`) downloads the google/fonts files at
   the commit of the CJK slices, checks their sha256, instances the variable ones at weight 400 and 700 with fontTools and
   writes them to `tools/fonts/scripts/out/`, deterministically (the committed `script-fonts.json` holds each file's

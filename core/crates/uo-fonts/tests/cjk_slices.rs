@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::Arc;
 
-use uo_fonts::cjk_slices::{self, CjkFamily};
+use uo_fonts::cjk_slices::{self, CjkFamily, CjkSliceTable, CjkTableError};
 use uo_fonts::{Face, FontLimits, has_true_type_outlines};
 
 fn repo() -> PathBuf {
@@ -78,12 +78,84 @@ fn well_known_characters_find_their_slices() {
     assert!(jp.slice_ranges("no such slice").is_empty());
 }
 
+/// The run-time table `cjk-slices.bin` that gen-table.mjs writes is the compiled-in table byte for byte.
+#[test]
+fn the_binary_table_of_gen_table_is_the_compiled_in_one() {
+    if std::env::var_os("UO_CJK_SKIP_REGEN").is_some() {
+        eprintln!("UO_CJK_SKIP_REGEN set: gen-table.mjs --bin not checked");
+        return;
+    }
+    let to = std::env::temp_dir().join(format!("uo-cjk-slices-{}.bin", std::process::id()));
+    let out = Command::new("node")
+        .arg(repo().join("tools/fonts/cjk/gen-table.mjs"))
+        .arg("--bin")
+        .arg(&to)
+        .output()
+        .unwrap_or_else(|e| panic!("node is not on PATH ({e}): install Node or set UO_CJK_SKIP_REGEN=1"));
+    assert!(out.status.success(), "gen-table.mjs --bin failed:\n{}", String::from_utf8_lossy(&out.stderr));
+    let js = std::fs::read(&to).unwrap();
+    let _ = std::fs::remove_file(&to);
+    assert!(js == cjk_slices::encode_builtin(), "gen-table.mjs --bin and encode_builtin disagree ({} bytes)", js.len());
+}
+
+/// The table read at run time answers as the compiled-in one.
+#[test]
+fn the_run_time_table_answers_as_the_compiled_in_one() {
+    let bin = cjk_slices::encode_builtin();
+    let t = CjkSliceTable::parse(&bin).unwrap();
+    assert_eq!(t.family_names().collect::<Vec<_>>(), cjk_slices::families().iter().map(|f| f.family).collect::<Vec<_>>());
+    for f in cjk_slices::families() {
+        assert!(t.has_family(&f.family.to_lowercase()));
+        // a sample of every plane the tables cover, and the edges
+        for cp in (0..0x3_0000).step_by(7).chain([0x41, 0x3002, 0x4e00, 0x9fff, 0xac00, 0xd7a3, 0x2_0000, 0x10_ffff, 0x11_0000]) {
+            assert_eq!(t.slice_of(f.family, cp), f.slice_of(cp), "{} U+{cp:04X}", f.family);
+        }
+        assert_eq!(t.slice_file_name(f.family, 700, "12").as_deref(), Some(&*f.slice_file_name(700, "12")));
+        assert_eq!(t.slice_file_name(f.family, 650, "12").as_deref(), Some(&*f.slice_file_name(700, "12")));
+        assert_eq!(t.slice_file_name(f.family, 500, "12").as_deref(), Some(&*f.slice_file_name(400, "12")));
+    }
+    assert_eq!(t.slice_of("Carlito", 0x4e00), None);
+    assert_eq!(cjk_slices::slice_family("Noto Sans JP", "12"), "Noto Sans JP#12");
+    assert_eq!(cjk_slices::split_slice_family("Noto Sans JP#latin-ext"), Some(("Noto Sans JP", "latin-ext")));
+    assert_eq!(cjk_slices::split_slice_family("Noto Sans JP"), None);
+    assert_eq!(cjk_slices::split_slice_family("#12"), None);
+    assert_eq!(cjk_slices::split_slice_family("A#1 2"), None);
+}
+
+/// A table cut anywhere, or with any byte changed, is refused or read, never a panic; a wrong magic is not a table.
+#[test]
+fn a_damaged_table_is_refused_without_a_panic() {
+    let bin = cjk_slices::encode_builtin();
+    assert_eq!(CjkSliceTable::parse(b"UOCJ\x02"), Err(CjkTableError::NotATable));
+    assert_eq!(CjkSliceTable::parse(b""), Err(CjkTableError::NotATable));
+    assert_eq!(CjkSliceTable::parse(&vec![0; cjk_slices::MAX_TABLE_BYTES + 1]), Err(CjkTableError::NotATable));
+    for cut in (0..bin.len()).step_by(97).chain([bin.len() - 1, 5, 6, 7]) {
+        assert!(CjkSliceTable::parse(&bin[..cut]).is_err(), "cut at {cut}");
+    }
+    let mut extra = bin.clone();
+    extra.push(0);
+    assert_eq!(CjkSliceTable::parse(&extra), Err(CjkTableError::Malformed));
+    let mut seed = 0x2545_f491_u32;
+    for _ in 0..400 {
+        seed ^= seed << 13;
+        seed ^= seed >> 17;
+        seed ^= seed << 5;
+        let mut b = bin.clone();
+        let at = 5 + (seed as usize) % (b.len() - 5);
+        b[at] = (seed >> 24) as u8;
+        let _ = CjkSliceTable::parse(&b);
+    }
+    // a huge count is bounded by the bytes left
+    assert_eq!(CjkSliceTable::parse(b"UOCJ\x01\xff\xff\xff\xff\x0f"), Err(CjkTableError::Malformed));
+}
+
 fn slices_dir() -> PathBuf {
     std::env::var_os("UO_CJK_SLICES").map_or_else(|| repo().join("tools/fonts/cjk/out"), PathBuf::from)
 }
 
-/// units per em, hhea ascender/descender/line gap and OS/2 typo values, OS/2 win ascent/descent.
-type VerticalMetrics = (u16, [i16; 6], [u16; 2]);
+/// units per em, hhea ascender/descender/line gap and OS/2 typo values, OS/2 win ascent/descent, and the code page
+/// ranges (the layout's East Asian 1.3x line rule reads them: every slice keeps the whole font's, not pruned).
+type VerticalMetrics = (u16, [i16; 6], [u16; 2], Option<u32>);
 
 fn check_slice(f: &CjkFamily, weight: u16, id: &str, bytes: Vec<u8>, metrics: &mut Option<VerticalMetrics>) -> usize {
     let name = f.slice_file_name(weight, id);
@@ -94,6 +166,12 @@ fn check_slice(f: &CjkFamily, weight: u16, id: &str, bytes: Vec<u8>, metrics: &m
         m.units_per_em,
         [m.ascender, m.descender, m.line_gap, m.s_typo_ascender, m.s_typo_descender, m.s_typo_line_gap],
         [m.us_win_ascent, m.us_win_descent],
+        m.code_page_range1,
+    );
+    assert!(
+        m.code_page_range1.is_some_and(|c| (c >> 17) & 0x1f != 0),
+        "{name}: the East Asian code page bits of the whole font were pruned ({:x?})",
+        m.code_page_range1
     );
     assert_eq!(*metrics.get_or_insert(these), these, "{name}: vertical metrics differ from the font's other slices");
     let mut checked = 0;

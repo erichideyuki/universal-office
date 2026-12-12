@@ -1052,6 +1052,10 @@ impl FontProvider for EmbeddedFontProvider {
         self.inner.full_name_face(name, ui_lcid)
     }
 
+    fn cjk_slices(&self) -> Option<Arc<uo_fonts::cjk_slices::CjkSliceTable>> {
+        self.inner.cjk_slices()
+    }
+
     fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<FontAnswer>> {
         let lower = uo_text::case::to_lowercase_str(family);
         let Some(fam) = self.by_fam.get(&lower) else { return self.inner.face(family, bold, italic) };

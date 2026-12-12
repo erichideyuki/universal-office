@@ -157,12 +157,22 @@ pub struct FontRegistry {
     budget: FontBudget,
     source: Option<Arc<dyn super::answer::FaceSource>>,
     state: Mutex<State>,
+    /// the CJK slice table of a host that delivers the CJK substitutes in slices (the browser's Write module); kept
+    /// across [`FontRegistry::clear`]
+    cjk_slices: Mutex<Option<Arc<crate::cjk_slices::CjkSliceTable>>>,
 }
 
 impl FontRegistry {
     /// A registry whose document may pin `budget.pinned_bytes`, over a (usually shared) cache.
     pub fn new(budget: FontBudget, cache: Arc<FaceCache>) -> FontRegistry {
-        FontRegistry { cache, ledger: FaceLedger::new(budget.pinned_bytes), budget, source: None, state: Mutex::new(State::default()) }
+        FontRegistry {
+            cache,
+            ledger: FaceLedger::new(budget.pinned_bytes),
+            budget,
+            source: None,
+            state: Mutex::new(State::default()),
+            cjk_slices: Mutex::new(None),
+        }
     }
 
     pub fn with_profile(profile: FontProfile, cache: Arc<FaceCache>) -> FontRegistry {
@@ -200,6 +210,20 @@ impl FontRegistry {
     /// is valid while it is equal.
     pub fn generation(&self) -> u64 {
         self.lock().generation
+    }
+
+    /// The host delivers the CJK open substitutes (Noto Sans/Serif JP, SC, TC, KR) in slices: with a table the layout
+    /// asks for the synthetic families `"<Family>#<slice id>"` of the slices its text needs, after the whole family
+    /// (record `uo-fonts.md`, "CJK slices in the browser (2026-12)"). `None` (the default, and every native host) turns
+    /// it off. Bumps the generation.
+    pub fn set_cjk_slices(&self, table: Option<Arc<crate::cjk_slices::CjkSliceTable>>) {
+        *self.cjk_slices.lock().unwrap_or_else(PoisonError::into_inner) = table;
+        self.lock().generation += 1;
+    }
+
+    /// The table of [`FontRegistry::set_cjk_slices`].
+    pub fn cjk_slices(&self) -> Option<Arc<crate::cjk_slices::CjkSliceTable>> {
+        self.cjk_slices.lock().unwrap_or_else(PoisonError::into_inner).clone()
     }
 
     /// Bytes of pushed faces charged to the document budget now.

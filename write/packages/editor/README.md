@@ -80,6 +80,7 @@ entry by URL:
 /vendor/universal-office/
   write/                index.js, viewer.js, chunks/, …
   font-files/           *.ttf, LICENSE-*.txt
+  font-files-cjk/       *.ttf, cjk-slices.bin   (the CJK slices, fetched only for CJK text)
   spellcheck/           index.js   (optional)
   dictionary-pt-br/     index.js   (optional, one folder per language)
 ```
@@ -1199,6 +1200,17 @@ Cambria → Caladea, Arial → Liberation Sans, Times New Roman → Liberation
 Serif, Courier New → Liberation Mono) → Liberation Sans. The editor measures
 and embeds only fonts whose file it has, so the screen and the PDF always
 match.
+
+Text in a script the run's font lacks is drawn with the font Word draws it
+with (MS Gothic, Malgun Gothic, Arial for Arabic, Nirmala UI…); without that
+font, with its **open substitute** (Noto Sans JP, Noto Sans KR, Noto Sans
+Arabic, Noto Sans Devanagari…). The non-CJK ones are in
+`@universal-office/font-files`. The Chinese, Japanese and Korean ones come in
+slices from `@universal-office/font-files-cjk` (installed with this package):
+only for a document with CJK text the fonts lack, the editor fetches
+`cjk-slices.bin` and then just the slices that text uses, from `<fonts>/cjk/`
+or, when it is not there, from the sibling `../font-files-cjk/` folder (the
+npm and `/vendor/` layouts). Without it, such text shows the missing glyph.
 
 Offline, without any network request:
 

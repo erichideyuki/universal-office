@@ -2180,7 +2180,10 @@ Fonts, so a page downloads only the slices a document uses. Not committed: the s
   instance at 400 and 700 (`instancer`, names from STAT, `usWeightClass`/`fsSelection`/`macStyle` set), then per slice
   the plan's code points the font has with the GSUB closure (`vert`, `locl`…), `.notdef` with its outline, every `name`
   record (ID 13/14: the slices declare OFL), hinting, `vhea`/`vmtx`, and the whole instance's head bbox and hhea/OS/2
-  vertical metrics (`recalc_bounds` off: every slice of a font measures the same — checked by the test). Overlapping
+  vertical metrics (`recalc_bounds` off: every slice of a font measures the same — checked by the test) and, since A4,
+  its OS/2 code page ranges (`prune_codepage_ranges` off: pruned, 2,000-odd slices kept only Latin 1 and lost the East
+  Asian bits the layout's 1.3× line rule reads, so a slice measured a shorter line than the whole font and than
+  another slice — JP slice 119 kept JIS; regenerated, the manifest's sha256 column changed, the table did not). Overlapping
   contours are kept (nonzero fill everywhere). **Decision**: Google's plan leaves out what its fonts have beyond the
   common set (SC 17,253 code points: rare hanzi; TC 8,371; KR 5,519: old Hangul jamo; JP 75: Greek), so the code points
   of the Sans ∪ Serif of a region outside the plan become extra slices `x0`, `x1`… of 256 code points in code point
@@ -2326,8 +2329,8 @@ samples, the rows, the TS chain unchanged without the scripts.
 
 ## Script fonts and the font packages (plan A3, 2026-12-12)
 
-Delivery of the open substitutes of `SCRIPT_SUBSTITUTES` (the engine does not route a Microsoft fallback family to them
-yet: today a document gets them when it names the Noto family; the routing is the engine's step, plan A2/A4).
+Delivery of the open substitutes of `SCRIPT_SUBSTITUTES` (the engine routes a missing Microsoft family to them since A4:
+"CJK slices in the browser (2026-12)" below and `uo-docx-layout.md` "Script substitutes (2026-12)").
 
 - **A3a — the script faces in `@universal-office/font-files`.** `tools/fonts/scripts/` (`npm run fonts:scripts`):
   `families.mjs` pins the 34 non-CJK Noto families of `SCRIPT_SUBSTITUTES` to the google/fonts commit of the CJK slices
@@ -2359,3 +2362,43 @@ yet: today a document gets them when it names the Noto family; the routing is th
   files in `bin/` and in `dotnet publish`, none with `UniversalOfficeFontsCopy=false`; `PackageFontsTests` converts a
   Japanese and an Arabic paragraph naming Noto Sans JP/Noto Sans Arabic and finds both embedded, and neither without the
   folder.
+
+## CJK slices in the browser (2026-12)
+
+Plan A4 ("Write loading"). Behaviour stays Word's (which family draws a character is the measured table,
+`script_fallbacks`); our own design is only HOW the open substitutes reach the engine. The routing itself is in the layout
+(`uo-docx-layout.md`, "Script substitutes (2026-12)"); this crate gives it the slice table and the provider hook.
+
+- **Sliced mode is a property of the font environment**: `FontRegistry::set_cjk_slices(Option<Arc<CjkSliceTable>>)`
+  (kept across `clear`, bumps the generation) and `FontProvider::cjk_slices()` (default `None`; `ViewerProvider`
+  answers the registry's, `SubstituteFontProvider` and the layout's `EmbeddedFontProvider` forward). Only the browser's
+  Write module sets it (`uo_write_env_set_cjk_slices`); every native host and policy (`server-substitute`, `oracle`, the
+  NuGet with the whole CJK families of `UniversalOffice.Fonts`) has no table, so slicing is off natively.
+- **The synthetic family** of a slice is `"<Family>#<slice id>"` (`cjk_slices::slice_family`, `split_slice_family`):
+  `"Noto Sans JP#12"`. Its regular face is the slice's 400 file and its bold face the 700 one (a bold run asks it
+  bold, so the host fetches `notosansjp-700-12.ttf`); there is no italic cut (the engine slants the regular/bold). Being
+  an ordinary family, it goes through the existing missing → fetch → `pushFamily` → relayout loop, the face cache, the
+  document budget, the PDF embedding and the painters' per-file `FontFace` with no new path.
+- **The table at run time, not in the module** (`CjkSliceTable::parse`): `cjk-slices.bin`, written by `gen-table.mjs` next
+  to the slices (`tools/fonts/cjk/out/`, copied by `fonts:sync` and build-pkg's `fonts-cjk` kind, which already took any
+  `cjk-slices.*`): magic `UOCJ` + version 1, LEB128 varints — the regions (id, slice ids, the runs as start deltas and a
+  slice-index byte, `0xFF` a gap) then the families (name, file stem, region, weights, absent ranges as the distance from
+  the previous end and `end − start`). 137,247 bytes for the four regions (uncompressed; the compiled-in table is about
+  290 KB of rodata). `encode_builtin()` writes the compiled-in table in that format and `tests/cjk_slices.rs` checks that
+  `gen-table.mjs --bin` gives the same bytes, that the parsed table answers as the compiled one (every 7th code point of
+  planes 0–2 and the edges, every family), and that a cut or changed table is refused or read, never a panic (counts
+  bounded by the bytes left, runs strictly increasing, indices in range, at most 4 MiB). Nothing in an engine module
+  refers to the compiled-in table, so `uo-write.wasm` does not carry it (checked by size, below).
+- **When the table is loaded**: never on a page without CJK. The layout asks for the WHOLE substitute first (a host with
+  the whole family — Local Font Access, the desktop host — answers it); when the host lacks it, the missing list names a
+  sliced family, and only then the viewer's font loop (`write/packages/viewer/src/rust-engine.ts`) fetches
+  `cjk-slices.bin` once (`FontResolver.cjkSliceTable()`), gives it to the page environment (`setCjkSlices`, recorded as
+  an env op so the PDF worker gets it too) and lays out again; that pass asks for the slices the text needs.
+- **Incremental relayout**: a different table (identity) is a `Provider` fallback of the kept run and a new key of the
+  paragraph memo (`CallKey.cjk`), so nothing laid out without the table is served after it arrives
+  (`tests/script_substitutes.rs` `the_table_arriving_invalidates_the_incremental_layout`, which fails without the check).
+- **Sizes**: `uo-write.wasm` (`--features write --profile wasm`) 4,610,074 bytes before, 4,624,786 after (+14,712: the
+  `SCRIPT_SUBSTITUTES` table, linked into a module for the first time, the table parser and the routing); no string of
+  the compiled-in slice table in it (checked: no `notosansjp`).
+- **Metrics**: a slice measures as the whole font (vertical metrics and, since this step, the code page ranges — see
+  "CJK slices (2026-12)"), so the line height of CJK text is the same sliced or whole.

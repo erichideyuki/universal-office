@@ -101,7 +101,8 @@ function call<T>(inst: Instance, f: () => T): T {
 export type EnvOp =
   | { t: 'asset'; family: string; variant: Variant; bytes: Uint8Array; advances: string | undefined }
   | { t: 'family'; family: string; source: FontSource | undefined; embeddable: boolean | undefined; faces: HostFaceInput[] | undefined }
-  | { t: 'hyph'; text: string };
+  | { t: 'hyph'; text: string }
+  | { t: 'cjk'; bytes: Uint8Array };
 
 export class ViewerEnv {
   readonly inner: WriteEnv;
@@ -141,9 +142,15 @@ export class ViewerEnv {
     this.#record(patternText, { t: 'hyph', text: patternText }); // the text is its own key (no copy; the font keys start with a tab)
   }
 
+  /** the CJK slice table (`cjk-slices.bin`); kept by `clearFonts` (it belongs to the host, not the document) */
+  setCjkSlices(bytes: Uint8Array): void {
+    call(this.#inst, () => this.inner.setCjkSlices(bytes));
+    this.#record('\tcjk', { t: 'cjk', bytes });
+  }
+
   clearFonts(): void {
     call(this.#inst, () => this.inner.clearFonts());
-    for (const [k, op] of this.#ops) if (op.t !== 'hyph') this.#ops.delete(k);
+    for (const [k, op] of this.#ops) if (op.t !== 'hyph' && op.t !== 'cjk') this.#ops.delete(k);
   }
 
   /** gate W5: the pushes of this environment, in order (`EnvOp`) */

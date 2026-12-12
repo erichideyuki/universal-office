@@ -287,8 +287,13 @@ folder (Calibri → Carlito, Cambria → Caladea, Arial → Liberation Sans, Tim
 New Roman → Liberation Serif, Courier New → Liberation Mono), then Liberation
 Sans. The open fonts come in `@universal-office/font-files`, installed with
 this package; serving its folder keeps line breaks right when the reader does
-not have the Office fonts. The package also exports `FontResolver` for advanced
-setups:
+not have the Office fonts. Text in a script the run's font lacks is drawn with
+the font Word draws it with or, without it, its open substitute (Noto Sans
+Arabic, Noto Sans Devanagari… in `font-files`; Noto Sans/Serif JP, SC, TC and
+KR in slices from `@universal-office/font-files-cjk`, fetched only for CJK text
+the fonts lack — the slice table `cjk-slices.bin` and the slices that text
+uses — from `<fonts>/cjk/` or the sibling `../font-files-cjk/` folder). The
+package also exports `FontResolver` for advanced setups:
 
 ```js
 import { FontResolver } from '@universal-office/document-viewer';

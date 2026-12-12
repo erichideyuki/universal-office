@@ -32,6 +32,7 @@ mod relabel;
 pub(crate) mod trace;
 
 use std::ops::Range;
+use std::sync::Arc;
 
 pub use memo::{MemoCaps, MemoReport, ParaMemo};
 pub use record::{CallLens, CallTables, Recorder};
@@ -197,6 +198,8 @@ struct Base {
     options: String,
     prologue: String,
     refusals: bool,
+    /// the provider's CJK slice table (`FontProvider::cjk_slices`): a new one changes which families the text asks for
+    cjk: Option<Arc<uo_fonts::cjk_slices::CjkSliceTable>>,
     spacing: usize,
 }
 
@@ -413,7 +416,7 @@ fn relayout_in(
     let given = st.given_back;
     let attempt = match st.base.take() {
         Some(mut b) if st.cfg.enabled => {
-            st.memo.begin_call(ldoc, &effective_opts(ldoc, o));
+            st.memo.begin_call(ldoc, &effective_opts(ldoc, o), provider.cjk_slices());
             // the previous result apart from the kept run: when the attempt falls back before the page
             // assembly takes its pages, a given-back result goes back to its borrower on an error
             let mut prev = std::mem::take(&mut b.layout);
@@ -474,7 +477,7 @@ fn full(
         // context would otherwise depend on the session replacing the body or part `Arc`s when the
         // context's content is written back (the paragraph memo is used: its keys are the body
         // paragraph nodes)
-        st.memo.begin_call(ldoc, &effective_opts(ldoc, o));
+        st.memo.begin_call(ldoc, &effective_opts(ldoc, o), provider.cjk_slices());
         let layout = match layout_document_with(ldoc, o, provider, hyph, None, Some(&mut st.memo)) {
             Err(e) if memo::failed(&e) => {
                 // a check of the memo failed (never seen): the same call without it (D-LA7-21)
@@ -494,7 +497,7 @@ fn full(
         return Ok(());
     }
     let mut rec = Recorder::new(st.cfg);
-    st.memo.begin_call(ldoc, &effective_opts(ldoc, o));
+    st.memo.begin_call(ldoc, &effective_opts(ldoc, o), provider.cjk_slices());
     let layout = match layout_document_with(ldoc, o, provider, hyph, Some(&mut rec), Some(&mut st.memo)) {
         Err(e) if memo::failed(&e) => {
             // a check of the memo failed (never seen): the same call without it (D-LA7-21)
@@ -519,6 +522,7 @@ fn full(
                 options,
                 prologue,
                 refusals: provider.budget_refusals() > 0,
+                cjk: provider.cjk_slices(),
                 spacing: rec.spacing,
             };
             st.set(Box::new(base), report);
@@ -565,6 +569,7 @@ fn incremental(
         return Ok(Err(F::Document));
     }
     if (provider.budget_refusals() > 0) != base.refusals
+        || !same_cjk(provider.cjk_slices().as_ref(), base.cjk.as_ref())
         || !keys::provider_same(provider, base.tables.resolver.log.as_deref().unwrap_or(&[]))
     {
         return Ok(Err(F::Provider));
@@ -849,8 +854,18 @@ fn incremental(
         options: base.options,
         prologue: base.prologue,
         refusals: base.refusals,
+        cjk: base.cjk,
         spacing: base.spacing,
     })))
+}
+
+/// The same CJK slice table (or none on both sides): the identity, as the provider keeps one per host.
+pub(crate) fn same_cjk(a: Option<&Arc<uo_fonts::cjk_slices::CjkSliceTable>>, b: Option<&Arc<uo_fonts::cjk_slices::CjkSliceTable>>) -> bool {
+    match (a, b) {
+        (Some(a), Some(b)) => Arc::ptr_eq(a, b),
+        (None, None) => true,
+        _ => false,
+    }
 }
 
 /// A kept checkpoint in the new numbering of the line ids.

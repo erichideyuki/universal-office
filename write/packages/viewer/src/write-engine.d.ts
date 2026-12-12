@@ -151,6 +151,8 @@ declare module '@universal-office/write-engine' {
     pushFamily(family: string, o?: { source?: FontSource; embeddable?: boolean; faces?: HostFaceInput[] }): void;
     takeMissing(): { family: string; variants: Variant[] }[];
     registerHyphenation(patternText: string): void;
+    /** the CJK slice table (`cjk-slices.bin`): the layouts then ask for `"<Family>#<slice id>"` families */
+    setCjkSlices(bytes: Uint8Array): void;
     clearFonts(): void;
     free(): void;
   }

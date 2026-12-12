@@ -55,6 +55,14 @@ fn consumed_buffers_null_handles_and_the_error_slot() {
         // patterns that do not parse
         let (pp, pl) = put(&[0xff, 0xfe]);
         assert_eq!(uo_write_env_register_hyphenation(env, pp, pl), code::INVALID_DATA);
+        // a CJK slice table: one that is not a table is refused, the real one taken, an empty buffer turns it off; all consumed
+        let (tp, tl) = put(b"UOCJ\x01\xff");
+        assert_eq!(uo_write_env_set_cjk_slices(env, tp, tl), code::INVALID_DATA);
+        let (tp, tl) = put(b"UOCJ\x01\x00\x00"); // no region, no family (small for Miri)
+        assert_eq!(uo_write_env_set_cjk_slices(env, tp, tl), code::OK);
+        assert_eq!(uo_write_env_set_cjk_slices(env, std::ptr::null_mut(), 0), code::OK);
+        let (tp, tl) = put(b"x");
+        assert_eq!(uo_write_env_set_cjk_slices(std::ptr::null_mut(), tp, tl), code::ARGUMENT);
         // not a docx: null, consumed
         let (dp, dl) = put(b"PK\x03\x04garbage");
         assert!(uo_write_open(dp, dl).is_null());

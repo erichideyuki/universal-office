@@ -7,10 +7,18 @@
 //   node tools/fonts/cjk/gen-table.mjs            # writes the table
 //   node tools/fonts/cjk/gen-table.mjs --check    # fails when the committed table is not what the manifest gives
 //                                                 # (run by uo-fonts' tests/cjk_slices.rs)
+//   node tools/fonts/cjk/gen-table.mjs --bin <f>  # writes only the run-time table cjk-slices.bin to <f>
+//
+// The default run also writes tools/fonts/cjk/out/cjk-slices.bin (when out/ exists: `npm run fonts:cjk` made it), the
+// same table for the browser: the Write module loads it at run time only when a document has CJK text its fonts lack
+// (uo_fonts::cjk_slices::CjkSliceTable; fonts:sync and build-pkg copy it with the slices as `<fonts>/cjk/cjk-slices.bin`).
+// Its format is uo_fonts::cjk_slices::encode_builtin's (checked equal by tests/cjk_slices.rs): LEB128 varints after the
+// magic `UOCJ` 01 — the regions (id, slice ids, runs as start deltas and the slice index byte) then the families (name,
+// file, region index, weights, absent ranges as the distance from the previous end and `end - start`).
 //
 // Encoding: each u32 run is `start << 8 | slice`, sorted by start; a run covers [start, next start) and slice 0xFF marks
 // a gap. A code point in several slices takes the LAST one (manifest.mjs).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -82,6 +90,9 @@ const coverage = (f) => {
 };
 const regions = [...new Set(manifest.families.map((f) => f.region))];
 const fams = [];
+/** what the run-time table holds: per region {id, slices, runs}, per family {f, region, absent} */
+const binRegions = [];
+const binFamilies = [];
 for (const region of regions) {
   const members = manifest.families.filter((f) => f.region === region);
   const plan = JSON.parse(readFileSync(join(here, members[0].plan), 'utf8'));
@@ -100,6 +111,7 @@ for (const region of regions) {
   const extraIds = [...extra.keys()].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
   const slices = [...plan.slices.map((s) => ({ id: s.id, ranges: parse(s.ranges) })), ...extraIds.map((id) => ({ id, ranges: extra.get(id) }))];
   const { runs, owned } = table(slices);
+  binRegions.push({ id: region, slices: slices.map((x) => x.id), runs });
   const R = region.toUpperCase();
   lines.push(`/// Region ${region}: Google's plan (plans/${members[0].file}.json) then the extra slices, ${slices.length} slices.`);
   lines.push(`static SLICES_${R}: &[&str] = &[`);
@@ -120,6 +132,7 @@ for (const region of regions) {
     for (let i = 0; i < absent.length; i += 8) lines.push(`    ${absent.slice(i, i + 8).map(([a, b]) => `(${hex(a)}, ${hex(b)})`).join(', ')},`);
     lines.push('];', '');
     fams.push({ f, R, F, absent: absent.length, runs: runs.length });
+    binFamilies.push({ f, region: binRegions.length - 1, absent });
   }
 }
 lines.push('/// The sliced families, in the manifest order.');
@@ -138,7 +151,40 @@ for (const { f, R, F } of fams) {
 lines.push('];', '');
 const text = lines.join('\n');
 
-if (process.argv.includes('--check')) {
+/** The run-time table (format above). */
+function encodeBin() {
+  const out = [...Buffer.from('UOCJ'), 1];
+  const v = (n) => { do { let b = n & 0x7f; n = Math.floor(n / 128); if (n) b |= 0x80; out.push(b); } while (n); };
+  const name = (str) => { v(str.length); out.push(...Buffer.from(str, 'latin1')); };
+  v(binRegions.length);
+  for (const r of binRegions) {
+    name(r.id);
+    v(r.slices.length);
+    for (const id of r.slices) name(id);
+    v(r.runs.length);
+    let prev = 0;
+    for (const e of r.runs) { const start = Math.floor(e / 256); v(start - prev); prev = start; out.push(e % 256); }
+  }
+  v(binFamilies.length);
+  for (const { f, region, absent } of binFamilies) {
+    name(f.family);
+    name(f.file);
+    v(region);
+    v(f.weights.length);
+    for (const w of f.weights) v(w.weight);
+    v(absent.length);
+    let end = 0;
+    for (const [a, b] of absent) { v(a - end); v(b - a); end = b; }
+  }
+  return Buffer.from(out);
+}
+
+const binAt = process.argv.indexOf('--bin');
+if (binAt > 0) {
+  const to = process.argv[binAt + 1];
+  if (!to) throw new Error('--bin <file>');
+  writeFileSync(to, encodeBin());
+} else if (process.argv.includes('--check')) {
   let old = '';
   try { old = readFileSync(target, 'utf8'); } catch { /* missing */ }
   if (old.replace(/\r\n/g, '\n') !== text) {
@@ -149,4 +195,10 @@ if (process.argv.includes('--check')) {
 } else {
   writeFileSync(target, text);
   console.log(`${target}: ${fams.map(({ f, runs, absent }) => `${f.file} ${runs} runs, ${absent} absent`).join('; ')}`);
+  const outDir = join(here, 'out');
+  if (existsSync(outDir)) {
+    const bin = encodeBin();
+    writeFileSync(join(outDir, 'cjk-slices.bin'), bin);
+    console.log(`${join(outDir, 'cjk-slices.bin')}: ${bin.length} bytes`);
+  }
 }

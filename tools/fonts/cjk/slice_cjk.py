@@ -9,7 +9,8 @@
 2. Each slice of Google's plan becomes `<file>-<weight>-<id>.ttf`: the plan's code points the font has, with the layout
    closure (GSUB alternates such as `vert`, `locl`), .notdef with its outline, every name record (licence ID 13/14
    included: the slices declare OFL), hinting tables, vhea/vmtx and the whole instance's head bbox, hhea and OS/2
-   vertical metrics (loaded with recalcBBoxes off, so every slice of a font measures the same).
+   vertical metrics and code page ranges (loaded with recalcBBoxes off and the ranges not pruned, so every slice of a font
+   measures the same: the layout reads the East Asian code page bits).
 3. The code points the plan leaves out (Google drops them: rare hanzi of SC/TC, old Hangul jamo, Greek) that the font
    or its sibling (Sans <-> Serif of the same region, which share Google's plan) has become extra slices `x0`, `x1`… of
    at most EXTRA_SLICE code points of that union in code point order, so nothing the fonts cover is lost and both
@@ -100,7 +101,9 @@ def cut(data, cps):
     opts.recalc_bounds = False
     opts.recalc_timestamp = False
     opts.prune_unicode_ranges = True
-    opts.prune_codepage_ranges = True
+    # the whole font's code page ranges stay: the layout reads its East Asian bits (the 1.3x line rule of Word's
+    # DirectWrite metrics), so every slice must measure as the whole font (pruned, most slices kept only Latin 1)
+    opts.prune_codepage_ranges = False
     opts.drop_tables = [t for t in opts.drop_tables if t not in ('BASE',)]
     sub = subset.Subsetter(opts)
     sub.populate(unicodes=sorted(cps))

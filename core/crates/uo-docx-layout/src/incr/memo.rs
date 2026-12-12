@@ -221,6 +221,8 @@ struct Entry {
 struct CallKey {
     options: String,
     parts: Document,
+    /// the provider's CJK slice table: a new one changes the families a paragraph asks for
+    cjk: Option<Arc<uo_fonts::cjk_slices::CjkSliceTable>>,
 }
 
 /// The paragraph memo (in the [`super::IncrState`]).
@@ -269,7 +271,7 @@ impl ParaMemo {
     }
 
     /// The start of a layout call over `ldoc` with the call's effective options.
-    pub(crate) fn begin_call(&mut self, ldoc: &LDoc<'_>, opts: &LayoutOptions) {
+    pub(crate) fn begin_call(&mut self, ldoc: &LDoc<'_>, opts: &LayoutOptions, cjk: Option<Arc<uo_fonts::cjk_slices::CjkSliceTable>>) {
         self.epoch = self.epoch.wrapping_add(1);
         self.report = MemoReport::default();
         self.nodes = None;
@@ -280,11 +282,14 @@ impl ParaMemo {
         };
         let doc = ldoc.view.document();
         let same = self.key.as_ref().is_some_and(|k| {
-            k.options == options && Arc::ptr_eq(&k.parts.formatting, &doc.formatting) && Arc::ptr_eq(&k.parts.styles, &doc.styles)
+            k.options == options
+                && Arc::ptr_eq(&k.parts.formatting, &doc.formatting)
+                && Arc::ptr_eq(&k.parts.styles, &doc.styles)
+                && super::same_cjk(k.cjk.as_ref(), cjk.as_ref())
         });
         if !same {
             self.clear();
-            self.key = Some(CallKey { options, parts: Document { body: Story::default(), ..doc.clone() } });
+            self.key = Some(CallKey { options, parts: Document { body: Story::default(), ..doc.clone() }, cjk });
         }
         self.active = true;
     }

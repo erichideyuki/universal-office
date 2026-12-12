@@ -4969,3 +4969,50 @@ pt_PT; downloaded only to choose the words, not shipped; `words.mjs --aff/--dic`
 - Found by the corpus run in the clickCompliance API container (2026-12-11): two `.doc` documents (ids `t15-f82b1c84`,
   `t70-bac737a9`) failed; both lay out now. Test: `tests/f7d.rs` `a_textbox_in_a_nested_group_lays_out` (synthetic,
   one and three levels; fails with the old walk).
+
+## Script substitutes (2026-12)
+
+Plan A4 ("Write loading"), closing the gap the font packages left: nothing routed a missing Office fallback font to its
+open substitute, so a Japanese run in Calibri on a server or a browser without MS Gothic got no glyphs. Behaviour stays
+Word's — which family draws a character is the measured table (`uo_fonts::catalog::script_fallbacks`, uo-fonts.md
+"Script fallbacks measured in Office (2026-12)"); this step only stands in for that family when the host lacks it.
+
+- **Where**: `para.rs` `face_for`, once, for every policy (`viewer`, `server-substitute`, the editor's), only with the
+  measured chain on (`!ts_script_fallbacks`): `ts_strict()`, the parity replays (`uo-ffi tests/server_parity.rs`, the
+  capture replays) and the wasm TS flag keep the frozen chain and never ask for a substitute.
+- **Order**, for a character the run's face lacks (after the symbol and A2 rules, unchanged):
+  1. the family Word draws the run with — the run's own (by slot, so a run whose eastAsia font is SimSun, MS Gothic,
+     Mangal…) or MS Mincho of the A2 rule — when this host lacks it: its open substitute
+     (`script_substitute(family, script)`: SimSun → Noto Serif SC, Mangal → Noto Sans Devanagari);
+  2. each of Word's measured families of the script, in order: the family itself when the resolver gives that family or
+     its metric-compatible stand-in (`draws_as`: Arial → Liberation Sans keeps Hebrew there) and it has the glyph; else
+     its open substitute (MS Gothic → Noto Sans JP, Arial in Arabic → Noto Sans Arabic, Leelawadee UI → Noto Sans Thai,
+     Nirmala UI in Tamil → Noto Sans Tamil); else whatever the substitution chain put in its place, if that has the glyph
+     (the old behaviour, now after the substitute: Calibri's Hebrew no longer goes to Liberation Serif of the generic
+     chain when Noto Sans Hebrew is there);
+  3. the rest of the frozen chain (A2/C4 entries, the class rule, `WRITE_TAIL`, the open symbol fonts) as before.
+- **Asked like any family**: the substitute goes through the resolver (`cx.face`), so a host without it notes it missing
+  (the browser fetches it: the 34 bundled families from the fonts folder) and a native index finds an installed one (the
+  `UniversalOffice.Fonts` folder or the OS). The answer is used only when it has the glyph.
+- **CJK slices**: when the provider has a slice table (`FontProvider::cjk_slices`, only the browser's Write module) and
+  the whole substitute is absent, the slice of the character is asked as `"<Family>#<slice id>"` (bold → the slice's 700
+  file), so the existing missing → fetch → push → relayout loop downloads exactly the slices the text uses. The table's
+  identity is part of the incremental relayout's base and of the paragraph memo key.
+- **Metrics (declared difference)**: the substitute's own metrics are used where Word uses the fallback font's — the
+  line height and advances of the character's run are Noto's, not MS Gothic's or Arial's. The 1.3× East Asian line rule
+  still applies (the CJK substitutes carry the CJK code page bits, the slices too since this step); the CJK advances are
+  1 em in both. Arabic, Hebrew, Thai and the Indic scripts take Noto's taller ascent/descent, so their lines can be
+  taller than Word's with the Microsoft font; not measurable against Word (Word always has its fonts).
+- **Side effects**: on a machine with the Office fonts nothing changes unless Word's font lacks a character (a rare
+  ideograph in MS Gothic): then its substitute is asked too (a provider miss when it is not installed). The substitute of
+  the run's own CJK/Indic font is asked before the chain's families when the run's font lacks the character.
+- **Not done**: the A2 rule's Latin characters (MS Mincho draws every character of a document whose default language is
+  East Asian) stay with MS Mincho's chain stand-in when MS Mincho is absent, not Noto Serif JP; Slides and Sheet loading
+  are the next step.
+- **Tests**: `tests/script_substitutes.rs` — Japanese, Korean (sans and serif), Chinese under SimSun and Microsoft
+  JhengHei eastAsia fonts, Arabic (sans and serif), Hebrew, Thai, Devanagari and a run in Mangal, with only the open
+  fonts: each asks for the right substitute and, once pushed, is drawn by it; a metric stand-in of Word's font keeps its
+  place; `ts_strict` asks for none; sliced mode asks for exactly the slices of the text (regular and bold) after the whole
+  family and draws with them (bold from the 700 face, no synthetic bold); the table arriving between two relayouts of the
+  same engine and provider lays the text out again (`FallbackReason::Provider`); the server policy over a font folder
+  with a whole Noto Sans JP draws it, and has no table.

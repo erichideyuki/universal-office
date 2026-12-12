@@ -9,6 +9,7 @@
 //   docx    the document's bytes
 //   ops     the page environment's fonts and hyphenation patterns, in order (`ViewerEnv.ops()` of js/viewer.ts):
 //           { t: 'asset', family, variant, bytes, advances } | { t: 'family', family, source, embeddable, faces } | { t: 'hyph', text }
+//           | { t: 'cjk', bytes } (the CJK slice table)
 //   layout  the layout options (`WriteDocument.layout`)
 //   pdf     the PDF options (`{ compress, untrusted }`)
 // Answers: { t: 'pages', total } once laid out, { t: 'page', done, total } after each page, then { t: 'done', chunks, length }
@@ -30,6 +31,7 @@ export async function runPdfRequest(req, post) {
         if (op.t === 'asset') env.pushAsset(op.family, op.variant, op.bytes, op.advances);
         else if (op.t === 'family') env.pushFamily(op.family, { source: op.source, embeddable: op.embeddable, faces: op.faces });
         else if (op.t === 'hyph') env.registerHyphenation(op.text);
+        else if (op.t === 'cjk') env.setCjkSlices(op.bytes);
       } catch { /* the page's environment refused it too (or will): the layout falls back as there */ }
     }
     const doc = uo.open(req.docx);

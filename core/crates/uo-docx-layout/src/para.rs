@@ -27,7 +27,7 @@ use crate::model::DocFormatting;
 use crate::model::{JsNumber, NumKey, PPr, ParaProps, Paragraph, RPr, Run};
 use crate::output::{TabAlign, TabStop};
 use crate::word::{self, ColorRef, FontSlot, LevelSrc, NumberMarker};
-use uo_fonts::catalog::script_fallbacks::{FallbackStyle, WordChain, panose_serif, word_chain};
+use uo_fonts::catalog::script_fallbacks::{FallbackStyle, OfficeApp, Script, WordChain, panose_serif, script_fallbacks, script_of, word_chain};
 use uo_fonts::symbol::SymbolFont;
 use uo_jsnum::math as jm;
 use uo_render::{FaceId, ImageId, OptF64, TextFxId};
@@ -904,14 +904,18 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             word::font_of_slot(rf, FontSlot::HAnsi, theme).or_else(|| word::font_of_slot(rf, FontSlot::Ascii, theme))
         };
         let mut face = self.cx.face(family, bold, italic)?;
+        // the family Word draws the character with (the run's, or MS Mincho below): its open substitute when it is not here
+        let mut drawn_by = family;
         // WordCraft study (fields, A2 aside): an eastAsia font without CJK (Segoe UI, Calibri, Arial) gives way to MS
         // Mincho for every character (measured pitch 15.6 pt at 12 pt, Latin advances 6 pt)
         if ea_all && self.glyph_id(face, 0x4e00)? == 0 {
             face = self.cx.face(Some("MS Mincho"), bold, italic)?;
+            drawn_by = Some("MS Mincho");
         }
         if cp <= 32 || space_width_known(cp) || self.glyph_id(face, cp)? != 0 {
             return Ok(face);
         }
+        let drawn_by: Option<Box<str>> = drawn_by.map(Box::from);
         if (0xf000..=0xf0ff).contains(&cp) {
             if crate::fonts::is_symbol_font(self.font(face)?) && self.glyph_id(face, cp - 0xf000)? != 0 {
                 return Ok(face);
@@ -920,13 +924,74 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         }
         let word_fb = (!self.cx.opts.ts_east_asian_default_lang, !self.cx.opts.ts_thai_fallback);
         let scripts = if self.cx.opts.ts_script_fallbacks { None } else { Some(self.fallback_style(rpr, cp, face)?) };
-        for fb in fallback_order(cp, self.font(face)?, word_fb, scripts) {
+        let script = scripts.and_then(|_| script_of(cp));
+        // script substitutes (2026-12, record `uo-docx-layout.md` "Script substitutes"): a family Word draws the script
+        // with — the run's own (a CJK or Indic Office font named by the document) or one of Word's measured fallbacks —
+        // that this host lacks is stood in for by its open substitute, at its place in the order
+        if let (Some(sc), Some(fam)) = (script, drawn_by.as_deref())
+            && let Some(f) = self.script_substitute_face(fam, sc, cp, bold, italic)?
+        {
+            return Ok(f);
+        }
+        let measured = match (scripts, script) {
+            (Some(st), Some(sc)) => script_fallbacks(OfficeApp::Word, sc, st).len(),
+            _ => 0,
+        };
+        for (i, fb) in fallback_order(cp, self.font(face)?, word_fb, scripts).into_iter().enumerate() {
             let f = self.cx.face(Some(fb), bold, italic)?;
-            if self.glyph_id(f, cp)? != 0 {
+            let has = self.glyph_id(f, cp)? != 0;
+            if i < measured
+                && let Some(sc) = script
+            {
+                // Word's family itself (or its metric stand-in) first; when the host lacks it, its open substitute comes
+                // before whatever the substitution chain put in its place
+                if has && self.draws_as(f, fb)? {
+                    return Ok(f);
+                }
+                if let Some(s) = self.script_substitute_face(fb, sc, cp, bold, italic)? {
+                    return Ok(s);
+                }
+            }
+            if has {
                 return Ok(f);
             }
         }
         Ok(face)
+    }
+
+    /// `face`, what the resolver gave for `family`, is that family or its metric-compatible stand-in (Arial → Liberation
+    /// Sans), not a family the substitution chain put in place of a missing one.
+    fn draws_as(&self, face: FaceId, family: &str) -> LResult<bool> {
+        let a = &self.cx.fonts.entry(face).ok_or(LayoutError::Internal("para: face not in the layout"))?.answer;
+        let want = uo_text::case::to_lowercase_str(uo_jsnum::text::trim(family));
+        let got = uo_text::case::to_lowercase_str(&a.family);
+        Ok(got == want
+            || (a.stand_in && uo_fonts::catalog::metric_substitute(&want).is_some_and(|m| uo_text::case::to_lowercase_str(m) == got)))
+    }
+
+    /// Script substitutes (2026-12): the open substitute of `family` for `script` (`uo_fonts::catalog::script_substitute`:
+    /// MS Gothic → Noto Sans JP, Nirmala UI in Tamil → Noto Sans Tamil, Arial in Arabic → Noto Sans Arabic…) when it has
+    /// `cp`, asked like any family (a host without it notes it missing; a native index finds an installed one). A host
+    /// that delivers the CJK substitutes in slices (the provider's `cjk_slices` table, the browser's Write module) is then
+    /// asked for the slice of `cp`, `"<Family>#<slice id>"` (bold: its 700 file). `None`: no substitute has the glyph.
+    fn script_substitute_face(&mut self, family: &str, script: Script, cp: u32, bold: bool, italic: bool) -> LResult<Option<FaceId>> {
+        let key = uo_text::case::to_lowercase_str(uo_jsnum::text::trim(family));
+        let Some(sub) = uo_fonts::catalog::script_substitute(&key, script.tag()) else { return Ok(None) };
+        let f = self.cx.face(Some(sub), bold, italic)?;
+        let has = self.glyph_id(f, cp)? != 0;
+        if has && self.draws_as(f, sub)? {
+            return Ok(Some(f));
+        }
+        if let Some(table) = self.cx.provider.cjk_slices()
+            && let Some(id) = table.slice_of(sub, cp)
+        {
+            let s = self.cx.face(Some(&uo_fonts::cjk_slices::slice_family(sub, id)), bold, italic)?;
+            if self.glyph_id(s, cp)? != 0 {
+                return Ok(Some(s));
+            }
+        }
+        // the substitute is absent too: what the substitution chain put in its place, when that has the glyph
+        Ok(has.then_some(f))
     }
 
     /// Script fallbacks measured in Word (2026-12, record `uo-fonts.md`): what decides among the Word families of `cp`'s

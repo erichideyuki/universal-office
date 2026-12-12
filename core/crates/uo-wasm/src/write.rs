@@ -264,6 +264,34 @@ pub unsafe extern "C" fn uo_write_env_take_missing(env: *mut UoWriteEnv) -> *mut
     buf(OK, s.into_bytes())
 }
 
+/// The CJK slice table (`cjk-slices.bin` of `@universal-office/font-files-cjk`, consumed): the host delivers the CJK open
+/// substitutes in slices, so the layouts ask for `"<Family>#<slice id>"` families (the files `<file>-<weight>-<id>.ttf`)
+/// for the CJK text the pushed fonts lack (uo-fonts `FontRegistry::set_cjk_slices`; record `uo-fonts.md`, "CJK slices
+/// in the browser"). The host loads it when the missing families name a sliced family (`Noto Sans JP`…), never on a
+/// page without CJK. An empty buffer turns slicing off. Code 3 (invalid data) for a buffer that is not a table.
+///
+/// # Safety
+/// `env` null or live; `(ptr, len)` a buffer of `uo_alloc_bytes(len)` filled by JS.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_write_env_set_cjk_slices(env: *mut UoWriteEnv, ptr: *mut u8, len: usize) -> i32 {
+    pipeline::clear_last();
+    // SAFETY: the caller guarantees the buffer; it is consumed here.
+    let bytes = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees `env` is null or live.
+    let Some(env) = (unsafe { env.as_ref() }) else { return pipeline::fail(&JobError::Argument("environment")) };
+    if bytes.is_empty() {
+        env.fonts.set_cjk_slices(None);
+        return code::OK;
+    }
+    match uo_fonts::cjk_slices::CjkSliceTable::parse(&bytes) {
+        Ok(t) => {
+            env.fonts.set_cjk_slices(Some(Arc::new(t)));
+            code::OK
+        }
+        Err(_) => pipeline::fail_with(code::INVALID_DATA, "not a CJK slice table"),
+    }
+}
+
 /// Registers hyphenation patterns (the text of a `hyph-*.tex`/`.pat` set the host fetched; consumed).
 ///
 /// # Safety

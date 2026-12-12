@@ -65,6 +65,10 @@ impl FontProvider for ViewerProvider {
         self.registry.full_name_face(name, ui_lcid)
     }
 
+    fn cjk_slices(&self) -> Option<Arc<crate::cjk_slices::CjkSliceTable>> {
+        self.registry.cjk_slices()
+    }
+
     fn face(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<FontAnswer>> {
         let key: Key = (family.to_owned(), bold, italic);
         if let Some(hit) = self.cache.lock().unwrap_or_else(PoisonError::into_inner).get(&key) {
