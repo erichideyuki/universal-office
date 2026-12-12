@@ -14,7 +14,7 @@
 //! | Status | Cause |
 //! |---|---|
 //! | 3 | not a presentation, a damaged or malformed part (`.ppt` included: the element converts it with `uo-slides-ppt.wasm` first) |
-//! | 5 | a bad argument: an unknown format, a PDF without fonts, a font that is not a usable TrueType program (at `add_font`), more than 64 fonts, a family name that is not UTF-8 |
+//! | 5 | a bad argument: an unknown format, a PDF without fonts, a font that is not a usable TrueType program (at `add_font`), more than 512 fonts, a family name that is not UTF-8 |
 //! | 7 | a limit (the reader's, the PDF writer's) |
 //! | 8 | a PDF of a deck whose every slide is hidden (PowerPoint's Save as PDF refuses it; not under the TS rules) |
 //! | 9 | Markdown of a bulleted paragraph with a negative level (the TS throws a `RangeError`) |
@@ -28,14 +28,20 @@
 //!
 //! Fonts (`uo_slides_export_add_font(h, bytes, flags 1 bold / 2 italic, family)`): a `FaceSet` (`uo_pptx::pdf`): each run takes
 //! the face of its family, else its metric-compatible substitute (Calibri → Carlito …), else the first family given; characters
-//! a face lacks fall back through the set.
+//! a face lacks fall back through the set (PowerPoint's families of the script, each through its open substitute).
+//!
+//! Script substitutes in the browser (record `uo-pdf.md` "Script substitutes in the Slides and Sheet PDFs"): after a PDF run,
+//! `uo_slides_export_wanted(h)` lists the families the run asked for and the set lacked (`family\t0|1` lines, 1 = bold); the JS
+//! fetches the open script substitutes among them (Noto Sans Arabic…; a sliced CJK family first brings the slice table,
+//! `uo_slides_export_set_cjk_slices`, then its slices `"Noto Sans JP#12"`), adds them and runs again.
 
 use std::cell::RefCell;
 use std::sync::Arc;
 
+use uo_fonts::cjk_slices::CjkSliceTable;
 use uo_fonts::{Face, FontLimits};
 use uo_pptx::export::{ExportError, HtmlOptions, Images, MarkdownOptions};
-use uo_pptx::pdf::{FaceSet, PdfFail, PdfOptions};
+use uo_pptx::pdf::{FaceSet, PdfFail, PdfOptions, Wanted};
 use uo_pptx::{Deck, Limits, PptxError};
 
 use crate::buf::{NULL_HANDLE, OK, UoBuf, buf, take_bytes};
@@ -67,7 +73,7 @@ pub const OPEN_TRUSTED: u32 = 1;
 pub const OPEN_TS_STRICT: u32 = 2;
 
 /// Fonts one handle takes at most (the Sheet export module's bound).
-pub const MAX_FONTS: usize = 64;
+pub const MAX_FONTS: usize = 512;
 /// The server path's caps of an untrusted package and its pictures (`uo-ffi`).
 const UNTRUSTED_PART_BYTES: u64 = 256 << 20;
 const UNTRUSTED_TOTAL_BYTES: u64 = 512 << 20;
@@ -79,6 +85,10 @@ pub struct UoSlidesExport {
     trusted: bool,
     ts_strict: bool,
     fonts: Vec<(String, bool, bool, Arc<Face>)>,
+    /// the slice table of the sliced CJK families (`uo_slides_export_set_cjk_slices`)
+    cjk: Option<Arc<CjkSliceTable>>,
+    /// what the last PDF run asked for and lacked (`uo_slides_export_wanted`)
+    wanted: Vec<(String, bool)>,
 }
 
 thread_local! {
@@ -134,7 +144,7 @@ pub unsafe extern "C" fn uo_slides_export_open(ptr: *mut u8, len: usize, flags: 
             if ts_strict {
                 deck.set_rules(uo_dml_render::SlidesRules::ts_strict());
             }
-            Box::into_raw(Box::new(UoSlidesExport { deck, trusted, ts_strict, fonts: Vec::new() }))
+            Box::into_raw(Box::new(UoSlidesExport { deck, trusted, ts_strict, fonts: Vec::new(), cjk: None, wanted: Vec::new() }))
         }
         Err(e) => {
             LAST.with(|l| *l.borrow_mut() = (deck_status(&e), e.to_string()));
@@ -161,7 +171,7 @@ pub unsafe extern "C" fn uo_slides_export_free(h: *mut UoSlidesExport) {
 }
 
 /// Adds a TrueType face of `family` to the PDF exports of the handle (`flags`: 1 bold, 2 italic). Both buffers are consumed.
-/// Status 0, 5 (more than 64 fonts, a family that is not UTF-8 or empty, a program that does not parse) or 11.
+/// Status 0, 5 (more than 512 fonts, a family that is not UTF-8 or empty, a program that does not parse) or 11.
 ///
 /// # Safety
 /// `h` must be null or a live handle; `ptr`/`len` and `nptr`/`nlen` must each come from one call to `uo_alloc_bytes(len)` (or be
@@ -200,6 +210,43 @@ pub unsafe extern "C" fn uo_slides_export_clear_fonts(h: *mut UoSlidesExport) {
     }
 }
 
+/// Gives the PDF exports the CJK slice table (`cjk-slices.bin`, consumed): the sliced CJK substitutes are then asked for per
+/// slice (`"Noto Sans JP#12"`). An empty buffer drops it. Status 0, 5 (not a slice table) or 11.
+///
+/// # Safety
+/// `h` must be null or a live handle; `ptr`/`len` must come from one call to `uo_alloc_bytes(len)` (or be null with length 0),
+/// filled and not consumed yet.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_export_set_cjk_slices(h: *mut UoSlidesExport, ptr: *mut u8, len: usize) -> i32 {
+    // SAFETY: the caller guarantees the buffer came from uo_alloc_bytes and is filled.
+    let data = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(h) = (unsafe { h.as_mut() }) else { return NULL_HANDLE };
+    if data.is_empty() {
+        h.cjk = None;
+        return OK;
+    }
+    match CjkSliceTable::parse(&data) {
+        Ok(t) => {
+            h.cjk = Some(Arc::new(t));
+            OK
+        }
+        Err(_) => BAD_ARG,
+    }
+}
+
+/// The families the last PDF run of `h` asked for and its fonts lacked, one `family\t0` (regular) or `family\t1` (bold) line
+/// each, in UTF-8 (status 0; 11 for a null handle).
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_slides_export_wanted(h: *mut UoSlidesExport) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(h) = (unsafe { h.as_ref() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, crate::buf::wanted_lines(&h.wanted))
+}
+
 /// Exports the deck of `h` as `format` (`EXPORT_*`) with the run flags (`RUN_*`).
 ///
 /// # Safety
@@ -226,6 +273,11 @@ fn run(h: &mut UoSlidesExport, format: u32, flags: u32) -> Result<Vec<u8>, (i32,
             for (family, bold, italic, face) in &h.fonts {
                 set.insert(family, *bold, *italic, Arc::clone(face));
             }
+            let wanted = Wanted::default();
+            set.record_wanted(wanted.clone());
+            if let Some(t) = &h.cjk {
+                set.set_cjk_slices(Arc::clone(t));
+            }
             let mut o = PdfOptions::new(&set);
             o.compress = flags & RUN_UNCOMPRESSED == 0;
             if !h.trusted {
@@ -233,7 +285,9 @@ fn run(h: &mut UoSlidesExport, format: u32, flags: u32) -> Result<Vec<u8>, (i32,
             }
             o.ts_hidden_slides = h.ts_strict;
             o.ts_link_rects = h.ts_strict;
-            uo_pptx::pdf(&mut h.deck, &o).map(|out| out.bytes).map_err(|e| (pdf_status(&e), e.to_string()))
+            let out = uo_pptx::pdf(&mut h.deck, &o).map(|out| out.bytes).map_err(|e| (pdf_status(&e), e.to_string()));
+            h.wanted = wanted.take();
+            out
         }
         _ => Err((BAD_ARG, format!("unknown format {format}"))),
     }

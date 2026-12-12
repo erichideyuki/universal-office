@@ -50,6 +50,33 @@ pub fn script_substitute(family: &str, script: &str) -> Option<&'static str> {
     find(script).or_else(|| find(""))
 }
 
+/// [`script_substitute`] when the open family draws `script`: a row of its for that very script, a row for any script
+/// whose Microsoft family is Office's fallback of `script` in some application ([`script_fallbacks::script_fallbacks`]:
+/// Segoe UI Emoji → Noto Emoji only for emoji, Angsana New → Noto Serif Thai for Thai), or a CJK substitute for Han,
+/// Hangul or Bopomofo. A fallback chain's general tail (Segoe UI Emoji, Cambria Math… after the script's own families)
+/// then never asks for a substitute that cannot have the character. `family` a lowercase key.
+pub fn script_substitute_for(family: &str, script: script_fallbacks::Script) -> Option<&'static str> {
+    use script_fallbacks::{FallbackStyle, OfficeApp, Script};
+    let open = script_substitute(family, script.tag())?;
+    let office_falls_back_to = |fam: &str| {
+        [OfficeApp::Word, OfficeApp::PowerPoint, OfficeApp::Excel].into_iter().any(|app| {
+            [false, true].into_iter().any(|serif| {
+                [false, true].into_iter().any(|slot_named| {
+                    script_fallbacks::script_fallbacks(app, script, FallbackStyle { serif, slot_named })
+                        .iter()
+                        .any(|f| f.eq_ignore_ascii_case(fam))
+                })
+            })
+        })
+    };
+    let cjk = bundled(&uo_jsnum::text::to_lowercase(open)).is_none() && matches!(script, Script::Hani | Script::Hang | Script::Bopo);
+    let serves = cjk
+        || SCRIPT_SUBSTITUTES
+            .iter()
+            .any(|(fam, tag, o)| *o == open && (*tag == script.tag() || (tag.is_empty() && office_falls_back_to(fam))));
+    serves.then_some(open)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -206,6 +233,23 @@ mod tests {
     }
 
     #[test]
+    fn a_substitute_is_asked_only_for_the_scripts_it_draws() {
+        use script_fallbacks::Script;
+        assert_eq!(script_substitute_for("segoe ui emoji", Script::Emoji), Some("Noto Emoji"));
+        assert_eq!(script_substitute_for("segoe ui emoji", Script::Hani), None);
+        assert_eq!(script_substitute_for("cambria math", Script::Arrows), Some("Noto Sans Math"));
+        assert_eq!(script_substitute_for("cambria math", Script::Thai), None);
+        assert_eq!(script_substitute_for("segoe ui symbol", Script::Arab), None);
+        assert_eq!(script_substitute_for("ms gothic", Script::Hani), Some("Noto Sans JP"));
+        // a slot face (a:ea SimSun, a Hindi run's Mangal) keeps its substitute for its script
+        assert_eq!(script_substitute_for("simsun", Script::Hani), Some("Noto Serif SC"));
+        assert_eq!(script_substitute_for("mangal", Script::Deva), Some("Noto Sans Devanagari"));
+        assert_eq!(script_substitute_for("mangal", Script::Thai), None);
+        assert_eq!(script_substitute_for("angsana new", Script::Thai), Some("Noto Serif Thai"));
+        assert_eq!(script_substitute_for("arial", Script::Arab), Some("Noto Sans Arabic"));
+    }
+
+    #[test]
     fn every_script_substitute_outside_cjk_is_bundled() {
         // the CJK families are sliced (tools/fonts/cjk, served from `<base>/cjk/`); every other open substitute is a
         // bundled family whose file stem is its lower-case name without spaces (tools/fonts/scripts)
@@ -241,6 +285,133 @@ mod tests {
         let actual: Vec<(String, String, String)> =
             SCRIPT_SUBSTITUTES.iter().map(|(a, b, c)| ((*a).to_owned(), (*b).to_owned(), (*c).to_owned())).collect();
         assert_eq!(actual, expected);
+    }
+
+    /// `shared/fonts/src/office-fallbacks.ts` as these tables give it (the browser's copy for the Slides and Sheet font
+    /// stacks; record `uo-fonts.md` "Script fallbacks on the Slides and Sheet screens").
+    fn office_fallbacks_ts() -> String {
+        use script_fallbacks::{FallbackStyle, OfficeApp, Script, script_fallbacks, script_of};
+        let lower = |s: &str| uo_jsnum::text::to_lowercase(s);
+        // PowerPoint's or Excel's families for every script, in `Script::ALL` order, each followed by its open substitute
+        let stack = |app: OfficeApp, serif: bool| {
+            let mut out: Vec<&'static str> = Vec::new();
+            for script in Script::ALL {
+                for fam in script_fallbacks(app, script, FallbackStyle { serif, slot_named: false }) {
+                    let sub = script_substitute(&lower(fam), script.tag());
+                    for f in std::iter::once(*fam).chain(sub) {
+                        if !out.contains(&f) {
+                            out.push(f);
+                        }
+                    }
+                }
+            }
+            out
+        };
+        // the code point runs of every script (`script_of` over the BMP and the planes it names)
+        let mut runs: Vec<(Script, u32, u32)> = Vec::new();
+        for cp in 0..=0x3ffffu32 {
+            let Some(s) = script_of(cp) else { continue };
+            match runs.last_mut() {
+                Some((ls, _, end)) if *ls == s && *end + 1 == cp => *end = cp,
+                _ => runs.push((s, cp, cp)),
+            }
+        }
+        let css = |scripts: &[Script]| {
+            let mut rs: Vec<(u32, u32)> = runs.iter().filter(|(s, ..)| scripts.contains(s)).map(|&(_, a, b)| (a, b)).collect();
+            rs.sort_unstable();
+            let mut merged: Vec<(u32, u32)> = Vec::new();
+            for (a, b) in rs {
+                match merged.last_mut() {
+                    Some((_, end)) if *end + 1 >= a => *end = (*end).max(b),
+                    _ => merged.push((a, b)),
+                }
+            }
+            merged.iter().map(|&(a, b)| if a == b { format!("U+{a:X}") } else { format!("U+{a:X}-{b:X}") }).collect::<Vec<_>>().join(", ")
+        };
+        // the scripts an open substitute draws: its row's script, or (a row for any script) every script whose fallback
+        // list names the Microsoft family
+        let names = |fam: &str, s: Script| {
+            [OfficeApp::Word, OfficeApp::PowerPoint, OfficeApp::Excel].iter().any(|&app| {
+                [false, true].iter().any(|&serif| {
+                    [false, true]
+                        .iter()
+                        .any(|&slot_named| script_fallbacks(app, s, FallbackStyle { serif, slot_named }).iter().any(|f| lower(f) == fam))
+                })
+            })
+        };
+        let mut families: Vec<(&'static str, Vec<Script>)> = Vec::new();
+        for (fam, tag, open) in SCRIPT_SUBSTITUTES {
+            if bundled(&lower(open)).is_none() {
+                continue; // the CJK families: sliced, their slices carry their own ranges
+            }
+            let scripts: Vec<Script> =
+                Script::ALL.into_iter().filter(|s| if tag.is_empty() { names(fam, *s) } else { s.tag() == *tag }).collect();
+            match families.iter_mut().find(|(o, _)| o == open) {
+                Some((_, ss)) => {
+                    for s in scripts {
+                        if !ss.contains(&s) {
+                            ss.push(s);
+                        }
+                    }
+                }
+                None => families.push((open, scripts)),
+            }
+        }
+        let mut t = String::from(
+            "// Generated by `UO_BLESS=1 cargo test -p uo-fonts --lib office_fallbacks` from uo_fonts::catalog (script_fallbacks,\n\
+             // SCRIPT_SUBSTITUTES, script_of) - do not edit. Record core/docs/modules/uo-fonts.md \"Script fallbacks on the Slides and\n\
+             // Sheet screens\".\n\n",
+        );
+        t.push_str(
+            "/**\n * PowerPoint's and Excel's fallback families for a character the run's font lacks (`script_fallbacks` without a named\n \
+             * slot, by the class of the latin face), every script in turn, each Microsoft family followed by its open substitute: the\n \
+             * tail of the Slides and Sheet CSS font stacks, so the browser falls back per character as the engine does.\n */\n",
+        );
+        t.push_str("export const OFFICE_FALLBACKS: Readonly<Record<'powerpoint' | 'excel', { readonly sans: readonly string[]; readonly serif: readonly string[] }>> = {\n");
+        for (key, app) in [("powerpoint", OfficeApp::PowerPoint), ("excel", OfficeApp::Excel)] {
+            t.push_str(&format!("  {key}: {{\n"));
+            for (style, serif) in [("sans", false), ("serif", true)] {
+                t.push_str(&format!("    {style}: [\n"));
+                for f in stack(app, serif) {
+                    t.push_str(&format!("      '{f}',\n"));
+                }
+                t.push_str("    ],\n");
+            }
+            t.push_str("  },\n");
+        }
+        t.push_str("};\n\n");
+        t.push_str(
+            "/**\n * The CSS `unicode-range` of each bundled script substitute (lower case): the code points of the scripts it stands in\n \
+             * for (`script_of`), so the browser fetches the face only for text of those scripts.\n */\n",
+        );
+        t.push_str("export const SCRIPT_FACE_RANGES: Readonly<Record<string, string>> = {\n");
+        for (open, scripts) in &families {
+            assert!(!scripts.is_empty(), "{open} draws no script");
+            t.push_str(&format!("  '{}': '{}',\n", lower(open), css(scripts)));
+        }
+        t.push_str("};\n\n");
+        t.push_str("/** Han, Hangul and Bopomofo (`script_of`): where a CJK substitute is asked for before its slices are known. */\n");
+        t.push_str(&format!("export const CJK_RANGES = '{}';\n", css(&[Script::Hani, Script::Hang, Script::Bopo])));
+        t
+    }
+
+    #[test]
+    fn office_fallbacks_ts_is_generated_from_the_tables() {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../shared/fonts/src/office-fallbacks.ts");
+        let want = office_fallbacks_ts();
+        if std::env::var_os("UO_BLESS").is_some() {
+            std::fs::write(&path, &want).unwrap();
+            return;
+        }
+        let Ok(have) = std::fs::read_to_string(&path) else {
+            eprintln!("office-fallbacks.ts not found; the check needs the TS source");
+            return;
+        };
+        assert!(
+            have.replace("\r\n", "\n") == want,
+            "{} is stale: UO_BLESS=1 cargo test -p uo-fonts --lib office_fallbacks",
+            path.display()
+        );
     }
 
     #[test]

@@ -5,8 +5,10 @@ name: Site
 # with "GitHub Actions" as the source). The published folder is dist/site, built
 # by tools/site/build-dist.mjs: the versioned files of site/ plus the open fonts
 # of shared/fonts/files — never the proprietary fonts that `npm run fonts:sync`
-# copies into site/assets/fonts on a developer machine — plus the Rust engine
-# modules (.wasm) of the live examples, built below.
+# copies into site/assets/fonts on a developer machine — plus the generated open
+# fonts of the other scripts (the Noto script faces and the CJK slices in
+# assets/fonts/cjk) and the Rust engine modules (.wasm) of the live examples,
+# built below.
 #
 # The site goes up WITH a release, never on its own: the documentation describes
 # the packages and the desktop app of a version, so it is deployed by the
@@ -105,6 +107,41 @@ jobs:
         with:
           name: engine-modules
           path: core/target/pkg-wasm
+
+      # the generated open fonts (tools/lib/generated-fonts.mjs): inside a release, the ones the npm job made (artifact
+      # generated-fonts); by hand, made here as that job does (the downloads pinned and cached, the output deterministic)
+      - name: Generated fonts of the release (publish-packages.yml, job npm)
+        if: github.workflow != 'Site'
+        uses: actions/download-artifact@v7
+        with:
+          name: generated-fonts
+          path: tools/fonts
+
+      - uses: actions/setup-python@v5
+        if: github.workflow == 'Site'
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        if: github.workflow == 'Site'
+        with:
+          path: |
+            ${{ runner.temp }}/uo-fonts-scripts/src
+            ${{ runner.temp }}/uo-cjk/src
+            ${{ runner.temp }}/uo-cjk/instances
+          key: uo-fonts-${{ hashFiles('tools/fonts/scripts/families.mjs', 'tools/fonts/cjk/families.mjs', 'tools/fonts/cjk/requirements.txt', 'tools/fonts/cjk/slice_cjk.py') }}
+
+      - name: Script fonts and CJK slices
+        if: github.workflow == 'Site'
+        shell: bash
+        env:
+          UO_SCRIPTS_CACHE: ${{ runner.temp }}/uo-fonts-scripts
+          UO_CJK_CACHE: ${{ runner.temp }}/uo-cjk
+        run: |
+          set -euo pipefail
+          npm run fonts:scripts
+          npm run fonts:cjk -- --jobs 4
+          git diff --exit-code -- tools/fonts/scripts/script-fonts.json tools/fonts/cjk/cjk-slices.json
 
       # the download badges and links go to the desktop release of this version (tools/lib/release-links.mjs)
       - name: Build the site (dist/site)

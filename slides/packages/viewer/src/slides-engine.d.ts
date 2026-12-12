@@ -45,6 +45,8 @@ declare module '@universal-office/slides-engine' {
     prepared?(): void;
     /** a font of the layout measures differently on the painted context: drop the measuring context (the layout is asked again) */
     fontsChanged?(): void;
+    /** the families after a run's own face: its slot faces with their open substitutes, then PowerPoint's fallback of every script */
+    fallbackFamilies?(latin: string, slotFaces: readonly string[]): readonly string[];
   }
 
   /** The status of a paint that waits for a picture to decode (`SlidesPaintHost.prepared` tells when to paint again). */

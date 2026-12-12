@@ -14,7 +14,8 @@ import {
   parseSliceFamily, sliceFileName,
 } from './catalog.js';
 import { browserEnvironment, type FontEnvironment } from './environment.js';
-import { isEmbeddable, standaloneFace } from './sfnt.js';
+import { ScriptFaces, scriptFallbackFamilies, withFallbacks, type OfficeFallbackApp } from './script-faces.js';
+import { isEmbeddable, panoseSerif, standaloneFace } from './sfnt.js';
 import {
   VARIANTS, variantOf, variantOfStyle,
   type FontSource, type FontVariant, type HostFontFace, type HostFontProvider, type LocalFontData, type ResolvedFont,
@@ -62,8 +63,24 @@ export class FontResolver {
   private cjkDir: string | null = null;
   /** Slice files being fetched or fetched (file name → bytes; one download per file for the page). */
   private sliceLoads = new Map<string, Promise<Uint8Array | undefined>>();
+  /** The script substitutes declared for the Slides and Sheet screens (`scriptFallbacks`). */
+  private readonly scriptFaces: ScriptFaces;
+  private serifOf = new WeakMap<Uint8Array, boolean>();
+  private fallbackMemo = new Map<string, string[]>();
+  private stackMemo = new Map<string, string>();
 
-  constructor(private readonly env: FontEnvironment) {}
+  constructor(private readonly env: FontEnvironment) {
+    this.scriptFaces = new ScriptFaces(env, {
+      baseUrl: () => this.baseUrl,
+      cjkSliceTable: async () => {
+        const bytes = await this.cjkSliceTable();
+        return bytes && this.cjkDir ? { bytes, dir: this.cjkDir } : undefined;
+      },
+      changed: (families) => this.emit(families),
+      // ours: never listed or resolved as the page's @font-face
+      declared: (family) => this.own.add(family.toLowerCase()),
+    });
+  }
 
   /** Configura base das embarcadas e/ou host. Trocar o host refaz as resoluções. */
   configure(opts: FontResolverOptions): void {
@@ -129,6 +146,63 @@ export class FontResolver {
       if (f.source !== 'default') return use(f);
     }
     return use(r);
+  }
+
+  /**
+   * The families a Slides or Sheet stack tries after the run's own face (`scriptFallbackFamilies`): `slotFaces` (PowerPoint's
+   * `a:ea`, the theme's script faces, `a:cs`) with their open substitutes, then PowerPoint's or Excel's measured fallback of every
+   * script with its open substitute, serif or sans by the latin face `latin` (its PANOSE when the resolver has its bytes, else
+   * its metric substitute). Declares the open substitutes as `FontFace`s the browser loads only for text that needs them
+   * (`ScriptFaces`); their arrival is told through `onChange`. Record core/docs/modules/uo-fonts.md "Script fallbacks on the
+   * Slides and Sheet screens".
+   */
+  scriptFallbacks(app: OfficeFallbackApp, latin?: string | null, slotFaces: readonly string[] = []): string[] {
+    this.scriptFaces.declare();
+    const serif = this.isSerifFamily(latin);
+    const key = `${app}\u0000${serif ? 1 : 0}\u0000${slotFaces.join('\u001f')}`;
+    let out = this.fallbackMemo.get(key);
+    if (!out) {
+      if (this.fallbackMemo.size >= 256) this.fallbackMemo.clear();
+      this.fallbackMemo.set(key, (out = scriptFallbackFamilies(app, serif, slotFaces)));
+    }
+    return out;
+  }
+
+  /** `cssStack` with the app's script fallbacks before the generic family (`scriptFallbacks`). */
+  officeStack(app: OfficeFallbackApp, family?: string | null, fallbacks: readonly string[] = [], variant: FontVariant = 'regular'): string {
+    const stack = this.cssStack(family, fallbacks, variant);
+    const tail = this.scriptFallbacks(app, family);
+    const key = `${app}\u0000${this.isSerifFamily(family) ? 1 : 0}\u0000${stack}`;
+    let out = this.stackMemo.get(key);
+    if (out === undefined) {
+      if (this.stackMemo.size >= 512) this.stackMemo.clear();
+      this.stackMemo.set(key, (out = withFallbacks(stack, tail)));
+    }
+    return out;
+  }
+
+  /** Bumped when a script substitute loads or a CJK family's slices are declared (a measurement signature can include it). */
+  get scriptGeneration(): number {
+    return this.scriptFaces.generation;
+  }
+
+  /**
+   * The latin face of `family` is a serif (PANOSE, `uo_fonts::catalog::script_fallbacks::panose_serif`): from the bytes the
+   * resolver has (host, Local Font Access, bundled, substitute, default), else by its metric substitute (Times New Roman,
+   * Cambria → serif). A family the browser has only by name and without a substitute counts as sans.
+   */
+  isSerifFamily(family?: string | null): boolean {
+    if (!family) return false;
+    const key = family.toLowerCase();
+    const r = this.get(family);
+    const bytes = r?.faces.regular ?? this.fileFallbacks.get(key)?.faces.regular;
+    if (bytes && (r?.source !== 'default' || !METRIC_SUBSTITUTES[key])) {
+      let serif = this.serifOf.get(bytes);
+      if (serif === undefined) this.serifOf.set(bytes, (serif = panoseSerif(bytes)));
+      return serif;
+    }
+    const sub = METRIC_SUBSTITUTES[key];
+    return sub === 'Liberation Serif' || sub === 'Caladea';
   }
 
   /** Quem desenha usa uma variante que a embarcada ainda não baixou (só a

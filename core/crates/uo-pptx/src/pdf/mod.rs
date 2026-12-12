@@ -44,8 +44,8 @@ use crate::error::PptxError;
 use crate::links::{LinkSource, LinkTarget, ShowJump};
 use measure::PdfFonts;
 pub use measure::{
-    FaceSet, FontSource, MeasureRules, UNKNOWN_LATIN_FAMILY, fallback_chain, fallback_families, fill_measures, fill_measures_with,
-    powerpoint_chain, text_width, text_width_in,
+    FaceSet, FontSource, MeasureRules, UNKNOWN_LATIN_FAMILY, Wanted, fallback_chain, fallback_families, family_face, fill_measures,
+    fill_measures_with, powerpoint_chain, text_width, text_width_in,
 };
 
 /// 1 px of the display list is 1 pt of the page: the slide is emitted at `1 / 12700` px per EMU.

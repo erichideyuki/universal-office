@@ -8,7 +8,8 @@
 //! metric-compatible substitute, else Liberation Sans). Proprietary fonts are the host's decision: this module only
 //! reads what the source hands over and never looks at the file system.
 
-use std::sync::Arc;
+use std::collections::BTreeMap;
+use std::sync::{Arc, Mutex};
 
 use rustc_hash::FxHashMap;
 use uo_dml_render::PartSource;
@@ -18,7 +19,8 @@ use uo_dml_render::text::fallback::{
 };
 use uo_dml_render::text::{FaceKey, Kerning, MeasureReq, MeasureTable, StringKey, TextMetrics, split_face};
 use uo_fonts::Face;
-use uo_fonts::catalog::script_fallbacks::{WordChain, word_chain};
+use uo_fonts::catalog::script_fallbacks::{WordChain, script_of, word_chain};
+use uo_fonts::cjk_slices::{CjkSliceTable, slice_family};
 use uo_jsnum::text::{split_js_space, trim};
 
 use crate::deck::Deck;
@@ -58,6 +60,40 @@ pub trait FontSource {
     fn routes_complex(&self) -> bool {
         false
     }
+
+    /// The synthetic family of the slice of the sliced CJK family `family` (`"Noto Sans JP#12"`, `uo_fonts::cjk_slices`)
+    /// whose file has `cp`, when the source delivers that family in slices (the browser's exports, which were given the
+    /// slice table `cjk-slices.bin`); `None` by default.
+    fn cjk_slice_family(&self, family: &str, cp: u32) -> Option<String> {
+        let _ = (family, cp);
+        None
+    }
+}
+
+/// The face drawing `cp` for one family of PowerPoint's list (script substitutes, 2026-12, record `uo-pdf.md` "Script
+/// substitutes in the Slides and Sheet PDFs"): the family itself or its metric-compatible stand-in when it has the glyph;
+/// else its OPEN substitute for the script of `cp` (`uo_fonts::catalog::script_substitute_for`: MS Gothic → Noto Sans JP,
+/// Arial in Arabic → Noto Sans Arabic …; never one that cannot draw the script, as Noto Emoji for Han), or the slice of it that has `cp` when the source delivers it in slices; else whatever the
+/// source's substitution answers for the family, when that has the glyph. The same order as the Write layout's
+/// (`uo-docx-layout` `script_substitute_face`).
+pub fn family_face<S: FontSource + ?Sized>(src: &S, family: &str, cp: u32, bold: bool, italic: bool) -> Option<Arc<Face>> {
+    let has = |f: &Arc<Face>| f.glyph_id(cp) != 0;
+    if let Some(f) = src.face_known(family, bold, italic).filter(has) {
+        return Some(f);
+    }
+    if let Some(script) = script_of(cp)
+        && let Some(sub) = uo_fonts::catalog::script_substitute_for(&lower(family), script)
+    {
+        if let Some(f) = src.face_known(sub, bold, italic).filter(has) {
+            return Some(f);
+        }
+        if let Some(slice) = src.cjk_slice_family(sub, cp)
+            && let Some(f) = src.face_known(&slice, bold, italic).filter(has)
+        {
+            return Some(f);
+        }
+    }
+    src.face(family, bold, italic).filter(has)
 }
 
 /// PowerPoint's face for a complex-script character whatever the run's face covers (`complex_faces`, each through
@@ -73,7 +109,7 @@ fn complex_face<S: FontSource + ?Sized>(
     let serif = panose_serif(primary.metrics().panose.as_ref().map(|p| &p[..]));
     complex_faces_with(cp, ctx, serif, slot_serif(src, cp, bold, italic, ctx))
         .into_iter()
-        .find_map(|fam| src.face(fam, bold, italic).filter(|f| f.glyph_id(cp) != 0))
+        .find_map(|fam| family_face(src, fam, cp, bold, italic))
 }
 
 /// Whether the run's slot face for `cp` (`a:ea`/`a:cs`, explicit or through the theme) is a serif, when `src` knows the
@@ -98,14 +134,9 @@ pub fn powerpoint_chain<S: FontSource + ?Sized>(
         return None;
     }
     let serif = panose_serif(primary.metrics().panose.as_ref().map(|p| &p[..]));
-    for fam in powerpoint_families(cp, ctx, serif, slot_serif(src, cp, bold, italic, ctx)) {
-        if let Some(f) = src.face(fam, bold, italic)
-            && f.glyph_id(cp) != 0
-        {
-            return Some(f);
-        }
-    }
-    None
+    powerpoint_families(cp, ctx, serif, slot_serif(src, cp, bold, italic, ctx))
+        .into_iter()
+        .find_map(|fam| family_face(src, fam, cp, bold, italic))
 }
 
 /// The family PowerPoint draws an unknown latin family in (gate P10): Calibri, through the host's own substitution — the
@@ -156,6 +187,10 @@ impl FontSource for PdfFonts<'_> {
     fn routes_complex(&self) -> bool {
         !self.ts
     }
+
+    fn cjk_slice_family(&self, family: &str, cp: u32) -> Option<String> {
+        self.inner.cjk_slice_family(family, cp)
+    }
 }
 
 /// The families the Write layout tries for a character its face lacks (`fallbackOrder`, with Word's measured rules:
@@ -203,6 +238,47 @@ pub struct FaceSet {
     fallback: Option<String>,
     /// no per-character fallback at all (the capture's measurer of the B3 logs has none)
     no_glyph_fallback: bool,
+    /// where the families asked for and absent are noted ([`FaceSet::record_wanted`])
+    wanted: Option<Wanted>,
+    /// the slice table of the sliced CJK families ([`FaceSet::set_cjk_slices`])
+    cjk: Option<Arc<CjkSliceTable>>,
+}
+
+/// The families a PDF asked a [`FaceSet`] for that it lacked (exactly as asked, with the boldness of the variant): the browser's
+/// exports fetch the open script substitutes among them and run again (uo-wasm `uo_slides_export_wanted`,
+/// `uo_sheet_export_wanted`). Shared by clones; at most [`Wanted::MAX`] entries.
+#[derive(Clone, Debug, Default)]
+pub struct Wanted(Arc<Mutex<BTreeMap<String, u8>>>);
+
+impl Wanted {
+    /// The most families noted (a document naming more is not a font request worth keeping).
+    pub const MAX: usize = 4096;
+
+    /// Notes `family` (bold or not) as asked for and absent.
+    pub fn note(&self, family: &str, bold: bool) {
+        let bit = if bold { 2 } else { 1 };
+        let Ok(mut map) = self.0.lock() else { return };
+        if let Some(b) = map.get_mut(family) {
+            *b |= bit;
+        } else if map.len() < Self::MAX {
+            map.insert(family.to_owned(), bit);
+        }
+    }
+
+    /// What was noted (by family, the regular before the bold), and empties it.
+    #[must_use]
+    pub fn take(&self) -> Vec<(String, bool)> {
+        let Ok(mut map) = self.0.lock() else { return Vec::new() };
+        let mut out = Vec::new();
+        for (family, bits) in std::mem::take(&mut *map) {
+            for (bit, bold) in [(1, false), (2, true)] {
+                if bits & bit != 0 {
+                    out.push((family.clone(), bold));
+                }
+            }
+        }
+        out
+    }
 }
 
 impl FaceSet {
@@ -224,6 +300,17 @@ impl FaceSet {
     /// Turns the per-character fallback off (`false`) or on (the default).
     pub fn set_glyph_fallback(&mut self, on: bool) {
         self.no_glyph_fallback = !on;
+    }
+
+    /// Notes in `wanted` every family asked for that the set has neither by name nor through its metric substitute.
+    pub fn record_wanted(&mut self, wanted: Wanted) {
+        self.wanted = Some(wanted);
+    }
+
+    /// The sliced CJK families come in slices (`"Noto Sans JP#12"`, the faces given under those names): the script
+    /// substitute step of the fallback asks for the slice of the character ([`FontSource::cjk_slice_family`]).
+    pub fn set_cjk_slices(&mut self, table: Arc<CjkSliceTable>) {
+        self.cjk = Some(table);
     }
 
     fn exact(&self, family: &str, bold: bool, italic: bool) -> Option<Arc<Face>> {
@@ -249,8 +336,17 @@ impl FontSource for FaceSet {
         if let Some(f) = self.exact(family, bold, italic) {
             return Some(f);
         }
-        let sub = uo_fonts::metric_substitute(&lower(family))?;
-        self.exact(sub, bold, italic)
+        let found = uo_fonts::metric_substitute(&lower(family)).and_then(|sub| self.exact(sub, bold, italic));
+        if found.is_none()
+            && let Some(w) = &self.wanted
+        {
+            w.note(family, bold);
+        }
+        found
+    }
+
+    fn cjk_slice_family(&self, family: &str, cp: u32) -> Option<String> {
+        self.cjk.as_ref()?.slice_of(family, cp).map(|id| slice_family(family, id))
     }
 
     fn fallback(&self, cp: u32, bold: bool, italic: bool, primary: &Face) -> Option<Arc<Face>> {

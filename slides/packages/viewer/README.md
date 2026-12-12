@@ -31,14 +31,15 @@ npm install @universal-office/slides-viewer
 ```
 
 All the code is inside the package: one ES module plus a folder that must be
-served next to it. Its only dependency is `@universal-office/font-files` (pinned to an exact
-version), the open fonts.
+served next to it. Its dependencies are `@universal-office/font-files` and
+`@universal-office/font-files-cjk` (pinned to an exact version), the open fonts.
 
 | Path | What it is |
 |---|---|
 | `index.js` | The component (registers `<universal-slides-viewer>` on import) |
 | `chunks/` | Parts loaded on demand |
 | `@universal-office/font-files` | Open fonts used as metric-compatible substitutes — point `fonts` at this package's folder |
+| `@universal-office/font-files-cjk` | The Chinese, Japanese and Korean substitutes in slices: served as `<fonts>/cjk/` or as the sibling folder of `font-files` |
 
 ```js
 import '@universal-office/slides-viewer';
@@ -57,7 +58,7 @@ is letterbox.
 | Attribute | Description |
 |---|---|
 | `src` | Presentation to fetch (same origin or CORS). The file name is used for the download and the accessible name. |
-| `fonts` | Folder with the open fonts (the `@universal-office/font-files` package). Read on the first load. |
+| `fonts` | Folder with the open fonts (the `@universal-office/font-files` package). Read on the first load. Text in a script the deck's fonts lack falls back as in PowerPoint (MS Gothic, Arial for Arabic, Angsana New for Thai…) and, without those fonts, to their open substitutes from this folder (Noto Sans Arabic, Noto Serif Thai…; the CJK ones in slices from `<fonts>/cjk/` or `../font-files-cjk/`), each fetched only when text on screen needs it. |
 | `nocontrols` | Removes the whole control bar. |
 | `no<item>` | Removes one control: `nonav`, `nocounter`, `noplay`, `nomute`, `nothumbnails`, `nonotes`, `nodownload`, `nopresent`, `nofullscreen`, `noprogress`. Items that do not apply hide themselves (mute without media, notes without notes). |
 | `lang` | UI language (`en` · `pt` · `es`; any region: `es-MX`, `es-419`… → Spanish). Without it: the first of Spanish/Portuguese/English the browser prefers (`es-*` → Spanish, `pt-*` → Portuguese), otherwise English. |

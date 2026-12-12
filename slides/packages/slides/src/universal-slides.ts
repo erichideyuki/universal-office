@@ -267,6 +267,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
       image: (part) => { const e = this.imageCache.get(part); return e?.ready ? e.img : null; },
       source: () => undefined,
       prepared: () => { if (this.isConnected) this.paint(); },
+      fallbackFamilies: this.scriptFallbacksFor,
     });
     rs.adopt(s.doc as Parameters<RustSlides['adopt']>[0]);
     const prev = this.rx;

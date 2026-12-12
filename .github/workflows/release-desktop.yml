@@ -108,6 +108,13 @@ jobs:
           name: engine-modules
           path: core/target/pkg-wasm
 
+      # the generated open fonts of the other scripts (the Noto script faces, the CJK slices): resources/fonts and fonts/cjk
+      # (desktop/package.json extraResources; gen-licenses.mjs fails without them), made by the Release workflow's npm job
+      - uses: actions/download-artifact@v7
+        with:
+          name: generated-fonts
+          path: tools/fonts
+
       # each demo build copies its modules next to the chunk that loads them;
       # a missing module fails the build (no app without its engine)
       - name: Build the editor pages (demo bundles of Write, Sheet and Slides)

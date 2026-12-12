@@ -122,6 +122,23 @@ export function bindSheetExport(w) {
     get fontCount() { return this.#fonts; }
 
     /**
+     * The families the last PDF export asked for and its fonts lacked (`{ family, bold }`; the open script substitutes among them
+     * are what the browser fetches before exporting again — `@universal-office/fonts` `PdfScriptFonts`).
+     */
+    wanted() {
+      const b = take(w.uo_sheet_export_wanted(this.#live()));
+      if (b.status !== 0) throw new SheetExportError(b.status, 'wanted');
+      return dec.decode(b.data).split('\n').filter(Boolean).map((l) => { const t = l.lastIndexOf('\t'); return { family: l.slice(0, t), bold: l.slice(t + 1) === '1' }; });
+    }
+
+    /** The CJK slice table (`cjk-slices.bin`) for the PDF exports: the sliced substitutes are then asked for per slice (`Noto Sans JP#12`). */
+    setCjkSlices(bytes) {
+      const [p, n] = arg(bytes);
+      const st = w.uo_sheet_export_set_cjk_slices(this.#live(), p, n);
+      if (st !== 0) throw new SheetExportError(st, 'setCjkSlices');
+    }
+
+    /**
      * One export: `format` = `csv`, `tsv`, `ods`, `xml2003` (`xml`), `html`, `markdown` (`md`) or `pdf`; `o` = the options of the TS
      * exporters (`sheet` index or name, `locale` (FormatLocale), `delimiter`, `fullDocument`, `marginPt`) and of the C ABI's print
      * (`pagination` `'excel'` (the default) or `'converter'`, `now` (serial, default the host's local clock), `fileName`, `filePath`,

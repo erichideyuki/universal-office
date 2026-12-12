@@ -258,6 +258,17 @@ jobs:
           git diff --exit-code -- tools/fonts/scripts/script-fonts.json tools/fonts/cjk/cjk-slices.json \
             core/crates/uo-fonts/src/cjk_slices_tables.rs
 
+      # the same fonts for the site and the desktop app of this run (their fonts base: the script faces and cjk/, pages.yml and
+      # release-desktop.yml download it; tools/lib/generated-fonts.mjs lists what ships)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: generated-fonts
+          path: |
+            tools/fonts/scripts/out
+            tools/fonts/cjk/out
+          retention-days: 1
+          if-no-files-found: error
+
       # writes <package>/publish/ for every package (tools/build-pkg.mjs)
       - name: Build the publishable folders
         env:
@@ -495,7 +506,8 @@ jobs:
   # the installers of Windows, macOS and Linux (artifacts dist-<os>)
   desktop:
     name: Desktop
-    needs: [check, engine]
+    # npm: the generated fonts (artifact generated-fonts) go into resources/fonts
+    needs: [check, engine, npm]
     if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/release-desktop.yml
     with:
@@ -504,7 +516,8 @@ jobs:
   # the site (the Pages artifact github-pages), its desktop download links on this version's release
   site:
     name: Site
-    needs: [check, engine]
+    # npm: the generated fonts (artifact generated-fonts) go into assets/fonts
+    needs: [check, engine, npm]
     if: github.event_name == 'workflow_dispatch'
     permissions:
       contents: read

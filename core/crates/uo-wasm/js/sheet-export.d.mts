@@ -57,6 +57,10 @@ export declare class SheetExportBook {
   readonly fontCount: number;
   addFont(bytes: Uint8Array, f?: { bold?: boolean | undefined; italic?: boolean | undefined; name?: string | undefined }): void;
   clearFonts(): void;
+  /** the families the last PDF export asked for and its fonts lacked */
+  wanted(): { family: string; bold: boolean }[];
+  /** the CJK slice table (`cjk-slices.bin`) for the PDF exports */
+  setCjkSlices(bytes: Uint8Array): void;
   export(format: string, o?: SheetExportRun): Uint8Array;
   free(): void;
 }

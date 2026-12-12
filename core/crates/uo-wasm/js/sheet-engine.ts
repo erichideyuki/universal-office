@@ -329,6 +329,12 @@ export interface SheetExportOptions {
   fullDocument?: boolean;
   /** PDF: the TrueType faces (required) */
   fonts?: SheetPdfFont[];
+  /**
+   * PDF: asked after a run with the families its script fallback wanted and lacked (the open script substitutes among them:
+   * `@universal-office/fonts` `PdfScriptFonts.more`); what it returns is added (`cjkSlices`: the slice table) and the PDF runs
+   * again, at most 3 more times. null: the PDF as it is.
+   */
+  moreFonts?: (wanted: { family: string; bold: boolean }[]) => Promise<{ fonts: SheetPdfFont[]; cjkSlices?: Uint8Array } | null>;
   /** PDF: `excel` (Excel's print layout, the default) or `converter` (the TS converter's A4 grid) */
   pagination?: 'excel' | 'converter';
   marginPt?: number;
@@ -361,13 +367,29 @@ export async function exportWorkbook(xlsx: Uint8Array, format: string, o: SheetE
   exportCompiled ??= compileSheetWasm(src).catch((e) => { exportCompiled = null; throw e; });
   const module = await exportCompiled;
   let scale = 1;
+  // what the script fallback brought (kept for a retry on a fresh instance)
+  const extra: SheetPdfFont[] = [];
+  let slices: Uint8Array | undefined;
   for (let attempt = 0; ; attempt++) {
     const ux = bindSheetExport((await WebAssembly.instantiate(module, {})).exports);
     try {
       const book = ux.open(xlsx, { trusted: o.trusted, rules: o.rules, reserveScale: scale, signal: o.signal });
       try {
-        if (format === 'pdf') for (const f of o.fonts ?? []) book.addFont(f.bytes, f);
-        return book.export(format, { ...o, now: o.now ?? localSerial() });
+        const run = { ...o, now: o.now ?? localSerial() } as Parameters<typeof book.export>[1];
+        if (format !== 'pdf') return book.export(format, run);
+        if (slices) book.setCjkSlices(slices);
+        for (const f of [...(o.fonts ?? []), ...extra]) book.addFont(f.bytes, f);
+        let out = book.export(format, run);
+        // script substitutes (record uo-xlsx.md "Script fallback in the PDF"): fetched for what the run lacked, then again
+        for (let round = 0; o.moreFonts && round < 3; round++) {
+          const more = await o.moreFonts(book.wanted());
+          if (!more || (!more.fonts.length && !more.cjkSlices)) break;
+          if (more.cjkSlices) book.setCjkSlices((slices = more.cjkSlices));
+          for (const f of more.fonts) book.addFont(f.bytes, f);
+          extra.push(...more.fonts);
+          out = book.export(format, run);
+        }
+        return out;
       } finally { book.free(); }
     } catch (e) {
       if (!(e instanceof WebAssembly.RuntimeError) || attempt >= 2) throw e;

@@ -60,7 +60,9 @@ accounts (see [Linux stores](#linux-stores)).
   window that called.
 - Packaged resources: `packages/{editor,sheet,slides}/demo` (the three editor
   pages, with their code-split chunks), `fonts/` (the open fonts, ONCE, served
-  to the three pages), `icons/` (one icon per editor), `welcome/`,
+  to the three pages — with the generated Noto script faces and, in `fonts/cjk/`,
+  the CJK slices and `cjk-slices.bin`: `npm run fonts:scripts` and
+  `npm run fonts:cjk` before `npm run dist`; `predist` fails without them on CI), `icons/` (one icon per editor), `welcome/`,
   `licenses/` (third-party notices, see below), `system-fonts.cjs`,
   `LICENSE.txt`. Proprietary fonts (Aptos, Calibri,
   Arial…) are never packaged: Sheet and Slides read the installed ones at run

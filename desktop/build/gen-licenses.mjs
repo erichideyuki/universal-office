@@ -14,6 +14,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { verifyNotices } from '../../core/tools/licenses/gen-notices.mjs';
+import { generatedFontLicenses, generatedFonts } from '../../tools/lib/generated-fonts.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -105,6 +106,16 @@ for (const [name, file, stands] of [['Shearwater', 'shearwater', 'Wingdings'], [
   ['Shearwater 3', 'shearwater3', 'Wingdings 3'], ['Skein', 'skein', 'Webdings'], ['Countersign', 'countersign', 'Symbol']]) {
   notice(`${name} font (the open stand-in for ${stands})`, 'SIL Open Font License 1.1', 'fonts', [`shared/fonts/files/LICENSE-${file}.txt`]);
 }
+// the generated open fonts of the other scripts (resources/fonts and fonts/cjk, desktop/package.json extraResources): the Noto
+// faces of the script substitutes (npm run fonts:scripts) and the CJK slices (npm run fonts:cjk); one notice per family. Not
+// generated: the build stops here (the app would draw Arabic, Thai, Japanese… with the machine's fonts or not at all)
+try {
+  generatedFonts(repo);
+  for (const { family, spdx, path } of generatedFontLicenses(repo)) {
+    notice(`${family} font (the open substitute of Office's fallback font of its script)`, spdx === 'OFL-1.1' ? 'SIL Open Font License 1.1' : spdx,
+      path.includes('/cjk/') ? 'fonts/cjk' : 'fonts', [path]);
+  }
+} catch (e) { missing.push(e.message); }
 written('Poppins font', 'SIL Open Font License 1.1', 'fonts', 'LICENSE-poppins.txt',
   `Poppins (poppins-*.woff2) — interface font of the editors\n\nCopyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n\n${OFL}`);
 written('Amatic SC font', 'SIL Open Font License 1.1', 'fonts', 'LICENSE-amatic-sc.txt',

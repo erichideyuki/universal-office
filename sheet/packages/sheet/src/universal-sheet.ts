@@ -1,4 +1,4 @@
-import { FontResolver, variantOf } from '@universal-office/fonts';
+import { FontResolver, PdfScriptFonts, variantOf } from '@universal-office/fonts';
 import {
   ColorSchemeWatcher, PluginRegistry, forceColorScheme, onBrowserLangChange, pickLabels, reportRecovery, themeMode, uiLang,
   type BarContribution, type BarNoticeTone, type ColorScheme, type UiLang,
@@ -493,10 +493,12 @@ export class UniversalSheetElement extends HTMLElement {
       const host = this.host_();
       out.push(host.metricFamily?.(name) ?? name);
       for (const bold of [false, true]) {
-        ctx.font = `${bold ? '700' : '400'} 64px ${this.fontResolver.cssStack(name, SHEET_FALLBACKS, variantOf(bold, false))}`;
+        ctx.font = `${bold ? '700' : '400'} 64px ${this.fontResolver.officeStack('excel', name, SHEET_FALLBACKS, variantOf(bold, false))}`;
         out.push(String(ctx.measureText('0123456789 abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ').width));
       }
     }
+    // a script substitute that loaded (or a CJK family's slices) changes the text of its script only: the probe does not see it
+    out.push(String(this.fontResolver.scriptGeneration));
     return out.join('|');
   }
 
@@ -575,7 +577,8 @@ export class UniversalSheetElement extends HTMLElement {
     return {
       fontStack: (family, bold, italic) => {
         const [name, alt] = family.split('|');
-        return this.fontResolver.cssStack(name!, alt ? [alt, ...SHEET_FALLBACKS] : SHEET_FALLBACKS, variantOf(bold, italic));
+        // a character the cell's font lacks: Excel's fallback of its script, each family followed by its open substitute
+        return this.fontResolver.officeStack('excel', name!, alt ? [alt, ...SHEET_FALLBACKS] : SHEET_FALLBACKS, variantOf(bold, italic));
       },
       // the drawings' text: the shape fallbacks
       shapeFontStack: (family, bold, italic) => this.shapeFontStack(family, bold, italic),
@@ -592,7 +595,7 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** CSS stack of a shape's text (the single resolver; a missing family → Calibri, as in Office). */
   private readonly shapeFontStack = (family: string, bold = false, italic = false): string =>
-    this.fontResolver.cssStack(family, SHAPE_FALLBACKS, variantOf(bold, italic));
+    this.fontResolver.officeStack('powerpoint', family, SHAPE_FALLBACKS, variantOf(bold, italic));
 
   /** Frees the session (a new load, the element left the document). */
   private closeSession(): void {
@@ -816,7 +819,7 @@ export class UniversalSheetElement extends HTMLElement {
     const ctx = this.canvas.getContext('2d') ?? this.measureContext();
     e.provideAutofit(cols.join(','), (f, text) => {
       const size = (f.sizePt || 11) * 96 / 72;
-      ctx.font = `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${size}px ${this.fontResolver.cssStack(f.name || 'Aptos Narrow', SHEET_FALLBACKS, variantOf(f.bold, f.italic))}`;
+      ctx.font = `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${size}px ${this.fontResolver.officeStack('excel', f.name || 'Aptos Narrow', SHEET_FALLBACKS, variantOf(f.bold, f.italic))}`;
       return Math.round(ctx.measureText(text).width);
     });
   }
@@ -896,11 +899,16 @@ export class UniversalSheetElement extends HTMLElement {
     };
     let bytes: Uint8Array;
     if (kind === 'pdf') {
+      // the open script substitutes the PDF's script fallback asks for (Noto Sans Thai, the slices of Noto Sans JP…)
+      const more = (): { moreFonts: (w: { family: string; bold: boolean }[]) => ReturnType<PdfScriptFonts['more']> } => {
+        const script = new PdfScriptFonts(this.fontResolver);
+        return { moreFonts: (w) => script.more(w) };
+      };
       try {
-        bytes = await m.exportXlsx(xlsx, kind, { ...base, fonts: (await o.fonts?.(false)) ?? [] }, src);
+        bytes = await m.exportXlsx(xlsx, kind, { ...base, fonts: (await o.fonts?.(false)) ?? [], ...more() }, src);
       } catch (e) {
         if ((e as { status?: number } | null)?.status !== 5 || !o.fonts) throw e;
-        bytes = await m.exportXlsx(xlsx, kind, { ...base, fonts: await o.fonts(true) }, src);
+        bytes = await m.exportXlsx(xlsx, kind, { ...base, fonts: await o.fonts(true), ...more() }, src);
       }
     } else {
       bytes = await m.exportXlsx(xlsx, kind, base, src);

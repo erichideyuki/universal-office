@@ -33,6 +33,8 @@ use crate::rules::SheetRules;
 pub use cellvalue::{TypedKind, is_date_time_code, iso_date, iso_date_time, iso_duration};
 pub use model::{col_width_px, col_widths_px, row_heights_pt};
 pub use print::{PrintedImage, PrintedPage, PrintedRun};
+/// The recorder of [`PdfOptions::wanted`] (the Slides PDF's, shared).
+pub use uo_pptx::pdf::Wanted;
 
 /// Which sheet an export takes (`SheetExportOptions.sheet` of the TS: an index or a name).
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -145,6 +147,12 @@ pub struct PdfOptions {
     pub pagination: Pagination,
     /// Inputs of [`Pagination::Excel`].
     pub print: PrintOptions,
+    /// The slice table of the sliced CJK substitutes (`cjk-slices.bin`): [`Pagination::Excel`] then notes the slice of a
+    /// character (`"Noto Sans JP#12"`) in `wanted` when no font given has it (the browser gives slices, `name` = that family).
+    pub cjk_slices: Option<std::sync::Arc<uo_fonts::cjk_slices::CjkSliceTable>>,
+    /// Where [`Pagination::Excel`] notes the families its script fallback asked for and the fonts lacked (the browser
+    /// fetches the open script substitutes among them and exports again). Record `uo-xlsx.md` "Script fallback in the PDF".
+    pub wanted: Option<Wanted>,
 }
 
 /// Why an export failed (typed; the TS throws an `Error` with these meanings).

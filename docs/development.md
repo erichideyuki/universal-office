@@ -6,8 +6,9 @@ Maintenance guide for the Universal Office repository
 `site/`, in English), published on GitHub Pages by `.github/workflows/pages.yml` as the last step of a
 release (the Release workflow, `docs/publishing.md`; a push to `main` does not deploy it;
 custom domain in Settings → Pages; the deploy publishes
-`dist/site` from `tools/site/build-dist.mjs`, the versioned files plus the open fonts, never
-the proprietary ones that `fonts:sync` copies locally). The repository folder is still called `OfficeNext`, the project's
+`dist/site` from `tools/site/build-dist.mjs`, the versioned files plus the open fonts — the generated script faces and
+CJK slices included (`npm run fonts:scripts`, `npm run fonts:cjk`) — never the proprietary ones that `fonts:sync` copies
+locally). The repository folder is still called `OfficeNext`, the project's
 old name — do not use it in new code, packages or docs.
 
 Office suite with format compatibility and rendering faithful to

@@ -45,15 +45,16 @@ pages and the same exports in each.
 npm install @universal-office/sheet
 ```
 
-All the code is inside the package; its only dependency is
-`@universal-office/font-files` (pinned to an exact version), the open fonts. Serve these
-paths:
+All the code is inside the package; its dependencies are
+`@universal-office/font-files` and `@universal-office/font-files-cjk` (pinned to an exact version), the open fonts. Serve
+these paths:
 
 | Path | What it is |
 |---|---|
 | `index.js` | The component (registers `<universal-sheet>` on import) |
 | `chunks/` | Parts loaded on demand: the built-in bars, the engine's JavaScript and its WebAssembly modules — `uo-sheet-editor.wasm` (the engine, fetched with the first workbook), `uo-xls.wasm` (only when a `.xls` is opened) and `uo-sheet-export.wasm` (on the first PDF/ODS/CSV… export) |
 | `@universal-office/font-files` | Open fonts used as metric-compatible substitutes (see [Fonts](#fonts)) |
+| `@universal-office/font-files-cjk` | The Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or next to `font-files` (see [Fonts](#fonts)) |
 
 ```js
 import { FontResolver } from '@universal-office/sheet';
@@ -340,6 +341,21 @@ Serif, Courier New → Liberation Mono) → Liberation Sans. Those fonts come in
 and point `FontResolver.shared().configure({ baseUrl })` at it. The PDF
 export uses the workbook's Normal font when its file is available, otherwise
 Liberation Sans.
+
+Text in a script the cell's font lacks is drawn as Excel draws it: with
+Excel's fallback font of that script (MS Gothic or Yu Gothic for Japanese and
+Chinese, Malgun Gothic for Korean, Arial or Times New Roman for Arabic and
+Hebrew, Tahoma for Thai, Nirmala UI for the Indic scripts…) and, without that
+font, with its **open substitute** (Noto Sans JP, Noto Sans Arabic, Noto Sans
+Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK
+substitutes are in `@universal-office/font-files`; the CJK ones come in
+slices from `@universal-office/font-files-cjk`, read from `<fonts>/cjk/` or,
+when it is not there, from the sibling `../font-files-cjk/` folder (the npm
+layout). Nothing is downloaded for them until text needs them: on screen the
+browser fetches only the faces and the slices of the text it draws (the slice
+table `cjk-slices.bin` first, once); the PDF export fetches the ones its text
+asks for. Without them, that text keeps the browser's own fallback on screen
+and the missing glyph in the PDF.
 
 ## Keyboard and mouse
 

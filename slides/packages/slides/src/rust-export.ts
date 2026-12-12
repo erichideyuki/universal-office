@@ -1,5 +1,5 @@
 import { exportPresentation, type SlidesPdfFont } from '@universal-office/slides-export-engine';
-import { FontResolver } from '@universal-office/fonts';
+import { FontResolver, PdfScriptFonts } from '@universal-office/fonts';
 
 /**
  * File > Download as PDF, HTML or Markdown of `<universal-slides>`: the module `uo-slides-export.wasm`, loaded only through a
@@ -39,12 +39,16 @@ export async function pdfFonts(): Promise<SlidesPdfFont[]> {
 }
 
 /**
- * One export of the `.pptx` (`pdf` with `fonts`, by default `pdfFonts()`; `html` as a whole document with the pictures embedded;
- * `md` with the pictures embedded).
+ * One export of the `.pptx` (`pdf` with `fonts`, by default `pdfFonts()`, and the open script substitutes the PDF asks for —
+ * Noto Sans Arabic, the slices of Noto Sans JP… — fetched from the fonts base by `PdfScriptFonts`; `html` as a whole document
+ * with the pictures embedded; `md` with the pictures embedded).
  */
 export async function exportWithRust(pptx: Uint8Array, kind: 'pdf' | 'html' | 'md', fonts?: SlidesPdfFont[]): Promise<Uint8Array | string> {
   const wasm = source ?? new URL(WASM_FILE, import.meta.url);
-  if (kind === 'pdf') return exportPresentation(pptx, 'pdf', { fonts: fonts ?? await pdfFonts() }, wasm);
+  if (kind === 'pdf') {
+    const script = new PdfScriptFonts(FontResolver.shared());
+    return exportPresentation(pptx, 'pdf', { fonts: fonts ?? await pdfFonts(), moreFonts: (w) => script.more(w) }, wasm);
+  }
   const bytes = await exportPresentation(pptx, kind, kind === 'html' ? { images: 'data', fullDocument: true } : { images: 'data' }, wasm);
   return new TextDecoder().decode(bytes);
 }

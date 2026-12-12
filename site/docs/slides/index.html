@@ -87,7 +87,9 @@
 
 <pre><code>npm install @universal-office/slides</code></pre>
 
-<p>All the code is inside the package; its only dependency is <code>@universal-office/font-files</code> (pinned to an exact version), the open fonts. Serve <code>chunks/</code> next to <code>index.js</code> (the interface, the exporters and other rarely used parts load on demand from there) and the font-files package folder, and point the <code>fonts</code> attribute at it, as for the viewer.</p>
+<p>All the code is inside the package; its dependencies are <code>@universal-office/font-files</code> and <code>@universal-office/font-files-cjk</code> (pinned to an exact version), the open fonts. Serve <code>chunks/</code> next to <code>index.js</code> (the interface, the exporters and other rarely used parts load on demand from there) and the font-files package folder (with font-files-cjk as its <code>cjk/</code> subfolder or its sibling folder), and point the <code>fonts</code> attribute at it, as for the viewer.</p>
+
+<p>Text in a script the run's fonts lack is drawn as PowerPoint draws it: the run's East Asian or complex-script face, then PowerPoint's fallback font of that script (MS Gothic, Malgun Gothic, Arial for Arabic, Angsana New or Leelawadee UI for Thai, Nirmala UI…), each, when it is not available, through its <strong>open substitute</strong> (Noto Sans JP, Noto Sans KR, Noto Sans Arabic, Noto Serif Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK substitutes are in <code>font-files</code>; the CJK ones come in slices from <code>font-files-cjk</code> (<code>&lt;fonts&gt;/cjk/</code>, else <code>../font-files-cjk/</code>). None is downloaded until text needs it: on screen the browser fetches only the faces and slices of the text it draws; the PDF export fetches the ones its text asks for.</p>
 
 <pre><code>import '@universal-office/slides';</code></pre>
 

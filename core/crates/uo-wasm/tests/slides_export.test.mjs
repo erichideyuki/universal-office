@@ -5,7 +5,7 @@
 //   cases, byte-exact (length and SHA-256);
 // - PDF: the cases of crates/uo-pptx/tests/captures/export-pdf.tsv (native `uo_pptx::pdf` with the open fonts, PowerPoint's and the TS
 //   rules) through the module, the same fonts given as bytes in the same order;
-// - refusals (junk, empty, a `.ppt`, an unknown format, a PDF without fonts, a non-TrueType font, a family that is empty, 65 fonts,
+// - refusals (junk, empty, a `.ppt`, an unknown format, a PDF without fonts, a non-TrueType font, a family that is empty, 513 fonts,
 //   freed and null handles); M4 (10,000 handles through free() and 2,000 through the FinalizationRegistry, live bytes back) and the
 //   exports themselves leaving nothing; the heap reserve.
 //
@@ -116,8 +116,8 @@ test('refusals: junk, empty, a .ppt, formats, fonts, handles', () => {
   assert.equal(status(() => deck.export('pdf')), 5, 'a PDF without fonts');
   assert.equal(status(() => deck.addFont(new Uint8Array([0, 1, 0, 0, 9, 9]), { family: 'X' })), 5, 'not a font');
   assert.equal(status(() => deck.addFont(fonts[0].bytes, { family: '' })), 5, 'an empty family');
-  for (let i = 0; i < 64; i++) deck.addFont(fonts[i % fonts.length].bytes, fonts[i % fonts.length]);
-  assert.equal(status(() => deck.addFont(fonts[0].bytes, fonts[0])), 5, 'a 65th font');
+  for (let i = 0; i < 512; i++) deck.addFont(fonts[i % fonts.length].bytes, fonts[i % fonts.length]);
+  assert.equal(status(() => deck.addFont(fonts[0].bytes, fonts[0])), 5, 'a 513th font (MAX_FONTS)');
   deck.clearFonts();
   deck.addFont(fonts[0].bytes, fonts[0]);
   assert.ok(deck.export('pdf').length > 1000);

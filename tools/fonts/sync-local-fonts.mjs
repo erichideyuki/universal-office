@@ -15,6 +15,7 @@ import { readdirSync, readFileSync, statSync, mkdirSync, copyFileSync, existsSyn
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fontMeta } from './font-license.mjs';
+import { CJK_FILE, CJK_OUT, SCRIPT_FILE, SCRIPT_FONTS_OUT } from '../lib/generated-fonts.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const force = process.argv.includes('--force');
@@ -165,14 +166,14 @@ function mirror(src, keep, sub = '') {
 
 // The open Noto faces of the script substitutes outside CJK (Arabic, Hebrew, Indic, Thai…: `npm run fonts:scripts`,
 // tools/fonts/scripts/out, git-ignored): next to the other open fonts, as `<file>-regular|bold.ttf` (catalog BUNDLED).
-const scripts = mirror(join(root, 'tools/fonts/scripts/out'), (f) => /^noto[a-z0-9]+-(regular|bold)\.ttf$|^LICENSE-noto[a-z0-9]+\.txt$/.test(f));
+const scripts = mirror(join(root, SCRIPT_FONTS_OUT), (f) => SCRIPT_FILE.test(f));
 console.log(scripts < 0
   ? 'fonts:sync — script fonts: tools/fonts/scripts/out is missing (npm run fonts:scripts); without them Arabic, Hebrew, Indic, Thai… text falls back to Liberation Sans'
   : `fonts:sync — script fonts: ${scripts} copied to ${OPEN_DESTS.length} base(s)`);
 
 // The CJK slices (`npm run fonts:cjk`, tools/fonts/cjk/out, git-ignored): in the `cjk/` subfolder of each base — the
 // URL contract of @universal-office/font-files-cjk (`<fonts>/cjk/<file>-<weight>-<slice>.ttf`).
-const cjk = mirror(join(root, 'tools/fonts/cjk/out'), (f) => /\.ttf$|^LICENSE-|^cjk-slices\./.test(f), 'cjk');
+const cjk = mirror(join(root, CJK_OUT), (f) => CJK_FILE.test(f), 'cjk');
 console.log(cjk < 0
   ? 'fonts:sync — CJK slices: tools/fonts/cjk/out is missing (npm run fonts:cjk); without them CJK text falls back to the machine\'s fonts'
   : `fonts:sync — CJK slices: ${cjk} copied to the cjk/ folder of ${OPEN_DESTS.length} base(s)`);

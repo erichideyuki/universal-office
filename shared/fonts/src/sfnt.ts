@@ -97,3 +97,20 @@ export function standaloneFace(bytes: Uint8Array, wantPostscript?: string): Uint
   });
   return out;
 }
+
+/**
+ * PANOSE serif test of a face (OS/2 `panose`, `uo_fonts::catalog::script_fallbacks::panose_serif`): family kind 2 (Latin
+ * text) with a serif style 2–10. Times New Roman, Cambria, Liberation Serif, Caladea are serif; Calibri, Arial, Carlito are not.
+ * Unreadable or without OS/2: false.
+ */
+export function panoseSerif(bytes: Uint8Array): boolean {
+  try {
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const os2 = tableOf(v, 0, 'OS/2');
+    if (!os2 || os2.len < 42) return false;
+    const kind = v.getUint8(os2.off + 32), serif = v.getUint8(os2.off + 33);
+    return kind === 2 && serif >= 2 && serif <= 10;
+  } catch {
+    return false;
+  }
+}

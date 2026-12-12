@@ -2402,3 +2402,37 @@ Plan A4 ("Write loading"). Behaviour stays Word's (which family draws a characte
   the compiled-in slice table in it (checked: no `notosansjp`).
 - **Metrics**: a slice measures as the whole font (vertical metrics and, since this step, the code page ranges — see
   "CJK slices (2026-12)"), so the line height of CJK text is the same sliced or whole.
+
+## Script fallbacks on the Slides and Sheet screens (2026-12-12)
+
+Slides and Sheet draw text with canvas `measureText`/`fillText` over CSS font stacks (the browser picks the face per
+character), so the measured fallback reaches the screen as the TAIL of those stacks, not through the engine:
+
+- **The tables** (`shared/fonts/src/office-fallbacks.ts`, generated from this crate by the test
+  `catalog::tests::office_fallbacks_ts_is_generated_from_the_tables`; `UO_BLESS=1 cargo test -p uo-fonts --lib
+  office_fallbacks` rewrites it): `OFFICE_FALLBACKS[powerpoint|excel][sans|serif]` = `script_fallbacks(app, script,
+  {serif, slot_named: false})` for every `Script::ALL` in order, each Microsoft family followed by its
+  `script_substitute`, without duplicates; `SCRIPT_FACE_RANGES` = the CSS `unicode-range` of each bundled substitute, the
+  `script_of` runs of the scripts it stands in for (its row's script, or for a row of any script every script whose
+  list names the Microsoft family); `CJK_RANGES` = Han, Hangul and Bopomofo.
+- **The stack** (`FontResolver.scriptFallbacks(app, latin, slotFaces)` / `officeStack`, `script-faces.ts`
+  `scriptFallbackFamilies`, inserted before the generic family): a Slides run's slot faces (`a:ea`, the theme's script
+  faces, `a:cs`, from the face context of `uo_dml_render::text::encode_face`) each followed by ALL its substitutes
+  (`substitutesOf`: Arial → Noto Sans Arabic, Noto Sans Hebrew — their scripts do not overlap, so the browser's
+  per-character pick is the per-script one), then the app's tail. Serif by the latin face's PANOSE when the resolver
+  has its bytes (`panoseSerif`), else by its metric substitute (Times New Roman, Cambria → serif); a face the browser
+  has only by name counts as sans. Slides: `SlidesPaintHost.fallbackFamilies` (asked only for a face carrying the
+  PowerPoint context, never under `ts_fallback_fonts`); Sheet: cells `excel`, drawings `powerpoint`.
+- **Delivery** (`ScriptFaces`, one per resolver, declared once the fonts base is known): the 34 bundled families as
+  `FontFace`s (`url(<base>/<file>-regular|bold.ttf)`, 400/700, no bold for `SCRIPT_REGULAR_ONLY`) with their
+  `unicode-range`, never loaded by us; the 8 CJK families as one placeholder each over `CJK_RANGES` with a source that
+  cannot load. The browser tries a placeholder only for CJK text that reaches that family; its failure fetches
+  `cjk-slices.bin` (the resolver's `cjkSliceTable`, the Write engine's table, decoded in TS by `decodeCjkSliceTable`:
+  each slice's runs less the family's absent ranges) and declares the family's slices (`<dir>/<file>-<w>-<id>.ttf`,
+  400 and 700, the slice's own ranges), removing the placeholder. Every face that loads (and every family's slices) is
+  told through `onChange`, coalesced over 16 ms, and counted in `scriptGeneration` (Sheet's font signature includes it:
+  a substitute changes only the text of its script).
+- **Not measured, declared**: where a Microsoft family the browser HAS covers several scripts, the one stack cannot
+  keep the per-script order (Windows with Segoe UI Symbol installed draws arrows in it before Cambria Math; Excel/
+  PowerPoint pick per script). On a machine without the Office fonts every family of the tail is an open substitute
+  with its script's range, so the pick is the table's. Bidi and shaping on screen are front D.

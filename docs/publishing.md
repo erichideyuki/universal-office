@@ -168,7 +168,11 @@ that is a member of the `@universal-office` organization on npmjs.com, with 2FA 
    `tools/fonts/scripts/out/`, for `font-files`) and `npm run fonts:cjk` (the CJK slices, a few minutes, into
    `tools/fonts/cjk/out/`, for `font-files-cjk`); `build-pkg` refuses to build those two packages without them, or with
    files that do not match `script-fonts.json`/`cjk-slices.json`. The Release workflow runs both in the npm job, with
-   the downloads cached by the pins, and fails if they do not reproduce the committed manifests.
+   the downloads cached by the pins, and fails if they do not reproduce the committed manifests. The site build
+   (`tools/site/build-dist.mjs`: `assets/fonts` and `assets/fonts/cjk`) and the desktop app (`resources/fonts`,
+   `fonts/cjk`, `desktop/build/gen-licenses.mjs`) ship them too and fail without them (`tools/lib/generated-fonts.mjs`);
+   the npm job hands them to the site and desktop jobs as the artifact `generated-fonts` (a hand-run Site workflow
+   generates them itself).
 
    Then generate the publishable folder of each package (or of all of them, with no arguments):
 

@@ -95,6 +95,24 @@
         ]
       },
       {
+        "from": "../tools/fonts/scripts/out",
+        "to": "fonts",
+        "filter": [
+          "noto*-regular.ttf",
+          "noto*-bold.ttf",
+          "LICENSE-noto*.txt"
+        ]
+      },
+      {
+        "from": "../tools/fonts/cjk/out",
+        "to": "fonts/cjk",
+        "filter": [
+          "noto*.ttf",
+          "LICENSE-noto*.txt",
+          "cjk-slices.bin"
+        ]
+      },
+      {
         "from": "../write/packages/editor/demo/fonts",
         "to": "fonts",
         "filter": [

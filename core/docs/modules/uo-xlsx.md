@@ -3980,3 +3980,26 @@ sheet_export_element.mjs, sheet_export_browser.mjs, sheet_open_bench.mjs, sheet_
   either); `publish-packages.yml` no longer needs `uo-sheet.wasm` for the sheet.
 - `fileName` → `CELL("filename")`: a session command to set the file name (the TS had it through `SheetCalc.fileName`).
 - The bars' commands run before `ready` are disabled, but a host calling an editing method then gets an exception (decided above).
+
+## Script fallback in the PDF (2026-12-12)
+
+Excel's print layout (`export/print.rs`, `Pagination::Excel`) drew a character the cell's font lacked as `.notdef`. Now
+`Fonts::glyph_var(var, cp)` answers the caller font that draws it: the cell's font when it has the glyph, else Excel's
+measured fallback of the character's script (`uo_fonts::catalog::script_fallbacks(OfficeApp::Excel, script,
+{serif: the font's PANOSE, slot_named: false})` — record `uo-fonts.md` "Script fallbacks measured in Office": Han in MS
+Gothic, or Yu Gothic under a serif face; Hangul in Malgun Gothic; Arabic and Hebrew in Arial or Times New Roman; Thai in
+Tahoma; the Indic scripts in Nirmala UI…), each family a caller font of that family or its metric stand-in with the
+glyph (the same style first), else its open substitute (`script_substitute`: Tahoma in Thai → Noto Sans Thai, MS Gothic
+→ Noto Sans JP), found by the family in its name table — so the slices of a CJK family (given with `name` =
+`"Noto Sans JP#12"`) all answer as Noto Sans JP and the one with the glyph is taken. Widths (`Fonts::width`, the wraps,
+`####`) and the painting (`paint_page`: one glyph run per font) both use it. The script substitutes never stand in for a
+cell's absent family (`pick` skips them in its style-only fallbacks). What it asked for and lacked goes to
+`PdfOptions::wanted` (the substitute, or the slice family when `PdfOptions::cjk_slices` is given), as the drawings' face
+set (the Slides `FaceSet`, record `uo-pdf.md` "Script substitutes in the Slides and Sheet PDFs"). The converter's grid
+(`Pagination::Converter`, the frozen TS port) is unchanged.
+
+Tests: `tests/pdf_script_fallback.rs` — a Calibri workbook (Carlito given) with Japanese, Arabic and Thai asks for Noto
+Sans JP, Noto Sans Arabic and Noto Sans Thai; given (fonts built in code), the PDF draws 日本語 and مرحبا with them
+(read back through each font's ToUnicode) and the Latin cell with Carlito; with the slice table it asks for and draws the
+slices. Native digests: `tests/export_wasm_cases.rs` was already stale against `uo-wasm/tests/parity/sheet-export-cases.tsv`
+before this change (the converter's PDFs differ too: the uo-pdf changes since 2026-11-25); not re-blessed here.

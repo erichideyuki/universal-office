@@ -46,6 +46,33 @@ Changes per version of the published UniversalOffice packages (npm
   `scriptSubstitute`, `SCRIPT_SUBSTITUTES`, `CJK_SLICED`, `parseSliceFamily`, `sliceFileName` and
   `isScriptSubstituteFamily`; `FontResolver` resolves the slice families `"<Family>#<id>"` and gains `cjkSliceTable()`.
 
+### Fonts: Slides and Sheet draw every script with the open fonts, on screen and in the PDF
+
+- On screen, `<universal-slides>`, `<universal-slides-viewer>` and `<universal-sheet>` now end their font stacks with
+  PowerPoint's (Slides, Sheet's drawings) or Excel's (Sheet's cells) measured fallback font of every script, each
+  followed by its open substitute (Excel: Thai → Tahoma → Noto Sans Thai, Han → MS Gothic → Noto Sans JP; PowerPoint:
+  Thai → Angsana New → Noto Serif Thai…; a Slides run's own `a:ea`/`a:cs` faces first, with theirs), serif or sans by the
+  latin face as Office does, so the browser falls back per character as the engine does. The 34 Noto script families
+  and the 8 CJK families are declared once per page as `FontFace`s with a `unicode-range` and fetched only when text on
+  screen needs them; a CJK family first registers a placeholder, and only when the browser needs it for CJK text is the
+  slice table (`<fonts>/cjk/cjk-slices.bin`) fetched and one `FontFace` per slice and weight declared with the slice's
+  own ranges — the browser then downloads just the slices of the text it draws. Faces that load make the components
+  measure again. One place: `@universal-office/fonts` (`FontResolver.scriptFallbacks`, `officeStack`,
+  `scriptGeneration`; `ScriptFaces`, `scriptFallbackFamilies`, `withFallbacks`, `decodeCjkSliceTable`; the tables
+  `OFFICE_FALLBACKS`, `SCRIPT_FACE_RANGES`, `CJK_RANGES` are generated from `uo_fonts::catalog` and checked by its tests).
+- The Slides PDF: a character PowerPoint draws with a fallback font the fonts given lack is drawn with that font's open
+  substitute (or the slice of it that has the character); the Sheet PDF (Excel's print layout) gains the script fallback
+  it lacked: Excel's measured family of the character's script (`script_fallbacks` for Excel, by the cell font's PANOSE),
+  its metric stand-in, else its open substitute, one glyph run per font. In the browser both exports report what they
+  asked for and lacked (`deck.wanted()`/`book.wanted()`, uo-wasm `uo_slides_export_wanted`/`uo_sheet_export_wanted`), and
+  the components fetch the open substitutes among them from the fonts folder and export again (`PdfScriptFonts`; for a
+  CJK family the slice table, `setCjkSlices`, then its slices) — only what the document's text needs. The export modules
+  take up to 512 fonts (was 64).
+- The deployed shells carry the fonts: the site build (`tools/site/build-dist.mjs`) and the desktop app
+  (`resources/fonts`, `fonts/cjk`, with their licence notices) include the generated script fonts and the CJK slices with
+  `cjk-slices.bin` (`tools/lib/generated-fonts.mjs` lists them; the build fails without them). The Release workflow's npm
+  job hands them to the site and desktop builds (artifact `generated-fonts`); a hand-run Site workflow generates them.
+
 ### Fonts: the open fonts of every other script in `@universal-office/font-files`
 
 - `@universal-office/font-files` now also carries the 34 open Noto families the catalog names outside CJK: Noto Sans

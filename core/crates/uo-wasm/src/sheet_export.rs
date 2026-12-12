@@ -16,7 +16,7 @@
 //! | Status | Cause |
 //! |---|---|
 //! | 3 | not a workbook, a damaged or malformed part, a merge naming no cell (typed formats), a sheet without a part |
-//! | 5 | a bad option (the blob, a delimiter over 16 bytes, a margin, `now` not finite, the pagination, a format), a PDF without fonts, a font that is not a usable TrueType program, more than 64 fonts |
+//! | 5 | a bad option (the blob, a delimiter over 16 bytes, a margin, `now` not finite, the pagination, a format), a PDF without fonts, a font that is not a usable TrueType program, more than 512 fonts |
 //! | 6 | a sheet index or name that does not exist |
 //! | 7 | a limit: the reader's, the dense grid (2^24 cells untrusted, 2^28 trusted), the pages (`max_pages`; 100,000 untrusted), the PDF writer's |
 //! | 8 | the workbook has no sheets |
@@ -53,6 +53,7 @@ use uo_numfmt::FormatLocale;
 use uo_xlsx::book::{Book, ReadError, ReadLimits};
 use uo_xlsx::export::{
     self, CsvOptions, ExportError, ExportLimits, ExportOptions, HtmlOptions, Pagination, PdfFont, PdfOptions, PrintOptions, SheetChoice,
+    Wanted,
 };
 use uo_xlsx::rules::SheetRules;
 
@@ -86,7 +87,7 @@ pub const OPEN_TRUSTED: u32 = 1;
 pub const OPEN_TS_STRICT: u32 = 2;
 
 /// Fonts one handle takes at most (the C ABI's bound).
-pub const MAX_FONTS: usize = 64;
+pub const MAX_FONTS: usize = 512;
 /// Bytes of a CSV delimiter at most (the C ABI's bound).
 pub const MAX_DELIMITER: usize = 16;
 /// The dense-grid cap of an untrusted workbook (the C ABI's).
@@ -99,6 +100,10 @@ pub struct UoSheetExport {
     book: Book,
     trusted: bool,
     fonts: Vec<PdfFont>,
+    /// the slice table of the sliced CJK families (`uo_sheet_export_set_cjk_slices`)
+    cjk: Option<Arc<uo_fonts::cjk_slices::CjkSliceTable>>,
+    /// what the last PDF run asked for and lacked (`uo_sheet_export_wanted`)
+    wanted: Vec<(String, bool)>,
 }
 
 thread_local! {
@@ -136,7 +141,13 @@ pub unsafe extern "C" fn uo_sheet_export_open(ptr: *mut u8, len: usize, flags: u
     let bytes = unsafe { take_bytes(ptr, len) };
     let rules = if flags & OPEN_TS_STRICT != 0 { SheetRules::ts_strict() } else { SheetRules::default() };
     match Book::open_owned_with_rules(bytes, ReadLimits::default(), rules) {
-        Ok(book) => Box::into_raw(Box::new(UoSheetExport { book, trusted: flags & OPEN_TRUSTED != 0, fonts: Vec::new() })),
+        Ok(book) => Box::into_raw(Box::new(UoSheetExport {
+            book,
+            trusted: flags & OPEN_TRUSTED != 0,
+            fonts: Vec::new(),
+            cjk: None,
+            wanted: Vec::new(),
+        })),
         Err(e) => {
             LAST.with(|l| *l.borrow_mut() = (read_status(&e), e.to_string()));
             std::ptr::null_mut()
@@ -162,7 +173,7 @@ pub unsafe extern "C" fn uo_sheet_export_free(h: *mut UoSheetExport) {
 }
 
 /// Adds a TrueType font to the PDF exports of the handle (`flags`: 1 bold, 2 italic; `name`: the base name in the PDF, empty =
-/// `Font<i>`). Both buffers are consumed. Status 0, 5 (more than 64 fonts, a name that is not UTF-8) or 11. The program itself is
+/// `Font<i>`). Both buffers are consumed. Status 0, 5 (more than 512 fonts, a name that is not UTF-8) or 11. The program itself is
 /// checked when a PDF is written (status 5 then).
 ///
 /// # Safety
@@ -206,6 +217,44 @@ pub unsafe extern "C" fn uo_sheet_export_clear_fonts(h: *mut UoSheetExport) {
     }
 }
 
+/// Gives the PDF exports the CJK slice table (`cjk-slices.bin`, consumed): the script fallback then asks for the slice of a
+/// character (`"Noto Sans JP#12"`, a font given with that `name`). An empty buffer drops it. Status 0, 5 (not a slice table) or 11.
+///
+/// # Safety
+/// `h` must be null or a live handle; `ptr`/`len` must come from one call to `uo_alloc_bytes(len)` (or be null with length 0),
+/// filled and not consumed yet.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_export_set_cjk_slices(h: *mut UoSheetExport, ptr: *mut u8, len: usize) -> i32 {
+    // SAFETY: the caller guarantees the buffer came from uo_alloc_bytes and is filled.
+    let data = unsafe { take_bytes(ptr, len) };
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(h) = (unsafe { h.as_mut() }) else { return NULL_HANDLE };
+    if data.is_empty() {
+        h.cjk = None;
+        return OK;
+    }
+    match uo_fonts::cjk_slices::CjkSliceTable::parse(&data) {
+        Ok(t) => {
+            h.cjk = Some(Arc::new(t));
+            OK
+        }
+        Err(_) => BAD_ARG,
+    }
+}
+
+/// The families the last PDF run of `h` asked for and its fonts lacked (Excel's script fallback, the drawings' PowerPoint one),
+/// one `family\t0` (regular) or `family\t1` (bold) line each, in UTF-8 (status 0; 11 for a null handle). The browser fetches the
+/// open script substitutes among them and exports again (record `uo-xlsx.md` "Script fallback in the PDF").
+///
+/// # Safety
+/// `h` must be null or a live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn uo_sheet_export_wanted(h: *mut UoSheetExport) -> *mut UoBuf {
+    // SAFETY: the caller guarantees `h` is null or a live handle.
+    let Some(h) = (unsafe { h.as_ref() }) else { return buf(NULL_HANDLE, Vec::new()) };
+    buf(OK, crate::buf::wanted_lines(&h.wanted))
+}
+
 /// Exports the workbook of `h` as `format` (`EXPORT_*`) with the options blob (module header); the blob is consumed.
 ///
 /// # Safety
@@ -241,10 +290,21 @@ fn run(h: &mut UoSheetExport, format: u32, o: Parsed) -> Result<Vec<u8>, (i32, S
         EXPORT_PDF => {
             // the fonts are shared (`Arc`), not copied, per export
             let fonts = h.fonts.clone();
-            done(export::to_pdf(
+            let wanted = Wanted::default();
+            let out = done(export::to_pdf(
                 book,
-                &PdfOptions { base: o.base, fonts, margin_pt: o.margin_pt, pagination: o.pagination, print: o.print },
-            ))
+                &PdfOptions {
+                    base: o.base,
+                    fonts,
+                    margin_pt: o.margin_pt,
+                    pagination: o.pagination,
+                    print: o.print,
+                    cjk_slices: h.cjk.clone(),
+                    wanted: Some(wanted.clone()),
+                },
+            ));
+            h.wanted = wanted.take();
+            out
         }
         _ => Err((BAD_ARG, format!("unknown format {format}"))),
     }

@@ -164,8 +164,8 @@ test('refusals, junk, bad options and null handles', () => {
   book.addFont(new Uint8Array([0, 1, 0, 0, 9, 9, 9]));
   assert.throws(() => book.export('pdf'), (e) => e.status === 5, 'not a TrueType program');
   book.clearFonts();
-  for (let i = 0; i < 64; i++) book.addFont(fontFiles.carlito[0].bytes);
-  assert.throws(() => book.addFont(fontFiles.carlito[0].bytes), (e) => e.status === 5, '65 fonts');
+  for (let i = 0; i < 512; i++) book.addFont(fontFiles.carlito[0].bytes);
+  assert.throws(() => book.addFont(fontFiles.carlito[0].bytes), (e) => e.status === 5, '513 fonts (MAX_FONTS)');
   book.clearFonts();
   book.addFont(fontFiles.carlito[0].bytes, { name: '\ud800' }); // a lone surrogate encodes as U+FFFD: a valid name
   assert.equal(book.fontCount, 1);

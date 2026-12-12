@@ -7,6 +7,10 @@
  *     site/assets/fonts (Aptos, Calibri; no .gitignore) nunca podem ser publicadas;
  *   - as substitutas ABERTAS de shared/fonts/files (Carlito, Caladea, Liberation
  *     Serif/Mono e as licenças), que o fonts:sync também copia para lá fora do git;
+ *   - the GENERATED open fonts of the other scripts (tools/lib/generated-fonts.mjs): the Noto faces outside CJK
+ *     (`npm run fonts:scripts`) in assets/fonts and the CJK slices with cjk-slices.bin (`npm run fonts:cjk`) in
+ *     assets/fonts/cjk, so the live examples draw Japanese, Arabic… from the site's own fonts (the browser fetches only
+ *     the faces and slices the text on screen needs). Missing or incomplete: the build FAILS (run both commands);
  *   - the Rust engine modules (.wasm) next to the live bundles (site/assets/*.js, versioned):
  *     build outputs outside git, read from core/target/pkg-wasm (or each one's variable,
  *     UO_WRITE_EDITOR_WASM…; tools/lib/engine-wasm.mjs). The list comes from
@@ -25,6 +29,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_MANIFEST, checkModule, exportsDigest, moduleSource } from '../lib/engine-wasm.mjs';
+import { generatedFonts } from '../lib/generated-fonts.mjs';
 import { checkReleaseVersion, pointToRelease, setDownloadsVersion } from '../lib/release-links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -45,6 +50,9 @@ const copies = execFileSync('git', ['ls-files', '-z', 'site'], { cwd: ROOT, enco
 for (const f of readdirSync(OPEN_FONTS).filter((n) => /\.ttf$|^LICENSE-/.test(n))) {
   copies.push([path.join(OPEN_FONTS, f), path.join(OUT, 'assets', 'fonts', f)]);
 }
+// the script substitutes and the CJK slices (generated; the Release workflow's npm job makes them, artifact generated-fonts)
+const scriptFonts = generatedFonts(ROOT);
+for (const [from, rel] of scriptFonts) copies.push([from, path.join(OUT, 'assets', 'fonts', ...rel.split('/'))]);
 
 // the engine modules next to the live bundles (rust-only plan Step 6a)
 if (!existsSync(SITE_MANIFEST)) throw new Error(`build-dist: ${path.relative(ROOT, SITE_MANIFEST)} is missing (written by the build:site-live scripts)`);
@@ -93,5 +101,5 @@ const fonts = readdirSync(path.join(OUT, 'assets', 'fonts'));
 const leaked = fonts.filter((f) => /\.(ttf|otf|woff2?)$/i.test(f) && PROPRIETARY.test(f));
 if (leaked.length) throw new Error(`build-dist: fonte proprietária no site: ${leaked.join(', ')}`);
 
-console.log(`build-dist: ${copies.length} arquivo(s) (${wanted.size} engine module(s)), ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(ROOT, OUT)}`
+console.log(`build-dist: ${copies.length} arquivo(s) (${wanted.size} engine module(s), ${scriptFonts.length} generated font file(s)), ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(ROOT, OUT)}`
   + (RELEASE ? `; desktop downloads → v${RELEASE} (${relinked} file(s))` : ''));

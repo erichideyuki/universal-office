@@ -175,6 +175,13 @@ export interface SlidesPaintHost {
    */
   prepared?(): void;
   /**
+   * The families after the run's own face (`FontResolver.scriptFallbacks('powerpoint', latin, slotFaces)`): the slot faces with
+   * their open substitutes, then PowerPoint's measured fallback of every script with its open substitute (record uo-fonts.md
+   * "Script fallbacks on the Slides and Sheet screens"). Absent: the slot faces alone. Asked only for a face that carries the
+   * PowerPoint fallback context (never under the frozen TS's rule).
+   */
+  fallbackFamilies?(latin: string, slotFaces: readonly string[]): readonly string[];
+  /**
    * A font the layout was measured with measures differently on the context being painted (its face reached canvas text after the
    * answers were taken): the host drops its measuring context (one that resolved a font string before the face arrived may keep
    * answering with the fallback), then the layout is measured again.
@@ -188,20 +195,30 @@ const GENERIC_FAMILIES = new Set(['serif', 'sans-serif', 'monospace', 'cursive',
  * The CSS stack of a face name of the Rust layout. Under the PowerPoint fallback rule (`!ts_fallback_fonts`) a run's face
  * name carries its fallback context after U+001F (`uo_dml_render::text::encode_face`: family, lang, ea, ea-explicit, cs,
  * major, then script/typeface pairs): the host's stack of the latin family with the run's East Asian face, its
- * complex-script face and the theme's script faces of its language inserted before the generic family, so that the
- * browser falls back to them per character as PowerPoint does per character class. Measure and draw both build the font
- * here, so the measured face is the drawn one. A plain family is the host's stack unchanged.
+ * complex-script face and the theme's script faces of its language inserted before the generic family — through
+ * `fallbacks` when the host gives it (each face then followed by its open substitute, and PowerPoint's fallback of every
+ * script after them: `SlidesPaintHost.fallbackFamilies`) — so that the browser falls back to them per character as
+ * PowerPoint does per character class. Measure and draw both build the font here, so the measured face is the drawn one. A
+ * plain family is the host's stack unchanged.
  */
-export function fontStackWithFallback(host: (family: string, bold: boolean, italic: boolean) => string, family: string, bold: boolean, italic: boolean): string {
+export function fontStackWithFallback(
+  host: (family: string, bold: boolean, italic: boolean) => string,
+  family: string,
+  bold: boolean,
+  italic: boolean,
+  fallbacks?: (latin: string, slotFaces: readonly string[]) => readonly string[],
+): string {
   const cut = family.indexOf('\u001f');
   if (cut < 0) return host(family, bold, italic);
   const parts = family.slice(cut + 1).split('\u001f');
-  const extra: string[] = [];
-  const add = (f: string | undefined): void => { if (f && !extra.includes(f)) extra.push(f); };
+  const slots: string[] = [];
+  const add = (f: string | undefined): void => { if (f && !slots.includes(f)) slots.push(f); };
   add(parts[1]); // ea
   for (let i = 5; i + 1 < parts.length; i += 2) add(parts[i + 1]); // the script faces of the language
   add(parts[3]); // cs
-  const base = host(family.slice(0, cut), bold, italic);
+  const latin = family.slice(0, cut);
+  const base = host(latin, bold, italic);
+  const extra = fallbacks ? fallbacks(latin, slots) : slots;
   if (!extra.length) return base;
   const items = base.split(',').map((s) => s.trim());
   let at = items.findIndex((s) => GENERIC_FAMILIES.has(s.toLowerCase()));
@@ -553,7 +570,8 @@ export class SlidesDocument {
     let pending = false;
     const ctx = host.measureCtx as CanvasRenderingContext2D & { fontKerning?: string; letterSpacing?: string };
     const kern = ctx.fontKerning !== undefined;
-    const stack = (f: { family: string; bold: boolean; italic: boolean }): string => fontStackWithFallback((x, y, z) => host.fontStack(x, y, z), f.family, f.bold, f.italic);
+    const fb = host.fallbackFamilies ? (l: string, sl: readonly string[]) => host.fallbackFamilies!(l, sl) : undefined;
+    const stack = (f: { family: string; bold: boolean; italic: boolean }): string => fontStackWithFallback((x, y, z) => host.fontStack(x, y, z), f.family, f.bold, f.italic, fb);
     const font = (f: { family: string; bold: boolean; italic: boolean }, px: number): string => `${f.italic ? 'italic ' : ''}${f.bold ? '700 ' : '400 '}${px}px ${stack(f)}`;
     const out: number[] = [];
     for (const r of reqs) {
@@ -635,7 +653,8 @@ export class SlidesDocument {
     if (!this.#painter || this.#host !== host) {
       const tables = (): Tables => this.#tables;
       const env: SlidesEnv = {
-        fontStack: (f, b, i) => fontStackWithFallback((x, y, z) => host.fontStack(x, y, z), f, b, i),
+        fontStack: (f, b, i) => fontStackWithFallback(
+          (x, y, z) => host.fontStack(x, y, z), f, b, i, host.fallbackFamilies ? (l, sl) => host.fallbackFamilies!(l, sl) : undefined),
         media: (index) => {
           const m = tables().media[index];
           return m ? host.image(m.part) : null;

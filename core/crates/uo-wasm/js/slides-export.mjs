@@ -79,6 +79,23 @@ export function bindSlidesExport(w) {
     get fontCount() { return this.#fonts; }
 
     /**
+     * The families the last PDF export asked for and its fonts lacked (`{ family, bold }`; the open script substitutes among them
+     * are what the browser fetches before exporting again — `@universal-office/fonts` `PdfScriptFonts`).
+     */
+    wanted() {
+      const b = take(w.uo_slides_export_wanted(this.#live()));
+      if (b.status !== 0) throw new SlidesExportError(b.status, 'wanted');
+      return dec.decode(b.data).split('\n').filter(Boolean).map((l) => { const t = l.lastIndexOf('\t'); return { family: l.slice(0, t), bold: l.slice(t + 1) === '1' }; });
+    }
+
+    /** The CJK slice table (`cjk-slices.bin`) for the PDF exports: the sliced substitutes are then asked for per slice (`Noto Sans JP#12`). */
+    setCjkSlices(bytes) {
+      const [p, n] = arg(bytes);
+      const st = w.uo_slides_export_set_cjk_slices(this.#live(), p, n);
+      if (st !== 0) throw new SlidesExportError(st, 'setCjkSlices');
+    }
+
+    /**
      * One export: `format` = `markdown` (`md`), `html` or `pdf`; `o` = the options of the TS exporters (`images`: `'data'` or
      * `'omit'`, defaulting as the TS does — Markdown omits, HTML embeds; `fullDocument` for HTML), `compress` (PDF, default true),
      * `signal` (an `AbortSignal` read before the work and before the bytes are handed over). Returns the bytes (UTF-8 for the

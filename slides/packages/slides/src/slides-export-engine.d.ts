@@ -12,10 +12,14 @@ declare module '@universal-office/slides-export-engine' {
 
   export interface SlidesPdfFont { bytes: Uint8Array; family?: string; name?: string; bold?: boolean; italic?: boolean }
 
+  export interface SlidesMoreFonts { fonts: SlidesPdfFont[]; cjkSlices?: Uint8Array }
+
   export interface SlidesExportOptions {
     images?: 'data' | 'omit';
     fullDocument?: boolean;
     fonts?: SlidesPdfFont[];
+    /** PDF: the open script substitutes the run lacked, then the PDF runs again (`PdfScriptFonts.more`) */
+    moreFonts?: (wanted: { family: string; bold: boolean }[]) => Promise<SlidesMoreFonts | null>;
     compress?: boolean;
     trusted?: boolean;
     rules?: 'powerpoint' | 'ts-strict';

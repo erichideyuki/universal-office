@@ -35,6 +35,8 @@ declare module '@universal-office/sheet-engine' {
     delimiter?: string;
     fullDocument?: boolean;
     fonts?: SheetPdfFont[];
+    /** PDF: the open script substitutes the run lacked, then the PDF runs again (`PdfScriptFonts.more`) */
+    moreFonts?: (wanted: { family: string; bold: boolean }[]) => Promise<{ fonts: SheetPdfFont[]; cjkSlices?: Uint8Array } | null>;
     /** PDF: `excel` (Excel's print layout, the default) or `converter` (the TS converter's grid) */
     pagination?: 'excel' | 'converter';
     marginPt?: number;

@@ -9138,3 +9138,20 @@ The PDF digests of both documents are unchanged (native `pages500` 15,829,956 B 
 Not changed: the gate's "9.0 s against 7.1 s" (G30) was the SUM of the wasm layout over the 74-fixture corpus in
 `viewer_switch --mode speed` (S1), not the 500-page document; the per-character rule above weighs on every document with
 text, so that sum falls too (not re-measured).
+
+## Script substitutes of the Slides and Sheet exports in the browser (2026-12-12)
+
+The PDF exports of `uo-slides-export.wasm` and `uo-sheet-export.wasm` fetch the open script substitutes their text needs
+(record `uo-pdf.md` "Script substitutes in the Slides and Sheet PDFs", `uo-xlsx.md` "Script fallback in the PDF"):
+
+| Piece | Where |
+|---|---|
+| New exports: `uo_slides_export_set_cjk_slices(h, ptr, len)` / `uo_sheet_export_set_cjk_slices` (the `cjk-slices.bin` table, consumed; empty drops it; 5 not a table), `uo_slides_export_wanted(h)` / `uo_sheet_export_wanted(h) -> UoBuf` (what the last PDF run asked for and lacked: `family\t0|1` lines, `buf::wanted_lines`). `MAX_FONTS` 64 → 512 in both | `crates/uo-wasm/src/{slides_export.rs, sheet_export.rs, buf.rs}` |
+| JS bindings: `deck.wanted()` / `book.wanted()` → `{ family, bold }[]`, `setCjkSlices(bytes)` | `crates/uo-wasm/js/{slides-export.mjs, sheet-export.mjs}` (+ `.d.mts`) |
+| Engine glue: option `moreFonts(wanted)` of `exportPresentation` / `exportWorkbook` — after a PDF run its answer (`{ fonts, cjkSlices? }`) is added and the PDF runs again, at most 3 more times; what it brought is kept for a trap retry on a fresh instance | `crates/uo-wasm/js/{slides-export-engine.ts, sheet-engine.ts}`; ambient `slides/packages/slides/src/slides-export-engine.d.ts`, `sheet/packages/sheet/src/sheet-engine.d.ts` |
+| Components: `moreFonts: (w) => new PdfScriptFonts(resolver).more(w)` (`@universal-office/fonts`: only the open script substitutes of the list, from the fonts base; a sliced CJK family brings the table first, then its slices) | `slides/packages/slides/src/rust-export.ts`, `sheet/packages/sheet/src/universal-sheet.ts` (`exportNow`) |
+
+The screen side of Slides (`slides-engine.ts` `fontStackWithFallback(host, family, bold, italic, fallbacks?)`, the optional
+`SlidesPaintHost.fallbackFamilies`, the viewer's `RustSlidesHost.fallbackFamilies`) inserts the Office fallback tail of
+`FontResolver.scriptFallbacks('powerpoint', …)` for a face carrying the PowerPoint context (record `uo-fonts.md` "Script
+fallbacks on the Slides and Sheet screens"); a plain family (the frozen TS's rule) keeps the host's stack.

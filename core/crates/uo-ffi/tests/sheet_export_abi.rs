@@ -286,7 +286,8 @@ fn direct(data: &[u8], format: u32, r: &Req) -> Vec<u8> {
             let fonts = carlito().into_iter().map(|(bytes, bold, italic)| PdfFont { bytes, bold, italic, name: None }).collect();
             let pagination = if r.pagination == EXPORT_PAGINATION_CONVERTER { Pagination::Converter } else { Pagination::Excel };
             let print = PrintOptions { now: r.now, file_name: r.file_name.clone(), ..PrintOptions::default() };
-            export::to_pdf(&mut book, &PdfOptions { base, fonts, margin_pt: r.margin_pt, pagination, print }).unwrap()
+            export::to_pdf(&mut book, &PdfOptions { base, fonts, margin_pt: r.margin_pt, pagination, print, ..PdfOptions::default() })
+                .unwrap()
         }
         _ => unreachable!(),
     }

@@ -14,6 +14,13 @@ export interface FontEnvironment {
   /** Carrega as faces que a página declarou para a família. */
   loadPageFamily(family: string): Promise<void>;
   fetchBytes(url: string): Promise<Uint8Array | null>;
+  /**
+   * Declares a face the browser loads ONLY when text needs it (`new FontFace(family, src, descriptors)` added to `document.fonts`
+   * without `load()`; `src` a CSS `src` list, the descriptors with its `unicodeRange`): the Slides and Sheet script substitutes
+   * (`ScriptFaces`). `loaded` settles when the browser has loaded it (or failed to); `remove` takes it out of the page. null: no
+   * `FontFace` here. Optional (an environment without it declares nothing).
+   */
+  declareFace?(family: string, src: string, descriptors: FontFaceDescriptors): DeclaredFace | null;
   /** Local Font Access API (só Chromium); null se não existe. */
   localAccess: {
     /** Permissão JÁ concedida (não pergunta). */
@@ -21,6 +28,12 @@ export interface FontEnvironment {
     /** Enumera (pode pedir permissão: chamar num gesto do usuário). */
     query(): Promise<LocalFontData[]>;
   } | null;
+}
+
+/** A face declared with `FontEnvironment.declareFace`. */
+export interface DeclaredFace {
+  readonly loaded: Promise<unknown>;
+  remove(): void;
 }
 
 const PROBE_TEXT = 'mmmmmmmmmmlli1WQ@#Ωβ';
@@ -107,6 +120,16 @@ export function browserEnvironment(): FontEnvironment {
       try {
         const res = await fetch(url);
         return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+      } catch {
+        return null;
+      }
+    },
+    declareFace(family, src, descriptors) {
+      if (typeof FontFace !== 'function' || typeof document === 'undefined' || !document.fonts) return null;
+      try {
+        const face = new FontFace(family, src, descriptors);
+        document.fonts.add(face);
+        return { loaded: face.loaded, remove: () => { document.fonts.delete(face); } };
       } catch {
         return null;
       }

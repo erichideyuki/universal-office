@@ -20,6 +20,22 @@ pub(crate) fn buf(status: i32, data: Vec<u8>) -> *mut UoBuf {
     Box::into_raw(Box::new(UoBuf { status, data }))
 }
 
+/// The families an export asked for and lacked (`uo_pptx::pdf::Wanted::take`) as `family\t0|1` lines (1 = bold), UTF-8: the
+/// `*_wanted` exports of the Slides and Sheet export modules.
+#[cfg(any(feature = "slides-export", feature = "sheet-export"))]
+pub(crate) fn wanted_lines(wanted: &[(String, bool)]) -> Vec<u8> {
+    let mut out = String::new();
+    for (family, bold) in wanted {
+        // a family name never holds a line break or a tab worth keeping (it would break the lines)
+        if family.contains(['\n', '\t', '\r']) {
+            continue;
+        }
+        out.push_str(family);
+        out.push_str(if *bold { "\t1\n" } else { "\t0\n" });
+    }
+    out.into_bytes()
+}
+
 /// Little-endian writer of the result layouts (not used by the converter modules `slides-ppt`/`sheet-xls` alone).
 #[derive(Default)]
 #[cfg_attr(not(any(feature = "render", feature = "slides", feature = "sheet")), allow(dead_code))]

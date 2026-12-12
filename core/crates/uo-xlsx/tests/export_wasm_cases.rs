@@ -247,6 +247,7 @@ fn run(wb: &str, format: &str, opts: &str) -> String {
                 margin_pt: margin,
                 pagination: if conv { Pagination::Converter } else { Pagination::Excel },
                 print,
+                ..PdfOptions::default()
             },
         ),
         _ => panic!("format {format}"),

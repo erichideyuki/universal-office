@@ -305,7 +305,14 @@ fn run(format: u32, bytes: &[u8], p: Parsed) -> Result<Vec<u8>, JobError> {
         EXPORT_MARKDOWN => text(export::to_markdown(&mut book, &p.base)),
         EXPORT_PDF => done(export::to_pdf(
             &mut book,
-            &PdfOptions { base: p.base, fonts: p.fonts, margin_pt: p.margin_pt, pagination: p.pagination, print: p.print },
+            &PdfOptions {
+                base: p.base,
+                fonts: p.fonts,
+                margin_pt: p.margin_pt,
+                pagination: p.pagination,
+                print: p.print,
+                ..PdfOptions::default()
+            },
         )),
         _ => Err(out_of_range("format")),
     }

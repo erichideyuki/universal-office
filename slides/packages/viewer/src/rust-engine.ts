@@ -36,6 +36,8 @@ export interface RustSlidesHost {
   source(): LoadSlidesOptions | undefined;
   /** uma imagem que o layout esperava (bitmap comprimido de EMF+, a fase de preparo) terminou de decodificar: repintar */
   prepared?(): void;
+  /** the families after a run's own face (`FontResolver.scriptFallbacks('powerpoint', …)`): the script fallback on screen */
+  fallbackFamilies?(latin: string, slotFaces: readonly string[]): readonly string[];
 }
 
 /** O .wasm de uma fonte configurada (ou o do pacote, ao lado deste módulo). */
@@ -93,6 +95,7 @@ export class RustSlides {
         return m;
       },
       prepared: () => host.prepared?.(),
+      ...(host.fallbackFamilies ? { fallbackFamilies: (l: string, sl: readonly string[]) => host.fallbackFamilies!(l, sl) } : {}),
       // the engine saw a font of the layout measure differently on the painted context (Safari applied a face late): a fresh
       // measuring context, as `fontsChanged` below
       fontsChanged: () => { measureCtx = null; },

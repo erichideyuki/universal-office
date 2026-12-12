@@ -9,8 +9,11 @@
 //! and painted at once (memory bounded by one page).
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use uo_fonts::FontLimits;
+use uo_fonts::catalog::script_fallbacks::{FallbackStyle, OfficeApp, script_fallbacks, script_of};
+use uo_fonts::cjk_slices::{CjkSliceTable, slice_family, split_slice_family};
 use uo_jsnum::math;
 use uo_pdf::{FontId, GlyphOptions, PdfColor, PdfDocument, PlacedGlyph, hex_color};
 
@@ -35,6 +38,11 @@ pub(crate) struct Var {
     pub font: FontId,
     family: String,
     metrics: FamilyMetrics,
+    /// the face is a serif (PANOSE): Excel's fallback of a script picks by it
+    serif: bool,
+    /// an open script substitute (Noto Sans Arabic, a CJK slice…): only the script fallback draws with it, never a cell
+    /// whose family is absent
+    script: bool,
 }
 
 fn lower(s: &str) -> String {
@@ -44,6 +52,10 @@ fn lower(s: &str) -> String {
 /// The caller fonts and the family resolution of the workbook's font names.
 pub(crate) struct Fonts {
     pub vars: Vec<Var>,
+    /// the slice table of the sliced CJK substitutes (`PdfOptions::cjk_slices`)
+    cjk: Option<Arc<CjkSliceTable>>,
+    /// where the families the script fallback asked for and lacked are noted (`PdfOptions::wanted`)
+    wanted: Option<uo_pptx::pdf::Wanted>,
 }
 
 impl Fonts {
@@ -76,9 +88,63 @@ impl Fonts {
             };
             let name = f.name.clone().unwrap_or_else(|| format!("Font{i}"));
             let font = doc.embed_font(&name, f.bytes.clone(), program.clone());
-            vars.push(Var { bold: f.bold, italic: f.italic, program, font, family: lower(&family), metrics });
+            let serif = uo_fonts::catalog::script_fallbacks::panose_serif(fm.panose.as_ref().map(|p| &p[..]));
+            let family = lower(&family);
+            let script = is_script_family(&family) || f.name.as_deref().is_some_and(|n| split_slice_family(n).is_some());
+            vars.push(Var { bold: f.bold, italic: f.italic, program, font, family, metrics, serif, script });
         }
-        Ok(Fonts { vars })
+        Ok(Fonts { vars, cjk: opts.cjk_slices.clone(), wanted: opts.wanted.clone() })
+    }
+
+    /// The caller font that draws `cp` in a run of caller font `var`: `var` itself when it has the glyph, else Excel's
+    /// fallback of the character's script (`script_fallbacks` for [`OfficeApp::Excel`], serif or sans by `var`'s face —
+    /// measured: Thai in Tahoma, Arabic in Arial or Times New Roman, Han in MS Gothic or Yu Gothic…), each family the font
+    /// given or its metric-compatible stand-in, else its OPEN substitute (`script_substitute`: Tahoma in Thai → Noto Sans Thai,
+    /// MS Gothic → Noto Sans JP, a slice of it among the fonts given). A family none of the fonts is is noted in `wanted`.
+    /// `var` when nothing has the glyph (it draws `.notdef`). Record `uo-xlsx.md` "Script fallback in the PDF".
+    pub fn glyph_var(&self, var: usize, cp: u32) -> usize {
+        let Some(v) = self.vars.get(var) else { return var };
+        if cp <= 0x20 || v.program.glyph_id(cp) != 0 {
+            return var;
+        }
+        self.fallback(v, cp).unwrap_or(var)
+    }
+
+    fn fallback(&self, v: &Var, cp: u32) -> Option<usize> {
+        let script = script_of(cp)?;
+        for fam in script_fallbacks(OfficeApp::Excel, script, FallbackStyle { serif: v.serif, slot_named: false }) {
+            let key = lower(fam);
+            if let Some(i) = self.with_glyph(&key, v, cp) {
+                return Some(i);
+            }
+            let Some(sub) = uo_fonts::catalog::script_substitute_for(&key, script) else {
+                self.note(fam, v.bold);
+                continue;
+            };
+            if let Some(i) = self.with_glyph(&lower(sub), v, cp) {
+                return Some(i);
+            }
+            match self.cjk.as_ref().and_then(|t| t.slice_of(sub, cp)) {
+                Some(id) => self.note(&slice_family(sub, id), v.bold),
+                None => self.note(sub, v.bold),
+            }
+        }
+        None
+    }
+
+    /// A caller font of family `key` (lower case) or of its metric-compatible stand-in with a glyph for `cp`, the style of `v`
+    /// first.
+    fn with_glyph(&self, key: &str, v: &Var, cp: u32) -> Option<usize> {
+        let sub = uo_fonts::metric_substitute(key).map(lower);
+        let ok = |w: &Var| (w.family == key || sub.as_deref() == Some(w.family.as_str())) && w.program.glyph_id(cp) != 0;
+        let find = |p: &dyn Fn(&Var) -> bool| self.vars.iter().position(p);
+        find(&|w| ok(w) && w.bold == v.bold && w.italic == v.italic).or_else(|| find(&|w| ok(w) && w.bold == v.bold)).or_else(|| find(&ok))
+    }
+
+    fn note(&self, family: &str, bold: bool) {
+        if let Some(w) = &self.wanted {
+            w.note(family, bold);
+        }
     }
 
     /// The caller font for a workbook family and style: the same family (or its metric-compatible substitute), else
@@ -91,8 +157,8 @@ impl Fonts {
         find(&|v| same(v) && v.bold == bold && v.italic == italic)
             .or_else(|| find(&|v| same(v) && !v.bold && !v.italic))
             .or_else(|| find(&same))
-            .or_else(|| find(&|v| v.bold == bold && v.italic == italic))
-            .or_else(|| find(&|v| !v.bold && !v.italic))
+            .or_else(|| find(&|v| !v.script && v.bold == bold && v.italic == italic))
+            .or_else(|| find(&|v| !v.script && !v.bold && !v.italic))
             .unwrap_or(0)
     }
 
@@ -109,17 +175,25 @@ impl Fonts {
         })
     }
 
-    /// Width (dots) of a text in caller font `var` at `emp` dots.
+    /// Width (dots) of a text in caller font `var` at `emp` dots (each character in the font that draws it, `glyph_var`).
     pub fn width(&self, var: usize, text: &[u16], emp: f64) -> f64 {
-        let Some(v) = self.vars.get(var) else { return 0.0 };
+        if self.vars.get(var).is_none() {
+            return 0.0;
+        }
         // GDI advances at the printer resolution: whole dots per glyph (Excel's PDF adjusts each glyph to them with Tc)
-        let upem = f64::from(v.program.units_per_em().max(1));
         let mut w = 0.0;
         for cp in code_points(text) {
+            let Some(v) = self.vars.get(self.glyph_var(var, cp)) else { continue };
+            let upem = f64::from(v.program.units_per_em().max(1));
             w += math::round(f64::from(v.program.advance_width(v.program.glyph_id(cp))) * emp / upem);
         }
         w
     }
+}
+
+/// The family (lower case) is one of the open script substitutes (`uo_fonts::catalog::SCRIPT_SUBSTITUTES`).
+fn is_script_family(family: &str) -> bool {
+    uo_fonts::catalog::SCRIPT_SUBSTITUTES.iter().any(|(_, _, open)| lower(open) == family)
 }
 
 /// `for (const ch of text)`: code points over UTF-16 (a lone surrogate is its own code point).
@@ -1694,6 +1768,8 @@ fn face_set(opts: &PdfOptions) -> uo_pptx::pdf::FaceSet {
             .map(|fi| String::from_utf16_lossy(&fi.names.family))
             .filter(|s| !s.is_empty())
             .unwrap_or_default();
+        // a CJK slice keeps its slice family ("Noto Sans JP#12"), as the fallback asks for it
+        let family = f.name.as_deref().filter(|n| split_slice_family(n).is_some()).map_or(family, str::to_owned);
         families.push(lower(&family));
         faces.push((family, f.bold, f.italic, std::sync::Arc::new(face)));
     }
@@ -1702,6 +1778,12 @@ fn face_set(opts: &PdfOptions) -> uo_pptx::pdf::FaceSet {
     let mut set = uo_pptx::pdf::FaceSet::new(&fallback);
     for (family, bold, italic, face) in faces {
         set.insert(&family, bold, italic, face);
+    }
+    if let Some(w) = &opts.wanted {
+        set.record_wanted(w.clone());
+    }
+    if let Some(t) = &opts.cjk_slices {
+        set.set_cjk_slices(Arc::clone(t));
     }
     set
 }
@@ -1880,20 +1962,36 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, 
         page.line(l[0] * PT, l[1] * PT, l[2] * PT, l[3] * PT, &hex_color(color), w * PT, &d);
     }
     for t in &items.texts {
-        let Some(v) = fonts.vars.get(t.var) else { continue };
-        let upem = f64::from(v.program.units_per_em().max(1));
-        let mut glyphs = Vec::with_capacity(t.text.len());
-        let mut pen = t.x * PT;
-        for cp in code_points(&t.text) {
-            let Some(enc) = page.encode(v.font, cp) else { continue };
-            glyphs.push(PlacedGlyph { gid: enc.gid, code_point: cp, x_pt: pen, baseline_from_top_pt: t.base * PT });
-            pen += enc.advance_width * t.size_pt / upem;
+        if fonts.vars.get(t.var).is_none() {
+            continue;
         }
         let color: PdfColor = hex_color(&t.color);
         if let Some(c) = t.clip {
             page.push_clip_rect(c[0] * PT, c[1] * PT, (c[2] - c[0]) * PT, (c[3] - c[1]) * PT);
         }
-        page.glyphs(v.font, t.size_pt, &color, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+        // one glyph run per font: a character the run's font lacks is drawn in its script fallback (`Fonts::glyph_var`)
+        let mut glyphs = Vec::with_capacity(t.text.len());
+        let mut pen = t.x * PT;
+        let mut cur = t.var;
+        for cp in code_points(&t.text) {
+            let gv = fonts.glyph_var(t.var, cp);
+            let Some(v) = fonts.vars.get(gv) else { continue };
+            if gv != cur && !glyphs.is_empty() {
+                if let Some(c) = fonts.vars.get(cur) {
+                    page.glyphs(c.font, t.size_pt, &color, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+                }
+                glyphs.clear();
+            }
+            cur = gv;
+            let Some(enc) = page.encode(v.font, cp) else { continue };
+            glyphs.push(PlacedGlyph { gid: enc.gid, code_point: cp, x_pt: pen, baseline_from_top_pt: t.base * PT });
+            pen += enc.advance_width * t.size_pt / f64::from(v.program.units_per_em().max(1));
+        }
+        if let Some(c) = fonts.vars.get(cur)
+            && !glyphs.is_empty()
+        {
+            page.glyphs(c.font, t.size_pt, &color, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+        }
         if t.underline > 0 || t.strike {
             let w = pen - t.x * PT;
             let th = t.size_pt / 18.0;

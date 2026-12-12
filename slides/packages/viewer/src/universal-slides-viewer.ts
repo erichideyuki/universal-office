@@ -288,6 +288,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
       image: (part) => { const e = this.imageCache.get(part); return e?.ready ? e.img : null; },
       source: () => UniversalSlidesViewerElement.engineSource,
       prepared: () => { if (this.isConnected) { this.paint(); this.controls?.renderThumbs(); } },
+      fallbackFamilies: this.scriptFallbacksFor,
     };
   }
 
@@ -855,6 +856,14 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     this.embeddedFamilies.has(family)
       ? `"${family.replace(/["\\]/g, '\\$&')}", "Liberation Sans", sans-serif`
       : this.fontResolver.cssStack(family, MISSING_FONT_FALLBACKS, variantOf(bold, italic));
+
+  /**
+   * The families a run's text falls back to after its own face (the slot faces `a:ea`/`a:cs`/theme script faces with their open
+   * substitutes, then PowerPoint's measured fallback of every script, each with its open substitute — Noto Sans JP, Noto Sans
+   * Arabic…, declared as `FontFace`s the browser fetches only for text that needs them). Serif or sans by the latin face.
+   */
+  protected readonly scriptFallbacksFor = (latin: string, slotFaces: readonly string[]): readonly string[] =>
+    this.fontResolver.scriptFallbacks('powerpoint', this.embeddedFamilies.has(latin) ? null : latin, slotFaces);
 
   /**
    * Resolves when the families the deck names are resolved, its EMBEDDED fonts finished loading (or failed) and the document's

@@ -1332,3 +1332,23 @@ a multi-code-point ToUnicode entry, no `/ActualText`, no `/ReversedChars`.
   `encode` (a missing character's own CID is recorded but not written): it should write the returned CID, and shaped
   text there goes through `encode_gid`. `PlacedGlyph`/`PlacedShapedGlyph` carry no y offset (marks): a `dy` per glyph
   (or a `Ts`/matrix per glyph) comes with the wire `dy` column.
+
+## Script substitutes in the Slides and Sheet PDFs (2026-12-12)
+
+- **Slides** (`uo-pptx` `pdf::measure::family_face`, used by `powerpoint_chain` and `complex_face`): for each family of
+  PowerPoint's list the face is the family itself or its metric stand-in when it has the glyph (`face_known`); else its
+  open substitute for the script of the character (`uo_fonts::catalog::script_substitute`), or — a source that delivers
+  the CJK substitutes in slices (`FontSource::cjk_slice_family`, a `FaceSet` given `set_cjk_slices`) — the slice
+  family `"Noto Sans JP#12"`; else what the source's substitution answers for the family when it has the glyph (the order
+  before). The Write layout's order (`script_substitute_face`). With only the open fonts given and no substitute, nothing
+  changes (the substitute misses). The TS chain (`ts_fallback_fonts`) is untouched.
+- **What was missing** (`FaceSet::record_wanted(Wanted)`): every family `face_known` answers with nothing (neither the
+  family nor its metric substitute) is noted with the boldness asked (`Wanted`, a map behind an `Arc<Mutex>`, at most
+  4,096 families). The browser exports read it after a run (uo-wasm `uo_slides_export_wanted`, `uo_sheet_export_wanted`:
+  `family\t0|1` lines), fetch the open script substitutes among them (`@universal-office/fonts` `PdfScriptFonts`: the
+  bundled faces; for a sliced CJK family first the table, `uo_*_export_set_cjk_slices`, then the slices the next run
+  asks for) and run again, at most 3 more times (`exportPresentation`/`exportWorkbook` `moreFonts`; the faces fetched
+  are kept for a retry on a fresh instance). The handles take up to 512 fonts (was 64: the slices of a CJK document).
+- **Tests**: `uo-pptx` `tests/pdf_script_substitutes.rs` (the oracle's `pp-fallback.pptx`: what is asked, the
+  substitutes drawing Han, Arabic and Thai — 29 fewer missing glyphs, 3 more fonts — and the slices of Noto Sans JP
+  asked and drawn per slice); `uo-xlsx` `tests/pdf_script_fallback.rs` (below, the Sheet PDF).

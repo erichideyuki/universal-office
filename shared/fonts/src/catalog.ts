@@ -297,3 +297,20 @@ export function isScriptSubstituteFamily(family: string): boolean {
   const k = family.toLowerCase();
   return SUBSTITUTE_ONLY.has(k) || !!CJK_SLICED[k] || !!parseSliceFamily(family);
 }
+
+/** The bundled script substitutes with a regular face only (tools/fonts/scripts/script-fonts.json; checked by catalog.test.ts). */
+export const SCRIPT_REGULAR_ONLY: ReadonlySet<string> = new Set([
+  'noto sans nko', 'noto sans tifinagh', 'noto sans mongolian', 'noto sans yi', 'noto sans symbols 2', 'noto sans math',
+]);
+
+/**
+ * Every open substitute `SCRIPT_SUBSTITUTES` gives a Microsoft family, whatever the script, in table order (Arial → Noto Sans
+ * Arabic, Noto Sans Hebrew): what a CSS stack lists after that family, where the browser picks per character — the scripts
+ * of the substitutes do not overlap, so the per-script choice comes out the same.
+ */
+export function substitutesOf(family: string): string[] {
+  const f = family.toLowerCase();
+  const out: string[] = [];
+  for (const [k, , open] of SCRIPT_SUBSTITUTES) if (k === f && !out.includes(open)) out.push(open);
+  return out;
+}

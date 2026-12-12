@@ -41,11 +41,23 @@ pages and the same exports in each.
 npm install @universal-office/slides
 ```
 
-All the code is inside the package; its only dependency is
-`@universal-office/font-files` (pinned to an exact version), the open fonts. Serve `chunks/`
-next to `index.js` (the interface, the exporters and other rarely used parts
-load on demand from there) and the font-files package folder, and point the
-`fonts` attribute at it, as for the viewer.
+All the code is inside the package; its dependencies are
+`@universal-office/font-files` and `@universal-office/font-files-cjk` (pinned to an exact version), the open fonts. Serve
+`chunks/` next to `index.js` (the interface, the exporters and other rarely used parts load on demand from there) and the
+font-files package folder (with font-files-cjk as its `cjk/` subfolder or its sibling folder), and point the `fonts`
+attribute at it, as for the viewer.
+
+Text in a script the run's fonts lack is drawn as PowerPoint draws it: the
+run's East Asian or complex-script face, then PowerPoint's fallback font of
+that script (MS Gothic, Malgun Gothic, Arial for Arabic, Angsana New or
+Leelawadee UI for Thai, Nirmala UI…), each, when it is not available, through
+its **open substitute** (Noto Sans JP, Noto Sans KR, Noto Sans Arabic, Noto
+Serif Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK
+substitutes are in `font-files`; the CJK ones come in slices from
+`font-files-cjk` (`<fonts>/cjk/`, else `../font-files-cjk/`). None is
+downloaded until text needs it: on screen the browser fetches only the faces
+and slices of the text it draws; the PDF export fetches the ones its text asks
+for.
 
 ```js
 import '@universal-office/slides';
