@@ -98,9 +98,20 @@ fn convert(c: *const UoConverter, docx: &[u8], j: &UoPdfJob, cancel: *const uo_f
 #[test]
 fn m4_ten_thousand_handles_of_each_kind() {
     let _serial = serial();
-    // warm the process-wide face cache the empty index loads through
-    // SAFETY: a live converter, freed once.
-    unsafe { uo_converter_free(converter(&[])) };
+    // warm the process-wide face cache the empty index loads through; an empty index still
+    // lists the symbol stand-ins compiled into the library (the `symbol-fonts` feature)
+    let built_in = {
+        let c = converter(&[]);
+        let mut b: *mut UoBuf = std::ptr::null_mut();
+        // SAFETY: a live converter and buffer, each freed once.
+        unsafe {
+            assert_eq!(uo_converter_families(c, &raw mut b), code::OK);
+            let n = uo_buf_len(b);
+            uo_buf_free(b);
+            uo_converter_free(c);
+            n
+        }
+    };
     let u = assert_no_leak(|| {
         for _ in 0..COUNT {
             let c = converter(&[]);
@@ -109,7 +120,7 @@ fn m4_ten_thousand_handles_of_each_kind() {
             // SAFETY: live handles, each released once.
             unsafe {
                 assert_eq!(uo_converter_families(c, &raw mut b), code::OK);
-                assert_eq!(uo_buf_len(b), 0);
+                assert_eq!(uo_buf_len(b), built_in);
                 uo_cancel_raise(k);
                 uo_buf_free(b);
                 uo_cancel_free(k);
