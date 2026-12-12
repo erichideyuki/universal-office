@@ -1,0 +1,121 @@
+{
+ "case": "nb-final-ltr",
+ "app": "word",
+ "hyp": "H2",
+ "base": "ltr",
+ "text": "abc שלום!",
+ "runs": [
+  {
+   "start": 0,
+   "end": 4,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 4,
+   "end": 8,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 8,
+   "end": 9,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    9
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "abc ",
+     "bidi": 0,
+     "x": 72.02,
+     "offsets": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "שלום",
+     "bidi": 1,
+     "x": 120.67,
+     "offsets": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "!",
+     "bidi": 0,
+     "x": 120.62,
+     "offsets": [
+      8
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 125.18,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

@@ -76,6 +76,9 @@ pub use docx_export::{docx_export, docx_export_seeds};
 mod text_layout;
 pub use text_layout::{text_layout, text_layout_seeds};
 
+mod text_bidi;
+pub use text_bidi::{text_bidi, text_bidi_seeds};
+
 mod slides;
 mod slides_edit;
 mod slides_edit_wire;
@@ -131,6 +134,12 @@ pub use pipeline::{ffi_docx_to_pdf, pipeline_seeds};
 mod image;
 pub use image::{image_decode, image_seeds};
 
+mod pdf;
+pub use pdf::{pdf_encode_gid, pdf_seeds};
+
+mod fonts_shape;
+pub use fonts_shape::{fonts_shape, fonts_shape_seeds, fonts_shape_text};
+
 mod fonts;
 pub use fonts::{
     fonts_catalog, fonts_cmap, fonts_colr_vdmx, fonts_embed, fonts_eot, fonts_gpos, fonts_gsub, fonts_hyphen_build, fonts_hyphen_words,
@@ -185,6 +194,9 @@ pub const TARGETS: &[(&str, Target)] = &[
     ("fonts_hyphen_build", fonts_hyphen_build),
     ("fonts_hyphen_words", fonts_hyphen_words),
     ("fonts_embed", fonts_embed),
+    ("fonts_shape", fonts_shape),
+    ("fonts_shape_text", fonts_shape_text),
+    ("pdf_encode_gid", pdf_encode_gid),
     ("dml_preset", dml_preset),
     ("dml_preset_path", dml_preset_path),
     ("dml_custom_guides", dml_custom_guides),
@@ -215,6 +227,7 @@ pub const TARGETS: &[(&str, Target)] = &[
     ("docx_export", docx_export),
     ("dml_shapes", dml_shapes),
     ("text_layout", text_layout),
+    ("text_bidi", text_bidi),
     ("slides_decode", slides_decode),
     ("slides_roundtrip", slides_roundtrip),
     ("slides_emit", slides_emit),

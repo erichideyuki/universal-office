@@ -285,6 +285,10 @@ fn main() {
     for s in uo_opc_fuzz::text_layout_seeds() {
         c.add("text_layout", &s);
     }
+    // uo-text bidi: byte-driven rules, paragraphs, runs, spans and lines
+    for s in uo_opc_fuzz::text_bidi_seeds() {
+        c.add("text_bidi", &s);
+    }
     // uo-dml-render emission: byte-driven shape lists and hostile measure tables
     for s in uo_opc_fuzz::slides_emit_seeds() {
         c.add("slides_emit", &s);
@@ -318,6 +322,10 @@ fn main() {
     }
     // uo-fonts: generated fonts, their tables and the open fonts of the repository, cut small
     for (target, data) in uo_opc_fuzz::fonts_seeds(&repo) {
+        c.add(target, &data);
+    }
+    // uo-fonts shape: the Noto fixtures and generated fonts with complex-script texts
+    for (target, data) in uo_opc_fuzz::fonts_shape_seeds(&repo) {
         c.add(target, &data);
     }
     // uo-drawingml: every preset, a program per guide operator, every modifier and pattern, masks
@@ -379,6 +387,10 @@ fn main() {
     }
     // uo-image: the small images of the generated pack, in the all-decoders mode
     for (target, data) in uo_opc_fuzz::image_seeds(&repo) {
+        c.add(target, &data);
+    }
+    // uo-pdf: encode/encode_gid sequences on each glyph count
+    for (target, data) in uo_opc_fuzz::pdf_seeds() {
         c.add(target, &data);
     }
     for target in uo_opc_fuzz::TARGETS.iter().map(|(n, _)| *n) {

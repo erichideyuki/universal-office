@@ -91,7 +91,7 @@ fn variants_and_the_catalog_exist() {
     assert_eq!(DEFAULT_FAMILY, "Liberation Sans");
     assert_no_leak(|| (bundled("carlito"), bundled_file_name("carlito", Variant::BoldItalic), metric_substitute("calibri")));
     assert_eq!(BundledFamily { family: "Carlito", file: "carlito" }.file, "carlito");
-    assert!(METRIC_SUBSTITUTES.len() == 13 && PROBE_FAMILIES.len() == 204);
+    assert!(METRIC_SUBSTITUTES.len() == 18 && PROBE_FAMILIES.len() == 204);
 }
 
 #[test]

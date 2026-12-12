@@ -11,6 +11,9 @@ publish.workspace = true
 [features]
 # the Windows word-sort collation of Sheet and of Write's table sort (`compare_text`): needs the NFKD table
 collation = []
+# the Unicode Bidirectional Algorithm with the measured Word/PowerPoint/Excel rules (`bidi`): Unicode 17.0 tables from
+# the UCD files in data/unicode-17.0 (js/gen-bidi.mjs); record core/docs/modules/uo-text-bidi.md
+bidi = []
 
 [dependencies]
 # the JS white space set and the number formatting that collation_key needs: one implementation, not a copy
@@ -19,6 +22,10 @@ uo-jsnum = { path = "../uo-jsnum" }
 [dev-dependencies]
 uo-alloc = { path = "../uo-alloc", features = ["global"] }
 uo-testkit = { path = "../uo-testkit" }
+# the differential oracle of the `bidi` feature under BidiRules::UAX9 (tests/bidi_*.rs); never a normal dependency
+unicode-bidi = "=0.3.18"
+# the zlib-compressed Unicode conformance files of tests/bidi_conformance.rs (the same version the workspace already locks)
+miniz_oxide = "=0.9.1"
 
 [lints]
 workspace = true

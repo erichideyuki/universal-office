@@ -251,7 +251,8 @@ fn grouped(id: u32, at: (i64, i64), size: (u32, u32), story: Result<(&str, &str)
 /// write a grouped group), `depth` levels down.
 fn nested_grouped(id: u32, at: (i64, i64), size: (u32, u32), depth: u32, content: &str) -> String {
     let (cx, cy) = (u64::from(size.0) * 635, u64::from(size.1) * 635);
-    let xfrm = format!(r#"<a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/><a:chOff x="0" y="0"/><a:chExt cx="{cx}" cy="{cy}"/></a:xfrm>"#);
+    let xfrm =
+        format!(r#"<a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/><a:chOff x="0" y="0"/><a:chExt cx="{cx}" cy="{cy}"/></a:xfrm>"#);
     let mut inner = wsp(size, Ok(("1", content)), "");
     for _ in 0..depth {
         inner = format!(r#"<wpg:grpSp><wpg:cNvGrpSpPr/><wpg:grpSpPr>{xfrm}</wpg:grpSpPr>{inner}</wpg:grpSp>"#);

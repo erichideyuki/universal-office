@@ -49,7 +49,7 @@ fn latin1_slice(b: &[u8], start: usize, end: usize) -> &[u8] {
 }
 
 /// `readSync(fd, Buffer.alloc(len), 0, len, pos)` and `subarray(0, n)`: what could be read.
-fn read_at(file: &mut File, pos: u64, len: usize) -> Result<Vec<u8>, Fail> {
+fn read_at<R: Read + Seek>(file: &mut R, pos: u64, len: usize) -> Result<Vec<u8>, Fail> {
     file.seek(SeekFrom::Start(pos)).map_err(|_| Fail)?;
     let mut out = vec![0u8; len];
     let mut n = 0;
@@ -89,32 +89,41 @@ pub(crate) fn infos(path: &Path) -> Vec<(FaceInfo, u32)> {
     infos_inner(path).unwrap_or_default()
 }
 
+/// [`infos`] of a font held in memory (the fonts compiled into the library: `symbol-fonts`).
+#[cfg_attr(not(feature = "symbol-fonts"), allow(dead_code, reason = "used by the symbol-fonts feature only"))]
+pub(crate) fn infos_of_bytes(bytes: &[u8]) -> Vec<(FaceInfo, u32)> {
+    infos_of(&mut std::io::Cursor::new(bytes)).unwrap_or_default()
+}
+
 fn infos_inner(path: &Path) -> Result<Vec<(FaceInfo, u32)>, Fail> {
-    let mut file = File::open(path).map_err(|_| Fail)?;
-    let head = read_at(&mut file, 0, 16)?;
+    infos_of(&mut File::open(path).map_err(|_| Fail)?)
+}
+
+fn infos_of<R: Read + Seek>(file: &mut R) -> Result<Vec<(FaceInfo, u32)>, Fail> {
+    let head = read_at(file, 0, 16)?;
     if head.len() < 12 {
         return Ok(Vec::new());
     }
     if latin1_slice(&head, 0, 4) != b"ttcf" {
-        return Ok(info(&mut file, 0).map(|i| vec![(i, 0)]).unwrap_or_default());
+        return Ok(info(file, 0).map(|i| vec![(i, 0)]).unwrap_or_default());
     }
     let n = u64::from(u32_at(&head, 8)?).min(64);
-    let offs = read_at(&mut file, 12, (n * 4) as usize)?;
+    let offs = read_at(file, 12, (n * 4) as usize)?;
     let mut out = Vec::new();
     for k in 0..n {
         let base = u64::from(u32_at(&offs, k * 4)?);
-        if let Some(i) = info(&mut file, base) {
+        if let Some(i) = info(file, base) {
             out.push((i, k as u32));
         }
     }
     Ok(out)
 }
 
-fn info(file: &mut File, base: u64) -> Option<FaceInfo> {
+fn info<R: Read + Seek>(file: &mut R, base: u64) -> Option<FaceInfo> {
     info_inner(file, base).ok().flatten()
 }
 
-fn info_inner(file: &mut File, base: u64) -> Result<Option<FaceInfo>, Fail> {
+fn info_inner<R: Read + Seek>(file: &mut R, base: u64) -> Result<Option<FaceInfo>, Fail> {
     let off = read_at(file, base, 12)?;
     let num = u64::from(u16_at(&off, 4)?);
     if num == 0 || num > 512 {

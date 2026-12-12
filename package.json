@@ -8,6 +8,7 @@
     "hooks:install": "git config core.hooksPath .githooks",
     "fonts:sync": "node tools/fonts/sync-local-fonts.mjs",
     "fonts:check": "node tools/fonts/check-fonts.mjs",
+    "fonts:cjk": "node tools/fonts/cjk/fonts-cjk.mjs",
     "check:ts-engine": "node tools/check-no-ts-engine.mjs",
     "install:all": "npm run hooks:install && npm run fonts:sync && npm run install:converter && npm run install:fonts && npm run install:ui && npm run install:spell && npm install --prefix write && npm install --prefix sheet && npm install --prefix slides && npm run install:desktop",
     "install:desktop": "npm install --prefix desktop",

@@ -20,6 +20,16 @@ pub enum LimitKind {
     CmapRanges,
     /// size of an output the call builds ([`crate::FontLimits::max_output_bytes`])
     OutputBytes,
+    /// UTF-16 units of one shaped item ([`crate::FontLimits::max_shape_units`])
+    ShapeUnits,
+    /// glyphs a shaped item produced ([`crate::FontLimits::max_shape_glyphs`] per input unit)
+    ShapeGlyphs,
+    /// feature settings of one shape request ([`crate::FontLimits::max_shape_features`])
+    ShapeFeatures,
+    /// bytes of the language tag of a shape request ([`crate::FontLimits::max_shape_language`])
+    ShapeLanguage,
+    /// the shaper's own per-call bounds (harfrust's buffer length and operation counts)
+    ShapeWork,
 }
 
 /// Why a font could not be read. The class is what the parity captures compare with the TS error

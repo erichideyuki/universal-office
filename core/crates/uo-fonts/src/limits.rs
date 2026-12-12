@@ -28,6 +28,15 @@ pub struct FontLimits {
     pub max_cmap_ranges: u32,
     /// bytes of an output built from declared sizes (`standalone_face`, `subset_true_type`)
     pub max_output_bytes: u64,
+    /// UTF-16 units of one shaped item (`Face::shape`; longer items are split by `shape::itemize`): harfrust's own
+    /// bounds grow with the input (512 glyph records and 65,536 operations per unit), so the item size caps them
+    pub max_shape_units: u32,
+    /// glyphs one shaped item may produce, per input unit (checked on the output)
+    pub max_shape_glyphs: u32,
+    /// feature settings of one shape request
+    pub max_shape_features: u32,
+    /// bytes of the BCP 47 language tag of a shape request (35: the longest tag RFC 5646 asks implementations to take)
+    pub max_shape_language: u32,
 }
 
 impl FontLimits {
@@ -44,6 +53,10 @@ impl FontLimits {
         outline_cache_entries: 2_048,
         max_cmap_ranges: 1 << 27,
         max_output_bytes: 256 << 20,
+        max_shape_units: 256,
+        max_shape_glyphs: 8,
+        max_shape_features: 64,
+        max_shape_language: 35,
     };
 
     /// The wasm32 defaults (G5, D2 of gate 2): 2^20 kerning pairs (about 18 MB kept and 27 MB at
@@ -132,6 +145,12 @@ mod tests {
         assert_eq!(FontLimits::WASM32.max_outline_work, FontLimits::NATIVE.max_outline_work);
         assert_eq!(FontLimits::WASM32.max_outline_points, FontLimits::NATIVE.max_outline_points);
         assert_eq!(FontLimits::WASM32.outline_cache_entries, FontLimits::NATIVE.outline_cache_entries);
+        assert_eq!(
+            (FontLimits::NATIVE.max_shape_units, FontLimits::NATIVE.max_shape_glyphs, FontLimits::NATIVE.max_shape_features),
+            (256, 8, 64)
+        );
+        assert_eq!(FontLimits::NATIVE.max_shape_language, 35);
+        assert_eq!(FontLimits::WASM32.max_shape_units, FontLimits::NATIVE.max_shape_units);
         assert_eq!(FontLimits::DEFAULT, if cfg!(target_pointer_width = "32") { FontLimits::WASM32 } else { FontLimits::NATIVE });
         assert_eq!(FontLimits::default(), FontLimits::DEFAULT);
     }

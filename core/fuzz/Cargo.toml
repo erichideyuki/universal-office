@@ -37,7 +37,10 @@ uo-calc = { path = "../crates/uo-calc" }
 # the dml_* targets (src/drawingml.rs)
 uo-drawingml = { path = "../crates/uo-drawingml", features = ["legacy"] }
 # the shipped hyphenation patterns (fonts_hyphen_words)
-uo-fonts = { path = "../crates/uo-fonts", features = ["hyphen-data"] }
+# (and the shaper: fonts_shape, fonts_shape_text in src/fonts_shape.rs)
+uo-fonts = { path = "../crates/uo-fonts", features = ["hyphen-data", "shape"] }
+# the text_bidi target (src/text_bidi.rs): the bidi algorithm
+uo-text = { path = "../crates/uo-text", features = ["bidi"] }
 # the codec targets (src/codec.rs): the runtime and the generated decoders of the display list and of Write's page section
 uo-codec = { path = "../crates/uo-codec" }
 # the slides_* targets (src/slides.rs): the validating decoder and the encoder of the Slides display list
@@ -50,6 +53,7 @@ uo-ffi = { path = "../crates/uo-ffi" }
 # the docx_export target (src/docx_export.rs): the safe core of the converter's Write exporters module (uo-wasm
 # src/docx_export_engine.rs, compiled here over uo_ffi::pipeline: uo-wasm itself cannot be linked next to uo-ffi)
 uo-docx-layout = { path = "../crates/uo-docx-layout", default-features = false }
+# the pdf_encode_gid target (src/pdf.rs): the CIDs and ToUnicode of shaped glyphs
 uo-pdf = { path = "../crates/uo-pdf" }
 # the image_decode target (src/image.rs)
 uo-image = { path = "../crates/uo-image" }
@@ -272,6 +276,14 @@ bench = false
 [[bin]]
 name = "text_layout"
 path = "fuzz_targets/text_layout.rs"
+required-features = ["libfuzzer"]
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "text_bidi"
+path = "fuzz_targets/text_bidi.rs"
 required-features = ["libfuzzer"]
 test = false
 doc = false
@@ -790,6 +802,30 @@ bench = false
 [[bin]]
 name = "xlsx_roundtrip"
 path = "fuzz_targets/xlsx_roundtrip.rs"
+required-features = ["libfuzzer"]
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pdf_encode_gid"
+path = "fuzz_targets/pdf_encode_gid.rs"
+required-features = ["libfuzzer"]
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fonts_shape"
+path = "fuzz_targets/fonts_shape.rs"
+required-features = ["libfuzzer"]
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fonts_shape_text"
+path = "fuzz_targets/fonts_shape_text.rs"
 required-features = ["libfuzzer"]
 test = false
 doc = false

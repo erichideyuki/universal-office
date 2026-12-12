@@ -1,0 +1,161 @@
+{
+ "case": "nb-comma-rtl-rtlrun",
+ "app": "word",
+ "hyp": "H2",
+ "base": "rtl",
+ "text": "abc, def שלום",
+ "runs": [
+  {
+   "start": 0,
+   "end": 3,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 3,
+   "end": 5,
+   "rtl": true,
+   "cs": false
+  },
+  {
+   "start": 5,
+   "end": 8,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 8,
+   "end": 13,
+   "rtl": true,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    13
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     12,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "שלום",
+     "bidi": 1,
+     "x": 475.7,
+     "offsets": [
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 1,
+     "x": 479.17,
+     "offsets": [
+      8
+     ]
+    },
+    {
+     "text": "def",
+     "bidi": 0,
+     "x": 479.14,
+     "offsets": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": ", ",
+     "bidi": 1,
+     "x": 504.01,
+     "offsets": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "abc",
+     "bidi": 0,
+     "x": 503.98,
+     "offsets": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 447.22,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

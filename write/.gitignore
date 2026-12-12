@@ -28,3 +28,5 @@ tools/textbox-lab/.out/
 tools/textlayout-lab/.out/
 # Oráculo da Página Inicial (sublinhados, listas, colagem, efeitos de texto) — idem
 tools/home-lab/.out/
+# Bidi oracle - the XPS of Word/PowerPoint/Excel embed Microsoft fonts; generated .docx/.pptx/.xlsx (the JSON in core/tests/fixtures/bidi-oracle IS versioned)
+tools/bidi-lab/.out/

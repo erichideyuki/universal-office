@@ -58,6 +58,7 @@ fn limit_sets() -> [FontLimits; 2] {
         outline_cache_entries: 4,
         max_cmap_ranges: 300,
         max_output_bytes: 1 << 16,
+        ..FontLimits::DEFAULT
     };
     [FontLimits::DEFAULT, tight]
 }

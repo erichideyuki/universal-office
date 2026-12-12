@@ -39,13 +39,14 @@ mod xps;
 pub use color::{PdfColor, hex_color, hex_color_units, rgb255};
 pub use document::PdfDocument;
 pub use error::{LimitKind, PdfError, PdfLimits, Result};
-pub use font::{EmbeddedFont, Encoded, FontProgram};
+pub use font::{EmbeddedFont, Encoded, FontProgram, MAX_CLUSTER_UNITS};
 pub use num::{fmt, fmt_value, utf16be_hex, utf16be_hex_units};
 pub use page::PageWriter;
 pub use render::{PdfOptions, PdfRender, render_pdf, render_pdf_to};
 pub use sink::{ChunkedSink, IoSink, PdfSink};
 pub use types::{
-    FontId, GlyphOptions, JpegImage, PathCmd, PdfImage, PdfLink, PdfOutlineItem, PdfShading, PlacedGlyph, ShadingGeom, SoftMask, Stroke,
+    FontId, GlyphOptions, JpegImage, PathCmd, PdfImage, PdfLink, PdfOutlineItem, PdfShading, PlacedGlyph, PlacedShapedGlyph, ShadingGeom,
+    SoftMask, Stroke,
 };
 pub use uri::safe_pdf_uri;
 pub use word_spaces::{WordSpaceCursor, advance_twips, with_word_spaces};

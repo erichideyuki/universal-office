@@ -5,7 +5,8 @@
 //! catalog of bundled and substitute fonts, the embedding plan and Liang hyphenation, and (milestone
 //! 1, frontier P) the font [`registry`] (face cache with budgets, document ledger, host-pushed faces),
 //! the named provider [`policy`] policies (`viewer`, `server-substitute`, `oracle`) and the native
-//! `system` font index (feature `system`, never in the wasm). Plan and decisions:
+//! `system` font index (feature `system`, never in the wasm), and the OpenType [`shape`] of complex-script and
+//! right-to-left items with harfrust (feature `shape`, record `uo-fonts-shape.md`). Plan and decisions:
 //! `core/docs/modules/uo-fonts.md`.
 //!
 //! Reads follow the TS: every table is read through one view over the whole input, in the same
@@ -14,6 +15,7 @@
 #![forbid(unsafe_code)]
 
 pub mod catalog;
+pub mod cjk_slices;
 pub mod cmap;
 pub mod colr;
 pub mod embed;
@@ -36,6 +38,8 @@ pub mod program;
 pub mod read;
 pub mod registry;
 pub mod sfnt;
+#[cfg(feature = "shape")]
+pub mod shape;
 pub mod subset;
 pub mod symbol;
 #[cfg(all(feature = "system", not(target_family = "wasm")))]

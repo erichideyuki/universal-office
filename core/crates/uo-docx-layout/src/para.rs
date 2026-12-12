@@ -27,6 +27,7 @@ use crate::model::DocFormatting;
 use crate::model::{JsNumber, NumKey, PPr, ParaProps, Paragraph, RPr, Run};
 use crate::output::{TabAlign, TabStop};
 use crate::word::{self, ColorRef, FontSlot, LevelSrc, NumberMarker};
+use uo_fonts::catalog::script_fallbacks::{FallbackStyle, WordChain, panose_serif, word_chain};
 use uo_fonts::symbol::SymbolFont;
 use uo_jsnum::math as jm;
 use uo_render::{FaceId, ImageId, OptF64, TextFxId};
@@ -523,9 +524,7 @@ fn space_like(cp: u32) -> bool {
 
 /// `MATH_FONT` (para.ts:185).
 const MATH_FONT: &str = "Cambria Math";
-/// `FALLBACK_FAMILIES` (para.ts:186).
-const FALLBACK_FAMILIES: [&str; 7] =
-    ["Segoe UI Symbol", "Segoe UI Emoji", "Arial Unicode MS", "MS Gothic", "Cambria Math", "Segoe UI", "Arial"];
+// `FALLBACK_FAMILIES` (para.ts:186) is `uo_fonts::catalog::script_fallbacks::WRITE_TAIL`.
 /// After Word's (all proprietary, absent on a Linux server): open fonts with the symbols and dingbats, so a character
 /// none of the above has — above all the Unicode equivalent of a missing Wingdings/Symbol code (C6, extended) — is drawn
 /// when the machine has one of them (`fonts-noto-core`, `fonts-dejavu-core`, LibreOffice's OpenSymbol) instead of the
@@ -920,13 +919,28 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             return self.cx.face(Some("Calibri"), false, false);
         }
         let word_fb = (!self.cx.opts.ts_east_asian_default_lang, !self.cx.opts.ts_thai_fallback);
-        for fb in fallback_order(cp, self.font(face)?, word_fb) {
+        let scripts = if self.cx.opts.ts_script_fallbacks { None } else { Some(self.fallback_style(rpr, cp, face)?) };
+        for fb in fallback_order(cp, self.font(face)?, word_fb, scripts) {
             let f = self.cx.face(Some(fb), bold, italic)?;
             if self.glyph_id(f, cp)? != 0 {
                 return Ok(f);
             }
         }
         Ok(face)
+    }
+
+    /// Script fallbacks measured in Word (2026-12, record `uo-fonts.md`): what decides among the Word families of `cp`'s
+    /// script (`uo_fonts::catalog::script_fallbacks`) drawn with `face`. A CJK character under an eastAsia slot the run
+    /// names (by name or theme reference, even one resolving to nothing) takes MS Mincho, and Hangul/Bopomofo their serif
+    /// faces only under Times New Roman by name (measured: Georgia → Malgun Gothic); without the slot, and for every other
+    /// script, the class of the face drawing the run (its PANOSE).
+    fn fallback_style(&mut self, rpr: &RPr, cp: u32, face: FaceId) -> LResult<FallbackStyle> {
+        let rf = rpr.r_fonts.as_deref();
+        if cjk(cp) && rf.is_some_and(|r| r.east_asia.is_some() || r.east_asia_theme.as_deref().is_some_and(|t| !t.is_empty())) {
+            let name = word::font_of_slot(rf, FontSlot::EastAsia, &self.fmt.theme);
+            return Ok(FallbackStyle { serif: name.is_some_and(|n| n.eq_ignore_ascii_case("Times New Roman")), slot_named: true });
+        }
+        Ok(FallbackStyle { serif: panose_serif(self.font(face)?.metrics().panose.as_ref().map(|p| &p[..])), slot_named: false })
     }
 
     /// WordCraft study (fields, C1): `m` with Symbol's or Wingdings' vertical metrics when the run asks for one of them
@@ -1622,39 +1636,13 @@ fn space_width_known(cp: u32) -> bool {
     space_width(cp).is_some()
 }
 
-/// `classFallback(font)` (para.ts:190).
-fn class_fallback(font: &uo_fonts::Face) -> &'static str {
-    let pn = font.metrics().panose;
-    if let Some(pn) = pn {
-        if pn.first() == Some(&2) && pn.get(3) == Some(&9) {
-            return "Courier New";
-        }
-        if pn.first() == Some(&2) && pn.get(1).is_some_and(|&x| (11..=15).contains(&x)) {
-            return "Arial";
-        }
-    }
-    "Times New Roman"
-}
-
-/// `fallbackOrder(cp, font)` (para.ts:200).
-fn fallback_order(cp: u32, font: &uo_fonts::Face, word: (bool, bool)) -> Vec<&'static str> {
-    let mut out = Vec::with_capacity(15);
-    // WordCraft study (fields): Word's fallbacks — Thai to Leelawadee UI (C4), a CJK character of a Latin-font run to MS
-    // Mincho, Hangul to Malgun Gothic (A2 aside; measured)
-    if word.1 && (0x0e00..=0x0e7f).contains(&cp) {
-        out.push("Leelawadee UI");
-    }
-    if word.0 && cjk(cp) {
-        let hangul = (0xac00..=0xd7af).contains(&cp) || (0x1100..=0x11ff).contains(&cp) || (0x3130..=0x318f).contains(&cp);
-        out.push(if hangul { "Malgun Gothic" } else { "MS Mincho" });
-    }
-    if (0x2190..=0x21ff).contains(&cp) || (0x25a0..=0x25ff).contains(&cp) {
-        out.push(class_fallback(font));
-        out.push("Cambria Math");
-    } else if (0x2200..=0x22ff).contains(&cp) || (0x2980..=0x29ff).contains(&cp) {
-        out.push("Cambria Math");
-    }
-    out.extend(FALLBACK_FAMILIES);
+/// `fallbackOrder(cp, font)` (para.ts:200), kept in one place with the Slides PDF's copy as
+/// `uo_fonts::catalog::script_fallbacks::word_chain`: Word's measured families of the script first (`scripts`, the
+/// default; `ts_script_fallbacks` drops them), Word's Thai (C4) and CJK (A2 aside) fallbacks, the arrows and operators
+/// of the face's class (`classFallback`), the general tail, then [`OPEN_SYMBOL_FALLBACKS`].
+fn fallback_order(cp: u32, font: &uo_fonts::Face, word: (bool, bool), scripts: Option<FallbackStyle>) -> Vec<&'static str> {
+    let rules = WordChain { scripts, east_asian: word.0, thai: word.1, supplementary_cjk: false };
+    let mut out = word_chain(cp, font.metrics().panose.as_ref().map(|p| &p[..]), rules);
     out.extend(OPEN_SYMBOL_FALLBACKS);
     out
 }

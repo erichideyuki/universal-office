@@ -1186,6 +1186,16 @@ Thai). The rule (table and unit tests in `uo-dml-render/src/text/fallback.rs`):
   `slides-native.tsv` re-blessed likewise. A Thai character in a slot face without Thai (an Arabic run's Arial) is drawn by PowerPoint from a face
   it links under the slot face's name (not identified): the table gives Angsana New.
 
+Re-measured 2026-12-11 with fresh PowerPoint processes (record `uo-fonts.md` "Script fallbacks measured in Office
+(2026-12)"): the table now lives in `uo_fonts::catalog::script_fallbacks` (PowerPoint rows; `text::fallback::script_defaults`
+reads it) and changed where the new measurement disagrees — serif Han and Bopomofo `["MS Mincho", "Yu Gothic"]` and
+`["PMingLiU", "SimSun"]` (the MS Mincho/PMingLiU above came from a session that had loaded those cloud fonts), Arabic and
+Hebrew under a named `a:cs` face by THAT face's class (Times New Roman for Mangal, Cambria, Georgia; Arial for Aptos; the
+PDF passes it, `measure.rs` `slot_serif`, an unknown face counts as serif), Thai under a named `a:cs` face lacking it →
+Leelawadee UI, arrows a serif face lacks → Times New Roman then Cambria Math, Lao and Khmer complex (theme `Laoo`/`Khmr`
+faces by language). The Slides PDF's TS chain (`pdf::fallback_families`) is `script_fallbacks::word_chain`, the same code
+as the Write layout's.
+
 Implementation: `FontSource::fallback_ctx(cp, bold, italic, primary, ctx)` (default `powerpoint_chain`: the table's families through
 the host's own substitution; a family it lacks is skipped, so the answer is deterministic for a given font set; with the open fonts
 only nothing changes, no proprietary file is involved); `FontSource::fallback` stays the TS chain. The PDF wraps the host's source
@@ -1259,3 +1269,66 @@ shows them). Write PDF bytes: `uo-pdf` untouched.
 - Not measured in Word: Word substitutes fonts per character and does not write `.notdef` in its PDFs (the Wingdings
   test document, 2026-12-10, had none).
 - Tests: `writer_unit.rs` `each_missing_character_keeps_its_text`, `a_font_with_no_missing_character_keeps_the_identity_map`.
+
+## Shaped glyphs: encode_gid (2026-12-11)
+
+Stage 3 of the shaping plan's uo-pdf part (`uo-fonts-shape.md`: plan "uo-pdf", stage-2 skeptic #2, "Feasibility probes").
+Word's own PDF model, measured there: CIDs numbered by first use with a CIDToGIDMap stream, a ligature cluster = ONE CID with
+a multi-code-point ToUnicode entry, no `/ActualText`, no `/ReversedChars`.
+
+- **API** (`font.rs`): `EmbeddedFont::encode_gid(gid, cluster: &[u32]) -> Encoded` — `Encoded.gid` is the CID to write.
+  `PageWriter::encode_gid(font, gid, cluster)` and `PageWriter::shaped_glyphs(font, size, color, &[PlacedShapedGlyph],
+  opts)` (encode + place in one call, so a caller cannot write the glyph id instead of the CID — the hazard of
+  `uo-pptx/src/pdf/text.rs`, which writes `g.gid` after `encode`). `PlacedShapedGlyph { gid, cluster: &[u32], x_pt,
+  baseline_from_top_pt }` is the "placed glyph carrying cluster text"; `PlacedGlyph` stays `Copy` without a lifetime (its
+  `code_point` is informational: ToUnicode is recorded by the encode call). `MAX_CLUSTER_UNITS` (256) exported.
+- **Rule.** A CID per distinct (glyph, cluster text), allocated by first use from ONE allocator shared with the missing
+  characters of a15ad459 (`next_cid`, the `extra` table: one entry per CID past `num_glyphs`, its glyph and text; aliases
+  of one glyph chained, `aliases: gid → first CID`; multi-code-point texts in one arena per font). The CIDToGIDMap stream is
+  written whenever any CID past the glyphs exists, mapping each to its glyph (0 for a missing character); `/W` per CID
+  from its glyph's advance; the subset gets every glyph a CID points to. The cluster's text goes on the CID of its FIRST
+  glyph; the following glyphs of the cluster (empty text) get CIDs with no ToUnicode entry, as Word. `.notdef` (gid 0, past
+  `num_glyphs` or past 0xFFFF): a single code point takes `encode`'s missing-character CID (the same CID either way), any
+  other text a CID of its own drawing glyph 0. Texts: past U+10FFFF and surrogates → U+FFFD (never the range error of
+  `encode`); at most 256 UTF-16 units (whole code points); the Symbol/Wingdings tables apply only to single code points
+  F020–F0FF. When the CIDs past the glyphs run out (0xFFFF), without the glyph count, or past the 4 MiB text arena: CID =
+  glyph id, whose ToUnicode text is the first one recorded for that glyph — never a panic.
+- **Decision: CID = glyph id stays for unshaped text; a shaped glyph reuses it when the pair is exactly what that CID
+  already stands for** (one code point the cmap maps to this glyph, with no other text recorded first), otherwise it gets
+  an allocated CID. Evidence: the writer and painter parity captures are the frozen TS's bytes with CID = glyph id
+  (`writer_parity.rs`, `painter_parity.rs` replay unchanged); text extraction reads ToUnicode and does not depend on CID
+  numbering, so Word's first-use numbering for every glyph would only rewrite every existing PDF for no visible gain; with
+  the reuse, shaped text whose glyphs are the cmap's (Hebrew without marks, digits in RTL runs) writes the same bytes as
+  `encode` (`a_plain_shaped_glyph_reuses_its_cid_and_writes_the_bytes_of_encode`) and needs no map stream.
+- **One change to `encode`** (declared): a glyph id the cmap gives past `maxp.numGlyphs` (a broken font) is now `.notdef`
+  (a missing-character CID): its CID would otherwise collide with the CIDs past the glyphs. A valid font never gives one,
+  so every parity capture replays unchanged.
+- **Callers unchanged**: no caller produces shaped glyphs yet; Write/Slides/Sheet PDFs are byte-identical.
+- **Tests** (`writer_unit.rs`): `a_ligature_is_one_cid_with_every_code_point_of_its_cluster` (multi-code-point entries,
+  surrogate pairs, `/W`, the map), `a_plain_shaped_glyph_reuses_its_cid_and_writes_the_bytes_of_encode`,
+  `two_clusters_on_one_glyph_get_a_cid_each`, `the_following_glyphs_of_a_cluster_have_no_text`,
+  `shaped_glyphs_share_the_cid_allocator_with_missing_characters` (`.notdef` from the shaper, gids past the count and
+  past 0xFFFF), `once_the_cids_run_out_a_shaped_glyph_keeps_its_glyph_id_and_first_text` (a 0xFFF0-glyph font),
+  `cluster_texts_are_sanitized_and_capped_at_256_units`, `without_a_glyph_count_shaped_glyphs_keep_the_glyph_id`,
+  `shaped_glyphs_are_placed_as_the_cids_they_get`; M1 `writer_memory.rs` `m1_shaped_glyphs` (2,000 random
+  `encode`/`encode_gid` calls on Carlito, placed, built, both compression modes: live bytes back exactly); fuzz target
+  `pdf_encode_gid` (`core/fuzz/src/pdf.rs`: random sequences on five glyph counts, then `build`; CIDs ≤ 0xFFFF, the same
+  pair twice gives the same CID, the build fails only for `encode`'s range error, ToUnicode well formed — counts, unique
+  CIDs, 1–256 UTF-16 units, paired surrogates). Run 2026-12-11: 777,140 executions in 120 s (release, random and
+  mutated seeds), no failure — through a temporary uo-pdf test that included `core/fuzz/src/pdf.rs`, because the fuzz crate
+  did not compile that day (the parallel `fonts_shape` work in progress); `cargo fuzz run pdf_encode_gid` once it does.
+- **Extraction** (`a_shaped_pdf_extracts_as_the_logical_text`, `#[ignore]`: needs Python with pypdf; run with
+  `cargo test -p uo-pdf --test writer_unit -- --ignored a_shaped_pdf`): Liberation Serif, "office" with the `fi` ligature
+  glyph (cluster "fi"), "café" with the acute as a second glyph of the é cluster, "שלום" in visual order. pypdf 6.21.4
+  gives `office`, `café`, `שלום` (logical order: pypdf reorders RTL itself). **Finding:** for the CID with no
+  ToUnicode entry (the acute) pypdf emits `chr(CID)` (U+0A2C, a CID past the glyphs); an empty destination `<0a2c> <>`
+  gives clean text (probed by patching the file). Word writes no entry (the probes), so the rule follows Word; whether
+  Word's multi-glyph clusters show the same artefact, and how Acrobat and pdf.js read them, is measured before the
+  callers' stage decides between "no entry" and `<>`.
+- **Left for the callers' stage**: the display list has no cluster text (`uo-render` `GlyphCols` is `cp, x, gid`; skeptic
+  #3), so `render.rs` `paint_run` still drops gid glyphs from the text path (`by_char`, about :983) and
+  `glyphs_as_path`/`run_path_cmds` still draw them as outlines; with a cluster column (or in-process cluster text) the
+  gid glyphs go through `PageWriter::shaped_glyphs` in the `runs` mode. `uo-pptx/src/pdf/text.rs` writes `g.gid` after
+  `encode` (a missing character's own CID is recorded but not written): it should write the returned CID, and shaped
+  text there goes through `encode_gid`. `PlacedGlyph`/`PlacedShapedGlyph` carry no y offset (marks): a `dy` per glyph
+  (or a `Ts`/matrix per glyph) comes with the wire `dy` column.

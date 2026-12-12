@@ -4336,6 +4336,15 @@ New into the Office cloud-font cache (Word then split the run by script); now Wo
   for both symbol bullets; this build draws • and ▪ and copies them as such.
 - The copied text of the glyphs still missing (every one sharing glyph 0, ToUnicode keeping the first) was fixed in
   `uo-pdf` on 2026-12-11 (record `uo-pdf.md`, "Missing glyphs keep their text").
+- Plan A5 (2026-12-11): the catalog now has symbol-encoded substitutes (Wingdings → Shearwater, Wingdings 2/3 →
+  Shearwater 2/3, Webdings → Skein, Symbol → Countersign; OFL, in `@universal-office/font-files` and compiled into the
+  native library — record `uo-fonts.md`, "Symbol font substitutes"). With one of them the face IS a symbol font, so the
+  rule above does not apply: the codes are drawn through the substitute's symbol `cmap` with Word's advances and line
+  height (measured equal for every code), the PDF text is what Word's PDF has for the installed font. The Unicode stand-in
+  remains for a family without a substitute (another charset-02 font) or a build without the files. No code change here;
+  `tests/symbol_fonts.rs` `the_open_symbol_substitutes_*` (server policy over `shared/fonts/files`, and equal x to the
+  layout with the Microsoft fonts where the machine has them). The older tests of this file use a provider that maps
+  every unknown family to Liberation Sans, so they keep testing the stand-in.
 
 ### C4 — a missing Thai font; A2 aside — the East Asian document default language (the Segoe UI CJK line height)
 
@@ -4349,6 +4358,26 @@ New into the Office cloud-font cache (Word then split the run by script); now Wo
   back to MS Mincho (not MS Gothic). `para.rs` `face_for`/`fallback_order`. Switch `ts_east_asian_default_lang`.
 - Both need installed fonts (proprietary): `fonts_sys` (opt-in); the resolution rows are unit-tested
   (`font_names_resolve_as_word`).
+
+### Script fallbacks measured in Word (2026-12, switch `ts_script_fallbacks`)
+
+- Word's face for a character the run's face lacks, per script, measured over 40 samples × 6 run fonts × 3 slot set-ups
+  (record `uo-fonts.md` "Script fallbacks measured in Office (2026-12)", fixtures `core/tests/fixtures/fallback-oracle`):
+  the rule is `uo_fonts::catalog::script_fallbacks` (Word rows), put before the frozen TS chain by `fallback_order` —
+  which is now `uo_fonts::catalog::script_fallbacks::word_chain` (+ `OPEN_SYMBOL_FALLBACKS`), shared with the Slides PDF.
+- What decides (`Prep::fallback_style`): a CJK character under an eastAsia slot the run names (by name, or by a theme
+  reference even when it resolves to nothing) → MS Mincho, and Hangul/Bopomofo take Batang/PMingLiU only under Times New
+  Roman by name; without the slot (and for every other script) the PANOSE class of the face drawing the run: MS Gothic /
+  MS Mincho, Malgun Gothic / Batang, Microsoft JhengHei / PMingLiU, Arial / Times New Roman (Arabic, Hebrew). The rest by
+  script: Nirmala UI (Indic), Leelawadee UI (Thai, Lao, Khmer), Sylfaen (Georgian, Armenian), Segoe UI Historic, MV Boli,
+  Microsoft Himalaya, Myanmar Text, Ebrima, Gadugi, Mongolian Baiti, Microsoft Yi Baiti, Cambria Math (mathematical
+  alphanumerics), Segoe UI Emoji. The language of the run does not change it.
+- What changes against the TS chain (installed fonts only; with the open fonts every new family is absent and the old
+  answer stays, except Hebrew in a serif face without it, now Times New Roman's substitute Liberation Serif instead of
+  Liberation Sans): Arabic in Aptos (Segoe UI before, Arial now), Georgian/Armenian (Segoe UI → Sylfaen), the Indic and
+  other scripts (no face → their Windows font), a CJK character of a sans run without an eastAsia slot (MS Mincho → MS
+  Gothic), Hangul/Bopomofo of a serif run (→ Batang/PMingLiU), emoji (Segoe UI Symbol → Segoe UI Emoji), 𝐀 (Segoe UI
+  Symbol → Cambria Math). `ts_strict()` and the wasm TS mode (`LAYOUT_TS_WC_FIELDS`) keep the TS chain.
 
 ### B21 — STYLEREF per page, by style name
 

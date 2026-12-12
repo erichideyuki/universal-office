@@ -216,7 +216,15 @@ pub fn subset_cases() -> Vec<Case> {
     // the open fonts of the repository (Carlito, Caladea, Liberation): real glyf, loca, GPOS and name tables
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../shared/fonts/files");
     let mut files: Vec<std::path::PathBuf> = std::fs::read_dir(dir)
-        .map(|rd| rd.filter_map(|e| e.ok().map(|e| e.path())).filter(|p| p.extension().is_some_and(|x| x == "ttf")).collect())
+        .map(|rd| {
+            rd.filter_map(|e| e.ok().map(|e| e.path()))
+                .filter(|p| p.extension().is_some_and(|x| x == "ttf"))
+                // the fonts the capture was made with (the symbol-font substitutes of plan A5 came later)
+                .filter(|p| {
+                    p.file_name().is_some_and(|n| ["liberation", "carlito", "caladea"].iter().any(|f| n.to_string_lossy().starts_with(f)))
+                })
+                .collect()
+        })
         .unwrap_or_default();
     files.sort();
     for path in files {

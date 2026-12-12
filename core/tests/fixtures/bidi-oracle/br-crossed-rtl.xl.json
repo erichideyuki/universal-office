@@ -1,0 +1,197 @@
+{
+ "case": "br-crossed-rtl",
+ "app": "xl",
+ "hyp": "H3",
+ "base": "rtl",
+ "text": "x [א(ב]ג) y",
+ "runs": [
+  {
+   "start": 0,
+   "end": 11,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "lines": [
+  {
+   "range": [
+    0,
+    11
+   ],
+   "y": 71.5,
+   "visual": [
+    [
+     10,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "y",
+     "bidi": 0,
+     "x": 39.6,
+     "offsets": [
+      10
+     ]
+    },
+    {
+     "text": ") ",
+     "bidi": 1,
+     "x": 54.63,
+     "offsets": [
+      8,
+      9
+     ]
+    },
+    {
+     "text": "ג",
+     "bidi": 1,
+     "x": 59.3,
+     "offsets": [
+      7
+     ]
+    },
+    {
+     "text": "]",
+     "bidi": 1,
+     "x": 63.98,
+     "offsets": [
+      6
+     ]
+    },
+    {
+     "text": "ב",
+     "bidi": 1,
+     "x": 70.37,
+     "offsets": [
+      5
+     ]
+    },
+    {
+     "text": "(",
+     "bidi": 1,
+     "x": 75.02,
+     "offsets": [
+      4
+     ]
+    },
+    {
+     "text": "א",
+     "bidi": 1,
+     "x": 81.78,
+     "offsets": [
+      3
+     ]
+    },
+    {
+     "text": "[",
+     "bidi": 1,
+     "x": 86.42,
+     "offsets": [
+      2
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 1,
+     "x": 89.81,
+     "offsets": [
+      1
+     ]
+    },
+    {
+     "text": "x",
+     "bidi": 0,
+     "x": 89.78,
+     "offsets": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [],
+ "mirrors": [
+  {
+   "offset": 8,
+   "ch": ")",
+   "parity": 1,
+   "gid": 11,
+   "plain": 12,
+   "mirror": 11,
+   "mirrored": true
+  },
+  {
+   "offset": 6,
+   "ch": "]",
+   "parity": 1,
+   "gid": 62,
+   "plain": 64,
+   "mirror": 62,
+   "mirrored": true
+  },
+  {
+   "offset": 4,
+   "ch": "(",
+   "parity": 1,
+   "gid": 12,
+   "plain": 11,
+   "mirror": 12,
+   "mirrored": true
+  },
+  {
+   "offset": 2,
+   "ch": "[",
+   "parity": 1,
+   "gid": 64,
+   "plain": 62,
+   "mirror": 64,
+   "mirrored": true
+  }
+ ],
+ "ambiguous": []
+}

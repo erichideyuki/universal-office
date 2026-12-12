@@ -13,12 +13,16 @@
 //! - [`grapheme`]: extended grapheme clusters as `Intl.Segmenter('grapheme')` splits them (tables probed from the
 //!   segmenter by `js/gen-grapheme.mjs`).
 //! - [`utf16`]: code points over `&[u16]` with the JS view of lone surrogates.
+//! - [`bidi`] (feature `bidi`): the Unicode Bidirectional Algorithm with the measured Word/PowerPoint/Excel rules as
+//!   data, its tables generated from the Unicode 17.0 UCD files by `js/gen-bidi.mjs` (V8 has no Bidi_Class).
 //!
 //! Everything works on `&[u16]` because a JS string can hold lone surrogates and a Rust `&str` cannot
 //! (`_str` variants exist for valid text). Nothing here keeps state, caches, or panics. The record is
 //! `core/docs/modules/uo-text.md`.
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "bidi")]
+pub mod bidi;
 pub mod case;
 pub mod grapheme;
 #[rustfmt::skip]

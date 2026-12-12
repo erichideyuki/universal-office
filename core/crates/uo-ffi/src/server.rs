@@ -70,11 +70,14 @@ pub struct PdfJob {
     /// any language `HyphenationLanguages` allows, so all of them count)
     pub layout: LayoutOptions,
     pub compress: bool,
+    /// every character a font lacks on CID 0, as the frozen TS (uo-pdf `PdfOptions::frozen_notdef`): only the replays
+    /// against the TS captures; default false, each its own CID
+    pub frozen_notdef: bool,
 }
 
 impl Default for PdfJob {
     fn default() -> Self {
-        PdfJob { layout: LayoutOptions::default(), compress: true }
+        PdfJob { layout: LayoutOptions::default(), compress: true, frozen_notdef: false }
     }
 }
 
@@ -106,9 +109,11 @@ impl Converter {
         let source = match (o.system_fonts, o.font_dirs.is_empty()) {
             (true, true) => SystemFontIndex::shared(),
             (true, false) => Arc::new(SystemFontIndex::create(&o.font_dirs)),
-            (false, _) => {
-                Arc::new(SystemFontIndex::with_roots(o.font_dirs.iter().filter(|p| p.exists()).cloned().collect(), FaceCache::shared()))
-            }
+            // the fonts compiled into the library (the symbol-font substitutes) are there in every case
+            (false, _) => Arc::new(
+                SystemFontIndex::with_roots(o.font_dirs.iter().filter(|p| p.exists()).cloned().collect(), FaceCache::shared())
+                    .with_bundled_fonts(),
+            ),
         };
         Converter { source, trust: o.trust }
     }
@@ -182,7 +187,8 @@ impl Converter {
         drop(opened);
         let mut layout = laid.layout;
         let pages = take_pages(&mut layout);
-        let o = pdf_options(job.compress, self.trust, cancel);
+        let mut o = pdf_options(job.compress, self.trust, cancel);
+        o.frozen_notdef = job.frozen_notdef;
         Ok(uo_pdf::render_pdf_to(&pages, &layout.resources, Some(&laid.navigation), &o, sink)?)
     }
 }

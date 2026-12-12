@@ -15,6 +15,13 @@ export const BUNDLED: Readonly<Record<string, { family: string; file: string }>>
   'liberation mono': { family: 'Liberation Mono', file: 'liberationmono' },
   carlito: { family: 'Carlito', file: 'carlito' },
   caladea: { family: 'Caladea', file: 'caladea' },
+  // --- symbol fonts (plan A5): only `-regular.ttf`, symbol-encoded (cmap 3,0), from open-metric-fonts
+  // (tools/fonts/symbols/fetch.mjs; measured by tools/fonts/symbols/measure.py)
+  shearwater: { family: 'Shearwater', file: 'shearwater' },
+  'shearwater 2': { family: 'Shearwater 2', file: 'shearwater2' },
+  'shearwater 3': { family: 'Shearwater 3', file: 'shearwater3' },
+  skein: { family: 'Skein', file: 'skein' },
+  countersign: { family: 'Countersign', file: 'countersign' },
 };
 
 export function bundledFileName(file: string, v: FontVariant): string {
@@ -42,6 +49,13 @@ export const METRIC_SUBSTITUTES: Readonly<Record<string, string>> = {
   'courier new': 'Liberation Mono',
   courier: 'Liberation Mono',
   cousine: 'Liberation Mono',
+  // --- symbol fonts (plan A5): every code 0x20-0xFF at the original's advance and line height, drawn
+  // through the symbol cmap, so a document's codes stay what they are (the Microsoft names are trademarks)
+  wingdings: 'Shearwater',
+  'wingdings 2': 'Shearwater 2',
+  'wingdings 3': 'Shearwater 3',
+  webdings: 'Skein',
+  symbol: 'Countersign',
 };
 
 /**
@@ -88,3 +102,112 @@ export const PROBE_FAMILIES: readonly string[] = [
   'PT Sans', 'PT Serif', 'Raleway', 'Roboto', 'Roboto Mono', 'Source Sans Pro', 'Source Serif Pro', 'Ubuntu',
   'Ubuntu Mono',
 ];
+
+/**
+ * OPEN substitutes of the fonts Word, PowerPoint and Excel fall back to for a script their run's font lacks (the
+ * chains are the engine's: `uo_fonts::catalog::script_fallbacks`, measured in Office 365 in 2026-12, record
+ * `core/docs/modules/uo-fonts.md` "Script fallbacks measured in Office (2026-12)"): `[Microsoft family (lower case),
+ * ISO 15924 script in lower case ('' = any script), open family]`. Not metric-compatible (the lines move): they draw
+ * the script where the Microsoft font is absent. Only TrueType-outline (glyf) fonts qualify — the painters and the PDF
+ * embed TrueType only — so the Noto builds are Google Fonts' TTF ones, never the CFF Noto CJK OTFs. A family+script
+ * pair is looked up first, then the family with ''.
+ */
+export const SCRIPT_SUBSTITUTES: readonly (readonly [string, string, string])[] = [
+  // Japanese
+  ['ms mincho', '', 'Noto Serif JP'],
+  ['ms pmincho', '', 'Noto Serif JP'],
+  ['yu mincho', '', 'Noto Serif JP'],
+  ['ms gothic', '', 'Noto Sans JP'],
+  ['ms pgothic', '', 'Noto Sans JP'],
+  ['ms ui gothic', '', 'Noto Sans JP'],
+  ['yu gothic', '', 'Noto Sans JP'],
+  ['yu gothic ui', '', 'Noto Sans JP'],
+  ['meiryo', '', 'Noto Sans JP'],
+  ['meiryo ui', '', 'Noto Sans JP'],
+  // Simplified Chinese
+  ['simsun', '', 'Noto Serif SC'],
+  ['nsimsun', '', 'Noto Serif SC'],
+  ['microsoft yahei', '', 'Noto Sans SC'],
+  ['microsoft yahei ui', '', 'Noto Sans SC'],
+  ['dengxian', '', 'Noto Sans SC'],
+  ['simhei', '', 'Noto Sans SC'],
+  // Traditional Chinese
+  ['pmingliu', '', 'Noto Serif TC'],
+  ['mingliu', '', 'Noto Serif TC'],
+  ['mingliu_hkscs', '', 'Noto Serif TC'],
+  ['microsoft jhenghei', '', 'Noto Sans TC'],
+  ['microsoft jhenghei ui', '', 'Noto Sans TC'],
+  // Korean
+  ['batang', '', 'Noto Serif KR'],
+  ['batangche', '', 'Noto Serif KR'],
+  ['gungsuh', '', 'Noto Serif KR'],
+  ['malgun gothic', '', 'Noto Sans KR'],
+  ['gulim', '', 'Noto Sans KR'],
+  ['gulimche', '', 'Noto Sans KR'],
+  ['dotum', '', 'Noto Sans KR'],
+  ['dotumche', '', 'Noto Sans KR'],
+  // Arabic and Hebrew: Arial (sans) and Times New Roman (serif) carry them; their metric substitutes do not
+  ['arial', 'arab', 'Noto Sans Arabic'],
+  ['times new roman', 'arab', 'Noto Naskh Arabic'],
+  ['arial', 'hebr', 'Noto Sans Hebrew'],
+  ['times new roman', 'hebr', 'Noto Serif Hebrew'],
+  ['segoe ui historic', 'syrc', 'Noto Sans Syriac'],
+  ['mv boli', 'thaa', 'Noto Sans Thaana'],
+  // Indic: Nirmala UI (Word, Excel, PowerPoint without a language) and the theme faces of PowerPoint's languages
+  ['nirmala ui', 'deva', 'Noto Sans Devanagari'],
+  ['nirmala ui', 'beng', 'Noto Sans Bengali'],
+  ['nirmala ui', 'guru', 'Noto Sans Gurmukhi'],
+  ['nirmala ui', 'gujr', 'Noto Sans Gujarati'],
+  ['nirmala ui', 'orya', 'Noto Sans Oriya'],
+  ['nirmala ui', 'taml', 'Noto Sans Tamil'],
+  ['nirmala ui', 'telu', 'Noto Sans Telugu'],
+  ['nirmala ui', 'knda', 'Noto Sans Kannada'],
+  ['nirmala ui', 'mlym', 'Noto Sans Malayalam'],
+  ['nirmala ui', 'sinh', 'Noto Sans Sinhala'],
+  ['mangal', '', 'Noto Sans Devanagari'],
+  ['vrinda', '', 'Noto Sans Bengali'],
+  ['raavi', '', 'Noto Sans Gurmukhi'],
+  ['shruti', '', 'Noto Sans Gujarati'],
+  ['kalinga', '', 'Noto Sans Oriya'],
+  ['latha', '', 'Noto Sans Tamil'],
+  ['gautami', '', 'Noto Sans Telugu'],
+  ['tunga', '', 'Noto Sans Kannada'],
+  ['kartika', '', 'Noto Sans Malayalam'],
+  ['iskoola pota', '', 'Noto Sans Sinhala'],
+  // Southeast Asian
+  ['leelawadee ui', 'thai', 'Noto Sans Thai'],
+  ['leelawadee ui', 'laoo', 'Noto Sans Lao'],
+  ['leelawadee ui', 'khmr', 'Noto Sans Khmer'],
+  ['leelawadee', 'thai', 'Noto Sans Thai'],
+  ['tahoma', 'thai', 'Noto Sans Thai'],
+  ['angsana new', '', 'Noto Serif Thai'],
+  ['cordia new', '', 'Noto Sans Thai'],
+  ['browallia new', '', 'Noto Sans Thai'],
+  ['dokchampa', '', 'Noto Sans Lao'],
+  ['lao ui', '', 'Noto Sans Lao'],
+  ['daunpenh', '', 'Noto Sans Khmer'],
+  ['khmer ui', '', 'Noto Sans Khmer'],
+  ['myanmar text', '', 'Noto Sans Myanmar'],
+  ['microsoft himalaya', '', 'Noto Serif Tibetan'],
+  // the rest of the scripts
+  ['sylfaen', 'geor', 'Noto Serif Georgian'],
+  ['sylfaen', 'armn', 'Noto Serif Armenian'],
+  ['ebrima', 'ethi', 'Noto Sans Ethiopic'],
+  ['ebrima', 'nkoo', 'Noto Sans NKo'],
+  ['ebrima', 'tfng', 'Noto Sans Tifinagh'],
+  ['gadugi', 'cher', 'Noto Sans Cherokee'],
+  ['gadugi', 'cans', 'Noto Sans Canadian Aboriginal'],
+  ['mongolian baiti', '', 'Noto Sans Mongolian'],
+  ['microsoft yi baiti', '', 'Noto Sans Yi'],
+  // symbols, mathematics, emoji
+  ['segoe ui symbol', '', 'Noto Sans Symbols 2'],
+  ['cambria math', '', 'Noto Sans Math'],
+  ['segoe ui emoji', '', 'Noto Emoji'],
+];
+
+/** The open substitute of a fallback font for a script (`SCRIPT_SUBSTITUTES`; `family` and `script` in any case). */
+export function scriptSubstitute(family: string, script: string): string | undefined {
+  const f = family.toLowerCase(), s = script.toLowerCase();
+  return SCRIPT_SUBSTITUTES.find(([k, sc]) => k === f && sc === s)?.[2]
+    ?? SCRIPT_SUBSTITUTES.find(([k, sc]) => k === f && sc === '')?.[2];
+}

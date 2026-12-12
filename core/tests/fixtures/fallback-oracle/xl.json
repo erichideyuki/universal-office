@@ -1,0 +1,3220 @@
+{
+ "app": "xl",
+ "measured": "2026-12-11",
+ "office": {
+  "build": 20625,
+  "version": "16.0",
+  "ui": 1046
+ },
+ "fonts": [
+  "Calibri",
+  "Times New Roman",
+  "Arial",
+  "Aptos",
+  "Cambria",
+  "Georgia"
+ ],
+ "configs": [
+  {
+   "config": "cell",
+   "font": "Calibri",
+   "samples": [
+    {
+     "n": 0,
+     "script": "latn",
+     "lang": null,
+     "text": "Abc",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "Abc",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "script": "cyrl",
+     "lang": null,
+     "text": "Жизнь",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "Жизнь",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "script": "grek",
+     "lang": null,
+     "text": "Ωμέγα",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "Ωμέγα",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "script": "arab",
+     "lang": null,
+     "text": "عربي",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "عربي",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "script": "hebr",
+     "lang": null,
+     "text": "עברית",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "עברית",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "script": "syrc",
+     "lang": null,
+     "text": "ܣܘܪܝܝܐ",
+     "faces": [
+      {
+       "family": "Segoe UI Historic",
+       "chars": "ܣܘܪܝܝܐ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "script": "thaa",
+     "lang": null,
+     "text": "ދިވެހި",
+     "faces": [
+      {
+       "family": "MV Boli",
+       "chars": "ދިވެހި",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "script": "deva",
+     "lang": null,
+     "text": "हिन्दी",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "हिन्दी",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "script": "beng",
+     "lang": null,
+     "text": "বাংলা",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "বাংলা",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "script": "guru",
+     "lang": null,
+     "text": "ਪੰਜਾਬੀ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ਪੰਜਾਬੀ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "script": "gujr",
+     "lang": null,
+     "text": "ગુજરાતી",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ગુજરાતી",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "script": "orya",
+     "lang": null,
+     "text": "ଓଡ଼ିଆ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ଓଡ଼ିଆ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "script": "taml",
+     "lang": null,
+     "text": "தமிழ்",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "தமிழ்",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "script": "telu",
+     "lang": null,
+     "text": "తెలుగు",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "తెలుగు",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "script": "knda",
+     "lang": null,
+     "text": "ಕನ್ನಡ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ಕನ್ನಡ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "script": "mlym",
+     "lang": null,
+     "text": "മലയാളം",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "മലയാളം",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "script": "sinh",
+     "lang": null,
+     "text": "සිංහල",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "සිංහල",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "script": "thai",
+     "lang": null,
+     "text": "ภาษาไทย",
+     "faces": [
+      {
+       "family": "Tahoma",
+       "chars": "ภาษาไทย",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "script": "laoo",
+     "lang": null,
+     "text": "ພາສາລາວ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ພາສາລາວ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "script": "tibt",
+     "lang": null,
+     "text": "བོད་ཡིག",
+     "faces": [
+      {
+       "family": "Microsoft Himalaya",
+       "chars": "བོད་ཡིག",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "script": "mymr",
+     "lang": null,
+     "text": "မြန်မာ",
+     "faces": [
+      {
+       "family": "Myanmar Text",
+       "chars": "မြန်မာ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "script": "khmr",
+     "lang": null,
+     "text": "ភាសាខ្មែរ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ភាសាខ្មែរ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "script": "geor",
+     "lang": null,
+     "text": "ქართული",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "ქართული",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "script": "armn",
+     "lang": null,
+     "text": "Հայերեն",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "Հայերեն",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "script": "ethi",
+     "lang": null,
+     "text": "አማርኛ",
+     "faces": [
+      {
+       "family": "Ebrima",
+       "chars": "አማርኛ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "script": "cher",
+     "lang": null,
+     "text": "ᏣᎳᎩ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᏣᎳᎩ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "script": "cans",
+     "lang": null,
+     "text": "ᐃᓄᒃᑎᑐᑦ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᐃᓄᒃᑎᑐᑦ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "script": "mong",
+     "lang": null,
+     "text": "ᠮᠣᠩᠭᠣᠯ",
+     "faces": [
+      {
+       "family": "Mongolian Baiti",
+       "chars": "ᠮᠣᠩᠭᠣᠯ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "script": "yiii",
+     "lang": null,
+     "text": "ꆈꌠꉙ",
+     "faces": [
+      {
+       "family": "Microsoft Yi Baiti",
+       "chars": "ꆈꌠꉙ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "script": "hani",
+     "lang": null,
+     "text": "漢字中文",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "漢字中文",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "script": "kana",
+     "lang": null,
+     "text": "ひらがなカタカナ",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "ひらがなカタカナ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "script": "hang",
+     "lang": null,
+     "text": "한국어",
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "chars": "한국어",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "script": "bopo",
+     "lang": null,
+     "text": "ㄅㄆㄇ",
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "chars": "ㄅㄆㄇ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 79,
+     "script": "cjkp",
+     "lang": null,
+     "text": "，。「」",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "，。「」",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "script": "fwid",
+     "lang": null,
+     "text": "ＡＢＣ",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "ＡＢＣ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "script": "emoj",
+     "lang": null,
+     "text": "😀🎉",
+     "faces": [
+      {
+       "family": "Segoe UI Emoji",
+       "chars": "😀🎉",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 85,
+     "script": "symb",
+     "lang": null,
+     "text": "★☎✓♠",
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "chars": "★☎✓♠",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "script": "arrw",
+     "lang": null,
+     "text": "←→⇒",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "←→",
+       "notdef": false
+      },
+      {
+       "family": "Cambria Math",
+       "chars": "⇒",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "script": "math",
+     "lang": null,
+     "text": "∑∫≤√",
+     "faces": [
+      {
+       "family": "Calibri",
+       "chars": "∑∫≤√",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "script": "mabc",
+     "lang": null,
+     "text": "𝐀𝑥𝔸",
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "chars": "𝐀𝑥𝔸",
+       "notdef": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "config": "cell",
+   "font": "Times New Roman",
+   "samples": [
+    {
+     "n": 0,
+     "script": "latn",
+     "lang": null,
+     "text": "Abc",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "Abc",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "script": "cyrl",
+     "lang": null,
+     "text": "Жизнь",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "Жизнь",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "script": "grek",
+     "lang": null,
+     "text": "Ωμέγα",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "Ωμέγα",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "script": "arab",
+     "lang": null,
+     "text": "عربي",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "عربي",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "script": "hebr",
+     "lang": null,
+     "text": "עברית",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "עברית",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "script": "syrc",
+     "lang": null,
+     "text": "ܣܘܪܝܝܐ",
+     "faces": [
+      {
+       "family": "Segoe UI Historic",
+       "chars": "ܣܘܪܝܝܐ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "script": "thaa",
+     "lang": null,
+     "text": "ދިވެހި",
+     "faces": [
+      {
+       "family": "MV Boli",
+       "chars": "ދިވެހި",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "script": "deva",
+     "lang": null,
+     "text": "हिन्दी",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "हिन्दी",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "script": "beng",
+     "lang": null,
+     "text": "বাংলা",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "বাংলা",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "script": "guru",
+     "lang": null,
+     "text": "ਪੰਜਾਬੀ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ਪੰਜਾਬੀ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "script": "gujr",
+     "lang": null,
+     "text": "ગુજરાતી",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ગુજરાતી",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "script": "orya",
+     "lang": null,
+     "text": "ଓଡ଼ିଆ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ଓଡ଼ିଆ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "script": "taml",
+     "lang": null,
+     "text": "தமிழ்",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "தமிழ்",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "script": "telu",
+     "lang": null,
+     "text": "తెలుగు",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "తెలుగు",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "script": "knda",
+     "lang": null,
+     "text": "ಕನ್ನಡ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ಕನ್ನಡ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "script": "mlym",
+     "lang": null,
+     "text": "മലയാളം",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "മലയാളം",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "script": "sinh",
+     "lang": null,
+     "text": "සිංහල",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "සිංහල",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "script": "thai",
+     "lang": null,
+     "text": "ภาษาไทย",
+     "faces": [
+      {
+       "family": "Tahoma",
+       "chars": "ภาษาไทย",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "script": "laoo",
+     "lang": null,
+     "text": "ພາສາລາວ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ພາສາລາວ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "script": "tibt",
+     "lang": null,
+     "text": "བོད་ཡིག",
+     "faces": [
+      {
+       "family": "Microsoft Himalaya",
+       "chars": "བོད་ཡིག",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "script": "mymr",
+     "lang": null,
+     "text": "မြန်မာ",
+     "faces": [
+      {
+       "family": "Myanmar Text",
+       "chars": "မြန်မာ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "script": "khmr",
+     "lang": null,
+     "text": "ភាសាខ្មែរ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ភាសាខ្មែរ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "script": "geor",
+     "lang": null,
+     "text": "ქართული",
+     "faces": [
+      {
+       "family": "Sylfaen",
+       "chars": "ქართული",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "script": "armn",
+     "lang": null,
+     "text": "Հայերեն",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "Հայերեն",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "script": "ethi",
+     "lang": null,
+     "text": "አማርኛ",
+     "faces": [
+      {
+       "family": "Ebrima",
+       "chars": "አማርኛ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "script": "cher",
+     "lang": null,
+     "text": "ᏣᎳᎩ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᏣᎳᎩ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "script": "cans",
+     "lang": null,
+     "text": "ᐃᓄᒃᑎᑐᑦ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᐃᓄᒃᑎᑐᑦ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "script": "mong",
+     "lang": null,
+     "text": "ᠮᠣᠩᠭᠣᠯ",
+     "faces": [
+      {
+       "family": "Mongolian Baiti",
+       "chars": "ᠮᠣᠩᠭᠣᠯ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "script": "yiii",
+     "lang": null,
+     "text": "ꆈꌠꉙ",
+     "faces": [
+      {
+       "family": "Microsoft Yi Baiti",
+       "chars": "ꆈꌠꉙ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "script": "hani",
+     "lang": null,
+     "text": "漢字中文",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "漢字中文",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "script": "kana",
+     "lang": null,
+     "text": "ひらがなカタカナ",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "ひらがなカタカナ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "script": "hang",
+     "lang": null,
+     "text": "한국어",
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "chars": "한국어",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "script": "bopo",
+     "lang": null,
+     "text": "ㄅㄆㄇ",
+     "faces": [
+      {
+       "family": "SimSun",
+       "chars": "ㄅㄆㄇ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 79,
+     "script": "cjkp",
+     "lang": null,
+     "text": "，。「」",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "，。「」",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "script": "fwid",
+     "lang": null,
+     "text": "ＡＢＣ",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "ＡＢＣ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "script": "emoj",
+     "lang": null,
+     "text": "😀🎉",
+     "faces": [
+      {
+       "family": "Segoe UI Emoji",
+       "chars": "😀🎉",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 85,
+     "script": "symb",
+     "lang": null,
+     "text": "★☎✓♠",
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "chars": "★☎✓",
+       "notdef": false
+      },
+      {
+       "family": "Times New Roman",
+       "chars": "♠",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "script": "arrw",
+     "lang": null,
+     "text": "←→⇒",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "←→",
+       "notdef": false
+      },
+      {
+       "family": "Cambria Math",
+       "chars": "⇒",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "script": "math",
+     "lang": null,
+     "text": "∑∫≤√",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "∑∫≤√",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "script": "mabc",
+     "lang": null,
+     "text": "𝐀𝑥𝔸",
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "chars": "𝐀𝑥𝔸",
+       "notdef": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "config": "cell",
+   "font": "Arial",
+   "samples": [
+    {
+     "n": 0,
+     "script": "latn",
+     "lang": null,
+     "text": "Abc",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "Abc",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "script": "cyrl",
+     "lang": null,
+     "text": "Жизнь",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "Жизнь",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "script": "grek",
+     "lang": null,
+     "text": "Ωμέγα",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "Ωμέγα",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "script": "arab",
+     "lang": null,
+     "text": "عربي",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "عربي",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "script": "hebr",
+     "lang": null,
+     "text": "עברית",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "עברית",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "script": "syrc",
+     "lang": null,
+     "text": "ܣܘܪܝܝܐ",
+     "faces": [
+      {
+       "family": "Segoe UI Historic",
+       "chars": "ܣܘܪܝܝܐ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "script": "thaa",
+     "lang": null,
+     "text": "ދިވެހި",
+     "faces": [
+      {
+       "family": "MV Boli",
+       "chars": "ދިވެހި",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "script": "deva",
+     "lang": null,
+     "text": "हिन्दी",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "हिन्दी",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "script": "beng",
+     "lang": null,
+     "text": "বাংলা",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "বাংলা",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "script": "guru",
+     "lang": null,
+     "text": "ਪੰਜਾਬੀ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ਪੰਜਾਬੀ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "script": "gujr",
+     "lang": null,
+     "text": "ગુજરાતી",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ગુજરાતી",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "script": "orya",
+     "lang": null,
+     "text": "ଓଡ଼ିଆ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ଓଡ଼ିଆ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "script": "taml",
+     "lang": null,
+     "text": "தமிழ்",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "தமிழ்",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "script": "telu",
+     "lang": null,
+     "text": "తెలుగు",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "తెలుగు",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "script": "knda",
+     "lang": null,
+     "text": "ಕನ್ನಡ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ಕನ್ನಡ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "script": "mlym",
+     "lang": null,
+     "text": "മലയാളം",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "മലയാളം",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "script": "sinh",
+     "lang": null,
+     "text": "සිංහල",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "සිංහල",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "script": "thai",
+     "lang": null,
+     "text": "ภาษาไทย",
+     "faces": [
+      {
+       "family": "Tahoma",
+       "chars": "ภาษาไทย",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "script": "laoo",
+     "lang": null,
+     "text": "ພາສາລາວ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ພາສາລາວ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "script": "tibt",
+     "lang": null,
+     "text": "བོད་ཡིག",
+     "faces": [
+      {
+       "family": "Microsoft Himalaya",
+       "chars": "བོད་ཡིག",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "script": "mymr",
+     "lang": null,
+     "text": "မြန်မာ",
+     "faces": [
+      {
+       "family": "Myanmar Text",
+       "chars": "မြန်မာ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "script": "khmr",
+     "lang": null,
+     "text": "ភាសាខ្មែរ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ភាសាខ្មែរ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "script": "geor",
+     "lang": null,
+     "text": "ქართული",
+     "faces": [
+      {
+       "family": "Sylfaen",
+       "chars": "ქართული",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "script": "armn",
+     "lang": null,
+     "text": "Հայերեն",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "Հայերեն",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "script": "ethi",
+     "lang": null,
+     "text": "አማርኛ",
+     "faces": [
+      {
+       "family": "Ebrima",
+       "chars": "አማርኛ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "script": "cher",
+     "lang": null,
+     "text": "ᏣᎳᎩ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᏣᎳᎩ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "script": "cans",
+     "lang": null,
+     "text": "ᐃᓄᒃᑎᑐᑦ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᐃᓄᒃᑎᑐᑦ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "script": "mong",
+     "lang": null,
+     "text": "ᠮᠣᠩᠭᠣᠯ",
+     "faces": [
+      {
+       "family": "Mongolian Baiti",
+       "chars": "ᠮᠣᠩᠭᠣᠯ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "script": "yiii",
+     "lang": null,
+     "text": "ꆈꌠꉙ",
+     "faces": [
+      {
+       "family": "Microsoft Yi Baiti",
+       "chars": "ꆈꌠꉙ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "script": "hani",
+     "lang": null,
+     "text": "漢字中文",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "漢字中文",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "script": "kana",
+     "lang": null,
+     "text": "ひらがなカタカナ",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "ひらがなカタカナ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "script": "hang",
+     "lang": null,
+     "text": "한국어",
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "chars": "한국어",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "script": "bopo",
+     "lang": null,
+     "text": "ㄅㄆㄇ",
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "chars": "ㄅㄆㄇ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 79,
+     "script": "cjkp",
+     "lang": null,
+     "text": "，。「」",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "，。「」",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "script": "fwid",
+     "lang": null,
+     "text": "ＡＢＣ",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "ＡＢＣ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "script": "emoj",
+     "lang": null,
+     "text": "😀🎉",
+     "faces": [
+      {
+       "family": "Segoe UI Emoji",
+       "chars": "😀🎉",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 85,
+     "script": "symb",
+     "lang": null,
+     "text": "★☎✓♠",
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "chars": "★☎✓",
+       "notdef": false
+      },
+      {
+       "family": "Arial",
+       "chars": "♠",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "script": "arrw",
+     "lang": null,
+     "text": "←→⇒",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "←→",
+       "notdef": false
+      },
+      {
+       "family": "Cambria Math",
+       "chars": "⇒",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "script": "math",
+     "lang": null,
+     "text": "∑∫≤√",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "∑∫≤√",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "script": "mabc",
+     "lang": null,
+     "text": "𝐀𝑥𝔸",
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "chars": "𝐀𝑥𝔸",
+       "notdef": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "config": "cell",
+   "font": "Aptos",
+   "samples": [
+    {
+     "n": 0,
+     "script": "latn",
+     "lang": null,
+     "text": "Abc",
+     "faces": [
+      {
+       "family": "Aptos",
+       "chars": "Abc",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "script": "cyrl",
+     "lang": null,
+     "text": "Жизнь",
+     "faces": [
+      {
+       "family": "Aptos",
+       "chars": "Жизнь",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "script": "grek",
+     "lang": null,
+     "text": "Ωμέγα",
+     "faces": [
+      {
+       "family": "Aptos",
+       "chars": "Ωμέγα",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "script": "arab",
+     "lang": null,
+     "text": "عربي",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "عربي",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "script": "hebr",
+     "lang": null,
+     "text": "עברית",
+     "faces": [
+      {
+       "family": "Arial",
+       "chars": "עברית",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "script": "syrc",
+     "lang": null,
+     "text": "ܣܘܪܝܝܐ",
+     "faces": [
+      {
+       "family": "Segoe UI Historic",
+       "chars": "ܣܘܪܝܝܐ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "script": "thaa",
+     "lang": null,
+     "text": "ދިވެހި",
+     "faces": [
+      {
+       "family": "MV Boli",
+       "chars": "ދިވެހި",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "script": "deva",
+     "lang": null,
+     "text": "हिन्दी",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "हिन्दी",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "script": "beng",
+     "lang": null,
+     "text": "বাংলা",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "বাংলা",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "script": "guru",
+     "lang": null,
+     "text": "ਪੰਜਾਬੀ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ਪੰਜਾਬੀ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "script": "gujr",
+     "lang": null,
+     "text": "ગુજરાતી",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ગુજરાતી",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "script": "orya",
+     "lang": null,
+     "text": "ଓଡ଼ିଆ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ଓଡ଼ିଆ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "script": "taml",
+     "lang": null,
+     "text": "தமிழ்",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "தமிழ்",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "script": "telu",
+     "lang": null,
+     "text": "తెలుగు",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "తెలుగు",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "script": "knda",
+     "lang": null,
+     "text": "ಕನ್ನಡ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ಕನ್ನಡ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "script": "mlym",
+     "lang": null,
+     "text": "മലയാളം",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "മലയാളം",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "script": "sinh",
+     "lang": null,
+     "text": "සිංහල",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "සිංහල",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "script": "thai",
+     "lang": null,
+     "text": "ภาษาไทย",
+     "faces": [
+      {
+       "family": "Tahoma",
+       "chars": "ภาษาไทย",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "script": "laoo",
+     "lang": null,
+     "text": "ພາສາລາວ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ພາສາລາວ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "script": "tibt",
+     "lang": null,
+     "text": "བོད་ཡིག",
+     "faces": [
+      {
+       "family": "Microsoft Himalaya",
+       "chars": "བོད་ཡིག",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "script": "mymr",
+     "lang": null,
+     "text": "မြန်မာ",
+     "faces": [
+      {
+       "family": "Myanmar Text",
+       "chars": "မြန်မာ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "script": "khmr",
+     "lang": null,
+     "text": "ភាសាខ្មែរ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ភាសាខ្មែរ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "script": "geor",
+     "lang": null,
+     "text": "ქართული",
+     "faces": [
+      {
+       "family": "Sylfaen",
+       "chars": "ქართული",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "script": "armn",
+     "lang": null,
+     "text": "Հայերեն",
+     "faces": [
+      {
+       "family": "Sylfaen",
+       "chars": "Հայերեն",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "script": "ethi",
+     "lang": null,
+     "text": "አማርኛ",
+     "faces": [
+      {
+       "family": "Ebrima",
+       "chars": "አማርኛ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "script": "cher",
+     "lang": null,
+     "text": "ᏣᎳᎩ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᏣᎳᎩ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "script": "cans",
+     "lang": null,
+     "text": "ᐃᓄᒃᑎᑐᑦ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᐃᓄᒃᑎᑐᑦ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "script": "mong",
+     "lang": null,
+     "text": "ᠮᠣᠩᠭᠣᠯ",
+     "faces": [
+      {
+       "family": "Mongolian Baiti",
+       "chars": "ᠮᠣᠩᠭᠣᠯ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "script": "yiii",
+     "lang": null,
+     "text": "ꆈꌠꉙ",
+     "faces": [
+      {
+       "family": "Microsoft Yi Baiti",
+       "chars": "ꆈꌠꉙ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "script": "hani",
+     "lang": null,
+     "text": "漢字中文",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "漢字中文",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "script": "kana",
+     "lang": null,
+     "text": "ひらがなカタカナ",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "ひらがなカタカナ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "script": "hang",
+     "lang": null,
+     "text": "한국어",
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "chars": "한국어",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "script": "bopo",
+     "lang": null,
+     "text": "ㄅㄆㄇ",
+     "faces": [
+      {
+       "family": "Microsoft JhengHei",
+       "chars": "ㄅㄆㄇ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 79,
+     "script": "cjkp",
+     "lang": null,
+     "text": "，。「」",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "，。「」",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "script": "fwid",
+     "lang": null,
+     "text": "ＡＢＣ",
+     "faces": [
+      {
+       "family": "MS Gothic",
+       "chars": "ＡＢＣ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "script": "emoj",
+     "lang": null,
+     "text": "😀🎉",
+     "faces": [
+      {
+       "family": "Segoe UI Emoji",
+       "chars": "😀🎉",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 85,
+     "script": "symb",
+     "lang": null,
+     "text": "★☎✓♠",
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "chars": "★☎♠",
+       "notdef": false
+      },
+      {
+       "family": "Aptos",
+       "chars": "✓",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "script": "arrw",
+     "lang": null,
+     "text": "←→⇒",
+     "faces": [
+      {
+       "family": "Aptos",
+       "chars": "←→",
+       "notdef": false
+      },
+      {
+       "family": "Cambria Math",
+       "chars": "⇒",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "script": "math",
+     "lang": null,
+     "text": "∑∫≤√",
+     "faces": [
+      {
+       "family": "Aptos",
+       "chars": "∑∫≤√",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "script": "mabc",
+     "lang": null,
+     "text": "𝐀𝑥𝔸",
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "chars": "𝐀𝑥𝔸",
+       "notdef": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "config": "cell",
+   "font": "Cambria",
+   "samples": [
+    {
+     "n": 0,
+     "script": "latn",
+     "lang": null,
+     "text": "Abc",
+     "faces": [
+      {
+       "family": "Cambria",
+       "chars": "Abc",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "script": "cyrl",
+     "lang": null,
+     "text": "Жизнь",
+     "faces": [
+      {
+       "family": "Cambria",
+       "chars": "Жизнь",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "script": "grek",
+     "lang": null,
+     "text": "Ωμέγα",
+     "faces": [
+      {
+       "family": "Cambria",
+       "chars": "Ωμέγα",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "script": "arab",
+     "lang": null,
+     "text": "عربي",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "عربي",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "script": "hebr",
+     "lang": null,
+     "text": "עברית",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "עברית",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "script": "syrc",
+     "lang": null,
+     "text": "ܣܘܪܝܝܐ",
+     "faces": [
+      {
+       "family": "Segoe UI Historic",
+       "chars": "ܣܘܪܝܝܐ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "script": "thaa",
+     "lang": null,
+     "text": "ދިވެހި",
+     "faces": [
+      {
+       "family": "MV Boli",
+       "chars": "ދިވެހި",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "script": "deva",
+     "lang": null,
+     "text": "हिन्दी",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "हिन्दी",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "script": "beng",
+     "lang": null,
+     "text": "বাংলা",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "বাংলা",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "script": "guru",
+     "lang": null,
+     "text": "ਪੰਜਾਬੀ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ਪੰਜਾਬੀ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "script": "gujr",
+     "lang": null,
+     "text": "ગુજરાતી",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ગુજરાતી",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "script": "orya",
+     "lang": null,
+     "text": "ଓଡ଼ିଆ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ଓଡ଼ିଆ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "script": "taml",
+     "lang": null,
+     "text": "தமிழ்",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "தமிழ்",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "script": "telu",
+     "lang": null,
+     "text": "తెలుగు",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "తెలుగు",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "script": "knda",
+     "lang": null,
+     "text": "ಕನ್ನಡ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ಕನ್ನಡ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "script": "mlym",
+     "lang": null,
+     "text": "മലയാളം",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "മലയാളം",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "script": "sinh",
+     "lang": null,
+     "text": "සිංහල",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "සිංහල",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "script": "thai",
+     "lang": null,
+     "text": "ภาษาไทย",
+     "faces": [
+      {
+       "family": "Tahoma",
+       "chars": "ภาษาไทย",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "script": "laoo",
+     "lang": null,
+     "text": "ພາສາລາວ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ພາສາລາວ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "script": "tibt",
+     "lang": null,
+     "text": "བོད་ཡིག",
+     "faces": [
+      {
+       "family": "Microsoft Himalaya",
+       "chars": "བོད་ཡིག",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "script": "mymr",
+     "lang": null,
+     "text": "မြန်မာ",
+     "faces": [
+      {
+       "family": "Myanmar Text",
+       "chars": "မြန်မာ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "script": "khmr",
+     "lang": null,
+     "text": "ភាសាខ្មែរ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ភាសាខ្មែរ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "script": "geor",
+     "lang": null,
+     "text": "ქართული",
+     "faces": [
+      {
+       "family": "Sylfaen",
+       "chars": "ქართული",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "script": "armn",
+     "lang": null,
+     "text": "Հայերեն",
+     "faces": [
+      {
+       "family": "Cambria",
+       "chars": "Հայերեն",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "script": "ethi",
+     "lang": null,
+     "text": "አማርኛ",
+     "faces": [
+      {
+       "family": "Ebrima",
+       "chars": "አማርኛ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "script": "cher",
+     "lang": null,
+     "text": "ᏣᎳᎩ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᏣᎳᎩ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "script": "cans",
+     "lang": null,
+     "text": "ᐃᓄᒃᑎᑐᑦ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᐃᓄᒃᑎᑐᑦ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "script": "mong",
+     "lang": null,
+     "text": "ᠮᠣᠩᠭᠣᠯ",
+     "faces": [
+      {
+       "family": "Mongolian Baiti",
+       "chars": "ᠮᠣᠩᠭᠣᠯ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "script": "yiii",
+     "lang": null,
+     "text": "ꆈꌠꉙ",
+     "faces": [
+      {
+       "family": "Microsoft Yi Baiti",
+       "chars": "ꆈꌠꉙ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "script": "hani",
+     "lang": null,
+     "text": "漢字中文",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "漢字中文",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "script": "kana",
+     "lang": null,
+     "text": "ひらがなカタカナ",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "ひらがなカタカナ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "script": "hang",
+     "lang": null,
+     "text": "한국어",
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "chars": "한국어",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "script": "bopo",
+     "lang": null,
+     "text": "ㄅㄆㄇ",
+     "faces": [
+      {
+       "family": "SimSun",
+       "chars": "ㄅㄆㄇ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 79,
+     "script": "cjkp",
+     "lang": null,
+     "text": "，。「」",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "，。「」",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "script": "fwid",
+     "lang": null,
+     "text": "ＡＢＣ",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "ＡＢＣ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "script": "emoj",
+     "lang": null,
+     "text": "😀🎉",
+     "faces": [
+      {
+       "family": "Segoe UI Emoji",
+       "chars": "😀🎉",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 85,
+     "script": "symb",
+     "lang": null,
+     "text": "★☎✓♠",
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "chars": "★☎✓",
+       "notdef": false
+      },
+      {
+       "family": "Cambria",
+       "chars": "♠",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "script": "arrw",
+     "lang": null,
+     "text": "←→⇒",
+     "faces": [
+      {
+       "family": "Cambria",
+       "chars": "←→⇒",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "script": "math",
+     "lang": null,
+     "text": "∑∫≤√",
+     "faces": [
+      {
+       "family": "Cambria",
+       "chars": "∑∫≤√",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "script": "mabc",
+     "lang": null,
+     "text": "𝐀𝑥𝔸",
+     "faces": [
+      {
+       "family": "Cambria",
+       "chars": "𝐀𝑥𝔸",
+       "notdef": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "config": "cell",
+   "font": "Georgia",
+   "samples": [
+    {
+     "n": 0,
+     "script": "latn",
+     "lang": null,
+     "text": "Abc",
+     "faces": [
+      {
+       "family": "Georgia",
+       "chars": "Abc",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "script": "cyrl",
+     "lang": null,
+     "text": "Жизнь",
+     "faces": [
+      {
+       "family": "Georgia",
+       "chars": "Жизнь",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "script": "grek",
+     "lang": null,
+     "text": "Ωμέγα",
+     "faces": [
+      {
+       "family": "Georgia",
+       "chars": "Ωμέγα",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "script": "arab",
+     "lang": null,
+     "text": "عربي",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "عربي",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "script": "hebr",
+     "lang": null,
+     "text": "עברית",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "עברית",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "script": "syrc",
+     "lang": null,
+     "text": "ܣܘܪܝܝܐ",
+     "faces": [
+      {
+       "family": "Segoe UI Historic",
+       "chars": "ܣܘܪܝܝܐ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "script": "thaa",
+     "lang": null,
+     "text": "ދިވެހި",
+     "faces": [
+      {
+       "family": "MV Boli",
+       "chars": "ދިވެހި",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "script": "deva",
+     "lang": null,
+     "text": "हिन्दी",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "हिन्दी",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "script": "beng",
+     "lang": null,
+     "text": "বাংলা",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "বাংলা",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "script": "guru",
+     "lang": null,
+     "text": "ਪੰਜਾਬੀ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ਪੰਜਾਬੀ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "script": "gujr",
+     "lang": null,
+     "text": "ગુજરાતી",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ગુજરાતી",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "script": "orya",
+     "lang": null,
+     "text": "ଓଡ଼ିଆ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ଓଡ଼ିଆ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "script": "taml",
+     "lang": null,
+     "text": "தமிழ்",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "தமிழ்",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "script": "telu",
+     "lang": null,
+     "text": "తెలుగు",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "తెలుగు",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "script": "knda",
+     "lang": null,
+     "text": "ಕನ್ನಡ",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "ಕನ್ನಡ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "script": "mlym",
+     "lang": null,
+     "text": "മലയാളം",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "മലയാളം",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "script": "sinh",
+     "lang": null,
+     "text": "සිංහල",
+     "faces": [
+      {
+       "family": "Nirmala UI",
+       "chars": "සිංහල",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "script": "thai",
+     "lang": null,
+     "text": "ภาษาไทย",
+     "faces": [
+      {
+       "family": "Tahoma",
+       "chars": "ภาษาไทย",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "script": "laoo",
+     "lang": null,
+     "text": "ພາສາລາວ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ພາສາລາວ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "script": "tibt",
+     "lang": null,
+     "text": "བོད་ཡིག",
+     "faces": [
+      {
+       "family": "Microsoft Himalaya",
+       "chars": "བོད་ཡིག",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "script": "mymr",
+     "lang": null,
+     "text": "မြန်မာ",
+     "faces": [
+      {
+       "family": "Myanmar Text",
+       "chars": "မြန်မာ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "script": "khmr",
+     "lang": null,
+     "text": "ភាសាខ្មែរ",
+     "faces": [
+      {
+       "family": "Leelawadee UI",
+       "chars": "ភាសាខ្មែរ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "script": "geor",
+     "lang": null,
+     "text": "ქართული",
+     "faces": [
+      {
+       "family": "Sylfaen",
+       "chars": "ქართული",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "script": "armn",
+     "lang": null,
+     "text": "Հայերեն",
+     "faces": [
+      {
+       "family": "Sylfaen",
+       "chars": "Հայերեն",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "script": "ethi",
+     "lang": null,
+     "text": "አማርኛ",
+     "faces": [
+      {
+       "family": "Ebrima",
+       "chars": "አማርኛ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "script": "cher",
+     "lang": null,
+     "text": "ᏣᎳᎩ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᏣᎳᎩ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "script": "cans",
+     "lang": null,
+     "text": "ᐃᓄᒃᑎᑐᑦ",
+     "faces": [
+      {
+       "family": "Gadugi",
+       "chars": "ᐃᓄᒃᑎᑐᑦ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "script": "mong",
+     "lang": null,
+     "text": "ᠮᠣᠩᠭᠣᠯ",
+     "faces": [
+      {
+       "family": "Mongolian Baiti",
+       "chars": "ᠮᠣᠩᠭᠣᠯ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "script": "yiii",
+     "lang": null,
+     "text": "ꆈꌠꉙ",
+     "faces": [
+      {
+       "family": "Microsoft Yi Baiti",
+       "chars": "ꆈꌠꉙ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "script": "hani",
+     "lang": null,
+     "text": "漢字中文",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "漢字中文",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "script": "kana",
+     "lang": null,
+     "text": "ひらがなカタカナ",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "ひらがなカタカナ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "script": "hang",
+     "lang": null,
+     "text": "한국어",
+     "faces": [
+      {
+       "family": "Malgun Gothic",
+       "chars": "한국어",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "script": "bopo",
+     "lang": null,
+     "text": "ㄅㄆㄇ",
+     "faces": [
+      {
+       "family": "SimSun",
+       "chars": "ㄅㄆㄇ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 79,
+     "script": "cjkp",
+     "lang": null,
+     "text": "，。「」",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "，。「」",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "script": "fwid",
+     "lang": null,
+     "text": "ＡＢＣ",
+     "faces": [
+      {
+       "family": "Yu Gothic",
+       "chars": "ＡＢＣ",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "script": "emoj",
+     "lang": null,
+     "text": "😀🎉",
+     "faces": [
+      {
+       "family": "Segoe UI Emoji",
+       "chars": "😀🎉",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 85,
+     "script": "symb",
+     "lang": null,
+     "text": "★☎✓♠",
+     "faces": [
+      {
+       "family": "Segoe UI Symbol",
+       "chars": "★☎✓♠",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "script": "arrw",
+     "lang": null,
+     "text": "←→⇒",
+     "faces": [
+      {
+       "family": "Times New Roman",
+       "chars": "←→",
+       "notdef": false
+      },
+      {
+       "family": "Cambria Math",
+       "chars": "⇒",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "script": "math",
+     "lang": null,
+     "text": "∑∫≤√",
+     "faces": [
+      {
+       "family": "Georgia",
+       "chars": "∑∫≤√",
+       "notdef": false
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "script": "mabc",
+     "lang": null,
+     "text": "𝐀𝑥𝔸",
+     "faces": [
+      {
+       "family": "Cambria Math",
+       "chars": "𝐀𝑥𝔸",
+       "notdef": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

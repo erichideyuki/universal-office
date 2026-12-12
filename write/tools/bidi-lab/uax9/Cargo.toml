@@ -1,0 +1,14 @@
+# Throwaway differential harness of the bidi lab (NOT part of the core workspace): runs unicode-bidi 0.3.18 on the
+# variants that compare.mjs writes. Built with its target directory in %TEMP% (compare.mjs does it).
+[package]
+name = "bidi-lab-uax9"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+unicode-bidi = "=0.3.18"
+serde_json = "1"

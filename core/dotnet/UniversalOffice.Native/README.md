@@ -19,10 +19,13 @@ dotnet add package UniversalOffice.Converter
 ```
 
 The third-party notices of the Rust crates compiled into the library are in `licenses/rust/` of the package
-(`THIRD-PARTY-NOTICES.md`, `notices.json` and the licence texts).
+(`THIRD-PARTY-NOTICES.md`, `notices.json` and the licence texts). The library also carries five open fonts, the
+stand-ins of the Office symbol fonts (Shearwater, Shearwater 2, Shearwater 3, Skein and Countersign from
+open-metric-fonts, for Wingdings, Wingdings 2, Wingdings 3, Webdings and Symbol): SIL Open Font License 1.1, with their
+licences and FONTLOGs in `licenses/rust/texts/symbol-fonts/`.
 
 **One engine everywhere.** This is the Universal Office core, written in Rust — the same code, at the same version,
 that runs as WebAssembly in the npm web components and converter and in the desktop app (Electron): with the same
 fonts, a document gives the same pages and the same exports on the server as in the editors.
 
-License: MIT.
+License: MIT, and SIL OFL 1.1 for the five fonts (`MIT AND OFL-1.1`).

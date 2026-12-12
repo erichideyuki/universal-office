@@ -185,8 +185,17 @@ fn m3_budgets_on_a_thousand_units() {
 #[test]
 fn m5_no_caches_no_interior_mutability() {
     let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    // the module directories (src/bidi) too
+    let mut files = Vec::new();
     for entry in std::fs::read_dir(&src).unwrap() {
         let path = entry.unwrap().path();
+        if path.is_dir() {
+            files.extend(std::fs::read_dir(&path).unwrap().map(|e| e.unwrap().path()));
+        } else {
+            files.push(path);
+        }
+    }
+    for path in files {
         let name = path.file_name().unwrap().to_string_lossy().into_owned();
         let text = std::fs::read_to_string(&path).unwrap();
         for banned in ["thread_local!", "static mut", "Mutex", "RwLock", "OnceLock", "LazyLock", "RefCell", "Cell<", "Atomic", "HashMap"] {

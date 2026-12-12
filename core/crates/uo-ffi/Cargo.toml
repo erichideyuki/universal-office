@@ -45,8 +45,9 @@ uo-numfmt = { path = "../uo-numfmt", optional = true }
 uo-jsnum = { path = "../uo-jsnum", optional = true }
 # `ReadError` of the deck errors (the code of a malformed or over-limit part)
 uo-dml-render = { path = "../uo-dml-render" }
-# the server font policy over the machine's fonts (`system`) and the hyphenation patterns compiled in (`hyphen-data`)
-uo-fonts = { path = "../uo-fonts", features = ["system", "hyphen-data"] }
+# the server font policy over the machine's fonts (`system`), the hyphenation patterns compiled in (`hyphen-data`) and the
+# symbol-font substitutes compiled in (`symbol-fonts`: Shearwater 1-3, Skein, Countersign; plan A5)
+uo-fonts = { path = "../uo-fonts", features = ["system", "hyphen-data", "shape", "symbol-fonts"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 uo-alloc = { path = "../uo-alloc", features = ["global"] }

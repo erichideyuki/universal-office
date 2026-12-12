@@ -1,0 +1,99 @@
+{
+ "case": "tab-rtl-latin",
+ "app": "word",
+ "hyp": "H5",
+ "base": "rtl",
+ "text": "abc\tdef",
+ "runs": [
+  {
+   "start": 0,
+   "end": 7,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    7
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "def",
+     "bidi": 0,
+     "x": 470.26,
+     "offsets": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 488.02,
+     "offsets": [
+      3
+     ]
+    },
+    {
+     "text": "abc",
+     "bidi": 0,
+     "x": 504.1,
+     "offsets": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 467.38,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

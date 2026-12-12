@@ -742,8 +742,8 @@ pub const LAYOUT_TS_WC_TABLES: u32 = 1 << 20;
 /// bit 21 (WordCraft study, fields): every `ts_*` switch of the fields area (`ts_symbol_font_metrics`,
 /// `ts_multiple_text_height`, `ts_postscript_names`, `ts_styleref_per_page`, `ts_charset_suffix_names`,
 /// `ts_field_format_switches`, `ts_list_number_language`, `ts_is_lgl`, `ts_section_pages_shared`,
-/// `ts_symbol_charset_fallback`, `ts_ref_relative`, `ts_hf_formula`, `ts_east_asian_default_lang`, `ts_thai_fallback`; the
-/// English hyphenation data is bit 16's `ts_hyphenation_patterns`): only the parity tests against the TS captures set it;
+/// `ts_symbol_charset_fallback`, `ts_ref_relative`, `ts_hf_formula`, `ts_east_asian_default_lang`, `ts_thai_fallback`,
+/// `ts_script_fallbacks`; the English hyphenation data is bit 16's `ts_hyphenation_patterns`): only the parity tests against the TS captures set it;
 /// the product follows Word.
 pub const LAYOUT_TS_WC_FIELDS: u32 = 1 << 21;
 
@@ -852,6 +852,7 @@ fn layout_options(
         o.ts_hf_formula = true;
         o.ts_east_asian_default_lang = true;
         o.ts_thai_fallback = true;
+        o.ts_script_fallbacks = true;
     }
     if flags & LAYOUT_HYPHENATION_LANGUAGES != 0 {
         o.hyphenation_languages = Some(utf8(hyph)?.split('\n').filter(|l| !l.is_empty()).map(Box::<str>::from).collect());

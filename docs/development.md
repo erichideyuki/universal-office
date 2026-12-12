@@ -69,6 +69,19 @@ Proprietary fonts (Aptos, Calibri…) never go into the repository:
 `npm run fonts:sync` (part of `install:all`) copies the ones installed on the machine
 to the local folders, which are in `.gitignore` (see `CLAUDE.md`).
 
+The CJK fonts (Noto Sans/Serif JP, SC, TC, KR — the open substitutes of Word's East Asian fallback fonts) are delivered
+like Google Fonts: cut into unicode-range slices so a page downloads only the slices a document uses. `npm run fonts:cjk`
+(`tools/fonts/cjk/fonts-cjk.mjs`; Node, plus a Python 3.10+ that creates a fontTools venv in its cache) downloads the
+pinned variable TTFs of google/fonts (checked by sha256) into `<os tmpdir>/uo-cjk` (`--cache`, `UO_CJK_CACHE`),
+instances 400 and 700, cuts them along Google's slice boundaries (`tools/fonts/cjk/plans/*.json`, fetched once by
+`fetch-plans.mjs`) plus extra slices for what Google leaves out, and writes the slices, their OFL licences and
+`cjk-slices.json` to `tools/fonts/cjk/out/` (git-ignored, 2,324 slices, 164 MB; to be copied by `build-pkg.mjs` into
+`@universal-office/font-files-cjk` at publish time). What is committed: the generator, the plans, the manifest
+`tools/fonts/cjk/cjk-slices.json` (deterministic: the same sources and fontTools give the same sha256) and the engine's
+table `core/crates/uo-fonts/src/cjk_slices_tables.rs` (`gen-table.mjs`, checked by `cargo test -p uo-fonts --test
+cjk_slices`, which also opens every generated slice in the engine when `out/` is present). `measure.mjs` prints the
+sizes and the download of the sample texts (`samples/`). Record: `core/docs/modules/uo-fonts.md`, "CJK slices (2026-12)".
+
 ## The engine modules
 
 Every product loads its engine as WebAssembly modules from its package's `chunks/`

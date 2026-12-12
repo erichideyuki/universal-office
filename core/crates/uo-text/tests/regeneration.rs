@@ -42,3 +42,22 @@ fn committed_grapheme_tables_and_oracle_equal_a_fresh_generation() {
 fn committed_captures_equal_a_fresh_generation() {
     run_check("capture-oracle.mjs");
 }
+
+/// The bidi tables come from the pinned Unicode 17.0 UCD files, not from V8, so any Node whose V8 is on Unicode 17.0
+/// regenerates them (the V8 cross-check inside the generator needs that version and says so otherwise).
+#[test]
+fn committed_bidi_tables_equal_a_fresh_generation() {
+    if std::env::var_os("UO_TEXT_SKIP_REGEN").is_some() {
+        eprintln!("UO_TEXT_SKIP_REGEN set: gen-bidi.mjs not checked");
+        return;
+    }
+    assert!(node_version().is_some(), "node is not on PATH: install Node 24.15 or set UO_TEXT_SKIP_REGEN=1");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let out = Command::new("node").arg(root.join("js").join("gen-bidi.mjs")).arg("--check").output().unwrap();
+    assert!(
+        out.status.success(),
+        "gen-bidi.mjs --check failed:\n{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+}

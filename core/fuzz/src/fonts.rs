@@ -36,6 +36,10 @@ pub const FONT_LIMITS: FontLimits = FontLimits {
     outline_cache_entries: 8,
     max_cmap_ranges: 1 << 12,
     max_output_bytes: 1 << 20,
+    max_shape_units: 256,
+    max_shape_glyphs: 8,
+    max_shape_features: 64,
+    max_shape_language: 35,
 };
 
 /// The longest one public call may take under [`FONT_LIMITS`] (they keep each call to a few
@@ -71,6 +75,10 @@ const TIGHT_LIMITS: FontLimits = FontLimits {
     outline_cache_entries: 2,
     max_cmap_ranges: 3,
     max_output_bytes: 4_096,
+    max_shape_units: 16,
+    max_shape_glyphs: 2,
+    max_shape_features: 4,
+    max_shape_language: 8,
 };
 
 /// The limits of a selector. The defaults of the targets are not used: they allow seconds of

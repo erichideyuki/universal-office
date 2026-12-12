@@ -45,13 +45,13 @@ write/packages/docx-layout/test/oracle/vcfloat/vf-rowpr-c15.docx	28784:1f63ba2dc
 write/packages/docx-layout/test/oracle/vmetrics/vm-lato.docx	13576:3f0700c4edca5c3596b3fb38938d54443a01e9df7056140c91d923baa68218ef
 write/packages/docx-layout/test/oracle/wrapcontour/ct-diamond-tight-left-dist.docx	30833:39983060eb0e76167d8d7c78ba24448da4b4c583c8b4b3dd32334c703f7f8d02
 write/packages/docx-layout/test/oracle/wrapsides/ws-a-pic-r18.docx	26907:5bf77e00d58337257dfd19a93c6b79002e96ac6e953cf5d664641703f588983a
-write/packages/docx-core/test/fixtures/doc/caracteres.word.docx	115630:1b3d421e361684ee4eef3b2169618fd5946d371250ea29d194a7c5b62fce3bd3
+write/packages/docx-core/test/fixtures/doc/caracteres.word.docx	120409:b0e847a0f047f527c435268342de17023c84d4bec96823f0e54cb7e294233c13
 write/packages/docx-core/test/fixtures/doc/cp1252.word.docx	22614:ef93cd3592f80324cf90af49d84e92960a7abc663d8ff9d99c07f0295cb579c6
 write/packages/docx-core/test/fixtures/doc/degrades.word.docx	18260:6eec32ec27ab5556bbbc55794a551ff7155e245c4839e943efcb93c33c6c5032
 write/packages/docx-core/test/fixtures/doc/estilos.word.docx	158021:2ca6638b24dc6176a0869da42a2ed6530b43f1d3e8e1ee286619d19f9fdb9eff
 write/packages/docx-core/test/fixtures/doc/formas.word.docx	22912:016b67d1f3f9b7984aefb22c86720209714f1ef10d71bb4b4f70e9b121815b85
 write/packages/docx-core/test/fixtures/doc/imagens.word.docx	38081:a5dc8e578cfb73324a84c3a040d9ea192c8e34c9e5713328ce95adaaffaa8332
-write/packages/docx-core/test/fixtures/doc/listas.word.docx	56960:c93e034c3728f6a6c56d61aebfbf63d7c6bc7552c261863cac12c2d199fc6e42
+write/packages/docx-core/test/fixtures/doc/listas.word.docx	66121:879bc4ea4fde753b3e0c482ac0ba240ba79e8b454b87edb5c2668cd0b25f98ae
 write/packages/docx-core/test/fixtures/doc/notas-campos.word.docx	37363:a354b52ba38c3730a413fb1454e2a855ef753ffca9768e3c0dff957a8740c73e
 write/packages/docx-core/test/fixtures/doc/paragrafos.word.docx	24282:743fed5c1bbe394562773f99af8521821b8ff4344eef8ac98a9f3b2b23738452
 write/packages/docx-core/test/fixtures/doc/secoes.word.docx	22623:a04db5dff3c91d1c2ff2506f002afdd00ddeeb341eda726c5592ab065768f282

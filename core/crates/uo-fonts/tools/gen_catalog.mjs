@@ -1,8 +1,12 @@
-// Generates src/catalog_tables.rs from the frozen TS catalog (shared/fonts/src/catalog.ts, G9):
-// the bundled families, the metric substitutes and the probe families, in the TS order (object
-// keys and array elements as written, duplicates kept). Run once; the output is checked in.
+// Generates src/catalog_tables.rs from the TS catalog (shared/fonts/src/catalog.ts, G9): the bundled
+// families, the metric substitutes, the probe families and the open substitutes of Office's script
+// fallback fonts, in the TS order (object keys and array elements as written, duplicates kept). Run
+// after each change of catalog.ts; the output is checked in.
 //
 //   node tools/gen_catalog.mjs --ts-root <built checkout of main>     (or UO_TS_ROOT)
+//
+// Only shared/fonts/dist/catalog.js is read, so the root may also be a scratch folder holding just
+// that file, compiled from this checkout's catalog.ts (tsc to <root>/shared/fonts/dist).
 //
 // The checkout is never a path written in the repository. The output is deterministic: running
 // it twice over the same TS gives the same bytes. The re-parse test in src/catalog.rs reads the
@@ -46,7 +50,13 @@ const lines = [
   ...catalog.PROBE_FAMILIES.map((f) => `    ${lit(f)},`),
   '];',
   '',
+  '/// Open substitutes of the fonts Office falls back to per script: (lower-case Microsoft family,',
+  '/// lower-case ISO 15924 script or "" for any, open family), in the TS order.',
+  'pub const SCRIPT_SUBSTITUTES: &[(&str, &str, &str)] = &[',
+  ...(catalog.SCRIPT_SUBSTITUTES ?? []).map(([f, sc, sub]) => `    (${lit(f)}, ${lit(sc)}, ${lit(sub)}),`),
+  '];',
+  '',
 ];
 const out = join(here, '..', 'src', 'catalog_tables.rs');
 writeFileSync(out, lines.join('\n'));
-console.log(`${out}: ${Object.keys(catalog.BUNDLED).length} bundled, ${Object.keys(catalog.METRIC_SUBSTITUTES).length} substitutes, ${catalog.PROBE_FAMILIES.length} probes`);
+console.log(`${out}: ${Object.keys(catalog.BUNDLED).length} bundled, ${Object.keys(catalog.METRIC_SUBSTITUTES).length} substitutes, ${catalog.PROBE_FAMILIES.length} probes, ${(catalog.SCRIPT_SUBSTITUTES ?? []).length} script substitutes`);

@@ -453,6 +453,261 @@ fn a_font_with_no_missing_character_keeps_the_identity_map() {
     assert!(t.contains("/CIDToGIDMap /Identity /DW 1000 /W [33 [533]]"), "{t}");
 }
 
+// ---- shaped glyphs: encode_gid (Word's PDF model: a CID per (glyph, cluster text)) --------------
+
+/// A document of the `Counted` font after `f`, built uncompressed, as text.
+fn counted_pdf(f: impl FnOnce(&mut uo_pdf::EmbeddedFont)) -> String {
+    let mut d = doc(false);
+    let font = d.embed_font("Counted", Arc::from(b"not a font".as_slice()), Counted);
+    f(d.font_mut(font).unwrap());
+    d.add_page(10.0, 10.0).finish().unwrap();
+    text(&d.build().unwrap())
+}
+
+/// The 2-byte big-endian CIDToGIDMap entries of `pairs` (CID, glyph) appear in the file.
+fn map_has(t: &str, from_cid: u32, gids: &[u16]) {
+    let want: String = gids.iter().flat_map(|g| g.to_be_bytes()).map(char::from).collect();
+    assert!(t.contains(&want), "CIDToGIDMap from CID {from_cid:#x}: {gids:x?}");
+}
+
+#[test]
+fn a_ligature_is_one_cid_with_every_code_point_of_its_cluster() {
+    let t = counted_pdf(|f| {
+        // the lam-alef ligature (glyph 50) for the cluster "لا": a CID of its own past the 0x60 glyphs
+        let lig = f.encode_gid(50, &[0x644, 0x627]);
+        assert_eq!((lig.gid, lig.advance_width), (0x60, 550.0));
+        assert_eq!(f.encode_gid(50, &[0x644, 0x627]).gid, 0x60, "the same pair, the same CID");
+        // astral code points are written as surrogate pairs
+        assert_eq!(f.encode_gid(51, &[0x1F600, 0x41]).gid, 0x61);
+        assert_eq!(f.width_thousandths(0x60), 550.0, "an alias measures as its glyph");
+        assert_eq!(f.used_glyphs(), 2);
+    });
+    assert!(t.contains("2 beginbfchar\n<0060> <06440627>\n<0061> <d83dde000041>\nendbfchar\n"), "{t}");
+    assert!(t.contains("/W [96 [550] 97 [551]]"), "{t}");
+    assert!(t.contains("/Length 196"), "0x62 CIDs in the map: {t}");
+    map_has(&t, 0x5e, &[0x5e, 0x5f, 50, 51]);
+}
+
+#[test]
+fn a_plain_shaped_glyph_reuses_its_cid_and_writes_the_bytes_of_encode() {
+    let unshaped = counted_pdf(|f| {
+        f.encode(0x41);
+        f.encode(0x42);
+    });
+    let shaped = counted_pdf(|f| {
+        assert_eq!(f.encode_gid(0x21, &[0x41]).gid, 0x21);
+        assert_eq!(f.encode_gid(0x22, &[0x42]).gid, 0x22);
+        assert_eq!(f.encode(0x41).gid, 0x21);
+    });
+    assert_eq!(unshaped, shaped);
+    assert!(shaped.contains("/CIDToGIDMap /Identity "), "{shaped}");
+}
+
+#[test]
+fn two_clusters_on_one_glyph_get_a_cid_each() {
+    let t = counted_pdf(|f| {
+        assert_eq!(f.encode(0x41).gid, 0x21);
+        assert_eq!(f.encode_gid(0x21, &[0x41]).gid, 0x21, "the text CID 0x21 already stands for");
+        // the glyph of 'A' drawn for another cluster (a mirrored bracket, a base with a mark it absorbed)
+        assert_eq!(f.encode_gid(0x21, &[0x28]).gid, 0x60);
+        assert_eq!(f.encode_gid(0x21, &[0x41, 0x301]).gid, 0x61);
+        assert_eq!(f.encode_gid(0x21, &[0x28]).gid, 0x60);
+        // a glyph CID = gid already stands for with another code point: the first text keeps CID = gid
+        assert_eq!(f.encode(0x42).gid, 0x22);
+        assert_eq!(f.encode_gid(0x22, &[0x43]).gid, 0x62);
+    });
+    assert!(t.contains("<0021> <0041>\n<0022> <0042>\n<0060> <0028>\n<0061> <00410301>\n<0062> <0043>\n"), "{t}");
+    map_has(&t, 0x60, &[0x21, 0x21, 0x22]);
+}
+
+#[test]
+fn the_following_glyphs_of_a_cluster_have_no_text() {
+    let t = counted_pdf(|f| {
+        // a conjunct drawn with two glyphs: the cluster's text on the first, nothing on the second
+        assert_eq!(f.encode_gid(0x30, &[0x915, 0x94d, 0x937]).gid, 0x60);
+        assert_eq!(f.encode_gid(0x31, &[]).gid, 0x61);
+        assert_eq!(f.encode_gid(0x31, &[]).gid, 0x61);
+        assert_eq!(f.encode_gid(0x30, &[]).gid, 0x62, "the first glyph with no text is another pair");
+        assert_eq!(f.used_glyphs(), 3);
+    });
+    assert!(t.contains("1 beginbfchar\n<0060> <0915094d0937>\nendbfchar\n"), "only the first glyph has an entry: {t}");
+    assert!(t.contains("/W [96 [548] 97 [549] 98 [548]]"), "every CID has its width: {t}");
+}
+
+#[test]
+fn shaped_glyphs_share_the_cid_allocator_with_missing_characters() {
+    let t = counted_pdf(|f| {
+        assert_eq!(f.encode(0x2713).gid, 0x60);
+        assert_eq!(f.encode_gid(50, &[0x644, 0x627]).gid, 0x61);
+        // .notdef from the shaper for one character: the missing character's CID of encode
+        assert_eq!(f.encode_gid(0, &[0x2717]).gid, 0x62);
+        assert_eq!(f.encode(0x2717).gid, 0x62);
+        assert_eq!(f.encode_gid(0, &[0x2713]).gid, 0x60);
+        // a glyph id past the glyph count or past 0xFFFF is .notdef
+        let past = f.encode_gid(0x60, &[0x2714]);
+        assert_eq!((past.gid, past.advance_width), (0x63, 500.0));
+        assert_eq!(f.encode_gid(0x1_0000, &[0x41, 0x42]).gid, 0x64);
+        assert_eq!(f.encode_gid(0, &[]).gid, 0x65);
+        assert_eq!(f.width_thousandths(0x64), 500.0);
+    });
+    assert!(t.contains("5 beginbfchar\n<0060> <2713>\n<0061> <06440627>\n<0062> <2717>\n<0063> <2714>\n<0064> <00410042>\n"), "{t}");
+    map_has(&t, 0x5f, &[0x5f, 0, 50, 0, 0, 0, 0]);
+    assert!(t.contains("/Length 204"), "0x66 CIDs in the map: {t}");
+}
+
+/// A font with 0xFFF0 glyphs (glyph = code point - 0x20 below it): 16 CIDs left past the glyphs.
+struct AlmostFull;
+
+impl FontProgram for AlmostFull {
+    fn units_per_em(&self) -> f64 {
+        1000.0
+    }
+
+    fn glyph_id(&self, cp: u32) -> u32 {
+        if (0x21..0xfff0 + 0x20).contains(&cp) { cp - 0x20 } else { 0 }
+    }
+
+    fn advance_width(&self, gid: u32) -> f64 {
+        f64::from(500 + gid % 100)
+    }
+
+    fn num_glyphs(&self) -> Option<u32> {
+        Some(0xfff0)
+    }
+}
+
+#[test]
+fn once_the_cids_run_out_a_shaped_glyph_keeps_its_glyph_id_and_first_text() {
+    let mut d = doc(false);
+    let font = d.embed_font("AlmostFull", Arc::from(b"not a font".as_slice()), AlmostFull);
+    let f = d.font_mut(font).unwrap();
+    for i in 0..16 {
+        assert_eq!(f.encode_gid(100, &[0x41, 0x100 + i]).gid, 0xfff0 + i);
+    }
+    assert_eq!(f.encode_gid(100, &[0x41, 0x100]).gid, 0xfff0, "an existing pair still finds its CID");
+    assert_eq!(f.encode_gid(100, &[0x41, 0x200]).gid, 100, "no CID left: CID = glyph id");
+    assert_eq!(f.encode_gid(100, &[0x42, 0x200]).gid, 100);
+    assert_eq!(f.encode(0x10).gid, 0, "a missing character stays on CID 0 as before");
+    assert_eq!(f.encode_gid(200, &[]).gid, 200);
+    assert_eq!(f.encode(0x20 + 200).gid, 200, "the empty first text keeps the CID");
+    d.add_page(10.0, 10.0).finish().unwrap();
+    let t = text(&d.build().unwrap());
+    assert!(t.contains("<0064> <00410200>\n"), "the first text of the glyph: {t}");
+    assert!(!t.contains("<0064> <00420200>") && !t.contains("<00c8> "), "{t}");
+    assert!(t.contains("<fff0> <00410100>\n") && t.contains("<ffff> <0041010f>\n"), "{t}");
+    assert!(t.contains("/Length 131072"), "a map entry for every CID up to 0xFFFF: {t}");
+}
+
+#[test]
+fn cluster_texts_are_sanitized_and_capped_at_256_units() {
+    let a255 = [0x41u32; 255];
+    let mut with_astral = a255.to_vec();
+    with_astral.push(0x1F600);
+    let t = counted_pdf(|f| {
+        assert_eq!(f.encode_gid(40, &[0x11_0000, 0xd800, 0x41]).gid, 0x60);
+        assert_eq!(f.encode_gid(41, &[0x11_0000]).gid, 0x61);
+        assert_eq!(f.encode_gid(42, &[0x41; 300]).gid, 0x62);
+        assert_eq!(f.encode_gid(43, &a255).gid, 0x63);
+        assert_eq!(f.encode_gid(43, &with_astral).gid, 0x63, "the astral code point does not fit: the same text");
+    });
+    assert!(t.contains("<0060> <fffdfffd0041>\n<0061> <fffd>\n"), "no range error: {t}");
+    assert!(t.contains(&format!("<0062> <{}>\n", "0041".repeat(256))), "{t}");
+    assert!(t.contains(&format!("<0063> <{}>\n", "0041".repeat(255))), "{t}");
+}
+
+#[test]
+fn without_a_glyph_count_shaped_glyphs_keep_the_glyph_id() {
+    let mut d = doc(false);
+    let font = d.embed_font("F", Arc::from(b"x".as_slice()), Mock);
+    let f = d.font_mut(font).unwrap();
+    assert_eq!(f.encode_gid(50, &[0x644, 0x627]).gid, 50);
+    assert_eq!(f.encode_gid(50, &[0x41]).gid, 50);
+    assert_eq!(f.encode_gid(51, &[]).gid, 51);
+    d.add_page(10.0, 10.0).finish().unwrap();
+    let t = text(&d.build().unwrap());
+    assert!(t.contains("1 beginbfchar\n<0032> <06440627>\nendbfchar\n"), "{t}");
+    assert!(t.contains("/CIDToGIDMap /Identity "), "{t}");
+}
+
+#[test]
+fn shaped_glyphs_are_placed_as_the_cids_they_get() {
+    let mut d = doc(false);
+    let font = d.embed_font("Counted", Arc::from(b"not a font".as_slice()), Counted);
+    let content = {
+        let mut p = d.add_page(100.0, 100.0);
+        let glyphs = [
+            uo_pdf::PlacedShapedGlyph { gid: 50, cluster: &[0x644, 0x627], x_pt: 10.0, baseline_from_top_pt: 20.0 },
+            uo_pdf::PlacedShapedGlyph { gid: 0x21, cluster: &[0x41], x_pt: 20.0, baseline_from_top_pt: 20.0 },
+            uo_pdf::PlacedShapedGlyph { gid: 0x31, cluster: &[], x_pt: 30.0, baseline_from_top_pt: 20.0 },
+        ];
+        p.shaped_glyphs(font, 12.0, &RED, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+        assert_eq!(p.encode_gid(font, 50, &[0x644, 0x627]).map(|e| e.gid), Some(0x60));
+        p.finish().unwrap();
+        text(&d.build().unwrap())
+    };
+    assert!(content.contains("1 0 0 1 10 80 Tm [<0060>"), "{content}");
+    assert!(content.contains("<0021>") && content.contains("<0061>] TJ"), "{content}");
+    assert!(content.contains("2 beginbfchar\n<0021> <0041>\n<0060> <06440627>\nendbfchar\n"), "{content}");
+}
+
+/// A PDF with shaped text over an open font (Liberation Serif): a Hebrew word in visual order, an "fi" ligature, an
+/// accent drawn as a second glyph of its cluster. Written to `target/uo-pdf-shaped.pdf` and read back with pypdf
+/// (`python -m pip install pypdf`), which must give the logical text. Run with `-- --ignored`.
+#[test]
+#[ignore = "needs Python with pypdf"]
+fn a_shaped_pdf_extracts_as_the_logical_text() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../shared/fonts/files");
+    let bytes: Arc<[u8]> = Arc::from(std::fs::read(dir.join("liberationserif-regular.ttf")).unwrap());
+    let face = uo_fonts::Face::parse(Arc::clone(&bytes), &uo_fonts::FontLimits::NATIVE).unwrap();
+    let upem = f64::from(face.metrics().units_per_em);
+    let gid = |cp: u32| face.glyph_id(cp);
+    let (fi, acute) = (gid(0xfb01), gid(0x301));
+    assert!(fi != 0 && gid(0x5e9) != 0, "the font has the ligature and Hebrew");
+    let mut d = doc(false);
+    let font = d.embed_font("LiberationSerif", Arc::clone(&bytes), face.clone());
+    {
+        let mut p = d.add_page(300.0, 100.0);
+        let size = 20.0;
+        let mut x = 10.0;
+        let mut line = |p: &mut uo_pdf::PageWriter<'_, Vec<u8>>, y: f64, glyphs: &[(u32, &[u32])]| {
+            let placed: Vec<uo_pdf::PlacedShapedGlyph> = glyphs
+                .iter()
+                .map(|&(g, cluster)| {
+                    let at = x;
+                    x += f64::from(face.advance_width(g)) * size / upem;
+                    uo_pdf::PlacedShapedGlyph { gid: g, cluster, x_pt: at, baseline_from_top_pt: y }
+                })
+                .collect();
+            p.shaped_glyphs(font, size, &[0.0, 0.0, 0.0], &placed, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+            x = 10.0;
+        };
+        // "office" with the fi ligature, "café" with the accent as a second glyph of the é cluster
+        let o = [0x6f];
+        let ff = [0x66];
+        let fi_t = [0x66, 0x69];
+        let (c, e, a) = ([0x63], [0x65, 0x301], [0x61]);
+        line(&mut p, 30.0, &[(gid(0x6f), &o), (gid(0x66), &ff), (fi, &fi_t), (gid(0x63), &c), (gid(0x65), &[0x65])]);
+        line(&mut p, 55.0, &[(gid(0x63), &c), (gid(0x61), &a), (gid(0x66), &ff), (gid(0x65), &e), (acute, &[])]);
+        // "שלום" (shin lamed vav final-mem) in visual order: the last letter first
+        let he: [u32; 4] = [0x5e9, 0x5dc, 0x5d5, 0x5dd];
+        let visual: Vec<(u32, [u32; 1])> = he.iter().rev().map(|&cp| (gid(cp), [cp])).collect();
+        let refs: Vec<(u32, &[u32])> = visual.iter().map(|(g, t)| (*g, t.as_slice())).collect();
+        line(&mut p, 80.0, &refs);
+        p.finish().unwrap();
+    }
+    let pdf = d.build().unwrap();
+    let out = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/uo-pdf-shaped.pdf");
+    std::fs::write(&out, &pdf).unwrap();
+    let py = "import sys, pypdf; sys.stdout.buffer.write(pypdf.PdfReader(sys.argv[1]).pages[0].extract_text().encode('utf-8'))";
+    let run = std::process::Command::new("python").arg("-c").arg(py).arg(&out).output().unwrap();
+    assert!(run.status.success(), "{}", String::from_utf8_lossy(&run.stderr));
+    let got = String::from_utf8(run.stdout).unwrap();
+    println!("{got}");
+    assert!(got.contains("office"), "{got:?}");
+    assert!(got.contains("cafe\u{301}"), "{got:?}");
+    assert!(got.contains("שלום") || got.contains("םולש"), "{got:?}");
+}
+
 #[test]
 fn symbol_fonts_get_the_word_unicode_equivalents() {
     for (name, cp, want) in [

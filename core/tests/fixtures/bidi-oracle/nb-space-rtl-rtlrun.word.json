@@ -1,0 +1,162 @@
+{
+ "case": "nb-space-rtl-rtlrun",
+ "app": "word",
+ "hyp": "H2",
+ "base": "rtl",
+ "text": "שלום abc def",
+ "runs": [
+  {
+   "start": 0,
+   "end": 4,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 4,
+   "end": 5,
+   "rtl": true,
+   "cs": false
+  },
+  {
+   "start": 5,
+   "end": 8,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 8,
+   "end": 9,
+   "rtl": true,
+   "cs": false
+  },
+  {
+   "start": 9,
+   "end": 12,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    12
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "elements": [
+    {
+     "text": "def",
+     "bidi": 0,
+     "x": 453.58,
+     "offsets": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 1,
+     "x": 474.97,
+     "offsets": [
+      8
+     ]
+    },
+    {
+     "text": "abc",
+     "bidi": 0,
+     "x": 474.94,
+     "offsets": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 1,
+     "x": 497.89,
+     "offsets": [
+      4
+     ]
+    },
+    {
+     "text": "שלום",
+     "bidi": 1,
+     "x": 523.58,
+     "offsets": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 450.7,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

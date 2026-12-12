@@ -48,7 +48,7 @@ fn untrusted_caps_refuse_no_document_the_trusted_converter_reads() {
     files.truncate(max);
     let trusted = Converter::new(&ConverterOptions { system_fonts: false, font_dirs: open_font_dirs(), trust: Trust::Trusted });
     let untrusted = Converter::new(&ConverterOptions { system_fonts: false, font_dirs: open_font_dirs(), trust: Trust::Untrusted });
-    let job = PdfJob { layout: uo_docx_layout::LayoutOptions::default(), compress: true };
+    let job = PdfJob { layout: uo_docx_layout::LayoutOptions::default(), ..PdfJob::default() };
     let (mut both_ok, mut both_fail, mut equal_bytes, mut false_refusals) = (0usize, 0usize, 0usize, Vec::new());
     for p in &files {
         let bytes = std::fs::read(p).unwrap();

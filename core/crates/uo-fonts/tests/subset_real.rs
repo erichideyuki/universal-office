@@ -17,7 +17,10 @@ fn fonts() -> Vec<(String, Vec<u8>)> {
         .unwrap()
         .filter_map(|e| {
             let p = e.unwrap().path();
-            (p.extension()? == "ttf").then(|| (p.file_name().unwrap().to_string_lossy().into_owned(), std::fs::read(&p).unwrap()))
+            let name = p.file_name().unwrap().to_string_lossy().into_owned();
+            // the text fonts: the symbol-font substitutes of plan A5 have none of the text's characters
+            let symbol = ["shearwater", "skein", "countersign"].iter().any(|s| name.starts_with(s));
+            (p.extension()? == "ttf" && !symbol).then(|| (name, std::fs::read(&p).unwrap()))
         })
         .collect();
     out.sort();

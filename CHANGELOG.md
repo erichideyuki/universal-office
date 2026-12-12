@@ -6,6 +6,40 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Fonts: Office's fallback font per script, measured (Write, Slides)
+
+- Which font Word, PowerPoint and Excel draw a character with when the run's font lacks it was measured per script and
+  East Asian language (40 samples, 6 run fonts, the script slots unset/named/theme, with and without a language;
+  `write/tools/fallback-lab`, `core/tests/fixtures/fallback-oracle`) and is now one rule of the engine,
+  `uo_fonts::catalog::script_fallbacks`, used by the Write layout, Slides and the Slides PDF. Write (with the fonts
+  installed) now picks Word's face where it differed: Nirmala UI for the Indic scripts, Arial/Times New Roman for
+  Arabic and Hebrew by the run font's class, Sylfaen for Georgian and Armenian, MS Gothic for Han in a sans run without
+  an eastAsia font, Batang/PMingLiU for Hangul/Bopomofo in a serif one, Segoe UI Emoji, Cambria Math for 𝐀𝑥𝔸, and the
+  Syriac, Thaana, Tibetan, Myanmar, Ethiopic, Cherokee, Mongolian and Yi fonts. Slides: serif Han and Bopomofo fall back
+  to Yu Gothic/SimSun when MS Mincho/PMingLiU are not loaded, Arabic/Hebrew under a named `a:cs` by that font's class,
+  Thai under a named `a:cs` to Leelawadee UI, Lao and Khmer take the theme's script fonts. The language of a run does not
+  change Word's or Excel's choice. With the open fonts only, nothing moves.
+- The catalog (`shared/fonts` `SCRIPT_SUBSTITUTES`, `uo_fonts::catalog::script_substitute`) maps each of those Microsoft
+  fonts to an open TrueType substitute (MS Mincho → Noto Serif JP, Malgun Gothic → Noto Sans KR, Nirmala UI in Tamil →
+  Noto Sans Tamil, …); delivering those fonts is a later step.
+
+### Fonts: open stand-ins for Wingdings, Wingdings 2, Wingdings 3, Webdings and Symbol (no extra package)
+
+- `@universal-office/font-files` now carries five open symbol fonts from
+  [open-metric-fonts](https://github.com/open-metric-fonts/open-metric-fonts) (SIL OFL 1.1, regular only, 476 KB in all):
+  **Shearwater** (for Wingdings), **Shearwater 2**, **Shearwater 3**, **Skein** (Webdings) and **Countersign** (Symbol).
+  Measured against the Microsoft files: every code 0x20–0xFF of the original in the symbol `cmap`, every advance equal,
+  the same ascent, descent and line gap, TrueType outlines, fsType 0. The catalog maps the requested family to them
+  (as Calibri → Carlito), so a document's Wingdings bullets, check marks and arrows keep their codes and Word's widths
+  without the Microsoft fonts — in the browser, the desktop app and the converter. The Unicode stand-in of the previous
+  entry stays as the fallback when no symbol substitute is there.
+- NuGet: the native library (`UniversalOffice.Native`, and so `.Docx`, `.Xlsx`, `.Pptx`, `.Converter`) has the same five
+  fonts compiled in and finds them with no `FontDirectories` and no OS package; the machine's own fonts still win. The
+  package licence becomes `MIT AND OFL-1.1`; the font licences and FONTLOGs are in `licenses/rust/texts/symbol-fonts/`.
+- The fonts keep their own names (Wingdings and Webdings are Microsoft trademarks). `tools/fonts/symbols/fetch.mjs`
+  downloads them at a pinned commit and checks their sha256; `tools/fonts/symbols/measure.py` measures any candidate
+  against the Microsoft files of a Windows machine.
+
 ### Write layout: symbol fonts without the font (server PDF, open-font viewer)
 
 - A run or a list bullet in Wingdings, Wingdings 2, Wingdings 3 or Webdings, when the machine does not have the font

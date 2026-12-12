@@ -198,6 +198,43 @@ fn m1_embedding_variants() {
     });
 }
 
+/// Shaped glyphs (`encode_gid`): identity CIDs, aliases with multi-code-point texts, empty texts, `.notdef`, mixed with
+/// missing characters, placed with `shaped_glyphs`, then the build (subset of every aliased glyph, the CIDToGIDMap).
+#[test]
+fn m1_shaped_glyphs() {
+    let f = fonts();
+    for compress in [false, true] {
+        assert_no_leak(|| {
+            let mut d = PdfDocument::new(Vec::new(), compress);
+            let font = d.embed_font("F", Arc::clone(&f.bytes[0]), f.faces[0].clone());
+            let ef = d.font_mut(font).unwrap();
+            let mut r = Rng::new(7);
+            for i in 0..2_000u32 {
+                let n = r.below(5);
+                let cluster: Vec<u32> = (0..n).map(|_| 0x20 + r.below(0x700) as u32).collect();
+                if i % 3 == 0 {
+                    ef.encode(0x20 + r.below(0x700) as u32);
+                }
+                ef.encode_gid(r.below(3_000) as u32, &cluster);
+            }
+            ef.encode_gid(0x1_0000, &[0x11_0000, 0xd800]);
+            ef.encode_gid(7, &[0x41; 400]);
+            let mut p = d.add_page(100.0, 100.0);
+            let glyphs: Vec<uo_pdf::PlacedShapedGlyph> = (0..40u32)
+                .map(|i| uo_pdf::PlacedShapedGlyph {
+                    gid: i * 7,
+                    cluster: if i % 2 == 0 { &[0x644, 0x627] } else { &[] },
+                    x_pt: f64::from(i) * 5.0,
+                    baseline_from_top_pt: 50.0,
+                })
+                .collect();
+            p.shaped_glyphs(font, 12.0, &RED, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+            p.finish().unwrap();
+            d.build().unwrap().len()
+        });
+    }
+}
+
 #[test]
 fn m1_limits_and_error_paths() {
     // a page over each limit, then the failing build

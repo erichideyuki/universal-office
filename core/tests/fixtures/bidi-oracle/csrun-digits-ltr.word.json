@@ -1,0 +1,138 @@
+{
+ "case": "csrun-digits-ltr",
+ "app": "word",
+ "hyp": "H2",
+ "base": "ltr",
+ "text": "abc 123 def",
+ "runs": [
+  {
+   "start": 0,
+   "end": 4,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 4,
+   "end": 7,
+   "rtl": false,
+   "cs": true
+  },
+  {
+   "start": 7,
+   "end": 11,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    11
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "abc ",
+     "bidi": 0,
+     "x": 72.02,
+     "offsets": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "123",
+     "bidi": 0,
+     "x": 94.94,
+     "offsets": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 116.06,
+     "offsets": [
+      7
+     ]
+    },
+    {
+     "text": "def",
+     "bidi": 0,
+     "x": 119.54,
+     "offsets": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 137.3,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

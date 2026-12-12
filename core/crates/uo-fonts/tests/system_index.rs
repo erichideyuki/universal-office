@@ -160,7 +160,11 @@ fn the_families_come_in_index_order_without_the_typographic_names() {
 #[test]
 fn the_real_open_fonts_load() {
     let index = SystemFontIndex::with_roots(vec![repo_root().join("shared/fonts/files")], cache());
-    assert_eq!(index.entries().len(), 16);
+    // Liberation Serif/Mono, Carlito, Caladea (4 each) and the 5 symbol-font substitutes (plan A5)
+    assert_eq!(index.entries().len(), 21);
+    let p = index.pick("Shearwater", true, false).unwrap();
+    assert_eq!((p.family.as_str(), p.synth_bold), ("Shearwater", true));
+    assert!(p.face.face().is_symbol_font() && p.face.face().glyph_id(0xf0fc) != 0);
     let p = index.pick("Carlito", true, true).unwrap();
     assert_eq!((p.synth_bold, p.synth_italic), (false, false));
     assert!(p.face.face().glyph_id(u32::from('A')) != 0);
@@ -363,4 +367,37 @@ fn local_machine_index_numbers() {
         }
     });
     eprintln!("local index: 8 threads picking in parallel in {:.1} ms", started.elapsed().as_secs_f64() * 1000.0);
+}
+
+/// Plan A5: the symbol-font substitutes compiled into the library come after every scanned root, are read from the
+/// library (not the disk), and a family the machine has keeps winning.
+#[cfg(feature = "symbol-fonts")]
+#[test]
+fn the_bundled_symbol_fonts_come_last_and_load_from_the_library() {
+    let dir = TempDir::new("bundled");
+    let index = SystemFontIndex::with_roots(vec![dir.0.clone()], cache());
+    assert!(index.entries().is_empty(), "with_roots alone stays exact");
+    let index = index.with_bundled_fonts();
+    let mut families = index.families();
+    families.sort();
+    assert_eq!(families, ["Countersign", "Shearwater", "Shearwater 2", "Shearwater 3", "Skein"]);
+    for (family, code, advance) in [
+        ("Shearwater", 0xf0fc, 1609),
+        ("Shearwater 2", 0xf050, 1568),
+        ("Shearwater 3", 0xf021, 1825),
+        ("Skein", 0xf061, 2048),
+        ("Countersign", 0xf061, 1292),
+    ] {
+        let p = index.pick(family, false, false).unwrap();
+        let face = p.face.face();
+        assert!(face.is_symbol_font(), "{family}");
+        // the advance of the Microsoft font's code (Wingdings ✓, Wingdings 2 0x50, Wingdings 3 0x21, Webdings 0x61, Symbol α)
+        assert_eq!(face.advance_width(face.glyph_id(code)), advance, "{family}");
+        assert!(p.key.contains("<uo-fonts symbol-fonts>"), "{}", p.key);
+    }
+    // a scanned font of the same family comes first
+    std::fs::copy(repo_root().join("shared/fonts/files/skein-regular.ttf"), dir.0.join("skein-regular.ttf")).unwrap();
+    let index = SystemFontIndex::with_roots(vec![dir.0.clone()], cache()).with_bundled_fonts();
+    assert!(index.pick("Skein", false, false).unwrap().key.contains(&*dir.0.to_string_lossy()));
+    assert_eq!(index.entries().len(), 6);
 }

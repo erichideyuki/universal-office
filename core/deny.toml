@@ -19,6 +19,19 @@ deny = [
 [licenses]
 allow = ["MIT", "Apache-2.0", "BSD-3-Clause"]
 confidence-threshold = 0.8
+# Named exceptions, one per crate (gate 1 of uo-fonts-shape, "Exceção só por crate"): the global list above stays as it
+# is; each crate below may also use the licence it names, and nothing else gets it. All come with harfrust 0.16.2
+# (uo-fonts feature `shape`). yoke and zerofrom are linked (Unicode-3.0, the ICU4X licence); their `-derive` halves and
+# unicode-ident (`(MIT OR Apache-2.0) AND Unicode-3.0`, under syn) run only at build time as proc-macros; foldhash
+# (Zlib) is read-fonts' hasher. tools/licenses/gen-notices.mjs reads these exceptions too and ships each one's notice.
+exceptions = [
+    { crate = "yoke", allow = ["Unicode-3.0"] },
+    { crate = "yoke-derive", allow = ["Unicode-3.0"] },
+    { crate = "zerofrom", allow = ["Unicode-3.0"] },
+    { crate = "zerofrom-derive", allow = ["Unicode-3.0"] },
+    { crate = "unicode-ident", allow = ["Unicode-3.0"] },
+    { crate = "foldhash", allow = ["Zlib"] },
+]
 
 [licenses.private]
 ignore = false

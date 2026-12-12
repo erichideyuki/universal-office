@@ -43,7 +43,10 @@ fn read_fonts(dir: &std::path::Path) -> Vec<(String, Vec<u8>)> {
             let p = e.unwrap().path();
             let name = p.file_name()?.to_str()?.to_owned();
             let lower = name.to_ascii_lowercase();
-            (lower.ends_with(".ttf") || lower.ends_with(".otf")).then(|| (name, std::fs::read(&p).unwrap()))
+            // the text fonts (the 0.9 set): the symbol-font substitutes of plan A5 have no `A` and are symbol-encoded
+            // (tested in system_index.rs and uo-docx-layout's symbol_fonts.rs)
+            let symbol = ["shearwater", "skein", "countersign"].iter().any(|s| lower.starts_with(s));
+            (!symbol && (lower.ends_with(".ttf") || lower.ends_with(".otf"))).then(|| (name, std::fs::read(&p).unwrap()))
         })
         .collect();
     out.sort();

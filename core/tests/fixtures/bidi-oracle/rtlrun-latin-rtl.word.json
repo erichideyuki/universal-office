@@ -1,0 +1,155 @@
+{
+ "case": "rtlrun-latin-rtl",
+ "app": "word",
+ "hyp": "H2",
+ "base": "rtl",
+ "text": "שלום xyz עולם",
+ "runs": [
+  {
+   "start": 0,
+   "end": 5,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 5,
+   "end": 8,
+   "rtl": true,
+   "cs": false
+  },
+  {
+   "start": 8,
+   "end": 13,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    13
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     8,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 447.34,
+     "offsets": [
+      8
+     ]
+    },
+    {
+     "text": "עולם",
+     "bidi": 1,
+     "x": 474.11,
+     "offsets": [
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "text": "xyz",
+     "bidi": 0,
+     "x": 474.1,
+     "offsets": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "שלום",
+     "bidi": 1,
+     "x": 520.1,
+     "offsets": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 520.06,
+     "offsets": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 444.46,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

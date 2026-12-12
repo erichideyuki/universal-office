@@ -13,9 +13,12 @@ use std::sync::Arc;
 use rustc_hash::FxHashMap;
 use uo_dml_render::PartSource;
 use uo_dml_render::model::FontFallback;
-use uo_dml_render::text::fallback::{FallbackCtx, complex_faces, fallback_families as powerpoint_families, panose_serif};
+use uo_dml_render::text::fallback::{
+    FallbackCtx, complex_faces_with, fallback_families_with as powerpoint_families, panose_serif, slot_face,
+};
 use uo_dml_render::text::{FaceKey, Kerning, MeasureReq, MeasureTable, StringKey, TextMetrics, split_face};
 use uo_fonts::Face;
+use uo_fonts::catalog::script_fallbacks::{WordChain, word_chain};
 use uo_jsnum::text::{split_js_space, trim};
 
 use crate::deck::Deck;
@@ -68,7 +71,16 @@ fn complex_face<S: FontSource + ?Sized>(
     ctx: &FallbackCtx<'_>,
 ) -> Option<Arc<Face>> {
     let serif = panose_serif(primary.metrics().panose.as_ref().map(|p| &p[..]));
-    complex_faces(cp, ctx, serif).into_iter().find_map(|fam| src.face(fam, bold, italic).filter(|f| f.glyph_id(cp) != 0))
+    complex_faces_with(cp, ctx, serif, slot_serif(src, cp, bold, italic, ctx))
+        .into_iter()
+        .find_map(|fam| src.face(fam, bold, italic).filter(|f| f.glyph_id(cp) != 0))
+}
+
+/// Whether the run's slot face for `cp` (`a:ea`/`a:cs`, explicit or through the theme) is a serif, when `src` knows the
+/// family (`None`: no slot face, or one the host does not have — PowerPoint's measured default then applies).
+fn slot_serif<S: FontSource + ?Sized>(src: &S, cp: u32, bold: bool, italic: bool, ctx: &FallbackCtx<'_>) -> Option<bool> {
+    let fam = slot_face(cp, ctx)?;
+    src.face_known(fam, bold, italic).map(|f| panose_serif(f.metrics().panose.as_ref().map(|p| &p[..])))
 }
 
 /// The default [`FontSource::fallback_ctx`]: the first family of PowerPoint's list for `cp`
@@ -86,7 +98,7 @@ pub fn powerpoint_chain<S: FontSource + ?Sized>(
         return None;
     }
     let serif = panose_serif(primary.metrics().panose.as_ref().map(|p| &p[..]));
-    for fam in powerpoint_families(cp, ctx, serif) {
+    for fam in powerpoint_families(cp, ctx, serif, slot_serif(src, cp, bold, italic, ctx)) {
         if let Some(f) = src.face(fam, bold, italic)
             && f.glyph_id(cp) != 0
         {
@@ -146,54 +158,13 @@ impl FontSource for PdfFonts<'_> {
     }
 }
 
-/// `FALLBACK_FAMILIES` of the Write layout (para.ts:186).
-const FALLBACK_FAMILIES: [&str; 7] =
-    ["Segoe UI Symbol", "Segoe UI Emoji", "Arial Unicode MS", "MS Gothic", "Cambria Math", "Segoe UI", "Arial"];
-
-/// `cjk(cp)` of the Write layout.
-fn cjk(cp: u32) -> bool {
-    (0x2e80..=0x9fff).contains(&cp)
-        || (0xac00..=0xd7af).contains(&cp)
-        || (0xf900..=0xfaff).contains(&cp)
-        || (0xff00..=0xffef).contains(&cp)
-        || (0x3000..=0x303f).contains(&cp)
-        || (0x20000..=0x2ffff).contains(&cp)
-}
-
-/// `classFallback(font)` of the Write layout: Courier New for a monospaced PANOSE, Arial for a sans serif one, else
-/// Times New Roman.
-fn class_fallback(font: &Face) -> &'static str {
-    if let Some(pn) = font.metrics().panose {
-        if pn.first() == Some(&2) && pn.get(3) == Some(&9) {
-            return "Courier New";
-        }
-        if pn.first() == Some(&2) && pn.get(1).is_some_and(|&x| (11..=15).contains(&x)) {
-            return "Arial";
-        }
-    }
-    "Times New Roman"
-}
-
 /// The families the Write layout tries for a character its face lacks (`fallbackOrder`, with Word's measured rules:
-/// Thai to Leelawadee UI, CJK to MS Mincho, Hangul to Malgun Gothic), in order.
+/// Thai to Leelawadee UI, CJK to MS Mincho, Hangul to Malgun Gothic), in order: the frozen TS chain, kept in one place
+/// as `uo_fonts::catalog::script_fallbacks::word_chain` (this copy's CJK test takes the supplementary ideographic planes).
 #[must_use]
 pub fn fallback_families(cp: u32, primary: &Face) -> Vec<&'static str> {
-    let mut out = Vec::with_capacity(11);
-    if (0x0e00..=0x0e7f).contains(&cp) {
-        out.push("Leelawadee UI");
-    }
-    if cjk(cp) {
-        let hangul = (0xac00..=0xd7af).contains(&cp) || (0x1100..=0x11ff).contains(&cp) || (0x3130..=0x318f).contains(&cp);
-        out.push(if hangul { "Malgun Gothic" } else { "MS Mincho" });
-    }
-    if (0x2190..=0x21ff).contains(&cp) || (0x25a0..=0x25ff).contains(&cp) {
-        out.push(class_fallback(primary));
-        out.push("Cambria Math");
-    } else if (0x2200..=0x22ff).contains(&cp) || (0x2980..=0x29ff).contains(&cp) {
-        out.push("Cambria Math");
-    }
-    out.extend(FALLBACK_FAMILIES);
-    out
+    let rules = WordChain { scripts: None, east_asian: true, thai: true, supplementary_cjk: true };
+    word_chain(cp, primary.metrics().panose.as_ref().map(|p| &p[..]), rules)
 }
 
 /// The default [`FontSource::fallback`]: the first face of [`fallback_families`] (as `src` answers each family, its

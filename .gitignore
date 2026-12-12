@@ -66,6 +66,19 @@ site/assets/fonts/liberationserif-*.ttf
 site/assets/fonts/liberationmono-*.ttf
 site/assets/fonts/LICENSE-carlito.txt
 site/assets/fonts/LICENSE-caladea.txt
+# … e as substitutas das fontes de símbolos (Shearwater 1-3, Skein, Countersign; plano A5)
+**/demo/fonts/shearwater*-regular.ttf
+**/demo/fonts/skein-regular.ttf
+**/demo/fonts/countersign-regular.ttf
+**/demo/fonts/LICENSE-shearwater*.txt
+**/demo/fonts/LICENSE-skein.txt
+**/demo/fonts/LICENSE-countersign.txt
+site/assets/fonts/shearwater*-regular.ttf
+site/assets/fonts/skein-regular.ttf
+site/assets/fonts/countersign-regular.ttf
+site/assets/fonts/LICENSE-shearwater*.txt
+site/assets/fonts/LICENSE-skein.txt
+site/assets/fonts/LICENSE-countersign.txt
 
 # Build de publicação dos produtos (tools/build-pkg.mjs) — publicar de dentro dela
 **/packages/*/publish/

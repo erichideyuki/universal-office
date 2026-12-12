@@ -1,0 +1,158 @@
+{
+ "case": "rtlrun-digits-ltr",
+ "app": "word",
+ "hyp": "H2",
+ "base": "ltr",
+ "text": "Total 123 items",
+ "runs": [
+  {
+   "start": 0,
+   "end": 6,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 6,
+   "end": 9,
+   "rtl": true,
+   "cs": false
+  },
+  {
+   "start": 9,
+   "end": 15,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    15
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     14,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "Total ",
+     "bidi": 0,
+     "x": 72.02,
+     "offsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "123",
+     "bidi": 0,
+     "x": 105.14,
+     "offsets": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 126.14,
+     "offsets": [
+      9
+     ]
+    },
+    {
+     "text": "items",
+     "bidi": 0,
+     "x": 129.62,
+     "offsets": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 159.86,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

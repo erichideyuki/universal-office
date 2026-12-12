@@ -1,0 +1,158 @@
+{
+ "case": "br-unmatched-open-rtl",
+ "app": "word",
+ "hyp": "H3",
+ "base": "rtl",
+ "text": "שלום (abc עולם",
+ "runs": [
+  {
+   "start": 0,
+   "end": 14,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    14
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     10,
+     1
+    ]
+   ],
+   "elements": [
+    {
+     "text": "שלום",
+     "bidi": 1,
+     "x": 469.22,
+     "offsets": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 469.18,
+     "offsets": [
+      4
+     ]
+    },
+    {
+     "text": "(",
+     "bidi": 0,
+     "x": 472.66,
+     "offsets": [
+      5
+     ]
+    },
+    {
+     "text": "abc ",
+     "bidi": 0,
+     "x": 477.34,
+     "offsets": [
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "עולם",
+     "bidi": 1,
+     "x": 523.55,
+     "offsets": [
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 440.62,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [
+  {
+   "offset": 5,
+   "ch": "(",
+   "parity": 0,
+   "gid": 11,
+   "plain": 11,
+   "mirror": null,
+   "mirrored": false
+  }
+ ],
+ "ambiguous": []
+}

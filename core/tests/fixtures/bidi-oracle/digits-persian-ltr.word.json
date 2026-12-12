@@ -1,0 +1,119 @@
+{
+ "case": "digits-persian-ltr",
+ "app": "word",
+ "hyp": "H6",
+ "base": "ltr",
+ "text": "abc ۱۲۳ def",
+ "runs": [
+  {
+   "start": 0,
+   "end": 11,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    11
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "abc ",
+     "bidi": 0,
+     "x": 72.02,
+     "offsets": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "۱۲۳ ",
+     "bidi": 0,
+     "x": 94.94,
+     "offsets": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "def",
+     "bidi": 0,
+     "x": 120.62,
+     "offsets": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 138.38,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

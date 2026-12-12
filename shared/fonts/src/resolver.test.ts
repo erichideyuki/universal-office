@@ -86,6 +86,19 @@ describe('FontResolver — ordem de resolução', () => {
     expect(r.cssStack('Arial Unicode MS', ['Calibri', 'Aptos'])).toBe('"Liberation Sans", sans-serif');
   });
 
+  it('fontes de símbolos ausentes usam as substitutas abertas (mesmos códigos e advances; só a regular)', async () => {
+    const symbols = ['shearwater', 'shearwater2', 'shearwater3', 'skein', 'countersign'].map((f) => `${f}-regular.ttf`);
+    const r = new FontResolver(fakeEnv({ files: [...ALL_BUNDLED, ...symbols] }).env);
+    r.configure({ baseUrl: '/f' });
+    const rs = await r.resolve(['Wingdings', 'Wingdings 2', 'Wingdings 3', 'Webdings', 'Symbol']);
+    expect(rs.map((x) => `${x.source}:${x.cssFamily}`)).toEqual([
+      'substitute:Shearwater', 'substitute:Shearwater 2', 'substitute:Shearwater 3', 'substitute:Skein', 'substitute:Countersign',
+    ]);
+    expect(rs[0]!.faces.regular).toBeDefined();
+    // a bold that has no file stays undefined (the engine synthesises it)
+    expect(await r.loadFace(rs[0]!, 'bold')).toBeUndefined();
+  });
+
   it('sem base das embarcadas: substituta indisponível cai no padrão (sem bytes)', async () => {
     const r = new FontResolver(fakeEnv().env);
     const [x] = await r.resolve(['Calibri']);

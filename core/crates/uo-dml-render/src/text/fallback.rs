@@ -4,16 +4,21 @@
 //! the face of each character read back from PowerPoint's PDF.
 //!
 //! PowerPoint classifies every character: **East Asian** (Han, kana, Hangul, Bopomofo, full-width forms, CJK punctuation;
-//! the ambiguous symbols too when the run is East Asian), **complex script** (Thai, Arabic, Hebrew, the Indic scripts) or
-//! **latin** (the rest). An East Asian character takes the run's `a:ea` face (a theme `a:ea` of `""` resolves through the
+//! the ambiguous symbols too when the run is East Asian), **complex script** (Thai, Lao, Khmer, Arabic, Hebrew, the Indic
+//! scripts; Lao and Khmer since the 2026-12 measurement) or **latin** (the rest). An East Asian character takes the run's
+//! `a:ea` face (a theme `a:ea` of `""` resolves through the
 //! theme's `a:font script` entry of the run's language: `ja` → `Jpan`, `zh-CN` → `Hans`, `zh-TW` → `Hant`, `ko` → `Hang`),
 //! a complex-script character the run's `a:cs` face (`th` → `Thai`, `ar` → `Arab`, `he` → `Hebr`, `hi` → `Deva`); when
 //! that face is absent, not installed or lacks the glyph, Windows' fallback of the character's script decides
-//! ([`script_default`]: MS Gothic, or MS Mincho under a serif latin face; Malgun Gothic for Hangul; Angsana New for Thai;
-//! Arial for Arabic and Hebrew; Nirmala UI for the Indic scripts — Mangal only through a Hindi run's slot; ...). A latin
-//! character the latin face lacks goes straight to the script default. Office's cloud fonts (Angsana New, Mangal...) are
-//! fetched when a face asks for them by name and then stay loaded in the session: a fresh PowerPoint draws Devanagari
-//! in Nirmala UI, one that loaded Mangal earlier uses Mangal (measured; the table is the fresh-session answer).
+//! ([`script_defaults`], the PowerPoint table of `uo_fonts::catalog::script_fallbacks`: MS Gothic, or under a serif
+//! latin face MS Mincho when loaded, else Yu Gothic; Malgun Gothic for Hangul; Angsana New for Thai, Leelawadee UI under a
+//! named `a:cs`; Arial for Arabic and Hebrew; Nirmala UI for the Indic scripts — Mangal only through a Hindi run's slot;
+//! ...). A latin character the latin face lacks goes straight to the script defaults. Office's cloud fonts (Angsana New,
+//! Mangal, MS Mincho, PMingLiU on a Windows without them...) are fetched when a face asks for them by name and then stay
+//! loaded in the session: a fresh PowerPoint draws Devanagari in Nirmala UI, one that loaded Mangal earlier uses Mangal
+//! (measured; the table is the fresh-session answer, with the loaded face first where both were seen). Re-measured
+//! 2026-12-11 with fresh PowerPoint processes (`write/tools/fallback-lab`, `core/tests/fixtures/fallback-oracle/ppt.json`,
+//! record `uo-fonts.md` "Script fallbacks measured in Office (2026-12)").
 //!
 //! [`fallback_families`] gives the families to try, in order; the host checks each for the glyph (its own substitution
 //! applies: a family it does not have is skipped, so the answer stays deterministic for a given font set — the open
@@ -23,6 +28,8 @@
 //! A complex-script character goes to the complex-script faces **even when the latin face has it** (measured: Arabic
 //! and Hebrew in Calibri, Segoe UI, Times New Roman, Arial or Liberation Sans are drawn in the `a:cs`/default face, Arial):
 //! [`complex_faces`]. East Asian and latin characters take the latin face whenever it has the glyph.
+
+use uo_fonts::catalog::script_fallbacks::{self as table, FallbackStyle, OfficeApp};
 
 /// The class PowerPoint gives a character.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -108,6 +115,8 @@ fn cs_script(lang: &str) -> Option<&'static str> {
         "ml" => "Mlym",
         "or" => "Orya",
         "si" => "Sinh",
+        "lo" => "Laoo",
+        "km" => "Khmr",
         _ => return None,
     })
 }
@@ -135,9 +144,11 @@ fn ambiguous(cp: u32) -> bool {
     matches!(cp, 0x2460..=0x24ff | 0x2500..=0x257f | 0x25a0..=0x25ff | 0x2600..=0x26ff | 0x2700..=0x27bf)
 }
 
+/// Thai, Arabic, Hebrew, the Indic scripts, and (2026-12 measurement) Lao and Khmer: a `lo-LA`/`km-KH` run draws them
+/// with the theme's `Laoo`/`Khmr` face (DokChampa, DaunPenh), a named `a:cs` face lacking them gives Leelawadee UI.
 fn complex(cp: u32) -> bool {
     matches!(cp, 0x0590..=0x05ff | 0x0600..=0x06ff | 0x0750..=0x077f | 0x08a0..=0x08ff | 0x0900..=0x0dff | 0x0e00..=0x0e7f
-        | 0xfb1d..=0xfb4f | 0xfb50..=0xfdff | 0xfe70..=0xfeff)
+        | 0x0e80..=0x0eff | 0x1780..=0x17ff | 0x19e0..=0x19ff | 0xfb1d..=0xfb4f | 0xfb50..=0xfdff | 0xfe70..=0xfeff)
 }
 
 /// The class of `cp` for a run of `ctx`.
@@ -182,75 +193,62 @@ pub fn slot_face<'a>(cp: u32, ctx: &FallbackCtx<'a>) -> Option<&'a str> {
     }
 }
 
-/// Windows' fallback face of `cp`'s script as PowerPoint gets it (no slot face, or the slot face lacks the glyph);
-/// `serif`: the run's latin face is a serif (PANOSE serif style), which turns the Japanese and Chinese defaults to their
-/// Mincho/Ming faces. `slot_missed`: a complex-script slot face was named but lacks the glyph (Arabic and Hebrew then go
-/// to Times New Roman, measured under a Mangal slot).
+/// Windows' fallback faces of `cp`'s script as PowerPoint gets it (no slot face, or the slot face lacks the glyph): the
+/// PowerPoint table of `uo_fonts::catalog::script_fallbacks` (measured 2026-12, `write/tools/fallback-lab`; it confirms
+/// this module's wave-5 rows and corrects two of them, see that module). `serif`: the run's latin face is a serif
+/// (PANOSE serif style), which turns the Japanese and Chinese defaults to their serif faces. `slot`: a slot face was
+/// named but lacks the glyph, with whether THAT face is a serif (`None` when the host does not know the face: taken
+/// as serif, the wave-5 Mangal slot) — Arabic and Hebrew then go to Times New Roman under a serif slot face (measured:
+/// Mangal through a Hindi run's theme slot; Cambria, Georgia) and to Arial under a sans one (Aptos). `explicit`: the
+/// slot face is the run's own `a:cs` (not a theme `a:font script` entry): Thai then goes to Leelawadee UI (measured
+/// with an explicit `a:cs` only; a theme slot keeps Angsana New, the wave-5 `th-TH` line).
+#[must_use]
+pub fn script_defaults(cp: u32, serif: bool, slot: Option<Option<bool>>, explicit: bool) -> &'static [&'static str] {
+    let Some(script) = table::script_of(cp) else { return &[] };
+    let (serif, slot_named) = match (script, slot) {
+        (table::Script::Arab | table::Script::Hebr, Some(slot_serif)) => (slot_serif.unwrap_or(true), true),
+        (table::Script::Thai, Some(_)) => (serif, explicit),
+        (_, slot) => (serif, slot.is_some()),
+    };
+    table::script_fallbacks(OfficeApp::PowerPoint, script, FallbackStyle { serif, slot_named })
+}
+
+/// The first of [`script_defaults`] (the face Office draws when it has every font of the table); `slot_missed`: an
+/// explicit slot face lacks the character.
 #[must_use]
 pub fn script_default(cp: u32, serif: bool, slot_missed: bool) -> Option<&'static str> {
-    Some(match cp {
-        _ if hangul(cp) => "Malgun Gothic",
-        _ if bopomofo(cp) => {
-            if serif {
-                "PMingLiU"
-            } else {
-                "Microsoft JhengHei"
-            }
+    script_defaults(cp, serif, slot_missed.then_some(None), slot_missed).first().copied()
+}
+
+fn push_new<'a>(out: &mut Vec<&'a str>, fams: &[&'a str]) {
+    for &f in fams {
+        if !out.contains(&f) {
+            out.push(f);
         }
-        _ if east_asian(cp) => {
-            if serif {
-                "MS Mincho"
-            } else {
-                "MS Gothic"
-            }
-        }
-        0x0e00..=0x0e7f => "Angsana New",
-        0x0590..=0x05ff | 0xfb1d..=0xfb4f | 0x0600..=0x06ff | 0x0750..=0x077f | 0x08a0..=0x08ff | 0xfb50..=0xfdff | 0xfe70..=0xfeff => {
-            if slot_missed {
-                "Times New Roman"
-            } else {
-                "Arial"
-            }
-        }
-        0x0900..=0x0dff => "Nirmala UI",
-        0x0e80..=0x0eff | 0x1780..=0x17ff | 0x19e0..=0x19ff => "Leelawadee UI",
-        0x1000..=0x109f | 0xa9e0..=0xa9ff | 0xaa60..=0xaa7f => "Myanmar Text",
-        0x0f00..=0x0fff => "Microsoft Himalaya",
-        0x1200..=0x139f | 0x2d80..=0x2ddf | 0xab00..=0xab2f | 0x07c0..=0x07ff | 0x2d30..=0x2d7f => "Ebrima",
-        0x10a0..=0x10ff | 0x2d00..=0x2d2f | 0x0530..=0x058f | 0xfb13..=0xfb17 => "Sylfaen",
-        0x1800..=0x18af => "Mongolian Baiti",
-        0xa000..=0xa4cf => "Microsoft Yi Baiti",
-        0x13a0..=0x13ff | 0xab70..=0xabbf | 0x1400..=0x167f | 0x18b0..=0x18ff => "Gadugi",
-        0x0700..=0x074f => "Segoe UI Historic",
-        0x0780..=0x07bf => "MV Boli",
-        0x2190..=0x21ff | 0x2200..=0x22ff | 0x27c0..=0x27ef | 0x2980..=0x2aff | 0x1d400..=0x1d7ff => "Cambria Math",
-        0x2300..=0x23ff | 0x2460..=0x27bf | 0x2b00..=0x2bff => "Segoe UI Symbol",
-        0x1f000..=0x1faff => "Segoe UI Emoji",
-        _ => return None,
-    })
+    }
 }
 
 /// The faces PowerPoint draws a complex-script character with whatever the latin face covers: the run's complex-script
-/// slot face, then the script default (Times New Roman for Arabic/Hebrew after a named slot face); empty for the other
-/// classes. The host takes the first it has with the glyph, else the run's own face.
+/// slot face, then the script defaults (those of a named slot face first); empty for the other classes. The host takes
+/// the first it has with the glyph, else the run's own face.
 #[must_use]
 pub fn complex_faces<'a>(cp: u32, ctx: &FallbackCtx<'a>, serif: bool) -> Vec<&'a str> {
+    complex_faces_with(cp, ctx, serif, None)
+}
+
+/// [`complex_faces`] with the class of the slot face when the host knows it (`slot_serif`).
+#[must_use]
+pub fn complex_faces_with<'a>(cp: u32, ctx: &FallbackCtx<'a>, serif: bool, slot_serif: Option<bool>) -> Vec<&'a str> {
     if char_class(cp, ctx) != CharClass::Complex {
         return Vec::new();
     }
-    let mut out: Vec<&'a str> = Vec::with_capacity(3);
+    let mut out: Vec<&'a str> = Vec::with_capacity(4);
     let slot = slot_face(cp, ctx);
     if let Some(s) = slot {
         out.push(s);
-        if let Some(d) = script_default(cp, serif, true) {
-            out.push(d);
-        }
+        push_new(&mut out, script_defaults(cp, serif, Some(slot_serif), non_empty(ctx.cs).is_some()));
     }
-    if let Some(d) = script_default(cp, serif, false)
-        && !out.contains(&d)
-    {
-        out.push(d);
-    }
+    push_new(&mut out, script_defaults(cp, serif, None, false));
     out
 }
 
@@ -258,39 +256,36 @@ pub fn complex_faces<'a>(cp: u32, ctx: &FallbackCtx<'a>, serif: bool) -> Vec<&'a
 pub const FALLBACK_TAIL: [&str; 6] = ["Segoe UI Symbol", "Segoe UI Emoji", "MS Gothic", "Cambria Math", "Segoe UI", "Arial"];
 
 /// The families PowerPoint tries for `cp` when the run's latin face lacks it, in order: the run's slot face (East Asian
-/// or complex script), the script default (with `slot_missed` when a slot face was named), then [`FALLBACK_TAIL`].
+/// or complex script), the script defaults (those of a named complex-script slot first), then [`FALLBACK_TAIL`].
 /// The host takes the first family it has whose face has the glyph.
 #[must_use]
 pub fn fallback_families<'a>(cp: u32, ctx: &FallbackCtx<'a>, serif: bool) -> Vec<&'a str> {
-    let mut out: Vec<&'a str> = Vec::with_capacity(9);
+    fallback_families_with(cp, ctx, serif, None)
+}
+
+/// [`fallback_families`] with the class of the slot face when the host knows it (`slot_serif`).
+#[must_use]
+pub fn fallback_families_with<'a>(cp: u32, ctx: &FallbackCtx<'a>, serif: bool, slot_serif: Option<bool>) -> Vec<&'a str> {
+    let mut out: Vec<&'a str> = Vec::with_capacity(10);
     let slot = slot_face(cp, ctx);
     if let Some(s) = slot {
         out.push(s);
     }
-    // the slot face missing or lacking the glyph: the measured default of a NAMED complex-script slot differs (Times
-    // New Roman for Arabic/Hebrew); an East Asian slot falls to the plain default
+    // the slot face missing or lacking the glyph: the measured defaults of a NAMED complex-script slot differ (Times
+    // New Roman for Arabic/Hebrew under a serif slot face, Leelawadee UI for Thai); an East Asian slot falls to the
+    // plain defaults
     let named_cs = slot.is_some() && char_class(cp, ctx) == CharClass::Complex;
-    if named_cs && let Some(d) = script_default(cp, serif, true) {
-        out.push(d);
+    if named_cs {
+        push_new(&mut out, script_defaults(cp, serif, Some(slot_serif), non_empty(ctx.cs).is_some()));
     }
-    if let Some(d) = script_default(cp, serif, false)
-        && !out.contains(&d)
-    {
-        out.push(d);
-    }
-    for f in FALLBACK_TAIL {
-        if !out.contains(&f) {
-            out.push(f);
-        }
-    }
+    push_new(&mut out, script_defaults(cp, serif, None, false));
+    push_new(&mut out, &FALLBACK_TAIL);
     out
 }
 
-/// PANOSE serif test of the latin face: family kind 2 (Latin text) with a serif style 2–10 (11–15 are the sans styles).
-#[must_use]
-pub fn panose_serif(panose: Option<&[u8]>) -> bool {
-    panose.is_some_and(|p| p.first() == Some(&2) && p.get(1).is_some_and(|s| (2..=10).contains(s)))
-}
+/// PANOSE serif test of the latin face (`uo_fonts::catalog::script_fallbacks::panose_serif`): family kind 2 (Latin
+/// text) with a serif style 2–10 (11–15 are the sans styles).
+pub use table::panose_serif;
 
 #[cfg(test)]
 mod tests {
@@ -352,6 +347,31 @@ mod tests {
         assert_eq!(fams('★', &e, false)[0], "MS Mincho");
         assert_eq!(fams('ภ', &e, false)[0], "Tahoma");
         assert_eq!(fams('ह', &e, false), ["Tahoma", "Nirmala UI"]);
+    }
+
+    #[test]
+    fn the_2026_12_measurement() {
+        // fresh PowerPoint (write/tools/fallback-lab, fixtures/fallback-oracle/ppt.json)
+        let c = FallbackCtx::default();
+        assert_eq!(fallback_families(u32::from('漢'), &c, true)[..2], ["MS Mincho", "Yu Gothic"]);
+        assert_eq!(fallback_families(u32::from('ㄅ'), &c, true)[..2], ["PMingLiU", "SimSun"]);
+        assert_eq!(fams('←', &c, true), ["Times New Roman", "Cambria Math"]);
+        assert_eq!(fams('←', &c, false)[0], "Cambria Math");
+        assert_eq!(fams('ພ', &c, false)[0], "Leelawadee UI");
+        // a named a:cs face lacking the character: Thai to Leelawadee UI, Arabic by the class of that face
+        let named = FallbackCtx { cs: Some("Aptos"), ..FallbackCtx::default() };
+        assert_eq!(fams('ภ', &named, false), ["Aptos", "Leelawadee UI"]);
+        assert_eq!(fallback_families_with(u32::from('ع'), &named, false, Some(false))[..2], ["Aptos", "Arial"]);
+        assert_eq!(fallback_families_with(u32::from('ع'), &named, false, Some(true))[..3], ["Aptos", "Times New Roman", "Arial"]);
+        assert_eq!(complex_faces_with(u32::from('ע'), &named, false, Some(false)), ["Aptos", "Arial"]);
+        // Lao and Khmer runs take the theme's Laoo/Khmr face
+        let scripts: Vec<(Box<str>, Box<str>)> =
+            [("Laoo", "DokChampa"), ("Khmr", "DaunPenh")].iter().map(|(a, b)| (Box::from(*a), Box::from(*b))).collect();
+        let lo = FallbackCtx { lang: Some("lo-LA"), cs: Some(""), scripts: &scripts, ..FallbackCtx::default() };
+        assert_eq!(fams('ພ', &lo, false)[0], "DokChampa");
+        let km = FallbackCtx { lang: Some("km-KH"), cs: Some(""), scripts: &scripts, ..FallbackCtx::default() };
+        assert_eq!(fams('ភ', &km, false)[0], "DaunPenh");
+        assert!(scripts_for_lang(Some("lo-LA")).contains(&"Laoo"));
     }
 
     #[test]

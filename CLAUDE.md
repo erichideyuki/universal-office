@@ -11,7 +11,9 @@
   paid edition and no non-commercial clause. The only exceptions are
   third-party data, each with its license texts in its own package:
   `@universal-office/font-files` = `OFL-1.1 AND Apache-2.0` (Liberation and
-  Carlito OFL, Caladea Apache), Hunspell `MPL-1.1 AND MIT` (with the
+  Carlito OFL, Caladea Apache; also the OFL symbol-font stand-ins Shearwater 1-3, Skein and
+  Countersign from open-metric-fonts, which are also compiled into the native library: the NuGet
+  `UniversalOffice.Native` is `MIT AND OFL-1.1`, their texts in `licenses/rust/texts/symbol-fonts/`), Hunspell `MPL-1.1 AND MIT` (with the
   emscripten runtime), pt-BR dictionary MPL-1.1, en-US SCOWL license, es
   `GPL-3.0-or-later OR LGPL-3.0-or-later OR MPL-1.1+`, hyphenation patterns
   from hyph-utf8 (notices in `THIRD-PARTY-NOTICES.md`, on npm and on
@@ -95,7 +97,10 @@ container to extract the font, a bundle with the font in base64.
 Write, Sheet and Slides resolve fonts the SAME way. The browser side is `shared/fonts` (`@universal-office/fonts`): the
 resolver of the web components (`FontResolver`: host → Local Font Access → embedded → the page's `@font-face` → installed by
 name → metric-compatible substitute → Liberation Sans; the Write engine measures and embeds only with the font FILE, so
-"installed by name" becomes the substitute, the same on screen and in the PDF), the catalog of substitutes, the desktop app's
+"installed by name" becomes the substitute, the same on screen and in the PDF), the catalog of substitutes (also the symbol
+fonts: Wingdings/Wingdings 2/Wingdings 3/Webdings/Symbol → Shearwater/Shearwater 2/Shearwater 3/Skein/Countersign, OFL, same
+codes and advances, drawn through their symbol `cmap`; `tools/fonts/symbols/`; the native library has them compiled in,
+uo-fonts feature `symbol-fonts`), the desktop app's
 OS font module (`node/system-fonts.cjs`) and the OPEN substitutes (`files/`: Carlito, Caladea, Liberation Serif/Mono —
 `npm run fonts:sync` copies them to the demos/site). The engine side is `core/crates/uo-fonts` (sfnt parsing, metrics,
 kerning, subsetting, embedding, the hyphenation patterns, the system font index of the native library). Fonts embedded in the

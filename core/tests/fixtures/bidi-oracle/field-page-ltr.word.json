@@ -1,0 +1,139 @@
+{
+ "case": "field-page-ltr",
+ "app": "word",
+ "hyp": "H7",
+ "base": "ltr",
+ "text": "Page 1 שלום",
+ "runs": [
+  {
+   "start": 0,
+   "end": 5,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 5,
+   "end": 6,
+   "rtl": false,
+   "cs": false,
+   "field": "PAGE"
+  },
+  {
+   "start": 6,
+   "end": 11,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    11
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "elements": [
+    {
+     "text": "Page ",
+     "bidi": 0,
+     "x": 72.02,
+     "offsets": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "1",
+     "bidi": 0,
+     "x": 102.74,
+     "offsets": [
+      5
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 109.82,
+     "offsets": [
+      6
+     ]
+    },
+    {
+     "text": "שלום",
+     "bidi": 1,
+     "x": 138.91,
+     "offsets": [
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 138.86,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

@@ -14,10 +14,23 @@ reader does not have those fonts.
 | `liberationmono-*.ttf` | Liberation Mono | Courier New | SIL OFL 1.1 — `LICENSE-liberation.txt` |
 | `carlito-*.ttf` | Carlito | Calibri | SIL OFL 1.1 — `LICENSE-carlito.txt` |
 | `caladea-*.ttf` | Caladea | Cambria | Apache License 2.0 — `LICENSE-caladea.txt` |
+| `shearwater-regular.ttf` | Shearwater | Wingdings | SIL OFL 1.1 — `LICENSE-shearwater.txt` |
+| `shearwater2-regular.ttf` | Shearwater 2 | Wingdings 2 | SIL OFL 1.1 — `LICENSE-shearwater2.txt` |
+| `shearwater3-regular.ttf` | Shearwater 3 | Wingdings 3 | SIL OFL 1.1 — `LICENSE-shearwater3.txt` |
+| `skein-regular.ttf` | Skein | Webdings | SIL OFL 1.1 — `LICENSE-skein.txt` |
+| `countersign-regular.ttf` | Countersign | Symbol | SIL OFL 1.1 — `LICENSE-countersign.txt` |
 
-Each family comes in four files: `-regular`, `-bold`, `-italic` and
+Each text family comes in four files: `-regular`, `-bold`, `-italic` and
 `-bolditalic`. The components download a file only when a document uses that
 family and style.
+
+The five symbol fonts (from [open-metric-fonts](https://github.com/open-metric-fonts/open-metric-fonts),
+regular only) hold every code of the Office font they stand in for at the same
+place (the symbol `cmap`) with the same advance and line height, so a document's
+Wingdings bullets, check marks and arrows keep their codes and their widths
+without the Microsoft fonts. They have their own names and their own glyphs
+(from Noto Sans Symbols and Symbols 2, Noto Sans Math, STIX Two Math); the
+components ask for them when a document asks for the Microsoft font.
 
 ## Installation
 

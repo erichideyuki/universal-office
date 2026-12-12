@@ -27,12 +27,28 @@ pub struct PdfOutlineItem {
     pub top_pt: f64,
 }
 
-/// A glyph already placed: the glyph id (= CID), the code point (for ToUnicode, registered by
-/// [`crate::PageWriter::encode`]) and the position in points.
+/// A glyph already placed: the CID (what [`crate::PageWriter::encode`] or [`crate::PageWriter::encode_gid`]
+/// returned: the glyph id, or a CID of its own past the font's glyphs), the code point (informational: ToUnicode is
+/// recorded by the encode call) and the position in points. Shaped glyphs go through [`PlacedShapedGlyph`].
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct PlacedGlyph {
+    /// the CID to write
     pub gid: u32,
     pub code_point: u32,
+    /// absolute x on the page, in points (origin at the top left)
+    pub x_pt: f64,
+    /// y of the baseline from the TOP of the page, in points
+    pub baseline_from_top_pt: f64,
+}
+
+/// A shaped glyph to place with [`crate::PageWriter::shaped_glyphs`], which records it
+/// ([`crate::EmbeddedFont::encode_gid`]) and writes the CID it gets: the font's glyph id, the text of its cluster (the
+/// whole cluster for its FIRST glyph, empty for the following ones), and the position in points.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PlacedShapedGlyph<'a> {
+    pub gid: u32,
+    /// the cluster's code points in logical order (for ToUnicode)
+    pub cluster: &'a [u32],
     /// absolute x on the page, in points (origin at the top left)
     pub x_pt: f64,
     /// y of the baseline from the TOP of the page, in points

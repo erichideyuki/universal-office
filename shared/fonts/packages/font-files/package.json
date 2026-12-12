@@ -2,18 +2,20 @@
   "name": "@universal-office/font-files",
   "version": "0.10.0",
   "private": true,
-  "description": "Fontes ABERTAS substitutas métrico-compatíveis (Liberation, Carlito, Caladea) que os produtos medem e embutem — publicado como pacote à parte pelo tools/build-pkg.mjs (os produtos dependem dele com a versão fixa)",
+  "description": "Fontes ABERTAS substitutas métrico-compatíveis (Liberation, Carlito, Caladea; Shearwater 1-3, Skein e Countersign para as fontes de símbolos do Office) que os produtos medem e embutem — publicado como pacote à parte pelo tools/build-pkg.mjs (os produtos dependem dele com a versão fixa)",
   "scripts": {
     "build:pkg": "node ../../../../tools/build-pkg.mjs font-files"
   },
   "publish": {
-    "description": "Universal Office — the open, metric-compatible fonts (Liberation Sans/Serif/Mono, Carlito, Caladea) used by the Universal Office web components. Serve this folder and point the components' `fonts` attribute at it.",
+    "description": "Universal Office — the open, metric-compatible fonts (Liberation Sans/Serif/Mono, Carlito, Caladea, and Shearwater 1-3, Skein and Countersign for the Office symbol fonts) used by the Universal Office web components. Serve this folder and point the components' `fonts` attribute at it.",
     "keywords": [
       "fonts",
       "ttf",
       "liberation",
       "carlito",
       "caladea",
+      "wingdings",
+      "symbol-fonts",
       "metric-compatible",
       "universal-office"
     ],

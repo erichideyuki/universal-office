@@ -101,6 +101,10 @@ const RUST_ARTIFACTS = {
 notice('Liberation fonts (Sans, Serif, Mono)', 'SIL Open Font License 1.1', 'fonts', ['shared/fonts/files/LICENSE-liberation.txt']);
 notice('Carlito font', 'SIL Open Font License 1.1', 'fonts', ['shared/fonts/files/LICENSE-carlito.txt']);
 notice('Caladea font', 'Apache License 2.0', 'fonts', ['shared/fonts/files/LICENSE-caladea.txt']);
+for (const [name, file, stands] of [['Shearwater', 'shearwater', 'Wingdings'], ['Shearwater 2', 'shearwater2', 'Wingdings 2'],
+  ['Shearwater 3', 'shearwater3', 'Wingdings 3'], ['Skein', 'skein', 'Webdings'], ['Countersign', 'countersign', 'Symbol']]) {
+  notice(`${name} font (the open stand-in for ${stands})`, 'SIL Open Font License 1.1', 'fonts', [`shared/fonts/files/LICENSE-${file}.txt`]);
+}
 written('Poppins font', 'SIL Open Font License 1.1', 'fonts', 'LICENSE-poppins.txt',
   `Poppins (poppins-*.woff2) — interface font of the editors\n\nCopyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n\n${OFL}`);
 written('Amatic SC font', 'SIL Open Font License 1.1', 'fonts', 'LICENSE-amatic-sc.txt',

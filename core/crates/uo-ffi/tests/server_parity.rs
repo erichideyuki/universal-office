@@ -90,7 +90,7 @@ fn digest(pdf: &[u8]) -> String {
 #[test]
 fn the_server_pdf_equals_the_ts_render_pdf() {
     let conv = Converter::new(&ConverterOptions { system_fonts: false, font_dirs: open_font_dirs(), trust: Trust::Trusted });
-    let job = PdfJob { layout: ts_options(), compress: false };
+    let job = PdfJob { layout: ts_options(), compress: false, frozen_notdef: true };
     let (mut docs, mut oracle_eq, mut server_eq, mut bytes) = (0, 0, 0, 0usize);
     let mut bad = Vec::new();
     for (fam, key, raw) in documents() {
@@ -121,7 +121,7 @@ fn the_server_pdf_equals_the_ts_render_pdf() {
 #[test]
 fn the_compressed_server_pdfs_are_the_committed_ones() {
     let conv = Converter::new(&ConverterOptions { system_fonts: false, font_dirs: open_font_dirs(), trust: Trust::Untrusted });
-    let job = PdfJob { layout: ts_options(), compress: true };
+    let job = PdfJob { layout: ts_options(), compress: true, frozen_notdef: true };
     let mut out = String::new();
     for (fam, key, _) in documents() {
         let docx = std::fs::read(core().join(format!("crates/uo-docx-layout/tests/captures/{fam}/docs/{key}.docx"))).unwrap();
@@ -151,8 +151,8 @@ fn the_oracle_documents_with_installed_fonts_equal_the_ts() {
     };
     let docs_root = core().join("..").join(uo_testkit::fixtures::WORD_LAYOUT_ORACLE);
     let conv = Converter::new(&ConverterOptions { system_fonts: true, font_dirs: Vec::new(), trust: Trust::Trusted });
-    let raw_job = PdfJob { layout: ts_options(), compress: false };
-    let shipped = PdfJob { layout: ts_options(), compress: true };
+    let raw_job = PdfJob { layout: ts_options(), compress: false, frozen_notdef: true };
+    let shipped = PdfJob { layout: ts_options(), compress: true, frozen_notdef: true };
     let server = Converter::new(&ConverterOptions { system_fonts: true, font_dirs: Vec::new(), trust: Trust::Untrusted });
     let mut caps: Vec<PathBuf> =
         std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "cap")).collect();
@@ -178,4 +178,15 @@ fn the_oracle_documents_with_installed_fonts_equal_the_ts() {
     std::fs::write(dir.join("native.tsv"), native).unwrap();
     println!("oracle documents: {n}, {eq} equal to the TS renderPdf ({pages_bytes} bytes uncompressed)");
     assert!(bad.is_empty(), "{} mismatches:\n{}", bad.len(), bad.join("\n"));
+}
+
+/// Plan A5: the converter finds the symbol-font substitutes compiled into the library with no font folder and no system
+/// fonts (a Linux container without `apt` fonts), and the catalog sends Wingdings to them.
+#[test]
+fn the_symbol_font_substitutes_are_in_the_library() {
+    let conv = Converter::new(&ConverterOptions { system_fonts: false, font_dirs: Vec::new(), trust: Trust::Untrusted });
+    let mut families = conv.families();
+    families.sort();
+    assert_eq!(families, ["Countersign", "Shearwater", "Shearwater 2", "Shearwater 3", "Skein"]);
+    assert_eq!(uo_fonts::metric_substitute("wingdings"), Some("Shearwater"));
 }

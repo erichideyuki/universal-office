@@ -18,7 +18,8 @@
 //!   `embedding_requests` too: S13), the `loadFace` calls and the plan (faces, subsetted flags,
 //!   info, skipped) or its rejection.
 //!
-//! Accepted by name: only G9 (above); everything else must be equal. The NFC property of the pattern data is
+//! Accepted by name: only G9 (above), and the catalog entries 0.10 appends after the frozen ones (the symbol fonts of plan
+//! A5: `FROZEN_SUBSTITUTES`, `FROZEN_BUNDLED`); everything else must be equal. The NFC property of the pattern data is
 //! checked in the TS (`nfc=true` in the capture) and holds for the Rust data because its tokens
 //! are the TS tokens (`fields`).
 #![allow(clippy::unwrap_used, clippy::panic)]
@@ -46,6 +47,9 @@ use uo_testkit::stream::Digest;
 use uo_testkit::{Capture, Replay, Stream, repo_root};
 
 const MANIFEST: &str = env!("CARGO_MANIFEST_DIR");
+/// The entries of the frozen TS catalog (0.9): the tables of 0.10 append the symbol fonts after them (plan A5).
+const FROZEN_SUBSTITUTES: usize = 13;
+const FROZEN_BUNDLED: usize = 5;
 const LANGS: [&str; 7] = ["pt", "en-us", "es", "fr", "de-1996", "it", "nl"];
 
 fn units(field: &str) -> Option<Vec<u16>> {
@@ -158,13 +162,15 @@ fn small_facets(replay: &mut Replay<'_>) -> [usize; 6] {
     let mut s = Stream::new();
     s.str(DEFAULT_FAMILY);
     replay.check("catalog", "default", &done(s));
+    // the frozen TS tables are the first entries; the symbol fonts of plan A5 (after them) are 0.10's own
+    let (subs, bundled) = (&METRIC_SUBSTITUTES[..FROZEN_SUBSTITUTES], &BUNDLED[..FROZEN_BUNDLED]);
     let mut s = Stream::new();
-    for (k, v) in METRIC_SUBSTITUTES {
+    for (k, v) in subs {
         s.str(k).str(v);
     }
     replay.check("catalog", "substitutes", &done(s));
     let mut s = Stream::new();
-    for (k, v) in BUNDLED {
+    for (k, v) in bundled {
         s.str(k).str(v.family).str(v.file);
     }
     replay.check("catalog", "bundled", &done(s));
@@ -174,7 +180,7 @@ fn small_facets(replay: &mut Replay<'_>) -> [usize; 6] {
     }
     replay.check("catalog", "probe", &done(s));
     let mut s = Stream::new();
-    for (_, v) in BUNDLED {
+    for (_, v) in bundled {
         for variant in VARIANTS {
             s.str(&bundled_file_name(v.file, variant));
         }

@@ -38,7 +38,8 @@
 // Inputs: cargo tree/metadata (the crates actually linked), Cargo.lock, the licence files at the root of each
 // registry crate in ~/.cargo/registry/src (no network), the texts kept in the workspace crates (uo-jsnum, uo-opc,
 // uo-fonts data) and the Rust toolchain's own notices (<sysroot>/share/doc/rust). The licence rule is the
-// [licenses] allow list of core/deny.toml (override for tests: UO_LICENSE_ALLOW="MIT,Apache-2.0").
+// [licenses] allow list of core/deny.toml (override for tests: UO_LICENSE_ALLOW="MIT,Apache-2.0") plus its named
+// per-crate exceptions (`exceptions = [{ crate, allow }]`: only that crate may use those licences).
 //
 // Exported (cargo-free): verifyNotices(dir, lockPath, artifact) used by tools/build-pkg.mjs and the NuGet pack check.
 import { execFileSync } from 'node:child_process';
@@ -102,7 +103,9 @@ function tree(args) {
   for (const raw of cargo(['tree', ...args, '-e', 'normal', '--prefix', 'none', '--format', '{p}|{l}|{f}']).split('\n')) {
     const line = raw.replace(/ \(\*\)$/, '').trim();
     if (!line) continue;
-    const [p, license, features] = line.split('|');
+    const [p0, license, features] = line.split('|');
+    // a proc-macro crate (build time only, e.g. yoke-derive) is marked " (proc-macro)": third-party unless it also has a path
+    const p = p0.replace(/ \(proc-macro\)$/, '');
     const m = /^(\S+) v(\S+)(?: \((.+)\))?$/.exec(p);
     if (!m) throw new Error(`gen-notices: cannot read cargo tree line: ${raw}`);
     const key = `${m[1]}@${m[2]}`;
@@ -121,15 +124,49 @@ function allowList() {
   return [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
 }
 
-/** `A OR B` / `A AND B` (no parentheses, no WITH): one OR-alternative whose AND-terms are all allowed. */
+/**
+ * The named exceptions of deny.toml (`exceptions = [{ crate = "yoke", allow = ["Unicode-3.0"] }, ...]` under
+ * [licenses]): crate name -> the licences only that crate may add to the allow list (gate 1 of uo-fonts-shape).
+ */
+function exceptionList() {
+  const toml = lf(readFileSync(path.join(CORE, 'deny.toml'), 'utf8'));
+  const section = /\[licenses\]\n([\s\S]*?)(?=\n\[|$)/.exec(toml)?.[1] ?? '';
+  const out = new Map();
+  for (const e of section.matchAll(/\{\s*crate\s*=\s*"([^"]+)"\s*,\s*allow\s*=\s*\[([^\]]*)\]\s*\}/g)) {
+    out.set(e[1], [...e[2].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+  }
+  return out;
+}
+
+/**
+ * An SPDX expression (`OR`, `AND`, parentheses; `AND` binds tighter) is satisfied when every licence it needs on some
+ * path is allowed: one alternative of an OR, all terms of an AND. `WITH` is refused (none is in the tree).
+ */
 function licenceOk(expr, allow) {
-  if (/[()]|\bWITH\b/.test(expr)) throw new Error(`gen-notices: licence expression too complex for the checker: ${expr}`);
+  if (/\bWITH\b/.test(expr)) throw new Error(`gen-notices: licence expression too complex for the checker: ${expr}`);
   const set = new Set(allow);
-  return expr.split(/\s+OR\s+/).some((alt) => alt.split(/\s+AND\s+/).every((t) => set.has(t.trim())));
+  const toks = expr.match(/\(|\)|[^\s()]+/g) ?? [];
+  let i = 0;
+  const atom = () => {
+    const t = toks[i++];
+    if (t === '(') {
+      const v = or();
+      if (toks[i++] !== ')') throw new Error(`gen-notices: unbalanced licence expression: ${expr}`);
+      return v;
+    }
+    if (t === undefined || t === ')' || t === 'AND' || t === 'OR') throw new Error(`gen-notices: cannot read licence expression: ${expr}`);
+    return set.has(t);
+  };
+  const and = () => { let v = atom(); while (toks[i] === 'AND') { i++; v = atom() && v; } return v; };
+  const or = () => { let v = and(); while (toks[i] === 'OR') { i++; v = and() || v; } return v; };
+  const v = or();
+  if (i !== toks.length) throw new Error(`gen-notices: cannot read licence expression: ${expr}`);
+  return v;
 }
 
 function build() {
   const allow = allowList();
+  const exceptions = exceptionList();
   const sysroot = execFileSync('rustc', ['--print', 'sysroot'], { encoding: 'utf8' }).trim();
   const rustc = execFileSync('rustc', ['--version'], { encoding: 'utf8' }).trim();
   const stdDoc = path.join(sysroot, 'share', 'doc', 'rust');
@@ -187,7 +224,7 @@ function build() {
     for (const c of [...crates.values()].sort((a, b) => a.name.localeCompare(b.name))) {
       // workspace crates are ours (MIT); a path crate outside crates/ is vendored third-party code (core/vendor/regress)
       if (c.workspace && !isVendored(c)) continue;
-      if (!licenceOk(c.license, allow)) { bad.push(`${c.name} ${c.version}: ${c.license}`); continue; }
+      if (!licenceOk(c.license, [...allow, ...(exceptions.get(c.name) ?? [])])) { bad.push(`${c.name} ${c.version}: ${c.license}`); continue; }
       const root = dirOf.get(`${c.name}@${c.version}`);
       if (!root) throw new Error(`gen-notices: ${c.name} ${c.version} not in cargo metadata`);
       const got = copyDir(root, `texts/${c.name}-${c.version}`, (f) => LICENSE_RE.test(f));
@@ -217,9 +254,19 @@ function build() {
       put('texts/hyphenation/THIRD-PARTY-NOTICES.md', Buffer.from(lf(readFileSync(hyph, 'latin1')), 'latin1'));
       entries.push({ component: 'Hyphenation patterns (hyph-utf8; patterns generated from Word\'s measured points) compiled into uo-fonts', version: '', licence: 'see the notice file', files: ['texts/hyphenation/THIRD-PARTY-NOTICES.md'] });
     }
+    // the symbol-font substitutes compiled into the system index (plan A5): the font files of shared/fonts/files
+    if (fonts?.features.has('symbol-fonts')) {
+      const got = ['shearwater', 'shearwater2', 'shearwater3', 'skein', 'countersign'].map((f) => {
+        const full = path.join(CORE, '..', 'shared', 'fonts', 'files', `LICENSE-${f}.txt`);
+        if (!existsSync(full)) throw new Error(`gen-notices: ${full} missing (node tools/fonts/symbols/fetch.mjs)`);
+        put(`texts/symbol-fonts/LICENSE-${f}.txt`, Buffer.from(lf(readFileSync(full, 'utf8')), 'utf8'));
+        return `texts/symbol-fonts/LICENSE-${f}.txt`;
+      });
+      entries.push({ component: 'Shearwater, Shearwater 2, Shearwater 3, Skein and Countersign fonts (open-metric-fonts; the symbol-font substitutes compiled into uo-fonts)', version: '1.200', licence: 'OFL-1.1', files: got });
+    }
     entries.push({ component: 'Rust standard library (std, core, alloc and their dependencies)', version: '', licence: 'MIT OR Apache-2.0', files: stdFiles.map(([rel]) => rel) });
   }
-  if (bad.length) throw new Error(`gen-notices: licence not in the allow list [${allow.join(', ')}]: ${bad.join('; ')}`);
+  if (bad.length) throw new Error(`gen-notices: licence not in the allow list [${allow.join(', ')}] nor a named exception of core/deny.toml: ${bad.join('; ')}`);
 
   const lock = lockRegistry(path.join(CORE, 'Cargo.lock'));
   const json = JSON.stringify({ rustc, lock, artifacts: out }, null, 2) + '\n';

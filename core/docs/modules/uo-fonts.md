@@ -2110,3 +2110,216 @@ distance, the output ceiling and the hop code). **Bounds** (the TS's own, kept):
 history at most). No new decision outside the TS: the weights of the adaptive tree are `f64` as the TS `Float64Array`, the `Out` ceiling errors are `Err(())`, a read past the end of a block throws as `In.need`. The fuzz target
 `eot_read` (raw, with a header, XOR, MTX; the result of an MTX read is an sfnt whose directory fits) ran 13.0 M executions in 40 s, 0 crashes; the shared no-panic test damages EOT files too. Memory: `m1_rasterization_leaves_nothing_behind`
 reads every EOT of the set and returns to the start byte for byte.
+
+## Symbol font substitutes (plan A5, 2026-12-11)
+
+The open stand-ins of the Office symbol fonts, so a document's Wingdings/Webdings/Symbol codes are drawn with Word's
+advances where the Microsoft fonts are missing (a Linux server, a browser outside Windows), with no extra package.
+
+- **Measured, not made** (`tools/fonts/symbols/measure.py`, fontTools + PIL, against `C:\Windows\Fonts` of the
+  maintainer's machine; side-by-side images in `tools/fonts/out/`, git-ignored). Codes = the codes 0x20–0xFF the
+  Microsoft font maps in `cmap` 3,0; advances compared after scaling to its unitsPerEm.
+
+  | Microsoft font | Candidate | Codes in 3,0 | Advances equal | win / hhea / typo metrics | Outlines | fsType | Size |
+  |---|---|---|---|---|---|---|---|
+  | Wingdings | Shearwater 1.200 | 223/223 | 223/223 | equal | glyf | 0 | 111,404 |
+  | Wingdings 2 | Shearwater 2 1.200 | 217/217 | 217/217 | equal | glyf | 0 | 78,940 |
+  | Wingdings 3 | Shearwater 3 1.200 | 208/208 | 208/208 | equal | glyf | 0 | 28,064 |
+  | Webdings | Skein 1.200 | 223/223 | 223/223 | equal | glyf | 0 | 210,848 |
+  | Symbol | Countersign 1.200 | 188/188 | 188/188 | equal | glyf | 0 | 48,216 |
+  | all five | Noto Symbols CF 1.00 (compatifont) | 0 (Unicode only) | — (Noto's own) | Noto's | glyf | 0 | 228,908 |
+
+  Blank where Microsoft draws: Wingdings 0xFF (the Windows logo — left empty on purpose) and Symbol 0x60 (the radical
+  extender). Provenance checks: no outline equal to any Microsoft glyph's; `fpgm`/`prep`/`cvt` are not the Microsoft
+  ones (ttfautohint-sized, the same 3,596-byte `fpgm` in all five); `gasp` equal (numbers). The Wingdings 1 prototype of
+  our own (Noto glyphs fitted into the measured boxes, `%TEMP%\uo-dings`) also matched the codes and advances but is not
+  needed.
+- **Decision**: adopt the five open-metric-fonts files as they are (commit `8a53bd18`, sha256 pinned in
+  `tools/fonts/symbols/fetch.mjs`, which downloads them with their OFL.txt + FONTLOG into
+  `shared/fonts/files/{shearwater,shearwater2,shearwater3,skein,countersign}-regular.ttf` and `LICENSE-<stem>.txt`). No
+  generator in the repository. Noto Symbols CF is not a substitute (Unicode cmap, Noto widths); it is the kind of font
+  `para.rs` `OPEN_SYMBOL_FALLBACKS` already reaches for the Unicode stand-in.
+- **Licence**: SIL OFL 1.1; glyphs from Noto Sans Symbols / Symbols 2 / Math / Sans (OFL, no RFN) and STIX Two Math
+  (RFN "TM Math", Shearwater 2 and Countersign — not used in their names); the Open Metric Fonts Authors' copyright. Their
+  own names: no "Wingdings"/"Webdings" (Microsoft trademarks). `check-fonts.mjs` classifies them `open` (name ID 13), so
+  `allowed-fonts.txt` needs no entry.
+- **Catalog** (`shared/fonts/src/catalog.ts` → `catalog_tables.rs`, a separate block after the frozen entries):
+  `BUNDLED` shearwater / shearwater 2 / shearwater 3 / skein / countersign (regular only: a bold request gets the regular
+  face and synthetic bold; the browser resolver's fetch of `-bold.ttf` is a 404 it ignores), `METRIC_SUBSTITUTES`
+  wingdings → Shearwater, wingdings 2 → Shearwater 2, wingdings 3 → Shearwater 3, webdings → Skein, symbol → Countersign.
+  The parity replay of the catalog (`fonts_parity_small.rs`) compares the frozen prefix (13 substitutes, 5 bundled).
+- **Native** (feature `symbol-fonts`, on in uo-ffi only): `system/bundled.rs` `include_bytes!` of the five files of
+  `shared/fonts/files` (one copy in git); `SystemFontIndex::with_bundled_fonts` adds them after every scanned root
+  (the machine's own Wingdings wins; `create()` and the uo-ffi converter without system fonts call it), entries under
+  the non-path folder `<uo-fonts symbol-fonts>`, loaded from the static bytes through the `FaceCache`. `info.rs` reads a
+  file or a `Cursor` (generic `Read + Seek`). `with_roots` alone is unchanged (the tests' exact folders). +476 KB per
+  native library. Licences: `gen-notices.mjs` adds `texts/symbol-fonts/LICENSE-*.txt` to the native artifact when the
+  feature is on; `UniversalOffice.Native` is `MIT AND OFL-1.1`.
+- **Engine**: nothing changes in `uo-docx-layout`: with a symbol-encoded substitute, `is_symbol_font` is true,
+  `face_for` keeps the face for the PUA code (and the symbol cmap retries a code below 0x100 at U+F000 + code, so typed
+  letters work), `symbol_stand_in_char` returns `None` and `symbol_stand_in_metrics` keeps the face's (equal) metrics.
+  The Unicode stand-in stays the fallback without a substitute. Test: `uo-docx-layout/tests/symbol_fonts.rs`
+  (server policy over `shared/fonts/files`: codes kept, advances = Word's numbers; and, where the machine has the
+  Microsoft fonts, every x equal to the layout with them).
+
+## CJK slices (2026-12)
+
+Plan item A2 (`ticklish-toasting-toucan`): the CJK substitutes of Word's East Asian fallback fonts delivered like Google
+Fonts, so a page downloads only the slices a document uses. Not committed: the slice files. Committed: the generator
+(`tools/fonts/cjk/`), Google's slicing plans, the manifest, the engine table and its test.
+
+- **Sources**: Noto Sans/Serif JP, SC, TC, KR, the variable `[wght]` TTFs of google/fonts at commit `97b86ff6` (SIL OFL
+  1.1, **glyf** outlines — the painters draw TrueType quadratic outlines only and uo-pdf embeds FontFile2 only, so never
+  the CFF Noto CJK OTFs), each pinned by sha256 in `families.mjs` with its directory's `OFL.txt`. Noto Sans JP's
+  copyright line reserves the name "Source" only; the slices keep the Noto names.
+- **Plan**: `fetch-plans.mjs` reads `fonts.googleapis.com/css2?family=…:wght@400` and `@700` once with a desktop Chrome
+  User-Agent and records the unicode-range of every woff2 slice in `plans/<file>.json` (the id is the woff2 index, or the
+  comment `latin`/`latin-ext`/`cyrillic`/`vietnamese`). Measured: the two weights, and the Sans and the Serif of a region,
+  share one plan — JP 124, SC 101, TC 108, KR 124 slices. Google's woff2 files are never downloaded or redistributed.
+- **Cut** (`slice_cjk.py`, fontTools 4.65.0 pinned in `requirements.txt`, in a venv of the cache, always `python -I`):
+  instance at 400 and 700 (`instancer`, names from STAT, `usWeightClass`/`fsSelection`/`macStyle` set), then per slice
+  the plan's code points the font has with the GSUB closure (`vert`, `locl`…), `.notdef` with its outline, every `name`
+  record (ID 13/14: the slices declare OFL), hinting, `vhea`/`vmtx`, and the whole instance's head bbox and hhea/OS/2
+  vertical metrics (`recalc_bounds` off: every slice of a font measures the same — checked by the test). Overlapping
+  contours are kept (nonzero fill everywhere). **Decision**: Google's plan leaves out what its fonts have beyond the
+  common set (SC 17,253 code points: rare hanzi; TC 8,371; KR 5,519: old Hangul jamo; JP 75: Greek), so the code points
+  of the Sans ∪ Serif of a region outside the plan become extra slices `x0`, `x1`… of 256 code points in code point
+  order; nothing the fonts cover is lost and both families of a region keep the same slice ids.
+- **Output**: `tools/fonts/cjk/out/` (git-ignored; `npm run fonts:cjk`, 3.5 min with 5 jobs once the sources are
+  cached): 2,324 slices `<file>-<weight>-<id>.ttf` (164 MB), `LICENSE-<file>.txt`, and `cjk-slices.json`. Deterministic:
+  a run with an empty cache (new download, new venv, new instances) gave byte-identical slices, manifest and table. The
+  packaging into `@universal-office/font-files-cjk` (`tools/build-pkg.mjs`) is a later step. `check-fonts.mjs` already
+  classifies all 2,324 slices as open (licence in name ID 13, fsType 0), so no `allowed-fonts.txt` entry is needed if
+  they are ever copied into a demo folder.
+- **Manifest** `tools/fonts/cjk/cjk-slices.json` (981 KB, one slice per line): per family the region, licence, source
+  and plan, the cmap coverage of each slice as compact hex ranges (the same for both weights, checked) and per weight
+  `{id, file, bytes, sha256, glyphs}`. A code point in two slices (Google's alphabetic slices overlap the numbered ones)
+  belongs to the last, as a browser takes the last-declared `@font-face`.
+- **Engine table** `uo_fonts::cjk_slices` (`families()`, `family(name)`, `slice_of(family, cp)`, and on `CjkFamily`
+  `slice_of`, `slice_ranges(id)` — the `unicode-range` of a slice —, `slice_file_name`, `nearest_weight`): generated by
+  `gen-table.mjs` from the plans and the manifest into `cjk_slices_tables.rs` (745 KB of source). One table per region
+  — `start << 8 | slice` u32 runs, binary search — plus each family's absent ranges (code points of the table its file
+  lacks: `slice_of` answers `None` and the caller goes on to the next fallback). Runs: JP 13,131, SC 14,211, TC 20,274,
+  KR 14,312 (frequency ordering fragments the CJK block); absent ranges 61–1,960 per family; about 290 KB of rodata in a
+  module that links it (none links it yet; the Slides/Sheet viewers never need it — the browser picks slices by
+  `unicode-range`). Tests: `tests/cjk_slices.rs` — the table equals a fresh `gen-table.mjs --check`
+  (`UO_CJK_SKIP_REGEN=1` skips it), well-known characters, and, when `out/` exists (`UO_CJK_SLICES` overrides), every
+  slice of every weight opens in `Face`, is glyf, keeps the font's vertical metrics and `.notdef` outline, and has a glyph
+  for every code point the table sends to it: 2,324 slices, 366,134 code points.
+
+**Sizes** (`measure.mjs`; gzip level 6 = on-the-fly server compression, brotli 11 = precompressed):
+
+| Family | Slices (extra) | 400: TTF / gzip / brotli | 700: TTF / gzip / brotli | Whole 400 instance TTF / brotli |
+|---|---|---|---|---|
+| Noto Sans JP | 125 (1) | 5.89 / 3.57 / 3.34 MB | 5.89 / 3.60 / 3.37 MB | 5.50 / 2.64 MB |
+| Noto Serif JP | 125 (1) | 8.21 / 4.78 / 4.44 MB | 8.20 / 4.86 / 4.53 MB | 7.71 / 3.54 MB |
+| Noto Sans SC | 169 (68) | 10.83 / 6.76 / 6.38 MB | 10.82 / 6.83 / 6.47 MB | 10.11 / 4.72 MB |
+| Noto Serif SC | 169 (68) | 15.08 / 9.04 / 8.46 MB | 15.08 / 9.22 / 8.65 MB | 14.17 / 6.57 MB |
+| Noto Sans TC | 141 (33) | 7.42 / 4.70 / 4.43 MB | 7.42 / 4.75 / 4.49 MB | 6.82 / 3.27 MB |
+| Noto Serif TC | 141 (33) | 10.31 / 6.30 / 5.90 MB | 10.32 / 6.43 / 6.04 MB | 9.54 / 4.55 MB |
+| Noto Sans KR | 146 (22) | 6.53 / 3.51 / 3.26 MB | 6.53 / 3.54 / 3.30 MB | 5.94 / 2.38 MB |
+| Noto Serif KR | 146 (22) | 14.32 / 6.05 / 5.28 MB | 14.32 / 6.19 / 5.41 MB | 13.47 / 3.55 MB |
+
+Median slice 26 KB (Sans JP) to 108 KB (Serif KR); the largest is Noto Serif KR `x0` (old Hangul jamo with their GSUB
+closure, 905 KB), which a modern Korean text never touches.
+
+**Download of a ~1,000-character business text** (`samples/`: a quarterly report in each language, weight 400, every
+non-space character; in brackets the East Asian characters only, as Word sends Latin and digits to the Latin font):
+
+| Text | Distinct chars | Sans: slices, brotli (gzip) | Serif: slices, brotli (gzip) |
+|---|---|---|---|
+| Japanese, 1,239 chars | 372 | 41 slices, 630 KB (691) [40, 594 KB] | 41 slices, 832 KB (910) [40, 780 KB] |
+| Simplified Chinese, 948 | 367 | 13 slices, 533 KB (576) [12, 497 KB] | 13 slices, 693 KB (759) [12, 642 KB] |
+| Traditional Chinese, 921 | 374 | 15 slices, 705 KB (759) [14, 669 KB] | 15 slices, 931 KB (1,011) [14, 879 KB] |
+| Korean, 969 | 262 | 12 slices, 173 KB (193) [11, 136 KB] | 12 slices, 342 KB (376) [11, 289 KB] |
+
+So a typical business document downloads 0.5–0.9 MB brotli (Korean 0.17–0.34 MB), 10–24 % of the whole static instance
+(2.4–6.6 MB brotli; Korean 7–10 %); the slices together weigh 25–50 % more than the whole instance (brotli) (each repeats its
+tables and the closure). Japanese touches more, smaller slices (its plan spreads the common kanji thinner). Being TTF (the engine
+does not decode WOFF2), the slices rely on HTTP compression; precompressed brotli files beside them are worth it.
+
+## Script fallbacks measured in Office (2026-12)
+
+Plan item A1 (`ticklish-toasting-toucan`): which font Word, PowerPoint and Excel draw a character with when the run's
+font lacks it, per script and East Asian language, as ONE rule of the engine (`catalog::script_fallbacks`), then the
+open substitute of each of those Microsoft fonts (`catalog::script_substitute`).
+
+**Lab** `write/tools/fallback-lab` (cases, generator, COM export, extractor, `show.mjs`): 40 samples (Arabic, Hebrew,
+Syriac, Thaana, the ten Indic scripts, Thai, Lao, Tibetan, Myanmar, Khmer, Georgian, Armenian, Ethiopic, Cherokee,
+Canadian syllabics, Mongolian, Yi, Han, kana, Hangul, Bopomofo, CJK punctuation, full-width forms, emoji, symbols,
+arrows, operators, mathematical alphanumerics, plus Latin/Cyrillic/Greek controls), each without a language and with each
+of its languages (Han: ja-JP, zh-CN, zh-TW, zh-HK, ko-KR, en-US) — 90 lines; run fonts Calibri, Times New Roman, Arial,
+Aptos and two more serifs (Cambria, Georgia) to tell a serif rule from a per-font one. Word: the slots `unset`
+(`w:ascii`/`w:hAnsi` only, no docDefaults fonts), `set` (every slot = the font) and `theme` (a Word 365 theme and Word's
+docDefaults `eastAsiaTheme`/`cstheme`, no `w:themeFontLang`); PowerPoint: a deck from its blank presentation, the sample
+runs rewritten with exactly `a:latin` (`unset`) or `a:latin`+`a:ea`+`a:cs` (`set`) and the `lang`, each deck part (with
+and without languages) exported by a FRESH PowerPoint (cloud fonts stay loaded in a session); Excel: the cell font. The
+face of every character is read from the XPS (`<Glyphs FontUri>` → the embedded `.odttf`, deobfuscated in memory, `name`
+ID 16/1); COM through `tools/parallel/word-lock.mjs`, XPS/documents in `%TEMP%/uo-fallback-lab` (never committed).
+Office 365 16.0 build 20625, pt-BR UI, Windows 11. Measurements: `core/tests/fixtures/fallback-oracle/{word,ppt,xl}.json`.
+
+**Results** (the face drawn when the run's face lacks the character; "serif" = PANOSE serif style 2–10 of the deciding
+face, `panose_serif`; Aptos writes 17 and is sans):
+
+| Script | Word | PowerPoint (fresh) | Excel |
+|---|---|---|---|
+| Han, kana, CJK punct., full-width | no eastAsia slot: MS Gothic (sans) / MS Mincho (serif); slot named or theme-referenced: MS Mincho | MS Gothic / **Yu Gothic** (serif) | MS Gothic / Yu Gothic |
+| Hangul | Malgun Gothic / Batang (serif; under a named slot only Times New Roman by name) | Malgun Gothic | Malgun Gothic |
+| Bopomofo | Microsoft JhengHei / PMingLiU (same) | Microsoft JhengHei / **SimSun** | Microsoft JhengHei / SimSun |
+| Yi | Microsoft Yi Baiti | same | same |
+| Arabic, Hebrew | Arial / Times New Roman (serif) | Arial (always, even when the latin face has it); named `a:cs` lacking: Arial / Times New Roman by that face's class | Arial / Times New Roman |
+| Syriac / Thaana | Segoe UI Historic / MV Boli | same | same |
+| Indic (Deva…Sinh) | Nirmala UI | Nirmala UI (lang: theme face, Mangal, Vrinda, Raavi, Shruti, Kalinga, Latha, Gautami, Tunga, Kartika, Iskoola Pota) | Nirmala UI |
+| Thai | Leelawadee UI | Angsana New; named `a:cs` lacking: **Leelawadee UI**; th-TH: theme Cordia New | **Tahoma** |
+| Lao / Khmer | Leelawadee UI | Leelawadee UI; lo-LA/km-KH: theme DokChampa/DaunPenh | Leelawadee UI |
+| Tibetan / Myanmar | Microsoft Himalaya / Myanmar Text | same | same |
+| Georgian, Armenian | Sylfaen (Calibri has Georgian; Calibri, Times, Arial, Cambria have Armenian) | same | same |
+| Ethiopic / Cherokee, Canadian syll. / Mongolian | Ebrima / Gadugi / Mongolian Baiti | same | same |
+| symbols ★☎✓ | Segoe UI Symbol | Segoe UI Symbol (☎ ♠ as pictures) | Segoe UI Symbol |
+| arrows ← → / ⇒ | the face's class (Georgia: Times New Roman) / Cambria Math | same | same |
+| math alphanumerics | Cambria Math | same | same |
+| emoji | Segoe UI Emoji (colour layers) | pictures (no text) | Segoe UI Emoji |
+
+- The run's LANGUAGE never changes Word's or Excel's answer (Han in every language: the same face). In PowerPoint it
+  picks the theme's `a:font script` face of the slot (`uo-dml-render` `text::fallback::slot_face`, unchanged).
+- Not modelled: Word draws Hangul and Bopomofo under a named Cambria eastAsia slot in Gadugi.
+- Corrections to the wave-5 PowerPoint rows (record `uo-pdf.md` "Fallback fonts"): serif Han MS Mincho and serif Bopomofo
+  PMingLiU were seen in a session where an explicit `a:ea` had loaded those cloud fonts; a fresh PowerPoint draws Yu Gothic
+  and SimSun. The table keeps both, loaded face first (`["MS Mincho", "Yu Gothic"]`), so the host's font set decides.
+  The named-slot Arabic/Hebrew default is by the slot face's class, not "always Times New Roman" (Aptos → Arial); a named
+  slot lacking Thai gives Leelawadee UI, not Angsana New; Lao and Khmer are complex-script characters (theme faces by
+  language).
+
+**Code.** `catalog::script_fallbacks` (`catalog/script_fallbacks.rs`): `Script` + `script_of(cp)`, `FallbackStyle { serif,
+slot_named }`, `script_fallbacks(OfficeApp, Script, FallbackStyle) -> &[&str]`, `panose_serif` (moved from
+`uo-dml-render`), and the Write chain in one place: `WRITE_TAIL` (para.ts `FALLBACK_FAMILIES`), `class_fallback`,
+`word_chain(cp, panose, WordChain)` — the layout's `fallback_order` (+ the open symbol fonts) and the Slides PDF's TS chain
+(`uo-pptx` `pdf::fallback_families`, whose CJK test also takes the supplementary planes, `supplementary_cjk`) call it.
+Users: Write (`para.rs` `face_for` → `fallback_style`: an eastAsia slot named or theme-referenced for a CJK character,
+else the face's PANOSE; switch `LayoutOptions::ts_script_fallbacks`, `true` in `ts_strict()` and the wasm TS mode), Slides
+(`text::fallback::script_defaults`/`fallback_families_with`/`complex_faces_with`: the PowerPoint table; the PDF passes the
+named slot face's class, `measure.rs` `slot_serif`) — under `!SlidesRules::ts_fallback_fonts` as before. Excel's rows have
+no user yet (the Sheet PDF has no fallback: plan D2).
+
+**Open substitutes** (`shared/fonts/src/catalog.ts` `SCRIPT_SUBSTITUTES` → `catalog_tables.rs`, `gen_catalog.mjs` now
+emits it; `script_substitute(family, script)`: the pair, then the family for any script). Not metric-compatible; TrueType
+(glyf) builds only (Google Fonts' TTF Noto, never the CFF Noto CJK OTFs). MS Mincho/MS PMincho/Yu Mincho → Noto Serif JP;
+MS Gothic/MS PGothic/MS UI Gothic/Yu Gothic (UI)/Meiryo (UI) → Noto Sans JP; SimSun/NSimSun → Noto Serif SC; Microsoft
+YaHei (UI)/DengXian/SimHei → Noto Sans SC; PMingLiU/MingLiU/MingLiU_HKSCS → Noto Serif TC; Microsoft JhengHei (UI) → Noto
+Sans TC; Batang/BatangChe/Gungsuh → Noto Serif KR; Malgun Gothic/Gulim/GulimChe/Dotum/DotumChe → Noto Sans KR; Arial in
+Arabic/Hebrew → Noto Sans Arabic/Hebrew, Times New Roman → Noto Naskh Arabic/Noto Serif Hebrew; Segoe UI Historic → Noto
+Sans Syriac; MV Boli → Noto Sans Thaana; Nirmala UI per script and Mangal, Vrinda, Raavi, Shruti, Kalinga, Latha, Gautami,
+Tunga, Kartika, Iskoola Pota → Noto Sans Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada,
+Malayalam, Sinhala; Leelawadee UI (Thai/Lao/Khmer), Leelawadee, Tahoma (Thai), Cordia New, Browallia New → Noto Sans
+Thai/Lao/Khmer; Angsana New → Noto Serif Thai; DokChampa, Lao UI → Noto Sans Lao; DaunPenh, Khmer UI → Noto Sans Khmer;
+Myanmar Text → Noto Sans Myanmar; Microsoft Himalaya → Noto Serif Tibetan; Sylfaen → Noto Serif Georgian/Armenian; Ebrima
+→ Noto Sans Ethiopic/NKo/Tifinagh; Gadugi → Noto Sans Cherokee/Canadian Aboriginal; Mongolian Baiti → Noto Sans
+Mongolian; Microsoft Yi Baiti → Noto Sans Yi; Segoe UI Symbol → Noto Sans Symbols 2; Cambria Math → Noto Sans Math;
+Segoe UI Emoji → Noto Emoji. No host resolves through this table yet (delivery is plan A2–A4/A6), so no layout moves.
+
+**Tests.** `tests/script_fallbacks_oracle.rs`: every measured fallback character of the three fixtures (11,769 with
+`slot_named`/serif derived from the configuration as the engine derives it; 315 skipped: PowerPoint's theme faces by
+language, the Gadugi exception) is the table's first family, or for PowerPoint/Excel its second where the first is a
+cloud font the fresh session had not loaded. `catalog` unit tests: lookups, every family of every chain has an open
+substitute, the re-parse of `SCRIPT_SUBSTITUTES` from `catalog.ts`. `script_fallbacks` unit tests: scripts of the
+samples, the rows, the TS chain unchanged without the scripts.

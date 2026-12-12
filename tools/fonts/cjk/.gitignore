@@ -1,0 +1,2 @@
+# the generated slices (npm run fonts:cjk): tens of MB, copied into @universal-office/font-files-cjk at publish time
+out/

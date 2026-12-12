@@ -1,0 +1,3 @@
+# The slicer's only dependency, pinned (the slices' bytes depend on its version): installed by fonts-cjk.mjs into
+# <cache>/venv, never into the system Python.
+fonttools==4.65.0

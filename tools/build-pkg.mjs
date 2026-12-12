@@ -213,7 +213,10 @@ export const productAliases = () => Object.fromEntries([...Object.entries(INTERN
 
 /** Fontes ABERTAS (OFL/Apache) que vão para o @universal-office/font-files. */
 const OPEN_FONT_DIRS = ['shared/fonts/files', 'write/packages/editor/demo/fonts'];
-const OPEN_FONT = (f) => /^(liberation(sans|serif|mono)|carlito|caladea)-[a-z]+\.ttf$/.test(f) || /^LICENSE-(liberation|carlito|caladea)\.txt$/.test(f);
+// (+ the open stand-ins of the Office symbol fonts, regular only: Shearwater 1-3, Skein, Countersign — plan A5)
+const OPEN_FONT = (f) =>
+  /^(liberation(sans|serif|mono)|carlito|caladea)-[a-z]+\.ttf$/.test(f) || /^LICENSE-(liberation|carlito|caladea)\.txt$/.test(f) ||
+  /^(shearwater[23]?|skein|countersign)-regular\.ttf$/.test(f) || /^LICENSE-(shearwater[23]?|skein|countersign)\.txt$/.test(f);
 
 /** Dados da revisão: nunca dentro de um produto (são os pacotes spellcheck/dictionary-*). */
 const SPELL_DATA = /[\\/]shared[\\/]spell[\\/]src[\\/](dicts|hunspell)[\\/]/;

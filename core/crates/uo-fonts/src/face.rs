@@ -60,6 +60,9 @@ struct FaceData {
     colr: OnceLock<Option<ColrInfo>>,
     outlines: Mutex<OutlineCache>,
     limits: FontLimits,
+    /// harfrust's data, created on the first shape; `None` when the shaper rejects the bytes (feature `shape`)
+    #[cfg(feature = "shape")]
+    shaper: OnceLock<Option<crate::shape::ShaperData>>,
 }
 
 /// `advanceWidth` of `SfntFont`: `i = min(glyphId, numberOfHMetrics - 1)` in **signed** arithmetic
@@ -137,6 +140,8 @@ impl Face {
             colr: OnceLock::new(),
             outlines: Mutex::new(OutlineCache::default()),
             limits: *limits,
+            #[cfg(feature = "shape")]
+            shaper: OnceLock::new(),
         })))
     }
 
@@ -150,6 +155,23 @@ impl Face {
 
     pub fn num_glyphs(&self) -> u16 {
         self.0.num_glyphs
+    }
+
+    /// The limits the face was parsed with (they also bound its lazy parts and its shaping).
+    pub fn limits(&self) -> &FontLimits {
+        &self.0.limits
+    }
+
+    /// The shaper's data of this face, created on first use; `None` when harfrust cannot read the bytes.
+    #[cfg(feature = "shape")]
+    pub(crate) fn shaper_data(&self) -> Option<&crate::shape::ShaperData> {
+        self.0.shaper.get_or_init(|| crate::shape::ShaperData::new(&self.0.bytes, &self.0.dir)).as_ref()
+    }
+
+    /// The shaper's data if a shape already created it.
+    #[cfg(feature = "shape")]
+    pub(crate) fn shaper_data_if_ready(&self) -> Option<&crate::shape::ShaperData> {
+        self.0.shaper.get().and_then(Option::as_ref)
     }
 
     /// The glyph of a code point (0 = `.notdef`); a format-12 start glyph plus offset is saturated
@@ -256,7 +278,8 @@ impl Face {
 
     /// The bytes of heap this face holds besides [`Face::bytes`] (which the caller counts once,
     /// the buffer being shared): the directory, the cmap index and whatever has been parsed so far
-    /// (kerning, ligatures, VDMX, cached outlines), taken from the capacities of the structures.
+    /// (kerning, ligatures, VDMX, cached outlines), taken from the capacities of the structures, and
+    /// with feature `shape` the measured estimate of the shaper's data and plans once a shape ran.
     /// An estimate without the allocator's headers (`tests/registry_memory.rs` compares it with
     /// the allocator's own count); it grows as the lazy parts are first used, so a cache that
     /// budgets faces asks again when it trims.
@@ -271,6 +294,10 @@ impl Face {
             // an outline is an `Arc<[OutlineCmd]>`: the commands (`bytes`) and the two counters of the `Arc`
             table_bytes::<(u32, Option<Arc<[OutlineCmd]>>)>(cache.map.capacity()) + cache.bytes + cache.map.len() * 2 * size_of::<usize>()
         };
+        #[cfg(feature = "shape")]
+        let shaper = self.shaper_data_if_ready().map_or(0, crate::shape::ShaperData::heap_bytes);
+        #[cfg(not(feature = "shape"))]
+        let shaper = 0;
         size_of::<FaceData>()
             + 2 * size_of::<usize>()
             + vec_bytes::<TableRecord>(data.dir.len())
@@ -279,5 +306,6 @@ impl Face {
             + gsub
             + vdmx
             + outlines
+            + shaper
     }
 }

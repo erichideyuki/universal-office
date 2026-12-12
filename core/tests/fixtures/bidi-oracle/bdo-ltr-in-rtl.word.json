@@ -1,0 +1,162 @@
+{
+ "case": "bdo-ltr-in-rtl",
+ "app": "word",
+ "hyp": "spans",
+ "base": "rtl",
+ "text": "שלום עולם סוף",
+ "runs": [
+  {
+   "start": 0,
+   "end": 5,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 5,
+   "end": 9,
+   "rtl": false,
+   "cs": false
+  },
+  {
+   "start": 9,
+   "end": 13,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [
+  {
+   "start": 5,
+   "end": 9,
+   "kind": "bdo",
+   "dir": "ltr"
+  }
+ ],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    13
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     10,
+     1
+    ]
+   ],
+   "elements": [
+    {
+     "text": "שלום",
+     "bidi": 1,
+     "x": 476.3,
+     "offsets": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 476.26,
+     "offsets": [
+      4
+     ]
+    },
+    {
+     "text": "עולם",
+     "bidi": 0,
+     "x": 479.62,
+     "offsets": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "text": " ",
+     "bidi": 0,
+     "x": 503.14,
+     "offsets": [
+      9
+     ]
+    },
+    {
+     "text": "סוף",
+     "bidi": 1,
+     "x": 523.49,
+     "offsets": [
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 447.7,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [],
+ "ambiguous": []
+}

@@ -11,7 +11,7 @@ version goes in `CHANGELOG.md`.
 |---|---|---|---|
 | `@universal-office/write` | `write/packages/editor` (+ `./viewer` entry) | 0.9.4 | |
 | `@universal-office/document-viewer` | `write/packages/viewer` | 0.9.4 | |
-| `@universal-office/font-files` | `shared/fonts/packages/font-files` | 0.9.4 | |
+| `@universal-office/font-files` | `shared/fonts/packages/font-files` | 0.9.4 | since 0.10 also the symbol-font stand-ins (Shearwater 1-3, Skein, Countersign; OFL; `tools/fonts/symbols/fetch.mjs`) |
 | `@universal-office/spellcheck` | `shared/spell/packages/spellcheck` | 0.9.4 | |
 | `@universal-office/dictionary-pt-br` | `shared/spell/packages/dictionary-pt-br` | 0.9.4 | |
 | `@universal-office/dictionary-en-us` | `shared/spell/packages/dictionary-en-us` | 0.9.4 | |
@@ -218,7 +218,11 @@ Since 0.10 the packages are C# facades over the Rust core (`core/dotnet`, record
 `core/docs/modules/uo-bindings.md`, ".NET on the Rust facades (as built)"). The engine is
 the native library `uo-ffi` (`core/crates/uo-ffi`), one per runtime, carried by
 `UniversalOffice.Native` in `runtimes/<rid>/native/` (gate N1: a package of native files only,
-with the Rust notices in `licenses/rust/`; `.Docx`, `.Xlsx` and `.Pptx` depend on it):
+with the Rust notices in `licenses/rust/`; `.Docx`, `.Xlsx` and `.Pptx` depend on it). The library
+also has the open symbol-font stand-ins compiled in (Shearwater 1-3, Skein, Countersign from
+`shared/fonts/files`, uo-fonts feature `symbol-fonts`), so the Native package is `MIT AND OFL-1.1`
+(its csproj) and their licences and FONTLOGs travel in `licenses/rust/texts/symbol-fonts/`
+(generated with the Rust notices):
 
 | RID | Library | Built on (workflow `nuget-native`) |
 |---|---|---|
@@ -239,7 +243,8 @@ and a nuget.org account that owns (or is a member with publish permission of) th
 organization that owns the packages.
 
 1. Set `<Version>` in `core/dotnet/Directory.Build.props` (common metadata: author,
-   copyright, `PackageLicenseExpression` MIT, `PackageProjectUrl`, `RepositoryUrl`,
+   copyright, `PackageLicenseExpression` MIT — `MIT AND OFL-1.1` in the Native csproj, for the
+   fonts —, `PackageProjectUrl`, `RepositoryUrl`,
    `.snupkg` symbols, deterministic build; the README of each package comes from
    `core/dotnet/Directory.Build.targets`).
 2. Test the facades (each test project builds `uo-ffi` with the counters):

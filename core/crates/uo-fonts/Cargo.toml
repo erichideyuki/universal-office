@@ -13,6 +13,14 @@ publish.workspace = true
 hyphen-data = []
 # the native system font index (`uo_fonts::system`): scans the font directories of the machine, never in the wasm
 system = []
+# the open stand-ins of the Office symbol fonts (shared/fonts/files: Shearwater 1-3, Skein, Countersign; OFL 1.1) compiled
+# into the system index as its last faces, so the native library finds them with no font folder or OS package (plan A5,
+# record uo-fonts.md "Symbol font substitutes"); on in uo-ffi only — the browser gets them from @universal-office/font-files
+symbol-fonts = ["system"]
+# OpenType shaping of complex-script and right-to-left items (`uo_fonts::shape`, record uo-fonts-shape.md): harfrust over
+# the face's own bytes. On in the modules that lay out or write PDFs with font bytes (uo-write, uo-write-editor,
+# uo-docx-export, uo-slides-export, uo-sheet-export) and uo-ffi; never in the Slides/Sheet viewer modules (gate 1)
+shape = ["dep:harfrust"]
 
 [dependencies]
 # the hash of the glyph-pair maps (gate 1): the v2 rotation keeps `g1 * 65536 + g2` keys from piling into one bucket
@@ -20,6 +28,9 @@ rustc-hash = "=2.1.3"
 # the JS semantics of the TS (whitespace, trim, toLowerCase, the lowerCp rule, parseInt over code units, ToUint8):
 # one implementation, replayed against V8 there (stage 5, uo-jsnum D2; the private `js` module moved there)
 uo-jsnum = { path = "../uo-jsnum" }
+# the OpenType shaper (gate 1 of uo-fonts-shape: the maintainer's choice, pinned; weekly 0.x releases break the API, so
+# every bump is re-measured). `std` only: no `libm`, no ICU, no wasm shaper
+harfrust = { version = "=0.16.2", default-features = false, features = ["std"], optional = true }
 
 [dev-dependencies]
 uo-alloc = { path = "../uo-alloc", features = ["global"] }

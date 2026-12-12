@@ -1,0 +1,170 @@
+{
+ "case": "br-crossed-ltr",
+ "app": "word",
+ "hyp": "H3",
+ "base": "ltr",
+ "text": "x [א(ב]ג) y",
+ "runs": [
+  {
+   "start": 0,
+   "end": 11,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 14,
+ "pages": 1,
+ "lines": [
+  {
+   "range": [
+    0,
+    11
+   ],
+   "y": 85.1,
+   "visual": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "x ",
+     "bidi": 0,
+     "x": 72.02,
+     "offsets": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "א(ב]ג",
+     "bidi": 1,
+     "x": 109.74,
+     "offsets": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "[",
+     "bidi": 1,
+     "x": 114.38,
+     "offsets": [
+      2
+     ]
+    },
+    {
+     "text": ") ",
+     "bidi": 0,
+     "x": 114.38,
+     "offsets": [
+      8,
+      9
+     ]
+    },
+    {
+     "text": "y",
+     "bidi": 0,
+     "x": 122.54,
+     "offsets": [
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [
+  {
+   "text": " ",
+   "bidi": 0,
+   "x": 129.5,
+   "y": 85.104
+  }
+ ],
+ "mirrors": [
+  {
+   "offset": 4,
+   "ch": "(",
+   "parity": 1,
+   "gid": 12,
+   "plain": null,
+   "mirror": 12,
+   "mirrored": null
+  },
+  {
+   "offset": 6,
+   "ch": "]",
+   "parity": 1,
+   "gid": 62,
+   "plain": 64,
+   "mirror": 62,
+   "mirrored": true
+  },
+  {
+   "offset": 2,
+   "ch": "[",
+   "parity": 1,
+   "gid": 64,
+   "plain": 62,
+   "mirror": 64,
+   "mirrored": true
+  },
+  {
+   "offset": 8,
+   "ch": ")",
+   "parity": 0,
+   "gid": 12,
+   "plain": 12,
+   "mirror": null,
+   "mirrored": false
+  }
+ ],
+ "ambiguous": []
+}

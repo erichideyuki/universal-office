@@ -19,6 +19,8 @@
 //! process-wide index (the C# `SystemFontProvider.Shared`): built once under a lock, so the
 //! parallel conversions of the server wait for one scan and then run without blocking each other.
 
+#[cfg(feature = "symbol-fonts")]
+mod bundled;
 mod info;
 
 use std::collections::HashMap;
@@ -97,9 +99,26 @@ pub fn default_roots(extra_roots: &[PathBuf]) -> Vec<PathBuf> {
 }
 
 impl SystemFontIndex {
-    /// Scans [`default_roots`] and loads through the process-wide [`FaceCache`].
+    /// Scans [`default_roots`] and loads through the process-wide [`FaceCache`]; the fonts compiled into the library
+    /// come last ([`SystemFontIndex::with_bundled_fonts`]).
     pub fn create(extra_roots: &[PathBuf]) -> SystemFontIndex {
-        SystemFontIndex::with_roots(default_roots(extra_roots), FaceCache::shared())
+        SystemFontIndex::with_roots(default_roots(extra_roots), FaceCache::shared()).with_bundled_fonts()
+    }
+
+    /// Adds the open fonts compiled into the library after everything scanned (feature `symbol-fonts`: the symbol-font
+    /// substitutes of the catalog, Shearwater 1-3, Skein and Countersign), so a family the machine has wins and the
+    /// catalog's substitute is found without a font folder; without the feature the index is unchanged. Their entries
+    /// have a path under a folder name that is not a real path (`<uo-fonts symbol-fonts>/<file>`).
+    #[must_use]
+    pub fn with_bundled_fonts(mut self) -> SystemFontIndex {
+        #[cfg(feature = "symbol-fonts")]
+        for (name, bytes) in bundled::FILES {
+            let path = Path::new(bundled::ROOT).join(name);
+            for (face, index) in info::infos_of_bytes(bytes) {
+                self.add(&path, index, &face);
+            }
+        }
+        self
     }
 
     /// Scans exactly these roots (the tests, a host that knows where its fonts are) into `cache`.
@@ -207,6 +226,10 @@ impl SystemFontIndex {
         let alias = format!("{}#{}", entry.path.display(), entry.index);
         let limits = *self.cache.limits();
         self.cache.get_or_load(&alias, || {
+            #[cfg(feature = "symbol-fonts")]
+            if entry.path.parent() == Some(Path::new(bundled::ROOT)) {
+                return entry.path.file_name().and_then(|n| bundled::bytes(&n.to_string_lossy())).map(<[u8]>::to_vec);
+            }
             let size = std::fs::metadata(&entry.path).ok()?.len();
             if size > limits.max_output_bytes {
                 return None;

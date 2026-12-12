@@ -42,8 +42,10 @@ Fonts: the machine's fonts with the metric-compatible substitutes (Calibri → C
 Liberation Sans, Times New Roman → Liberation Serif, Courier New → Liberation Mono). On a Linux server install them
 (`apt-get install fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea`) or pass folders in
 `DocxPdfConverterOptions.FontDirectories`. Fonts embedded in the document come first. Text and bullets in Symbol,
-Wingdings or Webdings (proprietary, never on a Linux server) are drawn as the Unicode characters their codes stand for,
-with an open font that has them: also install `fonts-dejavu-core` (the common bullets and marks) or `fonts-noto-core`.
+Wingdings, Wingdings 2, Wingdings 3 or Webdings (proprietary, never on a Linux server) need nothing installed: the
+native library carries their open stand-ins (Countersign, Shearwater, Shearwater 2, Shearwater 3, Skein — SIL OFL 1.1,
+from open-metric-fonts), with every code of the original at its advance and line height, and finds them with no font
+folder; the machine's own Wingdings still wins when it has it.
 
 ## Markdown, HTML, .doc
 

@@ -29,9 +29,18 @@ use uo_testkit::{Capture, Replay, Stream};
 
 const MANIFEST: &str = env!("CARGO_MANIFEST_DIR");
 
-fn index_over(corpus: &Path) -> Arc<SystemFontIndex> {
+/// The index of the capture: the corpus, then the open fonts of `shared/fonts/files` as they were when the C# ran
+/// (Liberation Serif/Mono, Carlito, Caladea — copied, so the symbol fonts that folder gained with plan A5 stay out).
+fn index_over(corpus: &Path) -> (Arc<SystemFontIndex>, TempDir) {
+    let open = TempDir::new(&format!("open-{}", corpus.file_name().unwrap().to_string_lossy()));
+    for e in std::fs::read_dir(repo_root().join("shared/fonts/files")).unwrap().flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        if name.ends_with(".ttf") && ["liberation", "carlito", "caladea"].iter().any(|p| name.starts_with(p)) {
+            std::fs::copy(e.path(), open.0.join(&name)).unwrap();
+        }
+    }
     let cache = Arc::new(FaceCache::new(FontBudget::DESKTOP, FontLimits::NATIVE));
-    Arc::new(SystemFontIndex::with_roots(vec![corpus.to_path_buf(), repo_root().join("shared/fonts/files")], cache))
+    (Arc::new(SystemFontIndex::with_roots(vec![corpus.to_path_buf(), open.0.clone()], cache)), open)
 }
 
 fn digest(lines: &[String]) -> String {
@@ -70,7 +79,7 @@ fn oracle_policy_matches_node_fonts() {
     let cap = Capture::read(Path::new(MANIFEST).join("tests/parity/provider_oracle.cap")).unwrap();
     let dir = TempDir::new("oracle");
     write_corpus(&dir.0);
-    let index = index_over(&dir.0);
+    let (index, _open) = index_over(&dir.0);
     let mut replay = Replay::new(&cap);
     let mut families: Vec<String> = index.families();
     families.sort();
@@ -99,7 +108,7 @@ fn system_provider_and_substitute_match_the_csharp() {
     let cap = Capture::read(Path::new(MANIFEST).join("tests/parity/provider_csharp.cap")).unwrap();
     let dir = TempDir::new("csharp");
     write_corpus(&dir.0);
-    let index = index_over(&dir.0);
+    let (index, _open) = index_over(&dir.0);
     let mut replay = Replay::new(&cap);
 
     // the index: every face it read, sorted, and the families

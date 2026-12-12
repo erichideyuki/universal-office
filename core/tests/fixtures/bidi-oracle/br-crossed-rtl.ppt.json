@@ -1,0 +1,183 @@
+{
+ "case": "br-crossed-rtl",
+ "app": "ppt",
+ "hyp": "H3",
+ "base": "rtl",
+ "text": "x [א(ב]ג) y",
+ "runs": [
+  {
+   "start": 0,
+   "end": 11,
+   "rtl": false,
+   "cs": false
+  }
+ ],
+ "spans": [],
+ "fontSizePt": 24,
+ "lines": [
+  {
+   "range": [
+    0,
+    11
+   ],
+   "y": 86.8,
+   "visual": [
+    [
+     10,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "elements": [
+    {
+     "text": "y",
+     "bidi": 0,
+     "x": 814.46,
+     "offsets": [
+      10
+     ]
+    },
+    {
+     "text": ") ",
+     "bidi": 1,
+     "x": 840.34,
+     "offsets": [
+      8,
+      9
+     ]
+    },
+    {
+     "text": "ג",
+     "bidi": 1,
+     "x": 848.42,
+     "offsets": [
+      7
+     ]
+    },
+    {
+     "text": "]",
+     "bidi": 1,
+     "x": 856.42,
+     "offsets": [
+      6
+     ]
+    },
+    {
+     "text": "ב",
+     "bidi": 1,
+     "x": 867.26,
+     "offsets": [
+      5
+     ]
+    },
+    {
+     "text": "(",
+     "bidi": 1,
+     "x": 875.26,
+     "offsets": [
+      4
+     ]
+    },
+    {
+     "text": "א",
+     "bidi": 1,
+     "x": 886.85,
+     "offsets": [
+      3
+     ]
+    },
+    {
+     "text": "x [",
+     "bidi": 0,
+     "x": 886.94,
+     "offsets": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "undrawn": [],
+ "extra": [],
+ "marks": [],
+ "mirrors": [
+  {
+   "offset": 8,
+   "ch": ")",
+   "parity": 1,
+   "gid": 11,
+   "plain": 12,
+   "mirror": 11,
+   "mirrored": true
+  },
+  {
+   "offset": 6,
+   "ch": "]",
+   "parity": 1,
+   "gid": 62,
+   "plain": null,
+   "mirror": 62,
+   "mirrored": null
+  },
+  {
+   "offset": 4,
+   "ch": "(",
+   "parity": 1,
+   "gid": 12,
+   "plain": 11,
+   "mirror": 12,
+   "mirrored": true
+  },
+  {
+   "offset": 2,
+   "ch": "[",
+   "parity": 0,
+   "gid": 62,
+   "plain": 62,
+   "mirror": null,
+   "mirrored": false
+  }
+ ],
+ "ambiguous": []
+}

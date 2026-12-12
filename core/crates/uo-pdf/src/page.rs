@@ -18,7 +18,7 @@ use crate::error::{LimitKind, PdfError, Result};
 use crate::font::Encoded;
 use crate::num::{F, FList, J, Rgb, put};
 use crate::sink::PdfSink;
-use crate::types::{FontId, GlyphOptions, PathCmd, PdfImage, PdfLink, PdfShading, PlacedGlyph, Stroke};
+use crate::types::{FontId, GlyphOptions, PathCmd, PdfImage, PdfLink, PdfShading, PlacedGlyph, PlacedShapedGlyph, Stroke};
 
 /// One page being drawn. It borrows the document: resources the page needs while it is painted
 /// (images, shadings, fonts) are created through [`PageWriter::document`], which keeps the object
@@ -165,6 +165,28 @@ impl<'d, S: PdfSink> PageWriter<'d, S> {
     /// Encodes a code point with the font (recording the use for `/W` and ToUnicode).
     pub fn encode(&mut self, font: FontId, code_point: u32) -> Option<Encoded> {
         Some(self.doc.font_mut(font)?.encode(code_point))
+    }
+
+    /// Records a shaped glyph with the font ([`crate::EmbeddedFont::encode_gid`]: `cluster` is the cluster's text for
+    /// its first glyph, empty for the following ones); the CID returned is what the content must write.
+    pub fn encode_gid(&mut self, font: FontId, gid: u32, cluster: &[u32]) -> Option<Encoded> {
+        Some(self.doc.font_mut(font)?.encode_gid(gid, cluster))
+    }
+
+    /// Shaped glyphs (glyph ids from a shaper, in visual order) as text: each is recorded with
+    /// [`crate::EmbeddedFont::encode_gid`] and written as the CID it gets, then placed as [`PageWriter::glyphs`] does.
+    pub fn shaped_glyphs(&mut self, font: FontId, size_pt: f64, color: &PdfColor, glyphs: &[PlacedShapedGlyph<'_>], opts: &GlyphOptions) {
+        let Some(f) = self.doc.font_mut(font) else { return };
+        let placed: Vec<PlacedGlyph> = glyphs
+            .iter()
+            .map(|g| PlacedGlyph {
+                gid: f.encode_gid(g.gid, g.cluster).gid,
+                code_point: g.cluster.first().copied().unwrap_or(0),
+                x_pt: g.x_pt,
+                baseline_from_top_pt: g.baseline_from_top_pt,
+            })
+            .collect();
+        self.glyphs(font, size_pt, color, &placed, opts);
     }
 
     /// Glyphs already placed, all with the same font, size and colour. Each run gets its own text

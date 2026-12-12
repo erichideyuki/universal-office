@@ -1,16 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The native library of the .NET facades (0.10, gate N1, record core/docs/modules/uo-bindings.md ".NET on the Rust facades
        (as built)"): the NuGet UniversalOffice.Native holds ONLY the Rust core compiled per runtime (uo-ffi:
-       runtimes/<rid>/native/{uo_ffi.dll,libuo_ffi.so,libuo_ffi.dylib}) and the third-party notices of the Rust crates inside it
-       (licenses/rust/). No managed code: UniversalOffice.Docx, .Xlsx and .Pptx depend on it at the exact version (the P/Invoke
+       runtimes/<rid>/native/{uo_ffi.dll,libuo_ffi.so,libuo_ffi.dylib}) and the third-party notices of the Rust crates and the
+       fonts inside it (licenses/rust/). No managed code: UniversalOffice.Docx, .Xlsx and .Pptx depend on it at the exact version (the P/Invoke
        declarations and their SafeHandles stay in UniversalOffice.Docx), so a project installs only the facade it uses and gets the
        one library with it. The metadata and the version are in core/dotnet/Directory.Build.props. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <IsPackable>true</IsPackable>
     <PackageId>UniversalOffice.Native</PackageId>
-    <Description>The native engine of the UniversalOffice .NET packages: the Rust core compiled for win-x64, win-arm64, linux-x64, linux-musl-x64, linux-arm64, osx-x64 and osx-arm64. Installed with UniversalOffice.Docx, UniversalOffice.Xlsx or UniversalOffice.Pptx; not used directly.</Description>
+    <Description>The native engine of the UniversalOffice .NET packages: the Rust core compiled for win-x64, win-arm64, linux-x64, linux-musl-x64, linux-arm64, osx-x64 and osx-arm64. It also carries the open stand-ins of the Office symbol fonts (Shearwater, Shearwater 2, Shearwater 3, Skein, Countersign; SIL OFL 1.1), found by the converters with no font folder. Installed with UniversalOffice.Docx, UniversalOffice.Xlsx or UniversalOffice.Pptx; not used directly.</Description>
     <PackageTags>universal-office;native;docx;xlsx;pptx</PackageTags>
+    <!-- the library carries the open stand-ins of the Office symbol fonts (Shearwater 1-3, Skein, Countersign: SIL OFL 1.1,
+         uo-fonts feature `symbol-fonts`, plan A5), so the package is MIT AND OFL-1.1; their licence texts and FONTLOGs are in
+         licenses/rust/texts/symbol-fonts/ (core/licenses, gen-notices.mjs) -->
+    <PackageLicenseExpression>MIT AND OFL-1.1</PackageLicenseExpression>
     <!-- a package of native files only: no assembly in lib/, no symbols, no dependency groups (it fits every framework) -->
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <IncludeSymbols>false</IncludeSymbols>

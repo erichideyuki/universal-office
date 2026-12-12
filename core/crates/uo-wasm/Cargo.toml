@@ -48,7 +48,10 @@ render = ["buf", "dep:uo-render", "dep:uo-codec", "dep:uo-drawingml", "dep:uo-js
 # the Write read path for the browser (milestone 1, src/write.rs): open, layout with the viewer font policy, pages for
 # the canvas, navigation and run boxes, the PDF in chunks to the host import uo_host.pdf_chunk. The module of the
 # viewer: render + write (uo-bindings.md). uo-image (wave 7, F2): `uo_layout_image_rgba`, the editor's fallback decode
-write = ["render", "dep:uo-opc", "dep:uo-docx", "dep:uo-docx-layout", "dep:uo-pdf", "dep:uo-image"]
+# `uo-fonts/shape` (uo-fonts-shape.md, gate 1 "Dentro dos módulos"): the OpenType shaper of complex-script and RTL items, in the
+# modules that lay out or write PDFs with font bytes (write, session through it, docx-export, slides-export, sheet-export),
+# never in the Slides/Sheet viewer modules (the browser shapes on screen there)
+write = ["render", "dep:uo-opc", "dep:uo-docx", "dep:uo-docx-layout", "dep:uo-pdf", "dep:uo-image", "uo-fonts/shape"]
 
 # the Write editing session for the browser (milestone 2, src/session.rs; record uo-bindings.md "Milestone 2: the
 # session in wasm"): one `UoWriteSession` handle over uo-docx's `Session` and the layout's `LayoutOracle`, the hot
@@ -108,13 +111,13 @@ sheet-xls = ["buf", "dep:uo-xlsx", "uo-xlsx/xls", "dep:uo-opc"]
 # the Sheet EXPORTERS as their own lazily loaded module `uo-sheet-export.wasm` (src/sheet_export.rs; record uo-bindings.md "Sheet
 # export in the browser (as built)"): the bytes of a `.xlsx` in, CSV/TSV/ODS/SpreadsheetML 2003/HTML/Markdown/PDF out (`uo_xlsx::export`,
 # the options of the C ABI). Loaded on the first export of `<universal-sheet engine="rust">`; the viewer and editor modules stay without it
-sheet-export = ["buf", "dep:uo-xlsx", "uo-xlsx/export", "dep:uo-numfmt", "dep:uo-opc", "dep:uo-pdf"]
+sheet-export = ["buf", "dep:uo-xlsx", "uo-xlsx/export", "dep:uo-numfmt", "dep:uo-opc", "dep:uo-pdf", "dep:uo-fonts", "uo-fonts/shape"]
 
 # the Slides EXPORTERS as their own lazily loaded module `uo-slides-export.wasm` (src/slides_export.rs; record uo-bindings.md "Slides
 # export in the browser (as built)"): the bytes of a `.pptx` in, the Slides PDF (`uo_pptx::pdf`, fonts given as bytes) and the
 # converter's Markdown/HTML (`uo_pptx::export`) out. Loaded on the first export of `<universal-slides engine="rust">`; the viewer
 # and editor modules stay without it (the plan's `slides-pdf` build)
-slides-export = ["buf", "dep:uo-pptx", "uo-pptx/pdf", "uo-pptx/export", "dep:uo-dml-render", "dep:uo-fonts", "dep:uo-opc", "dep:uo-pdf"]
+slides-export = ["buf", "dep:uo-pptx", "uo-pptx/pdf", "uo-pptx/export", "dep:uo-dml-render", "dep:uo-fonts", "uo-fonts/shape", "dep:uo-opc", "dep:uo-pdf"]
 
 # the Write `.doc` converter as its own lazily loaded module `uo-doc.wasm` (wave B, W1, src/doc.rs; record uo-bindings.md "Write viewer
 # and .doc without the TS engine (as built)"): the bytes of a `.doc` (Word 97-2003) in, the bytes of the equivalent `.docx` out (the D4
@@ -130,7 +133,7 @@ compare = ["buf", "dep:uo-docx", "uo-docx/compare"]
 # on Rust (as built)"): `.docx` bytes in, the HTML/Markdown of `uo_docx::export` and the layout PDF (the viewer's and the server's
 # `uo_docx_layout` + `uo_pdf` path, fonts given as bytes through an in-memory font index) out, for @universal-office/converter. No
 # session, no render view or paint exports, no ODF, no comparison
-docx-export = ["buf", "dep:uo-docx", "uo-docx/export", "dep:uo-docx-layout", "dep:uo-pdf", "dep:uo-fonts", "dep:uo-opc", "dep:uo-render", "dep:uo-jsnum"]
+docx-export = ["buf", "dep:uo-docx", "uo-docx/export", "dep:uo-docx-layout", "dep:uo-pdf", "dep:uo-fonts", "uo-fonts/shape", "dep:uo-opc", "dep:uo-render", "dep:uo-jsnum"]
 
 # test-only exports of the Slides module (tests/slides_*.test.mjs): the memory counters and a trap; never shipped
 # (the `count` feature does both: this name is for the CI line)
