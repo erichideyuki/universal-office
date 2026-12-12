@@ -301,6 +301,7 @@ fn run(h: &mut UoSheetExport, format: u32, o: Parsed) -> Result<Vec<u8>, (i32, S
                     print: o.print,
                     cjk_slices: h.cjk.clone(),
                     wanted: Some(wanted.clone()),
+                    frozen_notdef: false,
                 },
             ));
             h.wanted = wanted.take();

@@ -163,3 +163,21 @@ fn a_sliced_family_is_asked_for_and_drawn_per_slice() {
     let jp = drawn_with(&bytes, "NotoSansJP");
     assert!(JAPANESE.chars().all(|c| jp.contains(c)), "{jp:?}");
 }
+
+/// A character no font given has keeps its own text (its own CID past the font's glyphs, drawn with `.notdef`, its own
+/// ToUnicode entry: uo-pdf `EmbeddedFont::encode`), in both paginations; `frozen_notdef` (the TS replays only) keeps every
+/// one on CID 0 with one ToUnicode entry, as the frozen TS wrote them.
+#[test]
+fn a_missing_character_keeps_its_own_text_unless_frozen() {
+    for pagination in [export::Pagination::Excel, export::Pagination::Converter] {
+        let run = |frozen_notdef: bool| {
+            let mut book = export::open(&workbook(&[THAI]), ReadLimits::default(), SheetRules::default()).unwrap();
+            let o = PdfOptions { fonts: vec![carlito()], pagination, frozen_notdef, ..PdfOptions::default() };
+            drawn_with(&export::to_pdf(&mut book, &o).unwrap(), "Carlito")
+        };
+        let own = run(false);
+        assert!(THAI.chars().all(|c| own.contains(c)), "{pagination:?}: {own:?}");
+        let frozen = run(true);
+        assert_eq!(THAI.chars().filter(|&c| frozen.contains(c)).count(), 1, "{pagination:?}: {frozen:?}");
+    }
+}

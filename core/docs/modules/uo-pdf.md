@@ -1265,7 +1265,9 @@ shows them). Write PDF bytes: `uo-pdf` untouched.
   0xFFFF CIDs or for a code point past U+10FFFF, the character stays on CID 0 as before.
 - The render (`render.rs` `SymbolFallback`, the face plus the symbol-font fallback) gives the count, so Write's,
   Slides' and Sheet's PDFs all take the rule; `PdfOptions::frozen_notdef` keeps the TS's CID 0 for the painter parity
-  replays (`painter_parity.rs`: the generated pages have characters the fonts lack).
+  replays (`painter_parity.rs`: the generated pages have characters the fonts lack). The Sheet PDF embeds
+  `uo_fonts::FontProgram` (the count from `maxp`), so it takes the rule too; its TS replay (`uo-xlsx` `export_parity`) sets
+  the Sheet's own `PdfOptions::frozen_notdef`.
 - Not measured in Word: Word substitutes fonts per character and does not write `.notdef` in its PDFs (the Wingdings
   test document, 2026-12-10, had none).
 - Tests: `writer_unit.rs` `each_missing_character_keeps_its_text`, `a_font_with_no_missing_character_keeps_the_identity_map`.

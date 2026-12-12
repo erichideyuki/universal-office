@@ -321,9 +321,10 @@ fn fonts() -> Fonts {
     }
 }
 
-/// The converter's grid: the pagination the TS replays (the Excel print layout has its own oracle, `excel_print.rs`).
+/// The converter's grid: the pagination the TS replays (the Excel print layout has its own oracle, `excel_print.rs`); the
+/// characters the fonts lack on CID 0, as the TS wrote them (`frozen_notdef`).
 fn conv() -> PdfOptions {
-    PdfOptions { pagination: export::Pagination::Converter, ..PdfOptions::default() }
+    PdfOptions { pagination: export::Pagination::Converter, frozen_notdef: true, ..PdfOptions::default() }
 }
 
 fn err_class(e: &ExportError) -> String {

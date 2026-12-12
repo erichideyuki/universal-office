@@ -84,7 +84,7 @@ pub(crate) fn to_pdf(book: &mut Book, opts: &PdfOptions) -> Result<Vec<u8>, Expo
         let program =
             uo_fonts::FontProgram::parse(f.bytes.clone(), &FontLimits::default()).map_err(|e| ExportError::Font(format!("{e:?}")))?;
         let name = f.name.clone().unwrap_or_else(|| format!("Font{i}"));
-        let font = doc.embed_font(&name, f.bytes.clone(), program.clone());
+        let font = doc.embed_font(&name, f.bytes.clone(), super::EmbeddedProgram::new(program.clone(), opts));
         variants.push(Variant { bold: f.bold, italic: f.italic, program, font });
     }
     let sheets = select_sheets(book, &base.sheet, Scope::All)?;

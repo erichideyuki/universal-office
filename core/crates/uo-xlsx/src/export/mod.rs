@@ -153,6 +153,57 @@ pub struct PdfOptions {
     /// Where [`Pagination::Excel`] notes the families its script fallback asked for and the fonts lacked (the browser
     /// fetches the open script substitutes among them and exports again). Record `uo-xlsx.md` "Script fallback in the PDF".
     pub wanted: Option<Wanted>,
+    /// Every character the fonts lack on CID 0, as the frozen TS (uo-pdf `PdfOptions::frozen_notdef`; one ToUnicode entry
+    /// for all of them): only the parity replays against the TS set it. Default false: each its own CID drawing `.notdef`,
+    /// with its own ToUnicode entry (uo-pdf `EmbeddedFont::encode`).
+    pub frozen_notdef: bool,
+}
+
+/// The font program a Sheet PDF embeds: the caller font, its glyph count hidden under [`PdfOptions::frozen_notdef`] (no
+/// free CIDs past the font's glyphs, so a missing character stays on CID 0).
+pub(crate) struct EmbeddedProgram {
+    program: uo_fonts::FontProgram,
+    frozen_notdef: bool,
+}
+
+impl EmbeddedProgram {
+    pub(crate) fn new(program: uo_fonts::FontProgram, opts: &PdfOptions) -> Self {
+        EmbeddedProgram { program, frozen_notdef: opts.frozen_notdef }
+    }
+}
+
+impl uo_pdf::FontProgram for EmbeddedProgram {
+    fn units_per_em(&self) -> f64 {
+        uo_pdf::FontProgram::units_per_em(&self.program)
+    }
+
+    fn glyph_id(&self, code_point: u32) -> u32 {
+        uo_pdf::FontProgram::glyph_id(&self.program, code_point)
+    }
+
+    fn advance_width(&self, glyph_id: u32) -> f64 {
+        uo_pdf::FontProgram::advance_width(&self.program, glyph_id)
+    }
+
+    fn font_bbox(&self) -> Option<[f64; 4]> {
+        uo_pdf::FontProgram::font_bbox(&self.program)
+    }
+
+    fn ascender(&self) -> Option<f64> {
+        uo_pdf::FontProgram::ascender(&self.program)
+    }
+
+    fn descender(&self) -> Option<f64> {
+        uo_pdf::FontProgram::descender(&self.program)
+    }
+
+    fn italic_angle(&self) -> Option<f64> {
+        uo_pdf::FontProgram::italic_angle(&self.program)
+    }
+
+    fn num_glyphs(&self) -> Option<u32> {
+        if self.frozen_notdef { None } else { uo_pdf::FontProgram::num_glyphs(&self.program) }
+    }
 }
 
 /// Why an export failed (typed; the TS throws an `Error` with these meanings).

@@ -4001,5 +4001,16 @@ set (the Slides `FaceSet`, record `uo-pdf.md` "Script substitutes in the Slides 
 Tests: `tests/pdf_script_fallback.rs` — a Calibri workbook (Carlito given) with Japanese, Arabic and Thai asks for Noto
 Sans JP, Noto Sans Arabic and Noto Sans Thai; given (fonts built in code), the PDF draws 日本語 and مرحبا with them
 (read back through each font's ToUnicode) and the Latin cell with Carlito; with the slice table it asks for and draws the
-slices. Native digests: `tests/export_wasm_cases.rs` was already stale against `uo-wasm/tests/parity/sheet-export-cases.tsv`
-before this change (the converter's PDFs differ too: the uo-pdf changes since 2026-11-25); not re-blessed here.
+slices. Native digests: `tests/export_wasm_cases.rs` (`uo-wasm/tests/parity/sheet-export-cases.tsv`) was NOT stale before
+it: bisected, it passes at `b944d525` and its 14 PDF rows move only at `a15ad459` (below) — re-blessed.
+
+## Missing characters keep their own text (2026-12-12)
+
+Since uo-pdf `a15ad459` (record `uo-pdf.md`) a character no font given has is written as a CID of its own past the
+font's glyphs (`maxp.numGlyphs`), mapped to `.notdef` by a `/CIDToGIDMap` stream, with its own ToUnicode entry; the
+Sheet PDF takes the rule in both paginations, because `impl uo_pdf::FontProgram for uo_fonts::FontProgram` gives the
+glyph count. The frozen TS wrote every one on CID 0, so the TS replay (`export_parity`, 41 PDF facets of `x1`, `cf1` and
+the text trap: same content-stream length, `<0000>` → `<0ade>`…) asks for the TS's behaviour with
+`PdfOptions::frozen_notdef` (default false; `export::EmbeddedProgram` hides the glyph count), as Write's server replays do
+(`uo-ffi` `PdfJob::frozen_notdef`). Test: `tests/pdf_script_fallback.rs`
+`a_missing_character_keeps_its_own_text_unless_frozen`.

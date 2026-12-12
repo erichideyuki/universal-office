@@ -87,7 +87,7 @@ impl Fonts {
                 desc_delta: 0.0,
             };
             let name = f.name.clone().unwrap_or_else(|| format!("Font{i}"));
-            let font = doc.embed_font(&name, f.bytes.clone(), program.clone());
+            let font = doc.embed_font(&name, f.bytes.clone(), super::EmbeddedProgram::new(program.clone(), opts));
             let serif = uo_fonts::catalog::script_fallbacks::panose_serif(fm.panose.as_ref().map(|p| &p[..]));
             let family = lower(&family);
             let script = is_script_family(&family) || f.name.as_deref().is_some_and(|n| split_slice_family(n).is_some());
