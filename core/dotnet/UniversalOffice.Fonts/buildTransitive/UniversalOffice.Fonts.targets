@@ -1,0 +1,14 @@
+<Project>
+  <!-- UniversalOffice.Fonts: the package's fonts/ (open Noto fonts, SIL OFL 1.1) go into the `universal-office-fonts` folder of
+       the output and publish folders, where the UniversalOffice converters find them with no configuration
+       (AppContext.BaseDirectory/universal-office-fonts). Set UniversalOfficeFontsCopy to false to keep them out (and pass a
+       folder in FontDirectories yourself). -->
+  <ItemGroup Condition="'$(UniversalOfficeFontsCopy)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)../fonts/*.ttf;$(MSBuildThisFileDirectory)../fonts/LICENSE-*.txt"
+          Link="universal-office-fonts/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false"
+          Pack="false" />
+  </ItemGroup>
+</Project>

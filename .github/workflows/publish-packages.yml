@@ -25,7 +25,7 @@ name: Release
 #   1. npm      stages each package (`npm stage publish --provenance`): it waits on
 #               npmjs.com until a maintainer approves it with 2FA (the package's
 #               page, or `npm stage list` / `npm stage approve <id>`).
-#   2. NuGet    pushes the five packages to nuget.org (no staging there).
+#   2. NuGet    pushes the six packages to nuget.org (no staging there).
 #   3. desktop  creates the release of the tag (draft, pre-release) with the
 #               installers of the build.
 #   4. go-live  waits (up to ~6 h) until every npm package is approved and every
@@ -109,7 +109,7 @@ jobs:
           bad=0
           for f in write/packages/editor write/packages/viewer write/packages/compare \
                    sheet/packages/sheet slides/packages/viewer slides/packages/slides \
-                   shared/fonts/packages/font-files shared/spell/packages/spellcheck \
+                   shared/fonts/packages/font-files shared/fonts/packages/font-files-cjk shared/spell/packages/spellcheck \
                    shared/spell/packages/dictionary-pt-br shared/spell/packages/dictionary-en-us \
                    shared/spell/packages/dictionary-es converter/packages/converter desktop; do
             v=$(node -p "require('./$f/package.json').version")
@@ -230,14 +230,42 @@ jobs:
       - name: Fonts license check
         run: node tools/fonts/check-fonts.mjs
 
+      # the generated fonts (not versioned, docs/publishing.md step 1): the Noto faces of the scripts outside CJK
+      # (npm run fonts:scripts → font-files) and the CJK slices (npm run fonts:cjk → font-files-cjk). The downloads
+      # (pinned google/fonts commit, sha256-checked) and the CJK instances are cached by the pins; the output is
+      # deterministic, so it must reproduce the committed manifests (and the engine's slice table) byte for byte.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/uo-fonts-scripts/src
+            ${{ runner.temp }}/uo-cjk/src
+            ${{ runner.temp }}/uo-cjk/instances
+          key: uo-fonts-${{ hashFiles('tools/fonts/scripts/families.mjs', 'tools/fonts/cjk/families.mjs', 'tools/fonts/cjk/requirements.txt', 'tools/fonts/cjk/slice_cjk.py') }}
+
+      - name: Script fonts and CJK slices
+        shell: bash
+        env:
+          UO_SCRIPTS_CACHE: ${{ runner.temp }}/uo-fonts-scripts
+          UO_CJK_CACHE: ${{ runner.temp }}/uo-cjk
+        run: |
+          set -euo pipefail
+          npm run fonts:scripts
+          npm run fonts:cjk -- --jobs 4
+          git diff --exit-code -- tools/fonts/scripts/script-fonts.json tools/fonts/cjk/cjk-slices.json \
+            core/crates/uo-fonts/src/cjk_slices_tables.rs
+
       # writes <package>/publish/ for every package (tools/build-pkg.mjs)
       - name: Build the publishable folders
         env:
           UO_REQUIRE_ENGINE_WASM: '1'
         run: node tools/build-pkg.mjs
 
-      # order: font-files → spell checking → document-viewer and write → the
-      # other products → converter (docs/publishing.md). `npm pack --json` is an
+      # order: font-files → font-files-cjk → spell checking → document-viewer and
+      # write → the other products → converter (docs/publishing.md). `npm pack --json` is an
       # array up to npm 11 and an object keyed by package name from npm 12.
       # order.txt (tarballs) and packages.txt (name@version) go with the tarballs.
       - name: Pack
@@ -245,7 +273,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out/npm
-          for d in shared/fonts/packages/font-files shared/spell/packages/spellcheck \
+          for d in shared/fonts/packages/font-files shared/fonts/packages/font-files-cjk shared/spell/packages/spellcheck \
                    shared/spell/packages/dictionary-pt-br shared/spell/packages/dictionary-en-us \
                    shared/spell/packages/dictionary-es write/packages/viewer write/packages/editor \
                    write/packages/compare slides/packages/viewer slides/packages/slides \
@@ -357,7 +385,8 @@ jobs:
   # the .NET packages over the Rust core (core/dotnet, gate N1): UniversalOffice.Native (the native library
   # of every runtime above, no managed code), UniversalOffice.Docx, UniversalOffice.Xlsx and
   # UniversalOffice.Pptx (each depends on the exact Native version; Xlsx and Pptx on Docx too) and
-  # UniversalOffice.Converter (on the three). UniversalOffice.Core has no successor in 0.10 (deprecated on
+  # UniversalOffice.Converter (on the three), and the optional UniversalOffice.Fonts (open Noto fonts, no code, no
+  # dependency). UniversalOffice.Core has no successor in 0.10 (deprecated on
   # nuget.org by hand, docs/publishing.md). Tested and packed here; the publish run pushes these exact files.
   nuget:
     name: NuGet
@@ -379,6 +408,32 @@ jobs:
       - name: Rust toolchain
         run: rustup toolchain install stable --profile minimal && rustup default stable
 
+      # the content of the optional UniversalOffice.Fonts (generated, not versioned): the Noto faces of the scripts outside
+      # CJK (npm run fonts:scripts) and the whole Noto CJK families (npm run fonts:nuget → core/target/fonts-pack, which
+      # the package test PackageFontsTests also converts with). Downloads and instances cached by the pins.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/uo-fonts-scripts/src
+            ${{ runner.temp }}/uo-cjk/src
+            ${{ runner.temp }}/uo-cjk/whole
+          key: uo-fonts-nuget-${{ hashFiles('tools/fonts/scripts/families.mjs', 'tools/fonts/cjk/families.mjs', 'tools/fonts/cjk/requirements.txt', 'tools/fonts/scripts/instance.py') }}
+
+      - name: Fonts of UniversalOffice.Fonts
+        shell: bash
+        env:
+          UO_SCRIPTS_CACHE: ${{ runner.temp }}/uo-fonts-scripts
+          UO_CJK_CACHE: ${{ runner.temp }}/uo-cjk
+        run: |
+          set -euo pipefail
+          npm run fonts:scripts
+          git diff --exit-code -- tools/fonts/scripts/script-fonts.json
+          npm run fonts:nuget
+
       - name: Test
         if: inputs.run_tests
         shell: bash
@@ -399,7 +454,8 @@ jobs:
           pattern: native-*
           path: core/target/native-pack
 
-      # one .nupkg per package (and a .snupkg per facade); the Native pack fails unless every runtime's library is there
+      # one .nupkg per package (and a .snupkg per facade); the Native pack fails unless every runtime's library is there,
+      # the Fonts pack unless core/target/fonts-pack has the fonts (above)
       - name: Pack
         shell: bash
         env:
@@ -410,15 +466,19 @@ jobs:
           for d in native-*; do mv "$d" "${d#native-}"; done
           ls -lR .
           cd "$GITHUB_WORKSPACE"
-          for p in Native Docx Xlsx Pptx Converter; do
+          for p in Native Docx Xlsx Pptx Converter Fonts; do
             dotnet pack "core/dotnet/UniversalOffice.$p" -c Release -o out/nuget \
               "-p:UoRequireRids=win-x64 win-arm64 linux-x64 linux-musl-x64 linux-arm64 osx-x64 osx-arm64"
           done
-          for id in Native Docx Xlsx Pptx Converter; do
+          for id in Native Docx Xlsx Pptx Converter Fonts; do
             pkg="out/nuget/UniversalOffice.$id.$VERSION.nupkg"
             [ -f "$pkg" ] || { echo "::error::$pkg was not packed"; exit 1; }
-            unzip -l "$pkg" | grep -E 'runtimes/|\.dll$|README' || true
+            unzip -l "$pkg" | grep -E 'runtimes/|\.dll$|README|buildTransitive/' || true
           done
+          # nuget.org refuses a package over 250 MB
+          ls -l out/nuget
+          size=$(stat -c %s "out/nuget/UniversalOffice.Fonts.$VERSION.nupkg")
+          [ "$size" -lt 262144000 ] || { echo "::error::UniversalOffice.Fonts is $size bytes, over nuget.org's 250 MB"; exit 1; }
 
       # the version inside each .nupkg (and of its UniversalOffice.* dependencies, [x.y.z]) is the release's
       - name: Every package at the version
@@ -578,7 +638,8 @@ jobs:
           user: ${{ env.NUGET_USER }}
 
       # Native first (every facade depends on its exact version), then Docx (Xlsx and Pptx depend on it),
-      # Xlsx and Pptx, Converter last (it depends on the three). push sends the .snupkg along (Native has none).
+      # Xlsx and Pptx, Converter (it depends on the three); Fonts (no dependency, optional) last. push sends the
+      # .snupkg along (Native and Fonts have none).
       - name: Push
         shell: bash
         env:
@@ -587,7 +648,7 @@ jobs:
         run: |
           set -euo pipefail
           [ -n "$NUGET_API_KEY" ] || { echo "::error::no nuget.org credentials (NUGET_USER for Trusted Publishing, or NUGET_API_KEY)"; exit 1; }
-          for id in UniversalOffice.Native UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter; do
+          for id in UniversalOffice.Native UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter UniversalOffice.Fonts; do
             pkg="out/nuget/$id.$VERSION.nupkg"
             [ -f "$pkg" ] || { echo "::error::$pkg is not in the build"; exit 1; }
             dotnet nuget push "$pkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
@@ -620,7 +681,7 @@ jobs:
           files: artifacts/**/*
 
   # everything goes public together: once a maintainer approved every staged npm package (2FA on npmjs.com) and
-  # nuget.org listed the five packages (its validation takes minutes), the desktop release turns public; the site
+  # nuget.org listed the six packages (its validation takes minutes), the desktop release turns public; the site
   # follows. Hosted jobs stop at 6 h: past that, approve the packages and re-run this job.
   go-live:
     name: Go live
@@ -666,7 +727,7 @@ jobs:
           set -uo pipefail
           while :; do
             pending=()
-            for id in UniversalOffice.Native UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter; do
+            for id in UniversalOffice.Native UniversalOffice.Docx UniversalOffice.Xlsx UniversalOffice.Pptx UniversalOffice.Converter UniversalOffice.Fonts; do
               lower=$(echo "$id" | tr '[:upper:]' '[:lower:]')
               curl -fsS "https://api.nuget.org/v3-flatcontainer/$lower/index.json" 2>/dev/null | grep -q "\"$VERSION\"" || pending+=("$id")
             done

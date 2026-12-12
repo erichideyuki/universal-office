@@ -79,6 +79,17 @@ site/assets/fonts/countersign-regular.ttf
 site/assets/fonts/LICENSE-shearwater*.txt
 site/assets/fonts/LICENSE-skein.txt
 site/assets/fonts/LICENSE-countersign.txt
+# … e as faces Noto dos scripts fora do CJK (árabe, hebraico, índicos, tailandês…; plano A3): saída de
+# `npm run fonts:scripts` (tools/fonts/scripts/out, ignorada) que o fonts:sync copia para as bases
+**/demo/fonts/noto*-regular.ttf
+**/demo/fonts/noto*-bold.ttf
+**/demo/fonts/LICENSE-noto*.txt
+site/assets/fonts/noto*-regular.ttf
+site/assets/fonts/noto*-bold.ttf
+site/assets/fonts/LICENSE-noto*.txt
+# … e as fatias CJK (`npm run fonts:cjk`, tools/fonts/cjk/out) na subpasta cjk/ de cada base
+**/demo/fonts/cjk/
+site/assets/fonts/cjk/
 
 # Build de publicação dos produtos (tools/build-pkg.mjs) — publicar de dentro dela
 **/packages/*/publish/

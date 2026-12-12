@@ -7,7 +7,8 @@ export const DEFAULT_FAMILY = 'Liberation Sans';
  * Famílias ABERTAS embarcadas (shared/fonts/files): servidas pelo host na base
  * `baseUrl` como `<arquivo>-<variante>.ttf` (variante em minúsculas:
  * regular/bold/italic/bolditalic). A Liberation Sans já mora em todas as bases
- * de fontes dos apps; as demais vêm de `npm run fonts:sync`.
+ * de fontes dos apps; as demais vêm de `npm run fonts:sync`. A variant a family
+ * lacks (the script faces have no italic) is a 404: the regular face stands in.
  */
 export const BUNDLED: Readonly<Record<string, { family: string; file: string }>> = {
   'liberation sans': { family: 'Liberation Sans', file: 'liberationsans' },
@@ -22,6 +23,44 @@ export const BUNDLED: Readonly<Record<string, { family: string; file: string }>>
   'shearwater 3': { family: 'Shearwater 3', file: 'shearwater3' },
   skein: { family: 'Skein', file: 'skein' },
   countersign: { family: 'Countersign', file: 'countersign' },
+  // --- the open substitutes of Office's script fallback fonts outside CJK (SCRIPT_SUBSTITUTES below; plan A3): static
+  // TrueType faces of google/fonts, `-regular.ttf` and `-bold.ttf` (regular only for Noto Sans NKo, Tifinagh, Mongolian,
+  // Yi, Symbols 2 and Math), made by `npm run fonts:scripts` (tools/fonts/scripts) and shipped in font-files. The CJK
+  // families are sliced and served from `<base>/cjk/` instead (tools/fonts/cjk, @universal-office/font-files-cjk).
+  'noto sans arabic': { family: 'Noto Sans Arabic', file: 'notosansarabic' },
+  'noto naskh arabic': { family: 'Noto Naskh Arabic', file: 'notonaskharabic' },
+  'noto sans hebrew': { family: 'Noto Sans Hebrew', file: 'notosanshebrew' },
+  'noto serif hebrew': { family: 'Noto Serif Hebrew', file: 'notoserifhebrew' },
+  'noto sans syriac': { family: 'Noto Sans Syriac', file: 'notosanssyriac' },
+  'noto sans thaana': { family: 'Noto Sans Thaana', file: 'notosansthaana' },
+  'noto sans devanagari': { family: 'Noto Sans Devanagari', file: 'notosansdevanagari' },
+  'noto sans bengali': { family: 'Noto Sans Bengali', file: 'notosansbengali' },
+  'noto sans gurmukhi': { family: 'Noto Sans Gurmukhi', file: 'notosansgurmukhi' },
+  'noto sans gujarati': { family: 'Noto Sans Gujarati', file: 'notosansgujarati' },
+  'noto sans oriya': { family: 'Noto Sans Oriya', file: 'notosansoriya' },
+  'noto sans tamil': { family: 'Noto Sans Tamil', file: 'notosanstamil' },
+  'noto sans telugu': { family: 'Noto Sans Telugu', file: 'notosanstelugu' },
+  'noto sans kannada': { family: 'Noto Sans Kannada', file: 'notosanskannada' },
+  'noto sans malayalam': { family: 'Noto Sans Malayalam', file: 'notosansmalayalam' },
+  'noto sans sinhala': { family: 'Noto Sans Sinhala', file: 'notosanssinhala' },
+  'noto sans thai': { family: 'Noto Sans Thai', file: 'notosansthai' },
+  'noto serif thai': { family: 'Noto Serif Thai', file: 'notoserifthai' },
+  'noto sans lao': { family: 'Noto Sans Lao', file: 'notosanslao' },
+  'noto sans khmer': { family: 'Noto Sans Khmer', file: 'notosanskhmer' },
+  'noto sans myanmar': { family: 'Noto Sans Myanmar', file: 'notosansmyanmar' },
+  'noto serif tibetan': { family: 'Noto Serif Tibetan', file: 'notoseriftibetan' },
+  'noto serif georgian': { family: 'Noto Serif Georgian', file: 'notoserifgeorgian' },
+  'noto serif armenian': { family: 'Noto Serif Armenian', file: 'notoserifarmenian' },
+  'noto sans ethiopic': { family: 'Noto Sans Ethiopic', file: 'notosansethiopic' },
+  'noto sans nko': { family: 'Noto Sans NKo', file: 'notosansnko' },
+  'noto sans tifinagh': { family: 'Noto Sans Tifinagh', file: 'notosanstifinagh' },
+  'noto sans cherokee': { family: 'Noto Sans Cherokee', file: 'notosanscherokee' },
+  'noto sans canadian aboriginal': { family: 'Noto Sans Canadian Aboriginal', file: 'notosanscanadianaboriginal' },
+  'noto sans mongolian': { family: 'Noto Sans Mongolian', file: 'notosansmongolian' },
+  'noto sans yi': { family: 'Noto Sans Yi', file: 'notosansyi' },
+  'noto sans symbols 2': { family: 'Noto Sans Symbols 2', file: 'notosanssymbols2' },
+  'noto sans math': { family: 'Noto Sans Math', file: 'notosansmath' },
+  'noto emoji': { family: 'Noto Emoji', file: 'notoemoji' },
 };
 
 export function bundledFileName(file: string, v: FontVariant): string {

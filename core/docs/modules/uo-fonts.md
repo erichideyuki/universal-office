@@ -2323,3 +2323,39 @@ language, the Gadugi exception) is the table's first family, or for PowerPoint/E
 cloud font the fresh session had not loaded. `catalog` unit tests: lookups, every family of every chain has an open
 substitute, the re-parse of `SCRIPT_SUBSTITUTES` from `catalog.ts`. `script_fallbacks` unit tests: scripts of the
 samples, the rows, the TS chain unchanged without the scripts.
+
+## Script fonts and the font packages (plan A3, 2026-12-12)
+
+Delivery of the open substitutes of `SCRIPT_SUBSTITUTES` (the engine does not route a Microsoft fallback family to them
+yet: today a document gets them when it names the Noto family; the routing is the engine's step, plan A2/A4).
+
+- **A3a — the script faces in `@universal-office/font-files`.** `tools/fonts/scripts/` (`npm run fonts:scripts`):
+  `families.mjs` pins the 34 non-CJK Noto families of `SCRIPT_SUBSTITUTES` to the google/fonts commit of the CJK slices
+  (`97b86ff6`), each source TTF and its directory's `OFL.txt` by sha256; `instance.py` (fontTools 4.65.0, the CJK pin)
+  instances a variable source at wght 400 and 700 with every other axis (`wdth`) at its default, sets
+  `usWeightClass`/`fsSelection`/`macStyle`, refuses a CFF/CFF2 source and any variation table left; a static source
+  (NKo, Tifinagh, Mongolian, Yi, Symbols 2, Math: regular only) is written unchanged. Output in the git-ignored
+  `tools/fonts/scripts/out/`: 62 faces (28 families regular + bold, 6 regular only), `LICENSE-<file>.txt` (source,
+  commit, sha256, then the OFL), 13,291,748 bytes; the committed manifest `script-fonts.json` has bytes, sha256 and glyph
+  count per file. Deterministic (two runs, byte-identical); `check-fonts.mjs`' `classifyFont` reads all 62 as open (no
+  `allowed-fonts.txt` entry). Names after instancing: family = the catalog name, subfamily Regular/Bold. The families
+  are in `BUNDLED` (catalog.ts → `catalog_tables.rs`: 44 entries, the 0.9 prefix of 5 unchanged); the test
+  `every_script_substitute_outside_cjk_is_bundled` holds that every non-CJK substitute is bundled under
+  `<lower-case name without spaces>`. A family without italic answers 404 for `-italic`; the regular face stands in.
+- **A3b — `@universal-office/font-files-cjk`.** `shared/fonts/packages/font-files-cjk`: `build-pkg` (kind `fonts-cjk`)
+  copies every file of the committed `cjk-slices.json` from `tools/fonts/cjk/out/` (each checked by sha256; the copy of
+  the manifest in `out/` must equal the committed one), the eight licences and any `cjk-slices.*` table, flat at the
+  root: 2,335 files, 165.8 MB unpacked, a 93.0 MB tarball. URL contract: `<fonts base>/cjk/<file>-<weight>-<id>.ttf`
+  (`fonts:sync` puts the slices in `cjk/` of each demo font folder and of `site/assets/fonts`, hard links when the volume
+  allows). The products with `font-files` depend on it at the exact version.
+- **A3c — the NuGet `UniversalOffice.Fonts`.** No code: `fonts/` holds the 62 script faces and the whole CJK families
+  (`gather-fonts.mjs`, `npm run fonts:nuget`: `instance.py` over the pinned CJK sources at 400 and 700 — byte-identical
+  to the instances the slicer cuts from — into `core/target/fonts-pack`, 78 faces, 159.3 MB), a 90.0 MB `.nupkg` (under
+  nuget.org's 250 MB). `buildTransitive/UniversalOffice.Fonts.targets` copies them to `universal-office-fonts/` of the
+  output and publish folders; `UniversalOffice.Docx` `Native/PackageFonts.cs` appends
+  `AppContext.BaseDirectory/universal-office-fonts` to the `font_dirs` of `uo_converter_new` when it exists (after the
+  caller's `FontDirectories`; the machine's fonts first, as for any extra folder), in `DocxPdfConverter` and
+  `SlidesPdfConverter` — no change to `uo-ffi`. Measured: a consumer project restored from the local package has the 120
+  files in `bin/` and in `dotnet publish`, none with `UniversalOfficeFontsCopy=false`; `PackageFontsTests` converts a
+  Japanese and an Arabic paragraph naming Noto Sans JP/Noto Sans Arabic and finds both embedded, and neither without the
+  folder.

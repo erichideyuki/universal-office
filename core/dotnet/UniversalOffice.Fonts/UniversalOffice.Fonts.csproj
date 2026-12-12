@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The OPTIONAL font package of the .NET converters (plan A3c): the open Noto families of the fonts Word, PowerPoint and
+       Excel fall back to for the scripts their metric substitutes lack — the 34 families outside CJK (Arabic, Hebrew, the
+       Indic scripts, Thai, Ethiopic, Math, Symbols 2, Emoji…, the same files as @universal-office/font-files) and the WHOLE
+       Noto Sans/Serif JP, SC, TC and KR (static 400 and 700, not sliced) — with their licences, in fonts/ of the package.
+       No assembly: buildTransitive/UniversalOffice.Fonts.targets copies fonts/ into the `universal-office-fonts` folder of
+       the consuming app's output (and publish) folder, and the converters of UniversalOffice.Docx (DocxPdfConverter, and
+       SlidesPdfConverter of UniversalOffice.Pptx through it) index that folder when it is there (Native/PackageFonts.cs).
+       The fonts are generated, never versioned: `npm run fonts:scripts` then `npm run fonts:nuget`
+       (gather-fonts.mjs → core/target/fonts-pack, outside git); a pack without them fails. All SIL OFL 1.1; the metadata
+       and the version are in core/dotnet/Directory.Build.props. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>UniversalOffice.Fonts</PackageId>
+    <Description>Open fonts for the UniversalOffice .NET converters (optional): the Noto families that draw the scripts the Office fonts' metric substitutes lack — Arabic, Hebrew, Syriac, Thaana, the Indic scripts, Thai, Lao, Khmer, Myanmar, Tibetan, Georgian, Armenian, Ethiopic, Cherokee, Mongolian, Yi, mathematics, symbols, emoji — and the whole Noto Sans and Noto Serif JP, SC, TC and KR. Copied into the universal-office-fonts folder of the app, where UniversalOffice.Docx, .Pptx and .Converter find them with no configuration. SIL Open Font License 1.1.</Description>
+    <PackageTags>universal-office;fonts;noto;cjk;arabic;hebrew;indic;pdf;docx-to-pdf;pptx-to-pdf</PackageTags>
+    <PackageLicenseExpression>OFL-1.1</PackageLicenseExpression>
+    <!-- a package of data files only: no assembly in lib/, no symbols, no dependency groups (it fits every framework) -->
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
+    <!-- the fonts to pack (gather-fonts.mjs writes them here, with fonts.json) -->
+    <UoFontsRoot Condition="'$(UoFontsRoot)' == ''">$(MSBuildThisFileDirectory)../../target/fonts-pack</UoFontsRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="buildTransitive/UniversalOffice.Fonts.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="build/UniversalOffice.Fonts.targets" Pack="true" PackagePath="build/" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(UoFontsRoot)/fonts.json')">
+    <None Include="$(UoFontsRoot)/*.ttf;$(UoFontsRoot)/LICENSE-*.txt" Pack="true" PackagePath="fonts/" Visible="false" />
+  </ItemGroup>
+  <!-- a pack without the generated fonts is refused (a tree where gather-fonts.mjs did not run) -->
+  <Target Name="UoCheckFonts" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(UoFontsRoot)/fonts.json')" Text="No fonts to pack in $(UoFontsRoot): run `npm run fonts:scripts` and `npm run fonts:nuget` (docs/publishing.md)" />
+  </Target>
+</Project>

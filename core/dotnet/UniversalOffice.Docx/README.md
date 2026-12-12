@@ -47,6 +47,15 @@ native library carries their open stand-ins (Countersign, Shearwater, Shearwater
 from open-metric-fonts), with every code of the original at its advance and line height, and finds them with no font
 folder; the machine's own Wingdings still wins when it has it.
 
+Other scripts (optional): `dotnet add package UniversalOffice.Fonts` adds the open Noto families of the scripts the
+substitutes above lack — Arabic, Hebrew, the Indic scripts, Thai, Lao, Khmer, Myanmar, Tibetan, Georgian, Armenian,
+Ethiopic, Cherokee, Mongolian, Yi, mathematics, symbols, emoji — and the whole Noto Sans/Serif JP, SC, TC and KR (SIL
+OFL 1.1, about 165 MB on disk). Its build targets copy them into the `universal-office-fonts` folder of the app's output
+and publish folders, and `DocxPdfConverter` (and so `DocxPdf`, the Slides converter of UniversalOffice.Pptx and
+UniversalOffice.Converter) indexes that folder whenever it is there, after the machine's fonts and your
+`FontDirectories`: no configuration, and the machine's own fonts still win. To keep the files out of the output set the
+MSBuild property `UniversalOfficeFontsCopy` to `false` and pass a folder in `FontDirectories` yourself.
+
 ## Markdown, HTML, .doc
 
 ```csharp

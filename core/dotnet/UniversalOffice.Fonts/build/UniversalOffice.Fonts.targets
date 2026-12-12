@@ -1,0 +1,4 @@
+<Project>
+  <!-- direct references on NuGet clients without buildTransitive/ support: the same targets -->
+  <Import Project="$(MSBuildThisFileDirectory)../buildTransitive/UniversalOffice.Fonts.targets" />
+</Project>

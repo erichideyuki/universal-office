@@ -81,8 +81,11 @@ mod tests {
 
     #[test]
     fn tables_keep_the_ts_order_and_duplicates() {
-        // the frozen TS tables first (5 and 13 entries), then the symbol fonts of plan A5
-        assert_eq!(BUNDLED.len(), 10);
+        // the frozen TS tables first (5 and 13 entries), then the symbol fonts of plan A5, then the 34 Noto families of
+        // the script substitutes outside CJK (plan A3, tools/fonts/scripts)
+        assert_eq!(BUNDLED.len(), 44);
+        assert_eq!(BUNDLED.get(10), Some(&("noto sans arabic", BundledFamily { family: "Noto Sans Arabic", file: "notosansarabic" })));
+        assert_eq!(BUNDLED.last().map(|b| b.1.file), Some("notoemoji"));
         assert_eq!(BUNDLED.first().map(|b| b.0), Some("liberation sans"));
         assert_eq!(BUNDLED.get(4).map(|b| b.0), Some("caladea"));
         assert_eq!(METRIC_SUBSTITUTES.len(), 18);
@@ -199,6 +202,22 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    #[test]
+    fn every_script_substitute_outside_cjk_is_bundled() {
+        // the CJK families are sliced (tools/fonts/cjk, served from `<base>/cjk/`); every other open substitute is a
+        // bundled family whose file stem is its lower-case name without spaces (tools/fonts/scripts)
+        let cjk = |f: &str| ["JP", "SC", "TC", "KR"].iter().any(|r| f.ends_with(&format!(" {r}")));
+        for (_, _, open) in SCRIPT_SUBSTITUTES {
+            if cjk(open) {
+                assert_eq!(bundled(&uo_jsnum::text::to_lowercase(open)), None, "{open}");
+                continue;
+            }
+            let b = bundled(&uo_jsnum::text::to_lowercase(open)).unwrap_or_else(|| panic!("{open} is not bundled"));
+            assert_eq!(b.family, *open);
+            assert_eq!(b.file, uo_jsnum::text::to_lowercase(open).replace(' ', ""));
         }
     }
 

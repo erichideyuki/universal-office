@@ -56,8 +56,14 @@ public sealed class DocxPdfConverterOptions
     /// <summary>Index the machine's font folders (Windows, Linux, macOS and <c>EXTRA_FONT_DIRS</c>).</summary>
     public bool SystemFonts = true;
 
-    /// <summary>More folders to index (after the system ones), or the only ones without <see cref="SystemFonts"/>.</summary>
+    /// <summary>More folders to index (after the system ones), or the only ones without <see cref="SystemFonts"/>. The
+    /// <c>universal-office-fonts</c> folder of the optional package UniversalOffice.Fonts (next to the app) is indexed after
+    /// them whenever it is there.</summary>
     public IList<string> FontDirectories = new List<string>();
+
+    /// <summary>The folder of the UniversalOffice.Fonts package instead of <c>AppContext.BaseDirectory/universal-office-fonts</c>
+    /// (the tests).</summary>
+    internal string? PackageFontsDirectory;
 
     /// <summary>The documents come from a trusted source: the default effect and image caps instead of the
     /// lower ones for untrusted input (default false: a server converts what users upload).</summary>
@@ -82,7 +88,7 @@ public sealed class DocxPdfConverter : IDisposable
     public unsafe DocxPdfConverter(DocxPdfConverterOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
-        byte[] dirs = Encoding.UTF8.GetBytes(string.Join('\n', options.FontDirectories));
+        byte[] dirs = PackageFonts.FontDirs(options.FontDirectories, options.PackageFontsDirectory);
         uint flags = (options.SystemFonts ? NativeMethods.ConverterSystemFonts : 0) | (options.TrustedInput ? NativeMethods.ConverterTrusted : 0);
         fixed (byte* d = dirs)
         {

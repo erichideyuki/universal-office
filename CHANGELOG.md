@@ -23,6 +23,40 @@ Changes per version of the published UniversalOffice packages (npm
   fonts to an open TrueType substitute (MS Mincho → Noto Serif JP, Malgun Gothic → Noto Sans KR, Nirmala UI in Tamil →
   Noto Sans Tamil, …); delivering those fonts is a later step.
 
+### Fonts: the open fonts of every other script in `@universal-office/font-files`
+
+- `@universal-office/font-files` now also carries the 34 open Noto families the catalog names outside CJK: Noto Sans
+  Arabic, Noto Naskh Arabic, Noto Sans/Serif Hebrew, Syriac, Thaana, the ten Indic families (Devanagari to Sinhala), Noto
+  Sans/Serif Thai, Lao, Khmer, Myanmar, Noto Serif Tibetan, Georgian, Armenian, Ethiopic, NKo, Tifinagh, Cherokee,
+  Canadian Aboriginal, Mongolian, Yi, Noto Sans Math, Noto Sans Symbols 2 and Noto Emoji (monochrome) — 62 static
+  TrueType files, regular and bold where the family has a weight axis, 13 MB (the tarball grows from about 4 to 10 MB).
+  They are in the catalog's `BUNDLED` table (`<file>-regular.ttf`, `<file>-bold.ttf`, the stem the family name in lower
+  case without spaces), so the resolver serves them from the fonts folder like Carlito; the font pickers list them.
+- They are generated, not versioned: `npm run fonts:scripts` (`tools/fonts/scripts`) downloads the google/fonts files at
+  the commit of the CJK slices, checks their sha256, instances the variable ones at weight 400 and 700 with fontTools and
+  writes them to `tools/fonts/scripts/out/`, deterministically (the committed `script-fonts.json` holds each file's
+  sha256). `build-pkg` refuses to build `font-files` without them, and `npm run fonts:sync` copies them to the demos and
+  the site.
+
+### Fonts: `@universal-office/font-files-cjk`, the CJK slices as a package
+
+- New data package `@universal-office/font-files-cjk` (SIL OFL 1.1): the 2,324 TrueType slices of Noto Sans and Noto
+  Serif JP, SC, TC and KR (`npm run fonts:cjk`), their licences and `cjk-slices.json` — 158 MB, a 93 MB tarball. The host
+  serves it as the `cjk/` subfolder of the fonts folder (`<fonts>/cjk/<file>-<weight>-<slice>.ttf`); `npm run fonts:sync`
+  puts the slices there for the demos and the site.
+- `write`, `document-viewer`, `sheet`, `slides-viewer`, `slides` and `converter` depend on it at the exact version, next
+  to `font-files`; both are published before the products. The Release workflow generates the script fonts and the CJK
+  slices (downloads cached by the pins) and fails when they do not reproduce the committed manifests.
+
+### NuGet: `UniversalOffice.Fonts` (optional)
+
+- New package `UniversalOffice.Fonts` (SIL OFL 1.1, no code, no dependency, a 90 MB package): the 34 Noto script families of
+  `font-files` and the WHOLE Noto Sans/Serif JP, SC, TC and KR (static 400 and 700, not sliced), 78 files, 159 MB on
+  disk. Its `buildTransitive` targets copy them into the `universal-office-fonts` folder of the app's output and publish
+  folders (`UniversalOfficeFontsCopy=false` turns it off), and `DocxPdfConverter` and `SlidesPdfConverter` (so `DocxPdf`,
+  `PptxPdf` and `UniversalOffice.Converter`) index that folder when it is there, after the machine's fonts and
+  `FontDirectories`. Without the package nothing changes.
+
 ### Fonts: open stand-ins for Wingdings, Wingdings 2, Wingdings 3, Webdings and Symbol (no extra package)
 
 - `@universal-office/font-files` now carries five open symbol fonts from

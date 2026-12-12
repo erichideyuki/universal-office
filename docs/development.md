@@ -37,7 +37,7 @@ engine's display list.
 | `write/` | Write: `editor` (`<universal-write>`), `viewer` (`<universal-document-viewer>`), `compare` (`<universal-write-diff>`), Word labs (`tools/`) — `write/ARCHITECTURE.md` |
 | `sheet/` | Sheet: `sheet` (`<universal-sheet>`), Excel labs (`tools/excel-lab`) — `sheet/ARCHITECTURE.md` |
 | `slides/` | Slides: `slides` (`<universal-slides>`), `viewer` (`<universal-slides-viewer>`), PowerPoint labs (`tools/ppt-lab`) — `slides/ARCHITECTURE.md` |
-| `shared/` | Shared shell code: `fonts` (the font resolver, catalog and `node/system-fonts.cjs`; the open fonts in `files/`), `ui` (bars, menus, dialogs, i18n, light/dark), `spell` (Hunspell); the data packages `font-files`, `spellcheck`, `dictionary-*` |
+| `shared/` | Shared shell code: `fonts` (the font resolver, catalog and `node/system-fonts.cjs`; the open fonts in `files/`), `ui` (bars, menus, dialogs, i18n, light/dark), `spell` (Hunspell); the data packages `font-files`, `font-files-cjk`, `spellcheck`, `dictionary-*` |
 | `converter/` | `@universal-office/converter`: a JS shell over the core's export modules (PDF input on `pdfjs-dist`) |
 | `desktop/` | The suite's desktop app (Electron): the three editors in a single app — `desktop/RELEASING.md` |
 | `site/` | Static site (landing + documentation), published at <https://universaloffice.org/> |
@@ -69,14 +69,26 @@ Proprietary fonts (Aptos, Calibri…) never go into the repository:
 `npm run fonts:sync` (part of `install:all`) copies the ones installed on the machine
 to the local folders, which are in `.gitignore` (see `CLAUDE.md`).
 
+The open fonts of the other scripts (the Noto families the catalog's `SCRIPT_SUBSTITUTES` name outside CJK: Arabic,
+Hebrew, the Indic scripts, Thai, Ethiopic, Math, Symbols 2, Emoji…) are generated, not versioned: `npm run fonts:scripts`
+(`tools/fonts/scripts/fonts-scripts.mjs`; Node plus a Python 3.10+ for the fontTools venv, the same pin as the CJK slices)
+downloads the google/fonts TTFs at the CJK commit (sha256-checked) into `<os tmpdir>/uo-fonts-scripts` (`--cache`,
+`UO_SCRIPTS_CACHE`), instances the variable ones at wght 400 and 700 (the other axes at their default; the static ones
+are copied, regular only) and writes `<file>-regular.ttf`, `<file>-bold.ttf` and `LICENSE-<file>.txt` to
+`tools/fonts/scripts/out/` (git-ignored; 62 faces of 34 families, 13 MB, in about 15 s). The manifest
+`tools/fonts/scripts/script-fonts.json` (committed) has the bytes and sha256 of each file; `--check` compares `out/`
+with it. `npm run fonts:sync` copies them to the demos and the site, and `build-pkg.mjs font-files` refuses to build
+without them.
+
 The CJK fonts (Noto Sans/Serif JP, SC, TC, KR — the open substitutes of Word's East Asian fallback fonts) are delivered
 like Google Fonts: cut into unicode-range slices so a page downloads only the slices a document uses. `npm run fonts:cjk`
 (`tools/fonts/cjk/fonts-cjk.mjs`; Node, plus a Python 3.10+ that creates a fontTools venv in its cache) downloads the
 pinned variable TTFs of google/fonts (checked by sha256) into `<os tmpdir>/uo-cjk` (`--cache`, `UO_CJK_CACHE`),
 instances 400 and 700, cuts them along Google's slice boundaries (`tools/fonts/cjk/plans/*.json`, fetched once by
 `fetch-plans.mjs`) plus extra slices for what Google leaves out, and writes the slices, their OFL licences and
-`cjk-slices.json` to `tools/fonts/cjk/out/` (git-ignored, 2,324 slices, 164 MB; to be copied by `build-pkg.mjs` into
-`@universal-office/font-files-cjk` at publish time). What is committed: the generator, the plans, the manifest
+`cjk-slices.json` to `tools/fonts/cjk/out/` (git-ignored, 2,324 slices, 164 MB; copied by `build-pkg.mjs` into
+`@universal-office/font-files-cjk` at publish time, and by `npm run fonts:sync` into the `cjk/` folder of the demos' and the
+site's font folders). What is committed: the generator, the plans, the manifest
 `tools/fonts/cjk/cjk-slices.json` (deterministic: the same sources and fontTools give the same sha256) and the engine's
 table `core/crates/uo-fonts/src/cjk_slices_tables.rs` (`gen-table.mjs`, checked by `cargo test -p uo-fonts --test
 cjk_slices`, which also opens every generated slice in the engine when `out/` is present). `measure.mjs` prints the
@@ -138,7 +150,8 @@ All packages ship with the SAME version (currently 0.10.0), including the NuGet 
 | `@universal-office/slides-viewer` | `<universal-slides-viewer>` (.pptx/.ppt; replaces `@universal-office/presentation-viewer`, deprecated) | 0.10.0 |
 | `@universal-office/sheet` | `<universal-sheet>` (.xlsx editor) | 0.10.0 |
 | `@universal-office/slides` | `<universal-slides>` (.pptx editor) | 0.10.0 |
-| `@universal-office/font-files` | metric-compatible open fonts (OFL-1.1 and Apache-2.0) | 0.10.0 |
+| `@universal-office/font-files` | metric-compatible open fonts, symbol-font stand-ins and the Noto faces of the scripts outside CJK (OFL-1.1 and Apache-2.0) | 0.10.0 |
+| `@universal-office/font-files-cjk` | the CJK slices of Noto Sans/Serif JP, SC, TC, KR, served as `<fonts>/cjk/` (OFL-1.1) | 0.10.0 |
 | `@universal-office/spellcheck`, `@universal-office/dictionary-pt-br`, `@universal-office/dictionary-en-us` | optional spell checking for write (Hunspell in WASM and dictionaries) | 0.10.0 |
 | `@universal-office/dictionary-es` | Spanish dictionary (RLA-ES, all variants) for spell checking | 0.10.0 |
 | `@universal-office/converter` | DOCX, XLSX, PPTX and PDF to HTML, PDF or Markdown (library, browser and Node.js) | 0.10.0 |

@@ -11,7 +11,7 @@
 //
 // Sem a fonte na máquina, o caminho fica vazio e o app cai na substituta
 // aberta (Liberation Sans) — renderiza, mas sem fidelidade de métricas.
-import { readdirSync, readFileSync, statSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, mkdirSync, copyFileSync, existsSync, linkSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fontMeta } from './font-license.mjs';
@@ -140,3 +140,39 @@ if (existsSync(OPEN_SRC)) {
   }
 }
 console.log(`fonts:sync — substitutas abertas: ${openCopied} copiada(s) para ${OPEN_DESTS.length} base(s)`);
+
+/**
+ * Copies the files of `src` that pass `keep` into `<dest>/<sub>` of each base (hard link when the volume allows, else
+ * a copy); an unchanged file (same size) stays. Returns how many were written, or -1 when `src` does not exist.
+ */
+function mirror(src, keep, sub = '') {
+  if (!existsSync(src)) return -1;
+  const files = readdirSync(src).filter(keep);
+  let n = 0;
+  for (const dir of OPEN_DESTS) {
+    const to = join(root, dir, sub);
+    mkdirSync(to, { recursive: true });
+    for (const f of files) {
+      const from = join(src, f), dest = join(to, f);
+      if (!force && existsSync(dest) && statSync(dest).size === statSync(from).size) continue;
+      rmSync(dest, { force: true });
+      try { linkSync(from, dest); } catch { copyFileSync(from, dest); }
+      n++;
+    }
+  }
+  return n;
+}
+
+// The open Noto faces of the script substitutes outside CJK (Arabic, Hebrew, Indic, Thai…: `npm run fonts:scripts`,
+// tools/fonts/scripts/out, git-ignored): next to the other open fonts, as `<file>-regular|bold.ttf` (catalog BUNDLED).
+const scripts = mirror(join(root, 'tools/fonts/scripts/out'), (f) => /^noto[a-z0-9]+-(regular|bold)\.ttf$|^LICENSE-noto[a-z0-9]+\.txt$/.test(f));
+console.log(scripts < 0
+  ? 'fonts:sync — script fonts: tools/fonts/scripts/out is missing (npm run fonts:scripts); without them Arabic, Hebrew, Indic, Thai… text falls back to Liberation Sans'
+  : `fonts:sync — script fonts: ${scripts} copied to ${OPEN_DESTS.length} base(s)`);
+
+// The CJK slices (`npm run fonts:cjk`, tools/fonts/cjk/out, git-ignored): in the `cjk/` subfolder of each base — the
+// URL contract of @universal-office/font-files-cjk (`<fonts>/cjk/<file>-<weight>-<slice>.ttf`).
+const cjk = mirror(join(root, 'tools/fonts/cjk/out'), (f) => /\.ttf$|^LICENSE-|^cjk-slices\./.test(f), 'cjk');
+console.log(cjk < 0
+  ? 'fonts:sync — CJK slices: tools/fonts/cjk/out is missing (npm run fonts:cjk); without them CJK text falls back to the machine\'s fonts'
+  : `fonts:sync — CJK slices: ${cjk} copied to the cjk/ folder of ${OPEN_DESTS.length} base(s)`);
