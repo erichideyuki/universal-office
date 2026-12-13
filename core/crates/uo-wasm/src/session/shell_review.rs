@@ -372,7 +372,7 @@ pub unsafe extern "C" fn uo_shell_story_lines(
             return None;
         }
         let cs = CharsView::of(p, l);
-        let mut own = CharsSoA { o: cs.o.to_vec(), x: cs.x.to_vec(), w: cs.w.to_vec() };
+        let mut own = CharsSoA { o: cs.o.to_vec(), x: cs.x.to_vec(), w: cs.w.to_vec(), rtl: Vec::new() };
         collapse_custom_chars(&mut own, para);
         Some(own)
     };
@@ -382,7 +382,7 @@ pub unsafe extern "C" fn uo_shell_story_lines(
                 lines.push(',');
             }
             match collapsed(line, para) {
-                Some(own) => story_line_json(lines, i, kind, line, CharsView { o: &own.o, x: &own.x, w: &own.w }, xf),
+                Some(own) => story_line_json(lines, i, kind, line, CharsView { o: &own.o, x: &own.x, w: &own.w, rtl: &[] }, xf),
                 None => story_line_json(lines, i, kind, line, CharsView::of(p, line), xf),
             }
         };

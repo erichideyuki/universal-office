@@ -74,7 +74,7 @@ pub fn run_boxes_with(loc: &Locator<'_>, layout: &Layout, pick: RunFilter) -> Ve
                 own.x.extend_from_slice(raw.x);
                 own.w.extend_from_slice(raw.w);
                 collapse_custom_chars(&mut own, p);
-                CharsView { o: &own.o, x: &own.x, w: &own.w }
+                CharsView { o: &own.o, x: &own.x, w: &own.w, rtl: &[] }
             } else {
                 raw
             };

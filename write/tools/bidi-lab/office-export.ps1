@@ -1,6 +1,7 @@
 # Bidi lab: exports the cases to XPS through Office COM (invisible). Always run through the global lock:
 #   node tools/parallel/word-lock.mjs -- powershell -NoProfile -ExecutionPolicy Bypass -File office-export.ps1 -App word ...
 #   -App word -InDir <dir of .docx> -OutDir <dir> [-Pdf]   each .docx -> <name>.xps (ExportAsFixedFormat 18) [+ .pdf to look at] + word-options.json
+#   -App word-caret -Cases <json of .docx paths> -OutDir <dir>   insertion-point positions of paragraph 1 -> <name>.caret.json
 #   -App ppt  -Cases <cases.json> -OutDir <dir>     one presentation, one slide per case -> ppt.xps (SaveCopyAs 33) + ppt.pptx
 #   -App xl   -Cases <cases.json> -OutDir <dir>     one workbook, one sheet per case -> xl.xps (ExportAsFixedFormat 1) + xl.xlsx
 # cases.json (UTF-8): [{ "name", "text", "rtl": bool, "order": "rtl"|"ltr"|"context", "wrap": bool }]
@@ -36,6 +37,37 @@ if ($App -eq 'word') {
         $doc.Close($false)
         Write-Host "ok $($f.Name)"
       } catch { Write-Host "ERROR $($f.Name): $($_.Exception.Message)" }
+    }
+  } finally { if ($word.Documents.Count -eq 0) { $word.Quit() } }
+}
+elseif ($App -eq 'word-caret') {
+  # -Cases <json array of .docx paths>: per document, the insertion point of every UTF-16 offset of paragraph 1
+  # (Range(i,i).Information: 5 = x, 6 = y, 10 = line, in pt from the page) and where COM MoveRight/MoveLeft by one
+  # character take the selection from it -> <name>.caret.json next to the XPS
+  $list = Read-Cases $Cases
+  $word = New-Object -ComObject Word.Application
+  $word.Visible = $false
+  $word.DisplayAlerts = 0
+  try {
+    foreach ($path in $list) {
+      $doc = $word.Documents.Open([string]$path, $false, $false, $false)
+      $p = $doc.Paragraphs.Item(1).Range
+      $rows = @()
+      for ($i = $p.Start; $i -le $p.End - 1; $i++) {
+        $r = $doc.Range($i, $i)
+        $sel = $word.Selection
+        $sel.SetRange($i, $i)
+        $null = $sel.MoveRight(1, 1)
+        $right = $sel.Start
+        $sel.SetRange($i, $i)
+        $null = $sel.MoveLeft(1, 1)
+        $left = $sel.Start
+        $rows += @{ i = $i - $p.Start; x = $r.Information(5); y = $r.Information(6); line = $r.Information(10); right = $right - $p.Start; left = $left - $p.Start }
+      }
+      $name = [IO.Path]::GetFileNameWithoutExtension([string]$path)
+      [IO.File]::WriteAllText((Join-Path $OutDir ($name + '.caret.json')), (ConvertTo-Json $rows), [Text.Encoding]::UTF8)
+      $doc.Close($false)
+      Write-Host "ok caret $name"
     }
   } finally { if ($word.Documents.Count -eq 0) { $word.Quit() } }
 }

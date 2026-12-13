@@ -1190,6 +1190,15 @@ fn emit_page(lp: &mut LayoutPage, items: PassItems, lines: &[crate::items::PassL
         let chars = match &l.chars {
             Some(cs) => {
                 let s0 = cap(lp.chars.o.len())?;
+                // front C: the direction column exists once a line has right-to-left characters
+                match &l.rtl {
+                    Some(r) => {
+                        lp.chars.rtl.resize(lp.chars.o.len(), false);
+                        lp.chars.rtl.extend(r.iter().copied().chain(std::iter::repeat(false)).take(cs.len()));
+                    }
+                    None if !lp.chars.rtl.is_empty() => lp.chars.rtl.resize(lp.chars.o.len() + cs.len(), false),
+                    None => {}
+                }
                 for &(o, x, w) in cs.iter() {
                     lp.chars.o.push(o);
                     lp.chars.x.push(x);

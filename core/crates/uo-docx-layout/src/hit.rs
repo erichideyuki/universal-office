@@ -25,10 +25,12 @@ pub struct CharsView<'a> {
     pub o: &'a [u32],
     pub x: &'a [f64],
     pub w: &'a [f64],
+    /// front C: empty (every character left to right) or one entry per character
+    pub rtl: &'a [bool],
 }
 
 impl<'a> CharsView<'a> {
-    pub const EMPTY: CharsView<'static> = CharsView { o: &[], x: &[], w: &[] };
+    pub const EMPTY: CharsView<'static> = CharsView { o: &[], x: &[], w: &[], rtl: &[] };
 
     /// The characters of a page line (`line.chars`, absent = empty).
     #[must_use]
@@ -37,8 +39,9 @@ impl<'a> CharsView<'a> {
     }
 
     fn slice(c: &'a CharsSoA, r: std::ops::Range<usize>) -> CharsView<'a> {
+        let rtl = if c.rtl.is_empty() { &[][..] } else { c.rtl.get(r.clone()).unwrap_or(&[]) };
         match (c.o.get(r.clone()), c.x.get(r.clone()), c.w.get(r)) {
-            (Some(o), Some(x), Some(w)) => CharsView { o, x, w },
+            (Some(o), Some(x), Some(w)) => CharsView { o, x, w, rtl },
             _ => CharsView::EMPTY,
         }
     }
@@ -56,6 +59,17 @@ impl<'a> CharsView<'a> {
     fn at(&self, k: usize) -> (u32, f64, f64) {
         (self.o.get(k).copied().unwrap_or(0), self.x.get(k).copied().unwrap_or(f64::NAN), self.w.get(k).copied().unwrap_or(f64::NAN))
     }
+
+    /// Front C: character `k` is drawn right to left.
+    fn rtl_at(&self, k: usize) -> bool {
+        self.rtl.get(k).copied().unwrap_or(false)
+    }
+
+    /// Front C: some character is drawn right to left.
+    #[must_use]
+    pub fn has_rtl(&self) -> bool {
+        self.rtl.iter().any(|&r| r)
+    }
 }
 
 /// `caretXIn(line, offset)` (engine-doc.ts:371): the x of the caret before the character at
@@ -67,25 +81,28 @@ pub fn caret_x_in(cs: CharsView<'_>, line_x: f64, offset: f64) -> f64 {
     if n == 0 {
         return line_x;
     }
-    let mut prev: Option<(f64, f64, f64)> = None;
+    let mut prev: Option<(f64, f64, f64, bool)> = None;
     for k in 0..n {
         let (o, x, w) = cs.at(k);
         let o = f64::from(o);
+        // front C (`caret-mixed-*`, Word's insertion point per offset): the caret before a character is at its
+        // leading edge — the right edge of a right-to-left one
+        let rtl = cs.rtl_at(k);
         #[expect(clippy::float_cmp, reason = "the TS compares with ===")]
         if o == offset {
-            return x;
+            return if rtl { x + w } else { x };
         }
         let better = match prev {
             None => true,
             #[expect(clippy::float_cmp, reason = "the TS compares with ===")]
-            Some((po, px, _)) => o > po || (o == po && x > px),
+            Some((po, px, _, _)) => o > po || (o == po && x > px),
         };
         if o < offset && better {
-            prev = Some((o, x, w));
+            prev = Some((o, x, w, rtl));
         }
     }
-    if let Some((_, x, w)) = prev {
-        return x + w;
+    if let Some((_, x, w, rtl)) = prev {
+        return if rtl { x } else { x + w };
     }
     let mut first = cs.at(0).1;
     for k in 0..n {
@@ -118,6 +135,9 @@ pub fn offset_at_x(cs: CharsView<'_>, line_start: u32, x: f64, end: u32) -> u32 
     if n == 0 {
         return line_start;
     }
+    if cs.has_rtl() {
+        return offset_at_x_bidi(cs, x, end);
+    }
     if is_sorted_by_x(cs.x.get(..n).unwrap_or(&[])) {
         for k in 0..n {
             let (o, cx, cw) = cs.at(k);
@@ -135,6 +155,73 @@ pub fn offset_at_x(cs: CharsView<'_>, line_start: u32, x: f64, end: u32) -> u32 
         }
     }
     best.map_or(end, |(_, o)| o)
+}
+
+/// Front C: [`offset_at_x`] on a line with right-to-left characters — the character under `x` (else the nearest),
+/// its offset when `x` is in its leading half (the right half of a right-to-left one), else the offset after it.
+fn offset_at_x_bidi(cs: CharsView<'_>, x: f64, end: u32) -> u32 {
+    let n = cs.len();
+    let mut best: Option<(f64, usize)> = None;
+    for k in 0..n {
+        let (_, cx, cw) = cs.at(k);
+        if cw.is_nan() || cw <= 0.0 {
+            continue;
+        }
+        let d = if x < cx {
+            cx - x
+        } else if x > cx + cw {
+            x - cx - cw
+        } else {
+            0.0
+        };
+        if best.is_none_or(|(bd, _)| d < bd) {
+            best = Some((d, k));
+        }
+    }
+    let Some((_, k)) = best else { return end };
+    let (o, cx, cw) = cs.at(k);
+    let leading = if cs.rtl_at(k) { x >= cx + cw / 2.0 } else { x < cx + cw / 2.0 };
+    if leading {
+        return o;
+    }
+    // the offset after it: the least offset of the line past it
+    (0..n).map(|j| cs.at(j).0).filter(|&q| q > o).min().unwrap_or(end)
+}
+
+/// Front C: the selection of `[from, to)` on a line with right-to-left characters, one rectangle per visually
+/// contiguous stretch of selected characters (`past`: the line's paragraph mark, a little room at the end of the
+/// line in the paragraph's direction — on the left when the line's last character is right to left).
+fn bidi_rects(cs: CharsView<'_>, from: u32, to: u32, l: &EditLine, past: bool, out: &mut Vec<SelRect>) {
+    let mut spans: Vec<(f64, f64)> = Vec::new();
+    for k in 0..cs.len() {
+        let (o, x, w) = cs.at(k);
+        if o >= from && o < to && w > 0.0 {
+            spans.push((x, x + w));
+        }
+    }
+    if past {
+        let last = (0..cs.len()).max_by_key(|&k| cs.at(k).0);
+        if let Some(k) = last {
+            let (_, x, w) = cs.at(k);
+            spans.push(if cs.rtl_at(k) { (x - 80.0, x) } else { (x + w, x + w + 80.0) });
+        }
+    }
+    spans.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut cur: Option<(f64, f64)> = None;
+    for (a, b) in spans {
+        match cur {
+            Some((ca, cb)) if a <= cb + 0.5 => cur = Some((ca, jm::max(cb, b))),
+            _ => {
+                if let Some((ca, cb)) = cur {
+                    out.push(SelRect { x: ca, y: l.y, w: cb - ca, h: l.height, xf: l.xf });
+                }
+                cur = Some((a, b));
+            }
+        }
+    }
+    if let Some((ca, cb)) = cur {
+        out.push(SelRect { x: ca, y: l.y, w: cb - ca, h: l.height, xf: l.xf });
+    }
 }
 
 /// `collapseCustomChars(line, para)` (universal-write.ts:953) = `collapseCustomInlineChars`
@@ -537,10 +624,25 @@ impl EditLines {
         }
         self.chars.o.extend_from_slice(cs.o);
         self.chars.w.extend_from_slice(cs.w);
+        // front C: the direction column once a line has right-to-left characters
+        if cs.has_rtl() {
+            self.chars.rtl.resize(s, false);
+            self.chars.rtl.extend(cs.rtl.iter().copied().chain(std::iter::repeat(false)).take(cs.o.len()));
+        } else if !self.chars.rtl.is_empty() {
+            self.chars.rtl.resize(self.chars.o.len(), false);
+        }
         if let LineCopy::Page(Some((q, times))) = how {
-            let mut own = CharsSoA { o: self.chars.o.split_off(s), x: self.chars.x.split_off(s), w: self.chars.w.split_off(s) };
+            let rtl = if self.chars.rtl.len() > s { self.chars.rtl.split_off(s) } else { Vec::new() };
+            let mut own = CharsSoA { o: self.chars.o.split_off(s), x: self.chars.x.split_off(s), w: self.chars.w.split_off(s), rtl };
             for _ in 0..times {
                 collapse_custom_chars(&mut own, q);
+            }
+            if !own.rtl.is_empty() {
+                own.rtl.resize(own.o.len(), false);
+                self.chars.rtl.resize(s, false);
+                self.chars.rtl.append(&mut own.rtl);
+            } else if !self.chars.rtl.is_empty() {
+                self.chars.rtl.resize(s + own.o.len(), false);
             }
             self.chars.o.append(&mut own.o);
             self.chars.x.append(&mut own.x);
@@ -678,6 +780,13 @@ impl EditLines {
                 // a whole line selected past its end: a little room, like Word's ¶ mark
                 let past = pi < end.para && k + 1 == n;
                 if to <= from && !past {
+                    continue;
+                }
+                let cs = self.chars(l);
+                if cs.has_rtl() {
+                    // front C: a line with right-to-left text — one rectangle per visually contiguous stretch of the
+                    // selected characters
+                    bidi_rects(cs, from, to, l, past, out);
                     continue;
                 }
                 let x1 = self.caret_x(from, l);
@@ -926,10 +1035,16 @@ impl EditLines {
         if self.chars.o.len() <= room && self.chars.o.capacity() <= 2 * room {
             return;
         }
-        let mut c = CharsSoA { o: Vec::with_capacity(room), x: Vec::with_capacity(room), w: Vec::with_capacity(room) };
+        let mut c = CharsSoA { o: Vec::with_capacity(room), x: Vec::with_capacity(room), w: Vec::with_capacity(room), rtl: Vec::new() };
         for l in self.paras.iter_mut().flat_map(|p| &mut p.lines) {
             let s = c.o.len();
             let v = CharsView::slice(&self.chars, l.chars.clone());
+            if v.has_rtl() {
+                c.rtl.resize(s, false);
+                c.rtl.extend(v.rtl.iter().copied().chain(std::iter::repeat(false)).take(v.o.len()));
+            } else if !c.rtl.is_empty() {
+                c.rtl.resize(s + v.o.len(), false);
+            }
             c.o.extend_from_slice(v.o);
             c.x.extend_from_slice(v.x);
             c.w.extend_from_slice(v.w);
@@ -951,6 +1066,8 @@ impl EditLines {
                 && ca.o == cb.o
                 && ca.x.iter().map(|v| v.to_bits()).eq(cb.x.iter().map(|v| v.to_bits()))
                 && ca.w.iter().map(|v| v.to_bits()).eq(cb.w.iter().map(|v| v.to_bits()))
+                && ca.has_rtl() == cb.has_rtl()
+                && (!ca.has_rtl() || ca.rtl == cb.rtl)
         };
         self.page == other.page
             && self.paras.len() == other.paras.len()

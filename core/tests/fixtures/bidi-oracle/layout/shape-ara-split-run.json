@@ -1,0 +1,102 @@
+{
+ "case": "shape-ara-split-run",
+ "paras": [
+  {
+   "rtl": true,
+   "ppr": "",
+   "runs": [
+    {
+     "t": "سل",
+     "rtl": true,
+     "font": "Arial",
+     "size": 14,
+     "color": null,
+     "lang": null
+    },
+    {
+     "t": "ا",
+     "rtl": true,
+     "font": "Arial",
+     "size": 14,
+     "color": "FF0000",
+     "lang": null
+    },
+    {
+     "t": "م",
+     "rtl": true,
+     "font": "Arial",
+     "size": 14,
+     "color": null,
+     "lang": null
+    }
+   ]
+  }
+ ],
+ "numbering": false,
+ "elements": [
+  {
+   "page": 0,
+   "x": 523.55,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "سلا",
+   "glyphs": [
+    [
+     947,
+     52.829,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     1020,
+     null,
+     0,
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 507.64,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "م",
+   "glyphs": [
+    [
+     993,
+     5.1453,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 496.54,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 1,
+   "text": " ",
+   "glyphs": []
+  }
+ ]
+}

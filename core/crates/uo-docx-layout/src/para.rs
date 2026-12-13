@@ -214,6 +214,8 @@ pub struct Glyph {
     pub math: Option<u32>,
     /// the picture of a picture bullet (the TS `obj` of that marker glyph)
     pub pic_bullet: Option<Box<PicBulletGlyph>>,
+    /// front C: the glyph is (part of) a shaped cluster ([`crate::bidi::ShapeRef`]; complex scripts only)
+    pub shaped: Option<crate::bidi::ShapeRef>,
 }
 
 impl Glyph {
@@ -247,6 +249,7 @@ impl Glyph {
             sub_gid: None,
             math: None,
             pic_bullet: None,
+            shaped: None,
         }
     }
 
@@ -360,6 +363,13 @@ pub struct PreparedPara {
     pub math: Vec<MathBox>,
     /// WordCraft study (L5): the section's character grid (`None`: none, or the frozen TS's `ts_no_char_grid`)
     pub char_grid: Option<CharGrid>,
+    /// front C: a right-to-left paragraph (`w:bidi`; never with `ts_no_bidi`). `ind_left`/`ind_right` are then the
+    /// PHYSICAL indents (Word: `w:ind left` is the start, the right side) and `first_line` applies at the right
+    pub rtl: bool,
+    /// front C: the paragraph's bidi levels (`None`: every glyph left to right, nothing to reorder)
+    pub bidi: Option<Arc<crate::bidi::ParaBidi>>,
+    /// front C: the glyphs of the shaped clusters ([`Glyph::shaped`] indexes it)
+    pub shaped: Vec<crate::bidi::ShapedPiece>,
 }
 
 /// WordCraft study (L5): the character grid a paragraph is laid out on.
@@ -875,6 +885,9 @@ struct Prep<'p, 'c, 'a> {
     /// gate W7: the last `fonts::symbol_role` asked (requested family, charset rule, answer). The answer depends only on
     /// the family and the document's font table, and a paragraph asks it per character with the same family
     sym_role: Option<(Box<str>, bool, Option<&'static str>)>,
+    /// front C: the ZWJ/ZWNJ the glyphs leave out (`(index of the glyph they precede, code unit)`), shaped with their
+    /// neighbours
+    joiners: Vec<(u32, u16)>,
 }
 
 impl<'c, 'a> Prep<'_, 'c, 'a> {
@@ -1441,6 +1454,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             let n32 = u32::try_from(n).unwrap_or(2);
             // zero-width invisibles (BOM/ZWNBSP, ZWJ/ZWNJ): no glyph, no face; the ZWNBSP glues
             if cp == 0xfeff || cp == 0x200c || cp == 0x200d {
+                if cp != 0xfeff {
+                    let at = u32::try_from(self.glyphs.len()).unwrap_or(u32::MAX);
+                    self.joiners.push((at, u16::try_from(cp).unwrap_or(0x200c)));
+                }
                 if cp == 0xfeff
                     && let Some(prev) = self.glyphs.last_mut()
                     && prev.kind == GlyphKind::Space
@@ -2286,6 +2303,7 @@ pub fn para_visibility(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPara
         glyphs: Vec::new(),
         math: Vec::new(),
         sym_role: None,
+        joiners: Vec::new(),
     };
     let hidden = |r: &RPr| r.vanish == Some(true) || r.spec_vanish == Some(true);
     let empty = RPr::default();
@@ -2351,6 +2369,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
         glyphs: Vec::new(),
         math: Vec::new(),
         sym_role: None,
+        joiners: Vec::new(),
     };
     let yen = settings.compat.get("doNotLeaveBackslashAlone") == Some(&true) && p.doc_east_asia_cjk()?;
     let empty = RPr::default();
@@ -3001,6 +3020,15 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
 
     let ind = ppr.ind.as_deref();
     let sp = ppr.spacing.as_deref();
+    // front C: a right-to-left paragraph, its levels and its shaped runs (record "Bidi and shaping (front C)")
+    let rtl = ppr.bidi == Some(true) && !p.cx.opts.ts_no_bidi;
+    let mut shaped = Vec::new();
+    let bidi = if p.cx.opts.ts_no_bidi {
+        None
+    } else {
+        let joiners = std::mem::take(&mut p.joiners);
+        crate::bidi::prepare(p.cx, &mut glyphs, &p.styles, rtl, &joiners, &mut shaped)?
+    };
     let mut jc: Box<str> = ppr.jc.clone().unwrap_or_else(|| "left".into());
     if &*jc == "start" {
         jc = "left".into();
@@ -3144,6 +3172,10 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
         ind_right = jm::ceil(ind_right / c - 1e-9) * c;
         first_line = x0 - ind_left;
     }
+    // front C (`ind-*-rtl`): in a right-to-left paragraph `w:ind left` (= `w:start`) is the indent on the right
+    if rtl {
+        std::mem::swap(&mut ind_left, &mut ind_right);
+    }
     Ok(PreparedPara {
         para,
         style_id: resolved.style_id,
@@ -3155,7 +3187,18 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
         ind_right,
         first_line,
         jc,
-        tabs: tab_stops(ppr.tabs.as_deref()),
+        tabs: {
+            let mut t = tab_stops(ppr.tabs.as_deref());
+            // front C (`tab-decimal-rtl`, 1 case): in a right-to-left paragraph Word starts the text at a decimal stop
+            if rtl {
+                for st in &mut t {
+                    if st.val == TabAlign::Decimal {
+                        st.val = TabAlign::Left;
+                    }
+                }
+            }
+            t
+        },
         space_before: if continuation { 0.0 } else { num_or(sp.and_then(|s| s.before), 0.0) },
         space_after: num_or(sp.and_then(|s| s.after), 0.0),
         // w:doNotUseHTMLParagraphAutoSpacing: the automatic ("HTML", 14 pt) spacing is off
@@ -3178,6 +3221,9 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
         glyphs,
         ppr,
         char_grid: char_grid.map(|g| CharGrid { add: if g.cell.is_some() { 0.0 } else { g.add }, cell: g.cell }),
+        rtl,
+        bidi,
+        shaped,
     })
 }
 
@@ -3267,6 +3313,7 @@ pub fn is_cjk_font(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, name: Option<&s
         glyphs: Vec::new(),
         math: Vec::new(),
         sym_role: None,
+        joiners: Vec::new(),
     };
     p.is_cjk_font(name)
 }

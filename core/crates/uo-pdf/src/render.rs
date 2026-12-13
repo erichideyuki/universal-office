@@ -348,6 +348,8 @@ pub(crate) struct Run<'a> {
     pub xs: &'a [f64],
     /// empty, or as long as `cps` with [`NO_GID`] where absent
     pub gids: &'a [u32],
+    /// the run's text (with [`uo_render::types::RunFlags::SHAPED`]: each glyph's text, then U+0000)
+    pub text: &'a [u16],
     pub scale_x: OptF64,
     pub alpha: OptF64,
     pub flags: uo_render::types::RunFlags,
@@ -370,6 +372,7 @@ impl<'a> Run<'a> {
             cps,
             xs,
             gids,
+            text: list.text_of(side.text),
             scale_x: side.scale_x,
             alpha: side.alpha,
             flags: *flags,
@@ -977,6 +980,11 @@ impl<'r> Painter<'r> {
         let pdf_size = math::round(run.size_pt / 0.12) * 0.12;
         let Some(fr) = res.face(run.face) else { return };
         let Some(sf) = fr.face.as_ref() else { return };
+        // front C: shaped glyphs (glyph ids with their clusters' text), written as text in Word's PDF model
+        if run.flags.has(uo_render::types::RunFlags::SHAPED) {
+            self.paint_shaped(page, run, ef, pdf_size);
+            return;
+        }
         // a private-use code the font lacks in its cmap goes to the "pua" copy of the font
         let is_pua = |cp: u32| (0xf000..=0xf0ff).contains(&cp) && sf.glyph_id(cp) == 0;
         // a glyph by index (EMF) with no outline available has no character to write
@@ -1023,6 +1031,47 @@ impl<'r> Painter<'r> {
                 return;
             }
         }
+    }
+
+    /// Front C: a [`uo_render::types::RunFlags::SHAPED`] run — each glyph id written as the CID
+    /// [`crate::EmbeddedFont::encode_gid`] gives it with the text the run holds for it (the cluster's code points
+    /// for its first glyph, nothing for the others), so the text copies in logical order as from Word's PDF.
+    fn paint_shaped<S: PdfSink>(&mut self, page: &mut PageWriter<'_, S>, run: &Run<'_>, f: FontId, pdf_size: f64) {
+        let mut texts: Vec<Vec<u32>> = Vec::with_capacity(run.cps.len());
+        let mut cur: Vec<u32> = Vec::new();
+        let mut units = run.text.iter().copied().peekable();
+        while let Some(u) = units.next() {
+            if u == 0 {
+                texts.push(std::mem::take(&mut cur));
+                continue;
+            }
+            let c = if (0xD800..0xDC00).contains(&u) && units.peek().is_some_and(|l| (0xDC00..0xE000).contains(l)) {
+                let lo = units.next().unwrap_or(0xDC00);
+                0x10000 + ((u32::from(u) - 0xD800) << 10) + (u32::from(lo) - 0xDC00)
+            } else {
+                u32::from(u)
+            };
+            cur.push(c);
+        }
+        let placed: Vec<crate::types::PlacedShapedGlyph<'_>> = run
+            .pairs()
+            .map(|(i, _, x)| crate::types::PlacedShapedGlyph {
+                gid: run.gid_at(i).unwrap_or(0),
+                cluster: texts.get(i).map_or(&[][..], Vec::as_slice),
+                x_pt: x / T,
+                baseline_from_top_pt: run.y / T,
+            })
+            .collect();
+        let res = self.res;
+        let color = hex_color_units(res.sym(run.color));
+        let opts = GlyphOptions {
+            scale_x: run.scale_x.get().filter(|&s| truthy(s)),
+            synth_bold: run.flags.has(uo_render::types::RunFlags::SYNTH_BOLD),
+            synth_italic: run.flags.has(uo_render::types::RunFlags::SYNTH_ITALIC),
+            runs: true,
+        };
+        let a = run.alpha.get();
+        page.with_alpha(a, a, |p| p.shaped_glyphs(f, pdf_size, &color, &placed, &opts));
     }
 
     /// `outlineInto(cmds, font, gid, ox, base, sx, s, skew)`: a glyph outline as PDF path commands;

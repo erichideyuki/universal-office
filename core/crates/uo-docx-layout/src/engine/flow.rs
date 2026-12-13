@@ -1907,6 +1907,18 @@ pub(crate) fn line_record(
             Some((g.offset, frame_x + pg.x, pg.w))
         })
         .collect();
+    // front C: the direction of each character (a line with bidi levels)
+    let rtl: Option<Box<[bool]>> = line.placed.iter().any(|q| q.rtl).then(|| {
+        line.placed
+            .iter()
+            .filter(|pg| {
+                glyph_of(p, pg.g).is_some_and(|g| {
+                    !(g.kind == GlyphKind::Pb || g.kind == GlyphKind::Cb || g.flags.has(crate::para::GlyphFlags::AUTO_HYPHEN))
+                })
+            })
+            .map(|q| q.rtl)
+            .collect()
+    });
     // change bar: the line crosses a revision (hidden deleted text included)
     let first_line = line.start == 0;
     let last_line = line.end as usize >= gs.len();
@@ -1930,6 +1942,7 @@ pub(crate) fn line_record(
         desc: line.desc,
         width: line.width,
         chars: Some(chars),
+        rtl,
         hyph,
         rev: rev.then_some((if first_line { p.space_before } else { 0.0 }, if last_line { p.space_after } else { 0.0 })),
         frame: frame_w.map(|w| (frame_x - x, frame_x + w - x)),

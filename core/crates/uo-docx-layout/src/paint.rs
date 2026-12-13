@@ -15,7 +15,7 @@ use crate::fonts::FaceMetrics;
 use crate::items::{ItemSide, PassItems};
 use crate::keys::{LineSeq, RunKey};
 use crate::ldoc::{LDoc, RunSrc};
-use crate::lines::{BreakSettings, Line, LineEnv, PlacedGlyph, glyph_of};
+use crate::lines::{BreakSettings, GlyphSrc, Line, LineEnv, PlacedGlyph, glyph_of};
 use crate::math::MathBox;
 use crate::model::{BorderSpec, ColorRef, FontSlot, PBdr, PageBorders, RPr, Run, font_of_slot, resolve_color, shading_fill};
 use crate::output::{GlyphMeta, LineBox, TabLeader};
@@ -81,6 +81,14 @@ pub trait PaintEnv {
     fn hr_shape(&mut self, p: &PreparedPara, g: &Glyph) -> LResult<Option<HrShape>>;
     /// charges the work budget (loops whose length comes from coordinates)
     fn charge(&mut self, units: u64) -> LResult<()>;
+    /// Front C: the glyph id of `cp` in the face (a mirrored character's glyph); `None` where the env has no fonts.
+    fn glyph_id(&mut self, _face: FaceId, _cp: u32) -> LResult<Option<u32>> {
+        Ok(None)
+    }
+    /// Front C: the face's units per em (the scale of shaped glyph offsets).
+    fn units_per_em(&mut self, _face: FaceId) -> LResult<f64> {
+        Ok(1000.0)
+    }
     /// WordCraft study (L12): the face of an emphasis mark's font family (`None`: the marks are not painted — the facet
     /// replays of the frozen TS, which has no marks)
     fn emphasis_face(&mut self, _family: &str) -> LResult<Option<FaceId>> {
@@ -194,7 +202,9 @@ struct RunKeyParts {
     colr: bool,
     /// `st.fxKey ?? ''`
     fx_key: Box<str>,
-    gid: bool,
+    /// 0: by code point; 1: an OpenType-swapped glyph (curves in the PDF); 2: front C, a shaped or mirrored glyph
+    /// (a glyph id with its text: [`RunFlags::SHAPED`])
+    gid: u8,
 }
 
 fn num_eq_key(v: f64) -> u64 {
@@ -222,7 +232,14 @@ impl RunKeyParts {
         put("|", &mut s);
         put(&self.fx_key, &mut s);
         put("|", &mut s);
-        put(if self.gid { "g" } else { "" }, &mut s);
+        put(
+            match self.gid {
+                0 => "",
+                1 => "g",
+                _ => "s",
+            },
+            &mut s,
+        );
         s
     }
 }
@@ -244,7 +261,11 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
 ) -> LResult<()> {
     let base_y = top + line.baseline;
     let line_id = env.next_line_seq()?;
-    let all: Vec<PlacedGlyph> = line.marker.iter().flatten().chain(line.placed.iter()).copied().collect();
+    let mut all: Vec<PlacedGlyph> = line.marker.iter().flatten().chain(line.placed.iter()).copied().collect();
+    // front C: a line with bidi levels is painted in visual order (glyph runs, decorations), left to right
+    if p.rtl || p.bidi.is_some() {
+        all.sort_by(|a, b| a.x.total_cmp(&b.x));
+    }
     let glyph = |q: &PlacedGlyph| glyph_of(p, q.g).ok_or(LayoutError::Internal("paint: placed glyph out of range"));
     let style = |g: &Glyph| p.styles.get(g.style.0 as usize).ok_or(LayoutError::Internal("paint: glyph style"));
     // backgrounds: run shading and highlight (behind the text)
@@ -323,6 +344,10 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
         if (0x2000..=0x200a).contains(&g.cp) || g.cp == 0x3000 {
             continue;
         }
+        // front C: a later code point of a shaped cluster (the cluster's first one draws it)
+        if g.shaped.is_some_and(|r| !r.is_head()) {
+            continue;
+        }
         let st = style(&g)?;
         // text WITHOUT fill (w14:noFill / alpha 100%) and without outline: Word neither draws nor
         // writes it to the PDF (oracle hidetext/tf-nofill, tf-alpha100)
@@ -351,7 +376,11 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
             alpha: num_eq_key(alpha_key),
             colr,
             fx_key: st.fx_key.clone().unwrap_or_default(),
-            gid: g.sub_gid.is_some(),
+            gid: if g.shaped.is_some() || (pg.rtl && g.sub_gid.is_none() && uo_text::bidi::mirror(g.cp).is_some()) {
+                2
+            } else {
+                u8::from(g.sub_gid.is_some())
+            },
         };
         let nums = [g.size_pt, st.shift, w_key, alpha_key];
         // wave 6 (L): the run key strings only when they can decide (the same answer as building them per
@@ -400,14 +429,20 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
             }
             r.fx = st.fx;
             // a swapped glyph (OpenType): no character in the PDF — as curves, like WordArt
-            if g.sub_gid.is_some() {
+            if parts.gid == 1 {
                 r.flags = r.flags.with(RunFlags::AS_PATH, true);
             }
+            // front C: glyph ids with their text (the PDF writes each with its cluster's text)
+            if parts.gid == 2 {
+                r.flags = r.flags.with(RunFlags::SHAPED, true);
+            }
             run = Some(r);
-            run_key = Some((parts, nums));
+            run_key = Some((parts.clone(), nums));
         }
         let cp = if g.kind == GlyphKind::Shy { 0x2d } else { g.cp };
-        if let Some(r) = run.as_mut() {
+        if parts.gid == 2 {
+            shaped_glyphs(env, p, &g, pg, frame_x, &mut run, out)?;
+        } else if let Some(r) = run.as_mut() {
             r.glyphs.push((cp, frame_x + pg.x, g.sub_gid));
             push_code_point(&mut r.text, cp)?;
         }
@@ -419,6 +454,69 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
     emph_flush(env, p, &mut pending_marks, out, frame_x, base_y)?;
     // underline / strike — by contiguous stretches with the same style
     paint_decorations(env, p, out, &all, frame_x, base_y)
+}
+
+/// Front C: the glyphs of a shaped cluster (or a mirrored character at an odd level) into a [`RunFlags::SHAPED`] run:
+/// each glyph id at the cluster's x plus its offset, the cluster's text (its code points, then U+0000) after the
+/// FIRST glyph and an empty text (U+0000) after the others. A glyph raised or lowered by the shaper (a mark) goes in a
+/// run of its own at its baseline.
+fn shaped_glyphs<E: PaintEnv + ?Sized>(
+    env: &mut E,
+    p: &PreparedPara,
+    g: &Glyph,
+    pg: &PlacedGlyph,
+    frame_x: f64,
+    run: &mut Option<RunBuf>,
+    out: &mut PassItems,
+) -> LResult<()> {
+    let x0 = frame_x + pg.x;
+    let Some(sr) = g.shaped else {
+        // a mirrored character: its mirror's glyph, its own text
+        let gid = uo_text::bidi::mirror(g.cp).map_or(Ok(None), |m| env.glyph_id(g.face, m))?.filter(|&id| id != 0);
+        if let Some(r) = run.as_mut() {
+            r.glyphs.push((g.cp, x0, Some(gid.unwrap_or_else(|| env.glyph_id(g.face, g.cp).ok().flatten().unwrap_or(0)))));
+            push_code_point(&mut r.text, g.cp)?;
+            r.text.push(0);
+        }
+        return Ok(());
+    };
+    let GlyphSrc::Para(k) = pg.g else { return Ok(()) };
+    let mut text: Vec<u16> = Vec::new();
+    for q in p.glyphs.get(k as usize..(k as usize + usize::from(sr.chars)).min(p.glyphs.len())).unwrap_or(&[]) {
+        text.extend_from_slice(q.ch.as_units());
+    }
+    let upm = env.units_per_em(g.face)?;
+    let st = p.styles.get(g.style.0 as usize).ok_or(LayoutError::Internal("paint: shaped style"))?;
+    let hs = st.rpr.w.and_then(crate::model::JsNumber::as_f64).filter(|&w| uo_jsnum::conv::truthy(w)).unwrap_or(100.0) / 100.0;
+    let scale = g.size_pt * 20.0 / upm;
+    let pieces = p.shaped.get(sr.start as usize..sr.start as usize + usize::from(sr.len)).unwrap_or(&[]);
+    for (i, piece) in pieces.iter().enumerate() {
+        let x = x0 + f64::from(piece.dx) * scale * hs;
+        let cp = if i == 0 { g.cp } else { 0xFEFF };
+        let Some(r) = run.as_mut() else { break };
+        if piece.dy == 0 {
+            r.glyphs.push((cp, x, Some(piece.gid)));
+            if i == 0 {
+                r.text.extend_from_slice(&text);
+            }
+            r.text.push(0);
+        } else {
+            // a mark off the baseline: a run of its own (the display list has one y per run)
+            let mut m = RunBuf::new(r.face, r.size_pt, r.color, r.y - f64::from(piece.dy) * scale);
+            m.scale_x = r.scale_x;
+            m.alpha = r.alpha;
+            m.fx = r.fx;
+            m.flags = r.flags;
+            m.line_box = r.line_box;
+            m.glyphs.push((cp, x, Some(piece.gid)));
+            if i == 0 {
+                m.text.extend_from_slice(&text);
+            }
+            m.text.push(0);
+            m.push(out)?;
+        }
+    }
+    Ok(())
 }
 
 /// Paints the emphasis marks of the glyphs just flushed (L12).
@@ -1391,6 +1489,14 @@ impl PaintEnv for Cx<'_, '_> {
 
     fn charge(&mut self, units: u64) -> LResult<()> {
         self.budget.charge(units)
+    }
+
+    fn glyph_id(&mut self, face: FaceId, cp: u32) -> LResult<Option<u32>> {
+        Ok(Some(font_of(self, face)?.glyph_id(cp)))
+    }
+
+    fn units_per_em(&mut self, face: FaceId) -> LResult<f64> {
+        Ok(f64::from(font_of(self, face)?.metrics().units_per_em.max(1)))
     }
 
     fn emphasis_face(&mut self, family: &str) -> LResult<Option<FaceId>> {

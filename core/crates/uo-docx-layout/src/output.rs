@@ -112,6 +112,8 @@ pub struct CharsSoA {
     pub o: Vec<u32>,
     pub x: Vec<f64>,
     pub w: Vec<f64>,
+    /// front C: empty, or one entry per character — drawn right to left (its logical start is its RIGHT edge)
+    pub rtl: Vec<bool>,
 }
 
 /// `LaidOutLine` (tree.ts:171).

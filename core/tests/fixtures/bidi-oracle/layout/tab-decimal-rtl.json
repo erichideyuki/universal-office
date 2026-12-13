@@ -1,0 +1,153 @@
+{
+ "case": "tab-decimal-rtl",
+ "paras": [
+  {
+   "rtl": true,
+   "ppr": "<w:tabs><w:tab w:val=\"decimal\" w:pos=\"4320\"/></w:tabs>",
+   "runs": [
+    {
+     "t": "אבג\t",
+     "rtl": true,
+     "font": "Times New Roman",
+     "size": 14,
+     "color": null,
+     "lang": null
+    },
+    {
+     "t": "123.45",
+     "rtl": true,
+     "font": "Times New Roman",
+     "size": 14,
+     "color": null,
+     "lang": null
+    }
+   ]
+  }
+ ],
+ "numbering": false,
+ "elements": [
+  {
+   "page": 0,
+   "x": 523.57,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "אבג",
+   "glyphs": [
+    [
+     672,
+     47.899,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     673,
+     45.333,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     674,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 310.88,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": [
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 268.97,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": "123.45",
+   "glyphs": [
+    [
+     20,
+     50.427,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     21,
+     49.573,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     22,
+     50.427,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     17,
+     24.786,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     23,
+     49.573,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     24,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 262.49,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 1,
+   "text": " ",
+   "glyphs": []
+  }
+ ]
+}

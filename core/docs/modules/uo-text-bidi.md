@@ -481,3 +481,21 @@ brackets where UAX #9 gives R. Pinned by `crate_bug_n0_context_across_isolates`;
   nested controls run in well under a second per line set). L2 is at most 126 passes over a line.
 - Not done here (other modules): `uo_text::script`, the notices of the data files when a shipped artifact enables `bidi`
   (`core/tools/licenses/gen-notices.mjs`), the callers in uo-docx-layout, uo-dml-render and uo-xlsx.
+
+## Oracle round 2 — layout (2026-12-13, Word 365, with front C)
+
+Round 2 measured what the Write layout needs around the algorithm (record `uo-docx-layout.md` "Bidi and shaping (front
+C)", lab `write/tools/bidi-lab/layout.mjs`, fixtures `core/tests/fixtures/bidi-oracle/layout/`, 45 cases): paragraph
+direction (jc, indents, tabs, lists), justification, shaping, Thai/Devanagari breaks, caret positions. The line orders
+of its mixed cases (`mixed-rtl`, `mixed-ltr`, `mixed-brackets-rtl`, `mixed-wrap-rtl`, `tab-latin-rtl`, `caret-*`, the
+list numbers) were laid out by `uo-docx-layout` with `BidiRules::WORD` and agree with Word's XPS line by line within
+1 pt (`tests/word_bidi_layout.rs`): **no preset change**. Two facts for the callers:
+
+- The list number of an RTL paragraph is drawn ".1" (EN then CS in an RTL context), the same as resolving "1." with an
+  RTL base.
+- At a wrapped line end Word draws the trailing white space at the end of the run it belongs to (an LTR run in the
+  middle of an RTL line: over the next text), consistent with round 1's "trailing whitespace keeps its resolved level".
+
+Still not measured (round 3): `w:dir` as embedding vs isolate (the reader drops `w:dir`/`w:bdo`), more after-close
+bracket and per-line cases, hyperlinks and inline objects inside RTL text, PowerPoint `a:rPr rtl`, Excel tabs, the
+arrow keys.

@@ -605,6 +605,7 @@ fn line_of(p: &LayoutPage, l: &LineGeom) -> PassLine {
         desc: l.desc,
         width: l.width,
         chars,
+        rtl: None,
         hyph: l.hyph,
         rev: l.rev,
         frame: l.frame,
@@ -1049,6 +1050,9 @@ fn read_prep(r: &mut Rd<'_>) -> R<PreparedPara> {
         rev_bars: None,
         math: Vec::new(),
         char_grid: None,
+        rtl: false,
+        bidi: None,
+        shaped: Vec::new(),
     })
 }
 

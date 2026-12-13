@@ -1,0 +1,316 @@
+{
+ "case": "list-num-rtl",
+ "paras": [
+  {
+   "rtl": true,
+   "ppr": "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>",
+   "runs": [
+    {
+     "t": "פריט ראשון",
+     "rtl": true,
+     "font": "Times New Roman",
+     "size": 14,
+     "color": null,
+     "lang": null
+    }
+   ]
+  },
+  {
+   "rtl": true,
+   "ppr": "<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>",
+   "runs": [
+    {
+     "t": "פריט שני",
+     "rtl": true,
+     "font": "Times New Roman",
+     "size": 14,
+     "color": null,
+     "lang": null
+    }
+   ]
+  }
+ ],
+ "numbering": true,
+ "elements": [
+  {
+   "page": 0,
+   "x": 498.58,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": "1",
+   "glyphs": []
+  },
+  {
+   "page": 0,
+   "x": 498.49,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 1,
+   "text": ".",
+   "glyphs": [
+    [
+     17,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 487.42,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 2,
+   "text": " ",
+   "glyphs": []
+  },
+  {
+   "page": 0,
+   "x": 487.45,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 1,
+   "text": "פריט ראשון",
+   "glyphs": [
+    [
+     692,
+     44.109,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     696,
+     46.696,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     681,
+     26.963,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     680,
+     47.386,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     3,
+     25.109,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     696,
+     46.663,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     672,
+     47.784,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     697,
+     60.45,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     677,
+     27.85,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     687,
+     1.5453,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 424.87,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": []
+  },
+  {
+   "page": 0,
+   "x": 498.58,
+   "y": 101.18,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": "2",
+   "glyphs": []
+  },
+  {
+   "page": 0,
+   "x": 498.49,
+   "y": 101.18,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 1,
+   "text": ".",
+   "glyphs": [
+    [
+     17,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 487.42,
+   "y": 101.18,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 2,
+   "text": " ",
+   "glyphs": []
+  },
+  {
+   "page": 0,
+   "x": 487.47,
+   "y": 101.18,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 1,
+   "text": "פריט שני",
+   "glyphs": [
+    [
+     692,
+     44.109,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     696,
+     46.696,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     681,
+     26.963,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     680,
+     47.386,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     3,
+     24.684,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     697,
+     61.269,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     688,
+     30.296,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     681,
+     0.84532,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 437.86,
+   "y": 101.18,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": []
+  }
+ ]
+}

@@ -106,6 +106,8 @@ pub struct PassLine {
     pub width: f64,
     /// `chars`: `(o, x, w)`
     pub chars: Option<Box<[(u32, f64, f64)]>>,
+    /// front C: `None`, or per character of `chars` whether it is drawn right to left
+    pub rtl: Option<Box<[bool]>>,
     pub hyph: Option<u32>,
     pub rev: Option<(f64, f64)>,
     pub frame: Option<(f64, f64)>,

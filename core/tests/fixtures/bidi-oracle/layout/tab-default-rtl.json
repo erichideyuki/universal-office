@@ -1,0 +1,213 @@
+{
+ "case": "tab-default-rtl",
+ "paras": [
+  {
+   "rtl": true,
+   "ppr": "",
+   "runs": [
+    {
+     "t": "א\tבב\tגגג\tסוף",
+     "rtl": true,
+     "font": "Times New Roman",
+     "size": 14,
+     "color": null,
+     "lang": null
+    }
+   ]
+  }
+ ],
+ "numbering": false,
+ "elements": [
+  {
+   "page": 0,
+   "x": 523.57,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "א",
+   "glyphs": [
+    [
+     672,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 491.53,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": [
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 488.16,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "בב",
+   "glyphs": [
+    [
+     673,
+     45.299,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     673,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 456.13,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": [
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 452.76,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "גגג",
+   "glyphs": [
+    [
+     674,
+     33.333,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     674,
+     33.333,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     674,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 420.7,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": [
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 417.26,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "סוף",
+   "glyphs": [
+    [
+     689,
+     47.805,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     677,
+     27.799,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     691,
+     19.545,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 393.91,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 1,
+   "text": " ",
+   "glyphs": []
+  }
+ ]
+}

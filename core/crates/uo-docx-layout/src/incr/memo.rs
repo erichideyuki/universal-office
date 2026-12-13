@@ -744,6 +744,9 @@ fn map_prepared(p: &mut PreparedPara, f: &mut impl FnMut(RunKey) -> Option<RunKe
         rev_bars: _,
         math: _,
         char_grid: _,
+        rtl: _,
+        bidi: _,
+        shaped: _,
     } = p;
     for s in styles.iter() {
         let RunStyle {
@@ -810,6 +813,7 @@ fn map_glyph(g: &mut Glyph, f: &mut impl FnMut(RunKey) -> Option<RunKey>) -> boo
         sub_gid: _,
         math: _,
         pic_bullet: _,
+        shaped: _,
     } = g;
     for k in [obj, ptab].into_iter().flatten() {
         match f(*k) {
@@ -981,6 +985,7 @@ fn plain(g: &Glyph) -> Option<[u64; 3]> {
         sub_gid,
         math,
         pic_bullet,
+        shaped,
     } = g;
     let absent = |o: &OptF64| !o.is_some();
     let all_absent = absent(n_asc)
@@ -996,7 +1001,8 @@ fn plain(g: &Glyph) -> Option<[u64; 3]> {
         && lig_end.is_none()
         && sub_gid.is_none()
         && math.is_none()
-        && pic_bullet.is_none();
+        && pic_bullet.is_none()
+        && shaped.is_none();
     all_absent.then(|| [asc.to_bits(), desc.to_bits(), size_pt.to_bits()])
 }
 
@@ -1023,6 +1029,9 @@ fn prep_bytes(p: &PreparedPara) -> usize {
         + p.jc.len()
         + p.style_id.as_ref().map_or(0, |s| s.len())
         + p.rev_bars.as_ref().map_or(0, |r| 64 + r.ranges.len() * 24)
+        // front C: the shaped glyphs and the levels (about 13 bytes a unit: the level, the class, Word's line sequence)
+        + p.shaped.len() * std::mem::size_of::<crate::bidi::ShapedPiece>()
+        + p.bidi.as_ref().map_or(0, |b| 64 + b.units.len() * 4 + b.para.len() as usize * 13)
         + p.math
             .iter()
             .map(|b| std::mem::size_of::<MathBox>() + b.items.len() * std::mem::size_of::<MathItem>() + b.rules.len() * 64)

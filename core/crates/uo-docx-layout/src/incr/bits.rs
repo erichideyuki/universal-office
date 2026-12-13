@@ -151,10 +151,10 @@ pub(crate) fn same_page(a: &crate::output::LayoutPage, b: &crate::output::Layout
         let Page { w, h, list, background, background_fill, background_show } = page;
         let ItemList { items, glyphs, runs, text, path_cmds } = list;
         let GlyphColumns { cp, x: gx, gid } = glyphs;
-        let CharsSoA { o, x, w: cw } = chars;
+        let CharsSoA { o, x, w: cw, rtl } = chars;
         let bulk = (&o[..], &x[..], &cw[..], &cp[..], &gx[..], &gid[..], &text[..], [w.to_bits(), h.to_bits()]);
         let rest = (
-            (section, number, hf_items, lines, content_lines, pfmts, objects, cells),
+            (section, number, hf_items, lines, content_lines, pfmts, objects, cells, rtl),
             (item_meta, clip_src, items, runs, path_cmds, background, background_fill, background_show),
         );
         (bulk, rest)

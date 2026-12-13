@@ -416,6 +416,7 @@ pub(crate) fn layout_page_bytes(p: &LayoutPage) -> usize {
         + p.chars.o.capacity() * 4
         + p.chars.x.capacity() * 8
         + p.chars.w.capacity() * 8
+        + p.chars.rtl.capacity()
         + p.pfmts.capacity() * std::mem::size_of::<crate::output::LineParaFormat>()
         + p.item_meta.capacity() * 32
 }

@@ -59,6 +59,7 @@ macro_rules! bitflags_lite {
 }
 
 pub mod annotations;
+pub mod bidi;
 pub mod canon;
 pub mod codec;
 pub mod context;

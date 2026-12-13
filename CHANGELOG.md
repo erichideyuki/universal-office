@@ -6,6 +6,27 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Write: right-to-left paragraphs, mixed lines and complex scripts as Word lays them out
+
+- Measured in Word (45 cases, `write/tools/bidi-lab/layout.mjs`, `core/tests/fixtures/bidi-oracle/layout`): a
+  `w:bidi` paragraph is now laid out right to left — `jc` left/start align to the right edge and right/end to the left,
+  `w:ind left`/`start` is the right indent and the first-line/hanging indent is on the right, tab stops (custom and
+  default) count from the right edge, the list number sits at the right edge (".1"); justified RTL lines widen their
+  spaces without compressing them, as Word does. Every line with right-to-left text is drawn in Word's visual order
+  (`uo_text::bidi`, Word's rules: runs as isolates, per line), brackets and other mirrored characters at odd levels
+  take their mirror's glyph.
+- Arabic, Hebrew with points, Persian, the Indic scripts, Thai and the other complex scripts are shaped (harfrust,
+  with the features Word applies: joining, lam-alef and Allah ligatures, marks, conjuncts, reordering), across colour
+  changes as Word joins them; ZWJ/ZWNJ act as in Word. Glyph ids equal to Word's on Arial, Times New Roman and Leelawadee
+  UI; every round-2 line within 1 pt of Word's XPS. Thai breaks between characters, as Word without a dictionary. In the
+  PDF, shaped text stays text (one CID per glyph and cluster with its ToUnicode, Word's model): it copies in logical
+  order.
+- The caret sits at the leading edge of the character at its offset (the right edge of a right-to-left one), a click
+  on a right-to-left character's right half goes before it, and a selection over mixed text is one rectangle per visual
+  stretch.
+- Not yet: kashida justification (`jc` lowKashida/mediumKashida/highKashida is laid out as `both`), `w:dir`/`w:bdo`,
+  visual arrow-key movement. Latin-only documents are laid out exactly as before; `uo-write.wasm` grows by the shaper.
+
 ### Fonts: Office's fallback font per script, measured (Write, Slides)
 
 - Which font Word, PowerPoint and Excel draw a character with when the run's font lacks it was measured per script and

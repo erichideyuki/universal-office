@@ -79,6 +79,12 @@ impl RunFlags {
     pub const AS_PATH: u8 = 4;
     /// `colr`: colour glyphs drawn as layered outlines
     pub const COLR: u8 = 8;
+    /// Front C of the "every script" plan: every glyph carries a glyph id from the shaper (or a mirrored character's
+    /// glyph), and the run's text is, glyph by glyph, the text that glyph stands for followed by U+0000 (the cluster's
+    /// code points for its first glyph, nothing for the others). The PDF writes each glyph as text with that text
+    /// (`EmbeddedFont::encode_gid`, Word's model); the canvas draws the glyph ids' outlines. In-process only: the
+    /// run text is not encoded on the wire.
+    pub const SHAPED: u8 = 16;
 
     #[must_use]
     pub fn has(self, f: u8) -> bool {

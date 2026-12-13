@@ -1,0 +1,112 @@
+{
+ "case": "tab-latin-rtl",
+ "paras": [
+  {
+   "rtl": true,
+   "ppr": "<w:tabs><w:tab w:val=\"left\" w:pos=\"2880\"/></w:tabs>",
+   "runs": [
+    {
+     "t": "abc\tdef",
+     "rtl": false,
+     "font": "Times New Roman",
+     "size": 14,
+     "color": null,
+     "lang": null
+    }
+   ]
+  }
+ ],
+ "numbering": false,
+ "elements": [
+  {
+   "page": 0,
+   "x": 504.1,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": "abc",
+   "glyphs": [
+    [
+     null,
+     44.444,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     null,
+     50.427,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 379.39,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": []
+  },
+  {
+   "page": 0,
+   "x": 361.63,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": "def",
+   "glyphs": [
+    [
+     null,
+     50.427,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     null,
+     44.444,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 355.15,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": []
+  }
+ ]
+}

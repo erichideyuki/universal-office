@@ -40,6 +40,8 @@ pub struct PlacedGlyph {
     pub w: f64,
     /// `leader` of a tab (the TabSpec leader name)
     pub leader: Option<TabLeader>,
+    /// front C: drawn at an odd bidi level (a mirrored character takes its mirror's glyph; [`crate::bidi::visual_line`])
+    pub rtl: bool,
 }
 
 /// `'page' | 'column'`.
@@ -594,17 +596,18 @@ impl LineBreaker {
     /// column width and each indent converted to 1/4096 pt separately (oracle emwidth). The TS
     /// returns `frame.right` for the lab options `advanceRound !== 'word'` / `advanceEm: 'device'`,
     /// which are dropped (LQ12).
-    fn fit_right(p: &PreparedPara, frame_left: f64, frame_right: f64, x_start: f64, first: bool) -> f64 {
+    fn fit_right(p: &PreparedPara, ind: (f64, f64), frame_left: f64, frame_right: f64, x_start: f64, first: bool) -> f64 {
         // WordCraft study (L5, `wcl4/n-charsind-sc-4096`): on a snapToChars grid the cells fill the line exactly (36
         // cells of 236.22 tw in 8,504 tw) — the indents are whole cells, not rounded to the internal unit
         if p.char_grid.is_some_and(|g| g.cell.is_some()) {
             return frame_right;
         }
         let q = crate::para::to_word_unit;
-        x_start + q(frame_right + p.ind_right)
-            - q(p.ind_right)
-            - q(frame_left - p.ind_left)
-            - q(p.ind_left)
+        let (ind_left, ind_right) = ind;
+        x_start + q(frame_right + ind_right)
+            - q(ind_right)
+            - q(frame_left - ind_left)
+            - q(ind_left)
             - if first { q(p.first_line) } else { 0.0 }
     }
 
@@ -614,7 +617,28 @@ impl LineBreaker {
     }
 
     /// `next(frame)` (lines.ts:203): the next line in the given frame (indents already applied).
+    ///
+    /// Front C (record "Bidi and shaping"): a right-to-left paragraph is laid out in logical order in the frame
+    /// mirrored about its column (its start indent then on the left) and mirrored back; a paragraph with bidi levels
+    /// gets each line's glyphs in visual order ([`crate::bidi::visual_line`]).
     pub fn next_in<E: LineEnv + ?Sized>(&mut self, env: &mut E, p: &PreparedPara, frame: LineFrame) -> LResult<Line> {
+        if !p.rtl {
+            let mut line = self.next_logical(env, p, frame, (p.ind_left, p.ind_right))?;
+            if p.bidi.is_some() {
+                crate::bidi::visual_line(p, &mut line, None);
+            }
+            return Ok(line);
+        }
+        let a = crate::bidi::mirror_axis(p, frame.left, frame.right, frame.gap);
+        let logical =
+            LineFrame { left: a - frame.right, right: a - frame.left, gap: frame.gap, next: frame.next.map(|(l, r)| (a - r, a - l)) };
+        let mut line = self.next_logical(env, p, logical, (p.ind_right, p.ind_left))?;
+        crate::bidi::visual_line(p, &mut line, Some(a));
+        Ok(line)
+    }
+
+    /// [`LineBreaker::next_in`] in logical order: `ind` = the (left, right) indents of the frame's sides.
+    fn next_logical<E: LineEnv + ?Sized>(&mut self, env: &mut E, p: &PreparedPara, frame: LineFrame, ind: (f64, f64)) -> LResult<Line> {
         let s = env.settings();
         let gs = &p.glyphs[..];
         let n = gs.len();
@@ -622,7 +646,7 @@ impl LineBreaker {
         let start = self.pos as usize;
         let x_start = frame.left + if ind_first { p.first_line } else { 0.0 };
         let mut right = frame.right;
-        let mut right_q = Self::fit_right(p, frame.left, frame.right, x_start, ind_first);
+        let mut right_q = Self::fit_right(p, ind, frame.left, frame.right, x_start, ind_first);
         let mut placed: Vec<PlacedGlyph> = Vec::new();
         let mut x = x_start;
         let mut marker_placed: Option<Vec<PlacedGlyph>> = None;
@@ -652,7 +676,7 @@ impl LineBreaker {
             let mut mp = Vec::with_capacity(mk.glyphs.len());
             for (k, g) in mk.glyphs.iter().enumerate() {
                 let k = u32::try_from(k).map_err(|_| LayoutError::Internal("lines: marker glyph index"))?;
-                mp.push(PlacedGlyph { g: GlyphSrc::Marker(k), x: mx, w: g.adv, leader: None });
+                mp.push(PlacedGlyph { g: GlyphSrc::Marker(k), x: mx, w: g.adv, leader: None, rtl: false });
                 mx += g.adv;
             }
             marker_placed = Some(mp);
@@ -690,7 +714,9 @@ impl LineBreaker {
         let mut last_break: Option<usize> = None;
         // justified: Word 2013+ compresses the spaces to fit the word — measured (rule in jsweep,
         // below). In compatibility modes ≤ 14 there is no compression: the word must fit (justify6)
-        let justify = (&*p.jc == "both" || &*p.jc == "distribute") && s.compatibility_mode >= 15.0;
+        // (front C, `mixed-wrap-rtl`: Word does not compress the spaces of a right-to-left paragraph — the same line
+        // breaks as unjustified)
+        let justify = (&*p.jc == "both" || &*p.jc == "distribute") && s.compatibility_mode >= 15.0 && !p.rtl;
         let shrink = JUSTIFY_SHRINK;
         let mut spaces_w = 0.0; // sum of the line's spaces (after the last tab)
         let mut spaces_xavg = 0.0; // Word, L9: their faces' xAvgCharWidth at their sizes (twips; jc=distribute only)
@@ -734,7 +760,7 @@ impl LineBreaker {
                     }
                 } else {
                     let k = u32::try_from(ha).map_err(|_| LayoutError::Internal("lines: glyph index"))?;
-                    placed.push(PlacedGlyph { g: GlyphSrc::AutoHyphen(k), x, w: hyph_w, leader: None });
+                    placed.push(PlacedGlyph { g: GlyphSrc::AutoHyphen(k), x, w: hyph_w, leader: None, rtl: false });
                 }
                 content_end = x + hyph_w;
                 // only the automatic hyphen counts for w:consecutiveHyphenLimit (oracle hyphshy)
@@ -752,7 +778,7 @@ impl LineBreaker {
             }
             if matches!(g.kind, GlyphKind::Lb | GlyphKind::Pb | GlyphKind::Cb) {
                 close_pending(&mut pend_tab, &mut placed, &mut x, &mut content_end);
-                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None });
+                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None, rtl: false });
                 i += 1;
                 forced = true;
                 if g.kind == GlyphKind::Pb {
@@ -766,7 +792,7 @@ impl LineBreaker {
                     if j > i && j >= n {
                         while i < j {
                             let k = u32::try_from(i).map_err(|_| LayoutError::Internal("lines: glyph index"))?;
-                            placed.push(PlacedGlyph { g: GlyphSrc::Para(k), x, w: 0.0, leader: None });
+                            placed.push(PlacedGlyph { g: GlyphSrc::Para(k), x, w: 0.0, leader: None, rtl: false });
                             i += 1;
                         }
                     }
@@ -790,7 +816,7 @@ impl LineBreaker {
                 if other {
                     break;
                 }
-                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None });
+                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None, rtl: false });
                 i += 1;
                 break;
             }
@@ -811,7 +837,7 @@ impl LineBreaker {
                         // Word (L8, `wcl/l-ptab-*`): left = the left margin (relativeTo margin) or the left indent;
                         // center = the centre of the margins, or of [left indent, right MARGIN]; right = the right
                         // indent (both), at most the right margin
-                        let (m_left, m_right) = (frame.left - p.ind_left, right + p.ind_right);
+                        let (m_left, m_right) = (frame.left - ind.0, right + ind.1);
                         pos = match (pt.alignment, pt.relative_to_margin) {
                             (PtabAlign::Left, true) => m_left,
                             (PtabAlign::Left, false) => frame.left,
@@ -852,7 +878,7 @@ impl LineBreaker {
                             spanned = true;
                             x = nl;
                             right = nr;
-                            right_q = Self::fit_right(p, frame.left, right, x_start, ind_first);
+                            right_q = Self::fit_right(p, ind, frame.left, right, x_start, ind_first);
                             pos = nx.pos;
                             tab = nx.tab;
                         }
@@ -868,11 +894,7 @@ impl LineBreaker {
                 // Word 2013+ (oracle tocdots-beyond-c15): a custom right/center/decimal stop beyond
                 // max(margin, line end) aligns the text RIGHT at the line end (margin − right
                 // indent); in mode ≤ 14 the position holds
-                if ptab.is_none()
-                    && aligned(tab.as_ref())
-                    && s.compatibility_mode >= 15.0
-                    && pos > jm::max(right, right + p.ind_right) + 0.5
-                {
+                if ptab.is_none() && aligned(tab.as_ref()) && s.compatibility_mode >= 15.0 && pos > jm::max(right, right + ind.1) + 0.5 {
                     pos = right;
                     tab = tab.map(|t| TabStop { val: TabAlign::Right, ..t });
                 }
@@ -903,7 +925,7 @@ impl LineBreaker {
                     past_margin = true;
                 }
                 let leader = tab.and_then(|t| t.leader).filter(|&l| l != TabLeader::None);
-                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader });
+                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader, rtl: false });
                 let idx = placed.len() - 1;
                 match tab {
                     Some(t) if aligned(Some(&t)) => {
@@ -943,7 +965,7 @@ impl LineBreaker {
             }
             if g.kind == GlyphKind::Obj && g.adv == 0.0 {
                 // anchor
-                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None });
+                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None, rtl: false });
                 i += 1;
                 continue;
             }
@@ -1067,7 +1089,7 @@ impl LineBreaker {
                             _ => Continuation::None,
                         },
                         // (the frame has the indents applied: the column or cell width is the frame plus them)
-                        frame_w: frame.right - frame.left + p.ind_left + p.ind_right,
+                        frame_w: frame.right - frame.left + ind.0 + ind.1,
                     };
                     let frag =
                         if u.cont == Continuation::AfterCharBreak && s.word.hyphenation { env.fragment_points(p, gi)? } else { None };
@@ -1133,11 +1155,11 @@ impl LineBreaker {
             }
             // optional hyphen: only a break (with a hyphen) through the hyphenation above
             if g.kind == GlyphKind::Shy {
-                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None });
+                placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: 0.0, leader: None, rtl: false });
                 i += 1;
                 continue;
             }
-            placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: g.adv, leader: None });
+            placed.push(PlacedGlyph { g: GlyphSrc::Para(gi), x, w: g.adv, leader: None, rtl: false });
             if is_gap {
                 if !prev_was_gap {
                     last_gap_w = 0.0;

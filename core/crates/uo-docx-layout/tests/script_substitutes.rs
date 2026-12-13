@@ -96,9 +96,17 @@ fn drawn(l: &Layout) -> BTreeMap<u32, String> {
     for lp in &l.pages {
         let cols = &lp.page.list.glyphs;
         for it in &lp.page.list.items {
-            if let Item::Glyphs { face, glyphs, .. } = it {
+            if let Item::Glyphs { face, glyphs, flags, run, .. } = it {
                 let res = l.resources.faces.get(face.index()).unwrap();
                 let fam = String::from_utf16_lossy(l.resources.sym(res.family));
+                // a shaped run (front C): every code point is in the run's text, a cluster's later ones too
+                if flags.has(uo_render::types::RunFlags::SHAPED) {
+                    let t = lp.page.list.text_of(lp.page.list.run(*run).unwrap().text);
+                    for c in char::decode_utf16(t.iter().copied()).flatten().filter(|&c| c != '\0') {
+                        out.insert(u32::from(c), fam.clone());
+                    }
+                    continue;
+                }
                 let s = glyphs.start as usize;
                 for &cp in &cols.cp[s..s + glyphs.len as usize] {
                     out.insert(cp, fam.clone());

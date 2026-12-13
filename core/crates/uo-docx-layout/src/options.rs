@@ -226,6 +226,11 @@ pub struct LayoutOptions {
     /// and Armenian, MS Gothic for CJK under a sans face without an eastAsia slot, Batang/PMingLiU under a serif one,
     /// Segoe UI Emoji, Cambria Math for the mathematical alphanumerics, ... (`core/tests/fixtures/fallback-oracle`).
     pub ts_script_fallbacks: bool,
+    /// Bidi and shaping (front C, record `uo-docx-layout.md` "Bidi and shaping"): `true` = the frozen TS, which has no
+    /// paragraph direction, no visual reordering and no OpenType shaping of complex scripts; the default `false` follows
+    /// Word (`w:bidi` paragraphs mirrored, lines reordered with `uo_text::bidi` `BidiRules::WORD`, complex-script runs
+    /// shaped with `uo_fonts::shape`).
+    pub ts_no_bidi: bool,
     /// Wave 7 (B, gate-O3): `true` = the frozen TS's empty theme for a package without a theme part (its theme colours
     /// fall back to `w:color`); the default `false` follows Word (the Office 2023 colour scheme, measured;
     /// [`crate::theme_word`]). Only the strict parity replays against the frozen TS captures set it.
@@ -386,6 +391,7 @@ impl LayoutOptions {
             ts_east_asian_default_lang: true,
             ts_thai_fallback: true,
             ts_script_fallbacks: true,
+            ts_no_bidi: true,
             ts_empty_theme: true,
             ts_pageref_without_chapter: true,
             ts_theme_tint: true,
@@ -459,6 +465,7 @@ impl Default for LayoutOptions {
             ts_east_asian_default_lang: false,
             ts_thai_fallback: false,
             ts_script_fallbacks: false,
+            ts_no_bidi: false,
             ts_empty_theme: false,
             ts_pageref_without_chapter: false,
             ts_theme_tint: false,

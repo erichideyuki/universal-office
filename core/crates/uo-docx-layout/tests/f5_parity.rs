@@ -567,6 +567,7 @@ fn glyph(r: &mut Rd<'_>, ls: &mut LocalStyles<'_>, extras: &mut Extras, math: &m
         sub_gid,
         math: m,
         pic_bullet: None,
+        shaped: None,
     })
 }
 
@@ -651,6 +652,9 @@ fn para(r: &mut Rd<'_>, env: &Env) -> R<Para> {
             rev_bars: None,
             math,
             char_grid: None,
+            rtl: false,
+            bidi: None,
+            shaped: Vec::new(),
         },
         extras,
     })
@@ -676,7 +680,7 @@ fn placed_list(r: &mut Rd<'_>, p: &PreparedPara) -> R<Option<Vec<PlacedGlyph>>> 
         let (x, w) = (r.num()?, r.num()?);
         let leader = r.opt_string()?.map(|l| leader_from_ts(&l));
         match g {
-            Some(g) => out.push(PlacedGlyph { g, x, w, leader }),
+            Some(g) => out.push(PlacedGlyph { g, x, w, leader, rtl: false }),
             None => ok = false,
         }
     }

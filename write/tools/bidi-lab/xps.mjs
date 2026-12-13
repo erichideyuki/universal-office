@@ -16,8 +16,9 @@ function parseIndices(s) {
   return s.split(';').map((p) => {
     const cm = /^\((\d+)(?::(\d+))?\)/.exec(p);
     const q = cm ? p.slice(cm[0].length) : p;
-    const [g, a] = q.split(',');
+    const [g, a, u, v] = q.split(',');
     return { gid: g === '' || g === undefined ? null : +g, adv: a === undefined || a === '' ? null : +a,
+      u: u === undefined || u === '' ? 0 : +u, v: v === undefined || v === '' ? 0 : +v,
       clusterChars: cm ? +cm[1] : undefined, clusterGlyphs: cm ? +(cm[2] ?? 1) : undefined };
   });
 }

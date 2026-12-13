@@ -5079,3 +5079,114 @@ Sans before the substitutes: 13.44, i.e. too short).
   `script_substitute`/`office_vertical` (the raw name is looked up), as before.
 - **Also**: uo-pdf writes Word's ToUnicode of Symbol and Wingdings codes for their open stand-ins (record `uo-pdf.md`):
   the copied text of a Countersign `-` is − and of a Shearwater (synthetic bold too) `l` is ⚫, as in Word's PDF.
+
+## Bidi and shaping (front C, 2026-12-13)
+
+Front C of the "every script" plan: Write lays out right-to-left paragraphs, reorders mixed lines and shapes complex
+scripts, on top of `uo_text::bidi` (`uo-text-bidi.md`) and `uo_fonts::shape` (`uo-fonts-shape.md`). "New rules
+measured in Word" path; no TS/C# source (the frozen 0.9 engines have neither). `LayoutOptions::ts_no_bidi` (set by
+`ts_strict()` and by the wasm flag `LAYOUT_TS_WC_FIELDS`) turns everything here off, and a paragraph without
+right-to-left text, `w:rtl` runs, explicit bidi controls or complex-script characters takes none of the new paths, so
+the TS-parity replays and the corpus (0 of 993 documents with RTL or complex scripts) do not move.
+
+### Oracle (round 2 of the bidi lab: layout)
+
+`write/tools/bidi-lab/layout.mjs` (45 cases, one `.docx` each, Word 365 16.0.20625 pt-BR through `word-lock.mjs`, XPS
+export; `office-export.ps1 -App word-caret` adds Word's insertion point per UTF-16 offset through COM
+`Range(i,i).Information(5/6/10)` and where COM `MoveRight`/`MoveLeft` take it). Fixtures, numbers and text only:
+`core/tests/fixtures/bidi-oracle/layout/<case>.json` (per XPS `<Glyphs>`: page, x — Word writes its XPS page content in
+points; an RTL element's `OriginX` is its RIGHT edge —, baseline, BidiLevel, text, size, the glyphs `[gid, advance
+1/100 em, u, v, cluster chars, cluster glyphs]`); the XPS and `.docx` stay in `.out/layout` (Microsoft fonts). Times
+New Roman 14 pt, A4, 1,440 tw margins (text 72–523.28 pt) unless the case says otherwise. Facts of the XPS that the
+comparison has to undo: the LAST glyph of an element has no advance (and Latin glyphs no glyph id): it is taken from
+the font; an RTL element's origin is 0.1–0.3 pt right of where the layout puts its edge.
+
+Measured rules (case → Word):
+
+| Area | Rule | Evidence |
+|---|---|---|
+| `jc` | in a `w:bidi` paragraph `left`/`start`/none/`both` (last line) align to the RIGHT edge, `right`/`end` to the left, `center` centres, `distribute` spreads | `jc-*-rtl`: right edge 523.58, left edge 72.18 (jc right), centre 297.9 |
+| indents | logical: `w:ind left` (= `w:start`) is the right indent, `right` (= `end`) the left one, `firstLine`/`hanging` at the right | `ind-left-rtl` right edge 451.40 (= 523.28 − 72); `ind-right-rtl` lines within 216–523.4; `ind-first-rtl` 487.40 then 523.5; `ind-hang-rtl` 487.40 then 451.51; `ind-start-rtl` = `ind-left-rtl` |
+| tabs | stops measured from the right edge; the default grid too; a `left` stop is a start stop, `right` an end stop, `center` centres | `tab-default-rtl` segments at 488.16/452.76/417.26 (stops 487.88/452.48/417.08); `tab-left-rtl` 379.51 (stop 379.28); `tab-right-rtl` ends at 235.3 (stop 235.28) |
+| decimal tab | in an RTL paragraph the text STARTS at a decimal stop (1 case) | `tab-decimal-rtl`: "123.45" spans 269.0–307.5, stop 307.28 |
+| list | the number at the start (right) edge, laid out right to left (".1"), the text at the indent | `list-num-rtl`: "1" 498.58–505.58 (hanging position 505.28), "." left of it, text right edge 487.45 (indent 487.28) |
+| justification | `both` widens the spaces (Arabic too: space 24.99 → 25.85 /100 em; no kashida); NO compression of the spaces in an RTL paragraph (Word breaks the justified line where the unjustified one breaks) | `jc-both-ara-rtl`; `mixed-wrap-rtl` (the line breaks at offset 78 as unjustified; with compression "line" fitted) |
+| kashida | `lowKashida`/`mediumKashida`/`highKashida` insert tatweel glyphs and swap letters to their kashida forms | `jc-low-kashida-ara-rtl`: glyph 752 (U+0640) inserted, 948 52.6 → 35.8 + 752 |
+| visual order | per line, `BidiRules::WORD` (runs as isolates, line scope) — every mixed case's line extent within 1 pt; the trailing white space of a wrapped line is drawn at its run's end (over the neighbouring text when that run is in the middle) | `mixed-*`, `mixed-wrap-rtl` line 0 (English element 72.14–449.42 under the Hebrew 446.76–523.47) |
+| shaping | Word's glyphs = harfrust's with `liga` on (Arial's and Times New Roman's Allah 3020/4101 and riyal ligatures); `calt clig curs rclt` not separable on these fonts; joining and ligatures run ACROSS a colour change (one element "سلا", lam-alef 1020 over two runs) | `shape-ara-arial` (36 glyphs), `-tnr`, `-tashkeel-arial`, `-split-run`, `shape-fa-zwnj` (ZWNJ keeps می apart), `shape-heb-points` (Times New Roman's precomposed bet-dagesh 718 + sheva), `shape-thai` |
+| advances | an unmarked glyph's advance is its hmtx advance on Word's scale (24.41 vs 24.39 /100 em at 200 pt); a cluster with marks: Word splits the base's advance between base and mark in the XPS, the sum is the cluster's | `shape-ara-big`, `shape-ara-tashkeel-arial` |
+| line breaks | Thai breaks between grapheme clusters, inside words ("…พจนานุกร\|ม…" — no word dictionary on this machine); Devanagari at spaces | `wrap-thai`, `wrap-deva` |
+| caret | the insertion point of offset i is the LEADING edge of character i (the right edge of an RTL one); at a direction boundary the character at the offset decides; COM `MoveRight`/`MoveLeft` are logical ±1 (keystrokes not measured: they need a visible Word) | `caret-mixed-ltr` (offset 3, ש: 141 = its right edge; offset 12, the space after the Hebrew: 141), `caret-mixed-rtl` (Information(5) in an RTL paragraph is shifted by a constant 345.94 pt: only differences are used) |
+
+### Implementation
+
+- `src/bidi.rs` (new): `prepare` — after the glyphs, ligatures and kerning of `prepare_paragraph`, builds the
+  paragraph's bidi text from its glyphs (tab U+0009, breaks U+2028, objects/math U+FFFC, the ZWJ/ZWNJ `push_chars`
+  leaves out recorded as `Prep::joiners`), resolves it (`resolve_utf16`, `BidiRules::WORD`, one `RunSpan` per run with
+  `w:rtl`) into `PreparedPara::bidi` (`ParaBidi { para, units }`, `None` when all LTR), and shapes every complex-script
+  item: stretches of characters of one face and size (other formatting does not split them), itemized by
+  `uo_fonts::shape::itemize` at the paragraph levels, shaped with `FEATURES` (`liga calt clig curs rclt`), language
+  `w:lang/@w:bidi` else `@w:val`, `ClusterLevel::MonotoneCharacters`. Each cluster's first code point gets the cluster's
+  pieces (`ShapedPiece { gid, dx, dy }` font units, in `PreparedPara::shaped`) and advance (`word_width` of the summed
+  units, the `w:w` scale, synthetic bold, `w:spacing`); its other code points `ShapeRef::CONT` (no advance, no ink).
+  Thai/Lao/Khmer/Myanmar items get a break opportunity at every grapheme boundary (`uo_text::grapheme`).
+- `para.rs`: `PreparedPara::{rtl, bidi, shaped}`, `Glyph::shaped`; in an RTL paragraph `ind_left`/`ind_right` are
+  swapped to PHYSICAL (everything outside the line breaker — frames, floats, borders, table widths — reads them as
+  sides), decimal stops become start stops.
+- `lines.rs`: `next_in` = `next_logical` (the former breaker, the indents now a parameter) + `bidi::visual_line`. An
+  RTL paragraph is laid out in the frame mirrored about its column (`mirror_axis`: the column's edges summed; a gap
+  between floats is mirrored about itself) with the logical indents, then mirrored back; any line with levels is
+  reordered: `line_visual_to_logical`/`line_levels` over the line's units, the glyphs of each tab-separated segment
+  placed in visual order from the segment's left edge, the trailing white space after its run's end.
+  `PlacedGlyph::rtl` marks the odd-level glyphs. `justify` (the space compression) is off in RTL paragraphs.
+- `paint.rs`: a line with levels is painted in visual order (runs, decorations); a shaped cluster's head draws its
+  pieces as glyph ids, an odd-level mirrorable character its mirror's glyph (`uo_text::bidi::mirror`), both in a run
+  flagged `RunFlags::SHAPED` (uo-render) whose text is, per glyph, its text then U+0000; a piece off the baseline (a
+  mark's `dy`) is a run of its own at its baseline (the wire has one y per run: no new column). `PaintEnv::glyph_id`,
+  `units_per_em` (defaults for the test envs).
+- `uo-pdf` `render.rs`: a SHAPED run goes through `PageWriter::shaped_glyphs` (`EmbeddedFont::encode_gid`): each glyph
+  as text with its cluster's code points, Word's PDF model; the canvas draws the ids' outlines as before.
+- Hit testing (`hit.rs`, `output.rs`, `items.rs`, `engine/flow.rs`, `engine/mod.rs`): a per-character `rtl` column
+  (`CharsSoA::rtl`, `PassLine::rtl`, `CharsView::rtl`; empty while no line has RTL text). `caret_x_in` returns the
+  leading edge; `offset_at_x` (lines with RTL characters) the character under x, before it in its leading half;
+  `selection_rects` one rectangle per visually contiguous stretch.
+
+### Tests
+
+- `tests/bidi_layout.rs` (10, CI: Liberation Serif and the Noto fixtures): alignment, indents, tab stops, mixed visual
+  order, the list marker, Arabic joined and in a SHAPED run, `ts_no_bidi`, Thai cluster breaks, the caret/hit rule, the
+  PDF ToUnicode of shaped text.
+- `tests/word_bidi_layout.rs` (opt-in, the Office fonts read in place from `C:\Windows\Fonts`, skipped elsewhere;
+  `UO_BIDI_REPORT=1` prints every line): every round-2 case rebuilt from its fixture and compared with Word line by line
+  (both edges of the drawn glyphs within 1 pt) and, for the shaping cases, the glyph ids (as a multiset). 2026-12-13:
+  **43/43 cases, 60/60 lines** (the two Devanagari cases are skipped: Nirmala UI is a `.ttc` the test does not read;
+  kashida and the Thai/Devanagari wraps are reported, not asserted), **8/8** shaping cases with Word's glyph ids.
+
+- Visual check (2026-12-13, throwaway renderer in `%TEMP%`, the Office fonts read in place, PDF rasterized with
+  pdf.js): pointed Arabic in Arial with the Allah ligature and the mirrored "(نص)", the mixed Hebrew/English line with
+  "1,234.56", justified Hebrew, Thai with sara am and pointed Hebrew all drawn as Word draws them. pdf.js extracts the
+  Hebrew and the mixed line in logical order; it shows stray characters for the LATER glyphs of a multi-glyph cluster
+  (marks after a ligature, Thai sara am's second glyph): those CIDs have no ToUnicode entry by Word's model
+  (`encode_gid`, empty text) — to compare with Word's own PDF of the same text (uo-pdf, open).
+
+### Wasm size
+
+`uo-write.wasm` (`cargo build -p uo-wasm --features write --target wasm32-unknown-unknown --profile wasm`, 2026-12-13):
+**5,783,006 B** raw (before front C: 4,624,786; **+1,158,220**, +25 %), 2,035,228 B gzip -9, 1,463,185 B brotli -q 11;
+valid against the Safari 15 feature set (`wasm-tools validate`, the CI line). The shaper is most of it — the uo-fonts
+record measured +1,052,585 B raw once a caller links `Face::shape` (build C there); `uo_text::bidi` and this module the
+rest. Gate-1 decision "Dentro dos módulos" accepted this cost; whether the viewer-only module should load the shaper
+lazily is open (uo-fonts-shape stage-2 finding #8).
+
+### Deferred (and why)
+
+- Kashida justification (`jc` `lowKashida`/`mediumKashida`/`highKashida`: measured, tatweel insertion and letter
+  swaps): laid out as `both` for now — a decision for the maintainer (where kashidas go is Word's own priority list).
+- `w:dir`/`w:bdo`: the reader still drops them (uo-text-bidi stage-2 finding #3): needs the model change and lossless
+  save first; `sectPr` `w:bidi` (section direction: column order, page numbers) was not measured.
+- Arrow keys: COM moves are logical; the keystrokes (logical vs visual, Word's `CursorMovement` option) need a visible
+  Word with UI automation; the editor keeps logical moves.
+- RTL lines in a gap between floats are mirrored about the gap (tab stops then off); the list marker is mirrored as a
+  unit (right for digit markers; a letter marker such as "a)" is not reordered); the XPS writer gets a SHAPED run's
+  first code point per cluster, not its text; Word's Thai word breaking with a dictionary (not on the lab machine).
+- Devanagari agreement (Nirmala UI `.ttc`) and the browser/corpus verification of RTL documents (see the report).

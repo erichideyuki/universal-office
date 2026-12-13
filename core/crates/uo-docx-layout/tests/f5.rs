@@ -178,6 +178,7 @@ fn glyph(kind: GlyphKind, c: char, adv: f64, offset: u32) -> Glyph {
         sub_gid: None,
         math: None,
         pic_bullet: None,
+        shaped: None,
     }
 }
 
@@ -225,6 +226,9 @@ fn para(text: &str) -> PreparedPara {
         rev_bars: None,
         math: Vec::new(),
         char_grid: None,
+        rtl: false,
+        bidi: None,
+        shaped: Vec::new(),
     }
 }
 

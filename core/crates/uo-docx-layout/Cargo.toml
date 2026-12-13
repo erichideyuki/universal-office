@@ -15,8 +15,9 @@ indexmap = "2"
 rustc-hash = "=2.1.3"
 # every Math.*, Number(), parseInt, String(n) and float -> int conversion of the TS (LA1.3)
 uo-jsnum = { path = "../uo-jsnum" }
-# faces, kerning, ligatures, hyphenation patterns (and the registry of frontier P, LQ8)
-uo-fonts = { path = "../uo-fonts" }
+# faces, kerning, ligatures, hyphenation patterns (and the registry of frontier P, LQ8); `shape`: the OpenType shaper of
+# complex-script runs (record "Bidi and shaping (front C)": every module that lays out Write text already links it)
+uo-fonts = { path = "../uo-fonts", features = ["shape"] }
 # presets, colour modifiers, blip effects, masks (used as is)
 uo-drawingml = { path = "../uo-drawingml" }
 # the runtime of the generated codec (src/codec, frontier C)
@@ -26,8 +27,9 @@ uo-render = { path = "../uo-render" }
 # the model, read through DocView (A4), with the ids, RunRef, CellKey and the `word` semantics of
 # LQ3; src/model.rs is the only module that names it
 uo-docx = { path = "../uo-docx" }
-# JS `\p{L}`/`\p{M}` over UTF-16 (hyphenation candidates, F5; NFC and case mapping for F4)
-uo-text = { path = "../uo-text" }
+# JS `\p{L}`/`\p{M}` over UTF-16 (hyphenation candidates, F5; NFC and case mapping for F4); `bidi`: Word's paragraph
+# levels and visual order (front C)
+uo-text = { path = "../uo-text", features = ["bidi"] }
 # image headers and the GIF/PNG decoders of the page fill (F3: `imagePixelInfo`,
 # `patternRowsFromImage`) and the natural size of derived images
 uo-image = { path = "../uo-image" }
@@ -46,6 +48,8 @@ uo-testkit = { path = "../uo-testkit" }
 # formatting from
 uo-docx = { path = "../uo-docx", features = ["canon", "session"] }
 uo-opc = { path = "../uo-opc" }
+# front C: the PDF of a shaped paragraph (its text extracts in logical order)
+uo-pdf = { path = "../uo-pdf" }
 # F4 facet replay: the hyphenation patterns the TS capture loads (all seven, embedded)
 # wave 7c (W): `system` for the opt-in Word-agreement replay of word_w7c (the installed fonts)
 uo-fonts = { path = "../uo-fonts", features = ["hyphen-data", "system"] }

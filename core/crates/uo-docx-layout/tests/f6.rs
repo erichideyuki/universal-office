@@ -80,6 +80,7 @@ fn line(at: LineRef, y: f64, h: f64, w: f64) -> PassLine {
         desc: h * 0.2,
         width: w,
         chars: None,
+        rtl: None,
         hyph: None,
         rev: None,
         frame: None,
@@ -214,6 +215,9 @@ impl CellLayouter for Synth {
             rev_bars: None,
             math: Vec::new(),
             char_grid: None,
+            rtl: false,
+            bidi: None,
+            shaped: Vec::new(),
         })
     }
 

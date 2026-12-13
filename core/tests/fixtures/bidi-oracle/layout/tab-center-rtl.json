@@ -1,0 +1,161 @@
+{
+ "case": "tab-center-rtl",
+ "paras": [
+  {
+   "rtl": true,
+   "ppr": "<w:tabs><w:tab w:val=\"center\" w:pos=\"4320\"/></w:tabs>",
+   "runs": [
+    {
+     "t": "אבג\tדהו זחט",
+     "rtl": true,
+     "font": "Times New Roman",
+     "size": 14,
+     "color": null,
+     "lang": null
+    }
+   ]
+  }
+ ],
+ "numbering": false,
+ "elements": [
+  {
+   "page": 0,
+   "x": 523.57,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "אבג",
+   "glyphs": [
+    [
+     672,
+     47.899,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     673,
+     45.333,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     674,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 329.5,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": " ",
+   "glyphs": [
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 326.09,
+   "y": 85.1,
+   "bidi": 1,
+   "em": 14.04,
+   "font": 0,
+   "text": "דהו זחט",
+   "glyphs": [
+    [
+     675,
+     41.809,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     676,
+     47.405,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     677,
+     27.686,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     3,
+     25.46,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     678,
+     27.909,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     679,
+     47.963,
+     0,
+     0,
+     null,
+     null
+    ],
+    [
+     680,
+     21.745,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     null,
+     0,
+     0,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "page": 0,
+   "x": 282.41,
+   "y": 85.1,
+   "bidi": 0,
+   "em": 14.04,
+   "font": 1,
+   "text": " ",
+   "glyphs": []
+  }
+ ]
+}

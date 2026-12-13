@@ -197,7 +197,7 @@ fn hostile_positions_scopes_and_refs_do_not_panic() {
         }
         // hostile characters and faces
         for x in HOSTILE {
-            let cs = CharsView { o: &[3, 1, 2, u32::MAX], x: &[x, 5.0, f64::NAN, -0.0], w: &[1.0, x, 2.0] };
+            let cs = CharsView { o: &[3, 1, 2, u32::MAX], x: &[x, 5.0, f64::NAN, -0.0], w: &[1.0, x, 2.0], rtl: &[] };
             let _ = caret_x_in(cs, x, x);
             let _ = offset_at_x(cs, 7, x, u32::MAX);
             let _ = offset_at_x(CharsView::EMPTY, 7, x, 0);
