@@ -44,6 +44,7 @@ fn para(p: &Paragraph) -> w::EdPara {
         bullet: p.bullet == Some(true),
         bullet_auto_num: opt(p.bu().bullet_auto_num.as_deref()),
         runs: p.runs.iter().map(run).collect(),
+        rtl: p.x().rtl == Some(true),
     }
 }
 

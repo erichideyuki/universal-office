@@ -46,6 +46,9 @@ pub fn read_tx_body(el: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip:
         if let Some(v) = ta(body_pr, "horzOverflow") {
             tb.x_mut().horz_overflow = Some(v.into());
         }
+        if let Some(v) = body_pr.attr("rtlCol") {
+            tb.x_mut().rtl_col = Some(on(v));
+        }
         // WordArt: <a:prstTxWarp prst="textArchUp"><a:avLst><a:gd fmla="val N"/>…
         if let Some(warp) = body_pr.first_child("a:prstTxWarp")
             && let Some(prst) = ta(warp, "prst").filter(|p| *p != "textNoShape")
@@ -113,6 +116,9 @@ pub fn read_paragraph(p: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip
         if let Some(fa @ ("t" | "ctr" | "b")) = ppr.attr("fontAlgn") {
             para.x_mut().font_algn = Some(fa.into());
         }
+        if let Some(v) = ppr.attr("rtl") {
+            para.x_mut().rtl = Some(on(v));
+        }
         // line and paragraph spacing
         if let Some(ln_spc) = ppr.first_child("a:lnSpc") {
             let pct = ln_spc.first_child("a:spcPct").and_then(|e| ta(e, "val"));
@@ -176,6 +182,11 @@ pub fn read_paragraph(p: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip
         }
     }
     para
+}
+
+/// An `xsd:boolean` attribute (`1`/`true`).
+fn on(v: &str) -> bool {
+    matches!(v, "1" | "true")
 }
 
 /// `readBulletStyle` (`read.ts:1955`): bullet font, colour and size (`buFont`/`buClr`/`buSzPct|Pts`).

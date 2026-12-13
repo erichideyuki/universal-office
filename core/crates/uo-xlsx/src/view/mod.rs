@@ -21,7 +21,10 @@ mod out;
 mod region;
 mod rich;
 pub mod source;
-mod text;
+pub(crate) mod text;
+
+/// Excel's direction rules of a cell's text (front D): the general alignment and the base direction.
+pub use text::{base_is_rtl, general_is_right};
 
 use rustc_hash::FxHashMap;
 use uo_calc::key::SheetIx;

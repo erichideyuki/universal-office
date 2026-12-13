@@ -415,6 +415,7 @@ fn a_character_the_face_lacks_falls_back_to_another_open_face() {
         outline: None,
         underline: None,
         strike: None,
+        rtl: false,
     }];
     let (bytes, report) = render(&l, &res);
     assert_eq!(report.missing.get("glyph:missing"), None, "U+{cp:04X}: {:?}", report.missing);
@@ -461,6 +462,7 @@ fn a_text_shadow_follows_the_glyphs() {
         outline: None,
         underline: None,
         strike: None,
+        rtl: false,
     }];
     let (bytes, report) = render(&l, &res);
     assert_eq!(report.shadows, 1);

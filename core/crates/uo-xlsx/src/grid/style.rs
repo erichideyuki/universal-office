@@ -124,6 +124,8 @@ pub struct ResolvedXf {
     pub indent: f64,
     /// Rotation (0 = horizontal; 1–90 counterclockwise, 91–180 clockwise, 255 stacked).
     pub rotation: f64,
+    /// `readingOrder`: 0 context (the first character's direction), 1 left to right, 2 right to left (front D).
+    pub reading_order: u8,
     /// Row facts of the xf's font.
     pub fit: FitFacts,
 }
@@ -143,6 +145,7 @@ impl Default for ResolvedXf {
             wrap: false,
             indent: 0.0,
             rotation: 0.0,
+            reading_order: 0,
             fit: FitFacts::default(),
         }
     }
@@ -290,6 +293,11 @@ impl StyleTable {
             wrap: xf.wrap_text,
             indent: xf.indent.unwrap_or(0.0),
             rotation: xf.text_rotation.unwrap_or(0.0),
+            reading_order: match xf.reading_order {
+                Some(v) if v == 1.0 => 1,
+                Some(v) if v == 2.0 => 2,
+                _ => 0,
+            },
             fit,
         }
     }

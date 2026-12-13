@@ -510,6 +510,7 @@ fn text_runs_are_glyphs_with_fonts_embedded_once() {
         outline: Some(uo_render::slides::TextOutline { color: black, width: 0.5 }),
         underline: Some(uo_render::slides::Decoration { color: black, width: 1.0, y: 22.0 }),
         strike: None,
+        rtl: false,
     };
     list.runs = vec![run(10.0, 30.0), run(10.0, 80.0)];
     list.items = vec![SItem::Text(0), SItem::Text(1)];
@@ -558,6 +559,7 @@ fn gradient_text_keeps_the_clip_mode_until_et() {
         outline: None,
         underline: None,
         strike: None,
+        rtl: false,
     }];
     list.items = vec![SItem::Text(0)];
     let (bytes, report) = render(&list, &res);
@@ -807,6 +809,7 @@ fn hostile(seed: u64, res: &mut SlidesResources, faces: u32, bmps: u32) -> Slide
             outline: Some(uo_render::slides::TextOutline { color: syms[g.below(syms.len())], width: g.num() }),
             underline: Some(uo_render::slides::Decoration { color: syms[g.below(syms.len())], width: g.num(), y: g.num() }),
             strike: None,
+            rtl: false,
         });
     }
     let n = 40 + g.below(120);

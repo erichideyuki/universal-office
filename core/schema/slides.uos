@@ -552,6 +552,9 @@ struct GlyphRunItem {
   width: f64,
   complex: bool,
   mirrored: bool,
+  /// front D: the text is drawn with a right-to-left base direction (`ctx.direction = 'rtl'`, the browser orders it; one
+  /// whole-string `fillText`)
+  rtl: bool,
 }
 struct TextShadow {
   color: sym,
@@ -599,6 +602,9 @@ struct TextRun {
   outline: TextOutline?,
   underline: Decoration?,
   strike: Decoration?,
+  /// front D: one bidi level drawn right to left (`ctx.direction = 'rtl'` with `textAlign = 'left'`; never stretched by
+  /// the fit's letter spacing when it is a joining script — see `fit_allowed`)
+  rtl: bool,
 }
 
 enum Effect tag "kind" {

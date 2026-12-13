@@ -33,6 +33,8 @@ pub struct LvlPara {
     pub space_after_pt: Option<f64>,
     pub space_before_pct: Option<f64>,
     pub space_after_pct: Option<f64>,
+    /// `rtl` (front D).
+    pub rtl: Option<bool>,
 }
 
 impl LvlPara {
@@ -49,6 +51,7 @@ impl LvlPara {
         space_after_pt: None,
         space_before_pct: None,
         space_after_pct: None,
+        rtl: None,
     };
 }
 
@@ -303,7 +306,8 @@ fn spread(base: &TextStyleLevel, over: TextStyleLevel) -> TextStyleLevel {
                 space_before_pt,
                 space_after_pt,
                 space_before_pct,
-                space_after_pct
+                space_after_pct,
+                rtl
             }
         ),
         bullet: pick!(
@@ -389,6 +393,9 @@ pub fn parse_ppr_level(ppr: El<'_>, theme: &Theme, blip: Option<BlipResolver<'_>
     }
     if let Some(v) = int_attr(ppr, "defTabSz") {
         lvl.p_mut().def_tab_sz = Some(v);
+    }
+    if let Some(v) = ppr.attr("rtl") {
+        lvl.p_mut().rtl = Some(matches!(v, "1" | "true"));
     }
     if let Some(tl) = ppr.first_child("a:tabLst") {
         lvl.p_mut().tabs = Some(read_tabs(tl));
@@ -560,6 +567,9 @@ pub fn merge_style_levels(layers: &[&StyleLevels]) -> Box<StyleLevels> {
             if src.p().def_tab_sz.is_some() {
                 dst.p_mut().def_tab_sz = src.p().def_tab_sz;
             }
+            if src.p().rtl.is_some() {
+                dst.p_mut().rtl = src.p().rtl;
+            }
             if src.p().indent.is_some() {
                 dst.p_mut().indent = src.p().indent;
             }
@@ -676,6 +686,9 @@ fn apply_paragraph(p: &mut Paragraph, lvl: &TextStyleLevel, theme: &Theme) {
     }
     if p.def_tab_sz.is_none() && lvl.p().def_tab_sz.is_some() {
         p.def_tab_sz = lvl.p().def_tab_sz;
+    }
+    if p.x().rtl.is_none() && lvl.p().rtl.is_some() {
+        p.x_mut().rtl = lvl.p().rtl;
     }
     if p.indent.is_none() && lvl.p().indent.is_some() {
         p.indent = lvl.p().indent;

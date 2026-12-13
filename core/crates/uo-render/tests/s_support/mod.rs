@@ -176,6 +176,7 @@ pub fn sample_list(res: &mut SlidesResources) -> SlidesList {
             outline: None,
             underline: if i == 1 { Some(Decoration { color: navy, width: 2.0, y: 124.5 }) } else { None },
             strike: None,
+            rtl: false,
         });
         it.push(SItem::Font(FontRef { face, size_px: 32.0 }));
         it.push(SItem::TextAlign(Align::Left));
@@ -322,6 +323,7 @@ pub fn hostile_list(r: &mut Rng, lens: [usize; 5]) -> SlidesList {
             outline: None,
             underline: None,
             strike: None,
+            rtl: false,
         });
     }
     for _ in 0..r.below(2) {

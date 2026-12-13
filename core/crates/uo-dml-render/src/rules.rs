@@ -39,6 +39,14 @@ pub struct SlidesRules {
     /// Hidden shapes (`cNvPr hidden`, PowerPoint's Selection Pane) read as the 0.9.2 TS did: not marked, so they are painted,
     /// take clicks and stay in the accessible text. PowerPoint (and 0.9.4) leaves them out (`Shape::hidden`).
     pub ts_hidden_shapes: bool,
+    /// Text direction as the 0.9.2 TS drew it: every paragraph left to right in logical order (`a:pPr rtl` and
+    /// `a:bodyPr rtlCol` not read by the layout; one canvas run per display run, the browser's own bidi with an LTR base), and
+    /// the Sheet cells' general alignment, reading order and base direction ignored. PowerPoint (front D, measured:
+    /// `uo-dml-render.md` "Right-to-left paragraphs") mirrors the indents, tab stops and bullets of an RTL paragraph, orders
+    /// each line by the `uo_text::bidi` POWERPOINT preset and runs the columns right to left; Excel (`uo-xlsx.md` "Right-to-
+    /// left text") aligns general text by its first strong character and orders it by the EXCEL preset with the cell's
+    /// reading order. Read by the Slides layout and emission and by the Sheet viewer's cell text.
+    pub ts_no_bidi: bool,
     /// The chart engine's switches.
     pub charts: ChartRules,
 }
@@ -57,6 +65,7 @@ impl SlidesRules {
             ts_unknown_latin: true,
             ts_undo_levels: true,
             ts_hidden_shapes: true,
+            ts_no_bidi: true,
             charts: ChartRules::ts_strict(),
         }
     }
