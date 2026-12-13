@@ -303,8 +303,12 @@ pub enum BracketRule {
     /// UAX #9: a pair enclosing only the direction opposite to the embedding takes it when the strong context BEFORE the
     /// opening bracket has it.
     Uax9,
-    /// Word and Excel: the same, with the first strong type (after W1–W7) AFTER the closing bracket (eos when none).
+    /// Word: the same, with the first strong type (after W1–W7) AFTER the closing bracket (eos when none).
     AfterClose,
+    /// Excel: the strong type AFTER the closing bracket as [`BracketRule::AfterClose`]; when there is none, the one BEFORE
+    /// the opening bracket as UAX #9 (sos when none). Measured (front D, `uo-xlsx.md` "Right-to-left text"): "שלום abc 123
+    /// (x)." in an RTL cell draws the pair left to right after "123" (nothing strong after it, the context before is L).
+    AfterCloseElseBefore,
     /// PowerPoint: no pairing.
     None,
 }
@@ -417,10 +421,10 @@ impl BidiRules {
         l1: L1Rule::Uax9,
         scope: ResolveScope::Paragraph,
     };
-    /// Excel 365 (29/29, context reading order 4/4).
+    /// Excel 365 (29/29, context reading order 4/4; front D: the bracket context falls back to before the pair).
     pub const EXCEL: BidiRules = BidiRules {
         runs: RunModel::Plain,
-        brackets: BracketRule::AfterClose,
+        brackets: BracketRule::AfterCloseElseBefore,
         neutrals: NeutralRule::Uax9,
         isolates: IsolateRule::AsBn,
         overrides: true,

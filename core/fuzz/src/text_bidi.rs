@@ -55,7 +55,7 @@ fn rules(b: &mut Bytes<'_>) -> BidiRules {
         3 => BidiRules::EXCEL,
         _ => BidiRules {
             runs: if b.flag() { RunModel::Isolate } else { RunModel::Plain },
-            brackets: [BracketRule::Uax9, BracketRule::AfterClose, BracketRule::None][b.below(3)],
+            brackets: [BracketRule::Uax9, BracketRule::AfterClose, BracketRule::AfterCloseElseBefore, BracketRule::None][b.below(4)],
             neutrals: if b.flag() { NeutralRule::PrecedingStrong } else { NeutralRule::Uax9 },
             isolates: [IsolateRule::Uax9, IsolateRule::AsBn, IsolateRule::AsOn][b.below(3)],
             overrides: b.flag(),
