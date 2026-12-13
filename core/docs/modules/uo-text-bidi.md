@@ -481,3 +481,46 @@ brackets where UAX #9 gives R. Pinned by `crate_bug_n0_context_across_isolates`;
   nested controls run in well under a second per line set). L2 is at most 126 passes over a line.
 - Not done here (other modules): `uo_text::script`, the notices of the data files when a shipped artifact enables `bidi`
   (`core/tools/licenses/gen-notices.mjs`), the callers in uo-docx-layout, uo-dml-render and uo-xlsx.
+
+## Oracle round 2 — PowerPoint run languages, Excel brackets (front D, 2026-12-13)
+
+Lab `write/tools/bidi-lab/layout-*.mjs` (front D: generated `.pptx`/`.xlsx`, so every run's `lang` and `a:rtl` is chosen,
+not split by PowerPoint's typing), PowerPoint and Excel 365 pt-BR through `word-lock.mjs`; fixtures
+`core/tests/fixtures/rtl-layout-oracle/{ppt,xl}.json`. The comparison is round 1's (`compare.mjs` observable: per line the
+visual order of the drawn units and their parity), run by a throwaway harness over the round-1 replay code.
+
+**PowerPoint.**
+
+- `a:rPr <a:rtl val="1"/>` is ignored (4 cases: the same drawing as without it).
+- The round-1 PowerPoint fixtures were typed through COM, and PowerPoint SPLITS such text into runs by language: "שלום (abc)
+  עולם" was written as `he-IL "שלום ("` + `pt-BR "abc) "` + `he-IL "עולם"` (read back from round 1's `ppt.pptx`). The
+  preceding-strong neutral rule of the POWERPOINT preset fits that split. With the runs as written:
+
+  | Rules (run direction = the run's language is RTL) | Round 1 (29, PowerPoint's runs) | Round 2 (23 hand-made runs) |
+  |---|---|---|
+  | POWERPOINT (as committed) | 29 | 8 |
+  | UAX #9 | 11 | 11 |
+  | UAX #9 + runs as isolates (Word's model) | 26 | 16 |
+  | UAX #9 + runs as isolates + isolates→BN, RLO ignored, NSM→R | 27 | 16 |
+  | the same + preceding-strong neutrals | 28 | (not better) |
+
+  What round 2 shows beyond the preset: a run's LANGUAGE gives its neutrals their direction (an `he-IL` run of Latin text
+  "def !" in an LTR paragraph draws "!" right to left; the same text in `en-US` left to right); inside an RTL-language run
+  European digits after Latin letters stay EN (W7 not applied: "שלום abc 123 def עולם" in one `he-IL` run draws abc, 123
+  and def as three islands in right-to-left order; in an `en-US` run "abc 123 def" is one LTR run); and a one-letter Latin
+  word in an `he-IL` run is drawn right to left ("א (b) c ד": `(b) c` at odd parity) — unexplained.
+- **Not changed here** (the preset is round 1's, gated, and other sessions own `uo-text`): the Slides layout keeps
+  `BidiRules::POWERPOINT`, which matches what PowerPoint writes when one types; decks with hand-made run languages can
+  differ. Open for the preset's owner: a round 3 with typed and hand-made runs, and a run-language input (`RunSpan::rtl` from
+  `lang`) with a "W7 off in RTL-language runs" field.
+
+**Excel: `BracketRule::AfterCloseElseBefore`** (changed here, minimal, own commit). "שלום abc 123 (x)." in an RTL cell
+(readingOrder 2) draws the pair left to right after "123": nothing strong follows the closing bracket (only "." and the
+end), and Excel takes the context BEFORE the opening bracket (L: "123" is L after "abc" by W7) where `AfterClose` fell back to
+eos (R). The EXCEL preset now uses the new variant (after the closing bracket, else before the opening one as UAX #9, else
+sos); WORD keeps `AfterClose` (not measured for this case). Round 1 unchanged: Word 121/121, PowerPoint 29/29, Excel 29/29,
+Excel context 4/4; the front D Excel rows 29/29 (`uo-xlsx` `tests/rtl_text.rs`). The fuzz target draws the new variant too.
+
+**Excel context reading order** (readingOrder 0): the base is the direction of the FIRST character, not the first strong one
+("(שלום)" and "123 שלום" are drawn left to right, "שלום abc" right to left) — the caller passes an explicit base
+(`uo_xlsx::view::base_is_rtl`); round 1's four context cases all start with a letter, so P2/P3 also fit them.

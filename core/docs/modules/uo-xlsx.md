@@ -4014,3 +4014,50 @@ the text trap: same content-stream length, `<0000>` → `<0ade>`…) asks for th
 `PdfOptions::frozen_notdef` (default false; `export::EmbeddedProgram` hides the glyph count), as Write's server replays do
 (`uo-ffi` `PdfJob::frozen_notdef`). Test: `tests/pdf_script_fallback.rs`
 `a_missing_character_keeps_its_own_text_unless_frozen`.
+
+## Right-to-left text (front D, 2026-12-13)
+
+Measured in Excel 365 pt-BR (16.0) through the front D lab (`write/tools/bidi-lab/layout-run.mjs`: a generated workbook,
+`core/tests/fixtures/rtl-layout-oracle/xl.xlsx` — font names only — with Liberation Serif 14 pt cells, a left-to-right and a
+right-to-left sheet with the same 40 rows, exported to XPS by COM through `word-lock.mjs`; `xl.json`, numbers and text only).
+
+**Rules:**
+
+- General alignment of TEXT follows its first strong character, whatever the reading order: right for Hebrew/Arabic first,
+  left for Latin first; leading digits and spaces are skipped ("123 שלום" right), a leading bracket is not ("(שלום)" left);
+  "Hello world" with readingOrder RTL is left-aligned, "שלום abc" with readingOrder LTR right-aligned. Numbers stay right.
+- `readingOrder` gives the base direction: 1 LTR, 2 RTL, 0 (context) = the direction of the FIRST character (not the first
+  strong one: "(שלום)" and "123 שלום" are LTR). The line is ordered by the EXCEL preset (`uo-text-bidi.md`, with the new
+  `AfterCloseElseBefore` bracket context); "-5,5" with readingOrder RTL is drawn "5,5-".
+- Explicit `left`/`right` are absolute; the indent follows the alignment side (as LTR). Overflow follows the alignment: a
+  right-aligned (Hebrew) text overflows to the LEFT, whatever the reading order.
+- A right-to-left sheet (`sheetView rightToLeft`) mirrors the COLUMNS (A at the right; in the printed page too), not the cells'
+  content: every text keeps its offset inside its cell (a left-aligned "X" at the cell's left + padding), a centred one is
+  mirrored whole (Excel's +DEV centring offset turns with it); a left-aligned Latin text overflows to the right — into the
+  columns before it.
+
+**Implemented (viewer, `!SlidesRules::ts_no_bidi`; the TS replays set `ts_strict`):** `view/text.rs` `general_is_right` and
+`base_is_rtl` (public as `uo_xlsx::view::{general_is_right, base_is_rtl}`; `ResolvedXf::reading_order`); a right-to-left base
+draws the line as ONE `GlyphRun` with `rtl` (`schema/slides.uos`; never compacted into a `CellText`), which the painter fills
+with `ctx.direction = 'rtl'` (the browser orders and shapes it, as for the complex scripts before); justified RTL lines place
+their words from the right. The cell editor's `<input>` is `dir="auto"` (the cell's own reading order is not exposed to the
+shell yet).
+
+**Implemented (PDF, Excel pagination, feature `shape` — uo-sheet-export, uo-ffi):** `export/print.rs` aligns general text by
+the same rule and keeps each line's base direction (`TextItem::rtl`); `export/print_shape.rs` orders a line that needs it (an
+RTL base, an RTL or complex-script character) by the EXCEL preset, cuts it by the caller font that draws each character
+(`Fonts::glyph_var`; marks and joiners stay with the font before them), shapes each run with `uo_fonts::shape` in its level's
+direction and rounds each advance to printer dots (Excel's GDI widths), and the page writes the glyphs with
+`uo_pdf::PageWriter::shaped_glyphs` (one CID per glyph and cluster text, the marks' offsets as baseline shifts). A right-to-left
+sheet's page is mirrored about the print area (`mirror_cells`: fills, gridlines, borders; each text with its cell or heading).
+The converter pagination (`export/pdf.rs`, the TS replays) is unchanged.
+
+**Tests:** `tests/rtl_text.rs` — the general alignment on 25 rows and the visual order on 29 rows against Excel; the printed
+lines' left edges on both sheets, 76/76 within 1 pt (the long Hebrew rows overflowing the page and the indented rows left out:
+the Excel print does not apply the indent yet, in either direction — outside front D).
+
+**Not done (follow-up):** the viewer does not mirror the grid of a right-to-left sheet (column A at the right: headers,
+hit testing, scrolling, frozen panes, selection — a shell and viewport change of its own; the camera render already mirrors);
+the drawings of a printed right-to-left sheet are not mirrored; rich-text cells with an RTL base keep their pieces' logical
+order; the overflow of a mirrored sheet keeps the extent its left-to-right neighbours give; asymmetric print margins of an RTL
+sheet are mirrored about the print area (not measured).

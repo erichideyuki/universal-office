@@ -6,6 +6,21 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Right-to-left text in Slides and Sheet (Hebrew, Arabic), measured in PowerPoint and Excel
+
+- Slides: a paragraph with `rtl="1"` is laid out as PowerPoint draws it (measured on 60 text boxes): margins, indents, tab
+  stops and the bullet from the right edge, numbered bullets as ".1" / "(1", the last justified line at the right, columns
+  right to left (`rtlCol`, or a right-to-left first paragraph), and every line in its visual order (the bidi preset measured
+  in PowerPoint). The alignment values stay absolute, as in PowerPoint (`algn="l"` is the left). On screen each right-to-left
+  piece is drawn with an RTL base direction and Arabic is never stretched by the fit's letter spacing; the Slides PDF shapes
+  Arabic, Hebrew and the other complex scripts with harfrust (the glyphs PowerPoint draws, checked on Times New Roman) and
+  keeps their text copyable (one ToUnicode entry per cluster). The text box in place edits right to left.
+- Sheet: general text aligns by its first strong character (Hebrew right, Latin left) and overflows on that side; the cell's
+  reading order (context = its first character) gives the line's direction, drawn by the browser on screen and ordered and
+  shaped in the Excel-paginated PDF, where a right-to-left sheet now prints mirrored (column A at the right). The cell editor
+  takes the direction of what is typed. Mirroring the grid of a right-to-left sheet on screen is a follow-up.
+- The frozen 0.9.2 behaviour stays behind `SlidesRules::ts_no_bidi` (on in `ts_strict`); Latin text does not move.
+
 ### Fonts: Office's fallback font per script, measured (Write, Slides)
 
 - Which font Word, PowerPoint and Excel draw a character with when the run's font lacks it was measured per script and
