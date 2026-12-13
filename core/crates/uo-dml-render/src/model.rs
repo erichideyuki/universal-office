@@ -345,11 +345,14 @@ pub struct ParaExtras {
     pub ea_ln_brk: Option<bool>,
     pub hanging_punct: Option<bool>,
     pub font_algn: Option<Box<str>>,
+    /// `rtl` of the `pPr` (inherited through the level cascade): a right-to-left paragraph (front D, measured in PowerPoint:
+    /// `uo-dml-render.md` "Right-to-left paragraphs").
+    pub rtl: Option<bool>,
 }
 
 impl ParaExtras {
     /// Every field absent.
-    pub const EMPTY: ParaExtras = ParaExtras { tabs: None, ea_ln_brk: None, hanging_punct: None, font_algn: None };
+    pub const EMPTY: ParaExtras = ParaExtras { tabs: None, ea_ln_brk: None, hanging_punct: None, font_algn: None, rtl: None };
 }
 
 static EMPTY_PARA_EXTRAS: ParaExtras = ParaExtras::EMPTY;
@@ -427,6 +430,8 @@ pub struct BodyExtras {
     pub spc_col: Option<f64>,
     pub vert_overflow: Option<Box<str>>,
     pub horz_overflow: Option<Box<str>>,
+    /// `rtlCol`: the columns run right to left.
+    pub rtl_col: Option<bool>,
 }
 
 impl BodyExtras {
@@ -442,6 +447,7 @@ impl BodyExtras {
         spc_col: None,
         vert_overflow: None,
         horz_overflow: None,
+        rtl_col: None,
     };
 }
 

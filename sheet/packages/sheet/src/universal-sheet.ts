@@ -2161,6 +2161,9 @@ export class UniversalSheetElement extends HTMLElement {
 
     const input = document.createElement('input');
     input.type = 'text';
+    // front D: Hebrew or Arabic typed in the cell runs right to left (the direction of its first strong character, as
+    // Excel's context reading order; the cell's own reading order is not exposed to the shell yet)
+    input.dir = 'auto';
     input.value = text;
     input.style.cssText =
       `position:absolute;left:${left}px;top:${top}px;` +

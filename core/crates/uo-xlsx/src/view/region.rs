@@ -795,6 +795,8 @@ fn paint_cell_content(g: &mut Rg<'_>, dc: &Dc, st: CellPaint, cell: RawCell) {
                 base_shift,
                 row_desc,
                 mirrored: g.mirrored,
+                bidi: !g.dr.rules.ts_no_bidi,
+                reading_order: xf.reading_order,
             };
             let (c, r) = (dc.dcol, dc.drow);
             let (book, ws, grid, xs, styles, ix) = (g.book, g.ws, g.grid, g.xs, g.styles, g.ix);

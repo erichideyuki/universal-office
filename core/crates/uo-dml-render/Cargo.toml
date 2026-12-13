@@ -16,7 +16,7 @@ canon = ["dep:uo-testkit"]
 # JS numerics (parseInt, Math.*, String(n), sort): every result the TS computed with JS semantics
 uo-jsnum = { path = "../uo-jsnum" }
 # JS text semantics: \p{Ll}, toUpperCase, grapheme clusters (Intl.Segmenter) of the text layout
-uo-text = { path = "../uo-text" }
+uo-text = { path = "../uo-text", features = ["bidi"] }
 # the parsed XML the reader walks and the theme keeps (fill/line/effect style lists are element ids into it)
 uo-opc = { path = "../uo-opc" }
 # the Slides display list the emitter fills (`uo_render::slides`: items, resources, the codec)

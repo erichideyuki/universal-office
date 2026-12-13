@@ -74,6 +74,11 @@ pub struct TextArgs<'a, 'b> {
     pub base_shift: f64,
     pub row_desc: f64,
     pub mirrored: bool,
+    /// Excel's text direction (front D, `!SlidesRules::ts_no_bidi`): the general alignment of text by its first strong
+    /// character and the base direction by the reading order.
+    pub bidi: bool,
+    /// `readingOrder` (0 context, 1 LTR, 2 RTL).
+    pub reading_order: u8,
 }
 
 /// Reused buffers of the text pass.
@@ -83,7 +88,8 @@ pub struct TextScratch {
     lines: Vec<(u32, u32)>,
 }
 
-/// `drawCellText`: the font item and the glyph run of `units` at `x` on the baseline `y`.
+/// `drawCellText`: the font item and the glyph run of `units` at `x` on the baseline `y`. `rtl`: the text's base direction
+/// is right to left (front D): the run is drawn whole, the browser ordering it with an RTL base.
 #[allow(clippy::too_many_arguments)]
 pub fn draw_text(
     o: &mut Out<'_>,
@@ -95,9 +101,10 @@ pub fn draw_text(
     min_x: f64,
     max_x: f64,
     mirrored: bool,
+    rtl: bool,
 ) {
     o.font_cell(f.face, f.ppem, f.italic);
-    let complex = is_complex(units);
+    let complex = rtl || is_complex(units);
     sc.adv.clear();
     let width = if complex {
         f.m.width(units, f64::INFINITY)
@@ -114,7 +121,39 @@ pub fn draw_text(
         }
         w
     };
-    o.glyph_run(units, &sc.adv, x, y, min_x, max_x, width, complex, mirrored);
+    o.glyph_run(units, &sc.adv, x, y, min_x, max_x, width, complex, mirrored, rtl);
+}
+
+/// Excel's general alignment of a text (front D, measured: `uo-xlsx.md` "Right-to-left text"): right when, past leading
+/// digits and spaces, the first character is a strong right-to-left one ("שלום", "123 שלום"), left otherwise ("abc שלום",
+/// "(שלום)"), whatever the reading order.
+#[must_use]
+pub fn general_is_right(text: &[u16]) -> bool {
+    use uo_text::bidi::{BidiClass, bidi_class};
+    for c in char::decode_utf16(text.iter().copied()) {
+        let cp = c.map_or(0xFFFD, u32::from);
+        match bidi_class(cp) {
+            BidiClass::EN | BidiClass::WS => {}
+            BidiClass::R | BidiClass::AL => return true,
+            _ => return false,
+        }
+    }
+    false
+}
+
+/// The base direction of a cell's text (front D): `readingOrder` 1 left to right, 2 right to left; context (0) the
+/// direction of the FIRST character (measured: "(שלום)" and "123 שלום" are left to right, "שלום abc" right to left).
+#[must_use]
+pub fn base_is_rtl(reading_order: u8, text: &[u16]) -> bool {
+    use uo_text::bidi::{BidiClass, bidi_class};
+    match reading_order {
+        1 => false,
+        2 => true,
+        _ => char::decode_utf16(text.iter().copied())
+            .next()
+            .and_then(Result::ok)
+            .is_some_and(|c| matches!(bidi_class(u32::from(c)), BidiClass::R | BidiClass::AL)),
+    }
 }
 
 /// `paintErrorMark`: the green triangle of "number stored as text".
@@ -214,20 +253,25 @@ pub fn paint_cell_text(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '
     let box_l = a.left + 1.0 + margin;
     let box_r = a.left + a.w - margin;
     let box_w = max(0.0, box_r - box_l);
-    let halign = effective_halign(a.halign, a.kind);
+    let halign = if a.bidi && a.kind == CellKind::Text && matches!(a.halign, HAlign::None | HAlign::General) && general_is_right(&ct.text) {
+        HA::Right
+    } else {
+        effective_halign(a.halign, a.kind)
+    };
+    let rtl = a.bidi && base_is_rtl(a.reading_order, &ct.text);
     let indent = if a.indent > 0.0 && matches!(halign, HA::Left | HA::Right | HA::Distributed) { a.indent * a.indent_px } else { 0.0 };
     o.fill_style_sym(a.color);
     o.text_baseline(Baseline::Alphabetic);
 
     if a.rotation != 0.0 && a.kind == CellKind::Text {
-        paint_rotated(o, sc, a, box_l, box_r, a.rotation);
+        paint_rotated(o, sc, a, box_l, box_r, a.rotation, rtl);
         return;
     }
     let wrap_mode = a.kind == CellKind::Text
         && !ct.hashes
         && (a.wrap || matches!(halign, HA::Justify | HA::Distributed) || matches!(a.valign, VAlign::Justify | VAlign::Distributed));
     if wrap_mode {
-        paint_wrapped(o, sc, a, box_l, box_w, halign, indent);
+        paint_wrapped(o, sc, a, box_l, box_w, halign, indent, rtl);
         return;
     }
     let big_w = if ct.width >= 0.0 { ct.width } else { text_width(&f.m, &ct.text, box_w + 4096.0) };
@@ -264,14 +308,14 @@ pub fn paint_cell_text(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '
         while i < n {
             for k in 0..ct.pieces.len() {
                 let px = ct.pieces.get(k).map_or(0.0, |p| p.x);
-                draw_text(o, sc, f, piece(ct, k), x0 + i * big_w + px, y, clip_l, clip_r, a.mirrored);
+                draw_text(o, sc, f, piece(ct, k), x0 + i * big_w + px, y, clip_l, clip_r, a.mirrored, rtl);
             }
             i += 1.0;
         }
     } else {
         for k in 0..ct.pieces.len() {
             let px = ct.pieces.get(k).map_or(0.0, |p| p.x);
-            draw_text(o, sc, f, piece(ct, k), x0 + px, y, clip_l, clip_r, a.mirrored);
+            draw_text(o, sc, f, piece(ct, k), x0 + px, y, clip_l, clip_r, a.mirrored, rtl);
         }
     }
     if !ct.hashes {
@@ -280,7 +324,8 @@ pub fn paint_cell_text(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '
     o.restore();
 }
 
-fn paint_wrapped(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, box_l: f64, box_w: f64, halign: HA, indent: f64) {
+#[allow(clippy::too_many_arguments)]
+fn paint_wrapped(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, box_l: f64, box_w: f64, halign: HA, indent: f64, rtl: bool) {
     let f = &a.f;
     let ct = a.ct;
     let max_lines = max(1.0, ceil(a.h / max(1.0, a.line_h)) + 1.0);
@@ -328,8 +373,12 @@ fn paint_wrapped(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, bo
                 let ww: f64 = words.iter().fold(0.0, |s, w| s + f.m.width(w, f64::INFINITY));
                 let gap = (box_w - indent - ww) / (words.len() as f64 - 1.0);
                 let mut cx = box_l + indent;
+                // a right-to-left line's words run from the right (front D)
+                if rtl {
+                    words.reverse();
+                }
                 for w in &words {
-                    draw_text(o, sc, f, w, round(cx), y, f64::NEG_INFINITY, f64::INFINITY, a.mirrored);
+                    draw_text(o, sc, f, w, round(cx), y, f64::NEG_INFINITY, f64::INFINITY, a.mirrored, rtl);
                     cx += f.m.width(w, f64::INFINITY) + gap;
                 }
                 continue;
@@ -342,14 +391,15 @@ fn paint_wrapped(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, bo
         } else {
             box_l + indent
         };
-        draw_text(o, sc, f, line, x, y, f64::NEG_INFINITY, f64::INFINITY, a.mirrored);
+        draw_text(o, sc, f, line, x, y, f64::NEG_INFINITY, f64::INFINITY, a.mirrored, rtl);
         decorate(o, a, x, big_w, y, box_l, box_l + box_w);
     }
     o.restore();
     sc.lines = lines;
 }
 
-fn paint_rotated(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, box_l: f64, box_r: f64, rot: f64) {
+#[allow(clippy::too_many_arguments)]
+fn paint_rotated(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, box_l: f64, box_r: f64, rot: f64, rtl: bool) {
     let f = &a.f;
     let ct = a.ct;
     o.save();
@@ -378,7 +428,7 @@ fn paint_rotated(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, bo
             let cp =
                 if e - s == 2 { 0x10000 + ((u32::from(ch[0]) - 0xD800) << 10) + (u32::from(ch[1]) - 0xDC00) } else { u32::from(ch[0]) };
             let cw = f64::from(f.m.adv(cp));
-            draw_text(o, sc, f, ch, a.left + floor((a.w - cw) / 2.0), y, f64::NEG_INFINITY, f64::INFINITY, a.mirrored);
+            draw_text(o, sc, f, ch, a.left + floor((a.w - cw) / 2.0), y, f64::NEG_INFINITY, f64::INFINITY, a.mirrored, false);
             y += line_h;
         }
         o.restore();
@@ -410,7 +460,7 @@ fn paint_rotated(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, bo
     };
     o.translate(cx, cy);
     o.rotate(rad);
-    draw_text(o, sc, f, &ct.text, -big_w / 2.0, big_h / 2.0 - f64::from(f.descent), f64::NEG_INFINITY, f64::INFINITY, a.mirrored);
+    draw_text(o, sc, f, &ct.text, -big_w / 2.0, big_h / 2.0 - f64::from(f.descent), f64::NEG_INFINITY, f64::INFINITY, a.mirrored, rtl);
     o.restore();
     let _ = min(0.0, 0.0);
 }

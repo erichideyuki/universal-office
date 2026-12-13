@@ -868,3 +868,55 @@ aspect-scaling hypothesis fits (each predicts a monotonic or symmetric change).
 shift and the compression; `ts_warp` stays unread). When it is found, the geometry moves to one Rust module read by the
 PDF and fed to the viewer (decided with the orchestrator: a new `uo-dml-render/src/warp.rs`, `pdf/warp.rs` and
 `slides-warp.ts` handed to this frontier).
+
+## Right-to-left paragraphs (front D, 2026-12-13)
+
+Measured in PowerPoint 365 (pt-BR, 16.0) through the front D lab (`write/tools/bidi-lab/layout-{cases,gen,run}.mjs`,
+`layout-open.ps1`: generated text boxes — Liberation Serif 24 pt, which PowerPoint drew itself, so the advances are the
+engine's — exported to XPS by COM through `tools/parallel/word-lock.mjs`; fixture `core/tests/fixtures/rtl-layout-oracle/
+ppt.json`, numbers and text only; the XPS stays in the lab's git-ignored `.out/`). 60 boxes on 10 slides.
+
+**Rules (each with its cases):**
+
+- `a:pPr rtl="1"` makes the paragraph right to left; it inherits through the level cascade like `algn` (`LvlPara::rtl`,
+  `ParaExtras::rtl`). `algn` stays ABSOLUTE: no `algn` (= `l`) is drawn at the LEFT inset, `l` left, `r` right, `ctr`
+  centred (rtl-algn-none/l/ctr/r against ltr-algn-l/r: the same edges ±0.12 pt); the insets are not swapped.
+- The paragraph's geometry is mirrored in its column: `marL`, `indent` and the bullet are measured from the RIGHT edge
+  (rtl-r-marL: right edge = right inset − 72 pt; rtl-r-hang: first line −36, continuation −72; rtl-r-first: first line −36),
+  with `algn="l"` the text stays at the left inset and the margin only narrows the line (rtl-l-marL, rtl-l-first); `marR` is
+  ignored as in LTR. Tab stops count from the right (rtl-tab: "גד" ends at right − 72 pt with `defTabSz` 72 pt).
+- The bullet stands at the start (right) side: "•" ends at the right inset with the text at right − `marL` (rtl-bu-char);
+  with `algn="l"` it keeps its distance to the TEXT (rtl-bu-char-l: right of the left-aligned text, not at the box edge —
+  unlike LTR, where the bullet stays at `marL+indent`). Numbered bullets are ordered with an RTL base: "1." is drawn ".1",
+  "1)" as "(1" (the parenthesis mirrored), "a." as ".a" (UAX #9 at an RTL paragraph level; the browser does this with
+  `ctx.direction = 'rtl'`).
+- `just`: every line but the last justified, the last at the RIGHT (rtl-wrap-just); `dist` with one word centres it
+  (rtl-dist: "שלום" centred, letters not spread — one Hebrew case).
+- Line breaking is the LTR one (the same lines: rtl-wrap-r, 3 lines); each line is ordered visually.
+- `a:rPr` `<a:rtl val="1"/>` is IGNORED (ltr-run-rtl-brackets, ltr-run-rtl-all, ltr-run-rtl-heb, rtl-run-ltr-*: the same
+  drawing as without it).
+- Columns run right to left when `bodyPr rtlCol="1"` OR the FIRST paragraph is right to left, even with `rtlCol="0"`
+  (rtlcol-1-ltr, rtlcol-0-rtl, rtlcol-none-rtl, rtlcol-0-rtl-second; an LTR first paragraph keeps them left to right:
+  rtlcol-0-ltr-first, rtlcol-none-ltr).
+- Not front D, recorded for the layout owner: PowerPoint fills a column while a line's TOP is inside the box (3 lines of
+  28.8 pt in 58 pt), the layout moves a line on when its BOTTOM passes — for every direction, so not switched here.
+- A run boundary breaks Arabic joining (ara-tnr-bold-mid: "مرح" + bold "با" draws ح final and ب initial), which separate
+  canvas runs and separate PDF shaping calls give.
+
+**Implemented** (`text/layout.rs`, `!SlidesRules::ts_no_bidi`; `ts_strict` keeps the TS layout): `ParaBidi` resolves the
+paragraph's display-run text (a line break as a space) with `uo_text::bidi` `BidiRules::POWERPOINT` (oracle round 1) when the
+paragraph is RTL or holds an RTL character — a Latin paragraph costs one scan; `split_line` cuts the line's pieces where the
+level changes (each piece knows its byte offset in its run, `Piece::at`); an RTL paragraph is laid out in the mirrored box
+(`l`↔`r` swapped, then every tab segment turned around the column); `bidi_reposition` places each tab segment's pieces in L2
+order with their advances (the justification's gaps travel with the spaces, which are dropped after the order). `PlacedRun::rtl`
+(an odd level) and `PlacedBullet::rtl` reach the display list as `TextRun::rtl` (`schema/slides.uos`): the painter draws it
+with `ctx.direction = 'rtl'` and `textAlign = 'left'` (`paint-slides.ts` `withDirection`), and the fit's letter spacing is off
+for a cursive joining script (`emit/text.rs` `has_joining_script`: Arabic, Syriac, N'Ko, Mandaic, Mongolian, Adlam, Hanifi
+Rohingya; PowerPoint's own `spc` stays — measured, ara-tnr-spc spaces the Arabic glyphs by 5 pt). The columns' order is
+`rtl_cols`. The editor's text box in place gets `dir="rtl"` from the first paragraph (`EdPara::rtl`, `schema/slides_edit.uos`).
+
+**Tests:** `tests/rtl_layout.rs` — the oracle replayed through the reader and the layout with Liberation Serif's advances:
+every word's text, edges (within 0.75 pt) and order on 25 boxes (alignment 7, indents 7, bullets 7, mixed/wrap/justify/dist/tab
+4), 25/25; the column order on 6 boxes; the TS rules keep the old layout. Not replayed (`SKIP`, with the reason): the Arabic
+boxes (Times New Roman, not in the repository: their glyph ids are checked in uo-pptx), the column-break rule above, and the
+bidi order of hand-made run languages (round 2, `uo-text-bidi.md`).

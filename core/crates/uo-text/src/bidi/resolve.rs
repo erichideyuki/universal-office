@@ -466,6 +466,10 @@ fn isolating_run_sequence(
             } else if found_opposite {
                 let context = match rules.brackets {
                     BracketRule::AfterClose => (c + 1..m).find_map(|k| strong_dir(t(types, k))).unwrap_or(eos),
+                    BracketRule::AfterCloseElseBefore => (c + 1..m)
+                        .find_map(|k| strong_dir(t(types, k)))
+                        .or_else(|| (0..o).rev().find_map(|k| strong_dir(t(types, k))))
+                        .unwrap_or(sos),
                     _ => (0..o).rev().find_map(|k| strong_dir(t(types, k))).unwrap_or(sos),
                 };
                 if context == e { e } else { context }

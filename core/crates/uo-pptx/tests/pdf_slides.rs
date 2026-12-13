@@ -130,8 +130,13 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
         }
         assert_eq!(out.report.pages as usize, count, "{name}: report pages");
         let (text, unknown) = v.text();
-        assert_eq!(unknown, 0, "{name}: glyphs the ToUnicode maps do not know");
-        assert_eq!(text.chars().count() as u64, out.report.glyphs, "{name}: extracted characters vs glyphs drawn");
+        // a shaped glyph past the first of its cluster has no text; a multi-character cluster gives its whole text (front D)
+        assert_eq!(unknown as u64, out.report.glyphs_without_text, "{name}: glyphs the ToUnicode maps do not know");
+        assert_eq!(
+            text.chars().count() as u64,
+            out.report.glyphs - out.report.glyphs_without_text + out.report.cluster_extra_chars,
+            "{name}: extracted characters vs glyphs drawn"
+        );
         n_pdf += 1;
         pages += count;
         bytes_total += out.bytes.len();
@@ -195,8 +200,10 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
 
 /// `(links, off the page, not written, hidden slides)` of the 538 decks under PowerPoint's rules. Was (11713, 9102, 1494, 14)
 /// before 0.9.4's hidden shapes (not drawn under PowerPoint's rules: 11674, 9087, 1477) and P10 (2026-12-01: an unknown
-/// latin family drawn in Calibri/Carlito, not Liberation Sans, wraps some linked lines differently).
-const PP_LINKS: (u64, u64, u64, usize) = (11629, 9059, 1474, 14);
+/// latin family drawn in Calibri/Carlito, not Liberation Sans, wraps some linked lines differently), and (11629, 9059, 1474,
+/// 14) before front D (2026-12-13: right-to-left paragraphs laid out mirrored and cut at their bidi levels, so a linked run of
+/// mixed direction is several pieces and a mirrored line can come back onto the page).
+const PP_LINKS: (u64, u64, u64, usize) = (11634, 9054, 1478, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.
@@ -510,6 +517,7 @@ fn text_runs_are_glyphs_with_fonts_embedded_once() {
         outline: Some(uo_render::slides::TextOutline { color: black, width: 0.5 }),
         underline: Some(uo_render::slides::Decoration { color: black, width: 1.0, y: 22.0 }),
         strike: None,
+        rtl: false,
     };
     list.runs = vec![run(10.0, 30.0), run(10.0, 80.0)];
     list.items = vec![SItem::Text(0), SItem::Text(1)];
@@ -558,6 +566,7 @@ fn gradient_text_keeps_the_clip_mode_until_et() {
         outline: None,
         underline: None,
         strike: None,
+        rtl: false,
     }];
     list.items = vec![SItem::Text(0)];
     let (bytes, report) = render(&list, &res);
@@ -807,6 +816,7 @@ fn hostile(seed: u64, res: &mut SlidesResources, faces: u32, bmps: u32) -> Slide
             outline: Some(uo_render::slides::TextOutline { color: syms[g.below(syms.len())], width: g.num() }),
             underline: Some(uo_render::slides::Decoration { color: syms[g.below(syms.len())], width: g.num(), y: g.num() }),
             strike: None,
+            rtl: false,
         });
     }
     let n = 40 + g.below(120);

@@ -23,6 +23,8 @@ pub mod measure;
 mod paint;
 mod raster;
 mod recipe;
+#[cfg(feature = "shape")]
+mod shape;
 mod svg;
 mod text;
 mod warp;
@@ -214,6 +216,10 @@ pub struct PdfReport {
     pub warps: u64,
     /// glyphs drawn with a fallback face (a character the run's face lacks)
     pub fallback_glyphs: u64,
+    /// of `glyphs`, shaped glyphs after the first of their cluster (front D): no ToUnicode text of their own
+    pub glyphs_without_text: u64,
+    /// the code points of the multi-character clusters' texts past the first (a ligature's or a conjunct's ToUnicode)
+    pub cluster_extra_chars: u64,
 }
 
 impl PdfReport {
@@ -538,7 +544,8 @@ pub fn pdf(deck: &mut Deck, options: &PdfOptions<'_>) -> Result<PdfOutput, PdfFa
     }
     // the host's fonts under the deck's fallback rule (`SlidesRules::ts_fallback_fonts`)
     let rules = deck.rules();
-    let policy = PdfFonts { inner: options.fonts, ts: rules.ts_fallback_fonts, unknown_latin: !rules.ts_unknown_latin };
+    let policy =
+        PdfFonts { inner: options.fonts, ts: rules.ts_fallback_fonts, unknown_latin: !rules.ts_unknown_latin, shape: !rules.ts_no_bidi };
     let opts = options.clone_settings(&policy);
     let mut w = Writer::new(&opts);
     let mut table = MeasureTable::default();
@@ -635,7 +642,7 @@ pub fn pdf_from_lists(
     src: &dyn PartSource,
     options: &PdfOptions<'_>,
 ) -> Result<PdfOutput, PdfFail> {
-    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false };
+    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false, shape: true };
     let opts = options.clone_settings(&policy);
     let mut w = Writer::new(&opts);
     for (list, res) in slides {
@@ -656,7 +663,7 @@ pub struct Overlay<'a> {
 
 /// Runs `f` with an [`Overlay`] over a new document (`options`' compression and limits, PowerPoint's fallback faces).
 pub fn with_overlay<R>(options: &PdfOptions<'_>, f: impl FnOnce(&mut Overlay<'_>) -> R) -> R {
-    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false };
+    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false, shape: true };
     let opts = options.clone_settings(&policy);
     let mut o = Overlay { w: Writer::new(&opts) };
     f(&mut o)
@@ -722,7 +729,7 @@ pub fn pdf_from_lists_with_links(
     src: &dyn PartSource,
     options: &PdfOptions<'_>,
 ) -> Result<PdfOutput, PdfFail> {
-    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false };
+    let policy = PdfFonts { inner: options.fonts, ts: false, unknown_latin: false, shape: true };
     let opts = options.clone_settings(&policy);
     let mut w = Writer::new(&opts);
     let page_count = u32::try_from(slides.len()).unwrap_or(u32::MAX);

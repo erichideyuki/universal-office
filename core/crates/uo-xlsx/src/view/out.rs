@@ -101,6 +101,10 @@ impl Out<'_> {
         let l = &mut *self.list;
         let n = l.items.len();
         let Some(SItem::GlyphRun(g)) = l.items.last() else { return false };
+        // a right-to-left run keeps its item (the compact one has no direction; front D)
+        if g.rtl {
+            return false;
+        }
         let g = g.clone();
         let (font, base) = match n.checked_sub(2).and_then(|i| l.items.get(i)) {
             Some(SItem::SheetFont(f)) if f.css.is_none() && f.font.is_some() => (f.font.clone().map(|ff| (ff, f.italic)), n - 2),
@@ -355,6 +359,7 @@ impl Out<'_> {
         width: f64,
         complex: bool,
         mirrored: bool,
+        rtl: bool,
     ) {
         let ts = u32::try_from(self.list.texts.len()).unwrap_or(u32::MAX);
         self.list.texts.extend_from_slice(units);
@@ -370,6 +375,7 @@ impl Out<'_> {
             width,
             complex,
             mirrored,
+            rtl,
         }));
     }
 }

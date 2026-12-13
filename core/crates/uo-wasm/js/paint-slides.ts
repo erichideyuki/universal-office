@@ -180,10 +180,26 @@ function fontStrStack(stack: (family: string, bold: boolean, italic: boolean) =>
  * `fillText(ch, cx, y)` per non-space code point at the integer advances (stop when `cx > maxX`, skip `cx + w < minX`); a
  * mirrored (RTL) sheet draws the piece unmirrored in the mirrored box: `save`, `translate(x + W, 0)`, `scale(-1, 1)`, `restore`.
  */
-function paintGlyphRun(c: CanvasRenderingContext2D, list: SlidesList, g: { text: Span; x: number; y: number; advances: Span; minX: number; maxX: number; width: number; complex?: boolean; mirrored?: boolean }): void {
+function paintGlyphRun(c: CanvasRenderingContext2D, list: SlidesList, g: { text: Span; x: number; y: number; advances: Span; minX: number; maxX: number; width: number; complex?: boolean; mirrored?: boolean; rtl?: boolean }): void {
   if (g.text.start + g.text.len > list.texts.length || g.advances.start + g.advances.len > list.advances.length) throw new RangeError('glyph run span out of range');
   const s = list.texts.slice(g.text.start, g.text.start + g.text.len);
-  paintGlyphRunOf(c, s, list.advances, g.advances.start, g.x, g.y, g.minX, g.maxX, g.width, !!g.complex, !!g.mirrored);
+  // front D: a right-to-left cell text is one whole-string `fillText` with an RTL base (the browser orders it)
+  const dir = withDirection(c, !!g.rtl);
+  paintGlyphRunOf(c, s, list.advances, g.advances.start, g.x, g.y, g.minX, g.maxX, g.width, !!g.complex || !!g.rtl, !!g.mirrored);
+  dir();
+}
+
+/**
+ * Front D: draws what follows with an RTL base direction (`ctx.direction = 'rtl'`) and `textAlign = 'left'`, so `x` stays
+ * the left edge; returns the restore. A context without `direction` (old engines) draws with its own.
+ */
+function withDirection(c: CanvasRenderingContext2D, rtl: boolean): () => void {
+  if (!rtl) return () => {};
+  const cc = c as unknown as { direction?: string; textAlign: CanvasTextAlign };
+  const prevDir = cc.direction, prevAlign = cc.textAlign;
+  if (prevDir !== undefined) cc.direction = 'rtl';
+  cc.textAlign = 'left';
+  return () => { if (prevDir !== undefined) cc.direction = prevDir; cc.textAlign = prevAlign; };
 }
 
 /** The body of `drawCellText`: `s` from `x` on the baseline `y` at the advances `adv[k0…]` (`GlyphRun`, `CellText`). */
@@ -426,11 +442,14 @@ export class SlidesPainter {
     if (r.text.start + r.text.len > list.texts.length) throw new RangeError('text span out of range');
     ctx.font = fontStr(this.env, at(tables.faces, r.font.face, 'face'), r.font.sizePx);
     const tx = r.x, by = r.y;
+    // front D: a right-to-left level (one only) drawn with an RTL base, `x` still its left edge
+    const dir = withDirection(ctx, !!r.rtl);
     if (r.bullet) {
       // a bullet: `ctx.font`, `fillStyle` and `fillText`, nothing else (render.ts 1785-1787)
       const bfs = this.paintValue(ctx, list, tables, r.fill);
       if (bfs !== undefined) ctx.fillStyle = bfs;
       ctx.fillText(text, tx, by);
+      dir();
       return;
     }
     const ls = r.letterSpacingPx;
@@ -485,6 +504,7 @@ export class SlidesPainter {
     }
     if ((ls || fit) && prevLs !== undefined) lsCtx.letterSpacing = prevLs;
     if (prevKern !== undefined) lsCtx.fontKerning = prevKern;
+    dir();
   }
 
   // ------------------------------------------------------------------ effects

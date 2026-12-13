@@ -1710,6 +1710,9 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     const div = document.createElement('div');
     div.contentEditable = 'true';
     div.spellcheck = false;
+    // front D: a right-to-left first paragraph edits right to left (PowerPoint's `algn` stays absolute: left is left)
+    if (paragraphs[0]?.rtl) div.dir = 'rtl';
+    else if (paragraphs.some((p) => p.rtl)) div.dir = 'auto';
     div.textContent = initialText;
     div.style.cssText =
       `position:absolute;left:${left}px;top:${top}px;width:${w}px;min-height:${h}px;` +

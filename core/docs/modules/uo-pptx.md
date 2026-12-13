@@ -1248,3 +1248,51 @@ for the trap recovery: `EditJournal.baseLevels` + `{ k: 'levels' }` entries).
 save, `set_limit` bookkeeping); `edit_replay`, `edit_units`, `edit_memory`, `edit_nopanic` unchanged and green (the TS captures run
 under `ts_strict`); `uo-wasm` `slides_edit_native` 6/6; `slides_edit_api.test.mjs` 7/7 (M5 keeps 100 under `tsStrict`, new P1 test:
 20 by default, 3/150 clamps, lowering to 5 leaves 5); `edit-journal.test.ts` 7/7 (levels replayed first, then in order).
+
+## Right-to-left and complex-script text in the PDF (front D, 2026-12-13)
+
+The layout's right-to-left pieces (`TextRun::rtl`, `uo-dml-render.md` "Right-to-left paragraphs") and the complex scripts are
+shaped in the Slides PDF (feature `shape` = `pdf` + `uo-fonts/shape` + `uo-text/bidi`; on in uo-slides-export, uo-sheet-export
+through uo-xlsx and uo-ffi, never in the viewer modules, gate 1 of `uo-fonts-shape.md`). `pdf/shape.rs` `place_shaped`: the
+run's text ordered by UAX #9 with its base (an RTL run is one odd level, so it orders whole; a bullet "1." becomes ".1"), each
+visual run cut where the face changes (`FaceChooser`, PowerPoint's fallback; a mark or joiner stays in the face before it),
+itemized by script, shaped by harfrust in the level's direction with the required features only (+ `kern` when the run kerns),
+the glyphs placed left to right with their offsets; `text.rs` writes each shaped glyph with `EmbeddedFont::encode_gid` (one CID
+per glyph and cluster text, the cluster's text on its first glyph — Office's own PDF model) and a mark's vertical offset as
+`Ts`. The measure filler answers a complex text's width shaped (`text_width_ctx`), so the layout and the PDF agree. Gated by
+`PdfFonts::shape` = `!SlidesRules::ts_no_bidi` (`FontSource::shapes`); the lists painted without a deck (`pdf_from_lists*`, the
+Sheet drawings' overlay) shape as PowerPoint does.
+
+Measured locally against PowerPoint's XPS (front D lab, Times New Roman — not in the repository): the glyph ids of
+"مرحبا بالعالم", "مرح", "با" and "السلام لا" (26 glyphs: joining forms, the lam-alef ligature 1019) are harfrust's with
+the required features only, with `kern`, and with HarfBuzz's defaults alike; a formatting change mid-word breaks the joining
+(PowerPoint draws ح final before a bold "با"), as separate runs give.
+
+**Tests:** `tests/rtl_pdf.rs` (Liberation Serif and Noto Naskh Arabic): the Hebrew line's runs and the mirrored bracket, the
+".1" bullet, the Arabic clusters in harfrust's visual order with their ToUnicode text (the glyphs past the first of a cluster
+without text), and the TS rules' logical one-glyph-per-code-point PDF. `export_replay` `pdf_digests_of_the_export_module_cases`:
+14 rows re-blessed, all under PowerPoint's rules and all decks that hold Hebrew, Arabic, Devanagari or Thai text or `rtl`/`rtlCol`
+(b1a/0000-0007, b5b/0002-0003, b6a/0001-0003, c1d/0001); the `ts-strict` rows and the decks without such text do not move.
+`PdfReport` counts `glyphs_without_text` (a shaped glyph past the first of its cluster) and `cluster_extra_chars` (a
+multi-character cluster's code points past the first), so `pdf_slides` checks the extracted text against the glyphs drawn as
+before (`unknown = glyphs_without_text`, `characters = glyphs − glyphs_without_text + cluster_extra_chars`). `pdf_slides`
+`PP_LINKS` moves from (11629, 9059, 1474, 14) to (11634, 9054, 1478, 14): a linked run of mixed direction is cut at its bidi
+levels (one rectangle per piece) and a mirrored right-to-left line can come back onto the page; the TS-era numbers do not
+move. `uo-ffi` `slides_abi` `slides-native.tsv`: 47 of 93 rows re-blessed — exactly the rows whose digest moves between the
+base commit 77de5b26 and front D in the same environment (the base run in a separate copy of the tree, the same fonts
+folders: the open fonts plus the git-ignored script fonts and CJK slices of the main checkout), all decks with Hebrew,
+Arabic, Indic or Thai text or `rtl`/`rtlCol`; the other 46 rows keep their committed values (base = front D there). In a
+tree without the git-ignored script fonts most rows of that file differ before and after front D alike.
+
+**Module sizes** (front D, `--profile wasm`, before = 77de5b26 built the same way; raw / gzip -9 / brotli -q 11, bytes):
+
+| Module | Before | After | Δ |
+|---|---|---|---|
+| `uo-slides.wasm` (`slides`, the viewer: bidi tables and the RTL layout, no shaper) | 3,007,618 / 1,084,313 / 805,536 | 3,061,569 / 1,106,952 / 821,915 | +53,951 / +22,639 / +16,379 |
+| `uo-slides-export.wasm` (`slides-export`: harfrust now linked) | 3,772,694 / 1,360,920 / 1,006,439 | 4,887,158 / 1,748,579 / 1,294,850 | +1,114,464 / +387,659 / +288,411 |
+| `uo-sheet-editor.wasm` (`sheet,sheet-edit`: Excel's direction rules, the Slides layout of drawings) | 6,910,073 / 2,407,304 / 1,680,976 | 6,964,560 / 2,431,878 / 1,697,042 | +54,487 / +24,574 / +16,066 |
+| `uo-sheet-export.wasm` (`sheet-export`: harfrust now linked) | 4,451,720 / 1,627,558 / 1,182,279 | 5,577,604 / 2,021,689 / 1,467,910 | +1,125,884 / +394,131 / +285,631 |
+
+The export modules grow by what `uo-fonts-shape.md` measured for a module that calls the shaper (+1.05 MB raw, +357 KB gzip
+in uo-write); the viewers do not link harfrust. All four validate against the Safari 15 feature set (`wasm-tools validate
+--features=-all,wasm1,mutable-global,saturating-float-to-int,sign-extension,reference-types,multi-value,bulk-memory`).

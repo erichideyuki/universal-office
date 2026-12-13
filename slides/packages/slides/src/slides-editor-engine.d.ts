@@ -71,7 +71,7 @@ declare module '@universal-office/slides-editor-engine' {
   export interface EdRun {
     text: string; bold?: boolean; italic?: boolean; underline?: boolean; strike?: boolean; sz?: number; font?: string; color?: string; hyperlink?: string;
   }
-  export interface EdPara { align?: string; endSz?: number; bullet?: boolean; bulletAutoNum?: string; runs: EdRun[] }
+  export interface EdPara { align?: string; endSz?: number; bullet?: boolean; bulletAutoNum?: string; runs: EdRun[]; rtl?: boolean }
   export interface EdBody { anchor?: string; fontScale?: number; paragraphs: EdPara[] }
   export interface EdShape {
     id: string; name: string; inherited?: boolean; textBox?: boolean; media?: boolean; image?: boolean; table?: boolean; chart?: boolean;

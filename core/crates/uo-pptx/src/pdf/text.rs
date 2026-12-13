@@ -23,6 +23,23 @@ use uo_dml_render::text::split_face;
 
 use super::measure::{FaceChooser, place_glyphs, text_width_ctx};
 
+/// What a glyph block drew: its glyphs, the shaped ones without text of their own and the extra code points of the
+/// multi-character clusters (front D).
+#[derive(Clone, Copy)]
+struct Drawn {
+    glyphs: u64,
+    no_text: u64,
+    extra_chars: u64,
+}
+
+impl Drawn {
+    fn add_to(self, r: &mut super::PdfReport) {
+        r.glyphs += self.glyphs;
+        r.glyphs_without_text += self.no_text;
+        r.cluster_extra_chars += self.extra_chars;
+    }
+}
+
 /// A font of the list as the PDF uses it: the embedded entry and the variant asked for.
 #[derive(Clone)]
 pub(super) struct RunFont {
@@ -31,6 +48,8 @@ pub(super) struct RunFont {
     pub italic: bool,
     /// the run's fallback context, from the list's family name (`uo_dml_render::text::split_face`)
     pub ctx: Option<FontFallback>,
+    /// the run is drawn right to left (`TextRun::rtl`, front D)
+    pub rtl: bool,
 }
 
 impl Interp<'_, '_> {
@@ -40,7 +59,7 @@ impl Interp<'_, '_> {
         let family = self.sym(fk.family);
         let entry = self.font_named(&family, fk.bold, fk.italic)?;
         let ctx = split_face(&family).1;
-        Some(RunFont { entry, bold: fk.bold, italic: fk.italic, ctx })
+        Some(RunFont { entry, bold: fk.bold, italic: fk.italic, ctx, rtl: false })
     }
 
     /// The embedded font of a family and variant by name (the host's answer, one embedding per file).
@@ -88,7 +107,18 @@ impl Interp<'_, '_> {
 
     /// The width of `text` in the run's font with the fallback faces (the layout's measure).
     fn width_of(&self, f: &RunFont, size: f64, kern: bool, spacing: f64, text: &str) -> f64 {
+        if f.rtl && self.w.opts.fonts.shapes() {
+            // a right-to-left run is placed shaped, even without a complex script (its mirrored brackets)
+            return place_glyphs(&mut self.chooser(f), size, kern, spacing, text).1;
+        }
         text_width_ctx(self.w.opts.fonts, &f.entry.face, f.bold, f.italic, size, kern, spacing, text, f.ctx.as_ref())
+    }
+
+    /// The face chooser of a run (its direction included).
+    fn chooser(&self, f: &RunFont) -> FaceChooser<'_> {
+        let mut ch = FaceChooser::with_ctx(self.w.opts.fonts, Arc::clone(&f.entry.face), f.bold, f.italic, f.ctx.clone());
+        ch.rtl = f.rtl;
+        ch
     }
 
     /// `fillText(text, x, y)` of a metafile recipe under the raw CSS font `font` (`40px "Name", monospace`): the
@@ -102,7 +132,7 @@ impl Interp<'_, '_> {
             return;
         }
         let Some(entry) = self.font_named(&family, bold, italic) else { return };
-        let f = RunFont { entry, bold, italic, ctx: None };
+        let f = RunFont { entry, bold, italic, ctx: None, rtl: false };
         self.w.report.text_runs += 1;
         let width = self.width_of(&f, size, true, 0.0, text);
         let fill = self.t.cur.fill.clone();
@@ -112,10 +142,8 @@ impl Interp<'_, '_> {
     /// `BT ... ET` of the glyphs of `text` at `(x, y)` (user space, baseline) and the number of glyphs drawn: each
     /// glyph at the pen position of the layout, in its face's embedded font.
     #[allow(clippy::too_many_arguments)]
-    fn glyph_block(&mut self, f: &RunFont, size: f64, x: f64, y: f64, text: &str, kern: bool, spacing: f64, mode: u8) -> (String, u64) {
-        let fonts = self.w.opts.fonts;
-        let mut ch = FaceChooser::with_ctx(fonts, Arc::clone(&f.entry.face), f.bold, f.italic, f.ctx.clone());
-        let (placed, _) = place_glyphs(&mut ch, size, kern, spacing, text);
+    fn glyph_block(&mut self, f: &RunFont, size: f64, x: f64, y: f64, text: &str, kern: bool, spacing: f64, mode: u8) -> (String, Drawn) {
+        let (placed, _) = place_glyphs(&mut self.chooser(f), size, kern, spacing, text);
         let mut out = String::new();
         out.push_str("BT\n");
         if spacing != 0.0 {
@@ -126,10 +154,13 @@ impl Interp<'_, '_> {
         }
         out.push_str(&format!("1 0 0 -1 {} {} Tm\n", n(x), n(y)));
         let (mut glyphs, mut missing, mut fallback) = (0u64, 0u64, 0u64);
+        let (mut no_text, mut extra_chars) = (0u64, 0u64);
         let mut cur_font: Option<uo_pdf::FontId> = None;
         let (mut open_arr, mut open_hex) = (false, false);
         // where the PDF pen is after the last glyph shown, px from the run's start
         let mut pen = 0.0f64;
+        // a text rise is in force (a shaped mark's offset)
+        let mut rise = false;
         for g in &placed {
             let Some(face) = &g.face else {
                 missing += 1;
@@ -169,17 +200,46 @@ impl Interp<'_, '_> {
                 }
                 out.push_str(&n(-d * 1000.0 / size));
             }
+            // a shaped glyph: its CID for (glyph, cluster text), and its offset up as the text rise (front D)
+            let mut cid = g.gid;
             if let Some(doc) = self.w.doc.as_mut()
                 && let Some(ef) = doc.font_mut(entry.id)
             {
-                ef.encode(g.cp);
+                match &g.shaped {
+                    Some(sh) => cid = ef.encode_gid(g.gid, &sh.cluster).gid,
+                    None => {
+                        ef.encode(g.cp);
+                    }
+                }
+            }
+            let dy = g.shaped.as_ref().map_or(0.0, |s| s.dy);
+            if dy != 0.0 {
+                if open_hex {
+                    out.push('>');
+                    open_hex = false;
+                }
+                out.push_str(&format!("] TJ\n{} Ts\n[", n(dy)));
+                rise = true;
+            } else if rise {
+                if open_hex {
+                    out.push('>');
+                    open_hex = false;
+                }
+                out.push_str("] TJ\n0 Ts\n[");
+                rise = false;
             }
             if !open_hex {
                 out.push('<');
                 open_hex = true;
             }
-            out.push_str(&format!("{:04x}", g.gid));
+            out.push_str(&format!("{cid:04x}"));
             glyphs += 1;
+            if let Some(sh) = &g.shaped {
+                match sh.cluster.len() {
+                    0 => no_text += 1,
+                    n => extra_chars += n as u64 - 1,
+                }
+            }
             if !Arc::ptr_eq(&entry, &f.entry) {
                 fallback += 1;
             }
@@ -191,6 +251,9 @@ impl Interp<'_, '_> {
         }
         if open_arr {
             out.push_str("] TJ\n");
+        }
+        if rise {
+            out.push_str("0 Ts\n");
         }
         // A clip mode (4-7) stays set until `ET`: pdfium (Chrome/Edge) adds the text clip at `ET` only when the mode
         // in force there is a clip mode, and otherwise paints what follows unclipped. Clip blocks are always inside a
@@ -206,7 +269,7 @@ impl Interp<'_, '_> {
             self.count("glyph:missing");
         }
         self.w.report.fallback_glyphs += fallback;
-        (out, glyphs)
+        (out, Drawn { glyphs, no_text, extra_chars })
     }
 
     /// `ctx.fillText(text, x, y)` under the current font, fill, alignment and baseline (the chart engine's labels):
@@ -260,12 +323,13 @@ impl Interp<'_, '_> {
         if !r.bullet && !ink_mark {
             self.links.mark(index, self.t.cur.ctm, self.t.cur.align);
         }
-        let Some(f) = self.font_of(r.font.face) else {
+        let Some(mut f) = self.font_of(r.font.face) else {
             if ink_mark {
                 self.links.mark(index, self.t.cur.ctm, self.t.cur.align);
             }
             return;
         };
+        f.rtl = r.rtl;
         self.w.report.text_runs += 1;
         let kern = r.kern || r.bullet;
         let nchars = text.chars().count();
@@ -299,8 +363,7 @@ impl Interp<'_, '_> {
             _ => x0,
         };
         if ink_mark {
-            let mut ch = FaceChooser::with_ctx(self.w.opts.fonts, Arc::clone(&f.entry.face), f.bold, f.italic, f.ctx.clone());
-            let (placed, _) = place_glyphs(&mut ch, size, kern, spacing, &text);
+            let (placed, _) = place_glyphs(&mut self.chooser(&f), size, kern, spacing, &text);
             // the ink in the space the mark maps: the emitter's box starts at the run's `x` before the alignment
             let shift = |[a, b, c, d]: [f64; 4]| [a - (x - x0), b, c - (x - x0), d];
             let ink = super::links::ink_box(&placed, size, x, y).map(shift);
@@ -329,7 +392,7 @@ impl Interp<'_, '_> {
         {
             let a = self.t.cur.alpha * c.3;
             let (blk, g) = self.glyph_block(&f, size, x, y, &text, kern, spacing, 1);
-            self.w.report.glyphs += g;
+            g.add_to(&mut self.w.report);
             let saved = (self.t.cur.pdf_gs, self.t.cur.pdf_fill, self.t.cur.pdf_stroke);
             self.put("q\n");
             self.sync_gs(a, None);
@@ -381,9 +444,7 @@ impl Interp<'_, '_> {
     /// The shadow of a fill pass of text: the glyph outlines (device) weighed by the fill's alpha.
     #[allow(clippy::too_many_arguments)]
     fn text_shadow(&mut self, f: &RunFont, size: f64, x: f64, y: f64, text: &str, kern: bool, spacing: f64, fill: &PaintVal) {
-        let fonts = self.w.opts.fonts;
-        let mut ch = FaceChooser::with_ctx(fonts, Arc::clone(&f.entry.face), f.bold, f.italic, f.ctx.clone());
-        let (placed, _) = place_glyphs(&mut ch, size, kern, spacing, text);
+        let (placed, _) = place_glyphs(&mut self.chooser(f), size, kern, spacing, text);
         let ctm = self.t.cur.ctm;
         let polys = super::raster::glyph_polys(&placed, size, x, y, ctm.then(Mat::IDENTITY), 0.1);
         let paint = self.alpha_paint(fill);
@@ -417,22 +478,22 @@ impl Interp<'_, '_> {
                 let radial = matches!(fill, PaintVal::Radial(_));
                 let (blk, g) = self.glyph_block(f, size, x, y, text, kern, spacing, 7);
                 // no glyph shown: an empty text clip (pdfium ignores it at `ET` and paints the shading unclipped)
-                if g == 0 {
+                if g.glyphs == 0 {
                     return;
                 }
                 let bounds = [x, y - size, x + width, y + size * 0.3];
                 if self.fill_gradient(radial, *i, &blk, bounds, a_mul) {
-                    self.w.report.glyphs += g;
+                    g.add_to(&mut self.w.report);
                 }
             }
             PaintVal::Spec(g) => {
                 let (blk, gl) = self.glyph_block(f, size, x, y, text, kern, spacing, 7);
-                if gl == 0 {
+                if gl.glyphs == 0 {
                     return;
                 }
                 let bounds = [x, y - size, x + width, y + size * 0.3];
                 if self.fill_spec(g, &blk, bounds, a_mul) {
-                    self.w.report.glyphs += gl;
+                    gl.add_to(&mut self.w.report);
                 }
             }
             PaintVal::Pattern(pv) => {
@@ -441,7 +502,7 @@ impl Interp<'_, '_> {
                     return;
                 }
                 let (blk, g) = self.glyph_block(f, size, x, y, text, kern, spacing, 0);
-                self.w.report.glyphs += g;
+                g.add_to(&mut self.w.report);
                 let saved = (self.t.cur.pdf_gs, self.t.cur.pdf_fill, self.t.cur.pdf_stroke);
                 self.put("q\n");
                 self.sync_gs(alpha, None);
@@ -458,7 +519,7 @@ impl Interp<'_, '_> {
                     return;
                 }
                 let (blk, g) = self.glyph_block(f, size, x, y, text, kern, spacing, 0);
-                self.w.report.glyphs += g;
+                g.add_to(&mut self.w.report);
                 self.sync_gs(a, None);
                 self.sync_fill_color(c);
                 self.put(&blk);

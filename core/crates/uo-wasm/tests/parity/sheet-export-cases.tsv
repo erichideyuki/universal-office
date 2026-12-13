@@ -348,7 +348,7 @@
 346	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0002.xlsx	xml2003		4459:6055d79693a55bd1c3fd649387253bb5
 347	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0002.xlsx	html	full	4102:7402b2522cc77e9b4ab29ca8c2f52218
 348	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0002.xlsx	markdown		838:6bc3a7043910decb12db3708aee6552e
-349	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0002.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	106427:9d4c9fcc2e6650208834da98253cd861
+349	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0002.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	106424:68d8b237b341296261ab71778c73505e
 350	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0002.xlsx	pdf	conv now=45678.5	66981:bebaca3f33e5f4477b966c74315a96a9
 351	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	csv		198:2e4bdbf1ec092095583c222171d4f2dd
 352	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	tsv		198:80f09204a201185027b5f657530997d7
@@ -356,7 +356,7 @@
 354	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	xml2003		6202:508d89eb19396765fda5a34f52666001
 355	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	html	full	6533:9f9aa4ab418e051bab4901b4cd45b7f3
 356	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	markdown		1387:e9da29c1b7a08c8a90940b56c0a44738
-357	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	146076:12fc4fbdebaefe25cd7a19e4b6dcfefe
+357	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	146076:5e430e81741e1983c665fd8ab81cee8a
 358	core/crates/uo-xlsx/tests/captures/workbooks/dr1/dr1-0003.xlsx	pdf	conv now=45678.5	66386:de011456fdb2414b90410137df0ad9f1
 359	core/crates/uo-xlsx/tests/captures/workbooks/paint1/paint1-0000.xlsx	csv		2304:e265b6f6f1e2c81e436f9ac711ac57df
 360	core/crates/uo-xlsx/tests/captures/workbooks/paint1/paint1-0000.xlsx	tsv		2304:fcd24dc9b61fc5f9327b6f963f093789

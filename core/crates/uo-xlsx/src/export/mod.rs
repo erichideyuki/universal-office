@@ -21,6 +21,8 @@ mod pdf;
 mod print;
 mod print_metrics;
 mod print_setup;
+#[cfg(feature = "shape")]
+mod print_shape;
 mod xml2003;
 
 use std::sync::Arc;

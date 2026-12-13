@@ -21,6 +21,7 @@ use crate::color::CssColor;
 use crate::model::{Fill, ImageRef, OuterShadow, Paragraph, PatternFill, Run, RunExtras, TableCell, TextBody};
 use crate::symbol::{is_symbol_font, symbol_text};
 use crate::text::measure::{MFont, MeasureReq, MeasureTable, Measurer, Meter, NeedMeasures};
+use uo_text::bidi::{BaseDirection, BidiParagraph, BidiRules, BidiScratch, Level, line_levels, resolve_str, visual_to_logical};
 
 /// EMU per point (`model.ts`).
 const EMU_PER_POINT: f64 = 12700.0;
@@ -79,6 +80,9 @@ pub struct PlacedRun {
     pub fill_image: Option<ImageRef>,
     pub fill_tile: bool,
     pub alpha: Option<f64>,
+    /// The text is drawn right to left (an odd bidi level of its paragraph; front D, `!SlidesRules::ts_no_bidi`): one level
+    /// only, so the painter draws it with an RTL base direction and the PDF shapes it right to left.
+    pub rtl: bool,
 }
 
 /// The bullet of a paragraph's first line (`PlacedLine.bullet`).
@@ -89,6 +93,9 @@ pub struct PlacedBullet {
     pub font: LayoutFont,
     pub color: CssColor,
     pub image: Option<ImageRef>,
+    /// The bullet of a right-to-left paragraph: its text is ordered with an RTL base (PowerPoint draws "1." as ".1",
+    /// "1)" as "(1", "a." as ".a": UAX #9 with an RTL paragraph level).
+    pub rtl: bool,
 }
 
 /// A laid-out line (`PlacedLine`, `text-layout.ts:65`).
@@ -446,11 +453,13 @@ fn unit_class(c: char) -> char {
     if u32::from(c) > 0xFFFF { '\u{FFFF}' } else { c }
 }
 
-/// A piece of a unit: text and its display run.
+/// A piece of a unit: text and its display run, and where the text starts in the run's text (bytes; the bidi of a line
+/// finds each piece's levels by it).
 #[derive(Clone)]
 struct Piece {
     text: String,
     run: usize,
+    at: usize,
 }
 
 /// `breakUnits` (text-layout.ts:236): the paragraph's break units.
@@ -471,7 +480,7 @@ fn break_units(runs: &[DRun<'_>]) -> Vec<Vec<Piece>> {
     for (ri, r) in runs.iter().enumerate() {
         if r.text == "\n" {
             close(&mut out, &mut cur, &mut prev, &mut nb);
-            out.push(vec![Piece { text: "\n".into(), run: ri }]);
+            out.push(vec![Piece { text: "\n".into(), run: ri, at: 0 }]);
             continue;
         }
         let t = r.text.as_str();
@@ -481,10 +490,10 @@ fn break_units(runs: &[DRun<'_>]) -> Vec<Vec<Piece>> {
             let c = unit_class(c0);
             if c0 == '\t' {
                 if i > start {
-                    cur.push(Piece { text: t.get(start..i).unwrap_or("").into(), run: ri });
+                    cur.push(Piece { text: t.get(start..i).unwrap_or("").into(), run: ri, at: start });
                 }
                 close(&mut out, &mut cur, &mut prev, &mut nb);
-                out.push(vec![Piece { text: "\t".into(), run: ri }]);
+                out.push(vec![Piece { text: "\t".into(), run: ri, at: i }]);
                 start = i + 1;
                 last = Some('\t');
                 continue;
@@ -496,7 +505,7 @@ fn break_units(runs: &[DRun<'_>]) -> Vec<Vec<Piece>> {
                 && ((is_space(p) && !nb) || break_after(p) || (p != '\u{a0}' && !is_space(p) && (is_cjk(c) || is_cjk(p))))
             {
                 if i > start {
-                    cur.push(Piece { text: t.get(start..i).unwrap_or("").into(), run: ri });
+                    cur.push(Piece { text: t.get(start..i).unwrap_or("").into(), run: ri, at: start });
                 }
                 close(&mut out, &mut cur, &mut prev, &mut nb);
                 start = i;
@@ -509,7 +518,7 @@ fn break_units(runs: &[DRun<'_>]) -> Vec<Vec<Piece>> {
             last = Some(c);
         }
         if t.len() > start {
-            cur.push(Piece { text: t.get(start..).unwrap_or("").into(), run: ri });
+            cur.push(Piece { text: t.get(start..).unwrap_or("").into(), run: ri, at: start });
             prev = t.chars().next_back().map(unit_class);
         }
     }
@@ -632,6 +641,8 @@ struct ProtoLine {
     align: Box<str>,
     bullet: Option<PlacedBullet>,
     para: usize,
+    /// The bullet's width (EMU), which a right-to-left paragraph mirrors around.
+    bullet_w: f64,
 }
 
 /// `unitW`: the width of a unit and the part of it WITHOUT the trailing spaces (which hang past the line).
@@ -700,6 +711,13 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
     // the display runs of every paragraph and the tab contexts (the materialization needs them)
     let mut para_runs: Vec<Vec<DRun<'_>>> = Vec::with_capacity(tb.paragraphs.len());
     let mut tab_ctx: Vec<TabCtx<'_>> = Vec::with_capacity(tb.paragraphs.len());
+    // front D: the bidi of every paragraph that has any (None: a left-to-right paragraph of left-to-right text, or the TS)
+    let bidi_on = !opts.rules.ts_no_bidi;
+    let mut para_bidi: Vec<Option<ParaBidi>> = Vec::with_capacity(tb.paragraphs.len());
+    let mut bidi_scratch = BidiScratch::new();
+    // the columns run right to left with `rtlCol`, or when the first paragraph is right to left (measured: rtlCol="0" does
+    // not turn that off)
+    let rtl_cols = bidi_on && (tb.x().rtl_col == Some(true) || tb.paragraphs.first().is_some_and(|p| p.x().rtl == Some(true)));
     let synthetic: Vec<Run> =
         tb.paragraphs.iter().map(|p| Run { sz: p.end_sz.or_else(|| p.runs.first().and_then(|r| r.sz)), ..Run::default() }).collect();
 
@@ -707,7 +725,14 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let level = min(p.level.unwrap_or(0.0), 8.0);
         let mar_l = p.mar_l.unwrap_or(0.0);
         let indent = p.indent.unwrap_or(0.0);
-        let align: Box<str> = p.align.clone().unwrap_or_else(|| "l".into());
+        let rtl_para = bidi_on && p.x().rtl == Some(true);
+        // a right-to-left paragraph is laid out in the mirrored box (margins, indents, tab stops and the bullet from the right
+        // edge; measured): its absolute alignments swap there and swap back with the mirror
+        let align: Box<str> = match (p.align.as_deref().unwrap_or("l"), rtl_para) {
+            ("l", true) => "r".into(),
+            ("r", true) => "l".into(),
+            (a, _) => a.into(),
+        };
         // a paragraph WITHOUT characters: the line height comes from endParaRPr, as in the application
         let has_chars = p.runs.iter().any(|r| !r.text.is_empty());
         let mut runs: Vec<DRun<'_>> = Vec::new();
@@ -727,6 +752,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         // the paragraph's bullet (first line only). An EMPTY paragraph shows no bullet and takes no number
         let mut bullet: Option<PlacedBullet> = None;
         let mut bullet_text_x: Option<f64> = None;
+        let mut bullet_w = 0.0;
         if p.bullet == Some(true) && runs.iter().any(|r| !r.text.is_empty()) {
             // restart the counters of deeper levels (`for (l = level + 1; l < 9; l++) counters[l] = 0`)
             auto_num.reset_from(level + 1.0);
@@ -778,6 +804,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 measure_emu(m, &raw_bullet, &bf)
             };
             bullet_text_x = Some(ins_l + max(hi + shift, lo + shift + bw));
+            // the width the mirror of a right-to-left paragraph turns the bullet around (a picture: its box at the text size)
+            bullet_w = if p.bu().bullet_image.is_some() { size_pt * EMU_PER_POINT * 0.8 } else { bw };
             let color = p
                 .bu()
                 .bullet_color
@@ -790,6 +818,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 font: LayoutFont { family, size_pt, ..tf },
                 color,
                 image: p.bu().bullet_image.as_deref().cloned(),
+                rtl: rtl_para,
             });
         }
 
@@ -805,7 +834,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let tabs = TabCtx { p, def_tab, indent, mar_l };
 
         // grouping into lines by width
-        let mut cur = ProtoLine { runs: Vec::new(), mar_l: first_x, align: align.clone(), bullet, para: pi };
+        let mut cur = ProtoLine { runs: Vec::new(), mar_l: first_x, align: align.clone(), bullet, para: pi, bullet_w };
         let mut cur_w = 0.0;
         // where each unit of the current line starts in `cur.runs` (kinsoku moves the last one down)
         let mut u_starts: Vec<usize> = Vec::new();
@@ -821,7 +850,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                          first_line_of_para: &mut bool,
                          pending_spacer: &mut f64,
                          last_max_pt: &mut f64| {
-            let line = std::mem::replace(cur, ProtoLine { runs: Vec::new(), mar_l: cont_x, align: align.clone(), bullet: None, para: pi });
+            let line = std::mem::replace(
+                cur,
+                ProtoLine { runs: Vec::new(), mar_l: cont_x, align: align.clone(), bullet: None, para: pi, bullet_w: 0.0 },
+            );
             // line height = the largest size present (an empty line uses the paragraph's size)
             let mut max_pt = if line.runs.is_empty() { empty_pt } else { 0.0 };
             for t in &line.runs {
@@ -897,7 +929,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     target = tabs.tab_to(x_rel, seg, first);
                 }
                 u_starts.push(cur.runs.len());
-                cur.runs.push(Piece { text: "\t".into(), run: wd.run });
+                cur.runs.push(Piece { text: "\t".into(), run: wd.run, at: wd.at });
                 cur_w += target - x_rel;
                 continue;
             }
@@ -969,6 +1001,9 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     let Some(r) = runs.get(pc.run) else { continue };
                     let f = font_of(r, &env);
                     let mut buf = String::new();
+                    // where `buf` starts in the run's text
+                    let mut buf_at = pc.at;
+                    let mut ch_at = pc.at;
                     let clusters: Vec<&str> = if caps.segmenter {
                         uo_text::grapheme::graphemes(&pc.text).collect()
                     } else {
@@ -979,17 +1014,19 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         if !ch.chars().any(is_js_space) && (!cur.runs.is_empty() || !buf.is_empty()) && cur_w + cw > avail_w {
                             if !buf.is_empty() {
                                 u_starts.push(cur.runs.len());
-                                cur.runs.push(Piece { text: std::mem::take(&mut buf), run: pc.run });
+                                cur.runs.push(Piece { text: std::mem::take(&mut buf), run: pc.run, at: buf_at });
                             }
+                            buf_at = ch_at;
                             flush(&mut cur, &mut cur_w, &mut u_starts, &mut first_line_of_para, &mut pending_spacer, &mut last_max_pt);
                             avail_w = avail_of(cur.mar_l);
                         }
                         buf.push_str(ch);
+                        ch_at += ch.len();
                         cur_w += cw;
                     }
                     if !buf.is_empty() {
                         u_starts.push(cur.runs.len());
-                        cur.runs.push(Piece { text: buf, run: pc.run });
+                        cur.runs.push(Piece { text: buf, run: pc.run, at: buf_at });
                     }
                 }
                 continue;
@@ -1005,6 +1042,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         } else if let Some(pct) = p.space_after_pct {
             pending_spacer += pct * last_max_pt * EMU_PER_POINT * line_factor;
         }
+        para_bidi.push(if bidi_on { ParaBidi::of(&runs, rtl_para, &mut bidi_scratch) } else { None });
         para_runs.push(runs);
         tab_ctx.push(tabs);
     }
@@ -1082,9 +1120,12 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             col_idx += 1.0;
             y = ins_t;
         }
-        let col_shift = col_idx * (col_w + spc_col);
+        // right-to-left columns fill from the right (front D)
+        let col_shift = if rtl_cols { (num_col - 1.0 - col_idx) * (col_w + spc_col) } else { col_idx * (col_w + spc_col) };
         let pr_ix = proto_runs.get(i).copied().unwrap_or(0);
         let (Some(runs), Some(tabs)) = (para_runs.get(pr_ix), tab_ctx.get(pr_ix)) else { continue };
+        let pb = para_bidi.get(pr_ix).and_then(Option::as_ref);
+        let rtl_para = pb.is_some_and(|b| b.rtl);
         let mut merged: Vec<Piece> = Vec::new();
         for t in pl.runs.drain(..) {
             match merged.last_mut() {
@@ -1098,6 +1139,14 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             let keep = trim_end(&last.text).len();
             last.text.truncate(keep);
         }
+        // front D: the pieces cut where the line's bidi level changes, each with its level (empty without bidi)
+        let mut lvls: Vec<u8> = Vec::new();
+        if let Some(b) = pb {
+            (merged, lvls) = b.split_line(merged, &mut bidi_scratch);
+        }
+        // per placed run: its tab segment and level (front D)
+        let mut meta: Vec<(u32, u8)> = Vec::new();
+        let mut seg_no = 0u32;
         let mut placed: Vec<PlacedRun> = Vec::with_capacity(merged.len());
         let mut w = 0.0;
         for mi in 0..merged.len() {
@@ -1106,8 +1155,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 let x_rel = pl.mar_l - ins_l + w;
                 let seg = seg_of(m, &merged, mi + 1, runs, &env);
                 w += tabs.tab_to(x_rel, seg, mi == 0) - x_rel;
+                seg_no += 1;
                 continue;
             }
+            let lvl = lvls.get(mi).copied().unwrap_or(0);
             let Some(r) = runs.get(mm.run) else { continue };
             let f = font_of(r, &env);
             let mw = measure_run(m, &mm.text, r, &f, sc);
@@ -1133,8 +1184,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 fill_image: ex.and_then(|e| e.fx().fill_image.clone()),
                 fill_tile: ex.and_then(|e| e.fx().fill_image.as_ref().and(e.fx().fill_tile)).unwrap_or(false),
                 alpha: ex.and_then(|e| e.alpha),
+                rtl: lvl & 1 == 1,
             };
             placed.push(pr);
+            meta.push((seg_no, lvl));
             w += mw;
         }
         // horizontal alignment shifts the runs (the bullet stays at marL+indent); with columns relative to the
@@ -1142,17 +1195,25 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let mut dx = 0.0;
         let last_of_para = next_para != Some(pl.para);
         let just = &*pl.align == "just";
-        let dist = &*pl.align == "dist";
+        // a right-to-left paragraph's distributed single word is centred, its letters not spread (measured, rtl-dist)
+        let dist_centre =
+            rtl_para && &*pl.align == "dist" && placed.len() == 1 && placed.first().is_some_and(|p0| space_tokens(&p0.text).len() <= 1);
+        let dist = &*pl.align == "dist" && !dist_centre;
+        // the justified pieces keep their spaces until the bidi order is applied (front D)
+        let mut drop_spaces = false;
         if (just || dist) && (!last_of_para || dist) && !placed.is_empty() {
             // justified: the space left goes to the SPACES between words (dist: the last line too)
             let extra = col_w - (pl.mar_l - ins_l) - w;
             // merged.find((m) => m.text === pr.text)?.run ?? merged[0].run
             let run_by_text = |text: &str| -> Option<usize> { merged.iter().find(|x| x.text == text).or(merged.first()).map(|x| x.run) };
             let mut pieces: Vec<PlacedRun> = Vec::new();
-            for pr in &placed {
+            let mut pmeta: Vec<(u32, u8)> = Vec::new();
+            for (k, pr) in placed.iter().enumerate() {
+                let mt = meta.get(k).copied().unwrap_or((0, 0));
                 let toks = space_tokens(&pr.text);
                 if toks.len() <= 1 {
                     pieces.push(pr.clone());
+                    pmeta.push(mt);
                     continue;
                 }
                 let mut x0 = pr.x;
@@ -1163,6 +1224,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         None => 0.0,
                     };
                     pieces.push(PlacedRun { text: t.to_string(), x: x0, w: tw, ..pr.clone() });
+                    pmeta.push(mt);
                     x0 += tw;
                 }
             }
@@ -1173,6 +1235,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 let rr = run_by_text(&p0.text).and_then(|ix| runs.get(ix));
                 let mut x0 = p0.x;
                 let g = if extra > 0.0 { extra / (chars.len() as f64 - 1.0) } else { 0.0 };
+                let mt = pmeta.first().copied().unwrap_or((0, 0));
+                pmeta.clear();
                 for ch in chars {
                     let s = ch.to_string();
                     let cw = match rr {
@@ -1180,9 +1244,11 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         None => 0.0,
                     };
                     pieces.push(PlacedRun { text: s, x: x0, w: cw, ..p0.clone() });
+                    pmeta.push(mt);
                     x0 += cw + g;
                 }
                 placed = pieces.clone();
+                meta.clone_from(&pmeta);
             }
             let all_space = |s: &str| !s.is_empty() && s.chars().all(is_js_space);
             let n = pieces.len();
@@ -1196,9 +1262,15 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         add += g;
                     }
                 }
-                placed = pieces.into_iter().filter(|p| !all_space(&p.text)).collect();
+                if pb.is_some() {
+                    placed = pieces;
+                    meta = pmeta;
+                    drop_spaces = true;
+                } else {
+                    placed = pieces.into_iter().filter(|p| !all_space(&p.text)).collect();
+                }
             }
-        } else if &*pl.align == "ctr" {
+        } else if &*pl.align == "ctr" || dist_centre {
             dx = (col_w - (pl.mar_l - ins_l) - w) / 2.0;
         } else if &*pl.align == "r" {
             dx = col_w - (pl.mar_l - ins_l) - w;
@@ -1206,6 +1278,22 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         if dx > 0.0 {
             for pr in &mut placed {
                 pr.x += dx;
+            }
+            // a right-to-left paragraph's bullet keeps its distance to the text when the alignment moves it (measured,
+            // rtl-bu-char-l: left-aligned, the bullet stands right of the text, not at the box's edge)
+            if rtl_para && let Some(b) = pl.bullet.as_mut() {
+                b.x += dx;
+            }
+        }
+        // front D: each tab segment in its visual order, and a right-to-left paragraph mirrored in the column (its bullet too)
+        if pb.is_some() {
+            let mirror = rtl_para.then_some(2.0 * ins_l + col_w);
+            bidi_reposition(&mut placed, &meta, mirror);
+            if drop_spaces {
+                placed.retain(|p| !(!p.text.is_empty() && p.text.chars().all(is_js_space)));
+            }
+            if let (Some(c), Some(b)) = (mirror, pl.bullet.as_mut()) {
+                b.x = c - b.x - pl.bullet_w;
             }
         }
         if col_shift > 0.0 {
@@ -1285,6 +1373,140 @@ fn space_tokens(text: &str) -> Vec<&str> {
         out.push(text);
     }
     out
+}
+
+// ------------------------------------------------------------------------------------------------ bidi (front D)
+
+/// The bidi of one paragraph (front D, `!SlidesRules::ts_no_bidi`): levels over the text of its display runs (a line break
+/// stands as a space, so it does not end the bidi paragraph), by the `uo_text::bidi` POWERPOINT preset (oracle round 1;
+/// `uo-text-bidi.md`).
+struct ParaBidi {
+    para: BidiParagraph,
+    /// the byte where each display run starts in the paragraph text
+    starts: Vec<usize>,
+    /// the paragraph is right to left (`a:pPr rtl`)
+    rtl: bool,
+}
+
+impl ParaBidi {
+    /// `None` for a left-to-right paragraph whose text resolves all at level 0 (Latin text costs one scan, no allocation
+    /// past the text).
+    fn of(runs: &[DRun<'_>], rtl: bool, scratch: &mut BidiScratch) -> Option<ParaBidi> {
+        if !rtl && !runs.iter().any(|r| r.text.chars().any(maybe_rtl)) {
+            return None;
+        }
+        let mut text = String::new();
+        let mut starts = Vec::with_capacity(runs.len());
+        for r in runs {
+            starts.push(text.len());
+            if r.text == "\n" {
+                text.push(' ');
+            } else {
+                text.push_str(&r.text);
+            }
+        }
+        let base = if rtl { BaseDirection::Rtl } else { BaseDirection::Ltr };
+        let mut para = BidiParagraph::default();
+        resolve_str(&text, base, &[], &[], &BidiRules::POWERPOINT, scratch, &mut para);
+        if !rtl && para.is_all_ltr() {
+            return None;
+        }
+        Some(ParaBidi { para, starts, rtl })
+    }
+
+    /// The pieces of one line cut where the level changes, with each piece's level (a tab gets the paragraph's).
+    fn split_line(&self, merged: Vec<Piece>, scratch: &mut BidiScratch) -> (Vec<Piece>, Vec<u8>) {
+        let abs = |pc: &Piece| self.starts.get(pc.run).copied().unwrap_or(0) + pc.at;
+        let (Some(first), Some(last)) = (merged.first(), merged.last()) else { return (merged, Vec::new()) };
+        let start = abs(first);
+        let end = abs(last) + last.text.len();
+        if end <= start {
+            return (merged, Vec::new());
+        }
+        let mut lv: Vec<Level> = Vec::new();
+        let to32 = |v: usize| u32::try_from(v).unwrap_or(u32::MAX);
+        line_levels(&self.para, to32(start)..to32(end), scratch, &mut lv);
+        let base = self.para.base_level().number();
+        let level_at = |i: usize| i.checked_sub(start).and_then(|k| lv.get(k)).map_or(base, |l| l.number());
+        let mut out: Vec<Piece> = Vec::with_capacity(merged.len());
+        let mut lvls: Vec<u8> = Vec::with_capacity(merged.len());
+        for pc in merged {
+            let a = abs(&pc);
+            if pc.text == "\t" {
+                lvls.push(base);
+                out.push(pc);
+                continue;
+            }
+            let mut cut = 0usize;
+            let mut cur = level_at(a);
+            for (i, _) in pc.text.char_indices().skip(1) {
+                let l = level_at(a + i);
+                if l != cur {
+                    out.push(Piece { text: pc.text.get(cut..i).unwrap_or("").into(), run: pc.run, at: pc.at + cut });
+                    lvls.push(cur);
+                    cut = i;
+                    cur = l;
+                }
+            }
+            out.push(Piece { text: pc.text.get(cut..).unwrap_or("").into(), run: pc.run, at: pc.at + cut });
+            lvls.push(cur);
+        }
+        (out, lvls)
+    }
+}
+
+/// A character that may resolve right to left: a strong R or AL, or an explicit control (the quick test that keeps a Latin
+/// paragraph off the bidi).
+fn maybe_rtl(c: char) -> bool {
+    use uo_text::bidi::{BidiClass, bidi_class};
+    let u = u32::from(c);
+    u >= 0x0590
+        && matches!(
+            bidi_class(u),
+            BidiClass::R | BidiClass::AL | BidiClass::AN | BidiClass::RLE | BidiClass::RLO | BidiClass::RLI | BidiClass::FSI
+        )
+}
+
+/// Places each tab segment of a line in visual order: the pieces of a segment keep their advances (`x` of the next piece of
+/// the segment minus their own `x`, so the justification's gaps travel with the space before them) and follow the L2 order
+/// of their levels from the segment's start; `mirror` (`left + right` of the column) turns the segment around the column
+/// first (a right-to-left paragraph laid out in the mirrored box).
+fn bidi_reposition(placed: &mut [PlacedRun], meta: &[(u32, u8)], mirror: Option<f64>) {
+    let n = placed.len().min(meta.len());
+    let mut order: Vec<u32> = Vec::new();
+    let mut adv: Vec<f64> = Vec::new();
+    let mut levels: Vec<Level> = Vec::new();
+    let mut i = 0usize;
+    while i < n {
+        let seg = meta.get(i).map_or(0, |m| m.0);
+        let mut j = i;
+        while j < n && meta.get(j).is_some_and(|m| m.0 == seg) {
+            j += 1;
+        }
+        adv.clear();
+        levels.clear();
+        for k in i..j {
+            let x = placed.get(k).map_or(0.0, |p| p.x);
+            let a = if k + 1 < j { placed.get(k + 1).map_or(0.0, |p| p.x) - x } else { placed.get(k).map_or(0.0, |p| p.w) };
+            adv.push(a);
+            levels.push(Level::new(meta.get(k).map_or(0, |m| m.1)).unwrap_or(Level::LTR));
+        }
+        let total: f64 = adv.iter().sum();
+        let s0 = placed.get(i).map_or(0.0, |p| p.x);
+        let mut cur = match mirror {
+            Some(c) => c - (s0 + total),
+            None => s0,
+        };
+        visual_to_logical(&levels, &mut order);
+        for &v in &order {
+            let v = v as usize;
+            if let Some(p) = placed.get_mut(i + v) {
+                p.x = cur;
+            }
+            cur += adv.get(v).copied().unwrap_or(0.0);
+        }
+        i = j;
+    }
 }
 
 /// `autoNumCounters` (text-layout.ts:315): a 9-element array indexed by the paragraph level, which the reader gives

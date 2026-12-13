@@ -257,7 +257,7 @@ fn paint_rich_text(
             let r = &st[*run];
             let sw = r.m.m.width(text, f64::INFINITY);
             o.fill_style_sym(r.color);
-            draw_text(o, sc, &r.m, text, x, baseline + r.shift, f64::NEG_INFINITY, f64::INFINITY, a.mirrored);
+            draw_text(o, sc, &r.m, text, x, baseline + r.shift, f64::NEG_INFINITY, f64::INFINITY, a.mirrored, false);
             if r.underline.is_some() || r.strike {
                 let t = max(1.0, round(f64::from(r.m.ppem) / 16.0));
                 if let Some(u) = r.underline {

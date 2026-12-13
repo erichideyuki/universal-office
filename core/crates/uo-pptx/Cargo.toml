@@ -19,6 +19,10 @@ edit = ["dep:uo-fonts", "dep:uo-text"]
 export = []
 # the Slides PDF (R-S5): the display list interpreted through uo-pdf, text from the advance tables of uo-fonts
 pdf = ["dep:uo-pdf", "dep:uo-fonts", "dep:uo-image", "uo-image/jpeg"]
+# front D: the Slides PDF shapes complex-script and right-to-left text with `uo_fonts::shape` (harfrust) and orders a
+# right-to-left run by UAX #9; only in the modules that write PDFs (uo-slides-export, uo-sheet-export, uo-ffi), never in the
+# viewer (the browser shapes on screen; gate 1 of uo-fonts-shape)
+shape = ["pdf", "uo-fonts/shape", "dep:uo-text", "uo-text/bidi"]
 
 [dependencies]
 # font embedding of the save and the case folding of the replace (feature `edit`)

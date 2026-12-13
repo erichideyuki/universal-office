@@ -299,6 +299,8 @@ pub struct BodyPrProps {
     pub autofit: Option<Autofit>,
     pub font_scale: Option<f64>,
     pub ln_spc_reduction: Option<f64>,
+    /// `rtlCol` (front D).
+    pub rtl_col: Option<bool>,
 }
 
 impl BodyPrProps {
@@ -307,7 +309,22 @@ impl BodyPrProps {
         macro_rules! pick {
             ($($f:ident),*) => { BodyPrProps { $($f: o.$f.clone().or_else(|| self.$f.clone())),* } };
         }
-        pick!(anchor, wrap, spc_first_last_para, vert, ins_l, ins_t, ins_r, ins_b, num_col, spc_col, autofit, font_scale, ln_spc_reduction)
+        pick!(
+            anchor,
+            wrap,
+            spc_first_last_para,
+            vert,
+            ins_l,
+            ins_t,
+            ins_r,
+            ins_b,
+            num_col,
+            spc_col,
+            autofit,
+            font_scale,
+            ln_spc_reduction,
+            rtl_col
+        )
     }
 }
 
@@ -616,6 +633,9 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
         }
         if tb.x().spc_col.is_none() && inh.spc_col.is_some() {
             tb.x_mut().spc_col = inh.spc_col;
+        }
+        if tb.x().rtl_col.is_none() && inh.rtl_col.is_some() {
+            tb.x_mut().rtl_col = inh.rtl_col;
         }
         if tb.autofit.is_none() && inh.autofit.is_some() {
             tb.autofit = inh.autofit;
@@ -928,6 +948,7 @@ fn placeholder_body_pr_map(src: &dyn PartSource, layout_path: Option<&str>, mast
                 ins_b: int_attr(body_pr, "bIns"),
                 num_col: int_attr(body_pr, "numCol"),
                 spc_col: int_attr(body_pr, "spcCol"),
+                rtl_col: body_pr.attr("rtlCol").map(|v| matches!(v, "1" | "true")),
                 ..BodyPrProps::default()
             };
             let na = body_pr.first_child("a:normAutofit");

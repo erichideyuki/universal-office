@@ -24,6 +24,8 @@ export interface EdParagraph {
   endSz?: number;
   bullet?: boolean;
   bulletAutoNum?: string;
+  /** `a:pPr rtl` (front D): a right-to-left paragraph */
+  rtl?: boolean;
 }
 
 export interface EdTextBody {
@@ -117,6 +119,7 @@ export function slideFromWire(s: WireSlide): EdSlide | null {
           if (p.endSz !== undefined) para.endSz = p.endSz;
           if (p.bullet) para.bullet = true;
           if (p.bulletAutoNum !== undefined) para.bulletAutoNum = p.bulletAutoNum;
+          if (p.rtl) para.rtl = true;
           return para;
         }),
       };

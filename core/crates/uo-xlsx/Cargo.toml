@@ -65,6 +65,10 @@ edit = ["grid", "save"]
 # opt-in of the server/.NET build, never in the viewer or editor wasm. A `.xls` input is accepted when `xls` is also on. The
 # Excel-paginated PDF prints the drawings through the viewer's emission (`view`) and the Slides PDF interpreter.
 export = ["read", "grid", "view", "dep:uo-pdf", "dep:uo-fonts", "dep:uo-pptx", "dep:uo-image"]
+# front D: the PDF export shapes complex-script and right-to-left cell text (`uo_fonts::shape`) and orders it by the EXCEL
+# bidi preset; the drawings' text through the Slides PDF's shaping. Only in uo-sheet-export and uo-ffi (gate 1 of
+# uo-fonts-shape: never in the viewer)
+shape = ["export", "uo-fonts/shape", "uo-pptx/shape"]
 
 [dev-dependencies]
 uo-alloc = { path = "../uo-alloc", features = ["global"] }

@@ -169,6 +169,8 @@ fn body(b: &mut Bytes<'_>) -> TextBody {
             hanging_punct: b.flag().then(|| b.flag()),
             font_algn: b.flag().then(|| b.pick(&["t", "ctr", "b"]).into()),
             tabs: None,
+            // front D: right-to-left paragraphs through the mirrored layout and the bidi order
+            rtl: b.flag().then(|| b.flag()),
         }));
         if b.flag() {
             let n = b.below(4);

@@ -28,6 +28,22 @@ use crate::view::drawing::{Drawings, PrintPlaced};
 mod draw;
 use crate::read::model::{BorderEdge, Font, Styles};
 
+/// The underline and the strike of a text item `w` points wide.
+fn decorations(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, t: &TextItem, color: &PdfColor, w: f64) {
+    if t.underline > 0 || t.strike {
+        let th = t.size_pt / 18.0;
+        if t.underline > 0 {
+            page.line(t.x * PT, t.base * PT + th * 2.0, t.x * PT + w, t.base * PT + th * 2.0, color, th, &[]);
+        }
+        if t.underline == 2 {
+            page.line(t.x * PT, t.base * PT + th * 4.0, t.x * PT + w, t.base * PT + th * 4.0, color, th, &[]);
+        }
+        if t.strike {
+            page.line(t.x * PT, t.base * PT - t.size_pt * 0.3, t.x * PT + w, t.base * PT - t.size_pt * 0.3, color, th, &[]);
+        }
+    }
+}
+
 // ───────────────────────────── fonts ─────────────────────────────
 
 /// A caller font: the program (advances), the PDF font, its family and vertical metrics.
@@ -43,6 +59,9 @@ pub(crate) struct Var {
     /// an open script substitute (Noto Sans Arabic, a CJK slice…): only the script fallback draws with it, never a cell
     /// whose family is absent
     script: bool,
+    /// the face the shaper reads (front D: right-to-left and complex-script lines)
+    #[cfg_attr(not(feature = "shape"), allow(dead_code))]
+    pub face: Arc<uo_fonts::face::Face>,
 }
 
 fn lower(s: &str) -> String {
@@ -91,7 +110,7 @@ impl Fonts {
             let serif = uo_fonts::catalog::script_fallbacks::panose_serif(fm.panose.as_ref().map(|p| &p[..]));
             let family = lower(&family);
             let script = is_script_family(&family) || f.name.as_deref().is_some_and(|n| split_slice_family(n).is_some());
-            vars.push(Var { bold: f.bold, italic: f.italic, program, font, family, metrics, serif, script });
+            vars.push(Var { bold: f.bold, italic: f.italic, program, font, family, metrics, serif, script, face: Arc::new(face) });
         }
         Ok(Fonts { vars, cjk: opts.cjk_slices.clone(), wanted: opts.wanted.clone() })
     }
@@ -173,6 +192,18 @@ impl Fonts {
             row_delta: 0.0,
             desc_delta: 0.0,
         })
+    }
+
+    /// [`Fonts::width`] of a cell line drawn with base direction `rtl`: shaped when it needs it (front D, feature `shape`).
+    pub fn line_width(&self, var: usize, text: &[u16], emp: f64, rtl: bool) -> f64 {
+        #[cfg(feature = "shape")]
+        if super::print_shape::needs_shaping(text, rtl)
+            && let Some((_, w)) = super::print_shape::shape_line(self, var, text, emp, rtl)
+        {
+            return w;
+        }
+        let _ = rtl;
+        self.width(var, text, emp)
     }
 
     /// Width (dots) of a text in caller font `var` at `emp` dots (each character in the font that draws it, `glyph_var`).
@@ -277,6 +308,9 @@ struct SheetPlan {
     draws: draw::SheetDraws,
     /// The drawing orders that do not print (`fPrintsWithSheet="0"`).
     no_print: Vec<f64>,
+    /// A right-to-left sheet (`sheetView rightToLeft`): Excel prints its columns mirrored, column A at the right, each cell's
+    /// content as in a left-to-right sheet (measured, front D).
+    rtl: bool,
 }
 
 /// The row facts of a sheet: `(row0 → meta)` and the fonts of each row's cells (for the auto height).
@@ -727,6 +761,7 @@ fn plan_sheet(
             index,
             draws: draw::SheetDraws::default(),
             no_print,
+            rtl: false,
             normal: normal.clone(),
             geom,
             facts,
@@ -787,6 +822,7 @@ fn plan_sheet(
         index,
         draws: draw::SheetDraws::default(),
         no_print,
+        rtl: worksheet(book, index).right_to_left,
     };
     plan.draws = draw::plan_draws(book, index, &plan, styles, &n100);
     // without a print area Excel leaves out the empty pages at the end (measured: cal-*; an empty page between two
@@ -828,6 +864,14 @@ pub(crate) struct TextItem {
     pub clip: Option<[f64; 4]>,
     pub underline: u8,
     pub strike: bool,
+    /// the line's base direction is right to left (front D: the cell's reading order; read by the shaping path)
+    #[cfg_attr(not(feature = "shape"), allow(dead_code))]
+    pub rtl: bool,
+    /// The box (dots, `x0, x1`) the text belongs to — its cell, or its heading — which a right-to-left sheet mirrors; `None`
+    /// for the header and footer (front D)
+    pub cell: Option<[f64; 2]>,
+    /// centred in its box: a right-to-left sheet mirrors it whole (Excel's +DEV centring offset turns with it; measured)
+    pub centered: bool,
 }
 
 /// What a page paints, in dots (the drawings in points: they are emitted as a Slides list of the page).
@@ -970,6 +1014,9 @@ fn layout_page(
                 clip: Some([x, y0, x + w, y0 + plan.heading_h]),
                 underline: 0,
                 strike: false,
+                rtl: false,
+                cell: Some([x, x + w]),
+                centered: true,
             });
         }
         for &(r, y, h) in &prows {
@@ -985,6 +1032,9 @@ fn layout_page(
                 clip: Some([x0, y, x0 + plan.heading_w, y + h]),
                 underline: 0,
                 strike: false,
+                rtl: false,
+                cell: Some([x0, x0 + plan.heading_w]),
+                centered: true,
             });
         }
     }
@@ -1126,8 +1176,41 @@ fn layout_page(
         let cs = draw::segs(&pcols, &plan.title_cols, with_tc, &|c| e.col_edge(c));
         items.draws = plan.draws.place(&rs, &cs);
     }
+    if plan.rtl {
+        mirror_cells(&mut items, fonts, m[0], plan.page_w - m[1]);
+    }
     header_footer(&mut items, pc, fonts, o);
     items
+}
+
+/// A right-to-left sheet's page (front D, measured: Excel prints column A at the right; a cell's text keeps its place inside
+/// the cell, a left-aligned text at the cell's left): the fills, gridlines and borders mirrored about the print area
+/// (`left`..`right`, dots; Excel's +4/+4.5-dot stroke offsets kept to the right), each cell text and heading moved with its
+/// box (a centred one mirrored whole). The drawings are not mirrored (follow-up). Overflowing text keeps the extent of its left-to-right sheet.
+fn mirror_cells(items: &mut PageItems, fonts: &Fonts, left: f64, right: f64) {
+    let axis = left + right;
+    for (r, _) in &mut items.fills {
+        r[0] = axis - r[0] - r[2] + 8.0;
+    }
+    for (l, ..) in &mut items.lines {
+        l[0] = axis - l[0] + 8.5;
+        l[2] = axis - l[2] + 8.5;
+    }
+    for t in &mut items.texts {
+        let Some([c0, c1]) = t.cell else { continue };
+        let shift = (axis - c1) - c0;
+        if t.centered {
+            let tw = fonts.line_width(t.var, &t.text, t.size_pt / PT, t.rtl);
+            t.x = axis - t.x - tw;
+        } else {
+            t.x += shift;
+        }
+        t.cell = Some([c0 + shift, c1 + shift]);
+        if let Some(c) = t.clip.as_mut() {
+            c[0] += shift;
+            c[2] += shift;
+        }
+    }
 }
 
 struct CellArgs<'a, 'b> {
@@ -1199,7 +1282,18 @@ fn cell_text(items: &mut PageItems, a: CellArgs<'_, '_>) {
         Some("centerContinuous") => ha = Some("center"),
         _ => {}
     }
-    let ha = ha.unwrap_or(if a.g.numeric { "right" } else { "left" });
+    // front D: general text aligns by its first strong character (Hebrew right, Latin left; measured, any reading order)
+    let ha = ha.unwrap_or(if a.g.numeric || crate::view::text::general_is_right(&a.g.text) { "right" } else { "left" });
+    let reading_order = xf.and_then(|x| x.reading_order).map_or(0, |v| {
+        if v == 1.0 {
+            1
+        } else if v == 2.0 {
+            2
+        } else {
+            0
+        }
+    });
+    let rtl = crate::view::text::base_is_rtl(reading_order, &a.g.text);
     let wrap = xf.is_some_and(|x| x.wrap_text) && !a.g.numeric;
     let mut lines: Vec<Vec<u16>> = Vec::new();
     if wrap {
@@ -1236,7 +1330,7 @@ fn cell_text(items: &mut PageItems, a: CellArgs<'_, '_>) {
     // the horizontal clip: the cell, or the empty cells it overflows (not for numbers, wrapped or merged texts)
     let mut clip_l = x;
     let mut clip_r = x + w;
-    let tw0 = lines.first().map_or(0.0, |l| a.fonts.width(rf.var, l, rf.emp));
+    let tw0 = lines.first().map_or(0.0, |l| a.fonts.line_width(rf.var, l, rf.emp, rtl));
     if !a.g.numeric && !wrap && !merged && tw0 > w - 2.0 * pad {
         let ci = a.col_ix.get(&a.c).copied().unwrap_or(0);
         let (row, cols, r) = (a.row, &a.area.cols, a.r);
@@ -1273,7 +1367,7 @@ fn cell_text(items: &mut PageItems, a: CellArgs<'_, '_>) {
         if line.is_empty() {
             continue;
         }
-        let tw = a.fonts.width(rf.var, &line, rf.emp);
+        let tw = a.fonts.line_width(rf.var, &line, rf.emp, rtl);
         // the text box of a cell is 8 dots right of the column: left = column + 8 + ceil(MDW/4), right = column end −
         // ceil(MDW/4) (measured, right/centre alignment and the headings)
         let tx = match ha {
@@ -1295,6 +1389,9 @@ fn cell_text(items: &mut PageItems, a: CellArgs<'_, '_>) {
             clip: Some([clip_l, y, clip_r, y + h]),
             underline: font.map_or(0, |f| u8::from(f.underline)),
             strike: font.is_some_and(|f| f.strike),
+            rtl,
+            cell: Some([x, x + w]),
+            centered: ha == "center",
         });
     }
 }
@@ -1696,6 +1793,9 @@ fn hf_section(
                 clip: None,
                 underline: run.underline,
                 strike: run.strike,
+                rtl: false,
+                cell: None,
+                centered: false,
             });
         }
         base += lh;
@@ -1969,6 +2069,37 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, 
         if let Some(c) = t.clip {
             page.push_clip_rect(c[0] * PT, c[1] * PT, (c[2] - c[0]) * PT, (c[3] - c[1]) * PT);
         }
+        // front D: a right-to-left or complex-script line, ordered and shaped (one shaped run per caller font)
+        #[cfg(feature = "shape")]
+        if super::print_shape::needs_shaping(&t.text, t.rtl)
+            && let Some((line, w)) = super::print_shape::shape_line(fonts, t.var, &t.text, t.size_pt / PT, t.rtl)
+        {
+            let mut i = 0;
+            while let Some(g0) = line.get(i) {
+                let mut j = i + 1;
+                while line.get(j).is_some_and(|g| g.var == g0.var) {
+                    j += 1;
+                }
+                if let Some(v) = fonts.vars.get(g0.var) {
+                    let placed: Vec<uo_pdf::PlacedShapedGlyph<'_>> = line[i..j]
+                        .iter()
+                        .map(|g| uo_pdf::PlacedShapedGlyph {
+                            gid: g.gid,
+                            cluster: &g.cluster,
+                            x_pt: (t.x + g.x) * PT,
+                            baseline_from_top_pt: (t.base - g.dy) * PT,
+                        })
+                        .collect();
+                    page.shaped_glyphs(v.font, t.size_pt, &color, &placed, &GlyphOptions { runs: true, ..GlyphOptions::default() });
+                }
+                i = j;
+            }
+            decorations(&mut page, t, &color, w * PT);
+            if t.clip.is_some() {
+                page.pop_clip();
+            }
+            continue;
+        }
         // one glyph run per font: a character the run's font lacks is drawn in its script fallback (`Fonts::glyph_var`)
         let mut glyphs = Vec::with_capacity(t.text.len());
         let mut pen = t.x * PT;
@@ -1992,19 +2123,7 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, 
         {
             page.glyphs(c.font, t.size_pt, &color, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
         }
-        if t.underline > 0 || t.strike {
-            let w = pen - t.x * PT;
-            let th = t.size_pt / 18.0;
-            if t.underline > 0 {
-                page.line(t.x * PT, t.base * PT + th * 2.0, t.x * PT + w, t.base * PT + th * 2.0, &color, th, &[]);
-            }
-            if t.underline == 2 {
-                page.line(t.x * PT, t.base * PT + th * 4.0, t.x * PT + w, t.base * PT + th * 4.0, &color, th, &[]);
-            }
-            if t.strike {
-                page.line(t.x * PT, t.base * PT - t.size_pt * 0.3, t.x * PT + w, t.base * PT - t.size_pt * 0.3, &color, th, &[]);
-            }
-        }
+        decorations(&mut page, t, &color, pen - t.x * PT);
         if t.clip.is_some() {
             page.pop_clip();
         }

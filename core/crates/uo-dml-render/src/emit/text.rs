@@ -21,6 +21,8 @@ use super::paint::{self, image_tile, inset_rect, is_gradient, make_linear_gradie
 use super::shape::box_base;
 use super::shape::{Fit, shape_filled};
 use crate::model::{EMU_PER_POINT, Fill, OuterShadow, Shape, TextBody};
+use std::borrow::Cow;
+
 use crate::text::{LayoutError, LayoutFont, LayoutTextOptions, Measurer, PlacedRun, TextLayoutResult, layout_text_body};
 
 /// `DEFAULT_TITLE_PT` / `DEFAULT_BODY_PT` (render.ts:24-25).
@@ -317,6 +319,7 @@ fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64,
                     outline: None,
                     underline: None,
                     strike: None,
+                    rtl: b.rtl,
                 });
             }
             if gate {
@@ -620,13 +623,17 @@ fn draw_run(
             rect: [tx, by - size_px * 0.9, link_w, size_px * 1.2],
         });
     }
+    // front D: the fit's letter spacing would pull a joining script's letters apart (the browser and the PDF space every
+    // glyph); PowerPoint's own `spc` still applies (measured, ara-tnr-spc)
+    let joining = !cx.env.rules.ts_no_bidi
+        && has_joining_script(piece.map_or(Cow::Borrowed(r.text.as_str()), |u| Cow::Owned(String::from_utf16_lossy(u))).as_ref());
     cx.text_run(TextRun {
         text: span,
         font,
         x: tx,
         y: by,
         laid_w,
-        fit_allowed: !has_st,
+        fit_allowed: !has_st && !joining,
         letter_spacing_px: ls,
         kern: f.kern,
         fill,
@@ -637,7 +644,17 @@ fn draw_run(
         outline,
         underline,
         strike,
+        rtl: r.rtl,
     });
+}
+
+/// A cursive joining script (Arabic, Syriac, Thaana's neighbours N'Ko, Mandaic, Mongolian, Adlam, Hanifi Rohingya): letter
+/// spacing would break the joins between its letters.
+fn has_joining_script(text: &str) -> bool {
+    text.chars().any(|c| {
+        matches!(u32::from(c), 0x0600..=0x074F | 0x0750..=0x077F | 0x07C0..=0x07FF | 0x0840..=0x085F | 0x0860..=0x086F | 0x0870..=0x08FF
+            | 0x1800..=0x18AF | 0xFB50..=0xFDFF | 0xFE70..=0xFEFF | 0x10D00..=0x10D3F | 0x1E900..=0x1E95F)
+    })
 }
 
 // ------------------------------------------------------------------------------------------------ WordArt
