@@ -1283,3 +1283,16 @@ base commit 77de5b26 and front D in the same environment (the base run in a sepa
 folders: the open fonts plus the git-ignored script fonts and CJK slices of the main checkout), all decks with Hebrew,
 Arabic, Indic or Thai text or `rtl`/`rtlCol`; the other 46 rows keep their committed values (base = front D there). In a
 tree without the git-ignored script fonts most rows of that file differ before and after front D alike.
+
+**Module sizes** (front D, `--profile wasm`, before = 77de5b26 built the same way; raw / gzip -9 / brotli -q 11, bytes):
+
+| Module | Before | After | Δ |
+|---|---|---|---|
+| `uo-slides.wasm` (`slides`, the viewer: bidi tables and the RTL layout, no shaper) | 3,007,618 / 1,084,313 / 805,536 | 3,061,569 / 1,106,952 / 821,915 | +53,951 / +22,639 / +16,379 |
+| `uo-slides-export.wasm` (`slides-export`: harfrust now linked) | 3,772,694 / 1,360,920 / 1,006,439 | 4,887,158 / 1,748,579 / 1,294,850 | +1,114,464 / +387,659 / +288,411 |
+| `uo-sheet-editor.wasm` (`sheet,sheet-edit`: Excel's direction rules, the Slides layout of drawings) | 6,910,073 / 2,407,304 / 1,680,976 | 6,964,560 / 2,431,878 / 1,697,042 | +54,487 / +24,574 / +16,066 |
+| `uo-sheet-export.wasm` (`sheet-export`: harfrust now linked) | 4,451,720 / 1,627,558 / 1,182,279 | 5,577,604 / 2,021,689 / 1,467,910 | +1,125,884 / +394,131 / +285,631 |
+
+The export modules grow by what `uo-fonts-shape.md` measured for a module that calls the shaper (+1.05 MB raw, +357 KB gzip
+in uo-write); the viewers do not link harfrust. All four validate against the Safari 15 feature set (`wasm-tools validate
+--features=-all,wasm1,mutable-global,saturating-float-to-int,sign-extension,reference-types,multi-value,bulk-memory`).
