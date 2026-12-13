@@ -68,6 +68,12 @@ pub trait FontSource {
         let _ = (family, cp);
         None
     }
+
+    /// Whether complex-script and right-to-left text is shaped (front D; feature `shape`): `false` for a plain source; the
+    /// PDF's wrapper answers it from the deck's `SlidesRules::ts_no_bidi` (the frozen TS drew one glyph per code point).
+    fn shapes(&self) -> bool {
+        false
+    }
 }
 
 /// The face drawing `cp` for one family of PowerPoint's list (script substitutes, 2026-12, record `uo-pdf.md` "Script
@@ -152,6 +158,8 @@ pub(crate) struct PdfFonts<'a> {
     pub inner: &'a dyn FontSource,
     pub ts: bool,
     pub unknown_latin: bool,
+    /// complex-script and right-to-left text shaped (front D; `!SlidesRules::ts_no_bidi`)
+    pub shape: bool,
 }
 
 impl FontSource for PdfFonts<'_> {
@@ -190,6 +198,10 @@ impl FontSource for PdfFonts<'_> {
 
     fn cjk_slice_family(&self, family: &str, cp: u32) -> Option<String> {
         self.inner.cjk_slice_family(family, cp)
+    }
+
+    fn shapes(&self) -> bool {
+        self.shape || self.inner.shapes()
     }
 }
 
@@ -408,12 +420,14 @@ pub fn text_width(face: &Face, size_px: f64, kerning: bool, spacing_px: f64, tex
 /// per character). Shared by the measure filler, the PDF text and the raster text so the three agree.
 pub(crate) struct FaceChooser<'a> {
     pub primary: Arc<Face>,
-    fonts: &'a dyn FontSource,
+    pub(crate) fonts: &'a dyn FontSource,
     bold: bool,
     italic: bool,
     /// the run's fallback context (`None`: the source's plain [`FontSource::fallback`])
     ctx: Option<FontFallback>,
     memo: FxHashMap<u32, Option<Arc<Face>>>,
+    /// the run is drawn right to left (`TextRun::rtl`, front D): its text is ordered with an RTL base
+    pub rtl: bool,
 }
 
 impl<'a> FaceChooser<'a> {
@@ -425,7 +439,7 @@ impl<'a> FaceChooser<'a> {
         italic: bool,
         ctx: Option<FontFallback>,
     ) -> FaceChooser<'a> {
-        FaceChooser { primary, fonts, bold, italic, ctx, memo: FxHashMap::default() }
+        FaceChooser { primary, fonts, bold, italic, ctx, memo: FxHashMap::default(), rtl: false }
     }
 
     /// The face that draws `cp`: `None` when no face has it (the primary's `.notdef` stands in).
@@ -460,12 +474,41 @@ pub(crate) struct Placed {
     pub gid: u32,
     pub cp: u32,
     pub x: f64,
+    /// A shaped glyph (front D): the text of its cluster for the ToUnicode (`Some(empty)` for the second and later glyphs
+    /// of a cluster) and its offset up (px). `None`: the glyph of `cp` from the cmap.
+    pub shaped: Option<Shaped>,
+}
+
+/// What a shaped glyph adds to [`Placed`].
+pub(crate) struct Shaped {
+    pub cluster: Box<[u32]>,
+    pub dy: f64,
+}
+
+/// The glyphs of `text` placed with the faces of `ch` and the total width: shaped (front D, [`FontSource::shapes`]) when the
+/// text holds a complex script or the run is right to left, else [`place_plain`].
+pub(crate) fn place_glyphs(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool, spacing_px: f64, text: &str) -> (Vec<Placed>, f64) {
+    #[cfg(feature = "shape")]
+    if ch.fonts.shapes()
+        && (ch.rtl || has_complex(text))
+        && let Some(r) = super::shape::place_shaped(ch, size_px, kerning, spacing_px, text)
+    {
+        return r;
+    }
+    place_plain(ch, size_px, kerning, spacing_px, text)
+}
+
+/// A complex-script character (`uo_dml_render::text::fallback::CharClass::Complex`) in `text`.
+pub(crate) fn has_complex(text: &str) -> bool {
+    text.chars().any(|c| {
+        uo_dml_render::text::fallback::char_class(u32::from(c), &FallbackCtx::default()) == uo_dml_render::text::fallback::CharClass::Complex
+    })
 }
 
 /// The glyphs of `text` placed with the faces of `ch` (advances, the pair kerning between consecutive glyphs of the
-/// same face, the letter spacing after every character) and the total width. A run its primary face fully covers
-/// gives exactly [`text_width`].
-pub(crate) fn place_glyphs(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool, spacing_px: f64, text: &str) -> (Vec<Placed>, f64) {
+/// same face, the letter spacing after every character) and the total width, one glyph per code point. A run its
+/// primary face fully covers gives exactly [`text_width`].
+pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool, spacing_px: f64, text: &str) -> (Vec<Placed>, f64) {
     let mut out = Vec::with_capacity(text.len());
     let mut x = 0.0;
     let mut prev: Option<(u32, usize)> = None;
@@ -485,7 +528,7 @@ pub(crate) fn place_glyphs(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool
         {
             x += f64::from(adv_face.kern_units(pg, gid)) * size_px / upem;
         }
-        out.push(Placed { face: face.clone(), gid, cp, x });
+        out.push(Placed { face: face.clone(), gid, cp, x, shaped: None });
         x += f64::from(adv_face.advance_width(gid)) * size_px / upem + spacing_px;
         prev = face.is_some().then_some((gid, id));
     }
@@ -521,16 +564,14 @@ pub(crate) fn text_width_ctx(
     text: &str,
     ctx: Option<&FontFallback>,
 ) -> f64 {
-    let complex = fonts.routes_complex()
-        && text.chars().any(|c| {
-            uo_dml_render::text::fallback::char_class(u32::from(c), &FallbackCtx::default())
-                == uo_dml_render::text::fallback::CharClass::Complex
-        });
+    let complex = (fonts.routes_complex() || fonts.shapes()) && has_complex(text);
     if !complex && text.chars().all(|c| face.glyph_id(u32::from(c)) != 0) {
         return text_width(face, size_px, kerning, spacing_px, text);
     }
     let mut ch = FaceChooser::with_ctx(fonts, Arc::clone(face), bold, italic, ctx.cloned());
-    if text.chars().all(|c| ch.face_for(u32::from(c)).is_none_or(|f| Arc::ptr_eq(&f, face))) {
+    // a complex text the source shapes measures shaped (front D)
+    let shaped = complex && fonts.shapes();
+    if !shaped && text.chars().all(|c| ch.face_for(u32::from(c)).is_none_or(|f| Arc::ptr_eq(&f, face))) {
         return text_width(face, size_px, kerning, spacing_px, text);
     }
     place_glyphs(&mut ch, size_px, kerning, spacing_px, text).1
@@ -549,6 +590,7 @@ pub fn fill_measures(deck: &Deck, fonts: &dyn FontSource, table: &mut MeasureTab
             ts_fallback_fonts: rules.ts_fallback_fonts,
             ts_first_baseline: rules.ts_first_baseline,
             unknown_latin: !rules.ts_unknown_latin,
+            shape: !rules.ts_no_bidi,
         },
         &src,
     );
@@ -565,6 +607,8 @@ pub struct MeasureRules {
     /// `!SlidesRules::ts_unknown_latin`). Off by default: a host without a deck (the Sheet print's drawings) keeps its own
     /// default face.
     pub unknown_latin: bool,
+    /// Complex-script and right-to-left text measured shaped (front D; a deck's `!SlidesRules::ts_no_bidi`).
+    pub shape: bool,
 }
 
 /// [`fill_measures`] without a deck: the media sizes come from `media` (the Sheet print's drawings, whose package is not a
@@ -577,7 +621,7 @@ pub fn fill_measures_with(
     media_src: &dyn PartSource,
 ) {
     // the fallback rule and the context-carrying family names (a no-op over a source already wrapped)
-    let policy = PdfFonts { inner: fonts, ts: rules.ts_fallback_fonts, unknown_latin: rules.unknown_latin };
+    let policy = PdfFonts { inner: fonts, ts: rules.ts_fallback_fonts, unknown_latin: rules.unknown_latin, shape: rules.shape };
     let fonts: &dyn FontSource = &policy;
     // the font box of the first-line baseline: PowerPoint's OS/2 line box, or the hhea metrics the TS measured
     let ppt_box = !rules.ts_first_baseline;

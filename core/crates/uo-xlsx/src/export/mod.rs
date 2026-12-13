@@ -20,6 +20,8 @@ mod ods;
 mod pdf;
 mod print;
 mod print_metrics;
+#[cfg(feature = "shape")]
+mod print_shape;
 mod print_setup;
 mod xml2003;
 
