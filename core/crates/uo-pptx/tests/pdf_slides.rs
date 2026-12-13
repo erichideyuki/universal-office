@@ -130,8 +130,13 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
         }
         assert_eq!(out.report.pages as usize, count, "{name}: report pages");
         let (text, unknown) = v.text();
-        assert_eq!(unknown, 0, "{name}: glyphs the ToUnicode maps do not know");
-        assert_eq!(text.chars().count() as u64, out.report.glyphs, "{name}: extracted characters vs glyphs drawn");
+        // a shaped glyph past the first of its cluster has no text; a multi-character cluster gives its whole text (front D)
+        assert_eq!(unknown as u64, out.report.glyphs_without_text, "{name}: glyphs the ToUnicode maps do not know");
+        assert_eq!(
+            text.chars().count() as u64,
+            out.report.glyphs - out.report.glyphs_without_text + out.report.cluster_extra_chars,
+            "{name}: extracted characters vs glyphs drawn"
+        );
         n_pdf += 1;
         pages += count;
         bytes_total += out.bytes.len();
@@ -195,8 +200,10 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
 
 /// `(links, off the page, not written, hidden slides)` of the 538 decks under PowerPoint's rules. Was (11713, 9102, 1494, 14)
 /// before 0.9.4's hidden shapes (not drawn under PowerPoint's rules: 11674, 9087, 1477) and P10 (2026-12-01: an unknown
-/// latin family drawn in Calibri/Carlito, not Liberation Sans, wraps some linked lines differently).
-const PP_LINKS: (u64, u64, u64, usize) = (11629, 9059, 1474, 14);
+/// latin family drawn in Calibri/Carlito, not Liberation Sans, wraps some linked lines differently), and (11629, 9059, 1474,
+/// 14) before front D (2026-12-13: right-to-left paragraphs laid out mirrored and cut at their bidi levels, so a linked run of
+/// mixed direction is several pieces and a mirrored line can come back onto the page).
+const PP_LINKS: (u64, u64, u64, usize) = (11634, 9054, 1478, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.

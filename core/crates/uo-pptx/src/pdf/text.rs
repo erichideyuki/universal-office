@@ -23,6 +23,23 @@ use uo_dml_render::text::split_face;
 
 use super::measure::{FaceChooser, place_glyphs, text_width_ctx};
 
+/// What a glyph block drew: its glyphs, the shaped ones without text of their own and the extra code points of the
+/// multi-character clusters (front D).
+#[derive(Clone, Copy)]
+struct Drawn {
+    glyphs: u64,
+    no_text: u64,
+    extra_chars: u64,
+}
+
+impl Drawn {
+    fn add_to(self, r: &mut super::PdfReport) {
+        r.glyphs += self.glyphs;
+        r.glyphs_without_text += self.no_text;
+        r.cluster_extra_chars += self.extra_chars;
+    }
+}
+
 /// A font of the list as the PDF uses it: the embedded entry and the variant asked for.
 #[derive(Clone)]
 pub(super) struct RunFont {
@@ -125,7 +142,7 @@ impl Interp<'_, '_> {
     /// `BT ... ET` of the glyphs of `text` at `(x, y)` (user space, baseline) and the number of glyphs drawn: each
     /// glyph at the pen position of the layout, in its face's embedded font.
     #[allow(clippy::too_many_arguments)]
-    fn glyph_block(&mut self, f: &RunFont, size: f64, x: f64, y: f64, text: &str, kern: bool, spacing: f64, mode: u8) -> (String, u64) {
+    fn glyph_block(&mut self, f: &RunFont, size: f64, x: f64, y: f64, text: &str, kern: bool, spacing: f64, mode: u8) -> (String, Drawn) {
         let (placed, _) = place_glyphs(&mut self.chooser(f), size, kern, spacing, text);
         let mut out = String::new();
         out.push_str("BT\n");
@@ -137,6 +154,7 @@ impl Interp<'_, '_> {
         }
         out.push_str(&format!("1 0 0 -1 {} {} Tm\n", n(x), n(y)));
         let (mut glyphs, mut missing, mut fallback) = (0u64, 0u64, 0u64);
+        let (mut no_text, mut extra_chars) = (0u64, 0u64);
         let mut cur_font: Option<uo_pdf::FontId> = None;
         let (mut open_arr, mut open_hex) = (false, false);
         // where the PDF pen is after the last glyph shown, px from the run's start
@@ -216,6 +234,12 @@ impl Interp<'_, '_> {
             }
             out.push_str(&format!("{cid:04x}"));
             glyphs += 1;
+            if let Some(sh) = &g.shaped {
+                match sh.cluster.len() {
+                    0 => no_text += 1,
+                    n => extra_chars += n as u64 - 1,
+                }
+            }
             if !Arc::ptr_eq(&entry, &f.entry) {
                 fallback += 1;
             }
@@ -245,7 +269,7 @@ impl Interp<'_, '_> {
             self.count("glyph:missing");
         }
         self.w.report.fallback_glyphs += fallback;
-        (out, glyphs)
+        (out, Drawn { glyphs, no_text, extra_chars })
     }
 
     /// `ctx.fillText(text, x, y)` under the current font, fill, alignment and baseline (the chart engine's labels):
@@ -368,7 +392,7 @@ impl Interp<'_, '_> {
         {
             let a = self.t.cur.alpha * c.3;
             let (blk, g) = self.glyph_block(&f, size, x, y, &text, kern, spacing, 1);
-            self.w.report.glyphs += g;
+            g.add_to(&mut self.w.report);
             let saved = (self.t.cur.pdf_gs, self.t.cur.pdf_fill, self.t.cur.pdf_stroke);
             self.put("q\n");
             self.sync_gs(a, None);
@@ -454,22 +478,22 @@ impl Interp<'_, '_> {
                 let radial = matches!(fill, PaintVal::Radial(_));
                 let (blk, g) = self.glyph_block(f, size, x, y, text, kern, spacing, 7);
                 // no glyph shown: an empty text clip (pdfium ignores it at `ET` and paints the shading unclipped)
-                if g == 0 {
+                if g.glyphs == 0 {
                     return;
                 }
                 let bounds = [x, y - size, x + width, y + size * 0.3];
                 if self.fill_gradient(radial, *i, &blk, bounds, a_mul) {
-                    self.w.report.glyphs += g;
+                    g.add_to(&mut self.w.report);
                 }
             }
             PaintVal::Spec(g) => {
                 let (blk, gl) = self.glyph_block(f, size, x, y, text, kern, spacing, 7);
-                if gl == 0 {
+                if gl.glyphs == 0 {
                     return;
                 }
                 let bounds = [x, y - size, x + width, y + size * 0.3];
                 if self.fill_spec(g, &blk, bounds, a_mul) {
-                    self.w.report.glyphs += gl;
+                    gl.add_to(&mut self.w.report);
                 }
             }
             PaintVal::Pattern(pv) => {
@@ -478,7 +502,7 @@ impl Interp<'_, '_> {
                     return;
                 }
                 let (blk, g) = self.glyph_block(f, size, x, y, text, kern, spacing, 0);
-                self.w.report.glyphs += g;
+                g.add_to(&mut self.w.report);
                 let saved = (self.t.cur.pdf_gs, self.t.cur.pdf_fill, self.t.cur.pdf_stroke);
                 self.put("q\n");
                 self.sync_gs(alpha, None);
@@ -495,7 +519,7 @@ impl Interp<'_, '_> {
                     return;
                 }
                 let (blk, g) = self.glyph_block(f, size, x, y, text, kern, spacing, 0);
-                self.w.report.glyphs += g;
+                g.add_to(&mut self.w.report);
                 self.sync_gs(a, None);
                 self.sync_fill_color(c);
                 self.put(&blk);

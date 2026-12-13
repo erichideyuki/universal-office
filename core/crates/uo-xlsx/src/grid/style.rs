@@ -293,11 +293,15 @@ impl StyleTable {
             wrap: xf.wrap_text,
             indent: xf.indent.unwrap_or(0.0),
             rotation: xf.text_rotation.unwrap_or(0.0),
-            reading_order: match xf.reading_order {
-                Some(v) if v == 1.0 => 1,
-                Some(v) if v == 2.0 => 2,
-                _ => 0,
-            },
+            reading_order: xf.reading_order.map_or(0, |v| {
+                if v == 1.0 {
+                    1
+                } else if v == 2.0 {
+                    2
+                } else {
+                    0
+                }
+            }),
             fit,
         }
     }

@@ -309,7 +309,22 @@ impl BodyPrProps {
         macro_rules! pick {
             ($($f:ident),*) => { BodyPrProps { $($f: o.$f.clone().or_else(|| self.$f.clone())),* } };
         }
-        pick!(anchor, wrap, spc_first_last_para, vert, ins_l, ins_t, ins_r, ins_b, num_col, spc_col, autofit, font_scale, ln_spc_reduction, rtl_col)
+        pick!(
+            anchor,
+            wrap,
+            spc_first_last_para,
+            vert,
+            ins_l,
+            ins_t,
+            ins_r,
+            ins_b,
+            num_col,
+            spc_col,
+            autofit,
+            font_scale,
+            ln_spc_reduction,
+            rtl_col
+        )
     }
 }
 

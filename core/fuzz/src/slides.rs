@@ -146,6 +146,7 @@ fn valid_list(rng: &mut Rng, res: &mut SlidesResources) -> s::SlidesList {
             outline: None,
             underline: None,
             strike: None,
+            rtl: rng.bool(),
         });
     }
     let n = rng.below(60);

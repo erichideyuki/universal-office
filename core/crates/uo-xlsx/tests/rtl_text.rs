@@ -15,8 +15,8 @@ use std::path::Path;
 use std::sync::Arc;
 
 use json::J;
-use uo_xlsx::export::{self, PdfFont, PdfOptions};
 use uo_xlsx::book::ReadLimits;
+use uo_xlsx::export::{self, PdfFont, PdfOptions};
 use uo_xlsx::rules::SheetRules;
 
 fn root() -> std::path::PathBuf {
@@ -38,7 +38,7 @@ fn excel_visual(line: &J) -> String {
             s.push_str(t);
         }
     }
-    s.chars().filter(|c| !c.is_whitespace()).collect()
+    s.chars().filter(|&c| !uo_jsnum::text::is_js_space(c)).collect()
 }
 
 /// Our visual string of `text` with base `rtl` under the EXCEL preset (mirrored characters as their own code point, as
@@ -49,7 +49,12 @@ fn our_visual(text: &str, rtl: bool) -> String {
     resolve_str(text, if rtl { BaseDirection::Rtl } else { BaseDirection::Ltr }, &[], &[], &BidiRules::EXCEL, &mut s, &mut p);
     let mut order = Vec::new();
     line_visual_to_logical(&p, 0..u32::try_from(text.len()).unwrap(), &mut s, &mut order);
-    order.iter().filter(|&&b| text.is_char_boundary(b as usize)).filter_map(|&b| text[b as usize..].chars().next()).filter(|c| !c.is_whitespace()).collect()
+    order
+        .iter()
+        .filter(|&&b| text.is_char_boundary(b as usize))
+        .filter_map(|&b| text[b as usize..].chars().next())
+        .filter(|&c| !uo_jsnum::text::is_js_space(c))
+        .collect()
 }
 
 /// The rows of a sheet (the cases) with Excel's printed lines in row order (one line per row, the wrapped rows several).

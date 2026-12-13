@@ -625,7 +625,8 @@ fn draw_run(
     }
     // front D: the fit's letter spacing would pull a joining script's letters apart (the browser and the PDF space every
     // glyph); PowerPoint's own `spc` still applies (measured, ara-tnr-spc)
-    let joining = !cx.env.rules.ts_no_bidi && has_joining_script(piece.map_or(Cow::Borrowed(r.text.as_str()), |u| Cow::Owned(String::from_utf16_lossy(u))).as_ref());
+    let joining = !cx.env.rules.ts_no_bidi
+        && has_joining_script(piece.map_or(Cow::Borrowed(r.text.as_str()), |u| Cow::Owned(String::from_utf16_lossy(u))).as_ref());
     cx.text_run(TextRun {
         text: span,
         font,

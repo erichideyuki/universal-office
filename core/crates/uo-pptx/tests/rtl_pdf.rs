@@ -92,7 +92,15 @@ fn rtl_text_is_shaped_ordered_and_keeps_its_text() {
     let mut scratch = ShapeScratch::new();
     for it in items.iter().rev() {
         let mut g = Vec::new();
-        let req = ShapeRequest { text: &units, range: it.range.clone(), script: it.script, direction: Dir::Rtl, language: None, features: &[], cluster_level: ClusterLevel::MonotoneCharacters };
+        let req = ShapeRequest {
+            text: &units,
+            range: it.range.clone(),
+            script: it.script,
+            direction: Dir::Rtl,
+            language: None,
+            features: &[],
+            cluster_level: ClusterLevel::MonotoneCharacters,
+        };
         naskh.shape(&req, &mut scratch, &mut g).unwrap();
         glyphs.extend(g);
     }

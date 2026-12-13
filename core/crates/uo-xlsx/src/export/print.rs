@@ -44,12 +44,6 @@ fn decorations(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, t: &TextItem, color: 
     }
 }
 
-/// The dots per em of a text item at `size_pt` (its glyphs are placed in points: `size_pt / PT`).
-#[cfg(feature = "shape")]
-fn uo_fonts_emp(size_pt: f64, _v: &Var) -> f64 {
-    size_pt / PT
-}
-
 // ───────────────────────────── fonts ─────────────────────────────
 
 /// A caller font: the program (advances), the PDF font, its family and vertical metrics.
@@ -1290,11 +1284,15 @@ fn cell_text(items: &mut PageItems, a: CellArgs<'_, '_>) {
     }
     // front D: general text aligns by its first strong character (Hebrew right, Latin left; measured, any reading order)
     let ha = ha.unwrap_or(if a.g.numeric || crate::view::text::general_is_right(&a.g.text) { "right" } else { "left" });
-    let reading_order = match xf.and_then(|x| x.reading_order) {
-        Some(v) if v == 1.0 => 1,
-        Some(v) if v == 2.0 => 2,
-        _ => 0,
-    };
+    let reading_order = xf.and_then(|x| x.reading_order).map_or(0, |v| {
+        if v == 1.0 {
+            1
+        } else if v == 2.0 {
+            2
+        } else {
+            0
+        }
+    });
     let rtl = crate::view::text::base_is_rtl(reading_order, &a.g.text);
     let wrap = xf.is_some_and(|x| x.wrap_text) && !a.g.numeric;
     let mut lines: Vec<Vec<u16>> = Vec::new();
@@ -2074,8 +2072,7 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, 
         // front D: a right-to-left or complex-script line, ordered and shaped (one shaped run per caller font)
         #[cfg(feature = "shape")]
         if super::print_shape::needs_shaping(&t.text, t.rtl)
-            && let Some(v0) = fonts.vars.get(t.var)
-            && let Some((line, w)) = super::print_shape::shape_line(fonts, t.var, &t.text, uo_fonts_emp(t.size_pt, v0), t.rtl)
+            && let Some((line, w)) = super::print_shape::shape_line(fonts, t.var, &t.text, t.size_pt / PT, t.rtl)
         {
             let mut i = 0;
             while let Some(g0) = line.get(i) {

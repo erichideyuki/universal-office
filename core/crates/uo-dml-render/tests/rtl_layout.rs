@@ -4,7 +4,7 @@
 //! same advances: every word of every line is compared — its text, its left and right edges (pt, within the 1/8-pt grid
 //! PowerPoint rounds to) and the order of the words on the line. The XML of each case goes through the reader
 //! (`read_tx_body`: `a:pPr rtl`, `a:bodyPr rtlCol`, bullets) under PowerPoint's rules; the TS rules keep the old layout.
-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::too_many_arguments, clippy::type_complexity)]
 
 #[path = "../../uo-text/tests/support/json.rs"]
 mod json;
@@ -14,7 +14,9 @@ use std::sync::Arc;
 use json::J;
 use uo_dml_render::SlidesRules;
 use uo_dml_render::model::TextBody;
-use uo_dml_render::text::{LayoutTextOptions, MAX_ROUNDS, MeasureReq, MeasureTable, Measurer, TextLayoutResult, layout_text_body, need_measures};
+use uo_dml_render::text::{
+    LayoutTextOptions, MAX_ROUNDS, MeasureReq, MeasureTable, Measurer, TextLayoutResult, layout_text_body, need_measures,
+};
 use uo_fonts::Face;
 
 const EMU: f64 = 12700.0;
@@ -167,7 +169,7 @@ fn words(fonts: &Fonts, bold: bool, text: &str, rtl: bool, l: f64, r: f64, size:
     let mut pos = if rtl { r } else { l };
     let flush = |cur: &mut String, a: f64, b: f64, out: &mut Vec<(String, f64, f64)>| {
         if !cur.is_empty() {
-            out.push((std::mem::take(cur), a.min(b), a.max(b)));
+            out.push((std::mem::take(cur), uo_jsnum::math::min(a, b), uo_jsnum::math::max(a, b)));
         }
     };
     // a word: letters and digits, or one punctuation mark (PowerPoint draws punctuation as elements of its own)
@@ -227,7 +229,10 @@ const SKIP: &[(&str, &str)] = &[
     ("runlang", "bidi order of hand-made run languages: oracle round 2"),
     ("onerun", "bidi order of hand-made run languages: oracle round 2"),
     ("rtl-wrap-mixed", "bidi order of a wrapped mixed line: oracle round 2"),
-    ("columns", "the column break: PowerPoint keeps a line whose top is inside the box (3 lines of 28.8 pt in 58 pt), the layout moves it when its bottom passes — an LTR rule, recorded, not front D; the column order is `columns_run_right_to_left`"),
+    (
+        "columns",
+        "the column break: PowerPoint keeps a line whose top is inside the box (3 lines of 28.8 pt in 58 pt), the layout moves it when its bottom passes — an LTR rule, recorded, not front D; the column order is `columns_run_right_to_left`",
+    ),
     ("rtl-mixed-", "a space between a number and Hebrew in a run of another language: oracle round 2 (run languages)"),
 ];
 
@@ -245,8 +250,12 @@ fn powerpoint_right_to_left_paragraphs() {
         }
         n += 1;
         let bx = case.get("box").unwrap();
-        let (bx_x, bx_y, bx_w, bx_h) =
-            (bx.get("x").and_then(J::num).unwrap(), bx.get("y").and_then(J::num).unwrap(), bx.get("w").and_then(J::num).unwrap(), bx.get("h").and_then(J::num).unwrap());
+        let (bx_x, bx_y, bx_w, bx_h) = (
+            bx.get("x").and_then(J::num).unwrap(),
+            bx.get("y").and_then(J::num).unwrap(),
+            bx.get("w").and_then(J::num).unwrap(),
+            bx.get("h").and_then(J::num).unwrap(),
+        );
         let tb = body_of(case);
         let lay = lay(&fonts, &tb, bx_w * EMU, bx_h * EMU, SlidesRules::default());
         // PowerPoint's lines of this box: the fixture's window around the box also catches the lines of its neighbours, so
@@ -307,7 +316,13 @@ fn powerpoint_right_to_left_paragraphs() {
                 }
             }
         } else {
-            bad.push(format!("{} words, ours {}: {:?} | {:?}", wf.len(), gf.len(), wf.iter().map(|w| &w.0).collect::<Vec<_>>(), gf.iter().map(|w| &w.0).collect::<Vec<_>>()));
+            bad.push(format!(
+                "{} words, ours {}: {:?} | {:?}",
+                wf.len(),
+                gf.len(),
+                wf.iter().map(|w| &w.0).collect::<Vec<_>>(),
+                gf.iter().map(|w| &w.0).collect::<Vec<_>>()
+            ));
         }
         if bad.is_empty() {
             ok += 1;

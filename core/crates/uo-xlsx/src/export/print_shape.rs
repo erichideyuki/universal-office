@@ -6,7 +6,7 @@
 //! GDI advances (`Fonts::width`). Glyphs come out left to right with their caller font, cluster text (ToUnicode through
 //! `uo_pdf::PageWriter::shaped_glyphs`) and offsets.
 
-use uo_fonts::shape::{ClusterLevel, Dir, ShapeItem, ShapeScratch, ShapedGlyph, itemize, ShapeRequest};
+use uo_fonts::shape::{ClusterLevel, Dir, ShapeItem, ShapeRequest, ShapeScratch, ShapedGlyph, itemize};
 use uo_jsnum::math;
 use uo_text::bidi::{BaseDirection, BidiParagraph, BidiRules, BidiScratch, Level, VisualRun, line_levels, line_visual_runs, resolve_utf16};
 
@@ -31,7 +31,10 @@ pub(crate) fn needs_shaping(text: &[u16], rtl: bool) -> bool {
         let cp = c.map_or(0xFFFD, u32::from);
         cp >= 0x0590
             && (crate::grid::is_complex(&[u16::try_from(cp).unwrap_or(0)])
-                || matches!(uo_text::bidi::bidi_class(cp), uo_text::bidi::BidiClass::R | uo_text::bidi::BidiClass::AL | uo_text::bidi::BidiClass::AN))
+                || matches!(
+                    uo_text::bidi::bidi_class(cp),
+                    uo_text::bidi::BidiClass::R | uo_text::bidi::BidiClass::AL | uo_text::bidi::BidiClass::AN
+                ))
     })
 }
 
@@ -90,7 +93,12 @@ pub(crate) fn shape_line(fonts: &Fonts, var: usize, text: &[u16], emp: f64, rtl:
             let upem = f64::from(face.metrics().units_per_em.max(1));
             let kd = emp / upem;
             items.clear();
-            itemize(text.get(range.clone()).unwrap_or(&[]), levels.get(range.clone()).unwrap_or(&[]), face.limits().max_shape_units, &mut items);
+            itemize(
+                text.get(range.clone()).unwrap_or(&[]),
+                levels.get(range.clone()).unwrap_or(&[]),
+                face.limits().max_shape_units,
+                &mut items,
+            );
             let item_order: Vec<usize> = if odd { (0..items.len()).rev().collect() } else { (0..items.len()).collect() };
             for ii in item_order {
                 let Some(it) = items.get(ii) else { continue };
@@ -126,7 +134,13 @@ pub(crate) fn shape_line(fonts: &Fonts, var: usize, text: &[u16], emp: f64, rtl:
                         }
                         v
                     };
-                    out.push(LineGlyph { var: v, gid: g.gid, cluster, x: pen + f64::from(g.x_offset) * kd, dy: f64::from(g.y_offset) * kd });
+                    out.push(LineGlyph {
+                        var: v,
+                        gid: g.gid,
+                        cluster,
+                        x: pen + f64::from(g.x_offset) * kd,
+                        dy: f64::from(g.y_offset) * kd,
+                    });
                     // whole dots per advance (Excel's GDI advances at the printer resolution)
                     pen += math::round(f64::from(g.x_advance) * kd);
                 }

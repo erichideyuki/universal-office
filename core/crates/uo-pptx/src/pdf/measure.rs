@@ -501,7 +501,8 @@ pub(crate) fn place_glyphs(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool
 /// A complex-script character (`uo_dml_render::text::fallback::CharClass::Complex`) in `text`.
 pub(crate) fn has_complex(text: &str) -> bool {
     text.chars().any(|c| {
-        uo_dml_render::text::fallback::char_class(u32::from(c), &FallbackCtx::default()) == uo_dml_render::text::fallback::CharClass::Complex
+        uo_dml_render::text::fallback::char_class(u32::from(c), &FallbackCtx::default())
+            == uo_dml_render::text::fallback::CharClass::Complex
     })
 }
 

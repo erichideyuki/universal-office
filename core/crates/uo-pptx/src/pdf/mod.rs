@@ -216,6 +216,10 @@ pub struct PdfReport {
     pub warps: u64,
     /// glyphs drawn with a fallback face (a character the run's face lacks)
     pub fallback_glyphs: u64,
+    /// of `glyphs`, shaped glyphs after the first of their cluster (front D): no ToUnicode text of their own
+    pub glyphs_without_text: u64,
+    /// the code points of the multi-character clusters' texts past the first (a ligature's or a conjunct's ToUnicode)
+    pub cluster_extra_chars: u64,
 }
 
 impl PdfReport {
@@ -540,7 +544,8 @@ pub fn pdf(deck: &mut Deck, options: &PdfOptions<'_>) -> Result<PdfOutput, PdfFa
     }
     // the host's fonts under the deck's fallback rule (`SlidesRules::ts_fallback_fonts`)
     let rules = deck.rules();
-    let policy = PdfFonts { inner: options.fonts, ts: rules.ts_fallback_fonts, unknown_latin: !rules.ts_unknown_latin, shape: !rules.ts_no_bidi };
+    let policy =
+        PdfFonts { inner: options.fonts, ts: rules.ts_fallback_fonts, unknown_latin: !rules.ts_unknown_latin, shape: !rules.ts_no_bidi };
     let opts = options.clone_settings(&policy);
     let mut w = Writer::new(&opts);
     let mut table = MeasureTable::default();

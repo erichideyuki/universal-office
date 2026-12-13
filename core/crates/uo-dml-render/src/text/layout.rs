@@ -850,8 +850,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                          first_line_of_para: &mut bool,
                          pending_spacer: &mut f64,
                          last_max_pt: &mut f64| {
-            let line =
-                std::mem::replace(cur, ProtoLine { runs: Vec::new(), mar_l: cont_x, align: align.clone(), bullet: None, para: pi, bullet_w: 0.0 });
+            let line = std::mem::replace(
+                cur,
+                ProtoLine { runs: Vec::new(), mar_l: cont_x, align: align.clone(), bullet: None, para: pi, bullet_w: 0.0 },
+            );
             // line height = the largest size present (an empty line uses the paragraph's size)
             let mut max_pt = if line.runs.is_empty() { empty_pt } else { 0.0 };
             for t in &line.runs {
@@ -1194,7 +1196,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let last_of_para = next_para != Some(pl.para);
         let just = &*pl.align == "just";
         // a right-to-left paragraph's distributed single word is centred, its letters not spread (measured, rtl-dist)
-        let dist_centre = rtl_para && &*pl.align == "dist" && placed.len() == 1 && placed.first().is_some_and(|p0| space_tokens(&p0.text).len() <= 1);
+        let dist_centre =
+            rtl_para && &*pl.align == "dist" && placed.len() == 1 && placed.first().is_some_and(|p0| space_tokens(&p0.text).len() <= 1);
         let dist = &*pl.align == "dist" && !dist_centre;
         // the justified pieces keep their spaces until the bidi order is applied (front D)
         let mut drop_spaces = false;
@@ -1457,7 +1460,11 @@ impl ParaBidi {
 fn maybe_rtl(c: char) -> bool {
     use uo_text::bidi::{BidiClass, bidi_class};
     let u = u32::from(c);
-    u >= 0x0590 && matches!(bidi_class(u), BidiClass::R | BidiClass::AL | BidiClass::AN | BidiClass::RLE | BidiClass::RLO | BidiClass::RLI | BidiClass::FSI)
+    u >= 0x0590
+        && matches!(
+            bidi_class(u),
+            BidiClass::R | BidiClass::AL | BidiClass::AN | BidiClass::RLE | BidiClass::RLO | BidiClass::RLI | BidiClass::FSI
+        )
 }
 
 /// Places each tab segment of a line in visual order: the pieces of a segment keep their advances (`x` of the next piece of
