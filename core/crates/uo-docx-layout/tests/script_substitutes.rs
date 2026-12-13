@@ -22,10 +22,10 @@ use std::sync::Arc;
 use uo_docx::DocView;
 use uo_docx::read::{ReadOptions, read_document};
 use uo_docx_layout::{Layout, LayoutEngine, LayoutOptions};
+use uo_fonts::Variant;
 use uo_fonts::cjk_slices::{self, CjkSliceTable};
 use uo_fonts::policy::{PolicyName, provider};
-use uo_fonts::registry::{FaceCache, FontBudget, FontProfile, FontRegistry, FontSource, HostFace};
-use uo_fonts::{FontLimits, Variant};
+use uo_fonts::registry::{FaceCache, FontProfile, FontRegistry, FontSource, HostFace};
 use uo_render::Item;
 
 /// A font named `family` whose cmap has `cps` (glyph 1, advance 600/1000) and the code page ranges `cp1`.
@@ -293,6 +293,9 @@ fn the_table_arriving_invalidates_the_incremental_layout() {
 #[cfg(not(target_family = "wasm"))]
 #[test]
 fn a_native_index_with_the_whole_family_draws_it() {
+    use uo_fonts::FontLimits;
+    use uo_fonts::registry::FontBudget;
+
     let dir = std::env::temp_dir().join(format!("uo-script-subst-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("NotoSansJP-Regular.ttf"), synth_font("Noto Sans JP", &cps("日本語"), 0x2_0000)).unwrap();
