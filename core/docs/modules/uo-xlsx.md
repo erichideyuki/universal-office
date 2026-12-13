@@ -4052,6 +4052,10 @@ direction and rounds each advance to printer dots (Excel's GDI widths), and the 
 sheet's page is mirrored about the print area (`mirror_cells`: fills, gridlines, borders; each text with its cell or heading).
 The converter pagination (`export/pdf.rs`, the TS replays) is unchanged.
 
+`uo-wasm/tests/parity/sheet-export-cases.tsv` (the native digests of the wasm export cases): 2 rows re-blessed, the
+Excel-paginated PDFs of `dr1-0002` and `dr1-0003`, the two workbooks with a right-to-left sheet (now printed mirrored); the
+wasm module gives the same 540/540.
+
 **Tests:** `tests/rtl_text.rs` — the general alignment on 25 rows and the visual order on 29 rows against Excel; the printed
 lines' left edges on both sheets, 76/76 within 1 pt (the long Hebrew rows overflowing the page and the indented rows left out:
 the Excel print does not apply the indent yet, in either direction — outside front D).

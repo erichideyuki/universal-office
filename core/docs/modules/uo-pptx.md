@@ -1273,3 +1273,13 @@ the required features only, with `kern`, and with HarfBuzz's defaults alike; a f
 without text), and the TS rules' logical one-glyph-per-code-point PDF. `export_replay` `pdf_digests_of_the_export_module_cases`:
 14 rows re-blessed, all under PowerPoint's rules and all decks that hold Hebrew, Arabic, Devanagari or Thai text or `rtl`/`rtlCol`
 (b1a/0000-0007, b5b/0002-0003, b6a/0001-0003, c1d/0001); the `ts-strict` rows and the decks without such text do not move.
+`PdfReport` counts `glyphs_without_text` (a shaped glyph past the first of its cluster) and `cluster_extra_chars` (a
+multi-character cluster's code points past the first), so `pdf_slides` checks the extracted text against the glyphs drawn as
+before (`unknown = glyphs_without_text`, `characters = glyphs − glyphs_without_text + cluster_extra_chars`). `pdf_slides`
+`PP_LINKS` moves from (11629, 9059, 1474, 14) to (11634, 9054, 1478, 14): a linked run of mixed direction is cut at its bidi
+levels (one rectangle per piece) and a mirrored right-to-left line can come back onto the page; the TS-era numbers do not
+move. `uo-ffi` `slides_abi` `slides-native.tsv`: 47 of 93 rows re-blessed — exactly the rows whose digest moves between the
+base commit 77de5b26 and front D in the same environment (the base run in a separate copy of the tree, the same fonts
+folders: the open fonts plus the git-ignored script fonts and CJK slices of the main checkout), all decks with Hebrew,
+Arabic, Indic or Thai text or `rtl`/`rtlCol`; the other 46 rows keep their committed values (base = front D there). In a
+tree without the git-ignored script fonts most rows of that file differ before and after front D alike.
