@@ -589,32 +589,38 @@ pub(crate) fn para_content_widths(p: &PreparedPara, default_tab: f64) -> MinMax 
     let mut max = 0.0;
     let mut min = 0.0;
     let mut seg = 0.0;
+    let mut seg_obj = false;
     let mut first = true;
     // the first word starts at the first-line indent (with a hanging indent, before the left
     // one) — with a list number, after it and its tab: no break between the number and the first
     // word (oracle tblnum)
     let x0 = x;
-    let flush = |seg: &mut f64, min: &mut f64, first: &mut bool| {
+    let flush = |seg: &mut f64, seg_obj: &mut bool, min: &mut f64, first: &mut bool| {
         if *seg > 0.0 {
-            *min = jm::max(*min, *seg + jm::max(0.0, if *first { x0 } else { p.ind_left }) + p.ind_right);
+            // a negative right indent does not reduce the minimum of an inline OBJECT (corpus t88, measured 2026-12-14:
+            // right −103/−500 tw leave Word's column at the picture's width; +200 widens it); it does reduce a word's
+            // (corpus t70-0e0f2b96: right −34/−40 tw, Word's columns as before)
+            let ind_r = if *seg_obj { jm::max(0.0, p.ind_right) } else { p.ind_right };
+            *min = jm::max(*min, *seg + jm::max(0.0, if *first { x0 } else { p.ind_left }) + ind_r);
         }
         if *seg > 0.0 {
             *first = false;
         }
         *seg = 0.0;
+        *seg_obj = false;
     };
     for g in &p.glyphs {
         match g.kind {
             GlyphKind::Pb | GlyphKind::Cb => continue,
             GlyphKind::Lb => {
-                flush(&mut seg, &mut min, &mut first);
+                flush(&mut seg, &mut seg_obj, &mut min, &mut first);
                 max = jm::max(max, end + p.ind_right);
                 x = p.ind_left;
                 end = x;
                 continue;
             }
             GlyphKind::Tab => {
-                flush(&mut seg, &mut min, &mut first);
+                flush(&mut seg, &mut seg_obj, &mut min, &mut first);
                 x = next_tab(x);
                 continue;
             }
@@ -622,16 +628,17 @@ pub(crate) fn para_content_widths(p: &PreparedPara, default_tab: f64) -> MinMax 
         }
         x += g.adv;
         if g.kind == GlyphKind::Space {
-            flush(&mut seg, &mut min, &mut first);
+            flush(&mut seg, &mut seg_obj, &mut min, &mut first);
             continue;
         }
         end = x;
         seg += g.adv;
+        seg_obj |= g.kind == GlyphKind::Obj;
         if g.flags.has(GlyphFlags::BREAK_AFTER) {
-            flush(&mut seg, &mut min, &mut first);
+            flush(&mut seg, &mut seg_obj, &mut min, &mut first);
         }
     }
-    flush(&mut seg, &mut min, &mut first);
+    flush(&mut seg, &mut seg_obj, &mut min, &mut first);
     max = jm::max(max, end + p.ind_right);
     MinMax { min, max }
 }

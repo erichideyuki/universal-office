@@ -191,7 +191,7 @@ impl FaceLookup for PassFaces<'_> {
 /// `{ t: 'clip', op: 'push', ...r, src: im }, ...renderEmf|renderWmf(ctx, data, r), { t: 'clip',
 /// op: 'pop' }`. `Ok(false)` when the bytes are neither EMF nor WMF.
 pub(crate) fn push_metafile(cx: &mut Cx<'_, '_>, data: &[u8], src: ImageId, r: MetafileFrame, out: &mut PassItems) -> LResult<bool> {
-    let limits = MetafileLimits::of(&cx.opts.limits);
+    let limits = MetafileLimits { text_stretch: !cx.opts.ts_metafile_text_unstretched, ..MetafileLimits::of(&cx.opts.limits) };
     let mut faces = PassFaces {
         provider: cx.provider,
         font_table: &cx.ldoc.view.formatting().font_table,

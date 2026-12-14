@@ -560,11 +560,12 @@ pub fn choose_hyphenation_with<E: crate::lines::LineEnv + ?Sized>(
         fits.push(end_of(n) + hyphen_w(env, k)? - u.right);
     }
     let shrink = crate::lines::JUSTIFY_SHRINK;
-    // Word (WordCraft study L3, jsweep + `wcl/l-jboth-*`): slacks 0.035 tw on the cap and 0.025 tw per space
+    // Word (WordCraft study L3, jsweep + `wcl/l-jboth-*`, the corpus, `lines.rs`): slacks 0.035 tw on the cap and 0.0125 tw
+    // per space
     // (jc=distribute, L9: the same test as the word fit in `lines.rs` — no per-space slack, the expansion side × f)
     let dist = u.distribute;
     let (cap_tol, sp_tol) =
-        if dist || env.settings().word.justify_tolerance { (0.035, if dist { 0.0 } else { 0.025 }) } else { (0.0175, 0.0075) };
+        if dist || env.settings().word.justify_tolerance { (0.035, if dist { 0.0 } else { 0.0125 }) } else { (0.0175, 0.0075) };
     let f = if dist && u.spaces_w > 0.0 { u.spaces_w / (u.spaces_w + 0.1271 * u.spaces_xavg) } else { 1.0 };
     for n in (0..cands.len()).rev() {
         let k = cands.get(n).copied().unwrap_or(0);

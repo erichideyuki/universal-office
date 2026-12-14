@@ -6,6 +6,22 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Write layout: nine rules found on the real-document corpus against Word
+
+The 993 corpus documents exported natively on Windows (Office's fonts installed) now break 988 of 991 like Word's own
+PDFs (969 before), with every page count equal and no document worse. Each rule was measured in Word on a synthetic
+document (record `uo-docx-layout.md` "Corpus against Word"):
+
+- justified lines compress their spaces with a per-space slack of 0.0125 tw (0.025 compressed lines Word moves down);
+- in compatibility modes up to 14 a default tab left of the margin goes strictly past the pen;
+- the en spaces of a blank form field (FORMTEXT) give the line its height;
+- a text box without wrapping never breaks its text, also with a right indent;
+- a negative right indent does not narrow a table column below an inline picture;
+- a float in a table cell grows the row only to its wrap polygon;
+- a paragraph that starts with a column break keeps its space before in the new column;
+- lines moved to the next page by widow/orphan control are broken again in that page's frame;
+- WMF text in a stretched frame is stretched with it (Equation 3.0 objects).
+
 ### Write: right-to-left paragraphs, mixed lines and complex scripts as Word lays them out
 
 - Measured in Word (45 cases, `write/tools/bidi-lab/layout.mjs`, `core/tests/fixtures/bidi-oracle/layout`): a

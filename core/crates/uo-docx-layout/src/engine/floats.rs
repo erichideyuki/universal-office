@@ -1060,9 +1060,21 @@ impl Engine {
             if tb.no_wrap == Some(true) {
                 // text without wrapping: the longest line; with auto fit the box takes it (Word)
                 let probe = self.pure_static(cx, |e, cx| e.static_at(cx, &blocks, 31680.0, &env, &txbx, None, Some(ps), 0.0))?;
+                // the paragraph's indents count: Word never wraps such text, also when the paragraph has a right
+                // indent (corpus: a classification label "Interna" whose Normal style indents 243 tw on the right
+                // broke as "Inte|rna"; Word keeps it whole)
                 let natural = probe.lines.iter().fold(0.0, |m, l| {
-                    let side = jm::min(l.x, 31680.0 - l.x - l.width);
-                    jm::max(m, l.width + if side < 2880.0 { side } else { 0.0 })
+                    let need = match l.pfmt.as_deref() {
+                        Some(pf) => {
+                            let left = if l.x < 2880.0 { l.x } else { jm::max(0.0, pf.left) };
+                            l.width + jm::max(0.0, left) + jm::max(0.0, pf.right)
+                        }
+                        None => {
+                            let side = jm::min(l.x, 31680.0 - l.x - l.width);
+                            l.width + if side < 2880.0 { side } else { 0.0 }
+                        }
+                    };
+                    jm::max(m, need)
                 });
                 if tb.auto_fit == Some(true) {
                     w = natural + ins.l + ins.r;
@@ -1644,8 +1656,10 @@ impl Engine {
                 && anchor.is_none_or(|a| a.simple_pos.is_none())
             {
                 sf.cell_floats.push(FloatBox { x: b.x - dx, y: b.y - y_origin, ..b.clone() });
-                // wrapping: the cell grows to its end; without, not (oracle cellwrap)
-                sf.float_bottom = jm::max(sf.float_bottom, rc.obj.y - y_origin + rc.obj.h);
+                // wrapping: the cell grows to its end; without, not (oracle cellwrap) — the end of its WRAP box: a tight or
+                // through polygon that stops short of the picture grows the row only to the polygon (corpus t44, measured
+                // 2026-12-14: a 15.1 pt logo whose polygon ends at 0.894 leaves a 14 pt row at 14 pt)
+                sf.float_bottom = jm::max(sf.float_bottom, b.y + b.h - y_origin);
             }
             // all count in the height of the aligned content (centre/bottom — oracle cellwrap)
             sf.align_bottom = jm::max(sf.align_bottom, rc.obj.y - y_origin + rc.obj.h);

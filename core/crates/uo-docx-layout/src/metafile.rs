@@ -54,6 +54,9 @@ pub struct MetafileLimits {
     pub records: u32,
     pub items: u32,
     pub payload: u64,
+    /// Word's stretch of text in an anisotropic mapping (`!LayoutOptions::ts_metafile_text_unstretched`); `false` (the
+    /// default, the frozen TS's): unstretched
+    pub text_stretch: bool,
 }
 
 /// Path commands plus glyphs one metafile may emit (≈ 56 MiB of `PathCmd`s; a record can declare
@@ -67,7 +70,7 @@ pub const TRUNCATED: &str = "metafile truncated";
 impl MetafileLimits {
     #[must_use]
     pub fn of(l: &LayoutLimits) -> MetafileLimits {
-        MetafileLimits { records: l.max_metafile_records, items: l.max_metafile_items, payload: MAX_METAFILE_PAYLOAD }
+        MetafileLimits { records: l.max_metafile_records, items: l.max_metafile_items, payload: MAX_METAFILE_PAYLOAD, text_stretch: false }
     }
 }
 
@@ -1856,11 +1859,20 @@ impl WmfPlayer<'_> {
         } else {
             py + asc
         };
+        // an anisotropic mapping stretches the glyphs horizontally by sx/sy, as GDI draws a logical font (Word, corpus t15
+        // measured 2026-12-14: an Equation 3.0 WMF in a 72 × 28.5 pt frame draws its glyphs 4.5 % wider)
+        let stretch = if !self.emit.limits.text_stretch {
+            1.0
+        } else {
+            let (ax, ay) = (abs(self.sx()), abs(self.sy()));
+            let r = if ay > 0.0 { ax / ay } else { 1.0 };
+            if r.is_finite() && r > 0.0 && (r - 1.0).abs() > 1e-3 { r } else { 1.0 }
+        };
         let mut adv = Vec::with_capacity(s.len());
         for (k, &u) in s.iter().enumerate() {
             let a = match dx {
                 Some(o) => abs(rd.fi16(o + 2 * i64::try_from(k).unwrap_or(i64::MAX))? * self.sx()),
-                None => (f64::from(font.advance_width(font.glyph_id(u32::from(u)))) * em_tw) / upem,
+                None => (f64::from(font.advance_width(font.glyph_id(u32::from(u)))) * em_tw * stretch) / upem,
             };
             adv.push(a);
         }
@@ -1888,7 +1900,7 @@ impl WmfPlayer<'_> {
             size_pt: em_tw / 20.0,
             y: base_y,
             text: &s,
-            scale_x: OptF64::NONE,
+            scale_x: if stretch == 1.0 { OptF64::NONE } else { OptF64::some(stretch) },
             alpha: OptF64::NONE,
             fx: None,
             flags: RunFlags::default(),

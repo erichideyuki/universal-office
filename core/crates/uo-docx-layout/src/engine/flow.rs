@@ -131,6 +131,8 @@ struct FragLine {
     line: Line,
     y: f64,
     frame_x: f64,
+    /// the breaker's mark before the line (a line of the main segment; `None`: another gap's segment)
+    mark: Option<crate::lines::BreakMark>,
 }
 
 /// (`ppr`, `props`, `runs`, `REV_JOINS`) of a paragraph object.
@@ -1214,7 +1216,7 @@ impl Engine {
                 self.y += push_gap;
                 frame = self.frame_here(&p, mark_h)?;
             }
-            let mark = br.mark();
+            let mut mark = br.mark();
             let (mut seg_k, sf) = Self::pick_seg(&br, &p, &frame);
             let mut line = br.next(cx, &p, sf)?;
             let has_floats = !self.cur_ps()?.floats.is_empty();
@@ -1339,6 +1341,7 @@ impl Engine {
                 }
             }
             let mut page_changed = false;
+            let mut rebreak = false; // the widow/orphan move: the moved lines are broken again in the new frame
             // the NEW notes of the line and the room they need (F7c)
             let mut note_need = self.note_need(cx, &p, &line)?;
             // a line with only the page break and more content after it: no height in the test —
@@ -1381,23 +1384,23 @@ impl Engine {
             {
                 // it does not fit: widows/orphans
                 let placed_here = frag.len();
-                let mut moved: Vec<Line> = Vec::new();
+                let mut moved: Vec<FragLine> = Vec::new();
                 if widow && placed_here == 1 && frag_has_first && !first {
                     // orphan: the first line does not stay alone at the page end
                     if let Some(f) = frag.pop() {
-                        moved.push(f.line);
+                        moved.push(f);
                     }
                 } else if widow && line.last && placed_here >= 2 {
                     // widow: the last line does not go alone to the next page
                     if let Some(f) = frag.pop() {
-                        moved.push(f.line);
+                        moved.push(f);
                     }
                     // …and if that leaves the first line alone (a 3-line paragraph), all go down
                     if frag.len() == 1
                         && frag_has_first
                         && let Some(f) = frag.pop()
                     {
-                        moved.insert(0, f.line);
+                        moved.insert(0, f);
                     }
                 }
                 // all went down: the first line stays in the fragment (now on the new page)
@@ -1410,11 +1413,20 @@ impl Engine {
                 if all_moved {
                     anchor_at = self.anchor_here(None)?;
                 }
-                for m in moved {
-                    let fx = self.col_frame()?.x;
-                    let h = m.height;
-                    frag.push(FragLine { line: m, y: self.y, frame_x: fx });
-                    self.y += h;
+                // the moved lines were broken in the old page's frame (wrapped around its objects): Word breaks them again
+                // in the new one's (corpus t205, measured 2026-12-14: a first line narrowed by a footer float on the old
+                // page is full width on the new one) — from the first moved line's mark, the current line redone below
+                let first_mark = moved.first().and_then(|m| m.mark);
+                if let Some(m0) = first_mark.filter(|_| moved.iter().all(|m| m.mark.is_some())) {
+                    mark = m0;
+                    rebreak = true;
+                } else {
+                    for m in moved {
+                        let fx = self.col_frame()?.x;
+                        let h = m.line.height;
+                        frag.push(FragLine { line: m.line, y: self.y, frame_x: fx, mark: m.mark });
+                        self.y += h;
+                    }
                 }
                 page_changed = true;
             }
@@ -1460,7 +1472,7 @@ impl Engine {
                     self.y += push_gap;
                     nf = self.frame_here(&p, mark_h)?;
                 }
-                if !js_eq(nf.left, frame.left) || !js_eq(nf.right, frame.right) || nf.segs.is_some() || frame.segs.is_some() {
+                if rebreak || !js_eq(nf.left, frame.left) || !js_eq(nf.right, frame.right) || nf.segs.is_some() || frame.segs.is_some() {
                     br.reset(mark);
                     frame = nf;
                     let (k, sf) = Self::pick_seg(&br, &p, &frame);
@@ -1474,7 +1486,7 @@ impl Engine {
             }
             let fx = self.col_frame()?.x;
             let mut line_h = line.height;
-            frag.push(FragLine { line: line.clone(), y: self.y, frame_x: fx });
+            frag.push(FragLine { line: line.clone(), y: self.y, frame_x: fx, mark: Some(mark) });
             // the other gaps of the same line (an object in the middle: text on both sides)
             let y_line = self.y;
             let last = {
@@ -1488,7 +1500,7 @@ impl Engine {
                         eng.reserve_notes(cx, &nn.0, None)?;
                     }
                     let fx = eng.col_frame()?.x;
-                    frag_ref.push(FragLine { line: l.clone(), y: y_line, frame_x: fx });
+                    frag_ref.push(FragLine { line: l.clone(), y: y_line, frame_x: fx, mark: None });
                     *line_h_ref = jm::max(*line_h_ref, l.height);
                     Ok(())
                 };
@@ -1531,9 +1543,18 @@ impl Engine {
                     self.at_top = true;
                 }
                 Some(BreakKind::Column) => {
+                    // a paragraph that STARTS with the column break keeps its space before in the new column (mode 15,
+                    // corpus t70, measured 2026-12-14: before 10 pt → the new column starts 9.96 pt lower; text before
+                    // the break, or before 0: no change)
+                    let only_break = last_line.as_ref().is_some_and(|l| {
+                        l.start == 0 && (l.start..l.end).all(|k| p.glyphs.get(k as usize).is_some_and(|g| g.kind == GlyphKind::Cb))
+                    });
                     self.flush_frag(cx, &p, &rf, &pfmt, &mut frag, frag_top, false, grouped_next)?;
                     frag_has_first = false;
                     self.break_column(cx)?;
+                    if only_break && compat >= 15.0 {
+                        self.y += before;
+                    }
                     frag_top = self.y;
                     self.note_part_top(&mut part_tops, frag_top)?;
                 }

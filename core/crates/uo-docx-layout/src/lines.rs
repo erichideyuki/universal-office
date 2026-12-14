@@ -143,7 +143,7 @@ pub struct WordLineRules {
     /// L2 (`!ts_number_suffix_font_space`): the number's SPACE suffix is Arial's space at the number's size, aligned
     /// with the number for lvlJc right/center
     pub number_suffix: bool,
-    /// L3 (`!ts_justify_tolerance`): jc=both compression slacks 0.035 tw (cap) and 0.025 tw per space
+    /// L3 (`!ts_justify_tolerance`): jc=both compression slacks 0.035 tw (cap) and 0.0125 tw per space
     pub justify_tolerance: bool,
     /// L7 (`!ts_shift_return_expands` and `w:doNotExpandShiftReturn`): a jc=both line ending in a `w:br` is not
     /// expanded
@@ -154,6 +154,10 @@ pub struct WordLineRules {
     pub distribute: bool,
     /// L10 (`!ts_default_tab_after_negative`): the default stop AT or after a negative pen
     pub default_tab_negative: bool,
+    /// L10 in compatibility modes ≤ 14 (corpus t43/t70, measured 2026-12-14): left of the margin the next default stop
+    /// is STRICTLY after the pen (`-709 → -708 → 0 → 708`), except the first tab of a line whose pen is more than one
+    /// stop left of the margin, which stays AT a stop it starts on (`-1416 → -1416`, `-708 → 0`)
+    pub default_tab_legacy: bool,
     /// L11 (`!ts_bar_tab_counts`): bar tabs are not the last custom stop of the default grid
     pub bar_tabs_ignored: bool,
     /// L12 (`!ts_no_emphasis_marks`): the extra ascent/descent of a line with emphasis marks
@@ -281,7 +285,7 @@ struct TabHit {
 
 /// `nextTab(x, tabs, defaultTab, hangingStop, rightLimit)` (lines.ts:76); `rightLimit` is unused
 /// in the TS (`void rightLimit`).
-fn next_tab(x: f64, tabs: &[TabStop], default_tab: f64, hanging_stop: Option<f64>, w: WordLineRules) -> TabHit {
+fn next_tab(x: f64, tabs: &[TabStop], default_tab: f64, hanging_stop: Option<f64>, w: WordLineRules, line_start: bool) -> TabHit {
     let mut best: Option<TabHit> = None;
     for t in tabs {
         if t.val == TabAlign::Bar {
@@ -309,7 +313,7 @@ fn next_tab(x: f64, tabs: &[TabStop], default_tab: f64, hanging_stop: Option<f64
     let from = jm::max(x, last_custom);
     let dts = if default_tab > 0.0 { default_tab } else { 720.0 };
     // Word, L10 (`wcl/l-negtab`): left of the margin the next default stop is the first multiple AT or after the pen
-    if w.default_tab_negative && from < 0.0 {
+    if w.default_tab_negative && from < 0.0 && (!w.default_tab_legacy || (line_start && from < -dts - 0.5)) {
         return TabHit { pos: jm::ceil(from / dts - 1e-6) * dts, tab: None };
     }
     let mut pos = (jm::floor(from / dts + 1e-6) + 1.0) * dts;
@@ -686,11 +690,12 @@ impl LineBreaker {
                     // tab after the number: the next stop (the left indent counts as a stop); the
                     // number may END ON the stop (end ≤ stop) — oracle numrpr (nrs-*)
                     let xe = x - 0.5 - 1e-3;
-                    let mut ns = next_tab(xe, &p.tabs, default_tab, if frame.left > xe + 0.5 { Some(frame.left) } else { None }, s.word);
+                    let mut ns =
+                        next_tab(xe, &p.tabs, default_tab, if frame.left > xe + 0.5 { Some(frame.left) } else { None }, s.word, false);
                     // doNotUseIndentAsNumberingTabStop (modes ≤ 14): the hanging indent has no
                     // priority — the nearest stop wins, default or the indent (oracle numtabind)
                     if s.no_indent_as_numbering_tab_stop && s.compatibility_mode < 15.0 {
-                        let plain = next_tab(xe, &p.tabs, default_tab, None, s.word);
+                        let plain = next_tab(xe, &p.tabs, default_tab, None, s.word, false);
                         ns = if frame.left > xe + 0.5 && frame.left < plain.pos { TabHit { pos: frame.left, tab: None } } else { plain };
                     }
                     x = ns.pos;
@@ -858,7 +863,7 @@ impl LineBreaker {
                     };
                     tab = Some(TabStop { val, pos, leader: pt.leader });
                 } else {
-                    let h = next_tab(x, &p.tabs, default_tab, hanging_stop, s.word);
+                    let h = next_tab(x, &p.tabs, default_tab, hanging_stop, s.word, i == start);
                     pos = h.pos;
                     tab = h.tab;
                 }
@@ -870,7 +875,7 @@ impl LineBreaker {
                     // crosses the float and the line goes on there — centred as a whole line
                     // (oracle ftrtabs; corpus t20); without one, the line ends here (tabgap)
                     let nx = match frame.next {
-                        Some((nl, _)) if !spanned => Some(next_tab(nl, &p.tabs, default_tab, hanging_stop, s.word)),
+                        Some((nl, _)) if !spanned => Some(next_tab(nl, &p.tabs, default_tab, hanging_stop, s.word, false)),
                         _ => None,
                     };
                     match (nx, frame.next) {
@@ -1042,12 +1047,14 @@ impl LineBreaker {
                     let slack = x + word_w - unit_x + unit_gap_w - over;
                     let rest = unit_spaces_w - unit_gap_sp;
                     let ov = over - hang_w; // the hanging punctuation need not fit (oracle hang15)
-                    // Word (L3, jsweep + `wcl/l-jboth-*`): slacks 0.035 tw on the cap and 0.025 tw per space; jc=distribute
+                    // Word (L3, jsweep + `wcl/l-jboth-*`): slacks 0.035 tw on the cap and 0.0125 tw per space — the 993-document
+                    // corpus against Word's PDFs (17,973 decisions this test settles): Word compresses up to a per-space excess of
+                    // 0.0116 tw and moves the word from 0.0132 tw (0.025 compressed 10 lines Word moves down); jc=distribute
                     // (L9, `wcl/l-jdist-*`, `wcl3/m-jdist-*`): the expansion side × f = Σg / (Σg + 0.1271·ΣxAvg), no
                     // per-space slack
                     let dist = dist_rule;
                     let (cap_tol, sp_tol) =
-                        if dist || s.word.justify_tolerance { (0.035, if dist { 0.0 } else { 0.025 }) } else { (0.0175, 0.0075) };
+                        if dist || s.word.justify_tolerance { (0.035, if dist { 0.0 } else { 0.0125 }) } else { (0.0175, 0.0075) };
                     let f = if dist && spaces_w > 0.0 { spaces_w / (spaces_w + 0.1271 * spaces_xavg) } else { 1.0 };
                     word_ok = n_spaces > 0.0
                         && ov <= shrink.ratio * spaces_w + cap_tol
@@ -1271,8 +1278,11 @@ impl LineBreaker {
             }
             // the plain space (U+0020) and the tab give the line no height — at the end, in the
             // middle or alone (then the paragraph mark counts); the NBSP does — oracles trailsp/hfimg
-            // (Word, L1 — `wcl/l-spaces-*`: none of the SPACE_LIKE set does: U+2002, U+2003, U+2005, U+200B, U+3000 too)
-            if ch_is(v, 0x20) || v.kind == GlyphKind::Tab || (s.word.space_like_height && space_like_cp(v.cp)) {
+            // (Word, L1 — `wcl/l-spaces-*`: none of the SPACE_LIKE set does: U+2002, U+2003, U+2005, U+200B, U+3000 too —
+            // as breaking spaces only: the en spaces of a FORMTEXT result, which do not break, give the line its height,
+            // corpus t12/t43 measured 2026-12-14)
+            if ch_is(v, 0x20) || v.kind == GlyphKind::Tab || (s.word.space_like_height && v.kind == GlyphKind::Space && space_like_cp(v.cp))
+            {
                 continue;
             }
             asc = jm::max(asc, v.asc);
@@ -1319,7 +1329,11 @@ impl LineBreaker {
             && asc == 0.0
             && desc == 0.0
             && content.iter().any(|v| v.kind == GlyphKind::Tab)
-            && content.iter().all(|v| v.kind == GlyphKind::Tab || ch_is(v, 0x20) || (s.word.space_like_height && space_like_cp(v.cp)))
+            && content.iter().all(|v| {
+                v.kind == GlyphKind::Tab
+                    || ch_is(v, 0x20)
+                    || (s.word.space_like_height && v.kind == GlyphKind::Space && space_like_cp(v.cp))
+            })
         {
             for v in &content {
                 if v.kind != GlyphKind::Tab {
@@ -1668,6 +1682,7 @@ impl LineEnv for Cx<'_, '_> {
                 ptab: !self.opts.ts_ptab_indent_frame,
                 distribute: !self.opts.ts_distribute_spaces_only,
                 default_tab_negative: !self.opts.ts_default_tab_after_negative,
+                default_tab_legacy: self.ldoc.compat_mode() < 15.0,
                 bar_tabs_ignored: !self.opts.ts_bar_tab_counts,
                 emphasis_marks: !self.opts.ts_no_emphasis_marks,
                 char_grid: !self.opts.ts_no_char_grid,

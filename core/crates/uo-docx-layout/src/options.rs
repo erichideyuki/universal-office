@@ -319,6 +319,9 @@ pub struct LayoutOptions {
     /// (`before − previous after` in every mode); the default `false` follows Word 16.0.20527: in mode 15 such a paragraph
     /// starts its page with no space before. Strict replays only.
     pub ts_page_break_keeps_space_before: bool,
+    /// Corpus against Word (2026-12-14, t15): `true` = the frozen TS draws metafile text unstretched in an anisotropic
+    /// mapping; the default `false` follows Word (the glyphs stretched by sx/sy, as GDI draws a logical font).
+    pub ts_metafile_text_unstretched: bool,
     /// WordCraft study (page, A16): `true` = the frozen TS's `newPage` (a blank page whenever an odd/even section's number
     /// has the wrong parity, never for evenAndOddHeaders/mirrorMargins; the blank page carries the section's header and
     /// counts in SECTIONPAGES); the default `false` follows Word. Strict replays only.
@@ -414,6 +417,7 @@ impl LayoutOptions {
             ts_no_emphasis_marks: true,
             ts_supsub_formula_above_24: true,
             ts_page_break_keeps_space_before: true,
+            ts_metafile_text_unstretched: true,
             ts_section_parity: true,
             ts_no_gutter_mirror: true,
             ts_page_parity_by_number: true,
@@ -488,6 +492,7 @@ impl Default for LayoutOptions {
             ts_no_emphasis_marks: false,
             ts_supsub_formula_above_24: false,
             ts_page_break_keeps_space_before: false,
+            ts_metafile_text_unstretched: false,
             ts_section_parity: false,
             ts_no_gutter_mirror: false,
             ts_page_parity_by_number: false,

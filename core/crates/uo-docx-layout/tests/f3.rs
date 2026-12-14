@@ -170,17 +170,17 @@ fn limits_truncate_with_a_warning() {
     let rects: Vec<(u32, Vec<u8>)> = (0..50).map(|k| (43, le(&[k, k, k + 10, k + 10]))).collect();
     let b = emf_of(&rects);
     let mut f = OneFace::new();
-    let (r, out, _) = play(true, &b, MetafileLimits { records: 1000, items: 7, payload: 1 << 20 }, &mut f);
+    let (r, out, _) = play(true, &b, MetafileLimits { records: 1000, items: 7, payload: 1 << 20, text_stretch: false }, &mut f);
     r.unwrap();
     assert_eq!(out.list.items.len(), 7);
     assert_eq!(f.warnings, vec![TRUNCATED.to_owned()]);
     let mut f = OneFace::new();
-    let (r, out, _) = play(true, &b, MetafileLimits { records: 10, items: 1000, payload: 1 << 20 }, &mut f);
+    let (r, out, _) = play(true, &b, MetafileLimits { records: 10, items: 1000, payload: 1 << 20, text_stretch: false }, &mut f);
     r.unwrap();
     assert_eq!(out.list.items.len(), 9, "the header is the first record");
     assert_eq!(f.warnings.len(), 1);
     let mut f = OneFace::new();
-    let (r, out, _) = play(true, &b, MetafileLimits { records: 1000, items: 1000, payload: 23 }, &mut f);
+    let (r, out, _) = play(true, &b, MetafileLimits { records: 1000, items: 1000, payload: 23, text_stretch: false }, &mut f);
     r.unwrap();
     assert_eq!(out.list.items.len(), 4, "5 commands a rectangle");
     assert_eq!(f.warnings.len(), 1);
@@ -242,7 +242,11 @@ fn mutated_metafiles_never_panic() {
                     }
                 }
             }
-            let limits = if rng.one_in(4) { MetafileLimits { records: 50, items: 20, payload: 500 } } else { MetafileLimits::default() };
+            let limits = if rng.one_in(4) {
+                MetafileLimits { records: 50, items: 20, payload: 500, text_stretch: rng.one_in(2) }
+            } else {
+                MetafileLimits::default()
+            };
             match play(*emf, &m, limits, &mut f).0 {
                 Ok(()) => ok += 1,
                 Err(_) => err += 1,
