@@ -317,6 +317,26 @@ impl<'a> DRun<'a> {
     }
 }
 
+/// Whether the host draws a symbol font's own codes (the font, or its open stand-in with the same codes and advances): the
+/// host's answer ([`MeasureReq::SymbolFace`]), never asked under [`crate::rules::SlidesRules::ts_symbol_unicode`] (the TS
+/// always converted) nor for a symbol font without a table (Monotype Sorts, Zapf Dingbats: PowerPoint's missing glyph).
+struct SymbolCodes<'m, 't> {
+    m: &'m mut Meter<'t>,
+    rules: &'m crate::rules::SlidesRules,
+}
+
+impl SymbolCodes<'_, '_> {
+    fn codes(&mut self, font: Option<&str>) -> bool {
+        if self.rules.ts_symbol_unicode {
+            return false;
+        }
+        match crate::symbol::symbol_font_of(font) {
+            Some(_) => font.is_some_and(|f| self.m.symbol_face(f)),
+            None => false,
+        }
+    }
+}
+
 /// `/[\uF020-\uF0FF]/`: the symbol area of the private use (Symbol, Wingdings codes 0x20–0xFF).
 fn is_pua(c: char) -> bool {
     ('\u{F020}'..='\u{F0FF}').contains(&c)
@@ -328,7 +348,9 @@ fn is_ll(c: char) -> bool {
 }
 
 /// `displayRuns` (text-layout.ts:147) over one run view (`r` with `text`/`font`/`sz` possibly replaced by the
-/// symbol-area split, which recurses as the TS does).
+/// symbol-area split, which recurses as the TS does). `draws` answers whether the host draws a symbol font's own codes
+/// ([`SymbolCodes`]): then the text stays in that font, as PowerPoint draws it, else it becomes Unicode in [`SYMBOL_FAMILY`].
+#[allow(clippy::too_many_arguments)] // the TS function's arguments plus the host's answer
 fn display_run<'a>(
     src: Option<&'a Run>,
     text: &str,
@@ -336,6 +358,7 @@ fn display_run<'a>(
     sz: Option<f64>,
     default_sz: f64,
     depth: u32,
+    draws: &mut SymbolCodes<'_, '_>,
     out: &mut Vec<DRun<'a>>,
 ) -> Result<(), LayoutError> {
     if depth > MAX_DISPLAY_DEPTH {
@@ -348,8 +371,13 @@ fn display_run<'a>(
     }
     let mut base = DRun { src, text: text.to_string(), sz, font, rise: None };
     if is_symbol_font(font) {
-        base.text = symbol_text(font, text);
-        base.font = Some(SYMBOL_FAMILY);
+        if draws.codes(font) {
+            // the font's own glyphs: its codes, in the symbol area as Office keeps them (the PDF copies Office's text)
+            base.text = uo_fonts::symbol::symbol_area_text(text);
+        } else {
+            base.text = symbol_text(font, text);
+            base.font = Some(SYMBOL_FAMILY);
+        }
     } else if text.chars().any(is_pua) {
         // symbol-area characters (U+F0xx) use the <a:sym> symbol font (Symbol without one): γ written as U+F067
         let sym = ex.and_then(|e| e.sym_font.as_deref());
@@ -366,10 +394,12 @@ fn display_run<'a>(
             };
             let m = text.get(start..end).unwrap_or("");
             start = end;
-            if pua {
-                display_run(src, &symbol_text(sf, m), Some(SYMBOL_FAMILY), sz, default_sz, depth + 1, out)?;
+            if pua && draws.codes(sf) {
+                display_run(src, m, sf, sz, default_sz, depth + 1, draws, out)?;
+            } else if pua {
+                display_run(src, &symbol_text(sf, m), Some(SYMBOL_FAMILY), sz, default_sz, depth + 1, draws, out)?;
             } else {
-                display_run(src, m, font, sz, default_sz, depth + 1, out)?;
+                display_run(src, m, font, sz, default_sz, depth + 1, draws, out)?;
             }
         }
         return Ok(());
@@ -738,7 +768,16 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let mut runs: Vec<DRun<'_>> = Vec::new();
         if has_chars {
             for r in &p.runs {
-                display_run(Some(r), &r.text, r.font.as_deref(), r.sz, default_sz, 0, &mut runs)?;
+                display_run(
+                    Some(r),
+                    &r.text,
+                    r.font.as_deref(),
+                    r.sz,
+                    default_sz,
+                    0,
+                    &mut SymbolCodes { m, rules: &opts.rules },
+                    &mut runs,
+                )?;
             }
         } else {
             let s = synthetic.get(pi).and_then(|r| r.sz);
@@ -773,8 +812,13 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             let mut family: Box<str> =
                 if num_in_text { tf.family.clone() } else { p.bu().bullet_font.clone().unwrap_or_else(|| tf.family.clone()) };
             if p.bu().bullet_auto_num.is_none() && is_symbol_font(p.bu().bullet_font.as_deref()) {
-                btext = symbol_text(p.bu().bullet_font.as_deref(), &btext);
-                family = SYMBOL_FAMILY.into();
+                if (SymbolCodes { m, rules: &opts.rules }).codes(p.bu().bullet_font.as_deref()) {
+                    // the font's own glyph (PowerPoint), its code in the symbol area as in a run
+                    btext = uo_fonts::symbol::symbol_area_text(&btext);
+                } else {
+                    btext = symbol_text(p.bu().bullet_font.as_deref(), &btext);
+                    family = SYMBOL_FAMILY.into();
+                }
             }
             let size_pt = match p.bu().bullet_size_pt {
                 Some(pt) => pt * font_scale,

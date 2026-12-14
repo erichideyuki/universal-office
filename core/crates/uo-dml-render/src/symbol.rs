@@ -3,7 +3,7 @@
 //! Wingdings/Symbol are the Office default; those fonts only exist on Windows, elsewhere the glyph
 //! would be the raw letter, so the equivalent Unicode symbol is drawn instead.
 
-use uo_fonts::symbol::{SymbolFont, norm};
+use uo_fonts::symbol::{SymbolFont, SymbolTable, norm};
 use uo_jsnum::text::is_js_space;
 
 /// Symbol fonts that do NOT ship with Windows/Office (Monotype Sorts, Zapf Dingbats): the
@@ -27,8 +27,10 @@ pub fn is_symbol_font(face: Option<&str>) -> bool {
     })
 }
 
-/// `symbolText`: the text of a symbol font as Unicode (codes 0x20–0xFF or U+F020–F0FF); no match
-/// keeps the original code; a font that is not a symbol font leaves the text alone.
+/// `symbolText`: the text of a symbol font as Unicode (codes 0x20–0xFF or U+F020–F0FF; no match keeps the original code;
+/// a font that is not a symbol font leaves the text alone) — the "host without the font" side of the one rule of the
+/// three apps, `uo_fonts::symbol::stand_in`. The layout asks it only when the host draws neither the font nor its stand-in
+/// (`MeasureReq::SymbolFace`), or under `SlidesRules::ts_symbol_unicode`.
 pub fn symbol_text(face: Option<&str>, text: &str) -> String {
     let n = face.filter(|f| !f.is_empty()).map(norm);
     if let Some(n) = &n
@@ -36,18 +38,17 @@ pub fn symbol_text(face: Option<&str>, text: &str) -> String {
     {
         return text.chars().map(|c| if is_js_space(c) { c } else { '\u{25af}' }).collect();
     }
-    let Some(t) = n.as_deref().and_then(table) else { return text.to_string() };
-    let mut out = String::with_capacity(text.len());
-    for ch in text.chars() {
-        let mut c = u32::from(ch);
-        if (0xf020..=0xf0ff).contains(&c) {
-            c -= 0xf000;
-        }
-        let u = if (0x20..=0xff).contains(&c) { t.get((c - 0x20) as usize).copied().unwrap_or(0) } else { 0 };
-        let code = if u != 0 { u } else { u32::from(ch) };
-        out.push(char::from_u32(code).unwrap_or(ch));
+    match n.as_deref().and_then(SymbolFont::of_name) {
+        Some(f) => uo_fonts::symbol::stand_in_text(f, text, false, SymbolTable::Dingbats).unwrap_or_else(|| text.to_string()),
+        None => text.to_string(),
     }
-    out
+}
+
+/// The symbol font with a table that `face` names (`None` for any other font, the missing ones included): what the layout
+/// asks the host about (`MeasureReq::SymbolFace`).
+#[must_use]
+pub fn symbol_font_of(face: Option<&str>) -> Option<SymbolFont> {
+    face.filter(|f| !f.is_empty()).and_then(SymbolFont::of_name)
 }
 
 #[cfg(test)]

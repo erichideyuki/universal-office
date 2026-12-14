@@ -60,6 +60,51 @@ impl SymbolFont {
     }
 }
 
+/// The table a symbol font's codes are read with when they become Unicode. Symbol has two that disagree on five codes (see
+/// the module documentation); each app passes the one its results were built on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SymbolTable {
+    /// [`SymbolFont::unicode`] for every font (Slides and Sheet).
+    Dingbats,
+    /// The Adobe Symbol encoding for Symbol ([`adobe_symbol_unicode`]), [`SymbolFont::unicode`] for the others (Write).
+    AdobeSymbol,
+}
+
+/// THE rule of the symbol fonts, one for Write, Slides and Sheet: what code `code` (0x20..=0xFF or U+F020..=U+F0FF) of
+/// `font` is drawn as. Office draws the font's own glyph, so when the host draws the font's codes — the font itself, or its
+/// open stand-in with the same codes and advances (Shearwater for Wingdings, Skein for Webdings, Countersign for Symbol…,
+/// compiled into the native library and shipped in the font files) — the code stays: `None`. Only a host with neither shows
+/// the code's Unicode equivalent, drawn by another font, instead of the raw letter or a missing glyph: `Some`. A code without
+/// an equivalent stays too.
+#[must_use]
+pub fn stand_in(font: SymbolFont, code: u32, host_draws_codes: bool, table: SymbolTable) -> Option<u32> {
+    if host_draws_codes {
+        return None;
+    }
+    match (font, table) {
+        (SymbolFont::Symbol, SymbolTable::AdobeSymbol) => adobe_symbol_unicode(code),
+        (f, _) => f.unicode(code),
+    }
+}
+
+/// [`stand_in`] over a text: `None` when the text stays as written (the host draws the codes), else the text with every code
+/// that has an equivalent replaced (the others kept).
+#[must_use]
+pub fn stand_in_text(font: SymbolFont, text: &str, host_draws_codes: bool, table: SymbolTable) -> Option<String> {
+    if host_draws_codes {
+        return None;
+    }
+    Some(text.chars().map(|ch| stand_in(font, u32::from(ch), false, table).and_then(char::from_u32).unwrap_or(ch)).collect())
+}
+
+/// The codes of a symbol font kept for its own glyphs, as Office keeps them: 0x21..=0xFF moved to the symbol area
+/// U+F021..=U+F0FF (a `cmap` 3,0 draws either form; the PDF's ToUnicode then writes Office's text for them — the Unicode
+/// equivalent of some, the symbol-area code of the rest, `uo-pdf` `symbol_table`). The space stays a space: lines break there.
+#[must_use]
+pub fn symbol_area_text(text: &str) -> String {
+    text.chars().map(|c| if ('\u{21}'..='\u{ff}').contains(&c) { char::from_u32(u32::from(c) + 0xf000).unwrap_or(c) } else { c }).collect()
+}
+
 /// The name as compared: lower case without white space, `_` and `-` (`symbol-fonts.ts:417`).
 #[must_use]
 pub fn norm(family: &str) -> String {
@@ -86,5 +131,24 @@ mod tests {
         assert_eq!(SymbolFont::Wingdings.unicode(0x1f), None);
         assert_eq!(SymbolFont::Wingdings.unicode(0xf100), None);
         assert_eq!(SymbolFont::Wingdings.unicode(0xff), None);
+    }
+
+    #[test]
+    fn the_code_stays_where_the_host_draws_it() {
+        use super::{SymbolTable, stand_in, stand_in_text};
+        // the font or its stand-in is there: the code itself, as Office draws it
+        assert_eq!(stand_in(SymbolFont::Wingdings, 0xf0fc, true, SymbolTable::Dingbats), None);
+        assert_eq!(stand_in_text(SymbolFont::Wingdings, "\u{f0d8}x", true, SymbolTable::Dingbats), None);
+        // neither: the Unicode equivalent; a code without one, or outside the range, stays
+        assert_eq!(stand_in(SymbolFont::Wingdings, 0xfc, false, SymbolTable::Dingbats), Some(0x2713));
+        assert_eq!(
+            stand_in_text(SymbolFont::Wingdings, "\u{fc} \u{f0a7}\u{100}", false, SymbolTable::Dingbats).as_deref(),
+            Some("\u{2713} \u{25aa}\u{100}")
+        );
+        // Symbol's two tables: Write reads it with the Adobe encoding
+        assert_eq!(stand_in(SymbolFont::Symbol, 0x61, false, SymbolTable::AdobeSymbol), Some(0x3b1));
+        assert_eq!(stand_in(SymbolFont::Wingdings, 0xfc, false, SymbolTable::AdobeSymbol), Some(0x2713));
+        // kept codes in the symbol area, the space and the codes already there untouched
+        assert_eq!(super::symbol_area_text("J \u{fc}\u{f0a7}\u{2022}"), "\u{f04a} \u{f0fc}\u{f0a7}\u{2022}");
     }
 }

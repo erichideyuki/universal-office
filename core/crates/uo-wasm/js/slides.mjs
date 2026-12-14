@@ -79,6 +79,7 @@ export function bindSlides(w) {
       else if (tag === 5) out.push({ kind: 'fontAvailable', family: rd.str() });
       else if (tag === 6) out.push({ kind: 'imageSize', media: rd.u32(), part: rd.str() });
       else if (tag === 7) out.push({ kind: 'metaText', font: rd.str(), text: rd.str() });
+      else if (tag === 9) out.push({ kind: 'symbolFace', family: rd.str() });
       else if (tag === 8) {
         const key = rd.str();
         const n = rd.u32();

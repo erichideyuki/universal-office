@@ -14,7 +14,7 @@
 import { bindSheet, bindSheetXls, isCompoundFile, xlsReserveBytes, SheetError } from './sheet.mjs';
 import { decodeSlidesList, newTables } from './gen/slides.ts';
 import type { Tables } from './gen/slides.ts';
-import { SlidesPainter } from './paint-slides.ts';
+import { SlidesPainter, symbolFaceAnswer } from './paint-slides.ts';
 import type { PaintImage } from './paint-slides.ts';
 import { bindSheetExport, exportReserveBytes, localSerial, SheetExportError } from './sheet-export.mjs';
 
@@ -58,6 +58,7 @@ type Req =
   | { kind: 'kernAt1000'; face: Face; text: string }
   | { kind: 'width' | 'metrics'; face: Face; sizePx: number; kerning: string; letterSpacingPx: number; text: string }
   | { kind: 'fontAvailable'; family: string }
+  | { kind: 'symbolFace'; family: string }
   | { kind: 'imageSize'; media: number; part: string }
   | { kind: 'metaText'; font: string; text: string }
   | { kind: 'metaDecode'; key: string; data: Uint8Array };
@@ -648,6 +649,8 @@ export class SheetFrames {
         const a = ctx.measureText('mmmmmmmmmmlli').width;
         ctx.font = '40px monospace';
         out.push(a !== ctx.measureText('mmmmmmmmmmlli').width ? 1 : 0);
+      } else if (r.kind === 'symbolFace') {
+        out.push(symbolFaceAnswer(ctx, (f) => SheetFrames.stack(host, f, false, false), r.family));
       } else if (r.kind === 'imageSize') {
         // a picture's size: the decoded one (by part), or 0 x 0 while it decodes (`setImageSize` tells the layout later)
         this.#partOf.set(r.media, r.part);

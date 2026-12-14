@@ -920,3 +920,38 @@ every word's text, edges (within 0.75 pt) and order on 25 boxes (alignment 7, in
 4), 25/25; the column order on 6 boxes; the TS rules keep the old layout. Not replayed (`SKIP`, with the reason): the Arabic
 boxes (Times New Roman, not in the repository: their glyph ids are checked in uo-pptx), the column-break rule above, and the
 bidi order of hand-made run languages (round 2, `uo-text-bidi.md`).
+
+## Symbol fonts: the font's own codes where the host draws them (2026-12-14)
+
+**Found:** the clickCompliance-like container (`api-base:1.2`, Linux, no Wingdings/Symbol/Segoe UI Symbol) exported a
+PowerPoint-made deck (`uo-pptx/tests/oracle_ppt/synthetic/pp-symbol-fonts.pptx`: Wingdings bullets A7 D8 FC 76 6E, Symbol B7
+2D, Wingdings 2 97, Wingdings 3 7D, Webdings 34, and runs typed in each font) with every bullet but ▪ and • missing and most
+symbol text blank — `UniversalOffice.Pptx` 0.10.0 and the HEAD alike. The layout turned every symbol-font code into its Unicode
+equivalent in `SYMBOL_FAMILY` (Segoe UI Symbol, the TS rule), which such a host lacks; the stand-ins compiled into the native
+library (Shearwater 1-3, Skein, Countersign: the same codes and advances) were never asked.
+
+**Rule (PowerPoint):** PowerPoint draws the font's own glyph. The layout now asks the host `MeasureReq::SymbolFace { family }`
+(A15) for a run, a symbol-area split or a bullet in Symbol, Wingdings, Wingdings 2/3 or Webdings; yes = the host draws the
+font's codes (the font installed or its stand-in), and the codes stay in that font, moved to the symbol area U+F021–U+F0FF
+(`uo_fonts::symbol::symbol_area_text`; the space stays a space, lines break there). No = their Unicode equivalents in
+`SYMBOL_FAMILY`, as before. The decision is `uo_fonts::symbol::stand_in`, the one Write's `symbol_stand_in_char` calls too.
+Fonts without a table (Monotype Sorts, Zapf Dingbats) keep PowerPoint's missing glyph and are not asked.
+`SlidesRules::ts_symbol_unicode` (in `ts_strict`) keeps the TS: always Unicode, never asked.
+
+**Hosts:** native (`uo_pptx::pdf::fill_measures_with`: the Slides PDF and the Sheet print) — the face the family resolves to
+is symbol-encoded (`Face::is_symbol_font`); browser (`paint-slides.ts` `symbolFaceAnswer`, for Slides and Sheet) — four codes
+every symbol font draws (U+F0FC, F0A7, F06C, F0D8) measured in the family's CSS stack and in the stack of a family no host has
+differ (Chrome: installed Wingdings 111.37 px, Shearwater 111.37 px, none 124.45 px at 40 px). The wasm request tag is 9
+(`uo_slides_answer`/the Sheet's: one `f64`, 0/1).
+
+**Copied text:** with the codes in the symbol area, `uo-pdf` `symbol_table` writes Office's ToUnicode — equal to PowerPoint's
+PDF of the deck: ▪ ➢ ✓ ❖ ◼ for the Wingdings bullets, • − for Symbol's, ☺ ✓ → in the Wingdings runs, the symbol-area code
+of the rest (U+F097, U+F07D, U+F034, U+F04B…).
+
+**Measured after:** the deck's PDF with the repository's open fonts and the stand-ins only (no system font) draws every
+bullet and symbol where PowerPoint's PDF has them (same line break in the Wingdings row), 0 `glyph:missing` (before: the
+bullets dropped). On Windows the screen now draws Wingdings' own ➢ ✓ ❖ (the installed font), like PowerPoint.
+
+**Tests:** `uo-dml-render/tests/symbol_fonts.rs` (codes kept with a yes, Unicode with a no, the TS never asks, fonts without a
+table); `uo-pptx/tests/pdf_symbol_fonts.rs` (the deck's PDF with the stand-ins: nothing missing, PowerPoint's copied text;
+without them the codes are never drawn as raw letters). The PDF digests of the decks with symbol fonts were re-blessed.

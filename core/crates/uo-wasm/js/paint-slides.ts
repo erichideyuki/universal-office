@@ -132,6 +132,22 @@ export interface LinkCollector<T = unknown> {
  * The area under (`x, y`) canvas pixels (0.9.4 `hitLinkArea`): the TOP one (the last collected) that contains the point wins —
  * a filled shape on top hides the link under it. None: null.
  */
+/**
+ * The browser's answer to the layout's A15 `SymbolFace` question (uo-dml-render `MeasureReq::SymbolFace`), one for Slides and
+ * Sheet: does the font stack of the symbol font `family` draw the font's own codes — the font installed, or its open stand-in
+ * with the same codes and advances (Shearwater, Skein, Countersign, served from the font files)? Then the layout keeps the codes
+ * in that font, as Office draws them; else it shows their Unicode equivalents (`uo_fonts::symbol::stand_in`). Four codes every
+ * one of those fonts draws are measured in the family's stack and in the stack of a family no host has: a symbol face gives
+ * them its own widths, else both stacks fall to the same faces. 1 = yes, 0 = no.
+ */
+export function symbolFaceAnswer(ctx: CanvasRenderingContext2D, stackOf: (family: string) => string, family: string): number {
+  const probe = '\uF0FC\uF0A7\uF06C\uF0D8';
+  ctx.font = `40px ${stackOf(family)}`;
+  const own = ctx.measureText(probe).width;
+  ctx.font = `40px ${stackOf('uo-no-such-family')}`;
+  return own !== ctx.measureText(probe).width ? 1 : 0;
+}
+
 export function hitLinkArea<T>(areas: readonly LinkArea<T>[], x: number, y: number): LinkArea<T> | null {
   for (let i = areas.length - 1; i >= 0; i--) {
     const r = areas[i]!;

@@ -113,6 +113,7 @@ export function decodeDmlNeeds(data) {
     else if (tag === 5) out.push({ kind: 'fontAvailable', family: str() });
     else if (tag === 6) out.push({ kind: 'imageSize', media: u32(), part: str() });
     else if (tag === 7) out.push({ kind: 'metaText', font: str(), text: str() });
+    else if (tag === 9) out.push({ kind: 'symbolFace', family: str() });
     else if (tag === 8) { const k = str(); const len = u32(); out.push({ kind: 'metaDecode', key: k, data: data.slice(at, at + len) }); at += len; }
     else throw new SheetError(5, 'dml needs', `tag ${tag}`);
   }

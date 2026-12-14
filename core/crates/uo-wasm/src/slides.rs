@@ -36,12 +36,14 @@
 //! - the requests (status 12): `n u32`, per request a tag `u8` and `1` CharAt1000 (`face`, `ch u32`), `2` KernAt1000
 //!   (`face`, `text`), `3` Width and `4` Metrics (`face`, `size f64`, `kerning u8` 0 current / 1 none / 2 normal,
 //!   `letter_spacing f64`, `text`), `5` FontAvailable (`family`), `6` ImageSize (`media u32`, `part`), `7` MetaText (`font`, `text`: a RAW CSS font string, the
-//!   metafile players' probes), `8` MetaDecode (`key`, `len u32` and the compressed bitmap bytes); `face` is
+//!   metafile players' probes), `8` MetaDecode (`key`, `len u32` and the compressed bitmap bytes), `9` SymbolFace (`family`: does the
+//!   stack of that symbol font draw its own codes, the font or its open stand-in); `face` is
 //!   `family str, bold u8, italic u8`, `str` is `len u32` and UTF-8.
 //! - the answers (input of `uo_slides_answer`): per request in order `f64`s: CharAt1000 1, KernAt1000 2 (`w0`, `w1`),
 //!   Width 1, Metrics 7 (`width`, `actualLeft`, `actualRight`, `actualAscent`, `actualDescent`, `fontAscent`,
 //!   `fontDescent`; NaN = the browser has no `fontBoundingBox*`), FontAvailable 1 (0/1), ImageSize 2 (`w`, `h`), MetaText 3 (`width`,
-//!   `fontBoundingBoxAscent`, `fontBoundingBoxDescent`), MetaDecode 2 (`w`, `h` of the decoded bitmap; NaN, NaN = it cannot be decoded).
+//!   `fontBoundingBoxAscent`, `fontBoundingBoxDescent`), MetaDecode 2 (`w`, `h` of the decoded bitmap; NaN, NaN = it cannot be decoded),
+//!   SymbolFace 1 (0/1).
 //! - `uo_slides_size`: `w f64, h f64` (EMU), `n u32` slides. `uo_slides_notes`: UTF-8 text.
 //! - `uo_slides_show_frame`: `index i32` (-1 = the end screen), `step u32`, `steps u32`, `ended u8`, `anim_ms f64`,
 //!   `progress f64`, `n_effects u32`, `has_from u8` then `index i32, anim_ms f64, key u32, n_effects u32`, then the
@@ -886,6 +888,10 @@ fn put_requests(o: &mut Out, d: &UoSlidesDeck, reqs: &[MeasureReq]) {
                 o.u8(5);
                 str_out(o, family);
             }
+            MeasureReq::SymbolFace { family } => {
+                o.u8(9);
+                str_out(o, family);
+            }
             MeasureReq::MetaText { font, text } => {
                 o.u8(7);
                 str_out(o, font);
@@ -947,6 +953,7 @@ pub unsafe extern "C" fn uo_slides_answer(deck: *mut UoSlidesDeck, ptr: *mut u8,
                 })
                 .is_some(),
             MeasureReq::FontAvailable { family } => next(1).map(|a| d.table.set_font_available(family, a[0] != 0.0)).is_some(),
+            MeasureReq::SymbolFace { family } => next(1).map(|a| d.table.set_symbol_face(family, a[0] != 0.0)).is_some(),
             MeasureReq::ImageSize { media } => next(2).map(|a| d.table.set_image_size(*media, a[0], a[1])).is_some(),
             MeasureReq::MetaText { font, text } => next(3).map(|a| d.table.set_meta_text(font, text, a[0], a[1], a[2])).is_some(),
             MeasureReq::MetaDecode { key, .. } => {

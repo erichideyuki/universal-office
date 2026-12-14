@@ -21,7 +21,7 @@ import { decodeSlidesList, newTables } from './gen/slides.ts';
 import type { SlidesList, Tables } from './gen/slides.ts';
 import { decodeSlotFrame, newTables as newSlotTables } from './gen/slots.ts';
 import type { Tables as SlotTables } from './gen/slots.ts';
-import { SlidesPainter, hitLinkArea } from './paint-slides.ts';
+import { SlidesPainter, hitLinkArea, symbolFaceAnswer } from './paint-slides.ts';
 import type { LinkArea, PaintImage, SlidesEnv, SlotReplacement } from './paint-slides.ts';
 import { imgH, imgW } from './slides-effects.ts';
 import { patternRowsOf, wasmLight } from './slides-light.ts';
@@ -622,6 +622,8 @@ export class SlidesDocument {
           pending = true;
           out.push(NaN, NaN);
         }
+      } else if (r.kind === 'symbolFace') {
+        out.push(symbolFaceAnswer(ctx, (f) => host.fontStack(f, false, false), r.family));
       } else if (r.kind === 'fontAvailable') {
         ctx.font = `40px ${r.family}`;
         const a = ctx.measureText('mmmmmmmmmmlli').width;

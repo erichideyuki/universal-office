@@ -254,8 +254,9 @@ pub const JOB_COMPRESS: u32 = 1;
 pub const JOB_NO_HYPHENATION: u32 = 2;
 /// `UoPdfJob.flags`: `hyph_langs` is given (`HyphenationLanguages`; empty = hyphenate nothing).
 pub const JOB_HYPHENATION_LANGUAGES: u32 = 4;
-/// `UoPdfJob.flags`: every Word-over-TS switch off — the frozen TS's layout (`LayoutOptions::ts_strict`). For the
-/// facade's parity tests against the TS captures only; no product path sets it.
+/// `UoPdfJob.flags`: every Word-over-TS switch off — the frozen TS's layout (`LayoutOptions::ts_strict`) and its PDF (every
+/// character a font lacks on CID 0, `PdfJob::frozen_notdef`). For the facade's parity tests against the TS captures only; no
+/// product path sets it.
 pub const JOB_TS_STRICT: u32 = 8;
 
 /// Options of one conversion.
@@ -314,6 +315,7 @@ unsafe fn job_of(j: &UoPdfJob) -> Result<PdfJob, JobError> {
     }
     if j.flags & JOB_TS_STRICT != 0 {
         *o = std::mem::take(o).ts_strict();
+        job.frozen_notdef = true;
     }
     let mode = match j.revisions {
         0 => None,

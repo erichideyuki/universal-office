@@ -683,6 +683,10 @@ pub(crate) fn dml_needs_out(viewer: &Viewer, pending: &[MeasureReq]) -> Vec<u8> 
                 o.u8(5);
                 str_out(&mut o, family);
             }
+            MeasureReq::SymbolFace { family } => {
+                o.u8(9);
+                str_out(&mut o, family);
+            }
             MeasureReq::ImageSize { media } => {
                 o.u8(6);
                 o.u32(usize::try_from(media.0).unwrap_or(0));
@@ -752,6 +756,7 @@ pub(crate) fn dml_answer_in(viewer: &mut Viewer, pending: &[MeasureReq], bytes: 
                 })
                 .is_some(),
             MeasureReq::FontAvailable { family } => next(1).map(|a| t.set_font_available(family, a[0] != 0.0)).is_some(),
+            MeasureReq::SymbolFace { family } => next(1).map(|a| t.set_symbol_face(family, a[0] != 0.0)).is_some(),
             MeasureReq::ImageSize { media } => next(2).map(|a| t.set_image_size(*media, a[0], a[1])).is_some(),
             MeasureReq::MetaText { font, text } => next(3).map(|a| t.set_meta_text(font, text, a[0], a[1], a[2])).is_some(),
             MeasureReq::MetaDecode { key, .. } => {

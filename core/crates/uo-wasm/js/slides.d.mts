@@ -15,6 +15,8 @@ export type MeasureRequest =
   | ({ kind: 'width' } & KeyReq)
   | ({ kind: 'metrics' } & KeyReq)
   | { kind: 'fontAvailable'; family: string }
+  /** A15: does the stack of this symbol font draw its own codes (the font, or its open stand-in)? */
+  | { kind: 'symbolFace'; family: string }
   | { kind: 'imageSize'; media: number; part: string }
   | { kind: 'metaText'; font: string; text: string }
   | { kind: 'metaDecode'; key: string; data: Uint8Array };

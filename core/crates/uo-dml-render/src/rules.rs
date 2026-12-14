@@ -47,6 +47,12 @@ pub struct SlidesRules {
     /// left text") aligns general text by its first strong character and orders it by the EXCEL preset with the cell's
     /// reading order. Read by the Slides layout and emission and by the Sheet viewer's cell text.
     pub ts_no_bidi: bool,
+    /// Text and bullets in a symbol font (Symbol, Wingdings, Wingdings 2/3, Webdings) drawn as the TS did: always as their
+    /// Unicode equivalents in Segoe UI Symbol. PowerPoint draws the font's own glyph; so by default the layout keeps the codes
+    /// in that font whenever the host draws them — the font or its open stand-in with the same codes and advances
+    /// (`MeasureReq::SymbolFace`) — and converts only where it has neither (`uo_fonts::symbol::stand_in`, the rule Write uses
+    /// too). Read by the Slides layout (shapes, tables, the Sheet drawings).
+    pub ts_symbol_unicode: bool,
     /// The chart engine's switches.
     pub charts: ChartRules,
 }
@@ -66,6 +72,7 @@ impl SlidesRules {
             ts_undo_levels: true,
             ts_hidden_shapes: true,
             ts_no_bidi: true,
+            ts_symbol_unicode: true,
             charts: ChartRules::ts_strict(),
         }
     }

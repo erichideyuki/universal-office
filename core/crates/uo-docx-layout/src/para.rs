@@ -1250,14 +1250,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                 _ => return Ok(None),
             },
         };
+        // the face drawing the run is symbol-encoded (the font, or its stand-in): the code stays (the one rule of the three apps)
         let face = self.cx.face(Some(req), bold, italic)?;
-        if crate::fonts::is_symbol_font(self.font(face)?) {
-            return Ok(None);
-        }
-        Ok(match font {
-            SymbolFont::Symbol => uo_fonts::symbol::adobe_symbol_unicode(cp),
-            f => f.unicode(cp),
-        })
+        let draws_codes = crate::fonts::is_symbol_font(self.font(face)?);
+        Ok(uo_fonts::symbol::stand_in(font, cp, draws_codes, uo_fonts::symbol::SymbolTable::AdobeSymbol))
     }
 
     /// WordCraft study (fields, A2 aside): the document default language (`w:docDefaults` `w:lang w:val`) is Japanese,

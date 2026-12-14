@@ -244,6 +244,10 @@ pub enum MeasureReq {
     /// A14 (B5b): decode a compressed EMF+ bitmap (PNG/JPEG...) and report its natural size; `key` is the TS `bitmapKey`, `data` the
     /// compressed bytes ([`MeasureTable::set_meta_decoded`]: `None` = it cannot be decoded).
     MetaDecode { key: Box<str>, data: Box<[u8]> },
+    /// A15: does the host draw the own codes of the symbol font `family` (Symbol, Wingdings, Wingdings 2/3, Webdings) — the font
+    /// itself or its open stand-in with the same codes and advances? Yes: the layout keeps the codes in that font, as Office
+    /// draws them; no: their Unicode equivalents in another font (`uo_fonts::symbol::stand_in`, the one rule of the three apps).
+    SymbolFace { family: Box<str> },
 }
 
 /// A pass needs answers it does not have: the shell measures them all and the pass runs again (rounds capped by
@@ -286,6 +290,8 @@ pub struct MeasureTable {
     width: FxHashMap<WidthHead, FxHashMap<Box<str>, f64>>,
     metrics: FxHashMap<WidthHead, FxHashMap<Box<str>, TextMetrics>>,
     font_available: FxHashMap<Box<str>, bool>,
+    /// A15: symbol family → the host draws its codes
+    symbol_face: FxHashMap<Box<str>, bool>,
     image_size: FxHashMap<MediaId, (f64, f64)>,
     /// A13: `(font, text)` -> `[width, fontBoundingBoxAscent, fontBoundingBoxDescent]`
     meta_text: FxHashMap<(Box<str>, Box<str>), [f64; 3]>,
@@ -323,6 +329,7 @@ impl MeasureTable {
             width: FxHashMap::default(),
             metrics: FxHashMap::default(),
             font_available: FxHashMap::default(),
+            symbol_face: FxHashMap::default(),
             image_size: FxHashMap::default(),
             meta_text: FxHashMap::default(),
             meta_decoded: FxHashMap::default(),
@@ -356,6 +363,7 @@ impl MeasureTable {
         self.width = FxHashMap::default();
         self.metrics = FxHashMap::default();
         self.font_available = FxHashMap::default();
+        self.symbol_face = FxHashMap::default();
         self.image_size = FxHashMap::default();
         self.meta_text = FxHashMap::default();
         self.meta_decoded = FxHashMap::default();
@@ -446,6 +454,12 @@ impl MeasureTable {
         self.font_available.insert(family.into(), available);
     }
 
+    /// A15 answer.
+    pub fn set_symbol_face(&mut self, family: &str, draws_codes: bool) {
+        self.reserve(family.len());
+        self.symbol_face.insert(family.into(), draws_codes);
+    }
+
     /// A12 answer.
     pub fn set_image_size(&mut self, media: MediaId, w: f64, h: f64) {
         self.reserve(0);
@@ -517,6 +531,12 @@ impl MeasureTable {
     #[must_use]
     pub fn font_available(&self, family: &str) -> Option<bool> {
         self.font_available.get(family).copied()
+    }
+
+    /// A15 lookup.
+    #[must_use]
+    pub fn symbol_face(&self, family: &str) -> Option<bool> {
+        self.symbol_face.get(family).copied()
     }
 
     /// A12 lookup.
@@ -622,6 +642,13 @@ impl<'t> Meter<'t> {
             got.is_some(),
         );
         got.unwrap_or(0.0)
+    }
+
+    /// A15: the host draws the codes of the symbol font `family` (an unanswered question counts as no for this pass).
+    pub(crate) fn symbol_face(&mut self, family: &str) -> bool {
+        let got = self.table.symbol_face(family);
+        self.ask(|| MeasureReq::SymbolFace { family: family.into() }, got.is_some());
+        got.unwrap_or(false)
     }
 
     /// The layout's `measure(text, font)` in points.

@@ -1364,3 +1364,9 @@ and the embedded font is now Countersign or Shearwater (`Shearwater-Bold` for Wo
 `symbol_table`: Countersign → the Symbol table, Shearwater → the Wingdings table (the name followed by nothing or `-…`;
 Shearwater 2/3 and Skein keep the private codes, as Wingdings 2/3 and Webdings in Word). Test: `writer_unit.rs`
 `symbol_fonts_get_the_word_unicode_equivalents` (six more rows).
+
+**The C ABI's TS flag (2026-12-14):** `JOB_TS_STRICT` (`UoPdfJob.flags`, the .NET `LayoutOptions.TsStrict` of the facade's
+parity tests) now also sets `PdfJob::frozen_notdef`, so a TS-strict job writes the frozen TS's missing glyphs (every
+character a font lacks on CID 0) as the native replays do. Since the missing-glyph CIDs (2026-12-12) the .NET Docx parity
+tests compared the new CIDs with the TS bytes and failed (`The_compressed_pdf_equals_the_rust_native_output_byte_for_byte`,
+`The_uncompressed_pdf_equals_the_ts_render_pdf_byte_for_byte`); no product path sets the flag.

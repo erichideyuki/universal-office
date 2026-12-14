@@ -654,6 +654,11 @@ pub fn fill_measures_with(
                 table.set_metrics(k, m);
             }
             MeasureReq::FontAvailable { family } => table.set_font_available(family, fonts.face(family, false, false).is_some()),
+            // the face the family resolves to is symbol-encoded: the font itself or its stand-in (compiled into the native
+            // library, `uo-fonts` feature `symbol-fonts`), which then draws the codes in the PDF too
+            MeasureReq::SymbolFace { family } => {
+                table.set_symbol_face(family, fonts.face(family, false, false).is_some_and(|f| f.is_symbol_font()));
+            }
             MeasureReq::ImageSize { media } => {
                 let size = media_src.media_entry(*media).and_then(|(_, b)| picture_size(&b)).unwrap_or((96.0, 96.0));
                 table.set_image_size(*media, size.0, size.1);

@@ -6,6 +6,20 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Slides and Sheet: bullets and text in Wingdings, Symbol and Webdings drawn as PowerPoint
+
+- PowerPoint draws a symbol font's own glyph. The Slides layout (shapes, tables, the Sheet drawings) now keeps the codes in
+  that font wherever the host draws them — the font installed, or its open stand-in with the same codes and advances
+  (Shearwater 1-3, Skein, Countersign: compiled into the native library, shipped in `@universal-office/font-files`) — and
+  shows their Unicode equivalents only where it has neither. Before, they always became Unicode in Segoe UI Symbol, so on a
+  server without that font (the clickCompliance Linux image, any `UniversalOffice.Pptx` PDF on Linux) the Wingdings,
+  Wingdings 2/3 and Webdings bullets and most text typed in those fonts were missing from the PDF. On Windows the screen now
+  draws Wingdings' own ➢ ✓ ❖ as PowerPoint does.
+- The text copied from the PDF is PowerPoint's: the Unicode equivalent of the common bullets (▪ ➢ ✓ ❖ ◼ • −) and the
+  symbol-area code of the rest.
+- One rule for the three apps: `uo_fonts::symbol::stand_in` decides, for Write as before and now for Slides and Sheet; the
+  host answers whether it draws a symbol font's codes through the new measurement question `SymbolFace`.
+
 ### Write layout: CJK line breaks as Word
 
 - Korean breaks its lines at spaces, never between two Hangul syllables (Word, every font); a Korean run without spaces

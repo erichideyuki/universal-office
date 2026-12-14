@@ -2519,3 +2519,12 @@ unchanged, the licence file = OFL.txt + FONTLOG.txt), so it ships in `@universal
 `UniversalOffice.Fonts`, never in git. Cost: 4,583,088 B (2.07 MB gzip) against Noto Sans Symbols 2's 1,233,128 B (the package grows by 3.35 MB); a
 browser fetches it only for text in its ranges (U+2300–23FF, U+2460–27BF, U+2B00–2BFF on the Slides/Sheet screens; the
 Write engine asks for it when a symbol falls back).
+
+## One rule for the symbol fonts: `symbol::stand_in` (2026-12-14)
+
+`uo_fonts::symbol::stand_in(font, code, host_draws_codes, table)` is the decision Write, Slides and Sheet share: the code stays
+when the host draws the font's codes (the font, or its stand-in of plan A5), else its Unicode equivalent (`SymbolTable::Dingbats`
+for Slides/Sheet, `AdobeSymbol` for Write's Symbol — the two tables still disagree on five Symbol codes). `stand_in_text` applies
+it to a string; `symbol_area_text` moves kept codes to U+F021–U+F0FF, how Office keeps them (the PDF's ToUnicode then writes
+Office's text). Write's `symbol_stand_in_char` and the Slides layout (`uo-dml-render.md` "Symbol fonts: the font's own codes")
+call it; before, Slides converted always and its PDF lost the symbols on a host without Segoe UI Symbol.

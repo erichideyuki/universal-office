@@ -164,6 +164,8 @@ pub fn answer(deck: &Deck, table: &mut MeasureTable, reqs: &[MeasureReq]) {
                 );
             }
             MeasureReq::FontAvailable { .. } => {}
+            // the recorder (Node) has no symbol font: the codes become Unicode, as the TS always did
+            MeasureReq::SymbolFace { family } => table.set_symbol_face(family, false),
         }
     }
 }
