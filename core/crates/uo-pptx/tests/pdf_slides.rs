@@ -38,12 +38,24 @@ fn captures() -> PathBuf {
 /// The committed decks: the samples and the generated groups.
 fn decks(groups: &[(&str, usize)]) -> Vec<(String, PathBuf)> {
     let mut out = Vec::new();
+    // only the tracked samples (`git ls-files`): the untracked decks of a working checkout stay out; without git (an exported
+    // tree has only the tracked files) every file counts
+    let tracked: Option<std::collections::HashSet<String>> = std::process::Command::new("git")
+        .arg("-C")
+        .arg(root())
+        .args(["ls-files", "slides/samples"])
+        .output()
+        .ok()
+        .filter(|o| o.status.success() && !o.stdout.is_empty())
+        .map(|o| String::from_utf8_lossy(&o.stdout).lines().map(str::to_owned).collect());
+    let is_tracked = |rel: &str| tracked.as_ref().is_none_or(|t| t.contains(&format!("slides/{rel}")));
     let samples = root().join("slides/samples");
     let mut names: Vec<_> = std::fs::read_dir(&samples).unwrap().filter_map(Result::ok).map(|e| e.path()).collect();
     names.sort();
     for p in names {
-        if p.extension().is_some_and(|e| e == "pptx") {
-            out.push((format!("samples/{}", p.file_name().unwrap().to_string_lossy()), p));
+        let rel = format!("samples/{}", p.file_name().unwrap().to_string_lossy());
+        if p.extension().is_some_and(|e| e == "pptx") && is_tracked(&rel) {
+            out.push((rel, p));
         }
     }
     let play = samples.join("playback");
@@ -51,7 +63,9 @@ fn decks(groups: &[(&str, usize)]) -> Vec<(String, PathBuf)> {
         let mut names: Vec<_> = rd.filter_map(Result::ok).map(|e| e.path()).collect();
         names.sort();
         for p in names {
-            if p.extension().is_some_and(|e| e == "pptx") {
+            if p.extension().is_some_and(|e| e == "pptx")
+                && is_tracked(&format!("samples/playback/{}", p.file_name().unwrap().to_string_lossy()))
+            {
                 out.push((format!("samples/playback/{}", p.file_name().unwrap().to_string_lossy()), p));
             }
         }

@@ -210,12 +210,14 @@ public class BoundaryMemoryTests(ITestOutputHelper log)
     [Fact]
     public void Dispose_releases_every_converter()
     {
-        new DocxPdfConverter(new DocxPdfConverterOptions { SystemFonts = false }).Dispose(); // warm-up
+        // warm-up; with no font folder the index still lists the symbol stand-ins compiled into the native library
+        List<string> builtIn;
+        using (var warm = new DocxPdfConverter(new DocxPdfConverterOptions { SystemFonts = false })) builtIn = [.. warm.Families];
         long before = Settle();
         for (int i = 0; i < Count; i++)
         {
             using var conv = new DocxPdfConverter(new DocxPdfConverterOptions { SystemFonts = false });
-            Assert.Empty(conv.Families);
+            Assert.Equal(builtIn, conv.Families);
         }
         Assert.Equal(before, Settle());
         log.WriteLine($"{Count} converters + {Count} family buffers through Dispose(): 0 B left");

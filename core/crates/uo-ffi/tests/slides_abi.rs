@@ -45,14 +45,28 @@ fn open_dirs() -> Vec<PathBuf> {
 /// 10th generated deck of each group. Keys are repository-relative paths with `/`.
 fn fixtures() -> Vec<(String, PathBuf)> {
     let root = repo();
+    // only the tracked files (`git ls-files`): the untracked decks of a working checkout stay out; without git (an exported
+    // tree has only the tracked files) every file counts
+    let tracked: Option<std::collections::HashSet<String>> = std::process::Command::new("git")
+        .arg("-C")
+        .arg(&root)
+        .args(["ls-files", "slides/samples", "core/crates/uo-pptx/tests/captures/decks"])
+        .output()
+        .ok()
+        .filter(|o| o.status.success() && !o.stdout.is_empty())
+        .map(|o| String::from_utf8_lossy(&o.stdout).lines().map(str::to_owned).collect());
     let mut out: Vec<(String, PathBuf)> = Vec::new();
     let mut add = |dir: PathBuf, step: usize, exts: &[&str]| {
         let mut names: Vec<PathBuf> = std::fs::read_dir(&dir).unwrap().filter_map(Result::ok).map(|e| e.path()).collect();
         names.sort();
-        let names: Vec<PathBuf> = names.into_iter().filter(|p| p.extension().is_some_and(|e| exts.iter().any(|x| e == *x))).collect();
-        for (i, p) in names.into_iter().enumerate() {
+        let names: Vec<(String, PathBuf)> = names
+            .into_iter()
+            .filter(|p| p.extension().is_some_and(|e| exts.iter().any(|x| e == *x)))
+            .map(|p| (p.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/"), p))
+            .filter(|(key, _)| tracked.as_ref().is_none_or(|t| t.contains(key)))
+            .collect();
+        for (i, (key, p)) in names.into_iter().enumerate() {
             if i % step == 0 {
-                let key = p.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
                 out.push((key, p));
             }
         }

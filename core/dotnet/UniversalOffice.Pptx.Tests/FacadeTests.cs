@@ -210,7 +210,9 @@ public class BoundaryMemoryTests(ITestOutputHelper log)
     {
         var bytes = Fixtures.SmallDeck();
         using (var warm = PptxDeck.Open(bytes)) { _ = warm.Save(); }
-        new SlidesPdfConverter(new SlidesPdfConverterOptions { SystemFonts = false }).Dispose();
+        // with no font folder the index still lists the symbol stand-ins compiled into the native library
+        List<string> builtIn;
+        using (var warm = new SlidesPdfConverter(new SlidesPdfConverterOptions { SystemFonts = false })) builtIn = [.. warm.Families];
         long before = Settle();
         for (int i = 0; i < Count; i++)
         {
@@ -220,7 +222,7 @@ public class BoundaryMemoryTests(ITestOutputHelper log)
         for (int i = 0; i < Count; i++)
         {
             using var conv = new SlidesPdfConverter(new SlidesPdfConverterOptions { SystemFonts = false });
-            Assert.Empty(conv.Families);
+            Assert.Equal(builtIn, conv.Families);
         }
         Assert.Equal(before, Settle());
         log.WriteLine($"{Count} decks (every 50th opened, saved) + {Count} converters through Dispose(): 0 B left");

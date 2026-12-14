@@ -251,9 +251,15 @@ fn group_decks(group: &str) -> Vec<Vec<u8>> {
     let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
     let mut files: Vec<PathBuf> = Vec::new();
     if group == "samples" {
-        // the tracked samples (every .pptx under slides/samples, two levels)
-        let root = manifest.join("../../../slides/samples");
-        let mut dirs = vec![root];
+        // the tracked samples (every .pptx under slides/samples, two levels): through `git ls-files`, so the untracked decks
+        // of a working checkout stay out; a tree that is not a git checkout (`git archive`: tracked files only) is walked
+        let repo = manifest.join("../../..");
+        let tracked = std::process::Command::new("git").arg("-C").arg(&repo).args(["ls-files", "slides/samples"]).output();
+        if let Some(out) = tracked.ok().filter(|o| o.status.success()) {
+            let list = String::from_utf8(out.stdout).unwrap();
+            files.extend(list.lines().filter(|s| s.to_ascii_lowercase().ends_with(".pptx")).map(|s| repo.join(s)));
+        }
+        let mut dirs = if files.is_empty() { vec![repo.join("slides/samples")] } else { Vec::new() };
         while let Some(d) = dirs.pop() {
             for e in std::fs::read_dir(&d).unwrap() {
                 let p = e.unwrap().path();
