@@ -127,7 +127,11 @@ describe('PDF output', () => {
     expect((text.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(0);
     const names = [...text.matchAll(/\/FontName\s*\/([^\s/>]+)/g)].map((m) => m[1]);
     expect(names).toContain('LiberationSerif');
-    expect(names).toContain('Carlito');
+    // the Symbol list bullet (U+F0B7): with neither Symbol nor its stand-in Countersign among this test's fonts it is drawn
+    // as its Unicode equivalent • in the face resolved for Symbol (Caladea here). Before the symbol fonts without the font
+    // (cb1d559c) the code itself went to Carlito, which lacks it: an empty box.
+    expect(names).toContain('Caladea');
+    expect(text).not.toMatch(/\/FontName\s*\/Carlito/);
   }, 30_000);
 
   it('the xlsx PDF: Excel pagination by default, the 0.9 grid on request', async () => {
