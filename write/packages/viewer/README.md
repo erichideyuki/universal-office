@@ -290,7 +290,7 @@ this package; serving its folder keeps line breaks right when the reader does
 not have the Office fonts. Text in a script the run's font lacks is drawn with
 the font Word draws it with or, without it, its open substitute (Noto Sans
 Arabic, Noto Sans Devanagari… in `font-files`; Noto Sans/Serif JP, SC, TC and
-KR in slices from `@universal-office/font-files-cjk`, fetched only for CJK text
+KR in slices from `@universal-office/font-files-cjk` — optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB) — fetched only for CJK text
 the fonts lack — the slice table `cjk-slices.bin` and the slices that text
 uses — from `<fonts>/cjk/` or the sibling `../font-files-cjk/` folder). The
 package also exports `FontResolver` for advanced setups:

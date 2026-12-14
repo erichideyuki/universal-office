@@ -2351,7 +2351,8 @@ Delivery of the open substitutes of `SCRIPT_SUBSTITUTES` (the engine routes a mi
   the manifest in `out/` must equal the committed one), the eight licences and any `cjk-slices.*` table, flat at the
   root: 2,335 files, 165.8 MB unpacked, a 93.0 MB tarball. URL contract: `<fonts base>/cjk/<file>-<weight>-<id>.ttf`
   (`fonts:sync` puts the slices in `cjk/` of each demo font folder and of `site/assets/fonts`, hard links when the volume
-  allows). The products with `font-files` depend on it at the exact version.
+  allows). The products with `font-files` name it as an OPTIONAL peer dependency at the exact version (2026-12-14:
+  npm does not install it; a host with CJK documents does — no other suite forces a CJK download).
 - **A3c — the NuGet `UniversalOffice.Fonts`.** No code: `fonts/` holds the 62 script faces and the whole CJK families
   (`gather-fonts.mjs`, `npm run fonts:nuget`: `instance.py` over the pinned CJK sources at 400 and 700 — byte-identical
   to the instances the slicer cuts from — into `core/target/fonts-pack`, 78 faces, 159.3 MB), a 90.0 MB `.nupkg` (under

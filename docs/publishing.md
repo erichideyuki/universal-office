@@ -47,8 +47,10 @@ the bundles. The engine is not an npm package either: the Rust core (`core/`, cr
   `slides-viewer` pair too.
 - The products with fonts (`write`, `document-viewer`, `sheet`,
   `slides-viewer`, `slides`, and the `converter`) depend on `@universal-office/font-files`
-  and `@universal-office/font-files-cjk` at the EXACT version in their `package.json` at build time
-  (currently 0.9.4). If a font package changed: publish it
+  at the EXACT version in their `package.json` at build time, and name
+  `@universal-office/font-files-cjk` as an OPTIONAL peer dependency at the same exact version
+  (`peerDependenciesMeta.optional`: npm does not install it; the host installs it for CJK
+  documents). If a font package changed: publish it
   BEFORE the products, and only republish the products that need the new version.
 - `spellcheck` and the dictionaries are optional and independent of write; the
   recommendation is to install them at the same version as write.
@@ -206,7 +208,7 @@ that is a member of the `@universal-office` organization on npmjs.com, with 2FA 
    Order: `font-files` and `font-files-cjk` → `spellcheck` and dictionaries (`dictionary-pt-br`,
    `dictionary-en-us`, `dictionary-es`) → `document-viewer` and `write` (together)
    → the other products; `converter` (a library, with `pdfjs-dist` and the exact
-   `font-files` and `font-files-cjk` as dependencies) after them. The dictionaries do not depend on anything: a new
+   `font-files` as dependencies, `font-files-cjk` as an optional peer) after them. The dictionaries do not depend on anything: a new
    dictionary can be released on its own, without republishing
    write — with write already published, the host enables it through
    `registerDictionary('es', …)` or by listing `es` in `spellcheck-languages`.

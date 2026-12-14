@@ -87,7 +87,7 @@
 
 <pre><code>npm install @universal-office/slides-viewer</code></pre>
 
-<p>All the code is inside the package: one ES module plus a folder that must be served next to it. Its dependencies are <code>@universal-office/font-files</code> and <code>@universal-office/font-files-cjk</code> (pinned to an exact version), the open fonts.</p>
+<p>All the code is inside the package: one ES module plus a folder that must be served next to it. Its dependency is <code>@universal-office/font-files</code> (pinned to an exact version), the open fonts. The Chinese, Japanese and Korean substitutes, <code>@universal-office/font-files-cjk</code>, are optional: <code>npm install @universal-office/font-files-cjk</code> at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB); without them that text uses the fonts of the machine.</p>
 
 <table>
 <thead><tr><th>Path</th><th>What it is</th></tr></thead>
@@ -95,7 +95,7 @@
 <tr><td><code>index.js</code></td><td>The component (registers <code>&lt;universal-slides-viewer&gt;</code> on import)</td></tr>
 <tr><td><code>chunks/</code></td><td>Parts loaded on demand</td></tr>
 <tr><td><code>@universal-office/font-files</code></td><td>Open fonts used as metric-compatible substitutes — point <code>fonts</code> at this package's folder</td></tr>
-<tr><td><code>@universal-office/font-files-cjk</code></td><td>The Chinese, Japanese and Korean substitutes in slices: served as <code>&lt;fonts&gt;/cjk/</code> or as the sibling folder of <code>font-files</code></td></tr>
+<tr><td><code>@universal-office/font-files-cjk</code></td><td>Optional: the Chinese, Japanese and Korean substitutes in slices, served as <code>&lt;fonts&gt;/cjk/</code> or as the sibling folder of <code>font-files</code></td></tr>
 </tbody>
 </table>
 

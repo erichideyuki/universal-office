@@ -31,15 +31,16 @@ npm install @universal-office/slides-viewer
 ```
 
 All the code is inside the package: one ES module plus a folder that must be
-served next to it. Its dependencies are `@universal-office/font-files` and
-`@universal-office/font-files-cjk` (pinned to an exact version), the open fonts.
+served next to it. Its dependency is `@universal-office/font-files` (pinned to an exact version), the open
+fonts. The Chinese, Japanese and Korean substitutes, `@universal-office/font-files-cjk`, are optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB); without
+them that text uses the fonts of the machine.
 
 | Path | What it is |
 |---|---|
 | `index.js` | The component (registers `<universal-slides-viewer>` on import) |
 | `chunks/` | Parts loaded on demand |
 | `@universal-office/font-files` | Open fonts used as metric-compatible substitutes — point `fonts` at this package's folder |
-| `@universal-office/font-files-cjk` | The Chinese, Japanese and Korean substitutes in slices: served as `<fonts>/cjk/` or as the sibling folder of `font-files` |
+| `@universal-office/font-files-cjk` | Optional: the Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or as the sibling folder of `font-files` |
 
 ```js
 import '@universal-office/slides-viewer';

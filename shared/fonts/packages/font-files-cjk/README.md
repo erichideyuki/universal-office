@@ -50,12 +50,18 @@ and sha256.
 
 ## Installation
 
-You normally do not install this package yourself: the components depend on it
-with an exact version, next to `@universal-office/font-files`.
+This package is OPTIONAL (93 MB): the components do not install it. They declare it as an optional peer
+dependency at their own exact version, so install it, at that version, when your documents have Chinese,
+Japanese or Korean text:
 
 ```bash
-npm install @universal-office/write   # also installs font-files and font-files-cjk
+npm install @universal-office/write                 # installs font-files
+npm install @universal-office/font-files-cjk@<the same version>
 ```
+
+Without it, East Asian text uses the fonts of the machine on the Slides and Sheet screens, and shows the missing
+glyph in Write and in the PDF exports. Like every other office suite, the components never force a CJK
+download; the desktop app and universaloffice.org ship the slices themselves.
 
 ## Serving the slices
 

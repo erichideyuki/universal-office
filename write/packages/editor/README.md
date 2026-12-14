@@ -80,7 +80,7 @@ entry by URL:
 /vendor/universal-office/
   write/                index.js, viewer.js, chunks/, …
   font-files/           *.ttf, LICENSE-*.txt
-  font-files-cjk/       *.ttf, cjk-slices.bin   (the CJK slices, fetched only for CJK text)
+  font-files-cjk/       *.ttf, cjk-slices.bin   (optional: the CJK slices, fetched only for CJK text)
   spellcheck/           index.js   (optional)
   dictionary-pt-br/     index.js   (optional, one folder per language)
 ```
@@ -1206,7 +1206,7 @@ with (MS Gothic, Malgun Gothic, Arial for Arabic, Nirmala UI…); without that
 font, with its **open substitute** (Noto Sans JP, Noto Sans KR, Noto Sans
 Arabic, Noto Sans Devanagari…). The non-CJK ones are in
 `@universal-office/font-files`. The Chinese, Japanese and Korean ones come in
-slices from `@universal-office/font-files-cjk` (installed with this package):
+slices from `@universal-office/font-files-cjk` (optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB)):
 only for a document with CJK text the fonts lack, the editor fetches
 `cjk-slices.bin` and then just the slices that text uses, from `<fonts>/cjk/`
 or, when it is not there, from the sibling `../font-files-cjk/` folder (the

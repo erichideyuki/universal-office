@@ -80,9 +80,10 @@ and its sha256.
 | `notosansmath-*.ttf` | Noto Sans Math | regular only | Cambria Math |
 | `notoemoji-*.ttf` | Noto Emoji | regular and bold | Segoe UI Emoji |
 
-Chinese, Japanese and Korean are a separate package,
+Chinese, Japanese and Korean are a separate, OPTIONAL package,
 `@universal-office/font-files-cjk` (Noto Sans/Serif JP, SC, TC and KR cut
-into small slices served from a `cjk/` subfolder of this folder).
+into small slices served from a `cjk/` subfolder of this folder; 93 MB, so
+the components do not install it).
 
 ## Installation
 

@@ -45,8 +45,8 @@ pages and the same exports in each.
 npm install @universal-office/sheet
 ```
 
-All the code is inside the package; its dependencies are
-`@universal-office/font-files` and `@universal-office/font-files-cjk` (pinned to an exact version), the open fonts. Serve
+All the code is inside the package; its dependency is `@universal-office/font-files` (pinned to an exact version), the
+open fonts; the CJK slices, `@universal-office/font-files-cjk`, are optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB). Serve
 these paths:
 
 | Path | What it is |
@@ -54,7 +54,7 @@ these paths:
 | `index.js` | The component (registers `<universal-sheet>` on import) |
 | `chunks/` | Parts loaded on demand: the built-in bars, the engine's JavaScript and its WebAssembly modules — `uo-sheet-editor.wasm` (the engine, fetched with the first workbook), `uo-xls.wasm` (only when a `.xls` is opened) and `uo-sheet-export.wasm` (on the first PDF/ODS/CSV… export) |
 | `@universal-office/font-files` | Open fonts used as metric-compatible substitutes (see [Fonts](#fonts)) |
-| `@universal-office/font-files-cjk` | The Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or next to `font-files` (see [Fonts](#fonts)) |
+| `@universal-office/font-files-cjk` | Optional: the Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or next to `font-files` (see [Fonts](#fonts)) |
 
 ```js
 import { FontResolver } from '@universal-office/sheet';
@@ -349,7 +349,7 @@ Hebrew, Tahoma for Thai, Nirmala UI for the Indic scripts…) and, without that
 font, with its **open substitute** (Noto Sans JP, Noto Sans Arabic, Noto Sans
 Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK
 substitutes are in `@universal-office/font-files`; the CJK ones come in
-slices from `@universal-office/font-files-cjk`, read from `<fonts>/cjk/` or,
+slices from `@universal-office/font-files-cjk` (optional, installed by the host), read from `<fonts>/cjk/` or,
 when it is not there, from the sibling `../font-files-cjk/` folder (the npm
 layout). Nothing is downloaded for them until text needs them: on screen the
 browser fetches only the faces and the slices of the text it draws (the slice

@@ -4,7 +4,16 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
-## Unreleased
+## 0.11.0 — 2026-12-14
+
+All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/font-files` 0.11.0 and name
+`@universal-office/font-files-cjk` 0.11.0 as an optional peer; the NuGet packages `UniversalOffice.Docx`, `.Xlsx`, `.Pptx` and `.Converter`
+on `UniversalOffice.Native` and on each other at exactly [0.11.0]). New packages: `@universal-office/font-files-cjk`
+(npm) and the optional `UniversalOffice.Fonts` (NuGet).
+
+0.11 brings every script to the three editors and the .NET packages: right-to-left paragraphs and complex-script shaping
+laid out as Word, PowerPoint and Excel do, Office's fallback font per script, and open fonts for every script and for the
+symbol fonts where Office's are not installed — measured in Office throughout.
 
 ### Slides and Sheet: bullets and text in Wingdings, Symbol and Webdings drawn as PowerPoint
 
@@ -191,8 +200,12 @@ document (record `uo-docx-layout.md` "Corpus against Word"):
   Serif JP, SC, TC and KR (`npm run fonts:cjk`), their licences and `cjk-slices.json` — 158 MB, a 93 MB tarball. The host
   serves it as the `cjk/` subfolder of the fonts folder (`<fonts>/cjk/<file>-<weight>-<slice>.ttf`); `npm run fonts:sync`
   puts the slices there for the demos and the site.
-- `write`, `document-viewer`, `sheet`, `slides-viewer`, `slides` and `converter` depend on it at the exact version, next
-  to `font-files`; both are published before the products. The Release workflow generates the script fonts and the CJK
+- OPTIONAL: `write`, `document-viewer`, `sheet`, `slides-viewer`, `slides` and `converter` name it as an optional peer
+  dependency at the exact version, so npm does not install it — a host with Chinese, Japanese or Korean documents runs
+  `npm install @universal-office/font-files-cjk@<version>`. Without it, CJK text uses the machine's fonts on the Slides and
+  Sheet screens and shows the missing glyph in Write and in the PDF exports. No other suite forces a CJK download
+  (LibreOffice, ONLYOFFICE and the .NET libraries all rely on the fonts of the machine); the desktop app and the site ship
+  the slices themselves. It is published before the products. The Release workflow generates the script fonts and the CJK
   slices (downloads cached by the pins) and fails when they do not reproduce the committed manifests.
 
 ### NuGet: `UniversalOffice.Fonts` (optional)

@@ -300,13 +300,15 @@ A new package only comes in with a real reason: (1) it is a separate PRODUCT —
 Publishing: the products and the data packages go to the registry; `npm run build:pkg` (`tools/build-pkg.mjs`) writes
 `<package>/publish/` (outside git) with all the shell code inside, the engine modules in `chunks/` (each checked: the right
 exports, no test build, the third-party notices of its crates from `core/licenses`), one `.d.ts` per entry (`write` has two:
-`index.js` = editor, `viewer.js` = only `<universal-document-viewer>`). The only dependencies of the products with fonts are
-`@universal-office/font-files` and `@universal-office/font-files-cjk` (served as `<fonts>/cjk/`) at the EXACT version; the
-converter also depends on `pdfjs-dist`. The spell checking engine
+`index.js` = editor, `viewer.js` = only `<universal-document-viewer>`). The only dependency of the products with fonts is
+`@universal-office/font-files` at the EXACT version; `@universal-office/font-files-cjk` (served as `<fonts>/cjk/`, 93 MB) is
+an OPTIONAL peer dependency at the exact version, never installed with a product (agreed with the user, 2026-12-14: like
+every other suite, a CJK download is never forced; the host installs it for CJK documents; the desktop app and the site
+ship the slices themselves); the converter also depends on `pdfjs-dist`. The spell checking engine
 and dictionaries never go into a product (the build fails). Publish from inside `publish/` (`npm pack` there, `npm publish
 <tgz> --access public`; `docs/publishing.md`; for a release, only the Release workflow `publish-packages.yml`). All packages, npm and NuGet,
 share ONE version; `write`/`document-viewer` and `slides`/`slides-viewer` always go together, and `font-files` and
-`font-files-cjk` are published BEFORE the products that require their version. The `dist/` of each package is only the tsc output the monorepo packages
+`font-files-cjk` are published BEFORE the products that name their version. The `dist/` of each package is only the tsc output the monorepo packages
 consume among themselves (build order: write → slides → sheet).
 
 Product documentation: each product's README is the ONLY source. The site (`site/docs/<product>/`) is generated from it by
