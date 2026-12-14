@@ -25,7 +25,7 @@ export const BUNDLED: Readonly<Record<string, { family: string; file: string }>>
   countersign: { family: 'Countersign', file: 'countersign' },
   // --- the open substitutes of Office's script fallback fonts outside CJK (SCRIPT_SUBSTITUTES below; plan A3): static
   // TrueType faces of google/fonts, `-regular.ttf` and `-bold.ttf` (regular only for Noto Sans NKo, Tifinagh, Mongolian,
-  // Yi, Symbols 2 and Math), made by `npm run fonts:scripts` (tools/fonts/scripts) and shipped in font-files. The CJK
+  // Yi and Math), made by `npm run fonts:scripts` (tools/fonts/scripts) and shipped in font-files. The CJK
   // families are sliced and served from `<base>/cjk/` instead (tools/fonts/cjk, @universal-office/font-files-cjk).
   'noto sans arabic': { family: 'Noto Sans Arabic', file: 'notosansarabic' },
   'noto naskh arabic': { family: 'Noto Naskh Arabic', file: 'notonaskharabic' },
@@ -58,7 +58,9 @@ export const BUNDLED: Readonly<Record<string, { family: string; file: string }>>
   'noto sans canadian aboriginal': { family: 'Noto Sans Canadian Aboriginal', file: 'notosanscanadianaboriginal' },
   'noto sans mongolian': { family: 'Noto Sans Mongolian', file: 'notosansmongolian' },
   'noto sans yi': { family: 'Noto Sans Yi', file: 'notosansyi' },
-  'noto sans symbols 2': { family: 'Noto Sans Symbols 2', file: 'notosanssymbols2' },
+  // Segoe UI Symbol's metric-compatible stand-in (open-metric-fonts, OFL; its advances and line height): the same
+  // pipeline, regular only
+  'casement signs': { family: 'Casement Signs', file: 'casementsigns' },
   'noto sans math': { family: 'Noto Sans Math', file: 'notosansmath' },
   'noto emoji': { family: 'Noto Emoji', file: 'notoemoji' },
 };
@@ -242,7 +244,7 @@ export const SCRIPT_SUBSTITUTES: readonly (readonly [string, string, string])[] 
   ['mongolian baiti', '', 'Noto Sans Mongolian'],
   ['microsoft yi baiti', '', 'Noto Sans Yi'],
   // symbols, mathematics, emoji
-  ['segoe ui symbol', '', 'Noto Sans Symbols 2'],
+  ['segoe ui symbol', '', 'Casement Signs'],
   ['cambria math', '', 'Noto Sans Math'],
   ['segoe ui emoji', '', 'Noto Emoji'],
 ];
@@ -303,7 +305,7 @@ export function isScriptSubstituteFamily(family: string): boolean {
 
 /** The bundled script substitutes with a regular face only (tools/fonts/scripts/script-fonts.json; checked by catalog.test.ts). */
 export const SCRIPT_REGULAR_ONLY: ReadonlySet<string> = new Set([
-  'noto sans nko', 'noto sans tifinagh', 'noto sans mongolian', 'noto sans yi', 'noto sans symbols 2', 'noto sans math',
+  'noto sans nko', 'noto sans tifinagh', 'noto sans mongolian', 'noto sans yi', 'noto sans math', 'casement signs',
 ]);
 
 /**

@@ -5213,8 +5213,40 @@ page counts) differed by the fonts the container lacks, not by the layout. Each 
 | Metafile text, anisotropic mapping | a WMF in a frame of another aspect stretches its glyphs by sx/sy (Equation 3.0, 72 × 28.5 pt: glyphs 4.5 % wider) | unstretched | `metafile.rs` `text` | t15 |
 
 Left as they are: t12-1bebdf45 and t205-2e2da035 differ only in the order of the content stream (pixels 0.9997);
-t70-eba5653b's Word PDF is older than the A15 drift (the 16.0.20430 build kept the space before after a page break,
-16.0.20625 drops it, as we do); t70-2b7e4e40 keeps 0.48 pt after its two-column section that a replica does not
+t70-eba5653b's Word PDF was older than the A15 drift (the 16.0.20430 build kept the space before after a page break,
+16.0.20625 drops it, as we do; re-exported in Word on 2026-12-14 it matches: 116/116 lines, pixels 0.995); t70-2b7e4e40 keeps 0.48 pt after its two-column section that a replica does not
 reproduce; t88 and t43-22c849c6/93cb528e keep 5 compression decisions the per-space test does not settle (Word moves the
 word with a large margin left).
 
+### CJK line breaks (2026-12-14)
+
+`scripts-check` (`tools/fonts/out/scripts-check`) against Word 365 16.0.20625 showed Word moving a whole Japanese and
+Chinese sentence of a Times New Roman block to the next line where the layout broke between ideographs, and breaking a
+Korean line at a space where the layout broke between syllables. Measured on 316 synthetic paragraphs (a Latin prefix,
+then a CJK run overflowing the line; the run's fonts, eastAsia language, `w:hint`, the document defaults, styles and
+compatibility mode varied; generator and analysis outside git, Word PDFs through `word-lock.mjs`):
+
+| Case | Word | Before |
+|---|---|---|
+| Hangul syllables (U+AC00–D7AF, compatibility jamo) | no break between them, in every font and with or without ko-KR: the line breaks at a space; a run with no space goes down whole and breaks only where it alone overflows | a break after each |
+| Han, kana and East Asian punctuation, the run's RESOLVED eastAsia font Times New Roman (any case; from the run, a style or `w:docDefaults`) | no break inside the run nor before it after a Latin letter (`abc漢字` goes down whole): it behaves as one word | a break after each |
+| the same, any other eastAsia font (35 tried: Calibri, Arial, Cambria, Segoe UI, Georgia, MS Mincho, SimSun, a missing font…), modes 14 and 15 | a break after each (kinsoku as before) | same |
+| modes 11 and 12 | a break after each only when the document's default eastAsia font is an East Asian one (MS Mincho, MS PGothic, Yu Gothic, SimSun, Malgun Gothic); with Calibri, Arial, Times New Roman, a missing font, Arial Unicode MS or only `w:themeFontLang` ja-JP, none — even under an eastAsia MS Mincho run | a break after each |
+| `w:lang w:eastAsia`, `w:hint="eastAsia"` | change nothing above | — |
+
+Where: `para.rs` `push_chars` (`hangul`, `Prep::ideographic_breaks`, `Prep::default_east_asian_font`), the kinsoku pass
+(no break before an ideograph of such a run; the hanging-punctuation break neither). TS parity: `ts_cjk_break_everywhere`
+(`ts_strict`, wasm bit 18). Test: `tests/word_corpus_rules.rs` `cjk_breaks_between_ideographs_but_not_in_every_run`;
+`scripts-check` now breaks every CJK line as Word. Corpus: no document changes (993 documents, `report-diff.py`).
+
+### Segoe UI Symbol's stand-in: Casement Signs (2026-12-14)
+
+The symbols Word leaves to its general tail (☐ ☒ ⮚ ➢ ✓ ★…) are drawn by Segoe UI Symbol; a host without it drew them
+with Noto Sans Symbols 2, whose advances differ (☐ 0.821 em against 0.861, ➢ 1.012 against 0.960: one line break each in
+corpus t165-d25f9705 and t169-67f9cded in the container runs). The catalog now gives Segoe UI Symbol the open-metric-fonts
+stand-in Casement Signs (OFL 1.1, glyphs from Noto Sans Symbols/Symbols 2/Math/Emoji/STIX Two Math), measured against
+`seguisym.ttf`: the same 7,536 code points, every advance equal, the same win/hhea/typo metrics. In the general tail a
+Microsoft family this host lacks is now stood in for by its catalog substitute at its place (`para.rs` the fallback
+chain, before the open installed families `OPEN_SYMBOL_FALLBACKS`); the measured per-script chains were already. Test:
+`segoe_ui_symbol_stand_in_keeps_words_advances` (with the generated face). Not checked on a host without the Microsoft
+fonts end to end (the Windows corpus run has Segoe UI Symbol itself).

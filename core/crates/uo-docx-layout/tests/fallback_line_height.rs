@@ -1,6 +1,6 @@
 //! Fallback line height (2026-12-12, record `uo-docx-layout.md` "Fallback line height"): Word grows a line holding a
 //! character drawn by a fallback face exactly as a run in that face would — by the Microsoft font's own ascent and
-//! descent. A host without that font draws the character with an open substitute (Noto Sans Symbols 2 for Segoe UI
+//! descent. A host without that font draws the character with an open substitute (Casement Signs for Segoe UI
 //! Symbol, Noto Serif JP for MS Mincho…), which lends its glyphs only: the line is measured with the Microsoft font's
 //! numbers (`uo_fonts::catalog::office_metrics`). Checked against Word's own lines
 //! (`core/tests/fixtures/fallback-oracle/word-lines.json`, `write/tools/fallback-lab/lines.mjs`): the documents of the lab
@@ -56,6 +56,7 @@ fn registry() -> Arc<FontRegistry> {
         reg.push_family(family, FontSource::Substitute, true, faces).unwrap();
     }
     for (family, text) in [
+        ("Casement Signs", "☐☒⮚★✓"),
         ("Noto Sans Symbols 2", "☐☒⮚★✓"),
         ("Noto Sans JP", "・漢あ"),
         ("Noto Serif JP", "・漢あ"),

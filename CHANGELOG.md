@@ -6,6 +6,23 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Write layout: CJK line breaks as Word
+
+- Korean breaks its lines at spaces, never between two Hangul syllables (Word, every font); a Korean run without spaces
+  goes to the next line whole. Before, a line could end in the middle of a Korean word.
+- A Japanese or Chinese run whose East Asian font is Times New Roman (named on the run, in a style or in the document
+  defaults — common in documents made by older Word versions) keeps its ideographs together like one word, as Word does;
+  so does every run of a compatibility-mode 11/12 document whose default East Asian font is not an East Asian one. Any
+  other font breaks between ideographs as before. Measured in Word 365 on 316 cases.
+
+### Fonts: Segoe UI Symbol's open stand-in has its widths
+
+- Where Segoe UI Symbol is missing (a Linux server, a browser outside Windows), the symbols Word draws with it (☐ ☒ ⮚ ➢ ✓
+  ★…) are drawn with Casement Signs (open-metric-fonts, SIL OFL 1.1), which has Segoe UI Symbol's code points, advances
+  and line height, instead of Noto Sans Symbols 2 (other widths, which could move a line break; no longer bundled). It ships in
+  `@universal-office/font-files` (4.6 MB, fetched only when a document needs it) and in the optional
+  `UniversalOffice.Fonts` NuGet package; `npm run fonts:scripts` generates it.
+
 ### Write layout: nine rules found on the real-document corpus against Word
 
 The 993 corpus documents exported natively on Windows (Office's fonts installed) now break 988 of 991 like Word's own

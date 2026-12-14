@@ -755,8 +755,8 @@ pub const LAYOUT_TS_KEEP_LINES: u32 = 1 << 17;
 /// bit 18 (WordCraft study, lines): every `ts_*` switch of the lines area (`ts_space_like_height`,
 /// `ts_number_suffix_font_space`, `ts_justify_tolerance`, `ts_kinsoku_lists`, `ts_no_char_grid`, `ts_no_chars_indent`,
 /// `ts_shift_return_expands`, `ts_ptab_indent_frame`, `ts_distribute_spaces_only`, `ts_default_tab_after_negative`,
-/// `ts_bar_tab_counts`, `ts_no_emphasis_marks`, `ts_supsub_formula_above_24`): only the parity tests against the TS
-/// captures set it; the product follows Word.
+/// `ts_bar_tab_counts`, `ts_no_emphasis_marks`, `ts_supsub_formula_above_24`; and the corpus rule
+/// `ts_cjk_break_everywhere`): only the parity tests against the TS captures set it; the product follows Word.
 pub const LAYOUT_TS_WC_LINES: u32 = 1 << 18;
 /// bit 19 (WordCraft study, page): every `ts_*` switch of the page area (`ts_page_break_keeps_space_before`,
 /// `ts_section_parity`, `ts_no_gutter_mirror`, `ts_page_parity_by_number`, `ts_float_anchor_first_line`,
@@ -834,6 +834,7 @@ fn layout_options(
         o.ts_number_suffix_font_space = true;
         o.ts_justify_tolerance = true;
         o.ts_kinsoku_lists = true;
+        o.ts_cjk_break_everywhere = true;
         o.ts_no_char_grid = true;
         o.ts_no_chars_indent = true;
         o.ts_shift_return_expands = true;

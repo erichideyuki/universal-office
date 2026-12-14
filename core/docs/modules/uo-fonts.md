@@ -2317,7 +2317,8 @@ Malayalam, Sinhala; Leelawadee UI (Thai/Lao/Khmer), Leelawadee, Tahoma (Thai), C
 Thai/Lao/Khmer; Angsana New → Noto Serif Thai; DokChampa, Lao UI → Noto Sans Lao; DaunPenh, Khmer UI → Noto Sans Khmer;
 Myanmar Text → Noto Sans Myanmar; Microsoft Himalaya → Noto Serif Tibetan; Sylfaen → Noto Serif Georgian/Armenian; Ebrima
 → Noto Sans Ethiopic/NKo/Tifinagh; Gadugi → Noto Sans Cherokee/Canadian Aboriginal; Mongolian Baiti → Noto Sans
-Mongolian; Microsoft Yi Baiti → Noto Sans Yi; Segoe UI Symbol → Noto Sans Symbols 2; Cambria Math → Noto Sans Math;
+Mongolian; Microsoft Yi Baiti → Noto Sans Yi; Segoe UI Symbol → Noto Sans Symbols 2 (Casement Signs since 2026-12-14,
+below); Cambria Math → Noto Sans Math;
 Segoe UI Emoji → Noto Emoji. No host resolves through this table yet (delivery is plan A2–A4/A6), so no layout moves.
 
 **Tests.** `tests/script_fallbacks_oracle.rs`: every measured fallback character of the three fixtures (11,769 with
@@ -2504,3 +2505,17 @@ the Google Fonts Noto CJK: SC has all simplified + traditional + 㐀㑇 + 𠂇; 
 - Tests: `office_metrics` unit tests (keys, the families of Word's chains), `script_fallbacks` (the Han row),
   `catalog` (coverage substitutes, ExtB rows, every chain family has a substitute). The layout's tests are in
   `uo-docx-layout.md` "Fallback line height".
+
+## Casement Signs for Segoe UI Symbol (2026-12-14)
+
+The catalog's open substitute of Segoe UI Symbol (`SCRIPT_SUBSTITUTES`, the Slides/Sheet stacks of
+`office-fallbacks.ts`) is Casement Signs from open-metric-fonts (`fonts/casement-signs/CasementSigns.ttf`, the commit of
+the symbol-font stand-ins, sha256 `4c18d2e0…`), in place of Noto Sans Symbols 2, no longer bundled (the layout still asks for it by name after Word's families, where a
+host has it installed: `OPEN_SYMBOL_FALLBACKS`). Measured against Windows 11's `seguisym.ttf` (fontTools): 7,536 code points both, every advance equal (±1 unit of
+2,048: all exact), usWinAscent/Descent 2210/514, hhea 2210/−514/0, typo 1491/−431/269 equal; TrueType outlines, fsType 0,
+OFL 1.1 (its FONTLOG names the Noto, STIX Two Math — Reserved Font Name "TM Math", not used — and Noto Music sources).
+Delivered by `npm run fonts:scripts` (`tools/fonts/scripts/families.mjs` now takes open-metric-fonts sources: the TTF
+unchanged, the licence file = OFL.txt + FONTLOG.txt), so it ships in `@universal-office/font-files` and the optional NuGet
+`UniversalOffice.Fonts`, never in git. Cost: 4,583,088 B (2.07 MB gzip) against Noto Sans Symbols 2's 1,233,128 B (the package grows by 3.35 MB); a
+browser fetches it only for text in its ranges (U+2300–23FF, U+2460–27BF, U+2B00–2BFF on the Slides/Sheet screens; the
+Write engine asks for it when a symbol falls back).

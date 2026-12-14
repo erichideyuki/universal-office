@@ -192,3 +192,57 @@ fn a_box_without_wrapping_keeps_its_line_with_a_right_indent() {
     }
     assert_eq!(ys.len(), 1, "the box's text on one line: baselines {ys:?}");
 }
+
+/// CJK line breaks (`scripts-check` against Word 365, the `syn/cjk` round of 316 cases; record "CJK line breaks"): a
+/// line breaks between two ideographs — except in a run whose eastAsia font is Times New Roman, and in mode 12 unless
+/// the default eastAsia font is an East Asian one; then the run goes down whole after the space before it. Hangul
+/// syllables never break between themselves: a Korean line breaks at a space.
+#[test]
+fn cjk_breaks_between_ideographs_but_not_in_every_run() {
+    let Some(reg) = registry() else { return };
+    let han: String = "漢字仮名交じり文".repeat(20);
+    let first_of_second_line = |ea: &str, text: &str, mode: u32| {
+        let rf = format!(r#"<w:rFonts w:ascii="Liberation Serif" w:hAnsi="Liberation Serif" w:eastAsia="{ea}"/>"#);
+        let body = format!(
+            r#"<w:p><w:pPr><w:spacing w:after="0"/></w:pPr>{}<w:r><w:rPr>{rf}<w:lang w:eastAsia="ja-JP"/></w:rPr><w:t xml:space="preserve">{text}</w:t></w:r></w:p>"#,
+            r("Primeiro ")
+        );
+        let l = layout_of(&reg, &body, SECT, mode);
+        let ls = lines(&l);
+        assert!(ls.len() >= 2, "{ea} mode {mode}: one line");
+        CharsView::of(&l.pages[0], &ls[1]).o[0]
+    };
+    // the run starts at offset 9 ("Primeiro ")
+    assert!(first_of_second_line("Calibri", &han, 15) > 9, "Calibri: the line breaks inside the run");
+    assert!(first_of_second_line("MS Mincho", &han, 15) > 9, "MS Mincho: the line breaks inside the run");
+    assert_eq!(first_of_second_line("Times New Roman", &han, 15), 9, "Times New Roman: the run goes down whole");
+    assert_eq!(first_of_second_line("times new roman", &han, 14), 9, "any case, mode 14 too");
+    assert_eq!(first_of_second_line("MS Mincho", &han, 12), 9, "mode 12 without an East Asian default font");
+    // Hangul: the second line starts after a space (offset of a word's first syllable)
+    let ko = "가나다라 마바사아 자차카타 파하가나 ".repeat(12);
+    let at = first_of_second_line("Calibri", &ko, 15) as usize;
+    let units: Vec<u16> = format!("Primeiro {ko}").encode_utf16().collect();
+    assert_eq!(units[at - 1], u16::from(b' '), "Hangul breaks at a space, not at offset {at}");
+}
+
+/// Segoe UI Symbol's open stand-in is Casement Signs (corpus t165/t169: ☐ 1 em in Noto Sans Symbols 2's place moved a
+/// line break): drawn with it, ☐ advances as in Word (1,764/2,048 em). Needs `npm run fonts:scripts` (the face is
+/// generated, never in git); skipped without it.
+#[test]
+fn segoe_ui_symbol_stand_in_keeps_words_advances() {
+    let Some(reg) = registry() else { return };
+    let Ok(cs) = std::fs::read(common::repo().join("tools/fonts/scripts/out/casementsigns-regular.ttf")) else {
+        eprintln!("casementsigns-regular.ttf not generated (npm run fonts:scripts): skipped");
+        return;
+    };
+    reg.push_family("Casement Signs", FontSource::Bundled, true, vec![HostFace::new(Variant::Regular, cs.into())]).unwrap();
+    let body = format!(
+        r#"<w:p><w:pPr><w:spacing w:after="0"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Liberation Serif" w:hAnsi="Liberation Serif"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">Abc {} def</w:t></w:r></w:p>"#,
+        '\u{2610}'
+    );
+    let l = layout_of(&reg, &body, SECT, 15);
+    let line = &lines(&l)[0];
+    let adv = x_of(&l, line, 5) - x_of(&l, line, 4);
+    let want = 1764.0 / 2048.0 * 11.0 * 20.0;
+    assert!((adv - want).abs() < 0.5, "☐ advances {adv} tw, Word {want}");
+}

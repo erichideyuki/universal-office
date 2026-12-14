@@ -147,7 +147,8 @@ describe('ScriptFaces on the page (fake DOM)', () => {
     expect(stack).toMatch(/"Tahoma", "Noto Sans Thai"/);
     expect(stack.endsWith(', sans-serif')).toBe(true);
     const bundled = Object.keys(SCRIPT_FACE_RANGES).length;
-    expect(made).toHaveLength(bundled * 2 - SCRIPT_REGULAR_ONLY.size + 8);
+    const regularOnly = Object.keys(SCRIPT_FACE_RANGES).filter((k) => SCRIPT_REGULAR_ONLY.has(k)).length;
+    expect(made).toHaveLength(bundled * 2 - regularOnly + 8);
     expect(dom.document.fonts.size).toBeGreaterThanOrEqual(made.length);
     const arabic = made.filter((m) => m.family === 'Noto Sans Arabic');
     expect(arabic.map((m) => [m.src, m.d.weight, m.d.unicodeRange])).toEqual([
@@ -161,7 +162,7 @@ describe('ScriptFaces on the page (fake DOM)', () => {
     expect(listed.filter((f) => f.startsWith('Noto'))).toEqual([]);
     // declared once for the base
     r.officeStack('powerpoint', 'Cambria');
-    expect(made).toHaveLength(bundled * 2 - SCRIPT_REGULAR_ONLY.size + 8);
+    expect(made).toHaveLength(bundled * 2 - regularOnly + 8);
 
     const changed: string[][] = [];
     r.onChange((f) => changed.push(f));

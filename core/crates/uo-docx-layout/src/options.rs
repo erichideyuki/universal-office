@@ -287,6 +287,10 @@ pub struct LayoutOptions {
     /// before a space, one hang list); the default `false` follows Word's per-language no-start / no-end / hang lists
     /// (ja, zh-CN, zh-TW; ko none). Strict replays only.
     pub ts_kinsoku_lists: bool,
+    /// Corpus against Word (2026-12-14, `scripts-check`; record "CJK line breaks"): `true` = the frozen TS's break after
+    /// every East Asian character; the default `false` follows Word (none between Hangul syllables, none in a run whose
+    /// eastAsia font is Times New Roman, none in modes 11–12 without an East Asian default font). Strict replays only.
+    pub ts_cjk_break_everywhere: bool,
     /// WordCraft study (lines, L5; `wcl2/l-cgrid-*`, `wcl3/m-cgrid-*`): `true` = the frozen TS ignores the character grid
     /// (`w:docGrid` linesAndChars / snapToChars and snapToChars' line grid); the default `false` follows Word. Strict only.
     pub ts_no_char_grid: bool,
@@ -407,6 +411,7 @@ impl LayoutOptions {
             ts_number_suffix_font_space: true,
             ts_justify_tolerance: true,
             ts_kinsoku_lists: true,
+            ts_cjk_break_everywhere: true,
             ts_no_char_grid: true,
             ts_no_chars_indent: true,
             ts_shift_return_expands: true,
@@ -482,6 +487,7 @@ impl Default for LayoutOptions {
             ts_number_suffix_font_space: false,
             ts_justify_tolerance: false,
             ts_kinsoku_lists: false,
+            ts_cjk_break_everywhere: false,
             ts_no_char_grid: false,
             ts_no_chars_indent: false,
             ts_shift_return_expands: false,

@@ -3,7 +3,7 @@
   "googleFontsCommit": "97b86ff6f36da243cc5de16185f9e82eebec2970",
   "fonttools": "4.65.0",
   "fileName": "<file>-<regular|bold>.ttf",
-  "totalBytes": 13291748,
+  "totalBytes": 16641708,
   "files": 62,
   "families": [
     {
@@ -998,29 +998,29 @@
       "bytes": 331328
     },
     {
-      "family": "Noto Sans Symbols 2",
-      "file": "notosanssymbols2",
+      "family": "Casement Signs",
+      "file": "casementsigns",
       "source": {
-        "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf",
-        "sha256": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21"
+        "url": "https://raw.githubusercontent.com/open-metric-fonts/open-metric-fonts/8a53bd180cb72578a98c09ebd993f8da9e95d7d3/fonts/casement-signs/CasementSigns.ttf",
+        "sha256": "4c18d2e0a3a0940c77c6e765efae4976e3f9de3f25852eb64f59f4bfcd2a3431"
       },
       "license": {
         "spdx": "OFL-1.1",
-        "file": "LICENSE-notosanssymbols2.txt",
-        "sha256": "3b0c9243f703432d7de35dada5d33ca8bcd92ec7e48593272b06ef1432a1fcab",
-        "ofl": "b118dd41337806a5d4797052c77caf3bd096aed783e5eb21b4d11154351e1ac0"
+        "file": "LICENSE-casementsigns.txt",
+        "sha256": "ebfd8005711e2fef015ec49f7e2d627692809700ececc8ac7830298433cc3950",
+        "ofl": "a87a8e7966a57b90958d5718b9b91ba899cbffeaead3ef7cb48f2e716c795261"
       },
       "files": [
         {
           "variant": "regular",
           "weight": 400,
-          "file": "notosanssymbols2-regular.ttf",
-          "bytes": 1233128,
-          "sha256": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21",
-          "glyphs": 2976
+          "file": "casementsigns-regular.ttf",
+          "bytes": 4583088,
+          "sha256": "4c18d2e0a3a0940c77c6e765efae4976e3f9de3f25852eb64f59f4bfcd2a3431",
+          "glyphs": 9410
         }
       ],
-      "bytes": 1233128
+      "bytes": 4583088
     },
     {
       "family": "Noto Sans Math",

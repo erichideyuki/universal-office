@@ -1,4 +1,4 @@
-// The open Noto families the catalog's SCRIPT_SUBSTITUTES name outside CJK (shared/fonts/src/catalog.ts; record
+// The open families the catalog's SCRIPT_SUBSTITUTES name outside CJK (Noto, and Casement Signs from open-metric-fonts) (shared/fonts/src/catalog.ts; record
 // core/docs/modules/uo-fonts.md, "Script fallbacks measured in Office (2026-12)"): the TrueType files of the official
 // google/fonts repository (SIL OFL 1.1, glyf outlines — the painters draw TrueType quadratic outlines only and uo-pdf
 // embeds FontFile2 only), pinned by the same commit as the CJK sources (tools/fonts/cjk/families.mjs) and by sha256.
@@ -16,6 +16,16 @@ export { GOOGLE_FONTS_COMMIT };
  */
 const F = (family, dir, source, sha256, licenseSha256, weights = [400, 700]) =>
   ({ family, file: family.toLowerCase().replace(/ /g, ''), dir: `ofl/${dir}`, source, sha256, licenseSha256, weights });
+
+/** open-metric-fonts (the Office symbol stand-ins of tools/fonts/symbols come from the same commit). */
+export const OPEN_METRIC_FONTS = { repo: 'open-metric-fonts/open-metric-fonts', commit: '8a53bd180cb72578a98c09ebd993f8da9e95d7d3' };
+
+/**
+ * A metric-compatible stand-in from open-metric-fonts: a static TTF written unchanged, with the directory's OFL.txt and
+ * FONTLOG.txt (`fontlogSha256`) in its licence file.
+ */
+const M = (family, dir, source, sha256, licenseSha256, fontlogSha256) =>
+  ({ ...F(family, dir, source, sha256, licenseSha256, [400]), ...OPEN_METRIC_FONTS, dir: `fonts/${dir}`, fontlogSha256 });
 
 export const FAMILIES = [
   // Arabic, Hebrew, Syriac, Thaana
@@ -53,8 +63,10 @@ export const FAMILIES = [
   F('Noto Sans Canadian Aboriginal', 'notosanscanadianaboriginal', 'NotoSansCanadianAboriginal[wght].ttf', '81b0f7e7ca48b28e343bb6a523a066743acedfbb29f374cbe4501e6d5f08f7af', '507cc466e43d021662b9e9320a55a81798d293ed6a4a80c8d519f917bd90fdeb'),
   F('Noto Sans Mongolian', 'notosansmongolian', 'NotoSansMongolian-Regular.ttf', 'caea465b44ff4a2c0ab7bc4a2da4abcb1cf10658d70c5e49f08c9e07ae589c3a', 'dbaad9386f1579930e60139d1cf36913da6c45f032433798bb8bf2e5912c8467', [400]),
   F('Noto Sans Yi', 'notosansyi', 'NotoSansYi-Regular.ttf', 'ee4de376a1e4f3c4bc7e116f4f46538348716b8408b86a0fc18c1c6128d2e56d', 'e231e5bdb5cea3b5a3a9055d3ddc8ea9225dd9eb46db6404a8cd8b0cb5b0c4dc', [400]),
-  // symbols, mathematics, emoji (monochrome)
-  F('Noto Sans Symbols 2', 'notosanssymbols2', 'NotoSansSymbols2-Regular.ttf', '7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21', 'b118dd41337806a5d4797052c77caf3bd096aed783e5eb21b4d11154351e1ac0', [400]),
+  // symbols, mathematics, emoji (monochrome). Casement Signs stands in for Segoe UI Symbol with ITS advances and
+  // vertical metrics (measured 2026-12-14 against seguisym.ttf: the same 7,536 code points, every advance equal, the same
+  // win/hhea/typo metrics) — in place of Noto Sans Symbols 2, which a host may still have installed (`OPEN_SYMBOL_FALLBACKS`)
+  M('Casement Signs', 'casement-signs', 'CasementSigns.ttf', '4c18d2e0a3a0940c77c6e765efae4976e3f9de3f25852eb64f59f4bfcd2a3431', 'a87a8e7966a57b90958d5718b9b91ba899cbffeaead3ef7cb48f2e716c795261', '0c8ae701b9d64941dae5a94a4205e681702f575a4aef6babe849b110aa5f5f3b'),
   F('Noto Sans Math', 'notosansmath', 'NotoSansMath-Regular.ttf', '3f495fe933c06786e4d5f6d86b8ee70b6753a68ee3b9d87528726de0f6e2c47d', '403a95275b469061b7d4371c328e0ada3bc7d63328abe2e88aad5cd243b2fe21', [400]),
   F('Noto Emoji', 'notoemoji', 'NotoEmoji[wght].ttf', 'de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551', '500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b'),
 ];
@@ -62,6 +74,11 @@ export const FAMILIES = [
 /** `regular` / `bold`: the file variant of a weight. */
 export const variantOf = (weight) => (weight >= 700 ? 'bold' : 'regular');
 
-/** The raw URL of a file of a family's google/fonts directory at the pinned commit. */
-export const rawUrl = (f, name) =>
-  `https://raw.githubusercontent.com/google/fonts/${GOOGLE_FONTS_COMMIT}/${f.dir}/${encodeURIComponent(name)}`;
+/** The repository and commit a family comes from (google/fonts at GOOGLE_FONTS_COMMIT unless the family names another). */
+export const originOf = (f) => ({ repo: f.repo ?? 'google/fonts', commit: f.commit ?? GOOGLE_FONTS_COMMIT });
+
+/** The raw URL of a file of a family's directory at the pinned commit. */
+export const rawUrl = (f, name) => {
+  const { repo, commit } = originOf(f);
+  return `https://raw.githubusercontent.com/${repo}/${commit}/${f.dir}/${encodeURIComponent(name)}`;
+};

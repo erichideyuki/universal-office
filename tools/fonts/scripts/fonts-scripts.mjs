@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// `npm run fonts:scripts`: the open Noto families of the catalog's SCRIPT_SUBSTITUTES outside CJK (Arabic, Hebrew,
-// Indic, Thai, Ethiopic, Math, Symbols 2, Emoji…; families.mjs), as static TrueType faces for the base package
+// `npm run fonts:scripts`: the open families of the catalog's SCRIPT_SUBSTITUTES outside CJK (Noto Arabic, Hebrew,
+// Indic, Thai, Ethiopic, Math, Symbols 2, Emoji…; Casement Signs; families.mjs), as static TrueType faces for the base package
 // @universal-office/font-files (record core/docs/modules/uo-fonts.md; docs/development.md). For each family it
-//   1. downloads the pinned TTF and its OFL.txt from google/fonts into <cache>/src (checked by sha256; the downloads
-//      are data and stay in their own directory),
+//   1. downloads the pinned TTF and its OFL.txt (and FONTLOG.txt for open-metric-fonts) from google/fonts or
+//      open-metric-fonts into <cache>/src (checked by sha256; the downloads are data and stay in their own directory),
 //   2. runs instance.py (fontTools, the CJK pin of tools/fonts/cjk/requirements.txt, in <cache>/venv, always
 //      `python -I`) for each weight of the family: a variable source instanced at wght 400/700 with the other axes at
 //      their default; a static source written unchanged,
@@ -23,7 +23,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { FAMILIES, GOOGLE_FONTS_COMMIT, rawUrl, variantOf } from './families.mjs';
+import { FAMILIES, GOOGLE_FONTS_COMMIT, originOf, rawUrl, variantOf } from './families.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const REQUIREMENTS = join(here, '..', 'cjk', 'requirements.txt');
@@ -89,19 +89,21 @@ export async function pool(tasks, jobs) {
   }));
 }
 
-/** The licence file of a family: where the faces come from, then the directory's OFL.txt. */
-function licenseText(f, ofl) {
+/** The licence file of a family: where the faces come from, then the directory's OFL.txt (and FONTLOG.txt). */
+function licenseText(f, ofl, fontlog) {
+  const { repo, commit } = originOf(f);
   const faces = f.weights.map((w) => `${f.file}-${variantOf(w)}.ttf`).join(', ');
   return [
     `${faces} — ${f.family}`,
     f.source.includes('[')
       ? `Static instances (wght ${f.weights.join('/')}, the other axes at their default) of ${f.source}`
       : `${f.source} unchanged,`,
-    `from https://github.com/google/fonts (${f.dir}), commit ${GOOGLE_FONTS_COMMIT}, sha256 ${f.sha256}.`,
-    'Licensed under the SIL Open Font License 1.1 (below).',
+    `from https://github.com/${repo} (${f.dir}), commit ${commit}, sha256 ${f.sha256}.`,
+    fontlog ? 'Licensed under the SIL Open Font License 1.1 (below), followed by the FONTLOG of the font.' : 'Licensed under the SIL Open Font License 1.1 (below).',
     '',
     ofl.replace(/\r\n/g, '\n').trimEnd(),
     '',
+    ...(fontlog ? ['-'.repeat(100), '', fontlog.replace(/\r\n/g, '\n').trimEnd(), ''] : []),
   ].join('\n');
 }
 
@@ -141,6 +143,7 @@ async function main() {
   for (const f of families) {
     await download(rawUrl(f, f.source), join(srcDir, f.source), f.sha256);
     await download(rawUrl(f, 'OFL.txt'), join(srcDir, `${f.file}-OFL.txt`), f.licenseSha256);
+    if (f.fontlogSha256) await download(rawUrl(f, 'FONTLOG.txt'), join(srcDir, `${f.file}-FONTLOG.txt`), f.fontlogSha256);
   }
   const py = ensureVenv(cache);
 
@@ -157,7 +160,8 @@ async function main() {
   const previous = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { families: [] };
   const entries = FAMILIES.map((f) => {
     if (!families.includes(f)) return previous.families.find((p) => p.file === f.file) ?? null;
-    const lic = Buffer.from(licenseText(f, readFileSync(join(srcDir, `${f.file}-OFL.txt`), 'utf8')), 'utf8');
+    const fontlog = f.fontlogSha256 ? readFileSync(join(srcDir, `${f.file}-FONTLOG.txt`), 'utf8') : null;
+    const lic = Buffer.from(licenseText(f, readFileSync(join(srcDir, `${f.file}-OFL.txt`), 'utf8'), fontlog), 'utf8');
     writeFileSync(join(out, `LICENSE-${f.file}.txt`), lic);
     const files = f.weights.map((w) => results.get(`${f.file}-${variantOf(w)}.ttf`));
     return {

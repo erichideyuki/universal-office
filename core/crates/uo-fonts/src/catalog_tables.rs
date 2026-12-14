@@ -45,7 +45,7 @@ pub const BUNDLED: &[(&str, BundledFamily)] = &[
     ("noto sans canadian aboriginal", BundledFamily { family: "Noto Sans Canadian Aboriginal", file: "notosanscanadianaboriginal" }),
     ("noto sans mongolian", BundledFamily { family: "Noto Sans Mongolian", file: "notosansmongolian" }),
     ("noto sans yi", BundledFamily { family: "Noto Sans Yi", file: "notosansyi" }),
-    ("noto sans symbols 2", BundledFamily { family: "Noto Sans Symbols 2", file: "notosanssymbols2" }),
+    ("casement signs", BundledFamily { family: "Casement Signs", file: "casementsigns" }),
     ("noto sans math", BundledFamily { family: "Noto Sans Math", file: "notosansmath" }),
     ("noto emoji", BundledFamily { family: "Noto Emoji", file: "notoemoji" }),
 ];
@@ -365,7 +365,7 @@ pub const SCRIPT_SUBSTITUTES: &[(&str, &str, &str)] = &[
     ("gadugi", "cans", "Noto Sans Canadian Aboriginal"),
     ("mongolian baiti", "", "Noto Sans Mongolian"),
     ("microsoft yi baiti", "", "Noto Sans Yi"),
-    ("segoe ui symbol", "", "Noto Sans Symbols 2"),
+    ("segoe ui symbol", "", "Casement Signs"),
     ("cambria math", "", "Noto Sans Math"),
     ("segoe ui emoji", "", "Noto Emoji"),
 ];

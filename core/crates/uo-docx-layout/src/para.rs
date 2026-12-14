@@ -514,6 +514,26 @@ pub(crate) fn cjk(cp: u32) -> bool {
         || (0x3000..=0x303f).contains(&cp)
 }
 
+/// Hangul syllables and compatibility jamo: Word does not break a line between them (a Korean line breaks at spaces;
+/// measured in every font tried, with or without a ko-KR language — record "CJK line breaks").
+fn hangul(cp: u32) -> bool {
+    (0xac00..=0xd7af).contains(&cp) || (0x3130..=0x318f).contains(&cp)
+}
+
+/// [`Prep::ideographic_breaks`] of a run style, memoised per paragraph (always `true` for the frozen TS).
+fn ideo_breaks_of(p: &mut Prep<'_, '_, '_>, memo: &mut Vec<(StyleIx, bool)>, st: StyleIx) -> LResult<bool> {
+    if p.cx.opts.ts_cjk_break_everywhere {
+        return Ok(true);
+    }
+    if let Some(&(_, b)) = memo.iter().find(|(s, _)| *s == st) {
+        return Ok(b);
+    }
+    let pr = Arc::clone(&p.style(st)?.rpr);
+    let b = p.ideographic_breaks(&pr)?;
+    memo.push((st, b));
+    Ok(b)
+}
+
 /// `CS(cp)` (para.ts:182).
 fn cs(cp: u32) -> bool {
     (0x0590..=0x08ff).contains(&cp) || (0xfb1d..=0xfdff).contains(&cp) || (0xfe70..=0xfeff).contains(&cp)
@@ -1072,6 +1092,26 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             {
                 word_family = Some(fb);
             }
+            // the general tail (the symbols, arrows and operators Word's table leaves to it): a Microsoft family this host
+            // lacks is stood in for by its open substitute at its place — Segoe UI Symbol by Casement Signs, with Word's
+            // advances (corpus t165/t169, 2026-12-14: ☐ and ➢ in Noto Sans Symbols 2 moved a line break)
+            if i >= measured
+                && !pending
+                && let Some(sc) = script
+                && !(has && self.draws_as(f, fb)?)
+                && uo_fonts::catalog::script_substitute(&uo_text::case::to_lowercase_str(fb), sc.tag()).is_some()
+            {
+                match self.script_substitute_face(fb, sc, cp, bold, italic)? {
+                    Sub::Found(s) => {
+                        return Ok(match run_line {
+                            Some(line) => Drawn { face: s, line },
+                            None => Drawn::office(s, word_family.or(Some(fb))),
+                        });
+                    }
+                    Sub::Lacks => {}
+                    Sub::Absent => pending = true,
+                }
+            }
             if has {
                 // a Microsoft font itself (or its metric stand-in) keeps its own numbers; an open font after a missing
                 // Microsoft one (Noto Sans Symbols 2 after Segoe UI Symbol), or the stand-in of a missing one, takes Word's
@@ -1424,6 +1464,36 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         Ok(self.ldoc.compat_mode() >= 15.0 || self.doc_east_asia_cjk()?)
     }
 
+    /// Corpus against Word (2026-12-14, `scripts-check`; Word 365, `syn/cjk` round, record "CJK line breaks"): whether a
+    /// line may break after a Han/kana/East Asian punctuation character of this run. Not when the run's resolved
+    /// eastAsia font is Times New Roman (by name, any case — of 36 fonts tried, the only one; from the run, a style or
+    /// the defaults), nor in modes 11 and 12 unless the document's default eastAsia font is an East Asian one
+    /// ([`Self::default_east_asian_font`]); then the characters stay together as a word and the line breaks at a space (or
+    /// inside the run only when the run alone overflows the line).
+    fn ideographic_breaks(&mut self, rpr: &RPr) -> LResult<bool> {
+        let ea = word::font_of_slot(rpr.r_fonts.as_deref(), FontSlot::EastAsia, &self.fmt.theme);
+        if ea.is_some_and(|f| f.eq_ignore_ascii_case("Times New Roman")) {
+            return Ok(false);
+        }
+        Ok(self.ldoc.compat_mode() >= 14.0 || self.default_east_asian_font())
+    }
+
+    /// Whether the document's default eastAsia font (`w:docDefaults`, theme references resolved) is an East Asian one:
+    /// its font-table charset when it has one (Shift-JIS, Hangul, Johab, GB2312, Big5), else its name. Measured in mode 12
+    /// ("CJK line breaks"): MS Mincho, MS PGothic, Yu Gothic, SimSun and Malgun Gothic are; Calibri, Arial, Times New
+    /// Roman, a missing font and Arial Unicode MS (Han glyphs, Latin charset) are not; the theme language alone is not.
+    fn default_east_asian_font(&self) -> bool {
+        let fmt = self.fmt;
+        let rf = fmt.styles.doc_defaults.r_pr.as_deref().and_then(|r| r.r_fonts.as_deref());
+        let Some(name) = word::font_of_slot(rf, FontSlot::EastAsia, &fmt.theme).filter(|n| !n.is_empty()) else {
+            return false;
+        };
+        match word::own(&fmt.font_table, Some(name)).and_then(|f| f.charset.as_deref()).filter(|c| !c.is_empty()) {
+            Some(cs) => ["80", "81", "82", "86", "88"].contains(&uo_text::case::to_uppercase_str(cs).as_str()),
+            None => cjk_font_name(name),
+        }
+    }
+
     /// `pushChars(text, run, rpr, style, offset0, runIdx, formText)` (para.ts:747).
     #[expect(clippy::too_many_arguments, reason = "the TS closure's parameters")]
     fn push_chars(
@@ -1448,6 +1518,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         let mut off = offset0;
         let ch_at = |k: usize| chars.get(k).and_then(|&(s, n, _)| t.get(s..s + n));
         self.cx.budget.charge(chars.len() as u64)?;
+        // the break after an East Asian character (Word: not between Hangul syllables, not in some runs — see
+        // `ideographic_breaks`); the frozen TS breaks after every one
+        let word_cjk = !self.cx.opts.ts_cjk_break_everywhere;
+        let ideo = !word_cjk || !chars.iter().any(|&(_, _, c)| cjk(c)) || self.ideographic_breaks(rpr)?;
         for i in 0..chars.len() {
             let Some(&(start, n, cp)) = chars.get(i) else { break };
             let ch = t.get(start..start + n).unwrap_or(&[]);
@@ -1559,7 +1633,9 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                 }
             }
             let dash_break = matches!(cp, 0x2d | 0x2013 | 0x2014) && i + 1 < chars.len() && !ch_at(i + 1).is_some_and(no_break_after_dash);
-            let break_after = matches!(kind, GlyphKind::Space | GlyphKind::Tab | GlyphKind::Shy) || dash_break || cjk(cp);
+            let break_after = matches!(kind, GlyphKind::Space | GlyphKind::Tab | GlyphKind::Shy)
+                || dash_break
+                || (cjk(cp) && ideo && !(word_cjk && hangul(cp)));
             let (asc, desc, n_asc, n_desc) = Self::v_metrics(&m, self.style(style_ix)?);
             let mut g = Glyph::new(kind, Ch::of(&shown_ch), shown_cp, face, style_ix);
             g.adv = adv;
@@ -2714,6 +2790,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     // (ja, zh-CN, zh-TW; ko none), in every mode and whatever the document defaults: no break before a no-start
     // character (the one before goes down with it, over the spaces between), none after a no-end one
     let word_kinsoku = !p.cx.opts.ts_kinsoku_lists && ppr.kinsoku != Some(false);
+    let mut ideo_memo: Vec<(StyleIx, bool)> = Vec::new();
     if word_kinsoku {
         for k in 1..glyphs.len() {
             let Some(g) = glyphs.get(k) else { break };
@@ -2740,6 +2817,11 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
         for k in 0..glyphs.len().saturating_sub(1) {
             let (Some(g), Some(nx)) = (glyphs.get(k), glyphs.get(k + 1)) else { break };
             if g.kind != GlyphKind::Char || g.break_after() || nx.kind != GlyphKind::Char || !cjk(nx.cp) || cjk(g.cp) {
+                continue;
+            }
+            // (none before an ideograph of a run that keeps its East Asian characters together: `abc漢字` in Times New
+            // Roman goes down whole — record "CJK line breaks")
+            if !hangul(nx.cp) && !ideo_breaks_of(&mut p, &mut ideo_memo, nx.style)? {
                 continue;
             }
             let nl = kinsoku_lang(&p.style(nx.style)?.rpr);
@@ -2838,11 +2920,16 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
                     // (Word, L4 — `m-kinsoku-hang-*`: the line may end after a hanging punctuation mark, a Latin one too,
                     // when an East Asian character that may start a line follows it; never between two non-East-Asian
                     // characters — `kinsoku/ks-*` 'R$12.345,67' stays whole, `hang15/*`)
+                    let (g_cjk, g_style) = (cjk(g.cp), g.style);
                     let open = word_hang.is_some()
                         && match glyphs.get(k + 1) {
                             Some(nx) if nx.kind == GlyphKind::Char && cjk(nx.cp) => {
                                 let nl = kinsoku_lang(&p.style(nx.style)?.rpr);
+                                let nx_style = nx.style;
                                 !nl.and_then(|l| KINSOKU_NO_START.get(l)).is_some_and(|set| includes(set, nx.ch.as_units()))
+                                    // (not inside a run that keeps its East Asian characters together — "CJK line breaks")
+                                    && (!g_cjk || ideo_breaks_of(&mut p, &mut ideo_memo, g_style)?)
+                                    && ideo_breaks_of(&mut p, &mut ideo_memo, nx_style)?
                             }
                             _ => false,
                         };

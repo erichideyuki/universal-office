@@ -667,9 +667,15 @@ fn l13_superscript_above_24pt() {
 
 // ───────────────────────── L4: kinsoku, engine rule tests (open fonts) ─────────────────────────
 
+/// Mode 15, as the lab's documents (`write/tools/layout-oracle/docx-builder.mjs`): without the element a document is in
+/// mode 12, where Word keeps the ideographs together unless the default eastAsia font is an East Asian one
+/// (`uo-docx-layout.md` "CJK line breaks").
+const MODE15: &str =
+    r#"<w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat>"#;
+
 /// The lines of a generated document (open fonts, Word's rules or the TS's).
 fn gen_lines(body: &str, ts: bool) -> Vec<String> {
-    let bytes = common::docgen::docx(body, &common::docgen::sect(1, "", ""), "");
+    let bytes = common::docgen::docx(body, &common::docgen::sect(1, "", ""), MODE15);
     let o = if ts { opts().ts_strict() } else { opts() };
     engine_lines(&lay(&bytes, &o)).pages.iter().flatten().map(|l| l.text.clone()).collect()
 }
@@ -686,7 +692,7 @@ fn ea_run(text: &str, lang: &str) -> String {
 #[test]
 fn l4_kinsoku_no_start_and_no_end() {
     // the advance of あ in this font setup
-    let probe = common::docgen::docx(&format!("<w:p>{}</w:p>", ea_run("ああああ", "ja-JP")), &common::docgen::sect(1, "", ""), "");
+    let probe = common::docgen::docx(&format!("<w:p>{}</w:p>", ea_run("ああああ", "ja-JP")), &common::docgen::sect(1, "", ""), MODE15);
     let d = engine_lines(&lay(&probe, &opts()));
     let xs = &d.pages[0][0].xs;
     let adv = (xs[1] - xs[0]) * 20.0;
@@ -780,7 +786,7 @@ fn ea_lines(body: &str, dd_rpr: &str, mode: u32) -> Vec<String> {
 
 /// The advance of あ (twips) and the right indent that leaves room for exactly ten of them.
 fn ten_ideographs_right() -> f64 {
-    let probe = common::docgen::docx(&format!("<w:p>{}</w:p>", ea_run("ああああ", "ja-JP")), &common::docgen::sect(1, "", ""), "");
+    let probe = common::docgen::docx(&format!("<w:p>{}</w:p>", ea_run("ああああ", "ja-JP")), &common::docgen::sect(1, "", ""), MODE15);
     let d = engine_lines(&lay(&probe, &opts()));
     let xs = &d.pages[0][0].xs;
     let adv = (xs[1] - xs[0]) * 20.0;
@@ -846,7 +852,7 @@ fn l4_kinsoku_inherits_the_language() {
     let dd =
         |ea: &str| format!(r#"<w:rFonts w:ascii="Liberation Serif" w:hAnsi="Liberation Serif"/><w:lang w:val="pt-BR" w:eastAsia="{ea}"/>"#);
     let lines = |b: &str, ea: &str| -> Vec<String> {
-        engine_lines(&lay(&ea_docx(b, &dd(ea), ""), &opts())).pages.iter().flatten().map(|l| l.text.clone()).collect()
+        engine_lines(&lay(&ea_docx(b, &dd(ea), MODE15), &opts())).pages.iter().flatten().map(|l| l.text.clone()).collect()
     };
     for c in ['！', '）', '々'] {
         let ja = lines(&body(c), "ja-JP");
