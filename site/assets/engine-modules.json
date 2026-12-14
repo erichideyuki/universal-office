@@ -2,17 +2,17 @@
   "universal-office.js": {
     "uo-compare.wasm": "a90b08a68eaa1170",
     "uo-doc.wasm": "fcce19a60e871d89",
-    "uo-write-editor.wasm": "03767920e83b8a9b",
-    "uo-write.wasm": "712eb9bb3f08a5f3"
+    "uo-write-editor.wasm": "6a09cc489213c62d",
+    "uo-write.wasm": "2b79b8e191fac16c"
   },
   "universal-sheet.js": {
     "uo-sheet-editor.wasm": "715756dc622ec845",
-    "uo-sheet-export.wasm": "6c0f9f7b83ad1236",
+    "uo-sheet-export.wasm": "a0989905effe0e00",
     "uo-xls.wasm": "cd35f420fa3f2045"
   },
   "universal-slides.js": {
     "uo-slides-editor.wasm": "30b612e22c580f20",
-    "uo-slides-export.wasm": "186ef55510f62bc1",
+    "uo-slides-export.wasm": "3dcfb4f6fb7ed230",
     "uo-slides-ppt.wasm": "1c0b93d4c55dcea9",
     "uo-slides.wasm": "4640fbf87bfb0c72"
   }
