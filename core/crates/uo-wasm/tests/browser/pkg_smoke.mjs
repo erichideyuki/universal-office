@@ -1,5 +1,5 @@
 // Package smoke (wave 6, front P): the PUBLISHED @universal-office/write (write/packages/editor/publish, from `node tools/build-pkg.mjs
-// font-files document-viewer write`) in a headless Chromium, the way a host page uses it: no esbuild of the sources, no harness entry.
+// fonts document-viewer write`) in a headless Chromium, the way a host page uses it: no esbuild of the sources, no harness entry.
 //   (a) default: <universal-write> without the attribute (Rust only since W4: no TS engine left) fetches its engine's chunk and
 //       chunks/uo-write-editor.wasm ONCE (never uo-write.wasm) and lays the document out;
 //   (b) editor first: engine="rust" fetches chunks/uo-write-editor.wasm ONCE (never uo-write.wasm), types, then
@@ -18,8 +18,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../../../../..');
 const root = process.env.UO_TS_ROOT ? resolve(process.env.UO_TS_ROOT) : repo;
 const PKG = process.env.UO_PKG_DIR ?? join(repo, 'write/packages/editor/publish');
-const FONTS = process.env.UO_FONT_FILES_DIR ?? join(repo, 'shared/fonts/packages/font-files/publish');
-for (const d of [PKG, FONTS]) if (!existsSync(d)) { console.error(`pkg_smoke: ${d} does not exist (node tools/build-pkg.mjs font-files document-viewer write)`); process.exit(1); }
+const FONTS = process.env.UO_FONT_FILES_DIR ?? join(repo, 'shared/fonts/packages/fonts/publish');
+for (const d of [PKG, FONTS]) if (!existsSync(d)) { console.error(`pkg_smoke: ${d} does not exist (node tools/build-pkg.mjs fonts document-viewer write)`); process.exit(1); }
 const doc = fixtureDocs()[0];
 
 const MIME = { '.js': 'text/javascript', '.wasm': 'application/wasm', '.ttf': 'font/ttf', '.json': 'application/json', '.docx': 'application/octet-stream' };
@@ -32,7 +32,7 @@ const server = createServer((req, res) => {
   if (url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><meta charset="utf-8"><body style="margin:0"></body>');
   if (url === '/doc.docx') return send(doc);
   if (url.startsWith('/pkg/')) { const f = under(PKG, url.slice(5)); return f ? send(f) : res.writeHead(404).end(); }
-  if (url.startsWith('/font-files/')) { const f = under(FONTS, url.slice(12)); return f ? send(f) : res.writeHead(404).end(); }
+  if (url.startsWith('/fonts/')) { const f = under(FONTS, url.slice(12)); return f ? send(f) : res.writeHead(404).end(); }
   res.writeHead(404).end();
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -67,7 +67,7 @@ await scenario('(a) default element (Rust only since W4): the editor module and 
   const r = await page.evaluate(async () => {
     await import('/pkg/index.js');
     const el = document.createElement('universal-write');
-    el.setAttribute('manual-init', ''); el.setAttribute('fonts', '/font-files');
+    el.setAttribute('manual-init', ''); el.setAttribute('fonts', '/fonts');
     el.style.cssText = 'display:block;width:1000px;height:700px';
     document.body.append(el);
     await el.initialize();
@@ -89,7 +89,7 @@ await scenario('(b) editor first, then a viewer on the same module', async (page
     await import('/pkg/index.js');
     const sleep = (ms) => new Promise((s) => setTimeout(s, ms));
     const el = document.createElement('universal-write');
-    el.setAttribute('engine', 'rust'); el.setAttribute('manual-init', ''); el.setAttribute('fonts', '/font-files');
+    el.setAttribute('engine', 'rust'); el.setAttribute('manual-init', ''); el.setAttribute('fonts', '/fonts');
     el.style.cssText = 'display:block;width:1000px;height:700px';
     document.body.append(el);
     await el.initialize();
@@ -107,7 +107,7 @@ await scenario('(b) editor first, then a viewer on the same module', async (page
     // the viewer of the same package, loaded after the editor
     await import('/pkg/viewer.js');
     const v = document.createElement('universal-document-viewer');
-    v.setAttribute('engine', 'rust'); v.setAttribute('fonts', '/font-files');
+    v.setAttribute('engine', 'rust'); v.setAttribute('fonts', '/fonts');
     v.style.cssText = 'display:block;width:800px;height:600px';
     document.body.append(v);
     await v.loadDocx(bytes);
@@ -139,7 +139,7 @@ await scenario('(c) viewer first: the rust editor refuses, naming the editor mod
     await import('/pkg/viewer.js');
     const bytes = new Uint8Array(await (await fetch('/doc.docx')).arrayBuffer());
     const v = document.createElement('universal-document-viewer');
-    v.setAttribute('engine', 'rust'); v.setAttribute('fonts', '/font-files');
+    v.setAttribute('engine', 'rust'); v.setAttribute('fonts', '/fonts');
     v.style.cssText = 'display:block;width:800px;height:600px';
     document.body.append(v);
     await v.loadDocx(bytes);
@@ -147,7 +147,7 @@ await scenario('(c) viewer first: the rust editor refuses, naming the editor mod
     const viewerPages = v.getPageCount();
     await import('/pkg/index.js');
     const el = document.createElement('universal-write');
-    el.setAttribute('engine', 'rust'); el.setAttribute('manual-init', ''); el.setAttribute('fonts', '/font-files');
+    el.setAttribute('engine', 'rust'); el.setAttribute('manual-init', ''); el.setAttribute('fonts', '/fonts');
     document.body.append(el);
     let message = null;
     try { await el.initialize(); } catch (e) { message = String(e?.message ?? e); }

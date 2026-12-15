@@ -3,7 +3,7 @@
 // (`UniversalSlidesElement.register(plugin)`), com `setup` (ouvintes/estado) e
 // `toolbar` (comandos e lugares nas barras, na compacta e na ribbon).
 import type { BarButtonOptions, BarContribution, BarRowOptions, ColorScheme, UiLang } from '@universal-office/ui';
-import type { HostFontProvider } from '@universal-office/fonts';
+import type { HostFontProvider } from '@universal-office/font-resolver';
 import type { UniversalSlidesElement } from './universal-slides.js';
 
 /** Arquivo entregue pelo app hospedeiro (Abrir nativo, arquivo aberto pelo SO). */

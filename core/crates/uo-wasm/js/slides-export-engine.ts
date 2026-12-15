@@ -25,7 +25,7 @@ export interface SlidesExportOptions {
   /** PDF: the TrueType faces (required); the first family is the fallback */
   fonts?: SlidesPdfFont[];
   /**
-   * PDF: asked after a run with the families it wanted and lacked (the open script substitutes among them: `@universal-office/fonts`
+   * PDF: asked after a run with the families it wanted and lacked (the open script substitutes among them: `@universal-office/font-resolver`
    * `PdfScriptFonts.more`); what it returns is added (`cjkSlices`: the slice table) and the PDF runs again, at most 3 more times.
    * null: the PDF as it is.
    */

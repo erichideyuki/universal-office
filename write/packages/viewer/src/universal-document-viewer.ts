@@ -1,5 +1,5 @@
 import type { CustomInline, DocumentLink, InlineRenderer, PdfExportOptions } from '../../editor/src/write-types.js';
-import { FontResolver } from '@universal-office/fonts';
+import { FontResolver } from '@universal-office/font-resolver';
 import { LiveRegion, PluginRegistry, ColorSchemeWatcher, forceColorScheme, themeMode, type ColorScheme, type ProgressStep } from '@universal-office/ui';
 import { onBrowserLangChange, reportRecovery, runWithProgress, uiLang, type UiLang } from '@universal-office/ui';
 import { PX_PER_TWIP } from './image-decode.js';
@@ -34,13 +34,13 @@ const isCompoundFile = (b: Uint8Array): boolean =>
 /** Caixa de um link/inline na página (twips): o texto dela (links) ou o que o renderer lê (inlines: `RustInlineBox`). */
 interface Box<T> { page: number; x: number; y: number; w: number; h: number; value: T; run?: { text: string } }
 
-/** Sem o atributo `fonts`: o pacote de fontes (`@universal-office/font-files`) ao
- *  lado deste no mesmo escopo — `node_modules/@universal-office/font-files/`, ou a
+/** Sem o atributo `fonts`: o pacote de fontes (`@universal-office/fonts`) ao
+ *  lado deste no mesmo escopo — `node_modules/@universal-office/fonts/`, ou a
  *  pasta irmã quando o host copia cada pacote para `<base>/<pacote>/`. Sem fontes o
  *  motor não tem arquivo para medir, a página fica em branco e o PDF/impressão
  *  falham. Origem blob:/data: não resolve URL relativa: sem base. */
 const PACKAGE_FONTS = ((): string | null => {
-  try { return new URL('../font-files', import.meta.url).href; } catch { return null; }
+  try { return new URL('../fonts', import.meta.url).href; } catch { return null; }
 })();
 
 /** Altura máxima (px CSS) de cada faixa de pintura: o canvas tem limite de tamanho

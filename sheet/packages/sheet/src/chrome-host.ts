@@ -6,7 +6,7 @@
 //
 //   const sheet = document.querySelector('universal-sheet');
 //   sheet.host = { openFile: () => window.myBridge.open(), setDirty: … };
-import { FontResolver, type HostFontProvider } from '@universal-office/fonts';
+import { FontResolver, type HostFontProvider } from '@universal-office/font-resolver';
 
 export interface UniversalSheetHostFile {
   name: string;

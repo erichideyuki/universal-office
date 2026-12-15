@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@universal-material/web": "^3.9.4",
-    "@universal-office/fonts": "file:../../../shared/fonts",
+    "@universal-office/font-resolver": "file:../../../shared/fonts",
     "@universal-office/ui": "file:../../../shared/ui"
   },
   "publish": {

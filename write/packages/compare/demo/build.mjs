@@ -20,7 +20,7 @@ const built = await build({
   entryPoints: [join(pkg, 'src', 'index.ts')], outfile: join(here, 'bundle.js'),
   bundle: true, format: 'esm', platform: 'browser', target: 'es2022', metafile: true, logLevel: 'warning', absWorkingDir: pkg,
   alias: {
-    '@universal-office/fonts': R('shared/fonts/src/index.ts'),
+    '@universal-office/font-resolver': R('shared/fonts/src/index.ts'),
     '@universal-office/ui': R('shared/ui/src/index.ts'),
   },
   nodePaths: ['write', 'shared/ui', 'shared/fonts'].map((d) => join(tools, d, 'node_modules')).filter((d) => existsSync(d)),

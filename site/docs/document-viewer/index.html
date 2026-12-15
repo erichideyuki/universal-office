@@ -86,20 +86,20 @@
 
 <pre><code>npm install @universal-office/document-viewer</code></pre>
 
-<p>All the code is inside the package: one ES module plus a folder that must be served next to it. Its only dependency is <code>@universal-office/font-files</code> (pinned to an exact version), the open fonts.</p>
+<p>All the code is inside the package: one ES module plus a folder that must be served next to it. Its only dependency is <code>@universal-office/fonts</code> (pinned to an exact version), the open fonts.</p>
 
 <table>
 <thead><tr><th>Path</th><th>What it is</th></tr></thead>
 <tbody>
 <tr><td><code>index.js</code></td><td>The component (registers <code>&lt;universal-document-viewer&gt;</code> on import)</td></tr>
 <tr><td><code>chunks/</code></td><td>Parts loaded on demand (hyphenation patterns, rare converters)</td></tr>
-<tr><td><code>@universal-office/font-files</code></td><td>Open fonts (Liberation, Carlito, Caladea) used as metric-compatible substitutes (see <a href="#fonts">Fonts</a>)</td></tr>
+<tr><td><code>@universal-office/fonts</code></td><td>Open fonts (Liberation, Carlito, Caladea) used as metric-compatible substitutes (see <a href="#fonts">Fonts</a>)</td></tr>
 </tbody>
 </table>
 
 <pre><code>import '@universal-office/document-viewer';</code></pre>
 
-<pre><code>&lt;universal-document-viewer src="/report.docx" fonts="/node_modules/@universal-office/font-files"
+<pre><code>&lt;universal-document-viewer src="/report.docx" fonts="/node_modules/@universal-office/fonts"
   style="display:block; height:100vh"&gt;&lt;/universal-document-viewer&gt;</code></pre>
 
 <p>Give the element a size with CSS — it fills its box.</p>
@@ -112,7 +112,7 @@
 <thead><tr><th>Attribute</th><th>Values</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>src</code></td><td>URL</td><td>Document to fetch and show (same origin or CORS). Reloads when changed.</td></tr>
-<tr><td><code>fonts</code></td><td>URL</td><td>Folder with the open fonts (the <code>@universal-office/font-files</code> package). Default: <code>../font-files/</code> relative to <code>index.js</code> — the sibling package in <code>node_modules/@universal-office/</code>, or the sibling folder when every package is copied to <code>&lt;base&gt;/&lt;name&gt;/</code>. Set it when the fonts are served from somewhere else, or when the component is bundled or loaded from a <code>blob:</code>/<code>data:</code> URL. Read once, on the first layout.</td></tr>
+<tr><td><code>fonts</code></td><td>URL</td><td>Folder with the open fonts (the <code>@universal-office/fonts</code> package). Default: <code>../fonts/</code> relative to <code>index.js</code> — the sibling package in <code>node_modules/@universal-office/</code>, or the sibling folder when every package is copied to <code>&lt;base&gt;/&lt;name&gt;/</code>. Set it when the fonts are served from somewhere else, or when the component is bundled or loaded from a <code>blob:</code>/<code>data:</code> URL. Read once, on the first layout.</td></tr>
 <tr><td><code>view</code></td><td><code>print</code> (default) · <code>read</code> · <code>web</code></td><td>Initial view.</td></tr>
 <tr><td><code>zoom</code></td><td><code>page-width</code> (default) · <code>page-fit</code> · number or <code>%</code></td><td>Initial zoom, e.g. <code>125</code> or <code>125%</code> (10–800%).</td></tr>
 <tr><td><code>noselect</code></td><td>boolean</td><td>Turns off text selection.</td></tr>
@@ -278,7 +278,7 @@ universal-document-viewer::part(button-download) { display: none; }</code></pre>
 
 <h2 id="fonts">Fonts</h2>
 
-<p>Fonts embedded in the document are used first. Other families are resolved, in order, from: fonts the browser can see by name (installed or declared with <code>@font-face</code>), then <strong>metric-compatible open substitutes</strong> from the <code>fonts</code> folder (Calibri → Carlito, Cambria → Caladea, Arial → Liberation Sans, Times New Roman → Liberation Serif, Courier New → Liberation Mono), then Liberation Sans. The open fonts come in <code>@universal-office/font-files</code>, installed with this package; serving its folder keeps line breaks right when the reader does not have the Office fonts. Text in a script the run's font lacks is drawn with the font Word draws it with or, without it, its open substitute (Noto Sans Arabic, Noto Sans Devanagari… in <code>font-files</code>; Noto Sans/Serif JP, SC, TC and KR in slices from <code>@universal-office/font-files-cjk</code> — optional: <code>npm install @universal-office/font-files-cjk</code> at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB) — fetched only for CJK text the fonts lack — the slice table <code>cjk-slices.bin</code> and the slices that text uses — from <code>&lt;fonts&gt;/cjk/</code> or the sibling <code>../font-files-cjk/</code> folder). The package also exports <code>FontResolver</code> for advanced setups:</p>
+<p>Fonts embedded in the document are used first. Other families are resolved, in order, from: fonts the browser can see by name (installed or declared with <code>@font-face</code>), then <strong>metric-compatible open substitutes</strong> from the <code>fonts</code> folder (Calibri → Carlito, Cambria → Caladea, Arial → Liberation Sans, Times New Roman → Liberation Serif, Courier New → Liberation Mono), then Liberation Sans. The open fonts come in <code>@universal-office/fonts</code>, installed with this package; serving its folder keeps line breaks right when the reader does not have the Office fonts. Text in a script the run's font lacks is drawn with the font Word draws it with or, without it, its open substitute (Noto Sans Arabic, Noto Sans Devanagari… in <code>fonts</code>; Noto Sans/Serif JP, SC, TC and KR in slices from <code>@universal-office/fonts-cjk</code> — optional: <code>npm install @universal-office/fonts-cjk</code> at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB) — fetched only for CJK text the fonts lack — the slice table <code>cjk-slices.bin</code> and the slices that text uses — from <code>&lt;fonts&gt;/cjk/</code> or the sibling <code>../fonts-cjk/</code> folder). The package also exports <code>FontResolver</code> for advanced setups:</p>
 
 <pre><code>import { FontResolver } from '@universal-office/document-viewer';
 FontResolver.shared().configure({ baseUrl: '/assets/office-fonts' });</code></pre>
@@ -300,7 +300,7 @@ FontResolver.shared().configure({ baseUrl: '/assets/office-fonts' });</code></pr
 
 <h2 id="license">License</h2>
 
-<p>MIT. The fonts (<code>@universal-office/font-files</code>) are under the SIL OFL 1.1 and the Apache License 2.0.</p>
+<p>MIT. The fonts (<code>@universal-office/fonts</code>) are under the SIL OFL 1.1 and the Apache License 2.0.</p>
     </main>
   </div>
 

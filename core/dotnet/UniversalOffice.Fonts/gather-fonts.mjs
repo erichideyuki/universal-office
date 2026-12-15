@@ -3,7 +3,7 @@
 // configuration (the `universal-office-fonts` folder the package's buildTransitive targets copy next to the app). Into
 // <out> (default core/target/fonts-pack, outside git) it puts
 //   - the Noto faces of the scripts outside CJK, as `npm run fonts:scripts` made them (tools/fonts/scripts/out, checked
-//     against script-fonts.json): the same files as @universal-office/font-files;
+//     against script-fonts.json): the same files as @universal-office/fonts;
 //   - the WHOLE CJK families (Noto Sans/Serif JP, SC, TC, KR — not sliced: a server reads the files, it does not
 //     download them), static TrueType at 400 and 700 instanced from the pinned variable sources of the CJK slices
 //     (tools/fonts/cjk/families.mjs, sha256-checked) by tools/fonts/scripts/instance.py, as `<file>-regular.ttf` /

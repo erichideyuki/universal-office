@@ -95,8 +95,8 @@ class Film {
 }
 
 const pub = (dir) => `/${dir}/publish`;
-// as fontes abertas saíram dos produtos: vêm do pacote @universal-office/font-files
-const FONTS = pub('shared/fonts/packages/font-files');
+// as fontes abertas saíram dos produtos: vêm do pacote @universal-office/fonts
+const FONTS = pub('shared/fonts/packages/fonts');
 const SCENES = {};
 
 SCENES['document-viewer'] = async (pg, film) => {

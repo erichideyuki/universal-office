@@ -42,7 +42,7 @@ export interface XlsxPdfOptions extends XlsxCommonOptions {
   monitor?: ((monitor: EventTarget) => void) | null;
   /** Faces to draw with, before the open fonts; the first one is the fallback of a font without a face or a substitute. */
   fonts?: PdfFont[];
-  /** Also give the open fonts of `@universal-office/font-files` (default true). */
+  /** Also give the open fonts of `@universal-office/fonts` (default true). */
   openFonts?: boolean;
   /**
    * `excel` (default): as Excel prints the workbook (page setup, print areas and titles, breaks, scaling, headers and footers);

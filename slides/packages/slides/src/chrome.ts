@@ -12,7 +12,7 @@ import {
   extendCompact, extendRibbon, hideInCompact, hideInRibbon, isMenuOpen, openFontEmbeddingDialog, openMenu, pickLabels, showToast,
   type BarContext, type BarContribution, type BarHandle, type UiLang,
 } from '@universal-office/ui';
-import { FontResolver } from '@universal-office/fonts';
+import { FontResolver } from '@universal-office/font-resolver';
 import type { UniversalSlidesElement } from './universal-slides.js';
 import type { ShapeClip } from './edit-types.js';
 import { appFor, type SlidesApp } from './chrome-app.js';

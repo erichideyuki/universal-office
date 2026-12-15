@@ -31,23 +31,23 @@ npm install @universal-office/slides-viewer
 ```
 
 All the code is inside the package: one ES module plus a folder that must be
-served next to it. Its dependency is `@universal-office/font-files` (pinned to an exact version), the open
-fonts. The Chinese, Japanese and Korean substitutes, `@universal-office/font-files-cjk`, are optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB); without
+served next to it. Its dependency is `@universal-office/fonts` (pinned to an exact version), the open
+fonts. The Chinese, Japanese and Korean substitutes, `@universal-office/fonts-cjk`, are optional: `npm install @universal-office/fonts-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB); without
 them that text uses the fonts of the machine.
 
 | Path | What it is |
 |---|---|
 | `index.js` | The component (registers `<universal-slides-viewer>` on import) |
 | `chunks/` | Parts loaded on demand |
-| `@universal-office/font-files` | Open fonts used as metric-compatible substitutes — point `fonts` at this package's folder |
-| `@universal-office/font-files-cjk` | Optional: the Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or as the sibling folder of `font-files` |
+| `@universal-office/fonts` | Open fonts used as metric-compatible substitutes — point `fonts` at this package's folder |
+| `@universal-office/fonts-cjk` | Optional: the Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or as the sibling folder of `fonts` |
 
 ```js
 import '@universal-office/slides-viewer';
 ```
 
 ```html
-<universal-slides-viewer src="/pitch.pptx" fonts="/node_modules/@universal-office/font-files"
+<universal-slides-viewer src="/pitch.pptx" fonts="/node_modules/@universal-office/fonts"
   style="display:block; aspect-ratio:16/9"></universal-slides-viewer>
 ```
 
@@ -59,7 +59,7 @@ is letterbox.
 | Attribute | Description |
 |---|---|
 | `src` | Presentation to fetch (same origin or CORS). The file name is used for the download and the accessible name. |
-| `fonts` | Folder with the open fonts (the `@universal-office/font-files` package). Read on the first load. Text in a script the deck's fonts lack falls back as in PowerPoint (MS Gothic, Arial for Arabic, Angsana New for Thai…) and, without those fonts, to their open substitutes from this folder (Noto Sans Arabic, Noto Serif Thai…; the CJK ones in slices from `<fonts>/cjk/` or `../font-files-cjk/`), each fetched only when text on screen needs it. |
+| `fonts` | Folder with the open fonts (the `@universal-office/fonts` package). Read on the first load. Text in a script the deck's fonts lack falls back as in PowerPoint (MS Gothic, Arial for Arabic, Angsana New for Thai…) and, without those fonts, to their open substitutes from this folder (Noto Sans Arabic, Noto Serif Thai…; the CJK ones in slices from `<fonts>/cjk/` or `../fonts-cjk/`), each fetched only when text on screen needs it. |
 | `nocontrols` | Removes the whole control bar. |
 | `no<item>` | Removes one control: `nonav`, `nocounter`, `noplay`, `nomute`, `nothumbnails`, `nonotes`, `nodownload`, `nopresent`, `nofullscreen`, `noprogress`. Items that do not apply hide themselves (mute without media, notes without notes). |
 | `lang` | UI language (`en` · `pt` · `es`; any region: `es-MX`, `es-419`… → Spanish). Without it: the first of Spanish/Portuguese/English the browser prefers (`es-*` → Spanish, `pt-*` → Portuguese), otherwise English. |
@@ -168,5 +168,5 @@ Input: `.pptx` (and `.pptm`, `.ppsx`, `.potx`…) and `.ppt` (PowerPoint
 
 ## License
 
-MIT. The fonts (`@universal-office/font-files`) are under the SIL OFL 1.1
+MIT. The fonts (`@universal-office/fonts`) are under the SIL OFL 1.1
 and the Apache License 2.0.

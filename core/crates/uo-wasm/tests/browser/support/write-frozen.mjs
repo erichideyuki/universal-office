@@ -18,7 +18,7 @@ export const FROZEN_WRITE_ROOT = 'D:/Projects/OfficeNext/.claude/worktrees/click
 export function frozenAlias(root) {
   const S = (p) => join(root, p);
   return {
-    '@universal-office/fonts': S('shared/fonts/src/index.ts'),
+    '@universal-office/font-resolver': S('shared/fonts/src/index.ts'),
     '@universal-office/charts': S('shared/charts/src/index.ts'),
     '@universal-office/drawingml': S('shared/drawingml/src/index.ts'),
     '@universal-office/ui': S('shared/ui/src/index.ts'),

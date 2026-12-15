@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // `npm run fonts:scripts`: the open families of the catalog's SCRIPT_SUBSTITUTES outside CJK (Noto Arabic, Hebrew,
 // Indic, Thai, Ethiopic, Math, Symbols 2, Emoji…; Casement Signs; families.mjs), as static TrueType faces for the base package
-// @universal-office/font-files (record core/docs/modules/uo-fonts.md; docs/development.md). For each family it
+// @universal-office/fonts (record core/docs/modules/uo-fonts.md; docs/development.md). For each family it
 //   1. downloads the pinned TTF and its OFL.txt (and FONTLOG.txt for open-metric-fonts) from google/fonts or
 //      open-metric-fonts into <cache>/src (checked by sha256; the downloads are data and stay in their own directory),
 //   2. runs instance.py (fontTools, the CJK pin of tools/fonts/cjk/requirements.txt, in <cache>/venv, always
 //      `python -I`) for each weight of the family: a variable source instanced at wght 400/700 with the other axes at
 //      their default; a static source written unchanged,
 //   3. writes `<file>-regular.ttf`, `<file>-bold.ttf` and `LICENSE-<file>.txt` into <out> (git-ignored, like the CJK
-//      slices; `npm run fonts:sync` copies them to the demos and the site, `tools/build-pkg.mjs` into font-files) and
+//      slices; `npm run fonts:sync` copies them to the demos and the site, `tools/build-pkg.mjs` into fonts) and
 //      the manifest script-fonts.json (committed: bytes and sha256 of each file; a copy in <out>).
 //
 //   node tools/fonts/scripts/fonts-scripts.mjs [--cache <dir>] [--out <dir>] [--jobs 4] [--only notosansarabic,…]

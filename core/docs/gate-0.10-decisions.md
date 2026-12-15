@@ -167,7 +167,7 @@ puramente internas, que não mudam nada para quem usa o produto, estão juntas n
 - [x] **Teste em Safari real** (01/12, BrowserStack + devtunnel; os três achados — aviso falso de hifenização, `favicon.ico` e
   `apple-touch-icon` ausentes, 404 de `liberationsans-*-advances.json` — corrigidos em 01/12): Safari 27 e 16.5 no macOS, iPhone e iPad com iOS 27 — Write, Sheet, Slides, diff e os dois visualizadores abrem, desenham, editam e exportam, sem erro; CSP estrita com `wasm-unsafe-eval` ok no Safari 16.5. Não coberto: digitação real no iOS, Safari/iOS 15. Evidências em `core/target/tmp/safari/`.
 - [ ] **Merge da 0.10 na `main`** (a 0.9.4 do `origin/main` já está no `rust-core` desde `c05055a6`: o merge na `main` é direto).
-- [ ] **Publicar** na ordem font-files → npm → NuGet pelo `publish-packages.yml`, primeiro com `dry_run`.
+- [ ] **Publicar** na ordem fonts → npm → NuGet pelo `publish-packages.yml`, primeiro com `dry_run`.
 - [ ] **Trusted Publishing no nuget.org** para os ids que a 0.10 publicar.
 - [ ] **`smoke:packaged` do app desktop** à mão (abre janelas de verdade; o smoke com janelas ocultas passou 45/45).
 - [ ] **Depreciar `UniversalOffice.Core`** no nuget.org (texto em `docs/publishing.md`).

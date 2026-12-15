@@ -36,8 +36,8 @@ export interface ConverterConfig {
   wasm?: Source | Partial<Record<EngineModule, Source>>;
   /**
    * The open fonts of the PDF outputs (Liberation Sans/Serif/Mono, Carlito, Caladea): the folder (URL or path) of the
-   * `@universal-office/font-files` package, the faces themselves, or `false` for none (then every PDF needs `options.fonts`).
-   * Default in Node.js: the installed `@universal-office/font-files`; in browsers: none (serve that package and pass its URL).
+   * `@universal-office/fonts` package, the faces themselves, or `false` for none (then every PDF needs `options.fonts`).
+   * Default in Node.js: the installed `@universal-office/fonts`; in browsers: none (serve that package and pass its URL).
    */
   fonts?: Source | PdfFont[] | false;
 }
@@ -164,7 +164,7 @@ export async function withInstance<T>(m: EngineModule, work: (exports: WebAssemb
 
 // ───────────────────────────── fonts ─────────────────────────────
 
-/** The open families of `@universal-office/font-files` and their file stems. */
+/** The open families of `@universal-office/fonts` and their file stems. */
 export const OPEN_FAMILIES: [family: string, stem: string][] = [
   ['Liberation Sans', 'liberationsans'],
   ['Liberation Serif', 'liberationserif'],
@@ -218,7 +218,7 @@ class OpenFonts {
   }
 }
 
-/** The folder of the installed `@universal-office/font-files` (Node.js), or null. */
+/** The folder of the installed `@universal-office/fonts` (Node.js), or null. */
 async function installedFontFiles(): Promise<URL | null> {
   if (isNode()) {
     try {
@@ -226,12 +226,12 @@ async function installedFontFiles(): Promise<URL | null> {
       const { pathToFileURL } = await nodeImport('node:url');
       const { dirname } = await nodeImport('node:path');
       const require = createRequire(import.meta.url);
-      return pathToFileURL(`${dirname(require.resolve('@universal-office/font-files/package.json'))}/`) as URL;
+      return pathToFileURL(`${dirname(require.resolve('@universal-office/fonts/package.json'))}/`) as URL;
     } catch { return null; }
   }
   const resolve = (import.meta as { resolve?: (s: string) => string }).resolve;
   if (typeof resolve === 'function') {
-    try { return new URL('./', resolve('@universal-office/font-files/package.json')); } catch { return null; }
+    try { return new URL('./', resolve('@universal-office/fonts/package.json')); } catch { return null; }
   }
   return null;
 }
@@ -316,4 +316,4 @@ export async function pdfFaces(given: PdfFont[] | undefined, open: boolean): Pro
 }
 
 /** The message of a PDF asked for without any font. */
-export const NO_FONTS = 'no fonts for the PDF: pass options.fonts, or configureConverter({ fonts }) with the folder of @universal-office/font-files';
+export const NO_FONTS = 'no fonts for the PDF: pass options.fonts, or configureConverter({ fonts }) with the folder of @universal-office/fonts';

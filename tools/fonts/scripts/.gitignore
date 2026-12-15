@@ -1,2 +1,2 @@
-# the generated static faces (npm run fonts:scripts): about 13 MB, copied into @universal-office/font-files at publish time
+# the generated static faces (npm run fonts:scripts): about 13 MB, copied into @universal-office/fonts at publish time
 out/

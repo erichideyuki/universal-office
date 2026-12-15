@@ -1,2 +1,2 @@
-# the generated slices (npm run fonts:cjk): tens of MB, copied into @universal-office/font-files-cjk at publish time
+# the generated slices (npm run fonts:cjk): tens of MB, copied into @universal-office/fonts-cjk at publish time
 out/

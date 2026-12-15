@@ -1347,7 +1347,7 @@ a multi-code-point ToUnicode entry, no `/ActualText`, no `/ReversedChars`.
 - **What was missing** (`FaceSet::record_wanted(Wanted)`): every family `face_known` answers with nothing (neither the
   family nor its metric substitute) is noted with the boldness asked (`Wanted`, a map behind an `Arc<Mutex>`, at most
   4,096 families). The browser exports read it after a run (uo-wasm `uo_slides_export_wanted`, `uo_sheet_export_wanted`:
-  `family\t0|1` lines), fetch the open script substitutes among them (`@universal-office/fonts` `PdfScriptFonts`: the
+  `family\t0|1` lines), fetch the open script substitutes among them (`@universal-office/font-resolver` `PdfScriptFonts`: the
   bundled faces; for a sliced CJK family first the table, `uo_*_export_set_cjk_slices`, then the slices the next run
   asks for) and run again, at most 3 more times (`exportPresentation`/`exportWorkbook` `moreFonts`; the faces fetched
   are kept for a retry on a fresh instance). The handles take up to 512 fonts (was 64: the slices of a CJK document).

@@ -62,7 +62,7 @@ function buildGridBundle() {
   const alias = {
     '@universal-office/sheet-core': join(sp, 'sheet-core/src/index.ts'),
     '@universal-office/sheet-calc': join(sp, 'calc/src/index.ts'),
-    '@universal-office/fonts': join(root, 'shared/fonts/src/index.ts'),
+    '@universal-office/font-resolver': join(root, 'shared/fonts/src/index.ts'),
     '@universal-office/ui': join(root, 'shared/ui/src/index.ts'),
     '@universal-office/charts': join(root, 'shared/charts/src/index.ts'),
     '@universal-office/drawingml': join(root, 'shared/drawingml/src/index.ts'),

@@ -6,7 +6,7 @@
 // contract; the editor's old find/notes/navigation/styles modules), so a host's code written against 0.9 keeps compiling; the
 // TS engine packages are not imported.
 
-export type { FontVariant } from '@universal-office/fonts';
+export type { FontVariant } from '@universal-office/font-resolver';
 export type { StyleKind, StyleFilter, StyleInfo, StyleLook } from './style-types.js';
 export type { TabStopInfo } from './shell-rules.js';
 import type { StyleKind } from './style-types.js';

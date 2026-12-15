@@ -338,10 +338,10 @@ export class FontResolver {
   }
 
   /**
-   * The CJK slice table (`cjk-slices.bin` of `@universal-office/font-files-cjk`) for the engine's `setCjkSlices`, fetched
+   * The CJK slice table (`cjk-slices.bin` of `@universal-office/fonts-cjk`) for the engine's `setCjkSlices`, fetched
    * ONCE for the page and only when asked — the Write engine asks when a document's CJK text names a sliced substitute
    * (Noto Sans JP…) the fonts lack, never on a page without CJK. From `<base>/cjk/`, else (the npm layout, the package
-   * next to font-files) `<base>/../font-files-cjk/`. undefined: no table (the CJK text keeps the missing glyph).
+   * next to fonts) `<base>/../fonts-cjk/`. undefined: no table (the CJK text keeps the missing glyph).
    */
   cjkSliceTable(): Promise<Uint8Array | undefined> {
     if (!this.cjkTable) {
@@ -364,11 +364,11 @@ export class FontResolver {
 
   // ───────────────────────── internos ─────────────────────────
 
-  /** Where the CJK slices may be served: the folder that served the table first, else `<base>/cjk`, `<base>/../font-files-cjk`. */
+  /** Where the CJK slices may be served: the folder that served the table first, else `<base>/cjk`, `<base>/../fonts-cjk`. */
   private cjkDirs(): string[] {
     if (!this.baseUrl) return [];
     const parent = this.baseUrl.includes('/') ? this.baseUrl.slice(0, this.baseUrl.lastIndexOf('/')) : '.';
-    const dirs = [`${this.baseUrl}/cjk`, `${parent}/font-files-cjk`];
+    const dirs = [`${this.baseUrl}/cjk`, `${parent}/fonts-cjk`];
     return this.cjkDir ? [this.cjkDir, ...dirs.filter((d) => d !== this.cjkDir)] : dirs;
   }
 

@@ -31,7 +31,7 @@ function bundle(name, src, glue) {
   const alias = {
     '@universal-office/sheet-core': join(tsRoot, 'sheet/packages/sheet-core/src/index.ts'),
     '@universal-office/sheet-calc': join(tsRoot, 'sheet/packages/calc/src/index.ts'),
-    '@universal-office/fonts': join(root, 'shared/fonts/src/index.ts'),
+    '@universal-office/font-resolver': join(root, 'shared/fonts/src/index.ts'),
     '@universal-office/ui': join(root, 'shared/ui/src/index.ts'),
     '@universal-office/charts': join(tsRoot, 'shared/charts/src/index.ts'),
     '@universal-office/drawingml': join(tsRoot, 'shared/drawingml/src/index.ts'),

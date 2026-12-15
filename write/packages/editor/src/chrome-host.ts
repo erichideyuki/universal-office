@@ -5,7 +5,7 @@
 //
 //   const wn = document.querySelector('universal-write');
 //   wn.host = { openFile: () => window.myBridge.open(), setDirty: … };
-import { FontResolver, type HostFontProvider } from '@universal-office/fonts';
+import { FontResolver, type HostFontProvider } from '@universal-office/font-resolver';
 
 export interface UniversalWriteHostFile {
   name: string;

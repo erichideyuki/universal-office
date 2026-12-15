@@ -14,7 +14,7 @@
   "dependencies": {
     "@universal-material/web": "^3.9.4",
     "@universal-office/compare": "*",
-    "@universal-office/fonts": "file:../../../shared/fonts",
+    "@universal-office/font-resolver": "file:../../../shared/fonts",
     "@universal-office/ui": "file:../../../shared/ui",
     "@universal-office/spell": "file:../../../shared/spell",
     "fflate": "^0.8.2"

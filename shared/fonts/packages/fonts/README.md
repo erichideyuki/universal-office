@@ -1,4 +1,4 @@
-# @universal-office/font-files
+# @universal-office/fonts
 
 The open, **metric-compatible fonts** used by the Universal Office web
 components (`<universal-write>`, `<universal-document-viewer>`,
@@ -81,7 +81,7 @@ and its sha256.
 | `notoemoji-*.ttf` | Noto Emoji | regular and bold | Segoe UI Emoji |
 
 Chinese, Japanese and Korean are a separate, OPTIONAL package,
-`@universal-office/font-files-cjk` (Noto Sans/Serif JP, SC, TC and KR cut
+`@universal-office/fonts-cjk` (Noto Sans/Serif JP, SC, TC and KR cut
 into small slices served from a `cjk/` subfolder of this folder; 93 MB, so
 the components do not install it).
 
@@ -91,7 +91,7 @@ You normally do not install this package yourself: the components depend on
 it with an exact version, so npm installs it next to them.
 
 ```bash
-npm install @universal-office/write   # also installs @universal-office/font-files
+npm install @universal-office/write   # also installs @universal-office/fonts
 ```
 
 ## Serving the fonts
@@ -100,7 +100,7 @@ Serve the package folder as static files and point the component at it — the
 folder itself, not a `fonts/` subfolder:
 
 ```html
-<universal-write fonts="/node_modules/@universal-office/font-files"></universal-write>
+<universal-write fonts="/node_modules/@universal-office/fonts"></universal-write>
 ```
 
 or, for every component on the page:
@@ -108,7 +108,7 @@ or, for every component on the page:
 ```js
 import { FontResolver } from '@universal-office/write';
 
-FontResolver.shared().configure({ baseUrl: '/node_modules/@universal-office/font-files' });
+FontResolver.shared().configure({ baseUrl: '/node_modules/@universal-office/fonts' });
 ```
 
 If you copy the packages to your own static folder, keep one subfolder per
@@ -117,10 +117,10 @@ package, as npm lays them out in the scope:
 ```
 /vendor/universal-office/
   write/          ← @universal-office/write
-  font-files/     ← @universal-office/font-files (this package)
+  fonts/     ← @universal-office/fonts (this package)
 ```
 
-and use `fonts="/vendor/universal-office/font-files"`. The
+and use `fonts="/vendor/universal-office/fonts"`. The
 `<universal-document-viewer>` finds this sibling folder on its own when the
 `fonts` attribute is not set.
 

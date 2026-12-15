@@ -2,7 +2,7 @@ import {
   blankPresentation, blankPresentationSync, editorReady, openEditSession, openEditSessionSync, preloadEditor,
   type BlankDeckOptions, type EditResult, type LoadSlidesOptions, type Op, type ShapeClip as WireClip, type SlidesEditSession,
 } from '@universal-office/slides-editor-engine';
-import type { FontResolver } from '@universal-office/fonts';
+import type { FontResolver } from '@universal-office/font-resolver';
 import type { ShapeClip } from './edit-types.js';
 
 /**

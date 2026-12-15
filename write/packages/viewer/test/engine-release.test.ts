@@ -4,7 +4,7 @@
  * no pin) and drops the page environments that belonged to it. No wasm: a fake module that counts handles like the real one.
  */
 import { describe, expect, it } from 'vitest';
-import type { FontResolver } from '@universal-office/fonts';
+import type { FontResolver } from '@universal-office/font-resolver';
 import { RustSession, type EngineDocument } from '../src/rust-engine.js';
 
 function fakeModule() {

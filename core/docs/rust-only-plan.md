@@ -147,7 +147,7 @@ Deleted with `git rm` (non-test + test lines of every text file):
 | editor `shell-pure.test.ts` (shell data against docx-core) | 1 | 102 |
 
 The fonts shell keeps `resolver`, `catalog`, `environment`, `types`, `embedding` (settings, `COMMON_FONTS`, the dialog's types),
-`sfnt` (`isFontFile`, `isEmbeddable`, `standaloneFace`), `node/system-fonts.cjs`, `files/`, `packages/font-files`.
+`sfnt` (`isFontFile`, `isEmbeddable`, `standaloneFace`), `node/system-fonts.cjs`, `files/`, `packages/fonts`.
 
 - **The frozen reference, one helper**: `tools/lib/frozen-ts.mjs` (`frozenRoot(app)` = `UO_TS_ROOT`, else
   `clickcompliance-docx` for Write and `ts-ref-092` for Sheet/Slides; `frozenPath`/`frozenUrl`/`frozenImport`; `frozenAliases`
@@ -216,7 +216,7 @@ The fonts shell keeps `resolver`, `catalog`, `environment`, `types`, `embedding`
 ## Step 4 — converter on Rust
 
 npm: `convert`/`OfficeConverter`/`detectFormat` stay as the JS shell dispatching to wasm modules (docx export entry,
-`uo-sheet-export.wasm`, `slides-pdf` + pptx MD/HTML), fonts from `@universal-office/font-files`; `pdfToHtml/Markdown`
+`uo-sheet-export.wasm`, `slides-pdf` + pptx MD/HTML), fonts from `@universal-office/fonts`; `pdfToHtml/Markdown`
 keep `pdfjs-dist` for the first release. Then delete `docs-`/`sheets-`/`slides-processing` and the converter's TS
 `docx/`, `xlsx/`, `pptx/`, `pdf-writer/`. Output changes (e.g. `docxToPdf` now the full layout PDF) go in the CHANGELOG.
 

@@ -5,7 +5,7 @@
 //   2. runs slice_cjk.py (fontTools, pinned in requirements.txt, in <cache>/venv, always `python -I`) to instance the
 //      weight and cut it along the committed plan (plans/<file>.json) plus the extra slices of what the plan leaves out,
 //   3. writes the slices and LICENSE-<file>.txt into <out> (git-ignored; `tools/build-pkg.mjs` copies them into
-//      @universal-office/font-files-cjk at publish time), the manifest cjk-slices.json (committed, and a copy in <out>)
+//      @universal-office/fonts-cjk at publish time), the manifest cjk-slices.json (committed, and a copy in <out>)
 //      and the Rust table core/crates/uo-fonts/src/cjk_slices_tables.rs (gen-table.mjs).
 //
 //   node tools/fonts/cjk/fonts-cjk.mjs [--cache <dir>] [--out <dir>] [--jobs 4] [--only notosansjp,notosanskr]

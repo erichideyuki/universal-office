@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The OPTIONAL font package of the .NET converters (plan A3c): the open Noto families of the fonts Word, PowerPoint and
        Excel fall back to for the scripts their metric substitutes lack — the 34 families outside CJK (Arabic, Hebrew, the
-       Indic scripts, Thai, Ethiopic, Math, Symbols 2, Emoji…, the same files as @universal-office/font-files) and the WHOLE
+       Indic scripts, Thai, Ethiopic, Math, Symbols 2, Emoji…, the same files as @universal-office/fonts) and the WHOLE
        Noto Sans/Serif JP, SC, TC and KR (static 400 and 700, not sliced) — with their licences, in fonts/ of the package.
        No assembly: buildTransitive/UniversalOffice.Fonts.targets copies fonts/ into the `universal-office-fonts` folder of
        the consuming app's output (and publish) folder, and the converters of UniversalOffice.Docx (DocxPdfConverter, and

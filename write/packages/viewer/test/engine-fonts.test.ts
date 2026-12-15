@@ -7,7 +7,7 @@
  * resolver and document.
  */
 import { describe, expect, it } from 'vitest';
-import type { FontResolver } from '@universal-office/fonts';
+import type { FontResolver } from '@universal-office/font-resolver';
 import { RustSession, type EngineDocument } from '../src/rust-engine.js';
 
 type Variant = 'regular' | 'bold' | 'italic' | 'boldItalic';

@@ -65,7 +65,7 @@ function aliasesOf(base, extra = {}) {
   };
   return {
     ...engines,
-    '@universal-office/fonts': join(base, 'shared/fonts/src/index.ts'),
+    '@universal-office/font-resolver': join(base, 'shared/fonts/src/index.ts'),
     '@universal-office/ui': join(base, 'shared/ui/src/index.ts'),
     '@universal-office/converter': join(base, 'converter/packages/converter/src/index.ts'),
     '@universal-office/spell': join(base, 'shared/spell/src/index.ts'),

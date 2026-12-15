@@ -19,6 +19,6 @@
     "vitest": "^2.1.0"
   },
   "dependencies": {
-    "@universal-office/fonts": "file:../fonts"
+    "@universal-office/font-resolver": "file:../fonts"
   }
 }

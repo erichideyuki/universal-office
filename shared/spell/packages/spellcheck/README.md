@@ -58,7 +58,7 @@ lays them out — and point the editor at the parent folder:
 ```
 /vendor/universal-office/
   write/                  index.js, viewer.js, chunks/…
-  font-files/             *.ttf, LICENSE-*.txt
+  fonts/             *.ttf, LICENSE-*.txt
   spellcheck/             index.js          ← this package
   dictionary-pt-br/       index.js
   dictionary-en-us/       index.js
@@ -66,7 +66,7 @@ lays them out — and point the editor at the parent folder:
 ```
 
 ```html
-<universal-write fonts="/vendor/universal-office/font-files"
+<universal-write fonts="/vendor/universal-office/fonts"
   spellcheck-url="/vendor/universal-office"></universal-write>
 ```
 

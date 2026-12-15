@@ -34,7 +34,7 @@ import type { StyleInfo, StyleLook, StyleFilter, CreateStyleOptions, ModifyStyle
 import {
   FontResolver, METRIC_SUBSTITUTES,  isFontFile,   
    type FontEmbeddingSettings,  
-} from '@universal-office/fonts';
+} from '@universal-office/font-resolver';
 import {  onBrowserLangChange, uiLang,  PluginRegistry, ColorSchemeWatcher, forceColorScheme, themeMode, COMPACT_NARROW_WIDTH, normalizeLinkAddress, parseLinkSchemes, type ColorScheme, type LinkAddressResult } from '@universal-office/ui';
 import type { FontVariant } from './write-types.js';
 

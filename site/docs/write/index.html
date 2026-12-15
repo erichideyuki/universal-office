@@ -97,7 +97,7 @@
       </p>
       <p>
         All the code ships in a single package, <code>@universal-office/write</code> (its only
-        dependency is <code>@universal-office/font-files</code>, the open fonts), which internally
+        dependency is <code>@universal-office/fonts</code>, the open fonts), which internally
         is organized into modules (the first three run inside the engine module,
         <code>chunks/uo-write-editor.wasm</code>):
       </p>
@@ -128,12 +128,12 @@
       <pre><code>npm install @universal-office/write</code></pre>
       <p>
         Serve the package's <code>chunks/</code> folder (parts loaded on demand) next to
-        <code>index.js</code>, and the folder of the <code>@universal-office/font-files</code> package
+        <code>index.js</code>, and the folder of the <code>@universal-office/fonts</code> package
         (open fonts, including the required Liberation Sans), installed with it.
         Then import the bundle so the custom element registers itself, and place the tag on the page:
       </p>
       <pre><code>import '@universal-office/write';</code></pre>
-      <pre><code>&lt;universal-write id="editor" fonts="/node_modules/@universal-office/font-files" src="/document.docx" topbar bottombar&gt;&lt;/universal-write&gt;</code></pre>
+      <pre><code>&lt;universal-write id="editor" fonts="/node_modules/@universal-office/fonts" src="/document.docx" topbar bottombar&gt;&lt;/universal-write&gt;</code></pre>
       <p>
         Spell checking is optional: the Hunspell engine and the dictionaries are separate packages
         (<code>@universal-office/spellcheck</code>, <code>@universal-office/dictionary-pt-br</code>,
@@ -150,7 +150,7 @@
         <thead><tr><th>Attribute</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>src</code></td><td>URL of a <code>.docx</code> to load automatically when connected to the DOM.</td></tr>
-          <tr><td><code>fonts</code></td><td>Folder with the font files — the <code>@universal-office/font-files</code> package. <strong>Liberation Sans</strong> (<code>liberationsans-regular.ttf</code>, <code>-bold</code>, <code>-italic</code>, <code>-bolditalic</code>) is required; the other open fonts are metric-compatible substitutes for Calibri, Cambria, Arial, Times New Roman and Courier New. Aptos and Calibri files are used if you add them.</td></tr>
+          <tr><td><code>fonts</code></td><td>Folder with the font files — the <code>@universal-office/fonts</code> package. <strong>Liberation Sans</strong> (<code>liberationsans-regular.ttf</code>, <code>-bold</code>, <code>-italic</code>, <code>-bolditalic</code>) is required; the other open fonts are metric-compatible substitutes for Calibri, Cambria, Arial, Times New Roman and Courier New. Aptos and Calibri files are used if you add them.</td></tr>
           <tr><td><code>topbar</code></td><td>Built-in top bar: the document title above the menus and one toolbar row (<code>toolbar="ribbon"</code> for Word-style tabs).</td></tr>
           <tr><td><code>bottombar</code></td><td>Built-in status bar: page and word count, view buttons, zoom.</td></tr>
           <tr><td><code>spellcheck-url</code></td><td>Folder with the spell checking packages, one subfolder each: <code>spellcheck/index.js</code> and <code>dictionary-&lt;language&gt;/index.js</code>. <code>spellcheck-languages</code> lists the dictionaries present (default: all published &mdash; <code>pt-BR</code>, <code>en-US</code>, <code>es</code>).</td></tr>

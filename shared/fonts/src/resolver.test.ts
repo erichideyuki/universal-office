@@ -276,22 +276,22 @@ describe('FontResolver — CJK slices and script substitutes (record uo-fonts.md
     expect(Object.keys(r.getWithFile('Noto Sans JP#12')!.faces).sort()).toEqual(['bold', 'regular']);
   });
 
-  it('the npm layout: the slices and the table from the font-files-cjk package next to font-files', async () => {
-    const { env } = fakeEnv({ files: ['/npm/@universal-office/font-files-cjk/notoserifkr-400-x0.ttf', '/npm/@universal-office/font-files-cjk/cjk-slices.bin'] });
+  it('the npm layout: the slices and the table from the fonts-cjk package next to fonts', async () => {
+    const { env } = fakeEnv({ files: ['/npm/@universal-office/fonts-cjk/notoserifkr-400-x0.ttf', '/npm/@universal-office/fonts-cjk/cjk-slices.bin'] });
     const fetched: string[] = [];
     const fetch0 = env.fetchBytes;
     env.fetchBytes = async (u) => { fetched.push(u); return fetch0(u); };
     const r = new FontResolver(env);
-    r.configure({ baseUrl: '/npm/@universal-office/font-files' });
+    r.configure({ baseUrl: '/npm/@universal-office/fonts' });
     expect(await r.cjkSliceTable()).toBeInstanceOf(Uint8Array);
     expect(await r.cjkSliceTable()).toBeInstanceOf(Uint8Array); // once
     const [s] = await r.resolveWithFile(['Noto Serif KR#x0']);
     expect(s!.source).toBe('bundled');
     expect(fetched).toEqual([
-      '/npm/@universal-office/font-files/cjk/cjk-slices.bin',
-      '/npm/@universal-office/font-files-cjk/cjk-slices.bin',
+      '/npm/@universal-office/fonts/cjk/cjk-slices.bin',
+      '/npm/@universal-office/fonts-cjk/cjk-slices.bin',
       // the folder that served the table is tried first
-      '/npm/@universal-office/font-files-cjk/notoserifkr-400-x0.ttf',
+      '/npm/@universal-office/fonts-cjk/notoserifkr-400-x0.ttf',
     ]);
   });
 
@@ -308,7 +308,7 @@ describe('FontResolver — CJK slices and script substitutes (record uo-fonts.md
     expect(s!.source).toBe('default');
     expect(x!.family).toBe('Carlito#1');
     // both places of the slices are tried, nothing else
-    expect(fetched.filter((u) => u.includes('cjk'))).toEqual(['/f/cjk/notosansjp-400-999.ttf', '/font-files-cjk/notosansjp-400-999.ttf']);
+    expect(fetched.filter((u) => u.includes('cjk'))).toEqual(['/f/cjk/notosansjp-400-999.ttf', '/fonts-cjk/notosansjp-400-999.ttf']);
     expect(await r.cjkSliceTable()).toBeUndefined();
   });
 

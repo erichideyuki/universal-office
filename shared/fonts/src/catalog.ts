@@ -25,8 +25,8 @@ export const BUNDLED: Readonly<Record<string, { family: string; file: string }>>
   countersign: { family: 'Countersign', file: 'countersign' },
   // --- the open substitutes of Office's script fallback fonts outside CJK (SCRIPT_SUBSTITUTES below; plan A3): static
   // TrueType faces of google/fonts, `-regular.ttf` and `-bold.ttf` (regular only for Noto Sans NKo, Tifinagh, Mongolian,
-  // Yi and Math), made by `npm run fonts:scripts` (tools/fonts/scripts) and shipped in font-files. The CJK
-  // families are sliced and served from `<base>/cjk/` instead (tools/fonts/cjk, @universal-office/font-files-cjk).
+  // Yi and Math), made by `npm run fonts:scripts` (tools/fonts/scripts) and shipped in fonts. The CJK
+  // families are sliced and served from `<base>/cjk/` instead (tools/fonts/cjk, @universal-office/fonts-cjk).
   'noto sans arabic': { family: 'Noto Sans Arabic', file: 'notosansarabic' },
   'noto naskh arabic': { family: 'Noto Naskh Arabic', file: 'notonaskharabic' },
   'noto sans hebrew': { family: 'Noto Sans Hebrew', file: 'notosanshebrew' },
@@ -257,7 +257,7 @@ export function scriptSubstitute(family: string, script: string): string | undef
 }
 
 /**
- * The CJK open substitutes delivered in SLICES like Google Fonts (tools/fonts/cjk, `@universal-office/font-files-cjk`,
+ * The CJK open substitutes delivered in SLICES like Google Fonts (tools/fonts/cjk, `@universal-office/fonts-cjk`,
  * served as `<base>/cjk/`): family (lower case) → its file stem. A slice is `<file>-<weight>-<id>.ttf`, weight 400 or
  * 700; the engine asks for the synthetic family `"<Family>#<id>"` of each slice the text needs (`parseSliceFamily`)
  * once it has the slice table `cjk-slices.bin` (record core/docs/modules/uo-fonts.md, "CJK slices in the browser").

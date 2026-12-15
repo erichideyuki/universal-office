@@ -6,20 +6,29 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## 0.11.0 — 2026-12-14
 
-All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/font-files` 0.11.0 and name
-`@universal-office/font-files-cjk` 0.11.0 as an optional peer; the NuGet packages `UniversalOffice.Docx`, `.Xlsx`, `.Pptx` and `.Converter`
-on `UniversalOffice.Native` and on each other at exactly [0.11.0]). New packages: `@universal-office/font-files-cjk`
+All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/fonts` 0.11.0 and name
+`@universal-office/fonts-cjk` 0.11.0 as an optional peer; the NuGet packages `UniversalOffice.Docx`, `.Xlsx`, `.Pptx` and `.Converter`
+on `UniversalOffice.Native` and on each other at exactly [0.11.0]). New packages: `@universal-office/fonts-cjk`
 (npm) and the optional `UniversalOffice.Fonts` (NuGet).
 
 0.11 brings every script to the three editors and the .NET packages: right-to-left paragraphs and complex-script shaping
 laid out as Word, PowerPoint and Excel do, Office's fallback font per script, and open fonts for every script and for the
 symbol fonts where Office's are not installed — measured in Office throughout.
 
+### Packages: the font packages are `@universal-office/fonts` and `@universal-office/fonts-cjk`
+
+- The open fonts ship as `@universal-office/fonts` (was `@universal-office/font-files`, which stays at 0.10.0 and is
+  deprecated) and the CJK slices as `@universal-office/fonts-cjk` (new). Hosts that point the `fonts` attribute or
+  `FontResolver.configure({ baseUrl })` at `node_modules/@universal-office/font-files` point it at
+  `node_modules/@universal-office/fonts`; the CJK slices are looked for in `<fonts>/cjk/` or the sibling `../fonts-cjk/`.
+- The internal font resolver package (never published, bundled into the products) is `@universal-office/font-resolver`
+  (was `@universal-office/fonts`).
+
 ### Slides and Sheet: bullets and text in Wingdings, Symbol and Webdings drawn as PowerPoint
 
 - PowerPoint draws a symbol font's own glyph. The Slides layout (shapes, tables, the Sheet drawings) now keeps the codes in
   that font wherever the host draws them — the font installed, or its open stand-in with the same codes and advances
-  (Shearwater 1-3, Skein, Countersign: compiled into the native library, shipped in `@universal-office/font-files`) — and
+  (Shearwater 1-3, Skein, Countersign: compiled into the native library, shipped in `@universal-office/fonts`) — and
   shows their Unicode equivalents only where it has neither. Before, they always became Unicode in Segoe UI Symbol, so on a
   server without that font (the clickCompliance Linux image, any `UniversalOffice.Pptx` PDF on Linux) the Wingdings,
   Wingdings 2/3 and Webdings bullets and most text typed in those fonts were missing from the PDF. On Windows the screen now
@@ -43,7 +52,7 @@ symbol fonts where Office's are not installed — measured in Office throughout.
 - Where Segoe UI Symbol is missing (a Linux server, a browser outside Windows), the symbols Word draws with it (☐ ☒ ⮚ ➢ ✓
   ★…) are drawn with Casement Signs (open-metric-fonts, SIL OFL 1.1), which has Segoe UI Symbol's code points, advances
   and line height, instead of Noto Sans Symbols 2 (other widths, which could move a line break; no longer bundled). It ships in
-  `@universal-office/font-files` (4.6 MB, fetched only when a document needs it) and in the optional
+  `@universal-office/fonts` (4.6 MB, fetched only when a document needs it) and in the optional
   `UniversalOffice.Fonts` NuGet package; `npm run fonts:scripts` generates it.
 
 ### Write layout: nine rules found on the real-document corpus against Word
@@ -138,16 +147,16 @@ document (record `uo-docx-layout.md` "Corpus against Word"):
   MingLiU_HKSCS-ExtB → Noto Serif TC.
 - PDF: text copied from Symbol and Wingdings codes drawn with their open stand-ins (Countersign, Shearwater) is Word's
   (− for Symbol `-`, ⚫ for Wingdings `l`), as with the Microsoft fonts.
-- In the browser the CJK families come from `@universal-office/font-files-cjk` in slices: only when a document has CJK
+- In the browser the CJK families come from `@universal-office/fonts-cjk` in slices: only when a document has CJK
   text the fonts lack does the component fetch the slice table (`<fonts>/cjk/cjk-slices.bin`, 137 KB, generated with the
   slices) and then exactly the slices the text uses (`<fonts>/cjk/<file>-400-<id>.ttf`, the 700 file for bold), from
-  `<fonts>/cjk/` or, in the npm layout, `<fonts>/../font-files-cjk/`. The table is not compiled into the engine module.
+  `<fonts>/cjk/` or, in the npm layout, `<fonts>/../fonts-cjk/`. The table is not compiled into the engine module.
   Write engine binding: `WriteEnv.setCjkSlices(bytes)`; the PDF worker receives it with the other fonts.
-- `@universal-office/font-files-cjk`: the slices now keep the whole font's OS/2 code page ranges, so every slice gives
+- `@universal-office/fonts-cjk`: the slices now keep the whole font's OS/2 code page ranges, so every slice gives
   CJK text the same line height as the whole font (they were pruned: most slices measured shorter lines). Every slice
   file changed (the manifest's sha256 column); the slice ids and ranges did not.
 - The font pickers no longer list the open script substitutes (the 34 Noto script families and the CJK ones): they draw
-  a script where Office's font is absent, they are not fonts to pick. `@universal-office/fonts` exports
+  a script where Office's font is absent, they are not fonts to pick. `@universal-office/font-resolver` exports
   `scriptSubstitute`, `SCRIPT_SUBSTITUTES`, `CJK_SLICED`, `parseSliceFamily`, `sliceFileName` and
   `isScriptSubstituteFamily`; `FontResolver` resolves the slice families `"<Family>#<id>"` and gains `cjkSliceTable()`.
 
@@ -162,7 +171,7 @@ document (record `uo-docx-layout.md` "Corpus against Word"):
   screen needs them; a CJK family first registers a placeholder, and only when the browser needs it for CJK text is the
   slice table (`<fonts>/cjk/cjk-slices.bin`) fetched and one `FontFace` per slice and weight declared with the slice's
   own ranges — the browser then downloads just the slices of the text it draws. Faces that load make the components
-  measure again. One place: `@universal-office/fonts` (`FontResolver.scriptFallbacks`, `officeStack`,
+  measure again. One place: `@universal-office/font-resolver` (`FontResolver.scriptFallbacks`, `officeStack`,
   `scriptGeneration`; `ScriptFaces`, `scriptFallbackFamilies`, `withFallbacks`, `decodeCjkSliceTable`; the tables
   `OFFICE_FALLBACKS`, `SCRIPT_FACE_RANGES`, `CJK_RANGES` are generated from `uo_fonts::catalog` and checked by its tests).
 - The Slides PDF: a character PowerPoint draws with a fallback font the fonts given lack is drawn with that font's open
@@ -178,9 +187,9 @@ document (record `uo-docx-layout.md` "Corpus against Word"):
   `cjk-slices.bin` (`tools/lib/generated-fonts.mjs` lists them; the build fails without them). The Release workflow's npm
   job hands them to the site and desktop builds (artifact `generated-fonts`); a hand-run Site workflow generates them.
 
-### Fonts: the open fonts of every other script in `@universal-office/font-files`
+### Fonts: the open fonts of every other script in `@universal-office/fonts`
 
-- `@universal-office/font-files` now also carries the 34 open Noto families the catalog names outside CJK: Noto Sans
+- `@universal-office/fonts` now also carries the 34 open Noto families the catalog names outside CJK: Noto Sans
   Arabic, Noto Naskh Arabic, Noto Sans/Serif Hebrew, Syriac, Thaana, the ten Indic families (Devanagari to Sinhala), Noto
   Sans/Serif Thai, Lao, Khmer, Myanmar, Noto Serif Tibetan, Georgian, Armenian, Ethiopic, NKo, Tifinagh, Cherokee,
   Canadian Aboriginal, Mongolian, Yi, Noto Sans Math, Noto Sans Symbols 2 and Noto Emoji (monochrome) — 62 static
@@ -191,18 +200,18 @@ document (record `uo-docx-layout.md` "Corpus against Word"):
 - They are generated, not versioned: `npm run fonts:scripts` (`tools/fonts/scripts`) downloads the google/fonts files at
   the commit of the CJK slices, checks their sha256, instances the variable ones at weight 400 and 700 with fontTools and
   writes them to `tools/fonts/scripts/out/`, deterministically (the committed `script-fonts.json` holds each file's
-  sha256). `build-pkg` refuses to build `font-files` without them, and `npm run fonts:sync` copies them to the demos and
+  sha256). `build-pkg` refuses to build `fonts` without them, and `npm run fonts:sync` copies them to the demos and
   the site.
 
-### Fonts: `@universal-office/font-files-cjk`, the CJK slices as a package
+### Fonts: `@universal-office/fonts-cjk`, the CJK slices as a package
 
-- New data package `@universal-office/font-files-cjk` (SIL OFL 1.1): the 2,324 TrueType slices of Noto Sans and Noto
+- New data package `@universal-office/fonts-cjk` (SIL OFL 1.1): the 2,324 TrueType slices of Noto Sans and Noto
   Serif JP, SC, TC and KR (`npm run fonts:cjk`), their licences and `cjk-slices.json` — 158 MB, a 93 MB tarball. The host
   serves it as the `cjk/` subfolder of the fonts folder (`<fonts>/cjk/<file>-<weight>-<slice>.ttf`); `npm run fonts:sync`
   puts the slices there for the demos and the site.
 - OPTIONAL: `write`, `document-viewer`, `sheet`, `slides-viewer`, `slides` and `converter` name it as an optional peer
   dependency at the exact version, so npm does not install it — a host with Chinese, Japanese or Korean documents runs
-  `npm install @universal-office/font-files-cjk@<version>`. Without it, CJK text uses the machine's fonts on the Slides and
+  `npm install @universal-office/fonts-cjk@<version>`. Without it, CJK text uses the machine's fonts on the Slides and
   Sheet screens and shows the missing glyph in Write and in the PDF exports. No other suite forces a CJK download
   (LibreOffice, ONLYOFFICE and the .NET libraries all rely on the fonts of the machine); the desktop app and the site ship
   the slices themselves. It is published before the products. The Release workflow generates the script fonts and the CJK
@@ -211,7 +220,7 @@ document (record `uo-docx-layout.md` "Corpus against Word"):
 ### NuGet: `UniversalOffice.Fonts` (optional)
 
 - New package `UniversalOffice.Fonts` (SIL OFL 1.1, no code, no dependency, a 90 MB package): the 34 Noto script families of
-  `font-files` and the WHOLE Noto Sans/Serif JP, SC, TC and KR (static 400 and 700, not sliced), 78 files, 159 MB on
+  `fonts` and the WHOLE Noto Sans/Serif JP, SC, TC and KR (static 400 and 700, not sliced), 78 files, 159 MB on
   disk. Its `buildTransitive` targets copy them into the `universal-office-fonts` folder of the app's output and publish
   folders (`UniversalOfficeFontsCopy=false` turns it off), and `DocxPdfConverter` and `SlidesPdfConverter` (so `DocxPdf`,
   `PptxPdf` and `UniversalOffice.Converter`) index that folder when it is there, after the machine's fonts and
@@ -219,7 +228,7 @@ document (record `uo-docx-layout.md` "Corpus against Word"):
 
 ### Fonts: open stand-ins for Wingdings, Wingdings 2, Wingdings 3, Webdings and Symbol (no extra package)
 
-- `@universal-office/font-files` now carries five open symbol fonts from
+- `@universal-office/fonts` now carries five open symbol fonts from
   [open-metric-fonts](https://github.com/open-metric-fonts/open-metric-fonts) (SIL OFL 1.1, regular only, 476 KB in all):
   **Shearwater** (for Wingdings), **Shearwater 2**, **Shearwater 3**, **Skein** (Webdings) and **Countersign** (Symbol).
   Measured against the Microsoft files: every code 0x20–0xFF of the original in the symbol `cmap`, every advance equal,

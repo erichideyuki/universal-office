@@ -109,7 +109,7 @@ jobs:
           bad=0
           for f in write/packages/editor write/packages/viewer write/packages/compare \
                    sheet/packages/sheet slides/packages/viewer slides/packages/slides \
-                   shared/fonts/packages/font-files shared/fonts/packages/font-files-cjk shared/spell/packages/spellcheck \
+                   shared/fonts/packages/fonts shared/fonts/packages/fonts-cjk shared/spell/packages/spellcheck \
                    shared/spell/packages/dictionary-pt-br shared/spell/packages/dictionary-en-us \
                    shared/spell/packages/dictionary-es converter/packages/converter desktop; do
             v=$(node -p "require('./$f/package.json').version")
@@ -231,7 +231,7 @@ jobs:
         run: node tools/fonts/check-fonts.mjs
 
       # the generated fonts (not versioned, docs/publishing.md step 1): the Noto faces of the scripts outside CJK
-      # (npm run fonts:scripts → font-files) and the CJK slices (npm run fonts:cjk → font-files-cjk). The downloads
+      # (npm run fonts:scripts → fonts) and the CJK slices (npm run fonts:cjk → fonts-cjk). The downloads
       # (pinned google/fonts commit, sha256-checked) and the CJK instances are cached by the pins; the output is
       # deterministic, so it must reproduce the committed manifests (and the engine's slice table) byte for byte.
       - uses: actions/setup-python@v5
@@ -275,7 +275,7 @@ jobs:
           UO_REQUIRE_ENGINE_WASM: '1'
         run: node tools/build-pkg.mjs
 
-      # order: font-files → font-files-cjk → spell checking → document-viewer and
+      # order: fonts → fonts-cjk → spell checking → document-viewer and
       # write → the other products → converter (docs/publishing.md). `npm pack --json` is an
       # array up to npm 11 and an object keyed by package name from npm 12.
       # order.txt (tarballs) and packages.txt (name@version) go with the tarballs.
@@ -284,7 +284,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out/npm
-          for d in shared/fonts/packages/font-files shared/fonts/packages/font-files-cjk shared/spell/packages/spellcheck \
+          for d in shared/fonts/packages/fonts shared/fonts/packages/fonts-cjk shared/spell/packages/spellcheck \
                    shared/spell/packages/dictionary-pt-br shared/spell/packages/dictionary-en-us \
                    shared/spell/packages/dictionary-es write/packages/viewer write/packages/editor \
                    write/packages/compare slides/packages/viewer slides/packages/slides \

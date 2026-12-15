@@ -4,7 +4,7 @@
 // pelo Playwright — a MESMA configuração do shell Electron (system-fonts.cjs).
 import '../../packages/editor/src/universal-write.js';
 import type { UniversalWriteElement } from '../../packages/editor/src/universal-write.js';
-import { FontResolver, type HostFontFace } from '@universal-office/fonts';
+import { FontResolver, type HostFontFace } from '@universal-office/font-resolver';
 
 interface HostFaceRef extends Omit<HostFontFace, 'bytes'> { url: string }
 interface LabWindow {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The open stand-ins of the Office symbol fonts (record core/docs/modules/uo-fonts.md, "Symbol font substitutes"):
 // downloads them from open-metric-fonts at a pinned commit, checks each file against its sha256 and writes it into
-// shared/fonts/files (the base package @universal-office/font-files, and the native library through the `symbol-fonts`
+// shared/fonts/files (the base package @universal-office/fonts, and the native library through the `symbol-fonts`
 // feature of uo-fonts) with its licence: the project's OFL.txt (copyright lines + SIL OFL 1.1) followed by its FONTLOG.
 //
 //   node tools/fonts/symbols/fetch.mjs            write the files (fails on a hash that differs)

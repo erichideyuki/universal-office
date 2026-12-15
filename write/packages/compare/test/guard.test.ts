@@ -52,7 +52,7 @@ describe.skipIf(!HAS_ESBUILD || !HAS_WASM)('guard: no TS engine module', () => {
       writeFileSync(f, shim(name));
       shims[name] = f;
     }
-    const alias = { ...shims, '@universal-office/ui': join(REPO, 'shared/ui/src/index.ts'), '@universal-office/fonts': join(REPO, 'shared/fonts/src/index.ts') };
+    const alias = { ...shims, '@universal-office/ui': join(REPO, 'shared/ui/src/index.ts'), '@universal-office/font-resolver': join(REPO, 'shared/fonts/src/index.ts') };
     const built = await esbuild.build({
       entryPoints: { index: join(REPO, 'write/packages/compare/src/index.ts') },
       outdir: join(dir, 'pkg'), bundle: true, format: 'esm', platform: 'neutral', splitting: true, metafile: true,

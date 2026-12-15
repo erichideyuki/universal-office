@@ -104,11 +104,11 @@ import '@universal-office/write'; // registers <universal-write>
 ```
 
 ```html
-<universal-write id="editor" src="/document.docx" fonts="/node_modules/@universal-office/font-files"
+<universal-write id="editor" src="/document.docx" fonts="/node_modules/@universal-office/fonts"
   topbar bottombar style="display:block; height:100vh"></universal-write>
 ```
 
-`fonts` points at the folder of `@universal-office/font-files`, installed with
+`fonts` points at the folder of `@universal-office/fonts`, installed with
 the editor (the open, metric-compatible fonts). `topbar` and `bottombar` add the
 built-in bars. To get the file back:
 
@@ -188,7 +188,7 @@ a strict Content Security Policy must allow compiling WebAssembly:
 | [`@universal-office/sheet`](https://www.npmjs.com/package/@universal-office/sheet) | [![npm](https://img.shields.io/npm/v/@universal-office/sheet?label=)](https://www.npmjs.com/package/@universal-office/sheet) | `<universal-sheet>`, the .xlsx editor |
 | [`@universal-office/slides`](https://www.npmjs.com/package/@universal-office/slides) | [![npm](https://img.shields.io/npm/v/@universal-office/slides?label=)](https://www.npmjs.com/package/@universal-office/slides) | `<universal-slides>`, the .pptx editor |
 | [`@universal-office/slides-viewer`](https://www.npmjs.com/package/@universal-office/slides-viewer) | [![npm](https://img.shields.io/npm/v/@universal-office/slides-viewer?label=)](https://www.npmjs.com/package/@universal-office/slides-viewer) | `<universal-slides-viewer>`, player for .pptx and .ppt |
-| [`@universal-office/font-files`](https://www.npmjs.com/package/@universal-office/font-files) | [![npm](https://img.shields.io/npm/v/@universal-office/font-files?label=)](https://www.npmjs.com/package/@universal-office/font-files) | Open metric-compatible fonts (Liberation, Carlito, Caladea) used by all components |
+| [`@universal-office/fonts`](https://www.npmjs.com/package/@universal-office/fonts) | [![npm](https://img.shields.io/npm/v/@universal-office/fonts?label=)](https://www.npmjs.com/package/@universal-office/fonts) | Open metric-compatible fonts (Liberation, Carlito, Caladea) used by all components |
 | [`@universal-office/spellcheck`](https://www.npmjs.com/package/@universal-office/spellcheck) | [![npm](https://img.shields.io/npm/v/@universal-office/spellcheck?label=)](https://www.npmjs.com/package/@universal-office/spellcheck) | Optional spell checking engine: Hunspell in WebAssembly |
 | [`@universal-office/dictionary-pt-br`](https://www.npmjs.com/package/@universal-office/dictionary-pt-br) | [![npm](https://img.shields.io/npm/v/@universal-office/dictionary-pt-br?label=)](https://www.npmjs.com/package/@universal-office/dictionary-pt-br) | Brazilian Portuguese dictionary (VERO) |
 | [`@universal-office/dictionary-en-us`](https://www.npmjs.com/package/@universal-office/dictionary-en-us) | [![npm](https://img.shields.io/npm/v/@universal-office/dictionary-en-us?label=)](https://www.npmjs.com/package/@universal-office/dictionary-en-us) | American English dictionary (SCOWL) |

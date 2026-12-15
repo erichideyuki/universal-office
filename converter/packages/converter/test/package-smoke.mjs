@@ -2,11 +2,11 @@
 // an installed package, with no configuration in Node.js and with the font folder configured in a browser:
 //
 //   1. a scratch project (core/target/tmp/converter-pkg) with plain copies of the published converter and
-//      @universal-office/font-files in its node_modules (no links);
+//      @universal-office/fonts in its node_modules (no links);
 //   2. Node.js: `import { convert } from '@universal-office/converter'`, the three fixtures to HTML, Markdown and PDF (the modules
-//      found next to index.js, the fonts in the installed font-files);
+//      found next to index.js, the fonts in the installed fonts);
 //   3. Chromium headless (Playwright from UO_PLAYWRIGHT, default the main checkout's slides/node_modules): the same through an HTTP
-//      server (`application/wasm`), `configureConverter({ fonts: '/node_modules/@universal-office/font-files/' })`; each module
+//      server (`application/wasm`), `configureConverter({ fonts: '/node_modules/@universal-office/fonts/' })`; each module
 //      fetched once, a PDF's fonts fetched per family.
 //
 //   node converter/packages/converter/test/package-smoke.mjs
@@ -20,16 +20,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '../../../..');
 const publish = join(here, '../publish');
-const fontFiles = join(repo, 'shared/fonts/packages/font-files/publish');
+const fontFiles = join(repo, 'shared/fonts/packages/fonts/publish');
 if (!existsSync(join(publish, 'index.js'))) throw new Error('no publish/ folder: node tools/build-pkg.mjs converter');
-if (!existsSync(fontFiles)) throw new Error('no font-files publish/ folder: node tools/build-pkg.mjs font-files');
+if (!existsSync(fontFiles)) throw new Error('no fonts publish/ folder: node tools/build-pkg.mjs fonts');
 
 const root = join(repo, 'core/target/tmp/converter-pkg');
 const scope = join(root, 'node_modules/@universal-office');
 rmSync(root, { recursive: true, force: true }); // plain copies only (no junctions in this scratch folder)
 mkdirSync(scope, { recursive: true });
 cpSync(publish, join(scope, 'converter'), { recursive: true });
-cpSync(fontFiles, join(scope, 'font-files'), { recursive: true });
+cpSync(fontFiles, join(scope, 'fonts'), { recursive: true });
 mkdirSync(join(root, 'fixtures'), { recursive: true });
 for (const f of readdirSync(join(here, 'fixtures'))) cpSync(join(here, 'fixtures', f), join(root, 'fixtures', f));
 
@@ -79,7 +79,7 @@ try {
   await page.goto(`${base}/entry.mjs`);
   const result = await page.evaluate(async ({ base, fixtures }) => {
     const c = await import(`${base}/node_modules/@universal-office/converter/index.js`);
-    c.configureConverter({ fonts: `${base}/node_modules/@universal-office/font-files/` });
+    c.configureConverter({ fonts: `${base}/node_modules/@universal-office/fonts/` });
     const out = {};
     for (const name of fixtures) {
       const bytes = new Uint8Array(await (await fetch(`${base}/fixtures/${name}`)).arrayBuffer());

@@ -27,7 +27,7 @@ const decks = rows.filter(([id]) => !only || only.has(id)).map(([id, path]) => (
 const R = (p) => fwd(join(root, p));
 writeFileSync(join(build, 'entry.mjs'), `export { UniversalSlidesViewerElement } from '${R('slides/packages/viewer/src/index.ts')}';\n`);
 const INTERNAL = {
-  '@universal-office/fonts': 'shared/fonts/src/index.ts',
+  '@universal-office/font-resolver': 'shared/fonts/src/index.ts',
   '@universal-office/charts': 'shared/charts/src/index.ts',
   '@universal-office/drawingml': 'shared/drawingml/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',

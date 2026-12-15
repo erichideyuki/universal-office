@@ -1,5 +1,5 @@
 import type { CustomInline, DocumentLink, InlineRenderer } from '../../editor/src/write-types.js';
-import { CJK_SLICED, isFontFile, type FontResolver, type FontVariant } from '@universal-office/fonts';
+import { CJK_SLICED, isFontFile, type FontResolver, type FontVariant } from '@universal-office/font-resolver';
 import {
   WriteError, convertDoc, isCompoundFile, loadViewerModule,
   type DecodedLayout, type DocSource, type Face, type FontSource, type InlineBox, type LayoutOptions, type LoadWriteOptions, type PaintEnv,

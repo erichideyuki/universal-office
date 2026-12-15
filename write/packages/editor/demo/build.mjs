@@ -30,7 +30,7 @@ const R = (p) => join(ROOT, p);
 const mode = process.argv.includes('--site') ? 'site' : process.argv.includes('--offline') ? 'offline' : 'demo';
 
 const alias = {
-  '@universal-office/fonts': R('shared/fonts/src/index.ts'),
+  '@universal-office/font-resolver': R('shared/fonts/src/index.ts'),
   '@universal-office/ui': R('shared/ui/src/index.ts'),
   '@universal-office/spell': R('shared/spell/src/index.ts'),
   '@universal-office/spell-sources': R('shared/spell/src/sources.ts'),

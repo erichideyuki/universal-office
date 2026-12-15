@@ -182,7 +182,7 @@ console.log(scripts < 0
   : `fonts:sync — script fonts: ${scripts} copied to ${OPEN_DESTS.length} base(s)`);
 
 // The CJK slices (`npm run fonts:cjk`, tools/fonts/cjk/out, git-ignored): in the `cjk/` subfolder of each base — the
-// URL contract of @universal-office/font-files-cjk (`<fonts>/cjk/<file>-<weight>-<slice>.ttf`).
+// URL contract of @universal-office/fonts-cjk (`<fonts>/cjk/<file>-<weight>-<slice>.ttf`).
 const cjk = mirror(join(root, CJK_OUT), (f) => CJK_FILE.test(f), 'cjk');
 console.log(cjk < 0
   ? 'fonts:sync — CJK slices: tools/fonts/cjk/out is missing (npm run fonts:cjk); without them CJK text falls back to the machine\'s fonts'

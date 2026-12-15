@@ -27,7 +27,7 @@ const R = (p) => join(ROOT, p);
 const common = {
   bundle: true, format: 'esm', platform: 'browser', target: 'es2022', metafile: true, logLevel: 'warning', absWorkingDir: pkg,
   alias: {
-    '@universal-office/fonts': R('shared/fonts/src/index.ts'),
+    '@universal-office/font-resolver': R('shared/fonts/src/index.ts'),
     '@universal-office/ui': R('shared/ui/src/index.ts'),
     '@universal-office/sheet-engine': R('core/crates/uo-wasm/js/sheet-engine.ts'),
     '@universal-office/sheet-editor-engine': R('core/crates/uo-wasm/js/sheet-editor-engine.ts'),

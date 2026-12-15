@@ -6,7 +6,7 @@
 import '../src/universal-slides';
 import type { UniversalSlidesElement } from '../src/universal-slides';
 import type { UniversalSlidesHost } from '../src/plugins';
-import { FontResolver, type HostFontProvider } from '@universal-office/fonts';
+import { FontResolver, type HostFontProvider } from '@universal-office/font-resolver';
 
 type Bytes = ArrayBuffer | Uint8Array;
 interface OpenedDoc { name: string; path?: string; bytes: ArrayBuffer }

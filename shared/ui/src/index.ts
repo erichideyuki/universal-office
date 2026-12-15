@@ -6,7 +6,7 @@
 // plugins dos elementos (plugin-registry.ts), o claro/escuro pelo `color-scheme`
 // do contexto (color-scheme.ts) e a limpeza do endereço de hiperlink digitado ou
 // colado (link-address.ts). O que não é interface fica fora: a resolução de
-// fontes em @universal-office/fonts, os motores no núcleo Rust (core/).
+// fontes em @universal-office/font-resolver, os motores no núcleo Rust (core/).
 export * from './i18n.js';
 export * from './viewer-controls.js';
 export * from './font-embedding-dialog.js';

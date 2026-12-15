@@ -10,7 +10,7 @@ export type {
 // barras (topbar/bottombar/toolbar): integração opcional com o app hospedeiro
 export type { UniversalSheetHost, UniversalSheetHostFile, UniversalSheetHostSaved, UniversalSheetExportKind } from './chrome-host.js';
 // resolvedor de fontes único dos apps: o host configura base/fontes do SO nele
-export { FontResolver, type HostFontFace, type HostFontProvider } from '@universal-office/fonts';
+export { FontResolver, type HostFontFace, type HostFontProvider } from '@universal-office/font-resolver';
 import type { UiLang } from '@universal-office/ui';
 import type { UniversalSheetElement } from './universal-sheet.js';
 import type { UniversalSheetBarKit } from './plugins.js';

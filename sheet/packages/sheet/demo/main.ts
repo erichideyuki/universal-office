@@ -8,7 +8,7 @@
 import '../src/universal-sheet';
 import type { UniversalSheetElement } from '../src/universal-sheet';
 import { openWorkbook, type UniversalSheetHost } from '../src/index';
-import { FontResolver, type HostFontProvider } from '@universal-office/fonts';
+import { FontResolver, type HostFontProvider } from '@universal-office/font-resolver';
 
 type Bytes = ArrayBuffer | Uint8Array;
 interface OpenedFile { name: string; path?: string; bytes: ArrayBuffer }

@@ -36,7 +36,7 @@ export interface DocxPdfOptions extends DocxCommonOptions {
    * substitute, else Word's fallback chain). Optional when the open fonts are available (`configureConverter`).
    */
   fonts?: PdfFont[];
-  /** Also use the open fonts of `@universal-office/font-files` for the families `fonts` lacks (default true). */
+  /** Also use the open fonts of `@universal-office/fonts` for the families `fonts` lacks (default true). */
   openFonts?: boolean;
   /** Compress the content streams (default true). */
   compress?: boolean;

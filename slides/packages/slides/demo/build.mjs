@@ -31,7 +31,7 @@ const common = {
   nodePaths: ['slides', 'write', 'shared/ui', 'shared/fonts'].map((d) => join(tools, d, 'node_modules')).filter((d) => existsSync(d)),
   alias: {
     '@universal-office/slides-viewer': R('slides/packages/viewer/src/index.ts'),
-    '@universal-office/fonts': R('shared/fonts/src/index.ts'),
+    '@universal-office/font-resolver': R('shared/fonts/src/index.ts'),
     '@universal-office/ui': R('shared/ui/src/index.ts'),
     '@universal-office/slides-engine': R('core/crates/uo-wasm/js/slides-engine.ts'),
     '@universal-office/slides-editor-engine': R('core/crates/uo-wasm/js/slides-editor-engine.ts'),

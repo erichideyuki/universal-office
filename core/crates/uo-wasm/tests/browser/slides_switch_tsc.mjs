@@ -28,7 +28,7 @@ function config(pkg) {
       paths: {
         // no engine package (slides-core, charts, drawingml, the converter): since the Rust-only step an import of one fails tsc
         '@universal-office/slides-viewer': ['../viewer/src/index.ts'],
-        '@universal-office/fonts': ['../../../shared/fonts/src/index.ts'],
+        '@universal-office/font-resolver': ['../../../shared/fonts/src/index.ts'],
         '@universal-office/ui': ['../../../shared/ui/src/index.ts'],
         fflate: [`${NM}/fflate`],
         '@universal-material/web': [`${NM}/@universal-material/web`],

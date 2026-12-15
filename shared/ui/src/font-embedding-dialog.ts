@@ -2,7 +2,7 @@
 // o .xlsx não guarda fontes). DOM puro (<dialog>), herda a fonte e o
 // color-scheme da página. Idioma: `lang` (ou o elemento do app, que decide pelo
 // próprio atributo `lang`); sem ele, o do navegador — inglês por padrão.
-import { COMMON_FONTS, type EmbeddingApp, type EmbeddingSkipReason, type FontEmbeddingSettings } from '@universal-office/fonts';
+import { COMMON_FONTS, type EmbeddingApp, type EmbeddingSkipReason, type FontEmbeddingSettings } from '@universal-office/font-resolver';
 import { pickLabels, type UiLang } from './i18n.js';
 
 export interface FontEmbeddingDialogOptions {

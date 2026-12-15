@@ -87,21 +87,21 @@
 
 <pre><code>npm install @universal-office/slides-viewer</code></pre>
 
-<p>All the code is inside the package: one ES module plus a folder that must be served next to it. Its dependency is <code>@universal-office/font-files</code> (pinned to an exact version), the open fonts. The Chinese, Japanese and Korean substitutes, <code>@universal-office/font-files-cjk</code>, are optional: <code>npm install @universal-office/font-files-cjk</code> at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB); without them that text uses the fonts of the machine.</p>
+<p>All the code is inside the package: one ES module plus a folder that must be served next to it. Its dependency is <code>@universal-office/fonts</code> (pinned to an exact version), the open fonts. The Chinese, Japanese and Korean substitutes, <code>@universal-office/fonts-cjk</code>, are optional: <code>npm install @universal-office/fonts-cjk</code> at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB); without them that text uses the fonts of the machine.</p>
 
 <table>
 <thead><tr><th>Path</th><th>What it is</th></tr></thead>
 <tbody>
 <tr><td><code>index.js</code></td><td>The component (registers <code>&lt;universal-slides-viewer&gt;</code> on import)</td></tr>
 <tr><td><code>chunks/</code></td><td>Parts loaded on demand</td></tr>
-<tr><td><code>@universal-office/font-files</code></td><td>Open fonts used as metric-compatible substitutes — point <code>fonts</code> at this package's folder</td></tr>
-<tr><td><code>@universal-office/font-files-cjk</code></td><td>Optional: the Chinese, Japanese and Korean substitutes in slices, served as <code>&lt;fonts&gt;/cjk/</code> or as the sibling folder of <code>font-files</code></td></tr>
+<tr><td><code>@universal-office/fonts</code></td><td>Open fonts used as metric-compatible substitutes — point <code>fonts</code> at this package's folder</td></tr>
+<tr><td><code>@universal-office/fonts-cjk</code></td><td>Optional: the Chinese, Japanese and Korean substitutes in slices, served as <code>&lt;fonts&gt;/cjk/</code> or as the sibling folder of <code>fonts</code></td></tr>
 </tbody>
 </table>
 
 <pre><code>import '@universal-office/slides-viewer';</code></pre>
 
-<pre><code>&lt;universal-slides-viewer src="/pitch.pptx" fonts="/node_modules/@universal-office/font-files"
+<pre><code>&lt;universal-slides-viewer src="/pitch.pptx" fonts="/node_modules/@universal-office/fonts"
   style="display:block; aspect-ratio:16/9"&gt;&lt;/universal-slides-viewer&gt;</code></pre>
 
 <p>Give the element a size with CSS — the slide is fitted inside, and the rest is letterbox.</p>
@@ -112,7 +112,7 @@
 <thead><tr><th>Attribute</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>src</code></td><td>Presentation to fetch (same origin or CORS). The file name is used for the download and the accessible name.</td></tr>
-<tr><td><code>fonts</code></td><td>Folder with the open fonts (the <code>@universal-office/font-files</code> package). Read on the first load. Text in a script the deck's fonts lack falls back as in PowerPoint (MS Gothic, Arial for Arabic, Angsana New for Thai…) and, without those fonts, to their open substitutes from this folder (Noto Sans Arabic, Noto Serif Thai…; the CJK ones in slices from <code>&lt;fonts&gt;/cjk/</code> or <code>../font-files-cjk/</code>), each fetched only when text on screen needs it.</td></tr>
+<tr><td><code>fonts</code></td><td>Folder with the open fonts (the <code>@universal-office/fonts</code> package). Read on the first load. Text in a script the deck's fonts lack falls back as in PowerPoint (MS Gothic, Arial for Arabic, Angsana New for Thai…) and, without those fonts, to their open substitutes from this folder (Noto Sans Arabic, Noto Serif Thai…; the CJK ones in slices from <code>&lt;fonts&gt;/cjk/</code> or <code>../fonts-cjk/</code>), each fetched only when text on screen needs it.</td></tr>
 <tr><td><code>nocontrols</code></td><td>Removes the whole control bar.</td></tr>
 <tr><td><code>no&lt;item&gt;</code></td><td>Removes one control: <code>nonav</code>, <code>nocounter</code>, <code>noplay</code>, <code>nomute</code>, <code>nothumbnails</code>, <code>nonotes</code>, <code>nodownload</code>, <code>nopresent</code>, <code>nofullscreen</code>, <code>noprogress</code>. Items that do not apply hide themselves (mute without media, notes without notes).</td></tr>
 <tr><td><code>lang</code></td><td>UI language (<code>en</code> · <code>pt</code> · <code>es</code>; any region: <code>es-MX</code>, <code>es-419</code>… → Spanish). Without it: the first of Spanish/Portuguese/English the browser prefers (<code>es-*</code> → Spanish, <code>pt-*</code> → Portuguese), otherwise English.</td></tr>
@@ -212,7 +212,7 @@ universal-slides-viewer::part(button-present) { display: none; }</code></pre>
 
 <h2 id="license">License</h2>
 
-<p>MIT. The fonts (<code>@universal-office/font-files</code>) are under the SIL OFL 1.1 and the Apache License 2.0.</p>
+<p>MIT. The fonts (<code>@universal-office/fonts</code>) are under the SIL OFL 1.1 and the Apache License 2.0.</p>
     </main>
   </div>
 

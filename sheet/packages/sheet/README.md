@@ -45,21 +45,21 @@ pages and the same exports in each.
 npm install @universal-office/sheet
 ```
 
-All the code is inside the package; its dependency is `@universal-office/font-files` (pinned to an exact version), the
-open fonts; the CJK slices, `@universal-office/font-files-cjk`, are optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB). Serve
+All the code is inside the package; its dependency is `@universal-office/fonts` (pinned to an exact version), the
+open fonts; the CJK slices, `@universal-office/fonts-cjk`, are optional: `npm install @universal-office/fonts-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB). Serve
 these paths:
 
 | Path | What it is |
 |---|---|
 | `index.js` | The component (registers `<universal-sheet>` on import) |
 | `chunks/` | Parts loaded on demand: the built-in bars, the engine's JavaScript and its WebAssembly modules — `uo-sheet-editor.wasm` (the engine, fetched with the first workbook), `uo-xls.wasm` (only when a `.xls` is opened) and `uo-sheet-export.wasm` (on the first PDF/ODS/CSV… export) |
-| `@universal-office/font-files` | Open fonts used as metric-compatible substitutes (see [Fonts](#fonts)) |
-| `@universal-office/font-files-cjk` | Optional: the Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or next to `font-files` (see [Fonts](#fonts)) |
+| `@universal-office/fonts` | Open fonts used as metric-compatible substitutes (see [Fonts](#fonts)) |
+| `@universal-office/fonts-cjk` | Optional: the Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or next to `fonts` (see [Fonts](#fonts)) |
 
 ```js
 import { FontResolver } from '@universal-office/sheet';
 
-FontResolver.shared().configure({ baseUrl: '/node_modules/@universal-office/font-files' });
+FontResolver.shared().configure({ baseUrl: '/node_modules/@universal-office/fonts' });
 
 const sheet = document.querySelector('universal-sheet');
 await sheet.loadXlsx(new Uint8Array(await (await fetch('/budget.xlsx')).arrayBuffer()));
@@ -337,7 +337,7 @@ by name (installed or declared with `@font-face`) → **metric-compatible open
 substitutes** from the folder given to `FontResolver` (Calibri → Carlito,
 Cambria → Caladea, Arial → Liberation Sans, Times New Roman → Liberation
 Serif, Courier New → Liberation Mono) → Liberation Sans. Those fonts come in
-`@universal-office/font-files`, installed with this package: serve its folder
+`@universal-office/fonts`, installed with this package: serve its folder
 and point `FontResolver.shared().configure({ baseUrl })` at it. The PDF
 export uses the workbook's Normal font when its file is available, otherwise
 Liberation Sans.
@@ -348,9 +348,9 @@ Chinese, Malgun Gothic for Korean, Arial or Times New Roman for Arabic and
 Hebrew, Tahoma for Thai, Nirmala UI for the Indic scripts…) and, without that
 font, with its **open substitute** (Noto Sans JP, Noto Sans Arabic, Noto Sans
 Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK
-substitutes are in `@universal-office/font-files`; the CJK ones come in
-slices from `@universal-office/font-files-cjk` (optional, installed by the host), read from `<fonts>/cjk/` or,
-when it is not there, from the sibling `../font-files-cjk/` folder (the npm
+substitutes are in `@universal-office/fonts`; the CJK ones come in
+slices from `@universal-office/fonts-cjk` (optional, installed by the host), read from `<fonts>/cjk/` or,
+when it is not there, from the sibling `../fonts-cjk/` folder (the npm
 layout). Nothing is downloaded for them until text needs them: on screen the
 browser fetches only the faces and the slices of the text it draws (the slice
 table `cjk-slices.bin` first, once); the PDF export fetches the ones its text
@@ -396,5 +396,5 @@ page setup, paginated as Excel); right-to-left editing (right-to-left sheets are
 
 ## License
 
-MIT. The fonts (`@universal-office/font-files`) are under the SIL OFL 1.1
+MIT. The fonts (`@universal-office/fonts`) are under the SIL OFL 1.1
 and the Apache License 2.0.

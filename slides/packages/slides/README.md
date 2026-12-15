@@ -41,10 +41,10 @@ pages and the same exports in each.
 npm install @universal-office/slides
 ```
 
-All the code is inside the package; its dependency is `@universal-office/font-files` (pinned to an exact version), the
-open fonts; the CJK slices, `@universal-office/font-files-cjk`, are optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB). Serve
+All the code is inside the package; its dependency is `@universal-office/fonts` (pinned to an exact version), the
+open fonts; the CJK slices, `@universal-office/fonts-cjk`, are optional: `npm install @universal-office/fonts-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB). Serve
 `chunks/` next to `index.js` (the interface, the exporters and other rarely used parts load on demand from there) and the
-font-files package folder (with font-files-cjk, when installed, as its `cjk/` subfolder or its sibling folder), and point the `fonts`
+fonts package folder (with fonts-cjk, when installed, as its `cjk/` subfolder or its sibling folder), and point the `fonts`
 attribute at it, as for the viewer.
 
 Text in a script the run's fonts lack is drawn as PowerPoint draws it: the
@@ -53,8 +53,8 @@ that script (MS Gothic, Malgun Gothic, Arial for Arabic, Angsana New or
 Leelawadee UI for Thai, Nirmala UI…), each, when it is not available, through
 its **open substitute** (Noto Sans JP, Noto Sans KR, Noto Sans Arabic, Noto
 Serif Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK
-substitutes are in `font-files`; the CJK ones come in slices from
-`font-files-cjk` when it is installed (`<fonts>/cjk/`, else `../font-files-cjk/`; without it the screen uses the
+substitutes are in `fonts`; the CJK ones come in slices from
+`fonts-cjk` when it is installed (`<fonts>/cjk/`, else `../fonts-cjk/`; without it the screen uses the
 machine's CJK fonts). None is
 downloaded until text needs it: on screen the browser fetches only the faces
 and slices of the text it draws; the PDF export fetches the ones its text asks
@@ -68,7 +68,7 @@ A complete editor in one tag — bars, thumbnails, notes and status bar:
 
 ```html
 <universal-slides id="deck" topbar bottombar storage-key="my-app"
-  fonts="/node_modules/@universal-office/font-files" style="display:block; height:100vh"></universal-slides>
+  fonts="/node_modules/@universal-office/fonts" style="display:block; height:100vh"></universal-slides>
 ```
 
 ```js
@@ -318,5 +318,5 @@ The viewer's events (`us-loaded`, `us-engine-error`, `us-engine-recovered`, …)
 
 ## License
 
-MIT. The fonts (`@universal-office/font-files`) are under the SIL OFL 1.1
+MIT. The fonts (`@universal-office/fonts`) are under the SIL OFL 1.1
 and the Apache License 2.0.

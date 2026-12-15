@@ -37,7 +37,7 @@ export interface PptxPdfOptions extends PptxCommonOptions {
   monitor?: ((monitor: EventTarget) => void) | null;
   /** Faces to draw with, before the open fonts; the first family is the fallback of a family without a face or a substitute. */
   fonts?: PdfFont[];
-  /** Also give the open fonts of `@universal-office/font-files` (default true). */
+  /** Also give the open fonts of `@universal-office/fonts` (default true). */
   openFonts?: boolean;
   /** Compress the content streams (default true). */
   compress?: boolean;

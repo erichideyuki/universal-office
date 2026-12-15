@@ -4337,7 +4337,7 @@ New into the Office cloud-font cache (Word then split the run by script); now Wo
 - The copied text of the glyphs still missing (every one sharing glyph 0, ToUnicode keeping the first) was fixed in
   `uo-pdf` on 2026-12-11 (record `uo-pdf.md`, "Missing glyphs keep their text").
 - Plan A5 (2026-12-11): the catalog now has symbol-encoded substitutes (Wingdings → Shearwater, Wingdings 2/3 →
-  Shearwater 2/3, Webdings → Skein, Symbol → Countersign; OFL, in `@universal-office/font-files` and compiled into the
+  Shearwater 2/3, Webdings → Skein, Symbol → Countersign; OFL, in `@universal-office/fonts` and compiled into the
   native library — record `uo-fonts.md`, "Symbol font substitutes"). With one of them the face IS a symbol font, so the
   rule above does not apply: the codes are drawn through the substitute's symbol `cmap` with Word's advances and line
   height (measured equal for every code), the PDF text is what Word's PDF has for the installed font. The Unicode stand-in

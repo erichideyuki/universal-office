@@ -1,4 +1,4 @@
-import { FontResolver, PdfScriptFonts, variantOf } from '@universal-office/fonts';
+import { FontResolver, PdfScriptFonts, variantOf } from '@universal-office/font-resolver';
 import {
   ColorSchemeWatcher, PluginRegistry, forceColorScheme, onBrowserLangChange, pickLabels, reportRecovery, themeMode, uiLang,
   type BarContribution, type BarNoticeTone, type ColorScheme, type UiLang,

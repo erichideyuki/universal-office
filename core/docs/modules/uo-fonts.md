@@ -2191,7 +2191,7 @@ Fonts, so a page downloads only the slices a document uses. Not committed: the s
 - **Output**: `tools/fonts/cjk/out/` (git-ignored; `npm run fonts:cjk`, 3.5 min with 5 jobs once the sources are
   cached): 2,324 slices `<file>-<weight>-<id>.ttf` (164 MB), `LICENSE-<file>.txt`, and `cjk-slices.json`. Deterministic:
   a run with an empty cache (new download, new venv, new instances) gave byte-identical slices, manifest and table. The
-  packaging into `@universal-office/font-files-cjk` (`tools/build-pkg.mjs`) is a later step. `check-fonts.mjs` already
+  packaging into `@universal-office/fonts-cjk` (`tools/build-pkg.mjs`) is a later step. `check-fonts.mjs` already
   classifies all 2,324 slices as open (licence in name ID 13, fsType 0), so no `allowed-fonts.txt` entry is needed if
   they are ever copied into a demo folder.
 - **Manifest** `tools/fonts/cjk/cjk-slices.json` (981 KB, one slice per line): per family the region, licence, source
@@ -2333,7 +2333,7 @@ samples, the rows, the TS chain unchanged without the scripts.
 Delivery of the open substitutes of `SCRIPT_SUBSTITUTES` (the engine routes a missing Microsoft family to them since A4:
 "CJK slices in the browser (2026-12)" below and `uo-docx-layout.md` "Script substitutes (2026-12)").
 
-- **A3a — the script faces in `@universal-office/font-files`.** `tools/fonts/scripts/` (`npm run fonts:scripts`):
+- **A3a — the script faces in `@universal-office/fonts`.** `tools/fonts/scripts/` (`npm run fonts:scripts`):
   `families.mjs` pins the 34 non-CJK Noto families of `SCRIPT_SUBSTITUTES` to the google/fonts commit of the CJK slices
   (`97b86ff6`), each source TTF and its directory's `OFL.txt` by sha256; `instance.py` (fontTools 4.65.0, the CJK pin)
   instances a variable source at wght 400 and 700 with every other axis (`wdth`) at its default, sets
@@ -2346,12 +2346,12 @@ Delivery of the open substitutes of `SCRIPT_SUBSTITUTES` (the engine routes a mi
   are in `BUNDLED` (catalog.ts → `catalog_tables.rs`: 44 entries, the 0.9 prefix of 5 unchanged); the test
   `every_script_substitute_outside_cjk_is_bundled` holds that every non-CJK substitute is bundled under
   `<lower-case name without spaces>`. A family without italic answers 404 for `-italic`; the regular face stands in.
-- **A3b — `@universal-office/font-files-cjk`.** `shared/fonts/packages/font-files-cjk`: `build-pkg` (kind `fonts-cjk`)
+- **A3b — `@universal-office/fonts-cjk`.** `shared/fonts/packages/fonts-cjk`: `build-pkg` (kind `fonts-cjk`)
   copies every file of the committed `cjk-slices.json` from `tools/fonts/cjk/out/` (each checked by sha256; the copy of
   the manifest in `out/` must equal the committed one), the eight licences and any `cjk-slices.*` table, flat at the
   root: 2,335 files, 165.8 MB unpacked, a 93.0 MB tarball. URL contract: `<fonts base>/cjk/<file>-<weight>-<id>.ttf`
   (`fonts:sync` puts the slices in `cjk/` of each demo font folder and of `site/assets/fonts`, hard links when the volume
-  allows). The products with `font-files` name it as an OPTIONAL peer dependency at the exact version (2026-12-14:
+  allows). The products with `fonts` name it as an OPTIONAL peer dependency at the exact version (2026-12-14:
   npm does not install it; a host with CJK documents does — no other suite forces a CJK download).
 - **A3c — the NuGet `UniversalOffice.Fonts`.** No code: `fonts/` holds the 62 script faces and the whole CJK families
   (`gather-fonts.mjs`, `npm run fonts:nuget`: `instance.py` over the pinned CJK sources at 400 and 700 — byte-identical
@@ -2516,7 +2516,7 @@ host has it installed: `OPEN_SYMBOL_FALLBACKS`). Measured against Windows 11's `
 2,048: all exact), usWinAscent/Descent 2210/514, hhea 2210/−514/0, typo 1491/−431/269 equal; TrueType outlines, fsType 0,
 OFL 1.1 (its FONTLOG names the Noto, STIX Two Math — Reserved Font Name "TM Math", not used — and Noto Music sources).
 Delivered by `npm run fonts:scripts` (`tools/fonts/scripts/families.mjs` now takes open-metric-fonts sources: the TTF
-unchanged, the licence file = OFL.txt + FONTLOG.txt), so it ships in `@universal-office/font-files` and the optional NuGet
+unchanged, the licence file = OFL.txt + FONTLOG.txt), so it ships in `@universal-office/fonts` and the optional NuGet
 `UniversalOffice.Fonts`, never in git. Cost: 4,583,088 B (2.07 MB gzip) against Noto Sans Symbols 2's 1,233,128 B (the package grows by 3.35 MB); a
 browser fetches it only for text in its ranges (U+2300–23FF, U+2460–27BF, U+2B00–2BFF on the Slides/Sheet screens; the
 Write engine asks for it when a symbol falls back).

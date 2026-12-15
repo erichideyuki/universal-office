@@ -3,7 +3,7 @@
 // alterações não salvas, exportações (PDF, ODS, CSV, TSV, HTML, Markdown,
 // XML 2003) e imprimir. Um por elemento — sobrevive à troca de barra
 // (compacta ↔ ribbon) e à mudança de idioma.
-import { FontResolver, type FontVariant } from '@universal-office/fonts';
+import { FontResolver, type FontVariant } from '@universal-office/font-resolver';
 import { showToast } from '@universal-office/ui';
 import { isCompoundBytes } from './refs.js';
 import type { UniversalSheetElement } from './universal-sheet.js';

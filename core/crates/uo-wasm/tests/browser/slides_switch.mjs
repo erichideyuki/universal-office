@@ -112,7 +112,7 @@ const statsEntry = `export { loadSlidesModule, slidesModuleLoaded, slidesHandles
 writeFileSync(join(outDir, 'entry.mjs'), driver);
 writeFileSync(join(outDir, 'stats.mjs'), statsEntry);
 const INTERNAL = {
-  '@universal-office/fonts': 'shared/fonts/src/index.ts',
+  '@universal-office/font-resolver': 'shared/fonts/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
   '@universal-office/converter': 'converter/packages/converter/src/index.ts',
 };

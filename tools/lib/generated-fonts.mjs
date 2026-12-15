@@ -4,7 +4,7 @@
 // them where the shells are deployed with their fonts base: `npm run fonts:sync` (the demos and site/assets/fonts), the site
 // build (tools/site/build-dist.mjs) and the desktop app (desktop/package.json extraResources, desktop/build/gen-licenses.mjs).
 // The layout of a fonts base: `<base>/<file>-regular|bold.ttf` and `<base>/cjk/<file>-<weight>-<id>.ttf` + `cjk/cjk-slices.bin`
-// (`@universal-office/fonts` catalog: BUNDLED, CJK_SLICED, CJK_SLICE_TABLE).
+// (`@universal-office/font-resolver` catalog: BUNDLED, CJK_SLICED, CJK_SLICE_TABLE).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 

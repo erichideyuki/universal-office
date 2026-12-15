@@ -75,7 +75,7 @@ export const engineModule = () => import(statsUrl);
 writeFileSync(join(outDir, 'stats.mjs'), `export { slidesModuleLoaded, slidesHandles, slidesLiveBytes, slidesMemoryBytes, __trapForTest } from '${W('core/crates/uo-wasm/js/slides-engine.ts')}';
 export { editSessions } from '${W('core/crates/uo-wasm/js/slides-editor-engine.ts')}';\n`);
 const INTERNAL = {
-  '@universal-office/fonts': 'shared/fonts/src/index.ts',
+  '@universal-office/font-resolver': 'shared/fonts/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
   '@universal-office/slides-viewer': 'slides/packages/viewer/src/index.ts',
   '@universal-office/converter': 'converter/packages/converter/src/index.ts',

@@ -40,7 +40,7 @@ function esbuildOf(root) {
 }
 
 const INTERNAL = {
-  '@universal-office/fonts': 'shared/fonts/src/index.ts',
+  '@universal-office/font-resolver': 'shared/fonts/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
   '@universal-office/spell': 'shared/spell/src/index.ts',
   '@universal-office/spell-sources': 'shared/spell/src/sources.ts',

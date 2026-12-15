@@ -123,7 +123,7 @@ export function bindSheetExport(w) {
 
     /**
      * The families the last PDF export asked for and its fonts lacked (`{ family, bold }`; the open script substitutes among them
-     * are what the browser fetches before exporting again — `@universal-office/fonts` `PdfScriptFonts`).
+     * are what the browser fetches before exporting again — `@universal-office/font-resolver` `PdfScriptFonts`).
      */
     wanted() {
       const b = take(w.uo_sheet_export_wanted(this.#live()));

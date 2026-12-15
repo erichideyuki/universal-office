@@ -57,7 +57,7 @@ public class XlsxPdfFont
 public class XlsxPdfOptions : XlsxExportOptions
 {
     /// <summary>REQUIRED, at most 64: regular, and ideally bold, italic and bold italic (the writer has no built-in fonts).
-    /// The open Carlito and Liberation faces of the <c>font-files</c> package are metric-compatible with Calibri and Arial.</summary>
+    /// The open Carlito and Liberation faces of the <c>fonts</c> package are metric-compatible with Calibri and Arial.</summary>
     public IList<XlsxPdfFont> Fonts { get; set; } = new List<XlsxPdfFont>();
 
     /// <summary>The page margin in points of <see cref="XlsxPdfPagination.Converter"/>, finite and not negative; null is 36 (half

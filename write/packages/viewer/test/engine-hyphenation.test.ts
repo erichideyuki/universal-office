@@ -7,7 +7,7 @@
  * module, environment, resolver and documents.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { FontResolver } from '@universal-office/fonts';
+import type { FontResolver } from '@universal-office/font-resolver';
 import { RustSession, type EngineDocument } from '../src/rust-engine.js';
 
 let base = 0;

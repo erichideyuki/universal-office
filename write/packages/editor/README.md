@@ -34,7 +34,7 @@ npm install @universal-office/write
 ```
 
 All the code is inside the package; its only dependency is
-`@universal-office/font-files` (pinned to an exact version), the open fonts. Serve these
+`@universal-office/fonts` (pinned to an exact version), the open fonts. Serve these
 paths:
 
 | Path | What it is |
@@ -42,14 +42,14 @@ paths:
 | `index.js` | The editor (registers `<universal-write>` on import) |
 | `viewer.js` | Only the read-only viewer (registers `<universal-document-viewer>`; see [The viewer entry](#the-viewer-entry)) |
 | `chunks/` | Parts loaded on demand (toolbar, hyphenation patterns, rare converters) and the code shared by the two entries |
-| `@universal-office/font-files` | Open fonts — **Liberation Sans is required** (see [Fonts](#fonts)). Point the `fonts` attribute at this package's folder. |
+| `@universal-office/fonts` | Open fonts — **Liberation Sans is required** (see [Fonts](#fonts)). Point the `fonts` attribute at this package's folder. |
 
 ```js
 import '@universal-office/write';
 ```
 
 ```html
-<universal-write id="editor" fonts="/node_modules/@universal-office/font-files" topbar bottombar
+<universal-write id="editor" fonts="/node_modules/@universal-office/fonts" topbar bottombar
   style="display:block; height:100vh"></universal-write>
 ```
 
@@ -79,15 +79,15 @@ entry by URL:
 ```
 /vendor/universal-office/
   write/                index.js, viewer.js, chunks/, …
-  font-files/           *.ttf, LICENSE-*.txt
-  font-files-cjk/       *.ttf, cjk-slices.bin   (optional: the CJK slices, fetched only for CJK text)
+  fonts/           *.ttf, LICENSE-*.txt
+  fonts-cjk/       *.ttf, cjk-slices.bin   (optional: the CJK slices, fetched only for CJK text)
   spellcheck/           index.js   (optional)
   dictionary-pt-br/     index.js   (optional, one folder per language)
 ```
 
 ```html
 <script type="module" src="/vendor/universal-office/write/index.js"></script>
-<universal-write fonts="/vendor/universal-office/font-files"
+<universal-write fonts="/vendor/universal-office/fonts"
   spellcheck-url="/vendor/universal-office"></universal-write>
 ```
 
@@ -104,14 +104,14 @@ import '@universal-office/write/viewer';   // types: viewer.d.ts
 ```
 
 Without a `fonts` attribute the viewer looks for the fonts in the sibling
-`font-files/` folder (`node_modules/@universal-office/font-files/`, or
-`/vendor/universal-office/font-files/` in the layout above).
+`fonts/` folder (`node_modules/@universal-office/fonts/`, or
+`/vendor/universal-office/fonts/` in the layout above).
 
 ## Attributes
 
 | Attribute | Values | Description |
 |---|---|---|
-| `fonts` | URL | Folder with the font files: the `@universal-office/font-files` package. Read at initialization. |
+| `fonts` | URL | Folder with the font files: the `@universal-office/fonts` package. Read at initialization. |
 | `src` | URL | Document opened at initialization (in Protected View, like Word). |
 | `topbar` | boolean | Built-in top bar with menus, find/replace, comments beside the page, open/save, autosave, Protected View and drag and drop (see [Built-in bars](#built-in-bars)). |
 | `toolbar` | `compact` · `ribbon` | Style of the top bar: `compact` (default — the document title above the menu bar + one toolbar row that collapses by priority, like Google Docs) or `ribbon` (tabs and groups, like Word). |
@@ -1188,8 +1188,8 @@ styles). Alt+Shift+O (Option+Shift+O on a Mac) marks an entry.
 **Liberation Sans (four variants) is required** — it is the default font and
 the substitute of last resort. With the `fonts` attribute, the editor fetches
 `liberationsans-regular.ttf`, `-bold`, `-italic` and `-bolditalic` from that
-folder. They come in `@universal-office/font-files`, installed with this
-package: serve its folder (`node_modules/@universal-office/font-files/`) and
+folder. They come in `@universal-office/fonts`, installed with this
+package: serve its folder (`node_modules/@universal-office/fonts/`) and
 point `fonts` at it.
 
 Other families resolve, in order: fonts embedded in the document → fonts the
@@ -1205,11 +1205,11 @@ Text in a script the run's font lacks is drawn with the font Word draws it
 with (MS Gothic, Malgun Gothic, Arial for Arabic, Nirmala UI…); without that
 font, with its **open substitute** (Noto Sans JP, Noto Sans KR, Noto Sans
 Arabic, Noto Sans Devanagari…). The non-CJK ones are in
-`@universal-office/font-files`. The Chinese, Japanese and Korean ones come in
-slices from `@universal-office/font-files-cjk` (optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB)):
+`@universal-office/fonts`. The Chinese, Japanese and Korean ones come in
+slices from `@universal-office/fonts-cjk` (optional: `npm install @universal-office/fonts-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB)):
 only for a document with CJK text the fonts lack, the editor fetches
 `cjk-slices.bin` and then just the slices that text uses, from `<fonts>/cjk/`
-or, when it is not there, from the sibling `../font-files-cjk/` folder (the
+or, when it is not there, from the sibling `../fonts-cjk/` folder (the
 npm and `/vendor/` layouts). Without it, such text shows the missing glyph.
 
 Offline, without any network request:
@@ -1477,7 +1477,7 @@ double-click the top or bottom margin to edit the header or footer.
 
 ## License
 
-MIT. The fonts (`@universal-office/font-files`) are under the SIL OFL 1.1
+MIT. The fonts (`@universal-office/fonts`) are under the SIL OFL 1.1
 and the Apache License 2.0; the spell checking packages carry their own
 licenses (MPL 1.1 for Hunspell and the pt-BR dictionary, the SCOWL license for
 en-US, GPL 3+ / LGPL 3+ / MPL 1.1+ at your choice for Spanish).

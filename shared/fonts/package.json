@@ -1,5 +1,5 @@
 {
-  "name": "@universal-office/fonts",
+  "name": "@universal-office/font-resolver",
   "version": "0.0.1",
   "private": true,
   "type": "module",

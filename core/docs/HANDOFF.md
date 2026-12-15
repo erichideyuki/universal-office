@@ -776,7 +776,7 @@ Records: `uo-bindings.md` "Wave 6 — C/L/P". **Queue item 9 is done; what is le
   `publish-packages.yml` does not build the modules yet (maintainer).
 - Verified at merge: everything of wave 5's list plus — **layout parity regenerated from the frozen TS and replayed
   strict: ci 200, f7a 300, f7b 200, f7c 300, f7d 200 (0 mismatches), f8 200 (3,000 equal), Word oracle 2,742/2,742
-  (8,226 facets)**; uo-docx-layout release suite; uo-jsnum, uo-render; shell_caret_native; `build-pkg font-files
+  (8,226 facets)**; uo-docx-layout release suite; uo-jsnum, uo-render; shell_caret_native; `build-pkg fonts
   document-viewer write` with `UO_REQUIRE_ENGINE_WASM=1` and `pkg_smoke` ok; the three front harnesses `--mode all` ok
   (objects needed a rerun after a Chromium timeout); viewer_switch ok. D: 44 GB free.
 - **Next: the milestone-2 gate (maintainer):** CHANGELOG version and 0.10, the decisions in the wave records (ED lists,

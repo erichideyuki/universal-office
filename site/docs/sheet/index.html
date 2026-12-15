@@ -91,21 +91,21 @@
 
 <pre><code>npm install @universal-office/sheet</code></pre>
 
-<p>All the code is inside the package; its dependency is <code>@universal-office/font-files</code> (pinned to an exact version), the open fonts; the CJK slices, <code>@universal-office/font-files-cjk</code>, are optional: <code>npm install @universal-office/font-files-cjk</code> at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB). Serve these paths:</p>
+<p>All the code is inside the package; its dependency is <code>@universal-office/fonts</code> (pinned to an exact version), the open fonts; the CJK slices, <code>@universal-office/fonts-cjk</code>, are optional: <code>npm install @universal-office/fonts-cjk</code> at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB). Serve these paths:</p>
 
 <table>
 <thead><tr><th>Path</th><th>What it is</th></tr></thead>
 <tbody>
 <tr><td><code>index.js</code></td><td>The component (registers <code>&lt;universal-sheet&gt;</code> on import)</td></tr>
 <tr><td><code>chunks/</code></td><td>Parts loaded on demand: the built-in bars, the engine's JavaScript and its WebAssembly modules — <code>uo-sheet-editor.wasm</code> (the engine, fetched with the first workbook), <code>uo-xls.wasm</code> (only when a <code>.xls</code> is opened) and <code>uo-sheet-export.wasm</code> (on the first PDF/ODS/CSV… export)</td></tr>
-<tr><td><code>@universal-office/font-files</code></td><td>Open fonts used as metric-compatible substitutes (see <a href="#fonts">Fonts</a>)</td></tr>
-<tr><td><code>@universal-office/font-files-cjk</code></td><td>Optional: the Chinese, Japanese and Korean substitutes in slices, served as <code>&lt;fonts&gt;/cjk/</code> or next to <code>font-files</code> (see <a href="#fonts">Fonts</a>)</td></tr>
+<tr><td><code>@universal-office/fonts</code></td><td>Open fonts used as metric-compatible substitutes (see <a href="#fonts">Fonts</a>)</td></tr>
+<tr><td><code>@universal-office/fonts-cjk</code></td><td>Optional: the Chinese, Japanese and Korean substitutes in slices, served as <code>&lt;fonts&gt;/cjk/</code> or next to <code>fonts</code> (see <a href="#fonts">Fonts</a>)</td></tr>
 </tbody>
 </table>
 
 <pre><code>import { FontResolver } from '@universal-office/sheet';
 
-FontResolver.shared().configure({ baseUrl: '/node_modules/@universal-office/font-files' });
+FontResolver.shared().configure({ baseUrl: '/node_modules/@universal-office/fonts' });
 
 const sheet = document.querySelector('universal-sheet');
 await sheet.loadXlsx(new Uint8Array(await (await fetch('/budget.xlsx')).arrayBuffer()));
@@ -288,9 +288,9 @@ bar.addEventListener('keydown', (e) =&gt; {
 
 <h2 id="fonts">Fonts</h2>
 
-<p>The default font of a workbook (Aptos Narrow, Calibri…) defines the column widths, so it matters. Families resolve, in order: fonts the browser can see by name (installed or declared with <code>@font-face</code>) → <strong>metric-compatible open substitutes</strong> from the folder given to <code>FontResolver</code> (Calibri → Carlito, Cambria → Caladea, Arial → Liberation Sans, Times New Roman → Liberation Serif, Courier New → Liberation Mono) → Liberation Sans. Those fonts come in <code>@universal-office/font-files</code>, installed with this package: serve its folder and point <code>FontResolver.shared().configure({ baseUrl })</code> at it. The PDF export uses the workbook's Normal font when its file is available, otherwise Liberation Sans.</p>
+<p>The default font of a workbook (Aptos Narrow, Calibri…) defines the column widths, so it matters. Families resolve, in order: fonts the browser can see by name (installed or declared with <code>@font-face</code>) → <strong>metric-compatible open substitutes</strong> from the folder given to <code>FontResolver</code> (Calibri → Carlito, Cambria → Caladea, Arial → Liberation Sans, Times New Roman → Liberation Serif, Courier New → Liberation Mono) → Liberation Sans. Those fonts come in <code>@universal-office/fonts</code>, installed with this package: serve its folder and point <code>FontResolver.shared().configure({ baseUrl })</code> at it. The PDF export uses the workbook's Normal font when its file is available, otherwise Liberation Sans.</p>
 
-<p>Text in a script the cell's font lacks is drawn as Excel draws it: with Excel's fallback font of that script (MS Gothic or Yu Gothic for Japanese and Chinese, Malgun Gothic for Korean, Arial or Times New Roman for Arabic and Hebrew, Tahoma for Thai, Nirmala UI for the Indic scripts…) and, without that font, with its <strong>open substitute</strong> (Noto Sans JP, Noto Sans Arabic, Noto Sans Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK substitutes are in <code>@universal-office/font-files</code>; the CJK ones come in slices from <code>@universal-office/font-files-cjk</code> (optional, installed by the host), read from <code>&lt;fonts&gt;/cjk/</code> or, when it is not there, from the sibling <code>../font-files-cjk/</code> folder (the npm layout). Nothing is downloaded for them until text needs them: on screen the browser fetches only the faces and the slices of the text it draws (the slice table <code>cjk-slices.bin</code> first, once); the PDF export fetches the ones its text asks for. Without them, that text keeps the browser's own fallback on screen and the missing glyph in the PDF.</p>
+<p>Text in a script the cell's font lacks is drawn as Excel draws it: with Excel's fallback font of that script (MS Gothic or Yu Gothic for Japanese and Chinese, Malgun Gothic for Korean, Arial or Times New Roman for Arabic and Hebrew, Tahoma for Thai, Nirmala UI for the Indic scripts…) and, without that font, with its <strong>open substitute</strong> (Noto Sans JP, Noto Sans Arabic, Noto Sans Thai, Noto Sans Devanagari…), on screen and in the PDF. The non-CJK substitutes are in <code>@universal-office/fonts</code>; the CJK ones come in slices from <code>@universal-office/fonts-cjk</code> (optional, installed by the host), read from <code>&lt;fonts&gt;/cjk/</code> or, when it is not there, from the sibling <code>../fonts-cjk/</code> folder (the npm layout). Nothing is downloaded for them until text needs them: on screen the browser fetches only the faces and the slices of the text it draws (the slice table <code>cjk-slices.bin</code> first, once); the PDF export fetches the ones its text asks for. Without them, that text keeps the browser's own fallback on screen and the missing glyph in the PDF.</p>
 
 <h2 id="keyboard-and-mouse">Keyboard and mouse</h2>
 
@@ -304,7 +304,7 @@ bar.addEventListener('keydown', (e) =&gt; {
 
 <h2 id="license">License</h2>
 
-<p>MIT. The fonts (<code>@universal-office/font-files</code>) are under the SIL OFL 1.1 and the Apache License 2.0.</p>
+<p>MIT. The fonts (<code>@universal-office/fonts</code>) are under the SIL OFL 1.1 and the Apache License 2.0.</p>
     </main>
   </div>
 

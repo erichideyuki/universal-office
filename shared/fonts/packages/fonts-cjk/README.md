@@ -1,4 +1,4 @@
-# @universal-office/font-files-cjk
+# @universal-office/fonts-cjk
 
 The open **CJK fonts** used by the Universal Office web components
 (`<universal-write>`, `<universal-document-viewer>`, `<universal-sheet>`,
@@ -55,8 +55,8 @@ dependency at their own exact version, so install it, at that version, when your
 Japanese or Korean text:
 
 ```bash
-npm install @universal-office/write                 # installs font-files
-npm install @universal-office/font-files-cjk@<the same version>
+npm install @universal-office/write                 # installs fonts
+npm install @universal-office/fonts-cjk@<the same version>
 ```
 
 Without it, East Asian text uses the fonts of the machine on the Slides and Sheet screens, and shows the missing
@@ -66,19 +66,19 @@ download; the desktop app and universaloffice.org ship the slices themselves.
 ## Serving the slices
 
 The components look for the slices in the `cjk/` subfolder of the fonts
-folder (the folder of `@universal-office/font-files` that the `fonts`
+folder (the folder of `@universal-office/fonts` that the `fonts`
 attribute or `FontResolver.shared().configure({ baseUrl })` points at). Serve
 THIS package's folder at that place:
 
 ```
 /vendor/universal-office/
   write/              ← @universal-office/write
-  font-files/         ← @universal-office/font-files
-    cjk/              ← @universal-office/font-files-cjk (this package)
+  fonts/         ← @universal-office/fonts
+    cjk/              ← @universal-office/fonts-cjk (this package)
 ```
 
-and `fonts="/vendor/universal-office/font-files"`. With a server route instead
-of a copy, map `<fonts URL>/cjk/` to `node_modules/@universal-office/font-files-cjk/`.
+and `fonts="/vendor/universal-office/fonts"`. With a server route instead
+of a copy, map `<fonts URL>/cjk/` to `node_modules/@universal-office/fonts-cjk/`.
 Without the slices, East Asian text falls back to the fonts of the machine, if
 any.
 

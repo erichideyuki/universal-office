@@ -332,7 +332,7 @@ export interface SheetExportOptions {
   fonts?: SheetPdfFont[];
   /**
    * PDF: asked after a run with the families its script fallback wanted and lacked (the open script substitutes among them:
-   * `@universal-office/fonts` `PdfScriptFonts.more`); what it returns is added (`cjkSlices`: the slice table) and the PDF runs
+   * `@universal-office/font-resolver` `PdfScriptFonts.more`); what it returns is added (`cjkSlices`: the slice table) and the PDF runs
    * again, at most 3 more times. null: the PDF as it is.
    */
   moreFonts?: (wanted: { family: string; bold: boolean }[]) => Promise<{ fonts: SheetPdfFont[]; cjkSlices?: Uint8Array } | null>;

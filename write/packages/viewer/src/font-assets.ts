@@ -1,4 +1,4 @@
-import type { FontVariant } from '@universal-office/fonts';
+import type { FontVariant } from '@universal-office/font-resolver';
 
 /**
  * The optional font files of the `fonts` base and the name of their advance tables, shared by both engines: the TS

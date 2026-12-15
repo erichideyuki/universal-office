@@ -1,6 +1,6 @@
 // Controles livres das barras do Sheet: título da pasta, botão Salvar, fonte,
 // tamanho, formato de número, zoom e os menus de cor, bordas, mesclar, tema.
-import { FontResolver } from '@universal-office/fonts';
+import { FontResolver } from '@universal-office/font-resolver';
 import {
   OFFICE_COLORS, colorGrid, ripple, symbol, toggleMenu,
   type BarContext, type BarItem, type MenuEntry, type MenuItem,

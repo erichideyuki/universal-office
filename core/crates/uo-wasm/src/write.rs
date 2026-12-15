@@ -264,7 +264,7 @@ pub unsafe extern "C" fn uo_write_env_take_missing(env: *mut UoWriteEnv) -> *mut
     buf(OK, s.into_bytes())
 }
 
-/// The CJK slice table (`cjk-slices.bin` of `@universal-office/font-files-cjk`, consumed): the host delivers the CJK open
+/// The CJK slice table (`cjk-slices.bin` of `@universal-office/fonts-cjk`, consumed): the host delivers the CJK open
 /// substitutes in slices, so the layouts ask for `"<Family>#<slice id>"` families (the files `<file>-<weight>-<id>.ttf`)
 /// for the CJK text the pushed fonts lack (uo-fonts `FontRegistry::set_cjk_slices`; record `uo-fonts.md`, "CJK slices
 /// in the browser"). The host loads it when the missing families name a sliced family (`Noto Sans JP`…), never on a

@@ -1,5 +1,5 @@
 import { exportPresentation, type SlidesPdfFont } from '@universal-office/slides-export-engine';
-import { FontResolver, PdfScriptFonts } from '@universal-office/fonts';
+import { FontResolver, PdfScriptFonts } from '@universal-office/font-resolver';
 
 /**
  * File > Download as PDF, HTML or Markdown of `<universal-slides>`: the module `uo-slides-export.wasm`, loaded only through a
@@ -18,7 +18,7 @@ let source: Bytes | undefined;
 export function configureSlidesExport(wasm: Bytes | undefined): void { source = wasm; }
 
 /**
- * The open faces of the PDF (those of `@universal-office/font-files`): Liberation Sans first (the face of every family with no face
+ * The open faces of the PDF (those of `@universal-office/fonts`): Liberation Sans first (the face of every family with no face
  * and no metric substitute in the set), then the metric-compatible ones (Calibri → Carlito, Cambria → Caladea, Times → Liberation
  * Serif…).
  */

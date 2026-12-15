@@ -217,7 +217,7 @@ and GitHub read the same day.*
 5. Cluster level (MonotoneCharacters vs MonotoneGraphemes) from Word's XPS cluster maps.
 6. Word's PDF text model for RTL (ActualText/ReversedChars) — follow the measurement; may add a uo-pdf marked-content API.
 7. Variable fonts out of v1; plan A instances the CJK and script fonts.
-8. Lab fonts: OFL Noto TTF installed on the oracle machine; replay fonts from plan A's `font-files` or committed copies.
+8. Lab fonts: OFL Noto TTF installed on the oracle machine; replay fonts from plan A's `fonts` or committed copies.
 
 ## Process metrics
 

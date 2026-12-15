@@ -6,7 +6,7 @@
 import '../src/universal-write.js';
 import type { UniversalWriteElement } from '../src/universal-write.js';
 import { openDocument, type UniversalWriteHost } from '../src/index.js';
-import { FontResolver, type HostFontProvider } from '@universal-office/fonts';
+import { FontResolver, type HostFontProvider } from '@universal-office/font-resolver';
 import { createMentionPlugin } from '../src/mention-plugin.js';
 // revisão ortográfica: motor e dicionários do repositório (chunks da demo); o
 // pacote publicado não os traz — o host registra @universal-office/spellcheck e os dicionários

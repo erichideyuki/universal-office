@@ -1,4 +1,4 @@
-import { FontResolver, variantOf } from '@universal-office/fonts';
+import { FontResolver, variantOf } from '@universal-office/font-resolver';
 import { MediaPlayer, type MediaFrame } from './media-player.js';
 import { ViewerControls, CONTROL_ITEMS, type ControlsHost } from './controls.js';
 import { SlideA11y, type A11yShape } from './a11y.js';

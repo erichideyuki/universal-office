@@ -12,7 +12,7 @@ export default defineConfig({
     alias: {
       '@universal-office/slides-viewer': src('../viewer/src/index.ts'),
       '@universal-office/ui': src('../../../shared/ui/src/index.ts'),
-      '@universal-office/fonts': src('../../../shared/fonts/src/index.ts'),
+      '@universal-office/font-resolver': src('../../../shared/fonts/src/index.ts'),
       '@universal-office/slides-engine': src('../../../core/crates/uo-wasm/js/slides-engine.ts'),
       '@universal-office/slides-editor-engine': src('../../../core/crates/uo-wasm/js/slides-editor-engine.ts'),
       '@universal-office/slides-export-engine': src('../../../core/crates/uo-wasm/js/slides-export-engine.ts'),

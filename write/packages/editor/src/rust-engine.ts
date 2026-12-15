@@ -1,4 +1,4 @@
-import { FontResolver, type FontVariant } from '@universal-office/fonts';
+import { FontResolver, type FontVariant } from '@universal-office/font-resolver';
 import { uiLang } from '@universal-office/ui';
 import { isCompoundFile, loadViewerModule, runPdf, type BandSnap, type DocSource, type DecodedLayout, type EngineLayout, type LoadWriteOptions, type ViewerEnv, type ViewerModule } from '@universal-office/write-engine';
 import { bindSession, encodePaste, type Caret, type ExecOutcome, type RelayoutReport, type SessionBinding, type SessionCommand, type SessionEvent, type ShellEngine, type WriteSession } from '@universal-office/write-session';

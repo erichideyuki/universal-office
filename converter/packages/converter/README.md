@@ -45,13 +45,13 @@ pages and the same exports in each.
 ## Fonts for PDF output
 
 PDF output embeds TrueType fonts. The open, metric-compatible fonts of
-[`@universal-office/font-files`](https://www.npmjs.com/package/@universal-office/font-files)
+[`@universal-office/fonts`](https://www.npmjs.com/package/@universal-office/fonts)
 (Liberation Sans/Serif/Mono, Carlito for Calibri, Caladea for Cambria) are a
 dependency of this package:
 
-- **Node.js** reads them from the installed `@universal-office/font-files`; nothing to configure.
-- **Browsers** need their URL: serve the `@universal-office/font-files` folder and call
-  `configureConverter({ fonts: '/assets/font-files/' })` once.
+- **Node.js** reads them from the installed `@universal-office/fonts`; nothing to configure.
+- **Browsers** need their URL: serve the `@universal-office/fonts` folder and call
+  `configureConverter({ fonts: '/assets/fonts/' })` once.
 
 A DOCX takes the fonts it needs from that folder on demand; an XLSX or PPTX PDF
 takes all of them. Your own fonts go in the options and are used first:
@@ -59,7 +59,7 @@ takes all of them. Your own fonts go in the options and are used first:
 ```ts
 import { configureConverter, docxToPdf } from '@universal-office/converter';
 
-configureConverter({ fonts: new URL('/assets/font-files/', location.href) });   // browsers
+configureConverter({ fonts: new URL('/assets/fonts/', location.href) });   // browsers
 const pdf = await docxToPdf(bytes, {
   fonts: [{ bytes: calibriRegular }, { bytes: calibriBold }],   // family and style read from the files
 });

@@ -83,7 +83,7 @@ tests pass 1 so the message bytes are reproducible.
 ### Font bytes flow (`viewer` policy)
 
 The host decides where bytes come from, exactly as the TS viewer's `FontResolver` (`shared/fonts`): Local Font Access
-(Chromium, with permission), the page's `@font-face` files, the open substitutes of `@universal-office/font-files`, the
+(Chromium, with permission), the page's `@font-face` files, the open substitutes of `@universal-office/fonts`, the
 hosted assets. It pushes them; the `viewer` policy (uo-fonts, port of `fonts.ts:90–137`) answers the engine per layout
 call; a non-embeddable licence answers with the metric substitute. After a layout, `takeMissing()` lists what the engine
 asked for and nobody had; the host fetches and pushes them and lays out again (the TS loop, at most 4 passes). Embedded
@@ -650,7 +650,7 @@ wasm2js (env and open 147 ms) vs 81-100 ms on wasm (41-46 ms).
 **Recommendation.**
 1. Do not ship wasm2js as a default or in the start bundle: +5.9 MB raw / **+1.57 MB gzip** on top of nothing (a host that
    may compile wasm never downloads it), a 4-8x slowdown and ~2.5x the memory. Ship it, if at all, as an **opt-in extra
-   package** next to `font-files`/`spellcheck` (a data-like artefact the host registers: `js: () => import('...')`), loaded
+   package** next to `fonts`/`spellcheck` (a data-like artefact the host registers: `js: () => import('...')`), loaded
    only when `canCompileWasm()` is false. It does not change the budget of the wasm module itself.
 2. While the TS engine exists behind the viewer switch (plan above, `engine="ts"`), **it is the cheaper no-wasm fallback**
    (0.30 MB gzip at start, plain JS, no conversion hazard); wasm2js becomes interesting only when the TS path is removed
@@ -3101,7 +3101,7 @@ fails a step unless it is the last line (the old shipping line worked only for t
 copied and shipped with `shipEngineWasm('write', ..., 'editor')` and `test -f`. New job `editor` (ubuntu, 90 min; the viewer job Install,
 Build and Chromium steps verbatim): `editor_switch_tsc.mjs` (editor and viewer tsc), the `session,count` build, editor and viewer
 vitest through `editor_switch_vitest.mjs` (the verified harness config, `UO_TS_ROOT` = the checkout), `shell_api.test.mjs`
-(`UO_ES_M4=2000`), the package step (both modules built and copied, `UO_REQUIRE_ENGINE_WASM=1 node tools/build-pkg.mjs font-files
+(`UO_ES_M4=2000`), the package step (both modules built and copied, `UO_REQUIRE_ENGINE_WASM=1 node tools/build-pkg.mjs fonts
 document-viewer write` plus `test -f`/`grep` of the outputs), Chromium, `pkg_smoke.mjs`, `editor_switch.mjs --mode all`
 (`UO_ES_STRIDE=6`, `UO_ES_SOAK=50`), and the three front harnesses (`UO_ES_SOAK=50`, `UO_EO_SOAK=30`, `UO_ER_SOAK=50`) with `if:
 github.event_name != 'push'` (about 13 min together by the wave-5 logs). The stories, objects and review harnesses take no stride variable.
@@ -3112,7 +3112,7 @@ HEAD: 511 public methods = 381 routed + 26 shell + 65 disabled mutators + 41 dis
 routed) and the declared host-visible behaviours (ED-6, ED-16, ED-18, ED-19, ED-27, ED-310). `CHANGELOG.md` "Unreleased" gets "Editor:
 engine switch (`engine="rust"`, preview)"; the viewer entry no longer says the editor is outside the switch. No version bump.
 
-**`pkg_smoke.mjs`** (new, `core/crates/uo-wasm/tests/browser/`): the PUBLISHED `write/packages/editor/publish` + `font-files/publish` in
+**`pkg_smoke.mjs`** (new, `core/crates/uo-wasm/tests/browser/`): the PUBLISHED `write/packages/editor/publish` + `fonts/publish` in
 headless Chromium, no esbuild: (a) default engine 0 `.wasm` and 0 `rust-engine-` requests, `engineStats()` null; (b) editor first,
 document loaded, one character typed then dirty, `engineStats()` not null, then the rust viewer of `viewer.js` loads a document: 1
 `uo-write-editor.wasm`, 0 `uo-write.wasm`; (c) viewer first, then the rust editor rejects naming `uo-write-editor.wasm`. Tooling is
@@ -3120,7 +3120,7 @@ copy-adapted (declared P-3) from `editor_switch_lib.mjs`.
 
 **Verification (all run in this worktree, `CARGO_TARGET_DIR=core/target/m2-pkg`).**
 - Three wasm builds (`write`, `session`, `session,count`, `--profile wasm`, -j 3) then `cmp` against the copies in `publish/`.
-- `node tools/build-pkg.mjs font-files document-viewer write` with `UO_TOOLS_ROOT` = the frozen root, `UO_REQUIRE_ENGINE_WASM=1`: exit 0;
+- `node tools/build-pkg.mjs fonts document-viewer write` with `UO_TOOLS_ROOT` = the frozen root, `UO_REQUIRE_ENGINE_WASM=1`: exit 0;
   it RAN END TO END (not just the shipping function). `write/packages/editor/publish/chunks/` has `uo-write.wasm` (4026 KB) and
   `uo-write-editor.wasm` (9460 KB), both `cmp`-equal to the sources; `document-viewer/publish/chunks` has `uo-write.wasm` only; the
   notices folder is in both; exactly one `.js` mentions `uo-write-editor.wasm` (`chunks/rust-engine-*.js`); `files` includes `licenses`;
@@ -3177,7 +3177,7 @@ checked and not as stated: `styleInspector` is a pane id (the command `style:ins
 command (the four `paste:cells:*` are, all unrouted, listed). ED-16: the README/CHANGELOG no longer state LF or CRLF; they point to the engine
 record (front C's `copy()`/`cut()` path says "ED-16 closed" in an uncommitted edit; re-read C's final record at the merge). CI paragraph above now
 says 90 min.
-Re-run: `node tools/build-pkg.mjs font-files document-viewer write` (modules from copies of the earlier measured builds, because
+Re-run: `node tools/build-pkg.mjs fonts document-viewer write` (modules from copies of the earlier measured builds, because
 `core/target/pkg-wasm` is not there and a rebuild was not due: .rs changes of C/L are not P's): `document-viewer` builds (checked module
 shipped, no stray files); `write` still stops at `writeTypes` on front C's TS2339 (`rust-engine.ts`: `copy`/`cut` missing on
 `RustHostElement`), after the shipping step; any front's TS error breaks `build:pkg` (the CI `editor` tsc step catches it first). To redo at
@@ -4031,7 +4031,7 @@ document: per-command allocation, not A1's code path — most likely B's per-set
 `session_wave7_format` 8/8; natives shell_format 3, shell 8, stories 8, objects 4, review 3, caret 4, session_native 11 ok;
 session_api, hostile (10 s), replay (10 families, 0 mismatches), shell_api, write_api ok; editor/viewer tsc clean, vitest
 editor 34 files / 334 tests, viewer 7 / 28 (+1 skipped); `editor_switch_review --mode all` ok, `editor_switch_stories --mode
-all` ok, `viewer_switch --mode all` ok, `build-pkg font-files document-viewer write` (UO_REQUIRE_ENGINE_WASM=1) + `pkg_smoke`
+all` ok, `viewer_switch --mode all` ok, `build-pkg fonts document-viewer write` (UO_REQUIRE_ENGINE_WASM=1) + `pkg_smoke`
 ok. Failing, not A1's: `editor_switch --mode all/parity` (f2-3-0/1/2 thumbnails and screen: B's gate-O3 theme change, "f2-3-3
 declared but equal now"; f7d__7__8 screen with every overlay off), `editor_switch_objects --mode all` (the drags of the objects
 family: 147 differences on f7b__7__0 — identical with A1's pointer hook removed AND with A1's whole handler set removed from
@@ -4477,7 +4477,7 @@ All on the final tree of the wave (A1/A2 still editing until the end; modules re
   line exit 0 once it lists the wave-7 declaration files (`write-session*.d.ts`, `session*.d.ts`, `write.d.ts` — verify.sh
   updated: the old line misses A2's `CompletionBinding`).
 - Publish: `publish-packages.yml` parses, steps toolchain → engine modules → build (with `UO_REQUIRE_ENGINE_WASM=1`); the same
-  two builds locally (`uo-write.wasm` 4,142,574 B, `uo-write-editor.wasm` 10,306,989 B), `build-pkg font-files
+  two builds locally (`uo-write.wasm` 4,142,574 B, `uo-write-editor.wasm` 10,306,989 B), `build-pkg fonts
   document-viewer write` with `UO_REQUIRE_ENGINE_WASM=1` ok, `pkg_smoke` 17 ok.
 - Lint (**corrected in the review fix round**; the re-verification below is the valid statement): rustfmt clean on every
   line B wrote; `io.rs:366` and `settle.rs:573` are HEAD lines that the current rustfmt (Rust 1.100) reformats, not other
@@ -4539,7 +4539,7 @@ theme_word` line, which was in them), `verify-resume.sh`/`verify-tail*.sh` (the 
   4,374,500). Format (A1's) `--mode all` ok. Review `--mode all` ok. Completion (A2's) twice: lists 1,460 + 3, paste 1,068 + 1,
   objects 1,971 + 0, inline 254 + 1, page 134 + 0, previews 199 + 1; **f2-3-0|tables step 24 the only undeclared difference
   (A2's open hit test, left undeclared on purpose: exit 1)**; memory flat 16,071,393. `viewer_switch --mode all` ok (74
-  documents, 579 pages, 0 differing; f2-3-0..3 declared gate-O3; 200 cycles flat at 18,445,397). `build-pkg font-files
+  documents, 579 pages, 0 differing; f2-3-0..3 declared gate-O3; 200 cycles flat at 18,445,397). `build-pkg fonts
   document-viewer write` with `UO_REQUIRE_ENGINE_WASM=1` ok, `pkg_smoke` ok. `publish-packages.yml` and `rust-core.yml` parse
   (18 jobs); step order toolchain → engine modules → build.
 - **Declarations retired** (stale in these runs): `editor_switch.mjs` f2-3-3 (equal in all five wave-7 parity runs);
@@ -5190,7 +5190,7 @@ landed, and the end runs are classified below.
   `too_many_lines` expectation); V's one finding there (`view_transform.rs` `&*ppr`) fixed.
 - TS: the strict `tsc` line exit 0; `editor_switch_tsc.mjs` editor and viewer exit 0; vitest editor 34 files / 334 tests,
   viewer 7 files / 28 (+1 skipped).
-- Wasm: session_count, session, selftest, viewer built (`target/m2-latency/v/`); `build-pkg font-files document-viewer
+- Wasm: session_count, session, selftest, viewer built (`target/m2-latency/v/`); `build-pkg fonts document-viewer
   write` with `UO_REQUIRE_ENGINE_WASM=1` (the clean `--features write` viewer module and the session module of this
   target) exit 0 (`uo-write.wasm` 4,043 KB, `uo-write-editor.wasm` 10,242 KB) and `pkg_smoke` ok.
 - Layout parity (frozen TS captures, strict): ci 200, f7a 300, f7b 200, f7c 300, f7d 200 documents equal, 0 mismatches
@@ -5846,7 +5846,7 @@ d3 documents — none; `f7a__7__0`, `f7c__7__2`, `f7c__7__8` with the objects ha
   W's: `f7b__7__0|objects` frame 0 of the float
   move (V's open frames; no W switch changes f7b documents), `wordmarks` (a new C0C0C0 band check of V's field-shading work,
   26 px vs Word 17). Each W declaration was exercised in a run where its document's other facets passed.
-- Packaging: `build-pkg font-files document-viewer write` with `UO_REQUIRE_ENGINE_WASM=1` and this target's `write.wasm` /
+- Packaging: `build-pkg fonts document-viewer write` with `UO_REQUIRE_ENGINE_WASM=1` and this target's `write.wasm` /
   `session.wasm` exit 0 (`uo-write.wasm` 4,046 KB, `uo-write-editor.wasm` 10,252 KB); `pkg_smoke` ok. No pattern data shipped,
   so no notice or size change.
 - Lint: `check-changed --jobs 3` **all steps passed** (16 crates, after the fixes of `word_w7c.rs`: the first run failed on
@@ -6016,7 +6016,7 @@ module `v3/session_count.wasm`, 10,498,815 B):
   `--mode parity` (session.wasm, stride 1, 12 steps) **ok** (every facet equal or declared); `editor_switch_stories --mode
   all` **ok**; `editor_switch_fidelity --mode all` **ok**; `viewer_switch --mode all` (viewer.wasm) **ok** — 78
   documents, 592 pages, 0 differences in pages, text layer, find, pixels (tolerance 0) and PDF, 200 open/close cycles
-  flat; `build-pkg font-files document-viewer write` (`UO_REQUIRE_ENGINE_WASM=1`) exit 0, `pkg_smoke` ok.
+  flat; `build-pkg fonts document-viewer write` (`UO_REQUIRE_ENGINE_WASM=1`) exit 0, `pkg_smoke` ok.
 - Not measured this round: typing latency and a 500-page document in the continuous views (a continuous view still lays
   the whole document out per edit, `FallbackReason::View`).
 
@@ -6139,7 +6139,7 @@ uo-docx: `src/model/document.rs`, `src/session/io.rs`, `src/session/ops/{lists,t
 - Wasm (`--profile wasm`, `-j 3`): selftest 11,872,102 B, session_count 10,502,583 B, session 10,502,079 B, viewer 4,146,725 B. Node: `session_api` 5/5, `session_replay` (d2a,f1,f2,f3,f5,f6,f7,f8,f9,f10) **10/10, 0 mismatches in every family** (accepted f2 1, f7 8, f8 122, f9 10, f10 53 — unchanged), `shell_api` 2/2, `write_api` 8/8.
 - Chromium (headless): `viewer_switch --mode all` (stride 1) **ok** — 78 documents, 592 pages, 0 undeclared, the 16 W7C entries page-scoped; `editor_switch_format --mode all` **ok** (after the Tabs dialog fix; font 947 equal + 2 declared, para 1,073 + 5 (`headers|para` defTab), ruler 669 + 42 (`tables|ruler` defTab + item-2 frame/screen, `sections|ruler` defTab), text 708 + 7, view 2,931 + 431 (LQ2 + W7C_DEFTAB + item 4), bar 608 + 23 (`hyperlinks|bar` defTab); print-cell: the Print screen alone, declared); `editor_switch --mode all` **ok**; `--mode parity` **ok**; `editor_switch_fidelity` **ok**; `editor_switch_stories` **ok**; `editor_switch_review` **ok**; `editor_switch_completion` **ok**; `editor_switch_objects` 1 failure, **not W's**: `f7b__7__0|objects` frame 0 proxy 284 vs 258 (V's F-1, the same numbers as before this round; f7b documents carry settings with `w:defaultTabStop` and no W switch changes them).
 - TS: `editor_switch_tsc.mjs` editor and viewer exit 0, no output; vitest editor 34 files / 334 tests.
-- Packaging: `build-pkg font-files document-viewer write` (`UO_REQUIRE_ENGINE_WASM=1`) exit 0 (`uo-write.wasm` 4,049 KB, `uo-write-editor.wasm` 10,256 KB); `pkg_smoke` ok.
+- Packaging: `build-pkg fonts document-viewer write` (`UO_REQUIRE_ENGINE_WASM=1`) exit 0 (`uo-write.wasm` 4,049 KB, `uo-write-editor.wasm` 10,256 KB); `pkg_smoke` ok.
 - Lint: `check-changed --jobs 3` **all steps passed** (after factoring `word_w7c.rs`'s closure type: `clippy::type_complexity`, and a SAFETY comment per unsafe block in `w7c_item2_native.rs`); `rustfmt --edition 2024 --check` clean on every file this round touched. D: 42 GB free at the end.
 
 ## Slides viewer (B7, first part: static rendering, 2026-11-17, Sonnet)
@@ -8684,7 +8684,7 @@ copy of the PDF writer; all of it is deleted.
 | PDF: the shared read/layout path (`uo-ffi` `pipeline.rs`, now compiled into the module under `cfg(any(feature = "write", feature = "docx-export"))`: `open`, `lay_out`, `take_pages`, `pdf_options`) with the `server-substitute` policy over `HostFonts`, an in-memory `FaceSource` of the given faces (the pick of `SystemFontIndex`: lower-cased family, the lowest bold/italic/weight score; misses noted); `uo_pdf::render_pdf_to` into a `Vec` | `docx_export_engine.rs` |
 | JS binding: `bindDocxExport(w)` → `open(bytes, { trusted, reserveScale, signal })` → a handle with `addFont`, `clearFonts`, `hyphenationPatterns`, `addHyphenation`, `missing`, `export(format, { images, fullDocument, title, compress, now, tzOffsetMin, signal })`, `free()` + `FinalizationRegistry`; `exportReserveBytes` (24 MiB + 8 × input) | `crates/uo-wasm/js/docx-export.mjs` + `.d.mts`; `js/sheet-export.d.mts` (new: types of the existing binding for TS callers) |
 | The shell: `detect.ts` (the ZIP central directory read directly: no inflating, no `fflate`), `index.ts` (registry, `convert`), `runtime.ts` (`configureConverter`, module compile cache, a FRESH instance per conversion and two retries with a larger reserve on a trap, the open fonts, `fontInfo` for family/style of a given face), `docx.ts`, `xlsx.ts`, `pptx.ts`, `pdf/` (pdfjs, unchanged) | `converter/packages/converter/src/` |
-| Packaging: `buildLibrary` with code splitting (`chunks/` = the hyphenation patterns), `assertNoEngineModules` (ENGINE_MODULES minus `converter/` plus the three processing paths and `shared/fonts/`), `runtime.ts` must be in `index.js` (where `./chunks/…` resolves), `shipConverterWasm` (the three modules checked as the products' and FATAL when missing; notices `licenses/uo-converter-wasm/`), manifest `dependencies` = `pdfjs-dist` + `@universal-office/font-files` (exact) | `tools/build-pkg.mjs` |
+| Packaging: `buildLibrary` with code splitting (`chunks/` = the hyphenation patterns), `assertNoEngineModules` (ENGINE_MODULES minus `converter/` plus the three processing paths and `shared/fonts/`), `runtime.ts` must be in `index.js` (where `./chunks/…` resolves), `shipConverterWasm` (the three modules checked as the products' and FATAL when missing; notices `licenses/uo-converter-wasm/`), manifest `dependencies` = `pdfjs-dist` + `@universal-office/fonts` (exact) | `tools/build-pkg.mjs` |
 | Notices artifact `wasm-docx-export`; the Sheet/Slides export rows name the converter too | `core/tools/licenses/gen-notices.mjs`, `core/licenses/{THIRD-PARTY-NOTICES.md, notices.json}` (the local rust-std text left as committed) |
 | Publish workflow: `build uo-docx-export.wasm docx-export` in "Engine modules" | `.github/workflows/publish-packages.yml` |
 
@@ -8703,7 +8703,7 @@ copy of the PDF writer; all of it is deleted.
 
 ### Fonts (the product modules' flow)
 
-The open fonts are `@universal-office/font-files` (a dependency, exact version). Node.js finds it with `createRequire(import.meta.url)`;
+The open fonts are `@universal-office/fonts` (a dependency, exact version). Node.js finds it with `createRequire(import.meta.url)`;
 a browser gets its URL from `configureConverter({ fonts })` (or `import.meta.resolve` where the page has an import map); `fonts` may
 also be the faces themselves or `false`. A call's own `fonts` come first. XLSX and PPTX get every open face (Liberation Sans first:
 the Sheet's "same style" and the Slides' fallback, as `FontResolver.bundledFaces` in the Slides element). DOCX loads open families on
@@ -8756,7 +8756,7 @@ three simpler exporters.
 |---|---|
 | CV-1 | **One exporter per format**: the converter's output is the components' File › Download. DOCX HTML classes become `uw-` (the editor's); the 0.9 `wn-` copy was a second exporter. |
 | CV-2 | **`docxToPdf` is the layout PDF** (the viewer's path, `server-substitute` policy over the given faces): the same PDF the server's `uo_docx_to_pdf` draws with the same fonts installed. |
-| CV-3 | **Fonts optional**: the open fonts of `@universal-office/font-files` by default (Node reads the installed package; browsers configure its URL). |
+| CV-3 | **Fonts optional**: the open fonts of `@universal-office/fonts` by default (Node reads the installed package; browsers configure its URL). |
 | CV-4 | **A fresh instance per conversion**, the compiled module kept (the products' export pattern): a large document does not keep its heap. |
 | CV-5 | **Untrusted by default** (the server path's package caps, the PDF's image/effect caps): the converter is what a server runs on uploads. `trusted: true` lifts them. |
 | CV-6 | **`.xls`/`.doc`/`.ppt` not accepted** by `detectFormat` (as 0.9): the modules for them exist (`uo-xls`, `uo-doc`, `uo-slides-ppt`) but adding inputs is new API, left. |
@@ -9149,7 +9149,7 @@ The PDF exports of `uo-slides-export.wasm` and `uo-sheet-export.wasm` fetch the 
 | New exports: `uo_slides_export_set_cjk_slices(h, ptr, len)` / `uo_sheet_export_set_cjk_slices` (the `cjk-slices.bin` table, consumed; empty drops it; 5 not a table), `uo_slides_export_wanted(h)` / `uo_sheet_export_wanted(h) -> UoBuf` (what the last PDF run asked for and lacked: `family\t0|1` lines, `buf::wanted_lines`). `MAX_FONTS` 64 → 512 in both | `crates/uo-wasm/src/{slides_export.rs, sheet_export.rs, buf.rs}` |
 | JS bindings: `deck.wanted()` / `book.wanted()` → `{ family, bold }[]`, `setCjkSlices(bytes)` | `crates/uo-wasm/js/{slides-export.mjs, sheet-export.mjs}` (+ `.d.mts`) |
 | Engine glue: option `moreFonts(wanted)` of `exportPresentation` / `exportWorkbook` — after a PDF run its answer (`{ fonts, cjkSlices? }`) is added and the PDF runs again, at most 3 more times; what it brought is kept for a trap retry on a fresh instance | `crates/uo-wasm/js/{slides-export-engine.ts, sheet-engine.ts}`; ambient `slides/packages/slides/src/slides-export-engine.d.ts`, `sheet/packages/sheet/src/sheet-engine.d.ts` |
-| Components: `moreFonts: (w) => new PdfScriptFonts(resolver).more(w)` (`@universal-office/fonts`: only the open script substitutes of the list, from the fonts base; a sliced CJK family brings the table first, then its slices) | `slides/packages/slides/src/rust-export.ts`, `sheet/packages/sheet/src/universal-sheet.ts` (`exportNow`) |
+| Components: `moreFonts: (w) => new PdfScriptFonts(resolver).more(w)` (`@universal-office/font-resolver`: only the open script substitutes of the list, from the fonts base; a sliced CJK family brings the table first, then its slices) | `slides/packages/slides/src/rust-export.ts`, `sheet/packages/sheet/src/universal-sheet.ts` (`exportNow`) |
 
 The screen side of Slides (`slides-engine.ts` `fontStackWithFallback(host, family, bold, italic, fallbacks?)`, the optional
 `SlidesPaintHost.fallbackFamilies`, the viewer's `RustSlidesHost.fallbackFamilies`) inserts the Office fallback tail of

@@ -1,7 +1,7 @@
 //! The open stand-ins of the Office symbol fonts, compiled into the native library (feature `symbol-fonts`, plan A5;
 //! record `core/docs/modules/uo-fonts.md`, "Symbol font substitutes"): Shearwater, Shearwater 2, Shearwater 3, Skein and
 //! Countersign from open-metric-fonts (SIL OFL 1.1, licence texts beside the files and in `core/licenses`), the same
-//! files as `@universal-office/font-files` (`shared/fonts/files`, written by `tools/fonts/symbols/fetch.mjs`). Each has
+//! files as `@universal-office/fonts` (`shared/fonts/files`, written by `tools/fonts/symbols/fetch.mjs`). Each has
 //! every code 0x20–0xFF of Wingdings, Wingdings 2, Wingdings 3, Webdings and Symbol in its symbol `cmap` (3,0), with the
 //! original's advances and vertical metrics, so a server finds the catalog's substitute
 //! (`METRIC_SUBSTITUTES`: Wingdings → Shearwater…) without a font folder or an OS package.

@@ -26,21 +26,21 @@ npm install @universal-office/document-viewer
 ```
 
 All the code is inside the package: one ES module plus a folder that must be
-served next to it. Its only dependency is `@universal-office/font-files` (pinned to an exact
+served next to it. Its only dependency is `@universal-office/fonts` (pinned to an exact
 version), the open fonts.
 
 | Path | What it is |
 |---|---|
 | `index.js` | The component (registers `<universal-document-viewer>` on import) |
 | `chunks/` | Parts loaded on demand (hyphenation patterns, rare converters) |
-| `@universal-office/font-files` | Open fonts (Liberation, Carlito, Caladea) used as metric-compatible substitutes (see [Fonts](#fonts)) |
+| `@universal-office/fonts` | Open fonts (Liberation, Carlito, Caladea) used as metric-compatible substitutes (see [Fonts](#fonts)) |
 
 ```js
 import '@universal-office/document-viewer';
 ```
 
 ```html
-<universal-document-viewer src="/report.docx" fonts="/node_modules/@universal-office/font-files"
+<universal-document-viewer src="/report.docx" fonts="/node_modules/@universal-office/fonts"
   style="display:block; height:100vh"></universal-document-viewer>
 ```
 
@@ -55,7 +55,7 @@ with the editor — no need for this package too.
 | Attribute | Values | Description |
 |---|---|---|
 | `src` | URL | Document to fetch and show (same origin or CORS). Reloads when changed. |
-| `fonts` | URL | Folder with the open fonts (the `@universal-office/font-files` package). Default: `../font-files/` relative to `index.js` — the sibling package in `node_modules/@universal-office/`, or the sibling folder when every package is copied to `<base>/<name>/`. Set it when the fonts are served from somewhere else, or when the component is bundled or loaded from a `blob:`/`data:` URL. Read once, on the first layout. |
+| `fonts` | URL | Folder with the open fonts (the `@universal-office/fonts` package). Default: `../fonts/` relative to `index.js` — the sibling package in `node_modules/@universal-office/`, or the sibling folder when every package is copied to `<base>/<name>/`. Set it when the fonts are served from somewhere else, or when the component is bundled or loaded from a `blob:`/`data:` URL. Read once, on the first layout. |
 | `view` | `print` (default) · `read` · `web` | Initial view. |
 | `zoom` | `page-width` (default) · `page-fit` · number or `%` | Initial zoom, e.g. `125` or `125%` (10–800%). |
 | `noselect` | boolean | Turns off text selection. |
@@ -285,14 +285,14 @@ in order, from: fonts the browser can see by name (installed or declared with
 `@font-face`), then **metric-compatible open substitutes** from the `fonts`
 folder (Calibri → Carlito, Cambria → Caladea, Arial → Liberation Sans, Times
 New Roman → Liberation Serif, Courier New → Liberation Mono), then Liberation
-Sans. The open fonts come in `@universal-office/font-files`, installed with
+Sans. The open fonts come in `@universal-office/fonts`, installed with
 this package; serving its folder keeps line breaks right when the reader does
 not have the Office fonts. Text in a script the run's font lacks is drawn with
 the font Word draws it with or, without it, its open substitute (Noto Sans
-Arabic, Noto Sans Devanagari… in `font-files`; Noto Sans/Serif JP, SC, TC and
-KR in slices from `@universal-office/font-files-cjk` — optional: `npm install @universal-office/font-files-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB) — fetched only for CJK text
+Arabic, Noto Sans Devanagari… in `fonts`; Noto Sans/Serif JP, SC, TC and
+KR in slices from `@universal-office/fonts-cjk` — optional: `npm install @universal-office/fonts-cjk` at this package's version when your documents have Chinese, Japanese or Korean text — it is not installed with this package (93 MB) — fetched only for CJK text
 the fonts lack — the slice table `cjk-slices.bin` and the slices that text
-uses — from `<fonts>/cjk/` or the sibling `../font-files-cjk/` folder). The
+uses — from `<fonts>/cjk/` or the sibling `../fonts-cjk/` folder). The
 package also exports `FontResolver` for advanced setups:
 
 ```js
@@ -315,5 +315,5 @@ Input: `.docx`, `.doc` (Word 97–2003, converted in memory). Output: PDF
 
 ## License
 
-MIT. The fonts (`@universal-office/font-files`) are under the SIL OFL 1.1
+MIT. The fonts (`@universal-office/fonts`) are under the SIL OFL 1.1
 and the Apache License 2.0.

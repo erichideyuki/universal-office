@@ -10,7 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@universal-office/ui': src('../../../shared/ui/src/index.ts'),
-      '@universal-office/fonts': src('../../../shared/fonts/src/index.ts'),
+      '@universal-office/font-resolver': src('../../../shared/fonts/src/index.ts'),
       '@universal-office/slides-engine': src('../../../core/crates/uo-wasm/js/slides-engine.ts'),
     },
   },

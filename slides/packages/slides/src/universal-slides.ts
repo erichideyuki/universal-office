@@ -1,6 +1,6 @@
 import { UniversalSlidesViewerElement } from '@universal-office/slides-viewer';
 import type { RustSlides } from '@universal-office/slides-viewer';
-import { DEFAULT_EMBEDDING, type FontEmbeddingSettings } from '@universal-office/fonts';
+import { DEFAULT_EMBEDDING, type FontEmbeddingSettings } from '@universal-office/font-resolver';
 import {
   uiLocale, ColorSchemeWatcher, PluginRegistry, forceColorScheme, onBrowserLangChange, pickLabels, themeMode, uiLang,
   type BarContribution, type ColorScheme, type UiLang,

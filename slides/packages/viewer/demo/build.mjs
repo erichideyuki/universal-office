@@ -21,7 +21,7 @@ const outDir = process.env.DEMO_OUT ? resolve(process.env.DEMO_OUT) : here;
 mkdirSync(outDir, { recursive: true });
 
 const alias = {
-  '@universal-office/fonts': join(ROOT, 'shared', 'fonts', 'src', 'index.ts'),
+  '@universal-office/font-resolver': join(ROOT, 'shared', 'fonts', 'src', 'index.ts'),
   '@universal-office/ui': join(ROOT, 'shared', 'ui', 'src', 'index.ts'),
   '@universal-office/slides-engine': join(ROOT, 'core', 'crates', 'uo-wasm', 'js', 'slides-engine.ts'),
 };

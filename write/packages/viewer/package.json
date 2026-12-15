@@ -12,7 +12,7 @@
     "build:pkg": "node ../../../tools/build-pkg.mjs document-viewer"
   },
   "dependencies": {
-    "@universal-office/fonts": "file:../../../shared/fonts",
+    "@universal-office/font-resolver": "file:../../../shared/fonts",
     "@universal-office/ui": "file:../../../shared/ui"
   },
   "publish": {

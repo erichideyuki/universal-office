@@ -729,7 +729,7 @@ jobs:
           cp target/wasm32-unknown-unknown/wasm/uo_wasm.wasm target/pkg-wasm/uo-compare.wasm
           cd "$GITHUB_WORKSPACE"
           UO_WRITE_WASM="$PWD/core/target/pkg-wasm/uo-write.wasm" UO_WRITE_EDITOR_WASM="$PWD/core/target/pkg-wasm/uo-write-editor.wasm" \
-            UO_REQUIRE_ENGINE_WASM=1 node tools/build-pkg.mjs font-files document-viewer write
+            UO_REQUIRE_ENGINE_WASM=1 node tools/build-pkg.mjs fonts document-viewer write
           # what each package ships in chunks/: its engine modules exactly, and the PDF worker (gate W5) next to them
           test "$(cd write/packages/editor/publish/chunks && LC_ALL=C ls *.wasm | tr '\n' ' ')" = "uo-compare.wasm uo-doc.wasm uo-write-editor.wasm uo-write.wasm "
           test "$(cd write/packages/viewer/publish/chunks && LC_ALL=C ls *.wasm | tr '\n' ' ')" = "uo-doc.wasm uo-write.wasm "

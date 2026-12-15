@@ -1,7 +1,7 @@
 //! The CJK fonts delivered like Google Fonts: Noto Sans/Serif JP, SC, TC and KR (the open substitutes of Word's East
 //! Asian fallback fonts) cut into unicode-range slices so a host downloads only the slices a document uses. The slice
 //! files are `<file>-<weight>-<id>.ttf` (TrueType glyf, SIL OFL 1.1), produced by `tools/fonts/cjk` (`npm run
-//! fonts:cjk`) and shipped in `@universal-office/font-files-cjk`; this module only says which slice holds a code point.
+//! fonts:cjk`) and shipped in `@universal-office/fonts-cjk`; this module only says which slice holds a code point.
 //! The tables are generated from the committed manifest `tools/fonts/cjk/cjk-slices.json` (`gen-table.mjs`, checked by
 //! `tests/cjk_slices.rs`) and checked in as `cjk_slices_tables.rs`. Record: `core/docs/modules/uo-fonts.md`, "CJK slices
 //! (2026-12)".
@@ -16,7 +16,7 @@
 //! - the compiled-in one ([`families`], [`family`], [`slice_of`]), for the tools and the tests; nothing in an engine module
 //!   refers to it, so no `.wasm` carries its ~290 KB;
 //! - [`CjkSliceTable`], the same data read at run time from `cjk-slices.bin` (written by `gen-table.mjs` next to the
-//!   slices, shipped in `@universal-office/font-files-cjk`): the browser's Write module gets it only when a document has
+//!   slices, shipped in `@universal-office/fonts-cjk`): the browser's Write module gets it only when a document has
 //!   CJK text its fonts lack (`FontRegistry::set_cjk_slices`), and then lays such text out with the synthetic families
 //!   `"<Family>#<slice id>"` ([`slice_family`]) the host fetches one file each.
 

@@ -43,7 +43,7 @@ export async function loadBarKit(lang?: UiLang): Promise<UniversalWriteBarKit> {
 export { TEMPLATE_DOCUMENT_POLICY, FORMATTING_POLICY_PRESETS } from './formatting-policy.js';
 export type { FormattingPolicy, CharacterFormat, ListKind } from './formatting-policy.js';
 // resolvedor de fontes único dos apps: o host configura base/fontes do SO nele
-export { FontResolver, type HostFontFace, type HostFontProvider } from '@universal-office/fonts';
+export { FontResolver, type HostFontFace, type HostFontProvider } from '@universal-office/font-resolver';
 export { createMentionPlugin, type MentionData, type MentionPluginOptions } from './mention-plugin.js';
 export type {
   UniversalWriteDocumentSource,

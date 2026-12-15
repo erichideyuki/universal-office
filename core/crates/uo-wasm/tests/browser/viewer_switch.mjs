@@ -83,7 +83,7 @@ const statsEntry = `export { loadViewerModule, viewerModuleLoaded, WriteError, _
 writeFileSync(join(outDir, 'entry.mjs'), driver);
 writeFileSync(join(outDir, 'stats.mjs'), statsEntry);
 const INTERNAL = {
-  '@universal-office/fonts': 'shared/fonts/src/index.ts',
+  '@universal-office/font-resolver': 'shared/fonts/src/index.ts',
   '@universal-office/ui': 'shared/ui/src/index.ts',
 };
 const alias = Object.fromEntries(Object.entries(INTERNAL).map(([n, f]) => [n, join(repo, f)]));

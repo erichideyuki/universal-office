@@ -2,7 +2,7 @@
 // esbuild). Expõe window.harness com loadBook/paintRegion para o Playwright:
 // cada aba é pintada a 100% na região A1..(nCols, nRows) em canvas de tamanho
 // EXATO — o mesmo recorte que o oráculo exporta como imagem vinculada (câmera).
-import { FontResolver } from '@universal-office/fonts';
+import { FontResolver } from '@universal-office/font-resolver';
 import '../../packages/sheet/src/universal-sheet';
 import type { UniversalSheetElement } from '../../packages/sheet/src/universal-sheet';
 

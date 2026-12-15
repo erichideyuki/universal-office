@@ -37,7 +37,7 @@ const alias = {
   '@universal-office/docx-core': S('write/packages/docx-core/src/index.ts'),
   '@universal-office/docx-layout': S('write/packages/docx-layout/src/index.ts'),
   '@universal-office/drawingml': S('shared/drawingml/src/index.ts'),
-  '@universal-office/fonts': S('shared/fonts/src/index.ts'),
+  '@universal-office/font-resolver': S('shared/fonts/src/index.ts'),
   '@universal-office/ui': S('shared/ui/src/index.ts'),
 };
 await esbuild.build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: join(tmp, 'ts.mjs'), alias, nodePaths: [join(root, 'write/node_modules')], logLevel: 'error' });

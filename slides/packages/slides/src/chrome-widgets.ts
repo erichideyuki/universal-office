@@ -5,7 +5,7 @@ import {
   OFFICE_COLORS, colorGrid, ripple, symbol, toggleMenu,
   type BarContext, type BarItem, type GalleryConfig, type MenuEntry, type MenuItem,
 } from '@universal-office/ui';
-import { FontResolver } from '@universal-office/fonts';
+import { FontResolver } from '@universal-office/font-resolver';
 import { ICON_SIZE, SHAPE_ICONS } from './chrome-shape-icons.js';
 import type { UniversalSlidesElement } from './universal-slides.js';
 import type { SlidesApp } from './chrome-app.js';
