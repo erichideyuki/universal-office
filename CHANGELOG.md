@@ -29,6 +29,17 @@ Changes per version of the published UniversalOffice packages (npm
   pivot tables overlapping it, comments and multi-cell links in it, and Remove Duplicates over hidden rows. Filter criteria other than value lists (dates, custom,
   top 10, colors) are kept as they were.
 
+
+### Sheet: rename, delete, move, hide and color sheet tabs
+
+- Double-click a tab to rename it; right-click for Insert, Delete, Rename, Move, Tab Color, Hide and Unhide (also in Home ›
+  Cells › Format and the Format menu), as Excel: a rename rewrites formulas in every sheet, defined names, validations,
+  conditional formats, links, charts and pivot sources; a delete asks first, turns references to the sheet into `#REF!` and
+  removes its drawings, tables and comments. Hidden sheets have no tab and Ctrl+PageUp/PageDown skip them. Not undoable, as in
+  Excel. New API: `getSheetStates`, `getTabColors`, `renameSheet`, `deleteSheet`, `moveSheet`, `setSheetHidden`,
+  `setTabColor`, types `SheetVisibility`, `SheetTabResult`.
+- Refused, with a message and nothing changed: invalid or taken names, hiding or deleting the last visible sheet, deleting a
+  sheet a pivot table reads, and any of them when the workbook structure is protected.
 ## 0.11.0 — 2026-12-14
 
 All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/fonts` 0.11.0 and name

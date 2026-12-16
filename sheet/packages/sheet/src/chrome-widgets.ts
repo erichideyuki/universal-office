@@ -282,7 +282,7 @@ export const bordersMenu = (): MenuEntry[] => [
 export const mergeMenu = (): MenuEntry[] => ['merge:center', 'merge:across', 'merge:cells', 'merge:off'];
 export const autosumMenu = (): MenuEntry[] => ['autosum:sum', 'autosum:average', 'autosum:count', 'autosum:max', 'autosum:min', '-', 'function'];
 export const insertMenu = (): MenuEntry[] => ['cells:insertShift', '-', 'rows:insert', 'cols:insert', '-', 'sheet:insert'];
-export const deleteMenu = (): MenuEntry[] => ['cells:deleteShift', '-', 'rows:delete', 'cols:delete'];
+export const deleteMenu = (): MenuEntry[] => ['cells:deleteShift', '-', 'rows:delete', 'cols:delete', '-', 'sheet:delete'];
 export const clearMenu = (): MenuEntry[] => ['clear:all', 'clear:formats', 'clear:contents'];
 export const fillMenu = (): MenuEntry[] => ['fill:down', 'fill:right'];
 export const freezeMenu = (): MenuEntry[] => ['freeze:panes', 'freeze:topRow', 'freeze:firstCol', '-', 'freeze:off'];
@@ -290,10 +290,30 @@ export const findMenu = (): MenuEntry[] => ['find', 'replace', 'goto'];
 export const sortFilterMenu = (): MenuEntry[] => ['sort:asc', 'sort:desc', 'sort:custom', '-', 'filter:toggle', 'filter:clear', 'filter:reapply'];
 export const pasteMenu = (): MenuEntry[] => ['paste', 'paste:values'];
 export const alignMenu = (): MenuEntry[] => ['align:left', 'align:center', 'align:right', '-', 'valign:top', 'valign:center', 'valign:bottom', '-', 'indent', 'outdent', '-', 'wrap'];
-/** Formatar (grupo Células do Excel): tamanho, visibilidade e Formatar Células. */
-export const formatCellsMenu = (): MenuEntry[] => [
+/** Tab Color: No Color, the Office palette and More Colors (the active sheet's tab). */
+export const tabColorMenu = (env: WidgetEnv, ctx: BarContext): MenuEntry[] => {
+  const pick = (hex: string): void => { env.ctl.setTabColor(hex); ctx.after(); };
+  const cur = env.el.getTabColors()[env.el.activeSheet] ?? undefined;
+  return [
+    { id: 'tabColor:none', label: { en: 'No Color', pt: 'Sem Cor', es: 'Sin color' }, swatch: '', onClick: () => { env.ctl.setTabColor(null); ctx.after(); } },
+    { content: (close) => colorGrid({ colors: OFFICE_COLORS.map((h) => ({ value: `#${h}`, css: `#${h}` })), selected: cur, onPick: pick, close }) },
+    moreColors(ctx, t(ctx, { en: 'More colors…', pt: 'Mais cores…', es: 'Más colores…' }), pick),
+  ];
+};
+
+/** The sheet commands of Format › Organize Sheets and of a tab's own menu (as Excel's). */
+export const sheetMenu = (env: WidgetEnv, ctx: BarContext): MenuEntry[] => [
+  'sheet:rename', 'sheet:move',
+  { id: 'tabColor', label: { en: 'Tab Color', pt: 'Cor da Guia', es: 'Color de pestaña' }, icon: 'palette', submenu: () => tabColorMenu(env, ctx) },
+  '-', 'sheet:hide', 'sheet:unhide',
+];
+
+/** Formatar (grupo Células do Excel): tamanho, visibilidade, organizar planilhas e Formatar Células. */
+export const formatCellsMenu = (env: WidgetEnv, ctx: BarContext): MenuEntry[] => [
   'row:height', 'row:autofit', '-', 'col:width', 'col:autofit', '-',
-  { id: 'hideUnhide', label: { en: 'Hide & unhide', pt: 'Ocultar e reexibir', es: 'Ocultar y mostrar' }, icon: 'visibility_off', submenu: ['row:hide', 'col:hide', '-', 'row:unhide', 'col:unhide'] },
+  { id: 'hideUnhide', label: { en: 'Hide & unhide', pt: 'Ocultar e reexibir', es: 'Ocultar y mostrar' }, icon: 'visibility_off', submenu: ['row:hide', 'col:hide', 'sheet:hide', '-', 'row:unhide', 'col:unhide', 'sheet:unhide'] },
+  '-',
+  { id: 'organizeSheets', label: { en: 'Organize sheets', pt: 'Organizar planilhas', es: 'Organizar hojas' }, icon: 'tab', submenu: () => ['sheet:rename', 'sheet:move', { id: 'tabColor', label: { en: 'Tab Color', pt: 'Cor da Guia', es: 'Color de pestaña' }, icon: 'palette', submenu: () => tabColorMenu(env, ctx) }] },
   '-', 'dlg:formatCells',
 ];
 

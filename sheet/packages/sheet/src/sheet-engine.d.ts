@@ -117,7 +117,7 @@ declare module '@universal-office/sheet-editor-engine' {
 
   export interface SheetEditState {
     sheet: number; col: number; row: number; range: [number, number, number, number];
-    sheets: string[]; canUndo: boolean; canRedo: boolean; undoLabel: string | null; redoLabel: string | null;
+    sheets: string[]; sheetStates?: ('visible' | 'hidden' | 'veryHidden')[]; tabColors?: (string | null)[]; canUndo: boolean; canRedo: boolean; undoLabel: string | null; redoLabel: string | null;
     dirty: boolean; frozen: [number, number]; gridlines: boolean; clip: boolean;
     bar: { formula: string; edit: string; ghost: boolean };
     editing: { col: number; row: number; text: string } | null;

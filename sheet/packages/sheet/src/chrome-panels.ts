@@ -3,7 +3,7 @@
 // planilhas e a BARRA DE STATUS (soma/média/contagem da seleção e zoom), como
 // no Excel.
 import { pickLabels, renderItem, ripple, symbol, toggleMenu, type BarContext, type MenuItem, type RenderedItem } from '@universal-office/ui';
-import type { UniversalSheetElement } from './universal-sheet.js';
+import type { UniversalSheetElement, SheetTabResult } from './universal-sheet.js';
 import type { SheetApp } from './chrome-app.js';
 import { ZOOMS } from './chrome-commands.js';
 import { ICONS } from './chrome-icons.js';
@@ -123,12 +123,18 @@ export class SheetTabs {
 
   sync(): void {
     for (const r of this.items) r.sync();
+    if (this.renaming) return;
     const names = this.sheet.getSheetNames();
-    const key = names.join('\u0000');
+    const states = this.sheet.getSheetStates();
+    const colors = this.sheet.getTabColors();
+    const key = names.map((n, i) => `${n}\u0001${states[i]}\u0001${colors[i] ?? ''}`).join('\u0000');
     const active = this.sheet.activeSheet;
     if (key !== this.names) {
       this.names = key;
-      this.list.replaceChildren(...names.map((n, i) => {
+      const tabs: HTMLElement[] = [];
+      names.forEach((n, i) => {
+        // hidden sheets have no tab (Unhide lists them)
+        if (states[i] !== 'visible') return;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'us-tab';
@@ -136,22 +142,82 @@ export class SheetTabs {
         b.setAttribute('role', 'tab');
         b.textContent = n;
         b.title = n;
+        const c = colors[i];
+        if (c) b.style.setProperty('--us-tab-color', c);
+        b.classList.toggle('us-tab-colored', !!c);
         b.addEventListener('mousedown', (e) => e.preventDefault());
         b.addEventListener('click', () => { this.sheet.selectSheet(i); this.sheet.focus(); });
+        // as Excel: double-click renames, right-click opens the tab menu (on the clicked tab)
+        b.addEventListener('dblclick', () => this.beginRename(i));
+        b.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.sheet.selectSheet(i);
+          this.el.dispatchEvent(new CustomEvent('us-tab-menu', { bubbles: true, composed: true, detail: { index: i, x: e.clientX, y: e.clientY } }));
+        });
         ripple(b);
-        return b;
-      }));
+        tabs.push(b);
+      });
+      this.list.replaceChildren(...tabs);
       this.active = -1;
     }
     if (active !== this.active) {
       this.active = active;
-      this.list.querySelectorAll<HTMLElement>('.us-tab').forEach((b, i) => {
-        b.classList.toggle('uo-on', i === active);
-        b.setAttribute('aria-selected', String(i === active));
-        if (i === active) b.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      this.list.querySelectorAll<HTMLElement>('.us-tab').forEach((b) => {
+        const on = Number(b.dataset['sheet']) === active;
+        b.classList.toggle('uo-on', on);
+        b.setAttribute('aria-selected', String(on));
+        if (on) b.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
       });
     }
   }
+
+  private renaming = false;
+
+  /** Rename in place: the tab becomes a text box; Enter renames, Escape or a refused name keeps the old one. False when the tab isn't shown. */
+  beginRename(i: number): boolean {
+    const b = this.list.querySelector<HTMLElement>(`.us-tab[data-sheet="${i}"]`);
+    if (!b || this.renaming || this.el.hidden) return false;
+    const old = this.sheet.getSheetNames()[i] ?? '';
+    const input = document.createElement('input');
+    input.className = 'us-tab-rename';
+    input.value = old;
+    input.maxLength = 31;
+    input.setAttribute('aria-label', old);
+    input.size = Math.max(4, old.length + 1);
+    this.renaming = true;
+    // a sibling of the tab, not inside it: keys typed in a field inside a button can press the button
+    b.hidden = true;
+    b.after(input);
+    input.focus();
+    input.select();
+    let done = false;
+    const finish = (commit: boolean): void => {
+      if (done) return;
+      done = true;
+      this.renaming = false;
+      input.remove();
+      b.hidden = false;
+      const v = input.value;
+      this.names = '';
+      if (commit && v !== old) {
+        const r = this.sheet.renameSheet(i, v);
+        if (r !== 'ok' && r !== 'error') this.onRefused(r);
+      }
+      this.sync();
+      this.sheet.focus();
+    };
+    input.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    });
+    input.addEventListener('input', () => { input.size = Math.max(4, input.value.length + 1); });
+    input.addEventListener('blur', () => finish(true));
+    return true;
+  }
+
+  /** Set by the chrome: shows why a tab command changed nothing. */
+  onRefused: (why: Exclude<SheetTabResult, 'ok' | 'error'>) => void = () => {};
 }
 
 /** Barra de status: mensagem, estatísticas da seleção (Média, Contagem, Soma) e zoom. */

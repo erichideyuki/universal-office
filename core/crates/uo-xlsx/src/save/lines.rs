@@ -28,7 +28,7 @@ pub(crate) struct FrameShift<'a> {
 }
 
 /// `&amp;` `&lt;` `&gt;` `&quot;` `&apos;` and numeric references back to text.
-fn unescape(s: &str) -> String {
+pub(super) fn unescape(s: &str) -> String {
     if !s.contains('&') {
         return s.to_owned();
     }
@@ -65,19 +65,23 @@ fn unescape(s: &str) -> String {
 }
 
 /// The value of attribute `name` of a start tag (`None`: absent), with its byte range in the tag.
-fn attr(tag: &str, name: &str) -> Result<Option<(String, std::ops::Range<usize>)>, SaveError> {
+pub(super) fn attr(tag: &str, name: &str) -> Result<Option<(String, std::ops::Range<usize>)>, SaveError> {
     let re = Rx::new(&format!(r#"\s{name}\s*=\s*(?:"([^"]*)"|'([^']*)')"#))?;
     Ok(re.find(tag, 0).and_then(|m| m.group(1).or_else(|| m.group(2))).map(|r| (unescape(&tag[r.clone()]), r)))
 }
 
 /// The tag with attribute value `range` replaced.
-fn with_attr(tag: &str, range: std::ops::Range<usize>, value: &str) -> String {
+pub(super) fn with_attr(tag: &str, range: std::ops::Range<usize>, value: &str) -> String {
     format!("{}{}{}", &tag[..range.start], esc_attr(value), &tag[range.end..])
 }
 
 /// Each element `<p:name …/>` or `<p:name …>…</p:name>` (no nesting of the same name) of `xml`, rewritten by `f`
 /// (`None`: removed).
-fn each_element(xml: &str, name: &str, mut f: impl FnMut(&str) -> Result<Option<String>, SaveError>) -> Result<String, SaveError> {
+pub(super) fn each_element(
+    xml: &str,
+    name: &str,
+    mut f: impl FnMut(&str) -> Result<Option<String>, SaveError>,
+) -> Result<String, SaveError> {
     let open = Rx::new(&format!(r"<((?:[A-Za-z_][\w.-]*:)?){name}(?=[\s/>])[^>]*?(/?)>"))?;
     let mut out = String::with_capacity(xml.len());
     let mut pos = 0;
@@ -106,7 +110,7 @@ fn each_element(xml: &str, name: &str, mut f: impl FnMut(&str) -> Result<Option<
 }
 
 /// The start tag of an element's text.
-fn start_tag(el: &str) -> &str {
+pub(super) fn start_tag(el: &str) -> &str {
     el.find('>').map_or(el, |i| &el[..=i])
 }
 

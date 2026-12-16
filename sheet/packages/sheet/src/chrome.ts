@@ -13,7 +13,7 @@ import {
   pickLabels, showToast, extendCompact, extendRibbon, hideInCompact, hideInRibbon,
   type BarContext, type BarContribution, type BarHandle, type BarNoticeTone, type MenuEntry, type UiLang,
 } from '@universal-office/ui';
-import type { UniversalSheetElement } from './universal-sheet.js';
+import type { SheetTabResult, UniversalSheetElement } from './universal-sheet.js';
 import { appFor, looksLikeWorkbook, type SheetApp } from './chrome-app.js';
 import { registerSheetCommands, type ChromeCtl } from './chrome-commands.js';
 import { compactLayout, ribbonLayout } from './chrome-layout.js';
@@ -22,10 +22,10 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmMerge, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, filterMenu,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
-import type { WidgetEnv } from './chrome-widgets.js';
+import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
 
 export type { UniversalSheetHost, UniversalSheetHostFile, UniversalSheetExportKind } from './chrome-host.js';
 
@@ -103,6 +103,13 @@ export const CHROME_CSS = /* css */ `
   color: var(--u-color-primary, #2e8b4e); font-weight: 600;
   background: color-mix(in srgb, var(--u-color-primary, #2e8b4e) 12%, transparent);
 }
+.us-tab.us-tab-colored { box-shadow: inset 0 -3px 0 var(--us-tab-color); }
+.us-tab.us-tab-colored.uo-on { box-shadow: inset 0 -2px 0 var(--us-tab-color); }
+.us-tab-rename {
+  font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 8px; flex: none; min-width: 4ch;
+  border: 1px solid var(--u-color-primary, #2e8b4e); background: var(--u-color-surface, light-dark(#fff, #1b1b1f)); color: inherit;
+}
+.us-sheet-list { width: 100%; }
 .us-tabs-row .uo-btn { height: 28px; min-width: 28px; }
 .us-tabs-row .uo-ic { width: 18px; height: 18px; }
 
@@ -249,6 +256,12 @@ class SheetChrome {
       if (!hidden.has('view:sheetTabs') && !hidden.has('sheetTabs')) {
         this.tabs = new SheetTabs(el, this.ctx);
         this.tabs.el.hidden = app.prefs.get('sheetTabs') === '0';
+        this.tabs.onRefused = (why) => this.flash(this.L.tabRefused(why));
+        // a tab's own menu (right-click), as Excel's
+        this.tabs.el.addEventListener('us-tab-menu', ((e: CustomEvent<{ x: number; y: number }>) => {
+          const items: MenuEntry[] = ['sheet:insert', 'sheet:delete', '-', ...sheetMenu(env, this.ctx)];
+          openMenu(items, { x: e.detail.x, y: e.detail.y }, { lang: this.lang, registry: this.reg, layer: this.layer, onClose: () => this.after() });
+        }) as EventListener, { signal: this.ac.signal });
         bottomEl.appendChild(this.tabs.el);
       }
       this.status = new StatusBar(el, app, this.ctx);
@@ -358,6 +371,36 @@ class SheetChrome {
         try { this.flash(this.L.sheetAdded(this.el.addSheet())); } catch (e) { this.flash(this.L.failed(String(e))); }
         this.after();
       },
+      renameSheet: () => {
+        if (this.tabs?.beginRename(this.el.activeSheet)) return;
+        void (async () => {
+          const v = await renameSheetDialog(d());
+          if (v !== null) this.tabResult(this.el.renameSheet(this.el.activeSheet, v));
+        })();
+      },
+      deleteSheet: () => {
+        void (async () => {
+          const i = this.el.activeSheet;
+          if (!(await confirmDeleteSheet(d(), this.el.getSheetNames()[i] ?? ''))) return;
+          this.tabResult(this.el.deleteSheet(i));
+        })();
+      },
+      moveSheet: () => {
+        void (async () => {
+          const i = this.el.activeSheet;
+          const to = await moveSheetDialog(d());
+          if (to !== null) this.tabResult(this.el.moveSheet(i, to));
+        })();
+      },
+      hideSheet: () => this.tabResult(this.el.setSheetHidden(this.el.activeSheet, true)),
+      unhideSheet: () => {
+        void (async () => {
+          const i = await unhideSheetDialog(d());
+          if (i === null) return;
+          if (this.tabResult(this.el.setSheetHidden(i, false))) this.el.selectSheet(i);
+        })();
+      },
+      setTabColor: (color) => { this.tabResult(this.el.setTabColor(this.el.activeSheet, color)); },
       toolbarMode: () => this.mode(),
       setToolbarMode: (m) => {
         this.app.prefs.set('toolbar', m);
@@ -418,6 +461,14 @@ class SheetChrome {
     this.formula?.sync();
     this.tabs?.sync();
     this.status?.sync();
+  }
+
+  /** A sheet tab command's answer: refusals are flashed; true when it went through. */
+  private tabResult(r: SheetTabResult): boolean {
+    // 'error' was already reported by the component
+    if (r !== 'ok' && r !== 'error') this.flash(this.L.tabRefused(r));
+    this.after();
+    return r === 'ok';
   }
 
   flash(msg: string): void {

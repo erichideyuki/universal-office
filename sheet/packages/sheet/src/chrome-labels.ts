@@ -38,6 +38,14 @@ export const LABELS = {
       object: '⚠ A comment or a link over several cells is in the way',
       hidden: '⚠ Show the hidden or filtered rows first',
     } as Record<string, string>)[why] ?? '⚠ Nothing was changed',
+    tabRefused: (why: string) => ({
+      badName: '⚠ A sheet name can\'t be blank, be longer than 31 characters, use : \\ / ? * [ ] or start or end with an apostrophe',
+      taken: '⚠ That name is already taken. Try a different one',
+      lastVisible: '⚠ A workbook must contain at least one visible sheet',
+      pivot: '⚠ A PivotTable uses data on this sheet',
+      protected: '⚠ The workbook structure is protected',
+      noSheet: '⚠ That sheet no longer exists',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was changed',
     duplicates: (removed: number, remaining: number) => removed
       ? `${removed} duplicate ${removed === 1 ? 'value' : 'values'} found and removed; ${remaining} unique ${remaining === 1 ? 'value remains' : 'values remain'}`
       : 'No duplicate values found',
@@ -80,6 +88,14 @@ export const LABELS = {
       object: '⚠ Um comentário ou um link sobre várias células está no caminho',
       hidden: '⚠ Reexiba antes as linhas ocultas ou filtradas',
     } as Record<string, string>)[why] ?? '⚠ Nada foi alterado',
+    tabRefused: (why: string) => ({
+      badName: '⚠ O nome da planilha não pode ficar em branco, passar de 31 caracteres, usar : \\ / ? * [ ] nem começar ou terminar com apóstrofo',
+      taken: '⚠ Esse nome já está em uso. Tente outro',
+      lastVisible: '⚠ A pasta de trabalho precisa ter ao menos uma planilha visível',
+      pivot: '⚠ Uma Tabela Dinâmica usa dados desta planilha',
+      protected: '⚠ A estrutura da pasta de trabalho está protegida',
+      noSheet: '⚠ Essa planilha não existe mais',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi alterado',
     duplicates: (removed: number, remaining: number) => removed
       ? `${removed} ${removed === 1 ? 'valor duplicado encontrado e removido' : 'valores duplicados encontrados e removidos'}; ${remaining} ${remaining === 1 ? 'valor exclusivo permanece' : 'valores exclusivos permanecem'}`
       : 'Nenhum valor duplicado encontrado',
@@ -121,6 +137,14 @@ export const LABELS = {
       table: '⚠ Hay una tabla o tabla dinámica en el camino',
       object: '⚠ Hay un comentario o un vínculo sobre varias celdas en el camino',
       hidden: '⚠ Muestre antes las filas ocultas o filtradas',
+    } as Record<string, string>)[why] ?? '⚠ No se cambió nada',
+    tabRefused: (why: string) => ({
+      badName: '⚠ El nombre de la hoja no puede estar en blanco, tener más de 31 caracteres, usar : \\ / ? * [ ] ni empezar o terminar con apóstrofo',
+      taken: '⚠ Ese nombre ya está en uso. Pruebe con otro',
+      lastVisible: '⚠ Un libro debe contener al menos una hoja visible',
+      pivot: '⚠ Una tabla dinámica usa datos de esta hoja',
+      protected: '⚠ La estructura del libro está protegida',
+      noSheet: '⚠ Esa hoja ya no existe',
     } as Record<string, string>)[why] ?? '⚠ No se cambió nada',
     duplicates: (removed: number, remaining: number) => removed
       ? `Se encontraron y quitaron ${removed} ${removed === 1 ? 'valor duplicado' : 'valores duplicados'}; ${remaining === 1 ? 'queda 1 valor único' : `quedan ${remaining} valores únicos`}`

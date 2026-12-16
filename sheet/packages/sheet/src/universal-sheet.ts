@@ -2068,6 +2068,71 @@ export class UniversalSheetElement extends HTMLElement {
     return r.result === 'ok' ? null : (r.result as LinesRefusal);
   }
 
+  // ───────────────────────── SHEET TABS ─────────────────────────
+  // Rename, Delete, Move, Hide/Unhide and Tab Color. As in Excel they cannot be undone: the session saves, edits the package and
+  // opens it again (the undo restarts, the unsaved changes stay). Indexes are those of `getSheetNames()`.
+
+  /** The visibility of every sheet, in the order of `getSheetNames()` (`hidden` sheets are listed by Unhide, `veryHidden` ones are not). */
+  getSheetStates(): SheetVisibility[] {
+    const st = this.rustState?.sheetStates;
+    return this.getSheetNames().map((_, i) => st?.[i] ?? 'visible');
+  }
+
+  /** The tab color of every sheet (`#RRGGBB`), or `null`. */
+  getTabColors(): (string | null)[] {
+    const c = this.rustState?.tabColors;
+    return this.getSheetNames().map((_, i) => c?.[i] ?? null);
+  }
+
+  /**
+   * Renames sheet `i`. Formulas, defined names, links, charts and pivot sources that name it follow. Refused (`badName`): empty,
+   * over 31 characters, `: \ / ? * [ ]`, a leading or trailing `'`, or `History`; `taken`: another sheet has the name (case ignored).
+   */
+  renameSheet(i: number, name: string): SheetTabResult { return this.tabOp('rename_sheet', [i, name]); }
+
+  /** Deletes sheet `i`: references to it become `#REF!`, its tables, drawings and comments go. `lastVisible` keeps one visible sheet. */
+  deleteSheet(i: number): SheetTabResult { return this.tabOp('delete_sheet', [i]); }
+
+  /** Moves sheet `i` to tab position `to` (an index after the move) and shows it. */
+  moveSheet(i: number, to: number): SheetTabResult { return this.tabOp('move_sheet', [i, to]); }
+
+  /** Hides (or shows) sheet `i`. Hiding the active sheet shows the next visible one; `lastVisible` keeps one visible sheet. */
+  setSheetHidden(i: number, hidden: boolean): SheetTabResult { return this.tabOp('set_sheet_hidden', [i, hidden ? '1' : '0']); }
+
+  /** The tab color of sheet `i` (`#RRGGBB`), or `null` for No Color. */
+  setTabColor(i: number, color: string | null): SheetTabResult { return this.tabOp('set_tab_color', [i, color ?? '']); }
+
+  /** A tab command: on `ok` the workbook was opened again, so every view is rebuilt. */
+  private tabOp(op: string, args: (string | number)[]): SheetTabResult {
+    const e = this.need(op);
+    try {
+      if (this.editing) this.commitEdit();
+      this.pushSelection(e);
+      const r = e.cmd(op, ...args);
+      if (r.result !== 'ok') { this.applyState(r.state); this.syncChrome(); return r.result as SheetTabResult; }
+      this.hideCommentTip();
+      // the book was opened again: its rows to fit are measured before the views read their sizes
+      if (r.state.fit) { try { e.settleFit(this.host_(), r.state); } catch { /* measured at the next change */ } }
+      // the name the active sheet has after the command: when it is still shown, its scroll and selection stay
+      const keep = op === 'rename_sheet' && args[0] === this.sheetIndex ? String(args[1]) : this.sheetNames[this.sheetIndex];
+      const [sx, sy] = [this.scrollX, this.scrollY];
+      this.views = [];
+      this.buildViews();
+      if (keep !== undefined && this.sheetNames[this.sheetIndex] === keep && this.rustState) {
+        this.scrollX = sx;
+        this.scrollY = sy;
+        this.applyState(this.rustState);
+      }
+      this.changed('sheet');
+      this.emitSelection();
+      this.paint();
+      return 'ok';
+    } catch (x) {
+      this.commandFailed(op, x);
+      return 'error';
+    }
+  }
+
   // ───────────────────────── SORT AND FILTER ─────────────────────────
 
   /**
@@ -2636,6 +2701,12 @@ function colLetters(col: number): string {
 
 /** A block of cells, 1-based and inclusive. */
 export interface SheetRange { c1: number; r1: number; c2: number; r2: number }
+
+/** The visibility of a sheet (`<sheet state>`). */
+export type SheetVisibility = 'visible' | 'hidden' | 'veryHidden';
+
+/** The answer of a sheet tab command: `ok`, or why nothing changed. */
+export type SheetTabResult = 'ok' | 'noSheet' | 'badName' | 'taken' | 'lastVisible' | 'pivot' | 'protected' | 'error';
 
 /** Why Sort, Remove Duplicates or Filter changed nothing. */
 export type SortRefusal = 'noSheet' | 'empty' | 'merge' | 'array' | 'table' | 'object' | 'hidden' | 'error';

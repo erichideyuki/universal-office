@@ -22,7 +22,7 @@ use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
     AutoSum, BorderKind, ClearKind, EditResult, FindOptions, HistoryLimits, LinesRefusal, MergeKind, NumFmtArg, Rect, Session, SessionOpts,
-    SortKey, SortRefusal,
+    SheetState, SortKey, SortRefusal, TabRefusal,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -208,6 +208,8 @@ fn num(x: f64) -> String {
 fn state(s: &mut Session) -> String {
     let sel = s.selection();
     let names: Vec<String> = s.sheet_names().iter().map(|n| js(n)).collect();
+    let states: Vec<&str> = s.sheet_states().into_iter().map(sheet_state).collect();
+    let colors: Vec<String> = s.tab_colors().iter().map(|c| c.as_deref().map_or_else(|| "null".to_owned(), js)).collect();
     let (fc, fr) = s.frozen_panes();
     let bar = if sel.sheet < s.views.len() { s.bar_text(sel.sheet, sel.col, sel.row) } else { Default::default() };
     let editing = s
@@ -216,7 +218,7 @@ fn state(s: &mut Session) -> String {
         .map_or_else(|| "null".to_owned(), |e| format!("{{\"col\":{},\"row\":{},\"text\":{}}}", e.col, e.row, js16(&e.text)));
     let label = |l: Option<&str>| l.map_or_else(|| "null".to_owned(), js);
     format!(
-        "{{\"sheet\":{},\"col\":{},\"row\":{},\"range\":[{},{},{},{}],\"sheets\":[{}],\"canUndo\":{},\"canRedo\":{},\"undoLabel\":{},\"redoLabel\":{},\"dirty\":{},\"frozen\":[{fc},{fr}],\"gridlines\":{},\"clip\":{},\"bar\":{{\"formula\":{},\"edit\":{},\"ghost\":{}}},\"editing\":{editing},\"fit\":{}}}",
+        "{{\"sheet\":{},\"col\":{},\"row\":{},\"range\":[{},{},{},{}],\"sheets\":[{}],\"sheetStates\":[{}],\"tabColors\":[{}],\"canUndo\":{},\"canRedo\":{},\"undoLabel\":{},\"redoLabel\":{},\"dirty\":{},\"frozen\":[{fc},{fr}],\"gridlines\":{},\"clip\":{},\"bar\":{{\"formula\":{},\"edit\":{},\"ghost\":{}}},\"editing\":{editing},\"fit\":{}}}",
         sel.sheet,
         sel.col,
         sel.row,
@@ -225,6 +227,8 @@ fn state(s: &mut Session) -> String {
         sel.range.c2,
         sel.range.r2,
         names.join(","),
+        states.iter().map(|x| js(x)).collect::<Vec<_>>().join(","),
+        colors.join(","),
         s.can_undo(),
         s.can_redo(),
         label(s.undo_label()),
@@ -425,6 +429,7 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
     let args: Vec<&str> = owned.iter().map(String::as_str).collect();
     let s = &mut e.session;
     let a0 = args.first().copied().unwrap_or("");
+    let n0: usize = a0.parse().unwrap_or(usize::MAX);
     let dash = "null".to_owned();
     Ok(match op {
         "state" => (dash, false),
@@ -552,6 +557,11 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
         }
         // sort header(0|1) keys(col:a|d,…) range(c1,r1,c2,r2|-): `"ok"` or the refusal (`noSheet`, `empty`, `merge`,
         // `array`, `table`, `object`; nothing changed)
+        "rename_sheet" => tab_result(s.rename_sheet(n0, args.get(1).copied().unwrap_or("")))?,
+        "delete_sheet" => tab_result(s.delete_sheet(n0))?,
+        "move_sheet" => tab_result(s.move_sheet(n0, args.get(1).and_then(|x| x.parse().ok()).unwrap_or(usize::MAX)))?,
+        "set_sheet_hidden" => tab_result(s.set_sheet_hidden(n0, args.get(1).copied() == Some("1")))?,
+        "set_tab_color" => tab_result(s.set_tab_color(n0, args.get(1).copied().filter(|c| !c.is_empty() && *c != "null")))?,
         "sort" => {
             let keys: Vec<SortKey> = args
                 .get(1)
@@ -560,7 +570,7 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
                 .split(',')
                 .filter_map(|k| {
                     let (c, d) = k.split_once(':').unwrap_or((k, "a"));
-                    Some(SortKey { col: c.trim().parse().ok()?, descending: d == "d" })
+                    Some(SortKey { col: c.trim_matches(' ').parse().ok()?, descending: d == "d" })
                 })
                 .collect();
             sort_result(s.sort(rect_arg(args.get(2)), &keys, a0 == "1").map(|()| js("ok")))
@@ -1310,6 +1320,34 @@ fn sort_refusal(why: SortRefusal) -> &'static str {
     }
 }
 
+fn sheet_state(st: SheetState) -> &'static str {
+    match st {
+        SheetState::Visible => "visible",
+        SheetState::Hidden => "hidden",
+        SheetState::VeryHidden => "veryHidden",
+    }
+}
+
+/// A sheet tab command: `"ok"` and changed, or the refusal (unchanged); a package that cannot be rebuilt throws.
+fn tab_result(r: Result<(), TabRefusal>) -> Result<(String, bool), String> {
+    match r {
+        Ok(()) => Ok((js("ok"), true)),
+        Err(TabRefusal::Failed(e)) => Err(e),
+        Err(why) => Ok((
+            js(match why {
+                TabRefusal::NoSheet => "noSheet",
+                TabRefusal::BadName => "badName",
+                TabRefusal::Taken => "taken",
+                TabRefusal::LastVisible => "lastVisible",
+                TabRefusal::Pivot => "pivot",
+                TabRefusal::Protected => "protected",
+                TabRefusal::Failed(_) => "error",
+            }),
+            false,
+        )),
+    }
+}
+
 /// A sort or filter result: the JSON and changed, or the refusal (as a string, unchanged).
 fn sort_result(r: Result<String, SortRefusal>) -> (String, bool) {
     match r {
@@ -1320,7 +1358,7 @@ fn sort_result(r: Result<String, SortRefusal>) -> (String, bool) {
 
 /// `c1,r1,c2,r2` (1-based) or `-`/absent.
 fn rect_arg(a: Option<&&str>) -> Option<Rect> {
-    let v: Vec<u32> = a?.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+    let v: Vec<u32> = a?.split(',').filter_map(|x| x.trim_matches(' ').parse().ok()).collect();
     let [c1, r1, c2, r2] = v[..] else { return None };
     (c1 >= 1 && r1 >= 1 && c1 <= c2 && r1 <= r2 && c2 <= 16_384 && r2 <= 1_048_576).then_some(Rect { c1, r1, c2, r2 })
 }

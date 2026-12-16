@@ -60,6 +60,7 @@ pub mod parse;
 pub mod print;
 mod prog;
 pub mod save;
+pub mod sheets;
 pub mod shift;
 pub mod special;
 pub mod stats;

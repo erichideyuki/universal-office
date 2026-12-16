@@ -1897,6 +1897,15 @@ budgets in `uo-xlsx.md`. If the viewer exceeds 1.6 MB gzip, the fallback is a la
   a styled row as `<c r/>` (style 0) where the TS deletes it — now the default (`ts_clear_drops_cell`). Record `uo-xlsx.md`
   (SH8). Multi-cell writes (C5b open item 1): Excel calculates once per operation — now the default (`ts_recalc_per_cell`).
 
+## Sheet references on rename and delete (`src/sheets.rs`, added 2026-12-16)
+
+`edit_sheet_refs(text, SheetEdit)` parses a formula at A1 and changes only its sheet specs, then prints it again; `None` when
+nothing names the sheet (the caller keeps the original text byte for byte). `Rename { old, new }`: every spec and 3-D second
+sheet equal to `old` (case ignored) takes `new`, quoted by the printer when needed. `Delete { gone, order, tables }`: a reference
+to `gone` alone becomes `#REF!`; a 3-D range whose endpoint is `gone` moves that endpoint one sheet inward (`order` is the
+workbook's sheet order) or becomes a one-sheet reference, and `#REF!` when nothing is left; structured references to a table in
+`tables` become `#REF!`. External references (`[1]Sheet!A1`) are never touched. `Ast::set_spec` was added for this.
+
 ## Plan corrections found in this pass
 
 Listed in the plan's §16 with the evidence.

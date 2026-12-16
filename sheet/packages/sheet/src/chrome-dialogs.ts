@@ -674,3 +674,73 @@ export async function filterMenu(env: DialogEnv, col: number): Promise<void> {
   if (why && why !== 'error') env.flash(env.L.sortRefused(why));
   env.after();
 }
+
+/** Delete sheet: Excel warns that the sheet goes for good (the delete can't be undone). */
+export async function confirmDeleteSheet(env: DialogEnv, name: string): Promise<boolean> {
+  const r = await openDialog({
+    title: { en: 'Delete sheet', pt: 'Excluir planilha', es: 'Eliminar hoja' }, icon: 'warning', layer: env.layer, lang: env.lang,
+    body: tx(env, {
+      en: `"${name}" will be permanently deleted. This can't be undone. Formulas that refer to it will show #REF!.`,
+      pt: `"${name}" será excluída permanentemente. Isso não pode ser desfeito. Fórmulas que se referem a ela mostrarão #REF!.`,
+      es: `"${name}" se eliminará de forma permanente. No se puede deshacer. Las fórmulas que hagan referencia a ella mostrarán #¡REF!.`,
+    }),
+    actions: [{ id: 'cancel', label: { en: 'Cancel', pt: 'Cancelar', es: 'Cancelar' } }, { id: 'ok', label: { en: 'Delete', pt: 'Excluir', es: 'Eliminar' }, primary: true }],
+  }).result;
+  return r === 'ok';
+}
+
+/** A list box of sheets (tab indexes as values). */
+function sheetList(items: [number, string][], selected: number): HTMLSelectElement {
+  const s = select(items.map(([i, n]) => [String(i), n]), String(selected));
+  s.size = Math.min(10, Math.max(4, items.length));
+  s.className = 'us-sheet-list';
+  return s;
+}
+
+/** Move or Copy (move only): "Before sheet" lists the visible sheets and "(move to end)"; answers the target tab index. */
+export async function moveSheetDialog(env: DialogEnv): Promise<number | null> {
+  const names = env.el.getSheetNames();
+  const states = env.el.getSheetStates();
+  const cur = env.el.activeSheet;
+  const items: [number, string][] = names.map((n, i): [number, string] => [i, n]).filter(([i]) => states[i] === 'visible');
+  items.push([names.length, tx(env, { en: '(move to end)', pt: '(mover para o final)', es: '(mover al final)' })]);
+  const next = items.find(([i]) => i > cur)?.[0] ?? names.length;
+  const list = sheetList(items, next);
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  body.append(field(tx(env, { en: 'Before sheet:', pt: 'Antes da planilha:', es: 'Antes de la hoja:' }), list));
+  const dlg = openDialog({ title: { en: 'Move sheet', pt: 'Mover planilha', es: 'Mover hoja' }, body, layer: env.layer, lang: env.lang, width: 360, actions: OK_CANCEL });
+  list.addEventListener('dblclick', () => dlg.close('ok'));
+  const r = await dlg.result;
+  if (r !== 'ok' || list.value === '') return null;
+  const before = Number(list.value);
+  // the tab index the sheet ends up at once it leaves its old place
+  const to = before > cur ? before - 1 : before;
+  return to === cur ? null : to;
+}
+
+/** Unhide: the hidden sheets (not the very hidden ones, as Excel); answers the tab index to show. */
+export async function unhideSheetDialog(env: DialogEnv): Promise<number | null> {
+  const names = env.el.getSheetNames();
+  const states = env.el.getSheetStates();
+  const items: [number, string][] = names.map((n, i): [number, string] => [i, n]).filter(([i]) => states[i] === 'hidden');
+  if (!items.length) return null;
+  const list = sheetList(items, items[0]![0]);
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  body.append(field(tx(env, { en: 'Unhide sheet:', pt: 'Reexibir planilha:', es: 'Mostrar hoja:' }), list));
+  const dlg = openDialog({ title: { en: 'Unhide', pt: 'Reexibir', es: 'Mostrar' }, body, layer: env.layer, lang: env.lang, width: 360, actions: OK_CANCEL });
+  list.addEventListener('dblclick', () => dlg.close('ok'));
+  const r = await dlg.result;
+  if (r !== 'ok' || list.value === '') return null;
+  return Number(list.value);
+}
+
+/** Rename sheet when the tabs are hidden: a prompt with the current name. */
+export async function renameSheetDialog(env: DialogEnv): Promise<string | null> {
+  const cur = env.el.getSheetNames()[env.el.activeSheet] ?? '';
+  return promptDialog({
+    title: { en: 'Rename sheet', pt: 'Renomear planilha', es: 'Cambiar nombre de hoja' }, label: { en: 'Sheet name:', pt: 'Nome da planilha:', es: 'Nombre de la hoja:' },
+    value: cur, layer: env.layer, lang: env.lang,
+  });
+}

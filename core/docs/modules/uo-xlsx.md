@@ -1972,6 +1972,42 @@ Not a port: the TS element never had them. Rules, as Excel:
 - **Undo.** One entry (`sort`, `removeDuplicates`, `filter`): cells, row attributes and the sheet frame (`BookStep`).
 - Not written yet: the `_xlnm._FilterDatabase` defined name Excel adds with a filter, `<sortState>` after a sort.
 
+### Sheet tabs: rename, delete, move, hide, tab color (`session/tabs.rs`, `save/tabs.rs`; added 2026-12-16)
+
+Not a port: the TS element never had them. Each command, like `add_sheet`, saves the session, edits the package and opens it
+again (`Book::open_owned_with_rules`), so the undo history restarts and unsaved edits are carried by the save; Excel cannot undo
+these either. Indexes are view (tab) indexes; the package side works on `<sheet>` positions in `workbook.xml`.
+
+- **Rename.** Name rules as Excel (`BadName`): not blank, at most 31 UTF-16 units, none of `: \ / ? * [ ]`, no leading or
+  trailing `'`, not `History`; `Taken` when another sheet has it (case ignored). Every formula naming the sheet is rewritten
+  through `uo_calc::sheets::edit_sheet_refs` (case-insensitive, 3-D endpoints too, external references untouched): cell
+  formulas (`<f>`), defined names, data validations and conditional formats (`formula1`/`formula2`/`formula`), table
+  calculated columns and totals, hyperlink `location`, shape `textlink`, form control `fmlaLink`/`fmlaRange` (and the VML
+  controls' `FmlaLink`/`FmlaRange`), and the formulas of charts, drawings, control properties, chartsheets and pivot cache
+  sources (`worksheetSource@sheet`). A part is only parsed when it contains the old name (also in its quoted form, `'Bob''s'`;
+  a name with an XML special character always parses). A rewritten formula is printed again from its tree, so spaces and line
+  breaks typed in it are not kept (Excel keeps them).
+- **Delete.** References to the sheet become `#REF!` (a 3-D range whose endpoint is the sheet moves inward, or collapses to one
+  sheet); structured references to its tables become `#REF!`. Defined names scoped to it go and `localSheetId` of later sheets
+  shifts; an emptied `<definedNames>` is removed. The sheet's relationship and every part reachable only through it (drawings,
+  charts, tables, comments, printer settings…) leave the package with their content-type overrides; `calcChain.xml` is dropped
+  (Excel rebuilds it). Deleting the active sheet shows the next visible one; deleting another keeps the active sheet and its
+  selection. Refused: the last visible sheet (`LastVisible`), a sheet a pivot cache reads (`Pivot`: `worksheetSource@sheet`, or
+  a `name` that is one of its tables or a defined name whose formula names it).
+- **Move.** `<sheet>` order changes; `localSheetId` and `activeTab` follow; the moved sheet is selected.
+- **Hide / unhide.** `state="hidden"` on `<sheet>` (`veryHidden` is never set or cleared here, and Unhide lists only `hidden`);
+  hiding the active sheet selects the next visible one, hiding another keeps it; Unhide shows the sheet. `LastVisible` keeps one
+  sheet visible.
+- **The shown sheet.** After every command the file's first `<workbookView activeTab>` points at the sheet shown, and only that
+  sheet's `<sheetView workbookViewId="0">` keeps `tabSelected` (one left elsewhere opens the two grouped in Excel). When the
+  active sheet stays, its selection stays too (the shell keeps its scroll).
+- **Recalculation.** Rename, Delete and Move recalculate the book after reopening it: a book Excel saved (current `calcId`)
+  would otherwise keep the cached values of formulas that now read `#REF!` or a different 3-D span.
+- **Tab color.** `<sheetPr><tabColor rgb="FFRRGGBB"/>` (first child of `sheetPr`); no color removes it (and an emptied
+  `sheetPr`). `tab_colors()` resolves theme and indexed colors for the tabs.
+- **Protection.** Every command is refused (`Protected`) when `<workbookProtection lockStructure="1">`.
+- Not done: Copy sheet; `docProps/app.xml` titles of parts are left as they were (Excel rewrites them on its next save).
+
 ### Undo design and cap
 
 The TS change set, as T8: an entry holds per touched cell `{col, row, edit text, style, exists}` and, for structural actions, a

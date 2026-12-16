@@ -28,6 +28,13 @@ export interface ChromeCtl {
   paste(valuesOnly: boolean): void;
   copy(cut: boolean): void;
   insertSheet(): void;
+  /** Sheet tabs: rename edits the active tab in place; delete asks first (it can't be undone, as in Excel) */
+  renameSheet(): void;
+  deleteSheet(): void;
+  moveSheet(): void;
+  hideSheet(): void;
+  unhideSheet(): void;
+  setTabColor(color: string | null): void;
   /** Insert/Delete: no `mode` = the selection's whole rows/columns, or the dialog (as Excel's Ctrl++ and Ctrl+-) */
   lines(insert: boolean, mode?: 'shift' | 'rows' | 'cols'): void;
   /** Data › Sort & Filter and Data Tools: `quick` = A to Z / Z to A of the current region, `custom` = the Sort dialog */
@@ -107,8 +114,25 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'statusbar', label: L('Status bar', 'Barra de status', 'Barra de estado'), icon: 'call_to_action', isChecked: () => el.bottombar, run: () => { el.bottombar = !el.bottombar; } });
   cmd({ id: 'toolbar:compact', label: L('Simplified toolbar', 'Barra simplificada', 'Barra de herramientas simplificada'), icon: 'toolbar', isChecked: () => ctl.toolbarMode() === 'compact', run: () => ctl.setToolbarMode('compact') });
   cmd({ id: 'toolbar:ribbon', label: L('Ribbon', 'Faixa de opções', 'Cinta de opciones'), icon: 'view_agenda', isChecked: () => ctl.toolbarMode() === 'ribbon', run: () => ctl.setToolbarMode('ribbon') });
-  cmd({ id: 'sheet:prev', label: L('Previous sheet', 'Planilha anterior', 'Hoja anterior'), icon: 'navigate_before', shortcut: 'Ctrl+PageUp', isEnabled: () => el.getSheetNames().length > 1, run: () => { const n = el.getSheetNames().length; el.selectSheet((el.activeSheet + n - 1) % n); } });
-  cmd({ id: 'sheet:next', label: L('Next sheet', 'Próxima planilha', 'Hoja siguiente'), icon: 'navigate_next', shortcut: 'Ctrl+PageDown', isEnabled: () => el.getSheetNames().length > 1, run: () => { const n = el.getSheetNames().length; el.selectSheet((el.activeSheet + 1) % n); } });
+  // the tab indexes a user can reach (hidden sheets have no tab)
+  const visible = (): number[] => {
+    const st = typeof el.getSheetStates === 'function' ? el.getSheetStates() : null;
+    return el.getSheetNames().map((_, i) => i).filter((i) => !st || st[i] === 'visible');
+  };
+  const step = (d: 1 | -1): void => {
+    const v = visible();
+    if (v.length < 2) return;
+    const at = v.indexOf(el.activeSheet);
+    el.selectSheet(at < 0 ? v[0]! : v[(at + d + v.length) % v.length]!);
+  };
+  cmd({ id: 'sheet:prev', label: L('Previous sheet', 'Planilha anterior', 'Hoja anterior'), icon: 'navigate_before', shortcut: 'Ctrl+PageUp', isEnabled: () => visible().length > 1, run: () => step(-1) });
+  cmd({ id: 'sheet:next', label: L('Next sheet', 'Próxima planilha', 'Hoja siguiente'), icon: 'navigate_next', shortcut: 'Ctrl+PageDown', isEnabled: () => visible().length > 1, run: () => step(1) });
+  const hidden = (): boolean => typeof el.getSheetStates === 'function' && el.getSheetStates().includes('hidden');
+  cmd({ id: 'sheet:rename', label: L('Rename sheet', 'Renomear planilha', 'Cambiar nombre de hoja'), icon: 'edit', supports: has('renameSheet'), isEnabled: loaded, run: () => ctl.renameSheet() });
+  cmd({ id: 'sheet:delete', label: L('Delete sheet', 'Excluir planilha', 'Eliminar hoja'), icon: 'delete', supports: has('deleteSheet'), isEnabled: () => visible().length > 1, run: () => ctl.deleteSheet() });
+  cmd({ id: 'sheet:move', label: L('Move sheet…', 'Mover planilha…', 'Mover hoja…'), icon: 'swap_horiz', supports: has('moveSheet'), isEnabled: () => visible().length > 1, run: () => ctl.moveSheet() });
+  cmd({ id: 'sheet:hide', label: L('Hide sheet', 'Ocultar planilha', 'Ocultar hoja'), icon: 'visibility_off', supports: has('setSheetHidden'), isEnabled: () => visible().length > 1, run: () => ctl.hideSheet() });
+  cmd({ id: 'sheet:unhide', label: L('Unhide sheet…', 'Reexibir planilha…', 'Mostrar hoja…'), icon: 'visibility', supports: has('setSheetHidden'), isEnabled: hidden, run: () => ctl.unhideSheet() });
 
   // ── Inserir ──
   cmd({ id: 'sheet:insert', label: L('Insert sheet', 'Inserir planilha', 'Insertar hoja'), icon: ICONS.addSheet, shortcut: 'Shift+F11', supports: has('addSheet'), isEnabled: loaded, run: () => ctl.insertSheet() });

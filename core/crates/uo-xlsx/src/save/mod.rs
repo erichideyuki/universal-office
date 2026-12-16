@@ -20,6 +20,7 @@ mod frame;
 pub(crate) mod lines;
 mod rx;
 mod sheet_data;
+pub(crate) mod tabs;
 mod text;
 pub mod xfpool;
 

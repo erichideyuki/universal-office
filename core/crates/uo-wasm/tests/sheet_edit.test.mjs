@@ -282,6 +282,36 @@ test('sort, remove duplicates and the AutoFilter: Excel order, formulas move, hi
   ed.free();
 });
 
+test('sheet tabs: rename rewrites formulas, hide, tab color, move and delete with #REF!', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  assert.equal(ed.cmd('add_sheet', '').result, 'Sheet2');
+  ed.cmd('select', 'A1'); ed.cmd('enter', '7');
+  assert.equal(ed.cmd('select_sheet', '0').state.sheet, 0);
+  ed.cmd('select', 'A1'); ed.cmd('enter', '=Sheet2!A1*2');
+  let r = ed.cmd('rename_sheet', '1', 'Data 2026');
+  assert.equal(r.result, 'ok');
+  assert.deepEqual(r.state.sheets, ['Sheet1', 'Data 2026']);
+  assert.equal(r.state.dirty, true);
+  assert.equal(at('A1'), "='Data 2026'!A1*2");
+  assert.equal(ed.cmd('rename_sheet', '1', 'sheet1').result, 'taken');
+  assert.equal(ed.cmd('rename_sheet', '1', 'a/b').result, 'badName');
+  r = ed.cmd('set_tab_color', '1', '#00B050');
+  assert.deepEqual(r.state.tabColors, [null, '#00B050']);
+  r = ed.cmd('set_sheet_hidden', '1', '1');
+  assert.deepEqual(r.state.sheetStates, ['visible', 'hidden']);
+  assert.equal(ed.cmd('set_sheet_hidden', '0', '1').result, 'lastVisible');
+  ed.cmd('set_sheet_hidden', '1', '0');
+  r = ed.cmd('move_sheet', '1', '0');
+  assert.deepEqual(r.state.sheets, ['Data 2026', 'Sheet1']);
+  assert.equal(r.state.sheet, 0);
+  r = ed.cmd('delete_sheet', '0');
+  assert.deepEqual(r.state.sheets, ['Sheet1']);
+  assert.equal(at('A1'), '=#REF!*2');
+  assert.equal(ed.cmd('delete_sheet', '0').result, 'lastVisible');
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);
