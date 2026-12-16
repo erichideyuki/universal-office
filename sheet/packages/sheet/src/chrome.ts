@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, filterMenu,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
@@ -383,6 +383,7 @@ class SheetChrome {
           this.after();
         })();
       },
+      validation: () => { void validationDialog(d()); },
       filter: (how) => {
         const why = how === 'toggle' ? this.el.toggleFilter() : how === 'clear' ? this.el.clearFilters() : this.el.reapplyFilter();
         if (typeof why === 'string' && why !== 'error') this.flash(this.L.sortRefused(why));

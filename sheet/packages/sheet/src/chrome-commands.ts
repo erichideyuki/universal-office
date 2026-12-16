@@ -40,6 +40,8 @@ export interface ChromeCtl {
   /** Data › Sort & Filter and Data Tools: `quick` = A to Z / Z to A of the current region, `custom` = the Sort dialog */
   sort(how: 'asc' | 'desc' | 'custom'): void;
   removeDuplicates(): void;
+  /** Data › Data Tools › Data Validation: the dialog (Settings, Input Message, Error Alert) */
+  validation(): void;
   filter(how: 'toggle' | 'clear' | 'reapply'): void;
   toolbarMode(): 'compact' | 'ribbon';
   setToolbarMode(m: 'compact' | 'ribbon'): void;
@@ -153,6 +155,7 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'filter:clear', label: L('Clear', 'Limpar', 'Borrar'), icon: 'format_clear', supports: has('clearFilters'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('clear') });
   cmd({ id: 'filter:reapply', label: L('Reapply', 'Reaplicar', 'Volver a aplicar'), icon: 'refresh', supports: has('reapplyFilter'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('reapply') });
   cmd({ id: 'data:removeDuplicates', label: L('Remove duplicates…', 'Remover duplicatas…', 'Quitar duplicados…'), icon: 'remove_done', supports: has('removeDuplicates'), isEnabled: loaded, run: () => ctl.removeDuplicates() });
+  cmd({ id: 'data:validation', label: L('Data validation…', 'Validação de dados…', 'Validación de datos…'), icon: 'list_alt', supports: has('setValidation'), isEnabled: loaded, run: () => ctl.validation() });
 
   cmd({ id: 'function', label: L('Insert function…', 'Inserir função…', 'Insertar función…'), icon: ICONS.fx, shortcut: 'Shift+F3', supports: has('insertFunction'), isEnabled: loaded, run: () => ctl.insertFunction() });
   for (const [fn, en, pt, es] of [['SUM', 'Sum', 'Soma', 'Suma'], ['AVERAGE', 'Average', 'Média', 'Promedio'], ['COUNT', 'Count numbers', 'Contar números', 'Contar números'], ['MAX', 'Max', 'Máx', 'Máx.'], ['MIN', 'Min', 'Mín', 'Mín.']] as const) {

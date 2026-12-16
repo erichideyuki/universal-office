@@ -22,7 +22,8 @@ use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
     AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
-    LinesRefusal, MergeKind, NumFmtArg, Rect, Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal,
+    LinesRefusal, MergeKind, NumFmtArg, Rect, Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal,
+    ValidationRule, ValidationState,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -593,6 +594,53 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
                 false,
             )
         }
+        // validation_state: what Data Validation opens on `{"rule":{…}|null,"mixed":b,"partial":b,"locked":b}`
+        "validation_state" => (validation_state_json(&s.validation_state()), false),
+        // set_validation kind operator source1 source2 flags errorStyle promptTitle prompt errorTitle error: flags = four
+        // 0/1 (ignore blank, in-cell dropdown, show the input message, show the error alert); `"ok"`, `"same"` or the refusal
+        "set_validation" => {
+            let at = |i: usize| args.get(i).copied().unwrap_or("").to_owned();
+            let f = at(4);
+            let bit = |i: usize| f.as_bytes().get(i) == Some(&b'1');
+            let rule = ValidationRule {
+                kind: at(0),
+                operator: at(1),
+                source1: at(2),
+                source2: at(3),
+                ignore_blank: bit(0),
+                dropdown: bit(1),
+                show_input: bit(2),
+                show_error: bit(3),
+                error_style: at(5),
+                prompt_title: at(6),
+                prompt: at(7),
+                error_title: at(8),
+                error: at(9),
+            };
+            validation_result(s.set_validation(&rule))
+        }
+        "clear_validation" => validation_result(s.clear_validation()),
+        // validation_list col row: the items of the cell's dropdown, or null
+        "validation_list" => {
+            let (c, r) = (u(args.first()).ok_or("bad col")?, u(args.get(1)).ok_or("bad row")?);
+            let items = s.validation_list(c, r);
+            (
+                items.map_or(dash, |v| format!("[{}]", v.iter().map(|t| js(&String::from_utf16_lossy(t))).collect::<Vec<_>>().join(","))),
+                false,
+            )
+        }
+        // validation_prompt col row: the input message `{"title":…,"text":…}`, or null
+        "validation_prompt" => {
+            let (c, r) = (u(args.first()).ok_or("bad col")?, u(args.get(1)).ok_or("bad row")?);
+            (s.validation_prompt(c, r).map_or(dash, |(t, x)| format!("{{\"title\":{},\"text\":{}}}", js(&t), js(&x))), false)
+        }
+        // check_entry text: the alert of a typed value that breaks the active cell's validation `{"style","title","message"}`,
+        // or null
+        "check_entry" => (
+            s.check_entry(&u16s(a0))
+                .map_or(dash, |a| format!("{{\"style\":{},\"title\":{},\"message\":{}}}", js(&a.style), js(&a.title), js(&a.message))),
+            false,
+        ),
         "merge" => {
             let kind = match a0 {
                 "across" => MergeKind::Across,
@@ -1430,6 +1478,35 @@ fn sort_result(r: Result<String, SortRefusal>) -> (String, bool) {
         Ok(j) => (j, true),
         Err(why) => (js(sort_refusal(why)), false),
     }
+}
+
+fn validation_result(r: Result<bool, ValidationRefusal>) -> (String, bool) {
+    match r {
+        Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
+        Err(why) => (js(why.code()), false),
+    }
+}
+
+fn validation_state_json(st: &ValidationState) -> String {
+    let rule = st.rule.as_ref().map_or("null".to_owned(), |r| {
+        format!(
+            "{{\"kind\":{},\"operator\":{},\"source1\":{},\"source2\":{},\"ignoreBlank\":{},\"dropdown\":{},\"showInput\":{},\"promptTitle\":{},\"prompt\":{},\"showError\":{},\"errorStyle\":{},\"errorTitle\":{},\"error\":{}}}",
+            js(&r.kind),
+            js(&r.operator),
+            js(&r.source1),
+            js(&r.source2),
+            r.ignore_blank,
+            r.dropdown,
+            r.show_input,
+            js(&r.prompt_title),
+            js(&r.prompt),
+            r.show_error,
+            js(&r.error_style),
+            js(&r.error_title),
+            js(&r.error)
+        )
+    });
+    format!("{{\"rule\":{rule},\"mixed\":{},\"partial\":{},\"locked\":{}}}", st.mixed, st.partial, st.locked)
 }
 
 fn fill_result(r: Result<(), FillRefusal>) -> (String, bool) {

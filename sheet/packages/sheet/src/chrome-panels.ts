@@ -70,7 +70,7 @@ export class FormulaBar {
     this.input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        const r = sheet.setActiveCellText(this.input.value);
+        const r = sheet.setActiveCellText(this.input.value, { validate: true });
         if (r.ok) { sheet.focus(); ctx.after(); } else flash(`⚠ ${r.message}`);
       } else if (e.key === 'Escape') { e.preventDefault(); this.sync(true); sheet.focus(); }
     });

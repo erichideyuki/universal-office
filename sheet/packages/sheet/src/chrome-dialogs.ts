@@ -3,7 +3,7 @@
 // Função, Formatar Células, Mais Formatos de Número, Propriedades, Atalhos e
 // Sobre. Cada um só chama a API pública do <universal-sheet>.
 import { uiDecimal, uiLocale, dialogTabs, openDialog, promptDialog, type CommandRegistry, type UiLang } from '@universal-office/ui';
-import type { UniversalSheetElement, SheetRange } from './universal-sheet.js';
+import type { UniversalSheetElement, SheetRange, SheetValidation, ValidationKind, ValidationRefusal } from './universal-sheet.js';
 import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
 import { categoryOf } from './chrome-widgets.js';
@@ -749,4 +749,197 @@ export async function renameSheetDialog(env: DialogEnv): Promise<string | null> 
     title: { en: 'Rename sheet', pt: 'Renomear planilha', es: 'Cambiar nombre de hoja' }, label: { en: 'Sheet name:', pt: 'Nome da planilha:', es: 'Nombre de la hoja:' },
     value: cur, layer: env.layer, lang: env.lang,
   });
+}
+
+const DV_KINDS: [ValidationKind, Tx][] = [
+  ['any', { en: 'Any value', pt: 'Qualquer valor', es: 'Cualquier valor' }],
+  ['whole', { en: 'Whole number', pt: 'Número inteiro', es: 'Número entero' }],
+  ['decimal', { en: 'Decimal', pt: 'Decimal', es: 'Decimal' }],
+  ['list', { en: 'List', pt: 'Lista', es: 'Lista' }],
+  ['date', { en: 'Date', pt: 'Data', es: 'Fecha' }],
+  ['time', { en: 'Time', pt: 'Hora', es: 'Hora' }],
+  ['textLength', { en: 'Text length', pt: 'Comprimento do texto', es: 'Longitud del texto' }],
+  ['custom', { en: 'Custom', pt: 'Personalizado', es: 'Personalizada' }],
+];
+const DV_OPERATORS: [SheetValidation['operator'], Tx][] = [
+  ['between', { en: 'between', pt: 'está entre', es: 'entre' }],
+  ['notBetween', { en: 'not between', pt: 'não está entre', es: 'no está entre' }],
+  ['equal', { en: 'equal to', pt: 'é igual a', es: 'igual a' }],
+  ['notEqual', { en: 'not equal to', pt: 'é diferente de', es: 'no igual a' }],
+  ['greaterThan', { en: 'greater than', pt: 'é maior do que', es: 'mayor que' }],
+  ['lessThan', { en: 'less than', pt: 'é menor do que', es: 'menor que' }],
+  ['greaterThanOrEqual', { en: 'greater than or equal to', pt: 'é maior ou igual a', es: 'mayor o igual que' }],
+  ['lessThanOrEqual', { en: 'less than or equal to', pt: 'é menor ou igual a', es: 'menor o igual que' }],
+];
+const DV_STYLES: [SheetValidation['errorStyle'], Tx][] = [
+  ['stop', { en: 'Stop', pt: 'Parar', es: 'Grave' }],
+  ['warning', { en: 'Warning', pt: 'Aviso', es: 'Advertencia' }],
+  ['information', { en: 'Information', pt: 'Informações', es: 'Información' }],
+];
+const DV_REFUSED: Record<Exclude<ValidationRefusal, 'error'>, Tx> = {
+  noSheet: { en: '⚠ Data validation works on worksheets only', pt: '⚠ A validação de dados só funciona em planilhas', es: '⚠ La validación de datos solo funciona en hojas de cálculo' },
+  locked: {
+    en: '⚠ The selection touches a validation this editor does not change',
+    pt: '⚠ A seleção toca uma validação que este editor não altera',
+    es: '⚠ La selección toca una validación que este editor no cambia',
+  },
+  bad: { en: '⚠ The validation could not be read', pt: '⚠ Não foi possível ler a validação', es: '⚠ No se pudo leer la validación' },
+  source1: { en: '⚠ Check the first value or formula', pt: '⚠ Verifique o primeiro valor ou fórmula', es: '⚠ Revise el primer valor o fórmula' },
+  source2: { en: '⚠ Check the second value or formula', pt: '⚠ Verifique o segundo valor ou fórmula', es: '⚠ Revise el segundo valor o fórmula' },
+  order: { en: '⚠ The Maximum must be greater than or equal to the Minimum', pt: '⚠ O Máximo deve ser maior ou igual ao Mínimo', es: '⚠ El Máximo debe ser mayor o igual que el Mínimo' },
+  listTooLong: { en: '⚠ A typed list can have up to 255 characters', pt: '⚠ Uma lista digitada pode ter até 255 caracteres', es: '⚠ Una lista escrita puede tener hasta 255 caracteres' },
+  listComma: {
+    en: '⚠ Separate the list items with the list separator of this workbook',
+    pt: '⚠ Separe os itens da lista com o separador de lista desta pasta de trabalho',
+    es: '⚠ Separe los elementos de la lista con el separador de lista de este libro',
+  },
+  tooLong: {
+    en: '⚠ A title can have up to 32 characters, an input message up to 255 and an error message up to 225',
+    pt: '⚠ Um título pode ter até 32 caracteres, uma mensagem de entrada até 255 e uma mensagem de erro até 225',
+    es: '⚠ Un título puede tener hasta 32 caracteres, un mensaje de entrada hasta 255 y un mensaje de error hasta 225',
+  },
+};
+
+/** The message of a validation the element refused (null = no message, as a failed command already reported itself). */
+export function validationRefused(env: DialogEnv, why: string): string | null {
+  return why in DV_REFUSED ? tx(env, DV_REFUSED[why as Exclude<ValidationRefusal, 'error'>]) : null;
+}
+
+const DV_EMPTY: SheetValidation = {
+  kind: 'any', operator: 'between', source1: '', source2: '', ignoreBlank: true, dropdown: true, showInput: true, promptTitle: '', prompt: '',
+  showError: true, errorStyle: 'stop', errorTitle: '', error: '',
+};
+
+/**
+ * Data Validation (Data › Data Tools), as Excel's: Settings, Input Message and Error Alert; Clear All empties the boxes, OK sets the
+ * rule on the selection (a refusal keeps the dialog open). A selection with several validations or one only in part asks first.
+ */
+export async function validationDialog(env: DialogEnv): Promise<void> {
+  const st = env.el.getValidationState();
+  if (st.locked) { env.flash(tx(env, DV_REFUSED.locked)); return; }
+  let start: SheetValidation = st.rule ? { ...st.rule } : { ...DV_EMPTY };
+  // several validations, or one on cells beside an active cell without any: Excel offers to erase them
+  if (st.mixed || (st.partial && !st.rule)) {
+    const r = await openDialog({
+      title: { en: 'Data validation', pt: 'Validação de dados', es: 'Validación de datos' }, icon: 'warning', layer: env.layer, lang: env.lang,
+      body: tx(env, {
+        en: 'The selection contains more than one type of validation. Erase current settings and continue?',
+        pt: 'A seleção contém mais de um tipo de validação. Apagar as configurações atuais e continuar?',
+        es: 'La selección contiene más de un tipo de validación. ¿Borrar la configuración actual y continuar?',
+      }),
+      actions: [{ id: 'cancel', label: { en: 'No', pt: 'Não', es: 'No' } }, { id: 'ok', label: { en: 'Yes', pt: 'Sim', es: 'Sí' }, primary: true }],
+    }).result;
+    if (r !== 'ok') return;
+    start = { ...DV_EMPTY };
+  } else if (st.partial && st.rule) {
+    const r = await openDialog({
+      title: { en: 'Data validation', pt: 'Validação de dados', es: 'Validación de datos' }, icon: 'warning', layer: env.layer, lang: env.lang,
+      body: tx(env, {
+        en: 'The selection contains some cells without Data Validation settings. Do you want to extend Data Validation to these cells?',
+        pt: 'A seleção contém algumas células sem configurações de Validação de Dados. Deseja estender a Validação de Dados a essas células?',
+        es: 'La selección contiene algunas celdas sin configuración de Validación de datos. ¿Desea extender la Validación de datos a estas celdas?',
+      }),
+      actions: [{ id: 'cancel', label: { en: 'No', pt: 'Não', es: 'No' } }, { id: 'ok', label: { en: 'Yes', pt: 'Sim', es: 'Sí' }, primary: true }],
+    }).result;
+    if (r !== 'ok') return;
+  }
+  const opt = <T extends string>(list: [T, Tx][]): [string, string][] => list.map(([v, l]) => [v, tx(env, l)]);
+  const text = (): HTMLInputElement => { const i = document.createElement('input'); i.type = 'text'; return i; };
+  // Settings
+  const kind = select(opt(DV_KINDS), start.kind);
+  const op = select(opt(DV_OPERATORS), start.operator);
+  const ignoreBlank = check(tx(env, { en: 'Ignore blank', pt: 'Ignorar em branco', es: 'Omitir blancos' }), start.ignoreBlank);
+  const dropdown = check(tx(env, { en: 'In-cell dropdown', pt: 'Menu suspenso na célula', es: 'Celda con lista desplegable' }), start.dropdown);
+  const s1 = text();
+  const s2 = text();
+  const f1 = field('', s1);
+  const f2 = field('', s2);
+  const opField = field(tx(env, { en: 'Data:', pt: 'Dados:', es: 'Datos:' }), op);
+  const settings = document.createElement('div');
+  settings.className = 'us-fmt-pane';
+  const checks = document.createElement('div');
+  checks.className = 'us-fmt-checks';
+  checks.append(ignoreBlank.el, dropdown.el);
+  settings.append(field(tx(env, { en: 'Allow:', pt: 'Permitir:', es: 'Permitir:' }), kind), checks, opField, f1, f2);
+  const caption = (f: HTMLLabelElement, l: Tx): void => { f.querySelector('span')!.textContent = tx(env, l); };
+  const sync = (): void => {
+    const k = kind.value as ValidationKind;
+    const o = op.value as SheetValidation['operator'];
+    const ranged = k === 'whole' || k === 'decimal' || k === 'date' || k === 'time' || k === 'textLength';
+    opField.hidden = !ranged;
+    dropdown.el.hidden = k !== 'list';
+    ignoreBlank.el.hidden = k === 'any';
+    f1.hidden = k === 'any';
+    f2.hidden = !ranged || (o !== 'between' && o !== 'notBetween');
+    const date = k === 'date';
+    const time = k === 'time';
+    const MIN: Tx = date ? { en: 'Start date:', pt: 'Data de início:', es: 'Fecha de inicio:' } : time ? { en: 'Start time:', pt: 'Hora de início:', es: 'Hora de inicio:' } : { en: 'Minimum:', pt: 'Mínimo:', es: 'Mínimo:' };
+    const MAX: Tx = date ? { en: 'End date:', pt: 'Data de término:', es: 'Fecha de finalización:' } : time ? { en: 'End time:', pt: 'Hora de término:', es: 'Hora de finalización:' } : { en: 'Maximum:', pt: 'Máximo:', es: 'Máximo:' };
+    const ONE: Tx = date ? { en: 'Date:', pt: 'Data:', es: 'Fecha:' } : time ? { en: 'Time:', pt: 'Hora:', es: 'Hora:' } : k === 'textLength' ? { en: 'Length:', pt: 'Comprimento:', es: 'Longitud:' } : { en: 'Value:', pt: 'Valor:', es: 'Valor:' };
+    if (k === 'list') caption(f1, { en: 'Source:', pt: 'Fonte:', es: 'Origen:' });
+    else if (k === 'custom') caption(f1, { en: 'Formula:', pt: 'Fórmula:', es: 'Fórmula:' });
+    else if (o === 'between' || o === 'notBetween') { caption(f1, MIN); caption(f2, MAX); }
+    else if (o === 'equal' || o === 'notEqual') caption(f1, ONE);
+    else if (o === 'greaterThan' || o === 'greaterThanOrEqual') caption(f1, MIN);
+    else caption(f1, MAX);
+  };
+  kind.addEventListener('change', () => { s1.value = ''; s2.value = ''; sync(); });
+  op.addEventListener('change', sync);
+  // Input Message
+  const showInput = check(tx(env, { en: 'Show input message when cell is selected', pt: 'Mostrar mensagem de entrada ao selecionar a célula', es: 'Mostrar mensaje de entrada al seleccionar la celda' }), start.showInput);
+  const pTitle = text();
+  pTitle.maxLength = 32;
+  const pText = document.createElement('textarea');
+  pText.rows = 5;
+  pText.maxLength = 255;
+  const inputPane = document.createElement('div');
+  inputPane.className = 'us-fmt-pane';
+  inputPane.append(showInput.el, field(tx(env, { en: 'Title:', pt: 'Título:', es: 'Título:' }), pTitle), field(tx(env, { en: 'Input message:', pt: 'Mensagem de entrada:', es: 'Mensaje de entrada:' }), pText));
+  // Error Alert
+  const showError = check(tx(env, { en: 'Show error alert after invalid data is entered', pt: 'Mostrar alerta de erro após a inserção de dados inválidos', es: 'Mostrar mensaje de error si se introducen datos no válidos' }), start.showError);
+  const style = select(opt(DV_STYLES), start.errorStyle);
+  const eTitle = text();
+  eTitle.maxLength = 32;
+  const eText = document.createElement('textarea');
+  eText.rows = 5;
+  eText.maxLength = 225;
+  const errorPane = document.createElement('div');
+  errorPane.className = 'us-fmt-pane';
+  errorPane.append(showError.el, field(tx(env, { en: 'Style:', pt: 'Estilo:', es: 'Estilo:' }), style), field(tx(env, { en: 'Title:', pt: 'Título:', es: 'Título:' }), eTitle),
+    field(tx(env, { en: 'Error message:', pt: 'Mensagem de erro:', es: 'Mensaje de error:' }), eText));
+  const fill = (r: SheetValidation): void => {
+    kind.value = r.kind; op.value = r.operator; s1.value = r.source1; s2.value = r.source2;
+    ignoreBlank.input.checked = r.ignoreBlank; dropdown.input.checked = r.dropdown;
+    showInput.input.checked = r.showInput; pTitle.value = r.promptTitle; pText.value = r.prompt;
+    showError.input.checked = r.showError; style.value = r.errorStyle; eTitle.value = r.errorTitle; eText.value = r.error;
+    sync();
+  };
+  fill(start);
+  const tabs = dialogTabs([
+    { id: 'settings', label: tx(env, { en: 'Settings', pt: 'Configurações', es: 'Configuración' }), body: settings },
+    { id: 'input', label: tx(env, { en: 'Input Message', pt: 'Mensagem de Entrada', es: 'Mensaje de entrada' }), body: inputPane },
+    { id: 'error', label: tx(env, { en: 'Error Alert', pt: 'Alerta de Erro', es: 'Mensaje de error' }), body: errorPane },
+  ], 'settings');
+  const h = openDialog({
+    title: { en: 'Data validation', pt: 'Validação de dados', es: 'Validación de datos' }, body: tabs.el, layer: env.layer, lang: env.lang, width: 460,
+    actions: [{ id: 'clear', label: { en: 'Clear All', pt: 'Limpar Tudo', es: 'Borrar todos' } }, ...OK_CANCEL],
+    onAction: (id) => {
+      if (id === 'clear') { fill({ ...DV_EMPTY }); tabs.select('settings'); return false; }
+      if (id !== 'ok') return true;
+      const k = kind.value as ValidationKind;
+      const rule: SheetValidation = {
+        kind: k, operator: op.value as SheetValidation['operator'], source1: f1.hidden ? '' : s1.value, source2: f2.hidden ? '' : s2.value,
+        ignoreBlank: ignoreBlank.input.checked, dropdown: dropdown.input.checked, showInput: showInput.input.checked, promptTitle: pTitle.value,
+        prompt: pText.value, showError: showError.input.checked, errorStyle: style.value as SheetValidation['errorStyle'], errorTitle: eTitle.value, error: eText.value,
+      };
+      const why = env.el.setValidation(rule);
+      if (why === 'ok' || why === 'same') return true;
+      const msg = validationRefused(env, why);
+      if (msg) env.flash(msg);
+      if (why === 'source1' || why === 'source2' || why === 'order' || why === 'listTooLong' || why === 'listComma') { tabs.select('settings'); (why === 'source2' ? s2 : s1).focus(); }
+      return why === 'error' || why === 'noSheet';
+    },
+  });
+  await h.result;
+  env.after();
 }

@@ -366,6 +366,46 @@ test('Border tab: edges in any style, the state, undo and bad pens', () => {
   ed.free();
 });
 
+test('data validation: the dialog state, a list dropdown, the entry check, refusals and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  ed.cmd('select', 'A2:A4');
+  assert.equal(ed.cmd('validation_state').result.rule, null);
+  assert.equal(ed.cmd('set_validation', 'list', 'between', 'Sim;Não', '', '1101', 'warning', 'Resposta', 'Escolha', 'Ops', 'Só sim ou não').result, 'ok');
+  ed.cmd('select', 'A3');
+  const st = ed.cmd('validation_state').result;
+  assert.deepEqual(st.rule, {
+    kind: 'list', operator: 'between', source1: 'Sim;Não', source2: '', ignoreBlank: true, dropdown: true, showInput: false,
+    promptTitle: 'Resposta', prompt: 'Escolha', showError: true, errorStyle: 'warning', errorTitle: 'Ops', error: 'Só sim ou não',
+  });
+  assert.equal(st.mixed, false);
+  assert.deepEqual(ed.cmd('info', 0).result.lists, ['A2:A4']);
+  assert.deepEqual(ed.cmd('validation_list', 1, 3).result, ['Sim', 'Não']);
+  assert.equal(ed.cmd('validation_list', 2, 3).result, null);
+  assert.equal(ed.cmd('validation_prompt', 1, 3).result, null);
+  assert.equal(ed.cmd('check_entry', 'sim').result, null);
+  assert.deepEqual(ed.cmd('check_entry', 'Talvez').result, { style: 'warning', title: 'Ops', message: 'Só sim ou não' });
+  ed.cmd('select', 'B2');
+  assert.equal(ed.cmd('set_validation', 'whole', 'between', '10', '1', '1001', 'stop', '', '', '', '').result, 'order');
+  assert.equal(ed.cmd('set_validation', 'list', 'between', '1,5;2', '', '1101', 'stop', '', '', '', '').result, 'listComma');
+  assert.equal(ed.cmd('set_validation', 'whole', 'greaterThan', '0', '', '1011', 'stop', 'Dica', 'Linha\tum', '', '').result, 'ok');
+  assert.deepEqual(ed.cmd('validation_prompt', 2, 2).result, { title: 'Dica', text: 'Linha\tum' });
+  assert.deepEqual(ed.cmd('check_entry', '-1').result, { style: 'stop', title: '', message: '' });
+  assert.equal(ed.state().canUndo, true);
+  ed.cmd('undo');
+  assert.equal(ed.cmd('validation_state').result.rule, null);
+  ed.cmd('select', 'A2:B2');
+  assert.equal(ed.cmd('clear_validation').result, 'ok');
+  ed.cmd('select', 'A3');
+  assert.equal(ed.cmd('validation_state').result.rule.kind, 'list');
+  assert.equal(ed.cmd('clear_validation').result, 'ok');
+  assert.equal(ed.cmd('clear_validation').result, 'same');
+  // the in-cell dropdown off: no arrow beside the cell (showDropDown="1")
+  assert.equal(ed.cmd('set_validation', 'list', 'between', 'a;b', '', '1001', 'stop', '', '', '', '').result, 'ok');
+  assert.deepEqual(ed.cmd('info', 0).result.lists, ['A4']);
+  assert.equal(ed.cmd('validation_state').result.rule.dropdown, false);
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

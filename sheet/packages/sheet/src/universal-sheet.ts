@@ -29,18 +29,39 @@ const UI_TEXT = {
     noWasm: 'This browser cannot run WebAssembly, which the spreadsheet needs.',
     openFailed: 'The workbook could not be opened.',
     engineFailed: 'The spreadsheet engine stopped. Open the workbook again.',
+    dvMessage: "This value doesn't match the data validation restrictions defined for this cell.",
+    dvContinue: 'Continue?',
+    retry: 'Retry',
+    cancel: 'Cancel',
+    yes: 'Yes',
+    no: 'No',
+    ok: 'OK',
   },
   pt: {
     empty: 'Nenhum .xlsx carregado',
     noWasm: 'Este navegador não executa WebAssembly, de que a planilha precisa.',
     openFailed: 'Não foi possível abrir a pasta de trabalho.',
     engineFailed: 'O motor da planilha parou. Abra a pasta de trabalho de novo.',
+    dvMessage: 'Este valor não corresponde às restrições de validação de dados definidas para esta célula.',
+    dvContinue: 'Deseja continuar?',
+    retry: 'Repetir',
+    cancel: 'Cancelar',
+    yes: 'Sim',
+    no: 'Não',
+    ok: 'OK',
   },
   es: {
     empty: 'No se ha cargado ningún .xlsx',
     noWasm: 'Este navegador no puede ejecutar WebAssembly, que la hoja de cálculo necesita.',
     openFailed: 'No se pudo abrir el libro.',
     engineFailed: 'El motor de la hoja de cálculo se detuvo. Vuelve a abrir el libro.',
+    dvMessage: 'Este valor no coincide con las restricciones de validación de datos definidas para esta celda.',
+    dvContinue: '¿Desea continuar?',
+    retry: 'Reintentar',
+    cancel: 'Cancelar',
+    yes: 'Sí',
+    no: 'No',
+    ok: 'Aceptar',
   },
 };
 
@@ -940,6 +961,7 @@ export class UniversalSheetElement extends HTMLElement {
   private static readonly STRUCT_LABELS = new Set([
     'merge', 'unmerge', 'freeze', 'gridlines', 'columnWidth', 'rowHeight', 'hide', 'unhide',
     'insertRows', 'insertCols', 'deleteRows', 'deleteCols', 'insertCells', 'deleteCells', 'sort', 'removeDuplicates', 'filter',
+    'validation', 'clearValidation',
   ]);
 
   /**
@@ -949,7 +971,8 @@ export class UniversalSheetElement extends HTMLElement {
   private route(op: string, args: unknown[], o: { structural?: boolean; kind?: string; select?: boolean } = {}): { result: unknown; state: SheetEditState } | undefined {
     const e = this.need(op);
     try {
-      if (this.editing) this.commitEdit();
+      // a value its cell refuses (an invalid formula, a validation alert) keeps the editor: the command waits, as in Excel
+      if (this.editing && !this.commitEdit()) return undefined;
       if (o.select !== false) this.pushSelection(e);
       const r = e.cmd(op, ...(args as (string | number | boolean | undefined)[]));
       this.applyState(r.state);
@@ -1056,8 +1079,8 @@ export class UniversalSheetElement extends HTMLElement {
   /** Selects the sheet by its index. */
   selectSheet(i: number): void {
     if (i < 0 || i >= this.views.length || i === this.sheetIndex) return;
-    // commit an edit in progress BEFORE switching sheets (Excel keeps it)
-    if (this.editing) this.commitEdit();
+    // commit an edit in progress BEFORE switching sheets (Excel keeps it; a refused value stays in the editor)
+    if (this.editing && !this.commitEdit()) return;
     this.hideCommentTip();
     this.sheetIndex = i;
     this.hydrate(i);
@@ -1103,6 +1126,8 @@ export class UniversalSheetElement extends HTMLElement {
     this.dispatchEvent(new CustomEvent('us-selection', {
       detail: { ref, range: this.rangeRef(), display, formula: bar.formula, edit: bar.edit, ghost: bar.ghost },
     }));
+    if (this.listBox) this.closeValidationList();
+    this.updatePromptTip();
     this.syncChrome();
   }
 
@@ -1385,7 +1410,7 @@ export class UniversalSheetElement extends HTMLElement {
         const h = this.cellAt(px - HEADER_W, py - HEADER_H);
         const r = this.range;
         if (h && (h.col < r.c1 || h.col > r.c2 || h.row < r.r1 || h.row > r.r2)) {
-          if (this.editing) this.commitEdit();
+          if (this.editing && !this.commitEdit()) return;
           this.activate(h.col, h.row);
           this.emitSelection();
           this.paint();
@@ -1393,7 +1418,7 @@ export class UniversalSheetElement extends HTMLElement {
       }
       return;
     }
-    if (this.editing) this.commitEdit();
+    if (this.editing && !this.commitEdit()) return;
     // headers: the corner = all; a letter = columns; a number = rows (Shift extends, dragging too)
     if (px < HEADER_W && py < HEADER_H) { this.selectAll(); return; }
     if (py < HEADER_H || px < HEADER_W) {
@@ -1415,6 +1440,8 @@ export class UniversalSheetElement extends HTMLElement {
       return;
     }
     if (!e.shiftKey && this.fillHandleAt(px, py)) { e.preventDefault(); this.fillGrab = true; this.dragFill(); return; }
+    // the list dropdown beside the active cell
+    if (!e.shiftKey && this.listArrowAt(px, py)) { e.preventDefault(); this.openValidationList(); return; }
     const hit = this.cellAt(px - HEADER_W, py - HEADER_H);
     if (!hit) return;
     // a filter arrow opens its menu (the chrome listens), the selection stays
@@ -1597,6 +1624,12 @@ export class UniversalSheetElement extends HTMLElement {
     if (!v) return;
     const ctrl = e.ctrlKey || e.metaKey;
     const k = e.key;
+    // Alt+Down opens the list of a cell with a list validation (Excel)
+    if (e.altKey && !ctrl && k === 'ArrowDown' && !this.editing && this.activeHasList()) {
+      e.preventDefault();
+      this.openValidationList();
+      return;
+    }
 
     // ── Excel's editing shortcuts that belong to the grid (the bars handle formatting/file) ──
     if (ctrl && !e.altKey) {
@@ -1752,7 +1785,7 @@ export class UniversalSheetElement extends HTMLElement {
   /** Select All (Ctrl+A, the headers' corner). The active cell stays. */
   selectAll(): void {
     if (!this.view) return;
-    if (this.editing) this.commitEdit();
+    if (this.editing && !this.commitEdit()) return;
     this.range = { c1: 1, r1: 1, c2: MAX_COLS, r2: MAX_ROWS };
     this.corner = { col: MAX_COLS, row: MAX_ROWS };
     this.emitSelection();
@@ -2124,6 +2157,234 @@ export class UniversalSheetElement extends HTMLElement {
     return r ? { ...none, ...r } : none;
   }
 
+  // ───────────────────────── DATA VALIDATION ─────────────────────────
+
+  /** What Data Validation opens on: the active cell's validation and what the selection holds. */
+  getValidationState(): ValidationState {
+    const r = this.read('validation_state') as ValidationState | undefined;
+    return r ?? { rule: null, mixed: false, partial: false, locked: false };
+  }
+
+  /** Data Validation's OK: `rule` on the selection (its cells taken out of any other validation first). One undo step. */
+  setValidation(rule: SheetValidation): 'ok' | 'same' | ValidationRefusal {
+    const flags = [rule.ignoreBlank, rule.dropdown, rule.showInput, rule.showError].map((b) => (b ? '1' : '0')).join('');
+    const r = this.route('set_validation', [
+      rule.kind, rule.operator, rule.source1, rule.source2, flags, rule.errorStyle, rule.promptTitle, rule.prompt, rule.errorTitle, rule.error,
+    ], { structural: true, kind: 'validation' });
+    return r ? (r.result as 'ok' | 'same' | ValidationRefusal) : 'error';
+  }
+
+  /** Data Validation's Clear All: the selection's cells leave every validation. */
+  clearValidation(): 'ok' | 'same' | ValidationRefusal {
+    const r = this.route('clear_validation', [], { structural: true, kind: 'validation' });
+    return r ? (r.result as 'ok' | 'same' | ValidationRefusal) : 'error';
+  }
+
+  /** The items of a cell's list dropdown (as displayed), or null when it has none this editor can read. */
+  validationList(col: number, row: number): string[] | null {
+    const r = this.read('validation_list', col, row) as string[] | null | undefined;
+    return r ?? null;
+  }
+
+  /** The input message of a cell (shown while it is selected), or null. */
+  validationPrompt(col: number, row: number): { title: string; text: string } | null {
+    const r = this.read('validation_prompt', col, row) as { title: string; text: string } | null | undefined;
+    return r ?? null;
+  }
+
+  /** The alert Excel shows when `text` typed in (`col`, `row`) breaks the cell's validation, or null. */
+  private entryAlert(col: number, row: number, text: string): ValidationAlert | null {
+    const e = this.live();
+    if (!e || text === '') return null;
+    try {
+      e.cmd('selection', this.sheetIndex, col, row, col, row, col, row);
+      return (e.cmd('check_entry', text).result as ValidationAlert | null) ?? null;
+    } catch (x) {
+      this.commandFailed('check_entry', x);
+      return null;
+    }
+  }
+
+  /** The list validation of the active cell holds it (the arrow beside it shows). */
+  private activeHasList(): boolean {
+    const { col, row } = this.sel;
+    return !!this.view?.listValRanges.some((r) => col >= r.c1 && col <= r.c2 && row >= r.r1 && row <= r.r2);
+  }
+
+  /** The dropdown button beside the active cell under a click (CSS px of the canvas), as the core paints it. */
+  private listArrowAt(px: number, py: number): boolean {
+    if (!this.view || this.editing || !this.activeHasList()) return false;
+    const { col, row } = this.sel;
+    const w = (this.xs[col] ?? 0) - (this.xs[col - 1] ?? 0);
+    const h = (this.ys[row] ?? 0) - (this.ys[row - 1] ?? 0);
+    if (!(w > 0 && h > 0)) return false;
+    const x = HEADER_W + this.colX(col) + w;
+    const y = HEADER_H + this.rowY(row);
+    // a cell scrolled under the frozen panes has its arrow hidden there
+    const minX = HEADER_W + (col > this.view.frozenCols ? this.frozenW() : 0);
+    const minY = HEADER_H + (row > this.view.frozenRows ? this.frozenH() : 0);
+    if (x < minX || y < minY) return false;
+    return px >= x && px <= x + h && py >= y && py <= y + h;
+  }
+
+  private listBox: HTMLDivElement | null = null;
+  private listClose: AbortController | null = null;
+
+  /** Opens the list of the active cell under it (the dropdown button or Alt+Down); a pick writes the item, as typed. */
+  openValidationList(): boolean {
+    this.closeValidationList();
+    if (!this.view || !this.activeHasList()) return false;
+    const { col, row } = this.sel;
+    const items = this.validationList(col, row);
+    if (!items || items.length === 0) return false;
+    const w = (this.xs[col] ?? 0) - (this.xs[col - 1] ?? 0);
+    const h = (this.ys[row] ?? 0) - (this.ys[row - 1] ?? 0);
+    const box = document.createElement('div');
+    box.className = 'us-dv-list';
+    box.setAttribute('role', 'listbox');
+    box.tabIndex = -1;
+    box.style.cssText =
+      `position:absolute;left:${HEADER_W + this.colX(col)}px;top:${HEADER_H + this.rowY(row) + h}px;` +
+      `min-width:${Math.max(w + h, 80)}px;max-height:${Math.round(8 * 20)}px;overflow-y:auto;z-index:31;` +
+      'background:#ffffff;color:#1f1f1f;border:1px solid #8a8a8a;box-shadow:2px 2px 6px rgba(0,0,0,.25);' +
+      "font:12px 'Segoe UI', Tahoma, sans-serif;outline:none;";
+    const current = this.cellText(col, row);
+    let at = Math.max(0, items.indexOf(current));
+    const rows: HTMLDivElement[] = items.map((text, i) => {
+      const it = document.createElement('div');
+      it.setAttribute('role', 'option');
+      it.textContent = text || '\u00a0';
+      it.style.cssText = 'padding:2px 6px;white-space:pre;cursor:default;min-height:16px;';
+      it.addEventListener('mousemove', () => mark(i));
+      it.addEventListener('mousedown', (ev) => { ev.preventDefault(); pick(i); });
+      box.appendChild(it);
+      return it;
+    });
+    const mark = (i: number): void => {
+      rows[at]?.removeAttribute('aria-selected');
+      if (rows[at]) rows[at]!.style.background = '';
+      at = Math.max(0, Math.min(rows.length - 1, i));
+      const r = rows[at]!;
+      r.setAttribute('aria-selected', 'true');
+      r.style.background = '#cfe3f8';
+      r.scrollIntoView({ block: 'nearest' });
+    };
+    const pick = (i: number): void => {
+      const text = items[i] ?? '';
+      this.closeValidationList();
+      this.canvas.focus();
+      this.setActiveCellText(text);
+      this.paint();
+    };
+    const ctl = new AbortController();
+    this.listClose = ctl;
+    box.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); mark(at + 1); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); mark(at - 1); }
+      else if (ev.key === 'Home') { ev.preventDefault(); mark(0); }
+      else if (ev.key === 'End') { ev.preventDefault(); mark(rows.length - 1); }
+      else if (ev.key === 'Enter' || ev.key === 'Tab') { ev.preventDefault(); pick(at); }
+      else if (ev.key === 'Escape') { ev.preventDefault(); this.closeValidationList(); this.canvas.focus(); }
+    }, { signal: ctl.signal });
+    box.addEventListener('focusout', (ev) => {
+      if (!box.contains(ev.relatedTarget as Node | null)) this.closeValidationList();
+    }, { signal: ctl.signal });
+    this.wrap.appendChild(box);
+    this.listBox = box;
+    mark(at);
+    box.focus();
+    return true;
+  }
+
+  private closeValidationList(): void {
+    this.listClose?.abort();
+    this.listClose = null;
+    this.listBox?.remove();
+    this.listBox = null;
+  }
+
+  private promptTip: HTMLDivElement | null = null;
+
+  /** The input message of the active cell, beside it (hidden while editing or when the cell has none). */
+  private updatePromptTip(): void {
+    const p = this.view && !this.editing ? this.validationPrompt(this.sel.col, this.sel.row) : null;
+    if (!p) { this.promptTip?.remove(); return; }
+    const tip = this.promptTip ??= document.createElement('div');
+    tip.replaceChildren();
+    if (p.title) {
+      const b = document.createElement('b');
+      b.textContent = p.title;
+      tip.append(b, document.createElement('br'));
+    }
+    tip.append(document.createTextNode(p.text));
+    const { col, row } = this.sel;
+    const h = (this.ys[row] ?? 0) - (this.ys[row - 1] ?? 0);
+    tip.style.cssText =
+      `position:absolute;left:${HEADER_W + this.colX(col) + 8}px;top:${HEADER_H + this.rowY(row) + h + 6}px;` +
+      'z-index:29;max-width:260px;padding:6px 8px;background:#FFFFE1;border:1px solid #A0A0A0;' +
+      "box-shadow:2px 2px 5px rgba(0,0,0,.3);font:12px 'Segoe UI', Tahoma, sans-serif;color:#1f1f1f;pointer-events:none;white-space:pre-wrap;";
+    if (!tip.isConnected) this.wrap.appendChild(tip);
+  }
+
+  /** Text typed past the validation alert (Yes / OK), committed without asking again. */
+  private validationPass: string | null = null;
+  private alertBox: HTMLDivElement | null = null;
+
+  /**
+   * The error alert of a typed value under the editor (Excel's box): Stop offers Retry and Cancel, Warning asks to continue (Yes,
+   * No, Cancel), Information offers OK and Cancel. Cancel drops the edit; Retry and No go back to the text.
+   */
+  private showValidationAlert(a: ValidationAlert, text: string): void {
+    this.hideValidationAlert();
+    if (!this.editor) return;
+    const L = this.uiText;
+    const box = document.createElement('div');
+    box.setAttribute('role', 'alertdialog');
+    box.style.cssText =
+      `position:absolute;left:${this.editor.offsetLeft}px;top:${this.editor.offsetTop + this.editor.offsetHeight + 2}px;` +
+      'z-index:32;max-width:320px;padding:8px 10px;background:#ffffff;color:#1f1f1f;border:1px solid #8a8a8a;border-radius:4px;' +
+      "box-shadow:0 2px 8px rgba(0,0,0,.25);font:12px 'Segoe UI', Tahoma, sans-serif;white-space:pre-wrap;";
+    // a click in the box must not take the focus from the editor (its blur would commit again)
+    box.addEventListener('mousedown', (ev) => ev.preventDefault());
+    if (a.title) {
+      const b = document.createElement('b');
+      b.textContent = a.title;
+      box.append(b, document.createElement('br'));
+    }
+    const msg = a.message || L.dvMessage;
+    box.append(document.createTextNode(a.style === 'warning' ? `${msg}\n${L.dvContinue}` : msg));
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;gap:6px;justify-content:flex-end;margin-top:8px;';
+    const button = (label: string, act: () => void): void => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.style.cssText = 'font:inherit;padding:2px 12px;';
+      b.addEventListener('click', act);
+      bar.appendChild(b);
+    };
+    const retry = (): void => { this.hideValidationAlert(); this.editor?.focus(); this.editor?.select(); };
+    const cancel = (): void => { this.hideValidationAlert(); this.cancelEdit(); this.canvas.focus(); };
+    const accept = (): void => {
+      this.hideValidationAlert();
+      this.validationPass = text;
+      if (this.commitEdit()) this.canvas.focus();
+    };
+    if (a.style === 'stop') { button(L.retry, retry); button(L.cancel, cancel); }
+    else if (a.style === 'warning') { button(L.yes, accept); button(L.no, retry); button(L.cancel, cancel); }
+    else { button(L.ok, accept); button(L.cancel, cancel); }
+    box.appendChild(bar);
+    this.wrap.appendChild(box);
+    this.alertBox = box;
+    this.dispatchEvent(new CustomEvent('us-validation-alert', { detail: { ...a } }));
+    this.editor.addEventListener('input', () => this.hideValidationAlert(), { once: true });
+  }
+
+  private hideValidationAlert(): void {
+    this.alertBox?.remove();
+    this.alertBox = null;
+  }
+
   // ───────────────────────── MERGE ─────────────────────────
 
   /** Do the other cells of the selection hold content (a merge keeps only the upper-left one)? */
@@ -2467,8 +2728,8 @@ export class UniversalSheetElement extends HTMLElement {
    */
   beginEdit(col: number, row: number, initialText?: string, keepCurrent = false): void {
     if (!this.view || !this.live()) return;
-    // editing another cell: commit it first
-    if (this.editing) this.commitEdit();
+    // editing another cell: commit it first (a refused value keeps its editor)
+    if (this.editing && !this.commitEdit()) return;
     const origin = this.snapToMergeOrigin(col, row);
     this.activate(origin.col, origin.row);
     this.ensureVisible();
@@ -2507,6 +2768,8 @@ export class UniversalSheetElement extends HTMLElement {
       `box-shadow:0 1px 4px rgba(0,0,0,.15);z-index:5;`;
     this.wrap.appendChild(input);
     this.editor = input;
+    this.promptTip?.remove();
+    this.closeValidationList();
     input.focus();
     if (keepCurrent && initialText === undefined) {
       // F2/double click: caret at the end, no selection (Excel)
@@ -2565,6 +2828,17 @@ export class UniversalSheetElement extends HTMLElement {
     if (!this.editor || !this.editing) return true;
     const text = this.editor.value;
     const { col, row } = this.editing;
+    // Excel's data validation: a value that breaks the cell's rule opens its alert and the edit stays
+    if (this.validationPass !== text) {
+      const alert = this.entryAlert(col, row, text);
+      if (alert) {
+        if (!this.alertBox) this.showValidationAlert(alert, text);
+        this.editor?.focus();
+        return false;
+      }
+    }
+    this.validationPass = null;
+    this.hideValidationAlert();
     const res = this.commitCell(col, row, text);
     if (!res.ok) {
       this.showEntryError(res.message);
@@ -2611,7 +2885,10 @@ export class UniversalSheetElement extends HTMLElement {
     this.editing = null;
     this.autocomplete.detach();
     this.hideEntryError();
+    this.hideValidationAlert();
+    this.validationPass = null;
     ed.remove();
+    this.updatePromptTip();
     this.paint();
   }
 
@@ -2629,8 +2906,19 @@ export class UniversalSheetElement extends HTMLElement {
   }
 
   /** For an outside formula bar: commits its text to the active cell (one undo step). */
-  setActiveCellText(text: string): EditResult {
+  setActiveCellText(text: string, o: { validate?: boolean } = {}): EditResult {
     const { col, row } = this.sel;
+    // `validate` (the formula bar): the cell's data validation runs as when typing; Stop refuses, Warning and Information ask
+    const alert = o.validate && !this.editing ? this.entryAlert(col, row, text) : null;
+    if (alert) {
+      const L = this.uiText;
+      const msg = [alert.title, alert.message || L.dvMessage].filter(Boolean).join('\n');
+      this.dispatchEvent(new CustomEvent('us-validation-alert', { detail: { ...alert } }));
+      const ask = (q: string): boolean => { try { return window.confirm(q); } catch { return true; } };
+      if (alert.style === 'stop' || !ask(alert.style === 'warning' ? `${msg}\n${L.dvContinue}` : msg)) {
+        return { ok: false, message: alert.message || L.dvMessage };
+      }
+    }
     const r = this.route('enter', [text], { kind: 'edit' });
     if (!r) return { ok: false, message: '' };
     const res = UniversalSheetElement.editResult(r.result);
@@ -2660,6 +2948,9 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Repositions the editor (scroll/zoom). Without an edit in progress: nothing. */
   private repositionEditor(): void {
+    // the list, the input message and the alert are placed from the grid: a scroll closes or moves them
+    if (this.listBox) this.closeValidationList();
+    if (this.promptTip?.isConnected) this.updatePromptTip();
     if (!this.editor || !this.editing) return;
     const merge = this.mergeAt(this.editing.col, this.editing.row);
     const firstCol = merge ? merge.firstCol : this.editing.col;
@@ -2674,6 +2965,10 @@ export class UniversalSheetElement extends HTMLElement {
     this.editor.style.top = `${top}px`;
     this.editor.style.width = `${Math.max(w, 60)}px`;
     this.editor.style.height = `${Math.max(h, 18)}px`;
+    if (this.alertBox) {
+      this.alertBox.style.left = `${left}px`;
+      this.alertBox.style.top = `${top + Math.max(h, 18) + 2}px`;
+    }
   }
 
   private ensureVisible(target: { col: number; row: number } = this.sel): void {
@@ -2841,6 +3136,47 @@ export type BorderEdges = Partial<Record<BorderEdgeKey, BorderPen | null>>;
  * selection (cut at the used area, a single merged cell counting as one) has lines inside it.
  */
 export type BorderState = Record<BorderEdgeKey, BorderPen | null | 'mixed'> & { multiRow: boolean; multiCol: boolean };
+
+/** Data Validation: what the cell accepts (`any` = any value, still with an input message). */
+export type ValidationKind = 'any' | 'whole' | 'decimal' | 'list' | 'date' | 'time' | 'textLength' | 'custom';
+/** The comparison of a whole number, decimal, date, time or text length. */
+export type ValidationOperator =
+  | 'between' | 'notBetween' | 'equal' | 'notEqual' | 'greaterThan' | 'lessThan' | 'greaterThanOrEqual' | 'lessThanOrEqual';
+/** The error alert: Stop refuses, Warning asks to continue, Information only tells. */
+export type ValidationErrorStyle = 'stop' | 'warning' | 'information';
+/**
+ * One validation as the dialog shows it. `source1`/`source2` are typed in the formula language of the workbook's locale: a
+ * number, a date or a time, `=` and a formula or reference, or for a list its items separated by the locale's list separator.
+ */
+export interface SheetValidation {
+  kind: ValidationKind;
+  operator: ValidationOperator;
+  source1: string;
+  source2: string;
+  ignoreBlank: boolean;
+  dropdown: boolean;
+  showInput: boolean;
+  promptTitle: string;
+  prompt: string;
+  showError: boolean;
+  errorStyle: ValidationErrorStyle;
+  errorTitle: string;
+  error: string;
+}
+/**
+ * `getValidationState`: the active cell's validation; `mixed` = the selection holds more than one, `partial` = one covers only part
+ * of it, `locked` = the selection touches a validation this editor does not change.
+ */
+export interface ValidationState { rule: SheetValidation | null; mixed: boolean; partial: boolean; locked: boolean }
+/**
+ * Why a validation was not set: no worksheet, a locked validation there, a bad kind or style, a source missing or unreadable, the
+ * minimum above the maximum, a typed list over 255 characters or an item with a comma, a title or message too long; `error` = the
+ * command failed.
+ */
+export type ValidationRefusal =
+  | 'noSheet' | 'locked' | 'bad' | 'source1' | 'source2' | 'order' | 'listTooLong' | 'listComma' | 'tooLong' | 'error';
+/** The alert of a typed value that breaks its cell's validation (empty title and message: the default text). */
+export interface ValidationAlert { style: ValidationErrorStyle; title: string; message: string }
 
 /** Why an AutoFill changed nothing: the target does not extend the selection one way, merged cells or an array in the way. */
 export type FillRefusal = 'noSheet' | 'shape' | 'merge' | 'array' | 'error';

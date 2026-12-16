@@ -2061,6 +2061,34 @@ Draw Border Grid (the pen tools), Erase Border, Line Style as a pen for the butt
 the shared edge of a neighbouring cell outside the range (as Excel, clearing a range's top leaves the bottom line of the cell
 above).
 
+### Data validation (`session/validation.rs`, `save/validations.rs`; added 2026-12-16)
+
+Not a port: the TS element only painted the list arrow (`listValidations`). The rules live in the sheet frame's suffix, the main
+`<dataValidations>` block (`save/validations.rs` reads and rewrites it; the `x14:dataValidation`s of `extLst` are read for their
+ranges only). `set_validation(&ValidationRule)` is the dialog's OK: the selection (cut at the grid) leaves every validation first
+(`subtract`: a validation's `sqref` loses those cells, a validation left empty is dropped; when its first range's top-left moves,
+its relative formulas are moved by the same offset), then the new element is appended with the selection as its `sqref`, so the
+rule other cells keep is untouched (a formula `uo_calc` cannot parse keeps its text rather than drop the rest of its cells). The
+dialog shows relative formulas from the selection's top-left (`shift_formula`), the cell OK reads them back at, so OK on part of a
+validation keeps every cell checking the same neighbours. A rule of kind `any` with no input message text only clears
+(`clear_validation`). One undo entry
+(`validation` / `clearValidation`, a `BookStep` on the frame, as the filter). The sources are typed as the dialog shows them, in
+the locale's formula language: a number, date or time (`parse_entry`), `=` and a formula, or for a list its items with the
+locale's list separator (`;` in pt-BR; an item with a comma there is refused as `ListComma`, as Excel; over 255 characters is
+`ListTooLong`); a list may also be a reference, a reference to another sheet or a defined name (local first). Refusals
+(`ValidationRefusal`): no worksheet, a selection that touches an x14 validation (`Locked`: read-only here), a bad kind or style, a
+source missing or unreadable, a minimum above the maximum (`Order`), titles over 32 and messages over 255 (error 225).
+`validation_state()` is what the dialog opens on: the active cell's rule, `mixed` (the selection holds more than one), `partial`
+(one covers only part of it), `locked`. `validation_list(col,row)` gives a list cell's items as displayed (a one-row or
+one-column range of at most 10 000 cells, relative references shifted from the validation's anchor); `validation_prompt` the
+input message; `check_entry(text)` the alert of a typed value as Excel checks it: empty text and formulas pass, the value is typed
+as the cell would type it (its number-format category, `entry_category`, as the commit), a list compares without case (and numbers by value), a custom rule is evaluated with the CF formula
+evaluator (`eval_validation_formula`, the typed value standing in the cell), text length ignores a leading quote, and a source
+that cannot be evaluated accepts. `showDropDown="1"` (the in-cell dropdown OFF) keeps a list out of `list_validations`, so no
+arrow is painted. Not done: typed formulas are not checked before they are committed; INDIRECT, OFFSET and other formula sources
+of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
+(as Excel).
+
 ### Undo design and cap
 
 The TS change set, as T8: an entry holds per touched cell `{col, row, edit text, style, exists}` and, for structural actions, a

@@ -29,6 +29,7 @@ mod sort;
 mod stored;
 mod syntax;
 mod tabs;
+mod validation;
 
 pub use autofill::FillRefusal;
 pub use borders::{BORDER_STYLES, BorderSpec, BorderState, EdgeSet, EdgeState};
@@ -40,6 +41,9 @@ pub use ops::{AutoSum, BorderKind, ClearKind, FindOptions, MergeKind, NumFmtArg}
 pub use read::{CellFormat, LinkFact, ResizePreview, SelectionStats, SheetFacts, TextWidths, normal_font, text_width_key};
 pub use sort::{SortKey, SortRefusal};
 pub use tabs::{SheetState, TabRefusal};
+pub use validation::{
+    ERROR_STYLES, EntryAlert, VALIDATION_KINDS, VALIDATION_OPERATORS, ValidationRefusal, ValidationRule, ValidationState,
+};
 
 use std::collections::BTreeSet;
 

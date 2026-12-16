@@ -274,7 +274,8 @@ pub fn read_worksheet_frame(pkg: &Package, sheet_path: &str, root: El<'_>, cx: &
 
     if let Some(dvs) = root.first_child("dataValidations") {
         for dv in dvs.children_named("dataValidation") {
-            if dv.attr("type") != Some("list") {
+            // showDropDown="1" turns the in-cell dropdown OFF (the attribute's sense is inverted in the schema)
+            if dv.attr("type") != Some("list") || on(dv.attr("showDropDown")) {
                 continue;
             }
             if let Some(sq) = dv.attr("sqref").filter(|s| !s.is_empty()) {

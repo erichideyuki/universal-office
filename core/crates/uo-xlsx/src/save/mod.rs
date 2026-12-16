@@ -22,6 +22,7 @@ mod rx;
 mod sheet_data;
 pub(crate) mod tabs;
 mod text;
+pub(crate) mod validations;
 pub mod xfpool;
 
 pub use frame::FrameEdits;

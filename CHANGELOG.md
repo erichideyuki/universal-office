@@ -30,6 +30,17 @@ Changes per version of the published UniversalOffice packages (npm
   top 10, colors) are kept as they were.
 
 
+### Sheet: data validation
+
+- Data › Data Tools › Data Validation: the dialog with Settings (any value, whole number, decimal, list, date, time, text
+  length or a custom formula, the eight comparisons, Ignore blank, In-cell dropdown), Input Message and Error Alert (Stop,
+  Warning, Information), and Clear All. A list cell shows its arrow beside it when selected; click it or press Alt+Down to
+  pick an item (typed lists, ranges, other sheets and names). A value typed against the rule opens Excel's alert under the
+  editor, and the input message shows beside the selected cell. Validations follow the existing file's rules and the save
+  keeps the others in place. One undo step. New API: `getValidationState`, `setValidation`, `clearValidation`,
+  `validationList`, `validationPrompt`, types `SheetValidation`, `ValidationState`, `ValidationRefusal`, `ValidationKind`,
+  `ValidationOperator`, `ValidationErrorStyle`, `ValidationAlert`.
+
 ### Sheet: full borders
 
 - Format Cells has a Border tab (also Home › Font › Borders › More Borders): 13 line styles, any color, the None, Outline and
