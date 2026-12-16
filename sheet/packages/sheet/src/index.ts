@@ -6,7 +6,7 @@ export {
   type ValidationKind, type ValidationOperator, type ValidationErrorStyle, type SheetValidation, type ValidationState,
   type ValidationRefusal, type ValidationAlert,
   type PasteWhat, type PasteOperation, type PasteSpecialOptions, type PasteRefusal,
-  type SheetPageSetup, type PageSetupRefusal,
+  type SheetPageSetup, type PageSetupRefusal, type SheetDefinedName, type NameRefusal,
 } from './universal-sheet.js';
 export type { NumberFormatKind } from './number-formats.js';
 // plugins (o mesmo modelo do <universal-write>: use/unuse, register, toolbar)

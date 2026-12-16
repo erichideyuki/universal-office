@@ -5,7 +5,7 @@
 import { uiDecimal, uiLocale, dialogTabs, openDialog, promptDialog, type CommandRegistry, type UiLang } from '@universal-office/ui';
 import type {
   UniversalSheetElement, SheetRange, SheetValidation, ValidationKind, ValidationRefusal, PasteWhat, PasteOperation, PasteRefusal,
-  SheetPageSetup, PageSetupRefusal,
+  SheetPageSetup, PageSetupRefusal, SheetDefinedName, NameRefusal,
 } from './universal-sheet.js';
 import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
@@ -1274,6 +1274,167 @@ export async function pageSetupDialog(env: DialogEnv, tab: PageSetupTab = 'page'
       return flash(why, t, f);
     },
   });
+  await h.result;
+  env.after();
+}
+
+const NM_REFUSED: Record<Exclude<NameRefusal, 'error'>, Tx> = {
+  noBook: { en: '⚠ Pick a scope that still exists', pt: '⚠ Escolha um escopo que ainda exista', es: '⚠ Elige un ámbito que todavía exista' },
+  name: {
+    en: '⚠ The name must start with a letter, _ or \\, have no spaces and not look like a cell reference',
+    pt: '⚠ O nome deve começar com uma letra, _ ou \\, não ter espaços nem parecer uma referência de célula',
+    es: '⚠ El nombre debe empezar con una letra, _ o \\, no tener espacios ni parecerse a una referencia de celda',
+  },
+  taken: { en: '⚠ That name already exists. Enter a unique name.', pt: '⚠ Esse nome já existe. Digite um nome exclusivo.', es: '⚠ Ese nombre ya existe. Escribe un nombre único.' },
+  formula: { en: '⚠ There is a problem with Refers to: check the formula', pt: '⚠ Há um problema em Refere-se a: confira a fórmula', es: '⚠ Hay un problema en Hace referencia a: revisa la fórmula' },
+  missing: { en: '⚠ That name no longer exists', pt: '⚠ Esse nome não existe mais', es: '⚠ Ese nombre ya no existe' },
+};
+
+/** The message of a name refusal (null for `error`, already reported). */
+export function nameRefused(env: DialogEnv, why: string): string | null {
+  return why in NM_REFUSED ? tx(env, NM_REFUSED[why as Exclude<NameRefusal, 'error'>]) : null;
+}
+
+const WORKBOOK: Tx = { en: 'Workbook', pt: 'Pasta de trabalho', es: 'Libro' };
+
+/** The selection as Excel's New Name fills Refers to: absolute, with the sheet (`=Plan1!$A$1:$B$4`, `=Plan1!$A:$A`). */
+function selectionRefersTo(env: DialogEnv): string {
+  const s = env.el.getSelection();
+  const sheet = env.el.getSheetNames()[s.sheet] ?? '';
+  const q = /^[A-Za-z_][A-Za-z0-9_.]*$/.test(sheet) && !/^[A-Za-z]{1,3}\d+$/.test(sheet) ? sheet : `'${sheet.replace(/'/g, "''")}'`;
+  const col = (c: number): string => `$${rowColToRef(c, 1).replace(/\d+$/, '')}`;
+  let ref: string;
+  if (s.r1 === 1 && s.r2 >= 1048576) ref = `${col(s.c1)}:${col(s.c2)}`;
+  else if (s.c1 === 1 && s.c2 >= 16384) ref = `$${s.r1}:$${s.r2}`;
+  else {
+    const a = `${col(s.c1)}$${s.r1}`;
+    ref = s.c1 === s.c2 && s.r1 === s.r2 ? a : `${a}:${col(s.c2)}$${s.r2}`;
+  }
+  return `=${q}!${ref}`;
+}
+
+/**
+ * New Name (Formulas › Define Name) and Edit Name: Name, Scope (the workbook or a sheet; fixed when editing, as in Excel) and Refers to,
+ * which a new name fills with the selection. A refusal keeps the dialog open. Answers the name and scope it left, or null when
+ * cancelled.
+ */
+export async function defineNameDialog(env: DialogEnv, old?: SheetDefinedName): Promise<{ name: string; scope: number | null } | null> {
+  const sheets = env.el.getSheetNames();
+  const name = document.createElement('input');
+  name.type = 'text';
+  name.value = old?.name ?? '';
+  const scopes: [string, string][] = [['', tx(env, WORKBOOK)], ...sheets.map((n, i): [string, string] => [String(i), n])];
+  const scope = select(scopes, old?.scope == null ? '' : String(old.scope));
+  scope.disabled = !!old;
+  const refers = document.createElement('input');
+  refers.type = 'text';
+  refers.value = old?.refersTo ?? selectionRefersTo(env);
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  body.append(
+    field(tx(env, { en: 'Name:', pt: 'Nome:', es: 'Nombre:' }), name),
+    field(tx(env, { en: 'Scope:', pt: 'Escopo:', es: 'Ámbito:' }), scope),
+    field(tx(env, { en: 'Refers to:', pt: 'Refere-se a:', es: 'Hace referencia a:' }), refers),
+  );
+  let done: { name: string; scope: number | null } | null = null;
+  const h = openDialog({
+    title: old ? { en: 'Edit Name', pt: 'Editar Nome', es: 'Editar nombre' } : { en: 'New Name', pt: 'Novo Nome', es: 'Nombre nuevo' },
+    body, layer: env.layer, lang: env.lang, width: 420, actions: OK_CANCEL,
+    onAction: (id) => {
+      if (id !== 'ok') return true;
+      const sc = scope.value === '' ? null : Number(scope.value);
+      const why = env.el.setDefinedName(name.value.trim(), sc, refers.value, old ? { name: old.name, scope: old.scope } : undefined);
+      if (why === 'ok' || why === 'same') { done = { name: name.value.trim(), scope: old ? old.scope : sc }; return true; }
+      const m = nameRefused(env, why);
+      if (m) env.flash(m);
+      if (why === 'error' || why === 'missing') return true;
+      (why === 'formula' ? refers : why === 'noBook' ? scope : name).focus();
+      return false;
+    },
+  });
+  queueMicrotask(() => name.focus());
+  await h.result;
+  return done;
+}
+
+/**
+ * Name Manager (Formulas › Name Manager): the names with what they refer to and their scope; New, Edit and Delete (several at once,
+ * after a confirmation, as in Excel).
+ */
+export async function nameManagerDialog(env: DialogEnv): Promise<void> {
+  const sheets = env.el.getSheetNames();
+  const list = document.createElement('select');
+  list.multiple = true;
+  list.size = 10;
+  list.className = 'us-sheet-list';
+  list.style.width = '100%';
+  let names: SheetDefinedName[] = [];
+  const fill = (keep?: { name: string; scope: number | null } | null): void => {
+    names = env.el.getDefinedNames();
+    list.textContent = '';
+    names.forEach((n, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      const where = n.scope === null ? tx(env, WORKBOOK) : (sheets[n.scope] ?? '');
+      o.textContent = `${n.name}    ${n.refersTo}    (${where})`;
+      list.appendChild(o);
+    });
+    const at = keep ? names.findIndex((n) => n.scope === keep.scope && n.name.toLowerCase() === keep.name.toLowerCase()) : -1;
+    if (at >= 0) list.options[at]!.selected = true;
+    empty.hidden = names.length > 0;
+  };
+  const empty = document.createElement('div');
+  empty.textContent = tx(env, { en: 'This workbook has no names yet.', pt: 'Esta pasta de trabalho ainda não tem nomes.', es: 'Este libro todavía no tiene nombres.' });
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  body.append(list, empty);
+  fill();
+  const picked = (): SheetDefinedName[] => [...list.selectedOptions].map((o) => names[Number(o.value)]!).filter(Boolean);
+  let busy = false;
+  const run = async (id: string): Promise<void> => {
+    if (busy) return;
+    busy = true;
+    try {
+      if (id === 'new') {
+        fill(await defineNameDialog(env));
+      } else if (id === 'edit') {
+        const n = picked()[0];
+        if (!n) return;
+        fill((await defineNameDialog(env, n)) ?? n);
+      } else if (id === 'delete') {
+        const sel = picked();
+        if (!sel.length) return;
+        const r = await openDialog({
+          title: { en: 'Name Manager', pt: 'Gerenciador de Nomes', es: 'Administrador de nombres' }, icon: 'warning', layer: env.layer, lang: env.lang,
+          body: sel.length === 1
+            ? tx(env, { en: `Are you sure you want to delete the name ${sel[0]!.name}?`, pt: `Tem certeza de que deseja excluir o nome ${sel[0]!.name}?`, es: `¿Seguro que quieres eliminar el nombre ${sel[0]!.name}?` })
+            : tx(env, { en: `Are you sure you want to delete the ${sel.length} names?`, pt: `Tem certeza de que deseja excluir os ${sel.length} nomes?`, es: `¿Seguro que quieres eliminar los ${sel.length} nombres?` }),
+          actions: OK_CANCEL,
+        }).result;
+        if (r !== 'ok') return;
+        const why = env.el.deleteDefinedNames(sel.map((n) => ({ name: n.name, scope: n.scope })));
+        if (why !== 'ok' && why !== 'same') { const m = nameRefused(env, why); if (m) env.flash(m); }
+        fill();
+      }
+    } finally {
+      busy = false;
+    }
+  };
+  const h = openDialog({
+    title: { en: 'Name Manager', pt: 'Gerenciador de Nomes', es: 'Administrador de nombres' }, body, layer: env.layer, lang: env.lang, width: 560,
+    actions: [
+      { id: 'new', label: { en: 'New…', pt: 'Novo…', es: 'Nuevo…' } },
+      { id: 'edit', label: { en: 'Edit…', pt: 'Editar…', es: 'Editar…' } },
+      { id: 'delete', label: { en: 'Delete', pt: 'Excluir', es: 'Eliminar' } },
+      { id: 'close', label: { en: 'Close', pt: 'Fechar', es: 'Cerrar' }, primary: true },
+    ],
+    onAction: (id) => {
+      if (id === 'close') return true;
+      void run(id);
+      return false;
+    },
+  });
+  list.addEventListener('dblclick', () => void run('edit'));
   await h.result;
   env.after();
 }

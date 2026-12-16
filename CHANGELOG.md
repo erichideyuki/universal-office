@@ -6,6 +6,14 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Sheet: Name Manager and Define Name
+
+- Formulas › Defined Names (new ribbon group) and the Insert menu: the Name Manager (Ctrl+F3) lists the workbook's names
+  with what they refer to and their scope, with New, Edit and Delete (several at once); Define Name opens New Name with the
+  selection in Refers to. A new name, an edited formula and a deletion are one undo step each; a rename rewrites every
+  formula that uses the name, also where a sheet's own name of the same spelling hides the workbook's.
+- New API: `getDefinedNames`, `setDefinedName`, `deleteDefinedNames`, types `SheetDefinedName`, `NameRefusal`.
+
 ### Sheet: Page Setup
 
 - Page Layout (new ribbon tab), File › Page Setup and Format › Page layout: Margins (Normal, Wide, Narrow, Custom),

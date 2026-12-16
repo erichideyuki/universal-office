@@ -1906,6 +1906,11 @@ to `gone` alone becomes `#REF!`; a 3-D range whose endpoint is `gone` moves that
 workbook's sheet order) or becomes a one-sheet reference, and `#REF!` when nothing is left; structured references to a table in
 `tables` become `#REF!`. External references (`[1]Sheet!A1`) are never touched. `Ast::set_spec` was added for this.
 
+`rename_name_refs(text, old, new, means)` (added 2026-12-16, for the Name Manager) renames the uses of a defined name:
+`Node::Name` without parameter or eta flags, and a bare call of a LAMBDA name (`Node::Fn` with `FnName::Other`, no prefix;
+printed in upper case, as every rewritten call). `means(qualifier)` decides each use: `None` for a bare use, the sheet for
+`Plan1!Name`, `Some("")` for the workbook's own `[0]!Name` (charts write it so); other external and 3-D qualifiers are left.
+
 ## Plan corrections found in this pass
 
 Listed in the plan's §16 with the evidence.

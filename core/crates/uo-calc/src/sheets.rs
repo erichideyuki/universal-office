@@ -6,8 +6,11 @@
 //! `#REF!` only when it spanned that one sheet; a structured reference to a table of the deleted sheet becomes `#REF!`.
 //! External references and text (INDIRECT, HYPERLINK) are left as they are, as Excel does. Moving a sheet changes no
 //! formula.
+//!
+//! [`rename_name_refs`] does the same for a defined name renamed in the Name Manager: every use of the name that
+//! means it (the caller says which, by the sheet the use is qualified with) takes the new name.
 
-use crate::ast::{Ast, Node, NodeId, SheetSpec};
+use crate::ast::{Ast, FnName, Node, NodeId, SheetSpec};
 use crate::parse::{ParseOptions, parse_formula};
 use crate::print::{PrintOptions, print_formula};
 use crate::strings::{JsStr, JsString};
@@ -140,6 +143,58 @@ pub fn edit_sheet_refs(text: &str, edit: &SheetEdit<'_>) -> Option<String> {
     (out != text).then_some(out)
 }
 
+/// The formula `text` (canonical file text, no `=`) with the defined name `old` renamed `new`; `None` when no use
+/// changed or the text does not parse. `means(qualifier)` says whether a use of the name means the renamed one: the
+/// qualifier is the sheet the use is written with (`Plan1!Total`), `Some("")` for the workbook's own (`[0]!Total`,
+/// as charts write it), `None` for a bare `Total`. A call of a name that holds a LAMBDA (`Total(2)`) is a bare use.
+/// LET and LAMBDA parameters, functions used as values, other external references and text are left as they are.
+#[must_use]
+pub fn rename_name_refs(text: &str, old: &str, new: &str, means: &dyn Fn(Option<&str>) -> bool) -> Option<String> {
+    let js = JsString::from_str_js(text);
+    let mut ast = Ast::new();
+    let root = parse_formula(&mut ast, js.as_js(), &ParseOptions::default()).ok()?;
+    let mut uses: Vec<(NodeId, u32, u8)> = Vec::new();
+    let mut calls: Vec<NodeId> = Vec::new();
+    ast.walk(root, |id, n| match *n {
+        Node::Name { name, sheet, flags, .. } if flags == 0 && same(ast.str(name), old) => uses.push((id, sheet, flags)),
+        Node::Fn { name: FnName::Other(s), prefix: 0, .. } if same(ast.str(s), old) => calls.push(id),
+        _ => {}
+    });
+    let mut hit = false;
+    for (id, sheet, flags) in uses {
+        let qualifier = match ast.spec(sheet) {
+            None => None,
+            Some(s) if s.sheet2.is_some() => continue,
+            // `[0]!Name`: the workbook's own name
+            Some(s) if s.ext == Some(0.0) && ast.str(s.sheet).is_empty() => Some(String::new()),
+            Some(s) if s.ext.is_some() => continue,
+            Some(s) => Some(ast.str(s.sheet).to_string_lossy()),
+        };
+        if !means(qualifier.as_deref()) {
+            continue;
+        }
+        let name = ast.intern(JsString::from_str_js(new).as_js());
+        let sym = ast.intern_upper(JsString::from_str_js(new).as_js());
+        ast.set_node(id, Node::Name { name, sym, sheet, flags });
+        hit = true;
+    }
+    if !calls.is_empty() && means(None) {
+        let sym = ast.intern_upper(JsString::from_str_js(new).as_js());
+        for id in calls {
+            if let Node::Fn { prefix, args, .. } = *ast.node(id) {
+                ast.set_node(id, Node::Fn { name: FnName::Other(sym), prefix, args, sym });
+                hit = true;
+            }
+        }
+    }
+    if !hit {
+        return None;
+    }
+    let out = print_formula(&ast, root, &PrintOptions { row: 0, col: 0, r1c1: false, ui: false });
+    let out = out.as_js().to_string_lossy();
+    (out != text).then_some(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -158,6 +213,25 @@ mod tests {
         assert_eq!(rename("Plan1!A1+B2", "Plan2", "X"), None);
         assert_eq!(rename("INDIRECT(\"Plan2!A1\")", "Plan2", "X"), None);
         assert_eq!(rename("[1]Plan2!A1", "Plan2", "X"), None);
+    }
+
+    #[test]
+    fn a_renamed_name_follows_where_it_is_meant() {
+        let global = |q: Option<&str>| q.is_none_or(|s| s.eq_ignore_ascii_case("Plan1"));
+        let r = |t: &str| rename_name_refs(t, "Taxa", "Juros", &global);
+        assert_eq!(r("A1*taxa+SUM(Taxa)").as_deref(), Some("A1*Juros+SUM(Juros)"));
+        assert_eq!(r("Plan1!Taxa+Plan2!Taxa").as_deref(), Some("Plan1!Juros+Plan2!Taxa"));
+        // other names, text, parameters and external books stay
+        assert_eq!(r("Taxas+\"Taxa\""), None);
+        assert_eq!(r("_xlfn.LET(_xlpm.Taxa,2,_xlpm.Taxa*3)"), None);
+        assert_eq!(r("[1]Plan1!Taxa"), None);
+        assert_eq!(r("SUM("), None);
+        // a call of a LAMBDA name; the workbook's own `[0]!` follows a workbook name only
+        assert_eq!(r("Taxa(2)+1").as_deref(), Some("JUROS(2)+1"));
+        assert_eq!(r("[0]!Taxa"), None);
+        let book = |q: Option<&str>| q.is_none_or(str::is_empty);
+        assert_eq!(rename_name_refs("[0]!Taxa*2", "Taxa", "Juros", &book).as_deref(), Some("[0]!Juros*2"));
+        assert_eq!(rename_name_refs("Plan1!Taxa", "Taxa", "Juros", &book), None);
     }
 
     #[test]

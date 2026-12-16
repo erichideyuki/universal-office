@@ -22,8 +22,8 @@ use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
     AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
-    LinesRefusal, MergeKind, NumFmtArg, PageSetup, PageSetupRefusal, PasteOp, PasteRefusal, PasteSpecial, PasteWhat, Rect, Session,
-    SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal, ValidationRule, ValidationState,
+    LinesRefusal, MergeKind, NameRefusal, NumFmtArg, PageSetup, PageSetupRefusal, PasteOp, PasteRefusal, PasteSpecial, PasteWhat, Rect,
+    Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal, ValidationRule, ValidationState,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -649,6 +649,47 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
                 title_cols: at(15),
             };
             page_setup_result(s.set_page_setup(&p))
+        }
+        // defined_names: the Name Manager's list `[{"name":s,"scope":view|null,"refersTo":s}]` (the user's names: no
+        // hidden or built-in ones)
+        "defined_names" => {
+            let parts: Vec<String> = s
+                .defined_names()
+                .iter()
+                .map(|e| {
+                    let scope = e.scope.map_or("null".to_owned(), |v| v.to_string());
+                    format!("{{\"name\":{},\"scope\":{scope},\"refersTo\":{}}}", js(&e.name), js(&e.refers_to))
+                })
+                .collect();
+            (format!("[{}]", parts.join(",")), false)
+        }
+        // set_name oldName oldScope name scope refersTo: New Name (oldName empty) or Edit Name; a scope is a view index,
+        // empty for the workbook; `"ok"`, `"same"` or the refusal (`noBook`, `name`, `taken`, `formula`, `missing`, `error`)
+        "set_name" => {
+            let at = |i: usize| args.get(i).copied().unwrap_or("");
+            let scope = |t: &str| if t.is_empty() { Ok(None) } else { t.parse::<usize>().map(Some) };
+            let (Ok(old_scope), Ok(new_scope)) = (scope(at(1)), scope(at(3))) else {
+                return Ok((js(NameRefusal::NoBook.code()), false));
+            };
+            let old = (!at(0).is_empty()).then(|| (at(0), old_scope));
+            name_result(s.set_defined_name(old, at(2), new_scope, at(4)))
+        }
+        // delete_names scope:name...: the names go in one undo step (a scope is a view index, empty for the workbook)
+        "delete_names" => {
+            let mut which = Vec::new();
+            for a in args {
+                let Some((sc, name)) = a.split_once(':') else { return Ok((js(NameRefusal::Missing.code()), false)) };
+                let scope = if sc.is_empty() {
+                    None
+                } else {
+                    match sc.parse::<usize>() {
+                        Ok(v) => Some(v),
+                        Err(_) => return Ok((js(NameRefusal::NoBook.code()), false)),
+                    }
+                };
+                which.push((name.to_owned(), scope));
+            }
+            name_result(s.delete_defined_names(&which))
         }
         // validation_state: what Data Validation opens on `{"rule":{…}|null,"mixed":b,"partial":b,"locked":b}`
         "validation_state" => (validation_state_json(&s.validation_state()), false),
@@ -1560,6 +1601,13 @@ fn paste_result(r: Result<bool, PasteRefusal>) -> (String, bool) {
     match r {
         Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
         Err(why) => (js(why.name()), false),
+    }
+}
+
+fn name_result(r: Result<bool, NameRefusal>) -> (String, bool) {
+    match r {
+        Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
+        Err(why) => (js(why.code()), false),
     }
 }
 

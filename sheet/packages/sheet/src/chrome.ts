@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, filterMenu,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, nameManagerDialog, defineNameDialog, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
@@ -388,6 +388,8 @@ class SheetChrome {
         })();
       },
       validation: () => { void validationDialog(d()); },
+      nameManager: () => { void nameManagerDialog(d()); },
+      defineName: () => { const env = d(); void defineNameDialog(env).then(() => env.after()); },
       pageSetup: (tab) => { void pageSetupDialog(d(), tab); },
       setPage: (change) => {
         const p = this.el.getPageSetup();

@@ -2089,6 +2089,26 @@ arrow is painted. Not done: typed formulas are not checked before they are commi
 of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
 (as Excel).
 
+### Defined names (`session/names.rs`, `save/tabs.rs` `rename_name`, `uo_calc::sheets::rename_name_refs`; added 2026-12-16)
+
+Not a port. `defined_names()` lists the user's names (not `hidden`, not `_xlnm.`), with the scope as a view index and Refers
+to in the formula language. `set_defined_name(old, name, scope, refers_to)` makes or edits one and `delete_defined_names`
+removes several; both go through a `BookStep` of the names (undo label `name`), so the engine is rebuilt and recalculated.
+Name rules (Excel's documented ones, not measured here): 1 to 255 characters; a letter, `_` or `\` first, then letters,
+digits, `_`, `.`, `\` or `?`; not an A1 reference up to XFD1048576 nor an R1C1 one (`R`, `C`, `R2`, `C3`, `R2C3`); no
+`_xlnm.` prefix; unique, case ignored, within its scope, hidden and built-in names included (`Taken`; the file keeps one
+definedName per spelling and scope). A rename takes a spelling that no scope has, a limit of this editor (Excel allows it):
+otherwise uses on a sheet would come to mean that sheet's own name, or the workbook's. Refers to is read as a cell entry at A1
+of the active sheet: a formula (unqualified cell and area references get the active sheet, as Excel writes them; Excel reads
+relative references from the active cell, this dialog from A1), a number, `TRUE`/`FALSE`, or text, written as a quoted
+string (unmeasured). An edited name keeps its scope, as Excel's Edit Name. A rename rewrites the workbook (cells, conditional
+formats, validations, charts, tables, hyperlinks, controls, the other names, and the `worksheetSource name` of pivot caches
+for a workbook name) with `rename_name`, through `rebuild` like a sheet rename, so the undo history starts over. A use
+follows when it means the renamed name: unqualified, on its host sheet (a sheet's own name of the same spelling hides the
+workbook's); `Fev!Total`, by its sheet; `[0]!Total`, the workbook's. A table, drawing, chart or control part reads names as
+the sheet whose relationships reach it (`owners`; a part two sheets reach has no host). The bar shows a sheet's name used
+through another sheet as `@Fev!Loc` (the `@` rule looks the name up on the host sheet), an older limit of `implicit.rs`.
+
 ### Page Setup (`session/page_setup.rs`, `save/page_setup.rs`; added 2026-12-16)
 
 Not a port. `page_setup()` reads the active worksheet's print setup from its frame (`None` on a chart sheet or without a

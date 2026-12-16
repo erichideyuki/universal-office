@@ -2259,6 +2259,31 @@ export class UniversalSheetElement extends HTMLElement {
     return r ? (r.result as 'ok' | 'same' | PageSetupRefusal) : 'error';
   }
 
+  // ───────────────────────── DEFINED NAMES ─────────────────────────
+
+  /** The Name Manager's list: the names the user made (no hidden or built-in ones), in the workbook's order. */
+  getDefinedNames(): SheetDefinedName[] {
+    return (this.read('defined_names') as SheetDefinedName[] | undefined) ?? [];
+  }
+
+  /**
+   * New Name (`old` absent) or Edit Name (`old`: the name and scope as listed). `refersTo` is in the formula language (`=Plan1!$A$1`, or a
+   * constant); references without a sheet take the active sheet's. A new name, or a changed formula, is one undo step; a rename rewrites
+   * every formula that uses the name and, like renaming a sheet, starts the undo history over. An edited name keeps its scope.
+   */
+  setDefinedName(name: string, scope: number | null, refersTo: string, old?: { name: string; scope: number | null }): 'ok' | 'same' | NameRefusal {
+    const sc = (v: number | null) => (v === null ? '' : String(v));
+    const r = this.route('set_name', [old ? old.name : '', old ? sc(old.scope) : '', name, sc(scope), refersTo], { structural: !!old, kind: 'name' });
+    return r ? (r.result as 'ok' | 'same' | NameRefusal) : 'error';
+  }
+
+  /** The Name Manager's Delete: the names go in one undo step; formulas that use them show `#NAME?`. */
+  deleteDefinedNames(names: { name: string; scope: number | null }[]): 'ok' | 'same' | NameRefusal {
+    if (!names.length) return 'same';
+    const r = this.route('delete_names', names.map((n) => `${n.scope === null ? '' : n.scope}:${n.name}`), { kind: 'name' });
+    return r ? (r.result as 'ok' | 'same' | NameRefusal) : 'error';
+  }
+
   // ───────────────────────── DATA VALIDATION ─────────────────────────
 
   /** What Data Validation opens on: the active cell's validation and what the selection holds. */
@@ -3328,6 +3353,21 @@ export interface SheetPageSetup {
  * failed.
  */
 export type PageSetupRefusal = 'noSheet' | 'scale' | 'fit' | 'firstPage' | 'margins' | 'tooLong' | 'area' | 'titleRows' | 'titleCols' | 'error';
+
+/** A defined name as the Name Manager lists it: `scope` is the index of its sheet tab (`null`: the workbook); `refersTo` is in the
+ * formula language. */
+export interface SheetDefinedName {
+  name: string;
+  scope: number | null;
+  refersTo: string;
+}
+
+/**
+ * Why a name was not made, changed or deleted: `noBook` (no workbook or no such sheet), `name` (Excel's rules: a letter, `_` or `\`
+ * first, then letters, digits, `_`, `.`, `\`, `?`; no spaces, no cell reference, at most 255 characters), `taken` (the scope has the
+ * name), `formula` (Refers to is no formula), `missing` (the name is gone); `error` = the command failed.
+ */
+export type NameRefusal = 'noBook' | 'name' | 'taken' | 'formula' | 'missing' | 'error';
 
 /** Why an AutoFill changed nothing: the target does not extend the selection one way, merged cells or an array in the way. */
 export type FillRefusal = 'noSheet' | 'shape' | 'merge' | 'array' | 'error';

@@ -61,6 +61,9 @@ export interface ChromeCtl {
   removeDuplicates(): void;
   /** Data › Data Tools › Data Validation: the dialog (Settings, Input Message, Error Alert) */
   validation(): void;
+  /** Formulas › Defined Names: the Name Manager, and Define Name (the New Name dialog over the selection) */
+  nameManager(): void;
+  defineName(): void;
   /** Page Layout › Page Setup: the dialog on a tab; `setPage` changes the active sheet's setup and flashes a refusal */
   pageSetup(tab?: 'page' | 'margins' | 'headerFooter' | 'sheet'): void;
   setPage(change: (p: SheetPageSetup) => void): void;
@@ -189,6 +192,9 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'filter:reapply', label: L('Reapply', 'Reaplicar', 'Volver a aplicar'), icon: 'refresh', supports: has('reapplyFilter'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('reapply') });
   cmd({ id: 'data:removeDuplicates', label: L('Remove duplicates…', 'Remover duplicatas…', 'Quitar duplicados…'), icon: 'remove_done', supports: has('removeDuplicates'), isEnabled: loaded, run: () => ctl.removeDuplicates() });
   cmd({ id: 'data:validation', label: L('Data validation…', 'Validação de dados…', 'Validación de datos…'), icon: 'list_alt', supports: has('setValidation'), isEnabled: loaded, run: () => ctl.validation() });
+  // Formulas › Defined Names
+  cmd({ id: 'dlg:nameManager', label: L('Name Manager…', 'Gerenciador de Nomes…', 'Administrador de nombres…'), icon: 'bookmarks', shortcut: 'Ctrl+F3', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.nameManager() });
+  cmd({ id: 'dlg:defineName', label: L('Define Name…', 'Definir Nome…', 'Definir nombre…'), icon: 'bookmark_add', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.defineName() });
   // Page Layout › Page Setup and Sheet Options (the active sheet's print setup)
   // one read per bar refresh: every page command's state asks within the same task
   let pageMemo: SheetPageSetup | null | undefined;

@@ -472,6 +472,38 @@ test('page setup: the dialog state, a change, refusals and undo', () => {
   ed.free();
 });
 
+test('defined names: the list, a new name in the formula language, a rename that formulas follow, refusals, delete and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  assert.deepEqual(ed.cmd('defined_names').result, []);
+  assert.equal(ed.cmd('set_name', '', '', 'Taxa', '', '=0,1').result, 'ok');
+  assert.equal(ed.cmd('set_name', '', '', 'Faixa', '0', '=A1:A2').result, 'ok');
+  assert.deepEqual(ed.cmd('defined_names').result, [
+    { name: 'Taxa', scope: null, refersTo: '=0,1' },
+    { name: 'Faixa', scope: 0, refersTo: '=Planilha1!A1:A2' },
+  ]);
+  ed.cmd('select', 'B1'); ed.cmd('enter', '=Taxa*100');
+  assert.equal(ed.cmd('display', 2, 1).result, '10');
+  // a rename rewrites the formulas that use the name
+  assert.equal(ed.cmd('set_name', 'Taxa', '', 'Juros', '', '=0,2').result, 'ok');
+  assert.equal(at('B1'), '=Juros*100');
+  assert.equal(ed.cmd('display', 2, 1).result, '20');
+  assert.equal(ed.cmd('set_name', 'Juros', '', 'Juros', '', '=0,2').result, 'same');
+  assert.equal(ed.cmd('set_name', '', '', 'A1', '', '=1').result, 'name');
+  assert.equal(ed.cmd('set_name', '', '', 'juros', '', '=1').result, 'taken');
+  assert.equal(ed.cmd('set_name', '', '', 'Nova', '', '=SOMA(').result, 'formula');
+  assert.equal(ed.cmd('set_name', 'Nada', '', 'Nada', '', '=1').result, 'missing');
+  assert.equal(ed.cmd('set_name', '', 'x', 'Nova', '', '=1').result, 'noBook');
+  // delete leaves #NOME? and undo brings the name back
+  assert.equal(ed.cmd('delete_names', ':Juros', '0:Faixa').result, 'ok');
+  assert.deepEqual(ed.cmd('defined_names').result, []);
+  assert.equal(ed.cmd('display', 2, 1).result, '#NOME?');
+  ed.cmd('undo');
+  assert.equal(ed.cmd('defined_names').result.length, 2);
+  assert.equal(ed.cmd('display', 2, 1).result, '20');
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

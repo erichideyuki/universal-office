@@ -8,7 +8,7 @@
 
 use std::collections::HashSet;
 
-use uo_calc::sheets::{SheetEdit, edit_sheet_refs};
+use uo_calc::sheets::{SheetEdit, edit_sheet_refs, rename_name_refs};
 use uo_opc::Package;
 
 use super::SaveError;
@@ -49,8 +49,8 @@ fn rel_id(tag: &str) -> Result<Option<String>, SaveError> {
     Ok(re.find(tag, 0).and_then(|m| m.group(1).or_else(|| m.group(2))).map(|r| unescape(&tag[r])))
 }
 
-/// A formula after the change (a leading `=` kept); `None`: unchanged. A text that cannot name the sheet is not parsed.
-fn formula(text: &str, edit: &SheetEdit<'_>, needles: &[String]) -> Option<String> {
+/// A formula after the change (a leading `=` kept); `None`: unchanged. A text that cannot hold a needle is not parsed.
+fn formula(text: &str, edit: &dyn Fn(&str) -> Option<String>, needles: &[String]) -> Option<String> {
     let low = text.to_lowercase();
     if !needles.iter().any(|n| low.contains(n.as_str())) {
         return None;
@@ -59,7 +59,7 @@ fn formula(text: &str, edit: &SheetEdit<'_>, needles: &[String]) -> Option<Strin
         Some(b) => ("=", b),
         None => ("", text),
     };
-    edit_sheet_refs(body, edit).map(|t| format!("{eq}{t}"))
+    edit(body).map(|t| format!("{eq}{t}"))
 }
 
 /// The names a formula must contain (lower case) for the change to touch it.
@@ -83,8 +83,13 @@ fn may_name(low_xml: &str, needles: &[String]) -> bool {
 
 /// Every formula of a part's text after the change; `None`: nothing changed.
 pub(crate) fn rewrite_part(xml: &str, edit: &SheetEdit<'_>) -> Result<Option<String>, SaveError> {
-    let needles = needles(edit);
-    if !may_name(&xml.to_lowercase(), &needles) {
+    rewrite_formulas(xml, &needles(edit), &|body| edit_sheet_refs(body, edit))
+}
+
+/// Every formula of a part's text through `edit` (the formula's text without `=` → the new text, `None`: kept),
+/// skipping the parts and formulas that hold none of `needles` (lower case); `None`: nothing changed.
+fn rewrite_formulas(xml: &str, needles: &[String], edit: &dyn Fn(&str) -> Option<String>) -> Result<Option<String>, SaveError> {
+    if !may_name(&xml.to_lowercase(), needles) {
         return Ok(None);
     }
     let mut x = xml.to_owned();
@@ -102,7 +107,7 @@ pub(crate) fn rewrite_part(xml: &str, edit: &SheetEdit<'_>) -> Result<Option<Str
             if inner.contains('<') {
                 return Ok(Some(el.to_owned()));
             }
-            Ok(Some(match formula(&unescape(inner), edit, &needles) {
+            Ok(Some(match formula(&unescape(inner), edit, needles) {
                 Some(t) => format!("{tag}{}{}", esc_text(&t), &el[close..]),
                 None => el.to_owned(),
             }))
@@ -114,7 +119,7 @@ pub(crate) fn rewrite_part(xml: &str, edit: &SheetEdit<'_>) -> Result<Option<Str
                 let mut t = tag.to_owned();
                 for a in attrs {
                     if let Some((v, r)) = attr(&t, a)?
-                        && let Some(n) = formula(&v, edit, &needles)
+                        && let Some(n) = formula(&v, edit, needles)
                     {
                         t = with_attr(&t, r, &n);
                     }
@@ -398,6 +403,120 @@ pub(crate) fn rename(pkg: &mut Package, pos: usize, old: &str, new: &str) -> Res
     Ok(())
 }
 
+/// The Name Manager's rename: the `<definedName>` `old` of scope `local` (a workbook position, `None`: the workbook)
+/// takes the name `new` and the formula `refers` (file text, no `=`), and every use of it follows: in cells,
+/// conditional formats, validations, charts, tables, hyperlinks, controls and the other names. A bare use means the
+/// name of its sheet's scope first (`hosts`: each worksheet part and its sheet's name; a name's own scope for a
+/// name's formula), a qualified one (`Plan1!Taxa`) that sheet's; `sheets` are the sheet names by workbook position.
+pub(crate) fn rename_name(
+    pkg: &mut Package,
+    old: &str,
+    new: &str,
+    local: Option<usize>,
+    refers: &str,
+    hosts: &[(String, String)],
+    sheets: &[String],
+) -> Result<(), SaveError> {
+    let eq = |a: &str, b: &str| a.to_lowercase() == b.to_lowercase();
+    let wb = workbook(pkg)?;
+    // the sheets with a local name spelled as `old` (a bare use there means theirs)
+    let mut shadowed: Vec<usize> = Vec::new();
+    each_element(&wb, "definedName", |el| {
+        let tag = start_tag(el);
+        if let (Some((n, _)), Some((l, _))) = (attr(tag, "name")?, attr(tag, "localSheetId")?)
+            && eq(&n, old)
+            && let Ok(i) = l.parse::<usize>()
+            && Some(i) != local
+        {
+            shadowed.push(i);
+        }
+        Ok(Some(el.to_owned()))
+    })?;
+    let means = |host: Option<&str>, q: Option<&str>| -> bool {
+        let target = q.or(host);
+        match local {
+            Some(l) => target.is_some_and(|t| sheets.get(l).is_some_and(|s| eq(s, t))),
+            None => target.is_none_or(|t| !shadowed.iter().any(|&i| sheets.get(i).is_some_and(|s| eq(s, t)))),
+        }
+    };
+    let needles = vec![old.to_lowercase()];
+    let owners = owners(pkg, hosts)?;
+    for p in formula_parts(pkg) {
+        let Some(x) = text(pkg, &p)? else { continue };
+        // a part one sheet reaches (its table, drawing, chart, control) reads names as that sheet does
+        let host = owners.iter().find(|(part, _)| part.eq_ignore_ascii_case(&p)).and_then(|(_, s)| s.as_deref());
+        let edit = |body: &str| rename_name_refs(body, old, new, &|q| means(host, q));
+        if let Some(n) = rewrite_formulas(&x, &needles, &edit)? {
+            pkg.set_part_text(p, n);
+        }
+    }
+    let wb = each_element(&wb, "definedName", |el| {
+        let tag = start_tag(el);
+        let Some(close) = el.rfind("</").filter(|c| *c >= tag.len()) else { return Ok(Some(el.to_owned())) };
+        let scope = attr(tag, "localSheetId")?.and_then(|(l, _)| l.parse::<usize>().ok());
+        let name = attr(tag, "name")?.map(|(n, _)| n).unwrap_or_default();
+        if eq(&name, old) && scope == local {
+            let t = set_attr(tag, "name", Some(new))?;
+            return Ok(Some(format!("{t}{}{}", esc_text(refers), &el[close..])));
+        }
+        let host = scope.and_then(|i| sheets.get(i)).map(String::as_str);
+        let edit = |body: &str| rename_name_refs(body, old, new, &|q| means(host, q));
+        Ok(Some(match formula(&unescape(&el[tag.len()..close]), &edit, &needles) {
+            Some(f) => format!("{tag}{}{}", esc_text(&f), &el[close..]),
+            None => el.to_owned(),
+        }))
+    })?;
+    pkg.set_part_text(WORKBOOK, wb);
+    // a pivot cache that reads a workbook name
+    if local.is_none() {
+        for p in pivot_caches(pkg) {
+            let Some(x) = text(pkg, &p)? else { continue };
+            if let Some(n) = super::lines::map_attr(&x, "worksheetSource", "name", |v| eq(v, old).then(|| new.to_owned()))? {
+                pkg.set_part_text(p, n);
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Each worksheet part of `hosts` (part, sheet name) and the parts it reaches through relationships (tables, drawings,
+/// charts, controls), with the sheet they belong to; `None` for a part two sheets reach.
+fn owners(pkg: &Package, hosts: &[(String, String)]) -> Result<Vec<(String, Option<String>)>, SaveError> {
+    let mut out: Vec<(String, Option<String>)> = Vec::new();
+    for (part, sheet) in hosts {
+        let mut seen: HashSet<String> = HashSet::new();
+        let mut queue = vec![part.clone()];
+        while let Some(src) = queue.pop() {
+            if !seen.insert(src.to_ascii_lowercase()) {
+                continue;
+            }
+            match out.iter_mut().find(|(p, _)| p.eq_ignore_ascii_case(&src)) {
+                Some(slot) => {
+                    if slot.1.as_deref() != Some(sheet.as_str()) {
+                        slot.1 = None;
+                    }
+                }
+                None => out.push((src.clone(), Some(sheet.clone()))),
+            }
+            let Some(rels) = text(pkg, &uo_opc::rels::rels_part_for(&src))? else { continue };
+            each_element(&rels, "Relationship", |el| {
+                let tag = start_tag(el);
+                if attr(tag, "TargetMode")?.is_some_and(|v| v.0 == "External") {
+                    return Ok(Some(el.to_owned()));
+                }
+                if let Some((t, _)) = attr(tag, "Target")?
+                    && let Some(name) = pkg.resolve_target(&src, &t)
+                    && !name.to_ascii_lowercase().starts_with("xl/worksheets/")
+                {
+                    queue.push(name.to_owned());
+                }
+                Ok(Some(el.to_owned()))
+            })?;
+        }
+    }
+    Ok(out)
+}
+
 /// Delete: the sheet at workbook position `pos` goes with the parts only it reached; references to it become `#REF!`.
 /// `order` is every sheet name in tab order, `tables` the names of its tables, `active` the position (after the
 /// deletion) of the sheet shown next.
@@ -535,6 +654,52 @@ mod tests {
         assert!(out.contains("<c:f>'Dados 2026'!$A$1:$A$3</c:f>"), "{out}");
         assert!(out.contains(r#"<f t="shared" si="0"/>"#), "{out}");
         assert_eq!(rewrite_part(x, &SheetEdit::Rename { old: "Outra", new: "X" }).unwrap(), None);
+    }
+
+    #[test]
+    fn a_renamed_name_follows_in_the_parts_of_its_sheet_and_in_pivot_caches() {
+        use uo_opc::package::{CaseFold, OpenOptions};
+        let book = || {
+            let rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+            let parts: Vec<(String, Vec<u8>)> = [
+                (
+                    "xl/workbook.xml",
+                    r#"<workbook><sheets><sheet name="Jan" sheetId="1"/><sheet name="Fev" sheetId="2"/></sheets><definedNames><definedName name="Total" localSheetId="1">Fev!$A$3</definedName><definedName name="Total">Fev!$A$1</definedName></definedNames></workbook>"#.to_owned(),
+                ),
+                ("xl/worksheets/sheet1.xml", "<worksheet><sheetData><row r=\"1\"><c r=\"A1\"><f>Total+1</f></c></row></sheetData></worksheet>".to_owned()),
+                ("xl/worksheets/sheet2.xml", "<worksheet><sheetData><row r=\"1\"><c r=\"A1\"><f>Total+1</f></c></row></sheetData></worksheet>".to_owned()),
+                (
+                    "xl/worksheets/_rels/sheet2.xml.rels",
+                    format!(r#"<Relationships><Relationship Id="rId1" Type="{rel}/table" Target="../tables/table1.xml"/></Relationships>"#),
+                ),
+                ("xl/tables/table1.xml", "<table><tableColumns><tableColumn id=\"1\" name=\"X\"><calculatedColumnFormula>Total*2</calculatedColumnFormula></tableColumn></tableColumns></table>".to_owned()),
+                ("xl/pivotCache/pivotCacheDefinition1.xml", r#"<pivotCacheDefinition><cacheSource type="worksheet"><worksheetSource name="Total"/></cacheSource></pivotCacheDefinition>"#.to_owned()),
+            ]
+            .into_iter()
+            .map(|(n, x)| (n.to_owned(), x.into_bytes()))
+            .collect();
+            Package::from_parts(parts, &uo_opc::Limits::DEFAULT, &OpenOptions { case_fold: CaseFold::Ascii, ..OpenOptions::default() })
+        };
+        let hosts =
+            vec![("xl/worksheets/sheet1.xml".to_owned(), "Jan".to_owned()), ("xl/worksheets/sheet2.xml".to_owned(), "Fev".to_owned())];
+        let sheets = vec!["Jan".to_owned(), "Fev".to_owned()];
+        let part = |p: &Package, n: &str| text(p, n).unwrap().unwrap();
+        // Fev's own Total: Fev's cells and its table follow, Jan and the pivot cache keep the workbook's
+        let mut p = book();
+        rename_name(&mut p, "Total", "Soma", Some(1), "Fev!$A$3", &hosts, &sheets).unwrap();
+        assert!(part(&p, "xl/worksheets/sheet2.xml").contains("<f>Soma+1</f>"));
+        assert!(part(&p, "xl/tables/table1.xml").contains("Soma*2"));
+        assert!(part(&p, "xl/worksheets/sheet1.xml").contains("<f>Total+1</f>"));
+        assert!(part(&p, "xl/pivotCache/pivotCacheDefinition1.xml").contains(r#"name="Total""#));
+        // the workbook's Total: Jan and the pivot cache follow, Fev and its table keep their own
+        let mut p = book();
+        rename_name(&mut p, "Total", "Meta", None, "Fev!$A$1", &hosts, &sheets).unwrap();
+        assert!(part(&p, "xl/worksheets/sheet1.xml").contains("<f>Meta+1</f>"));
+        assert!(part(&p, "xl/worksheets/sheet2.xml").contains("<f>Total+1</f>"));
+        assert!(part(&p, "xl/tables/table1.xml").contains("Total*2"));
+        assert!(part(&p, "xl/pivotCache/pivotCacheDefinition1.xml").contains(r#"name="Meta""#));
+        let wb = part(&p, "xl/workbook.xml");
+        assert!(wb.contains(r#"<definedName name="Meta">Fev!$A$1</definedName>"#), "{wb}");
     }
 
     #[test]

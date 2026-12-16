@@ -59,7 +59,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
       { id: 'file', label: L('File', 'Arquivo', 'Archivo'), items: () => fileMenu(m) },
       { id: 'edit', label: L('Edit', 'Editar', 'Editar'), items: () => ['undo', 'redo', '-', 'cut', 'copy', 'paste', 'paste:values', 'paste:special', '-', m.fill, m.clear, m.del, '-', 'selectAll', '-', 'find', 'replace', 'goto'] },
       { id: 'view', label: L('View', 'Exibir', 'Vista'), items: () => ['view:formulaBar', 'view:gridlines', 'view:sheetTabs', 'statusbar', '-', m.freeze, '-', m.zoom, '-', 'sheet:prev', 'sheet:next', '-', m.theme, m.accent, m.toolbar] },
-      { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['cells:insertShift', 'rows:insert', 'cols:insert', 'sheet:insert', '-', 'function', m.autosum] },
+      { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['cells:insertShift', 'rows:insert', 'cols:insert', 'sheet:insert', '-', 'function', m.autosum, '-', 'dlg:defineName', 'dlg:nameManager'] },
       { id: 'format', label: L('Format', 'Formatar', 'Formato'), items: () => [m.number, m.text, m.color, m.fillColor, '-', m.align, m.merge, m.borders, '-', m.rows, m.cols, m.sheets, '-', m.page, '-', 'dlg:formatCells', 'clear:formats'] },
       { id: 'data', label: L('Data', 'Dados', 'Datos'), items: () => [...sortFilterMenu(), '-', 'data:removeDuplicates', 'data:validation'] },
       { id: 'tools', label: L('Tools', 'Ferramentas', 'Herramientas'), items: () => ['calc:now'] },
@@ -172,6 +172,10 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
           { id: 'library', label: L('Function Library', 'Biblioteca de Funções', 'Biblioteca de funciones'), icon: 'functions', prio: 5, cells: [
             large('function'),
             { split: 'autosum', menu: autosumMenu, size: 'large' },
+          ] },
+          { id: 'definedNames', label: L('Defined Names', 'Nomes Definidos', 'Nombres definidos'), icon: 'bookmarks', prio: 4, cells: [
+            large('dlg:nameManager'),
+            { rows: [[{ cmd: 'dlg:defineName', label: true }]] },
           ] },
           { id: 'calculation', label: L('Calculation', 'Cálculo', 'Cálculo'), icon: 'calculate', prio: 4, cells: [large('calc:now')] },
         ],

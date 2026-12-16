@@ -471,7 +471,7 @@ impl Session {
 
     /// The typed text read as an entry at (`col`, `row`) of view `vi` (the cell editor's rules; `current`: the
     /// cell's number-format category, General for a source of the dialog).
-    fn entry_at(&self, vi: usize, col: u32, row: u32, current: FmtCategory, text: &[u16]) -> Entry {
+    pub(super) fn entry_at(&self, vi: usize, col: u32, row: u32, current: FmtCategory, text: &[u16]) -> Entry {
         let names = self.names();
         let name_refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let ix = self.ix(vi);

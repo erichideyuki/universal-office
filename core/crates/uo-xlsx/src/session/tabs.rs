@@ -116,7 +116,7 @@ impl Session {
     /// Saves, edits the package, opens it again and selects workbook sheet `select` (its `activeTab` and
     /// `tabSelected` in the file too). `same`: the active sheet stays, so its selection is kept. `recalc`: the
     /// formulas were rewritten (a deleted or moved sheet changes their values), so the book is recalculated.
-    fn rebuild(
+    pub(super) fn rebuild(
         &mut self,
         select: usize,
         same: bool,
