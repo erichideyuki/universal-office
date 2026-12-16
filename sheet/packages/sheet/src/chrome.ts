@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, filterMenu,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
@@ -133,6 +133,8 @@ export const CHROME_CSS = /* css */ `
 .us-find-opts .uo-field { flex: 1 1 0; }
 .us-find-msg { min-height: 18px; font-size: 12.5px; color: var(--u-color-on-surface-variant, #44474f); }
 .us-check { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.us-ps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+.us-check:has(input:disabled) { opacity: .5; cursor: default; }
 .us-filter-list { display: flex; flex-direction: column; gap: 2px; max-height: min(45vh, 320px); overflow: auto; box-sizing: border-box; }
 .us-fn-list {
   width: 100%; border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; padding: 4px;
@@ -213,6 +215,8 @@ class SheetChrome {
   private readonly L: ChromeLabels;
   private readonly lang: UiLang;
   private bar: BarHandle | null = null;
+  /** When the Format Painter button was last pressed (two presses close together = Excel's double click). */
+  private painterPress = 0;
   private formula: FormulaBar | null = null;
   private tabs: SheetTabs | null = null;
   private status: StatusBar | null = null;
@@ -384,6 +388,16 @@ class SheetChrome {
         })();
       },
       validation: () => { void validationDialog(d()); },
+      pasteSpecial: () => { void pasteSpecialDialog(d()); },
+      formatPainter: () => {
+        const now = Date.now();
+        const double = now - this.painterPress < 500 && this.el.formatPainterMode === 'once';
+        this.painterPress = now;
+        if (double) this.el.formatPainter(true);
+        else if (this.el.formatPainterMode !== 'off') this.el.cancelFormatPainter();
+        else this.el.formatPainter(false);
+        this.after();
+      },
       filter: (how) => {
         const why = how === 'toggle' ? this.el.toggleFilter() : how === 'clear' ? this.el.clearFilters() : this.el.reapplyFilter();
         if (typeof why === 'string' && why !== 'error') this.flash(this.L.sortRefused(why));
@@ -523,7 +537,7 @@ class SheetChrome {
     const { el } = this;
     const signal = this.ac.signal;
     const resync = (): void => this.sync();
-    for (const t of ['us-selection', 'us-change', 'us-zoom', 'us-edit']) el.addEventListener(t, resync, { signal });
+    for (const t of ['us-selection', 'us-change', 'us-zoom', 'us-edit', 'us-painter']) el.addEventListener(t, resync, { signal });
     el.addEventListener('us-entry-error', ((e: CustomEvent<{ message: string }>) => { if (e.detail.message) this.flash(`⚠ ${e.detail.message}`); }) as EventListener, { signal });
     el.addEventListener('us-fill-refused', ((e: CustomEvent<{ why: string }>) => { this.flash(this.L.fillRefused(e.detail.why)); }) as EventListener, { signal });
     el.addEventListener('us-filter-menu', ((e: CustomEvent<{ col: number }>) => { void filterMenu(this.dialogEnv(), e.detail.col); }) as EventListener, { signal });
@@ -576,7 +590,7 @@ class SheetChrome {
       if (isField(path[0])) return;
       e.preventDefault();
       const items: MenuEntry[] = [
-        'cut', 'copy', 'paste', 'paste:values', '-', 'cells:insert', 'cells:delete', 'clear:contents', 'clear:formats', '-', 'function', '-',
+        'cut', 'copy', 'paste', 'paste:values', 'paste:special', '-', 'cells:insert', 'cells:delete', 'clear:contents', 'clear:formats', '-', 'function', '-',
         { id: 'ctx:merge', label: { en: 'Merge', pt: 'Mesclar', es: 'Combinar' }, icon: 'cell_merge', submenu: ['merge:center', 'merge:across', 'merge:cells', 'merge:off'] },
         { id: 'ctx:rows', label: { en: 'Rows', pt: 'Linhas', es: 'Filas' }, icon: 'table_rows', submenu: ['row:height', 'row:autofit', '-', 'row:hide', 'row:unhide'] },
         { id: 'ctx:cols', label: { en: 'Columns', pt: 'Colunas', es: 'Columnas' }, icon: 'view_column', submenu: ['col:width', 'col:autofit', '-', 'col:hide', 'col:unhide'] },

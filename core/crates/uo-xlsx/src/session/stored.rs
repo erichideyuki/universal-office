@@ -153,7 +153,13 @@ impl Session {
         if !self.cell_exists(vi, col, row) {
             return Vec::new();
         }
-        match self.cell_value(ix, r0, c0) {
+        let v = self.cell_value(ix, r0, c0);
+        self.scalar_code(v)
+    }
+
+    /// The code of a constant (the module's table): what a cell holding just that value stores.
+    pub(crate) fn scalar_code(&self, v: Scalar) -> Vec<u16> {
+        match v {
             Scalar::Empty => Vec::new(),
             Scalar::Num(v) => number_code(v),
             v @ Scalar::Str(_) => {

@@ -30,6 +30,16 @@ Changes per version of the published UniversalOffice packages (npm
   top 10, colors) are kept as they were.
 
 
+### Sheet: Paste Special and Format Painter
+
+- Home › Paste › Paste Special (Ctrl+Alt+V, also in the Edit and context menus) pastes the last Copy as all, formulas,
+  values, formats, validation, all except borders, column widths, or formulas or values with number formats; with add,
+  subtract, multiply or divide; with Skip blanks and Transpose; Paste Link writes formulas to the copied cells. A
+  selection holding several copies is filled with them. One undo step each.
+- Home › Clipboard › Format Painter: one press paints the next selection, two quick presses keep painting until Escape.
+- API: `pasteSpecial`, `pasteLink`, `getClipState`, `formatPainter`, `cancelFormatPainter`, `formatPainterMode` and the
+  `us-painter` event.
+
 ### Sheet: data validation
 
 - Data › Data Tools › Data Validation: the dialog with Settings (any value, whole number, decimal, list, date, time, text

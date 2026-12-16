@@ -42,6 +42,9 @@ export interface ChromeCtl {
   removeDuplicates(): void;
   /** Data › Data Tools › Data Validation: the dialog (Settings, Input Message, Error Alert) */
   validation(): void;
+  pasteSpecial(): void;
+  /** The Format Painter button: on for one paint; a second press within a double click keeps it on; a press while on ends it. */
+  formatPainter(): void;
   filter(how: 'toggle' | 'clear' | 'reapply'): void;
   toolbarMode(): 'compact' | 'ribbon';
   setToolbarMode(m: 'compact' | 'ribbon'): void;
@@ -90,6 +93,14 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'cut', label: L('Cut', 'Recortar', 'Cortar'), icon: 'content_cut', shortcut: 'Ctrl+X', supports: has('cut'), isEnabled: loaded, run: () => ctl.copy(true) });
   cmd({ id: 'copy', label: L('Copy', 'Copiar', 'Copiar'), icon: 'content_copy', shortcut: 'Ctrl+C', supports: has('copy'), isEnabled: loaded, run: () => ctl.copy(false) });
   cmd({ id: 'paste', label: L('Paste', 'Colar', 'Pegar'), icon: 'content_paste', shortcut: 'Ctrl+V', supports: has('paste'), isEnabled: loaded, run: () => ctl.paste(false) });
+  cmd({
+    id: 'paste:special', label: L('Paste special…', 'Colar especial…', 'Pegado especial…'), icon: 'content_paste_go', shortcut: 'Ctrl+Alt+V',
+    supports: has('pasteSpecial'), isEnabled: () => loaded() && el.hasClipboard, run: () => ctl.pasteSpecial(),
+  });
+  cmd({
+    id: 'formatPainter', label: L('Format painter', 'Pincel de formatação', 'Copiar formato'), icon: 'format_paint', supports: has('formatPainter'),
+    isEnabled: loaded, isChecked: () => el.formatPainterMode !== 'off', run: () => ctl.formatPainter(),
+  });
   cmd({ id: 'paste:values', label: L('Paste values', 'Colar valores', 'Pegar valores'), icon: ICONS.pasteValues, supports: has('paste'), isEnabled: () => loaded() && el.hasClipboard, run: () => ctl.paste(true) });
   cmd({ id: 'fill:down', label: L('Fill down', 'Preencher abaixo', 'Rellenar hacia abajo'), icon: ICONS.arrowDown, shortcut: 'Ctrl+D', supports: has('fill'), isEnabled: loaded, run: () => el.fill('down') });
   cmd({ id: 'fill:right', label: L('Fill right', 'Preencher à direita', 'Rellenar hacia la derecha'), icon: 'arrow_forward', shortcut: 'Ctrl+R', supports: has('fill'), isEnabled: loaded, run: () => el.fill('right') });

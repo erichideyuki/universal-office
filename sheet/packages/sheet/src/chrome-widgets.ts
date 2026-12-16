@@ -305,7 +305,7 @@ export const fillMenu = (): MenuEntry[] => ['fill:down', 'fill:right'];
 export const freezeMenu = (): MenuEntry[] => ['freeze:panes', 'freeze:topRow', 'freeze:firstCol', '-', 'freeze:off'];
 export const findMenu = (): MenuEntry[] => ['find', 'replace', 'goto'];
 export const sortFilterMenu = (): MenuEntry[] => ['sort:asc', 'sort:desc', 'sort:custom', '-', 'filter:toggle', 'filter:clear', 'filter:reapply'];
-export const pasteMenu = (): MenuEntry[] => ['paste', 'paste:values'];
+export const pasteMenu = (): MenuEntry[] => ['paste', 'paste:values', '-', 'paste:special'];
 export const alignMenu = (): MenuEntry[] => ['align:left', 'align:center', 'align:right', '-', 'valign:top', 'valign:center', 'valign:bottom', '-', 'indent', 'outdent', '-', 'wrap'];
 /** Tab Color: No Color, the Office palette and More Colors (the active sheet's tab). */
 export const tabColorMenu = (env: WidgetEnv, ctx: BarContext): MenuEntry[] => {

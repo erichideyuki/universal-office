@@ -3,7 +3,9 @@
 // Função, Formatar Células, Mais Formatos de Número, Propriedades, Atalhos e
 // Sobre. Cada um só chama a API pública do <universal-sheet>.
 import { uiDecimal, uiLocale, dialogTabs, openDialog, promptDialog, type CommandRegistry, type UiLang } from '@universal-office/ui';
-import type { UniversalSheetElement, SheetRange, SheetValidation, ValidationKind, ValidationRefusal } from './universal-sheet.js';
+import type {
+  UniversalSheetElement, SheetRange, SheetValidation, ValidationKind, ValidationRefusal, PasteWhat, PasteOperation, PasteRefusal,
+} from './universal-sheet.js';
 import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
 import { categoryOf } from './chrome-widgets.js';
@@ -938,6 +940,127 @@ export async function validationDialog(env: DialogEnv): Promise<void> {
       if (msg) env.flash(msg);
       if (why === 'source1' || why === 'source2' || why === 'order' || why === 'listTooLong' || why === 'listComma') { tabs.select('settings'); (why === 'source2' ? s2 : s1).focus(); }
       return why === 'error' || why === 'noSheet';
+    },
+  });
+  await h.result;
+  env.after();
+}
+
+const PS_WHAT: [PasteWhat, Tx][] = [
+  ['all', { en: 'All', pt: 'Tudo', es: 'Todo' }],
+  ['allExceptBorders', { en: 'All except borders', pt: 'Tudo, exceto bordas', es: 'Todo excepto bordes' }],
+  ['formulas', { en: 'Formulas', pt: 'Fórmulas', es: 'Fórmulas' }],
+  ['columnWidths', { en: 'Column widths', pt: 'Larguras da coluna', es: 'Ancho de las columnas' }],
+  ['values', { en: 'Values', pt: 'Valores', es: 'Valores' }],
+  ['formulasAndNumberFormats', { en: 'Formulas and number formats', pt: 'Fórmulas e formatos de número', es: 'Fórmulas y formatos de números' }],
+  ['formats', { en: 'Formats', pt: 'Formatos', es: 'Formatos' }],
+  ['valuesAndNumberFormats', { en: 'Values and number formats', pt: 'Valores e formatos de número', es: 'Valores y formatos de números' }],
+  ['validation', { en: 'Validation', pt: 'Validação', es: 'Validación' }],
+];
+
+const PS_OPS: [PasteOperation, Tx][] = [
+  ['none', { en: 'None', pt: 'Nenhuma', es: 'Ninguna' }],
+  ['add', { en: 'Add', pt: 'Adição', es: 'Sumar' }],
+  ['subtract', { en: 'Subtract', pt: 'Subtração', es: 'Restar' }],
+  ['multiply', { en: 'Multiply', pt: 'Multiplicação', es: 'Multiplicar' }],
+  ['divide', { en: 'Divide', pt: 'Divisão', es: 'Dividir' }],
+];
+
+const PS_REFUSED: Record<Exclude<PasteRefusal, 'error'>, Tx> = {
+  noClip: { en: 'Copy cells first, then use Paste Special.', pt: 'Copie as células primeiro e depois use Colar Especial.', es: 'Copia primero las celdas y luego usa Pegado especial.' },
+  cut: {
+    en: 'Paste Special is not available after Cut. Use Copy instead.',
+    pt: 'Colar Especial não está disponível depois de Recortar. Use Copiar.',
+    es: 'Pegado especial no está disponible después de Cortar. Usa Copiar.',
+  },
+  size: {
+    en: "The copy area and paste area aren't the same size. Select one cell or a range of the same size.",
+    pt: 'A área de cópia e a área de colagem não têm o mesmo tamanho. Selecione uma célula ou um intervalo do mesmo tamanho.',
+    es: 'El área de copia y el área de pegado no tienen el mismo tamaño. Selecciona una celda o un rango del mismo tamaño.',
+  },
+  edge: { en: "The paste goes past the edge of the sheet.", pt: 'A colagem passa do limite da planilha.', es: 'El pegado sobrepasa el límite de la hoja.' },
+  locked: {
+    en: 'The copied or pasted cells have a data validation this editor cannot change.',
+    pt: 'As células copiadas ou coladas têm uma validação de dados que este editor não altera.',
+    es: 'Las celdas copiadas o pegadas tienen una validación de datos que este editor no modifica.',
+  },
+};
+
+/** The message of a Paste Special or Format Painter refusal (null for `error`, already reported). */
+export function pasteRefused(env: DialogEnv, why: string): string | null {
+  return why in PS_REFUSED ? tx(env, PS_REFUSED[why as Exclude<PasteRefusal, 'error'>]) : null;
+}
+
+/**
+ * Paste Special (Home › Paste), as Excel's: Paste (what), Operation, Skip blanks, Transpose and Paste Link. Works on the last Copy
+ * made here; a refusal keeps the dialog open.
+ */
+export async function pasteSpecialDialog(env: DialogEnv): Promise<void> {
+  const clip = env.el.getClipState();
+  if (!clip.has || clip.cut) { env.flash(tx(env, PS_REFUSED[clip.cut ? 'cut' : 'noClip'])); return; }
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  const group = <T extends string>(title: Tx, items: [T, Tx][], first: T): { box: HTMLElement; value(): T; inputs: Map<T, HTMLInputElement> } => {
+    const head = document.createElement('div');
+    head.className = 'us-bd-head';
+    head.textContent = tx(env, title);
+    const grid = document.createElement('div');
+    grid.className = 'us-ps-grid';
+    grid.setAttribute('role', 'radiogroup');
+    grid.setAttribute('aria-label', tx(env, title));
+    const name = `us-ps-${Math.random().toString(36).slice(2)}`;
+    const inputs = new Map<T, HTMLInputElement>();
+    for (const [v, l] of items) {
+      const row = document.createElement('label');
+      row.className = 'us-check';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = v;
+      input.checked = v === first;
+      inputs.set(v, input);
+      row.append(input, document.createTextNode(` ${tx(env, l)}`));
+      grid.appendChild(row);
+    }
+    const box = document.createElement('div');
+    box.append(head, grid);
+    return { box, inputs, value: () => ([...inputs].find(([, i]) => i.checked)?.[0] ?? first) };
+  };
+  const what = group({ en: 'Paste', pt: 'Colar', es: 'Pegar' }, PS_WHAT, 'all');
+  const op = group({ en: 'Operation', pt: 'Operação', es: 'Operación' }, PS_OPS, 'none');
+  const checks = document.createElement('div');
+  checks.className = 'us-fmt-checks';
+  const skip = check(tx(env, { en: 'Skip blanks', pt: 'Ignorar em branco', es: 'Saltar blancos' }));
+  const transpose = check(tx(env, { en: 'Transpose', pt: 'Transpor', es: 'Transponer' }));
+  checks.append(skip.el, transpose.el);
+  // as Excel: formats, validation and column widths take no operation; column widths no skip blanks
+  const sync = (): void => {
+    const w = what.value();
+    const noOp = w === 'formats' || w === 'validation' || w === 'columnWidths';
+    for (const i of op.inputs.values()) i.disabled = noOp;
+    if (noOp) op.inputs.get('none')!.checked = true;
+    skip.input.disabled = w === 'columnWidths';
+    transpose.input.disabled = w === 'columnWidths';
+  };
+  for (const i of what.inputs.values()) i.addEventListener('change', sync);
+  body.append(what.box, op.box, checks);
+  sync();
+  const report = (why: string): boolean => {
+    if (why === 'ok' || why === 'same') return true;
+    const msg = pasteRefused(env, why);
+    if (msg) env.flash(msg);
+    return why === 'error' || why === 'noClip' || why === 'cut';
+  };
+  const h = openDialog({
+    title: { en: 'Paste Special', pt: 'Colar Especial', es: 'Pegado especial' }, body, layer: env.layer, lang: env.lang, width: 460,
+    actions: [{ id: 'link', label: { en: 'Paste Link', pt: 'Colar Vínculo', es: 'Pegar vínculos' } }, ...OK_CANCEL],
+    onAction: (id) => {
+      if (id === 'link') return report(env.el.pasteLink());
+      if (id !== 'ok') return true;
+      const w = what.value();
+      return report(env.el.pasteSpecial({
+        what: w, operation: op.value(), skipBlanks: !skip.input.disabled && skip.input.checked, transpose: !transpose.input.disabled && transpose.input.checked,
+      }));
     },
   });
   await h.result;

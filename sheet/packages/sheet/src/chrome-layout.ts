@@ -51,7 +51,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
     trailing: [saveWidget(env)],
     menus: [
       { id: 'file', label: L('File', 'Arquivo', 'Archivo'), items: () => fileMenu(m) },
-      { id: 'edit', label: L('Edit', 'Editar', 'Editar'), items: () => ['undo', 'redo', '-', 'cut', 'copy', 'paste', 'paste:values', '-', m.fill, m.clear, m.del, '-', 'selectAll', '-', 'find', 'replace', 'goto'] },
+      { id: 'edit', label: L('Edit', 'Editar', 'Editar'), items: () => ['undo', 'redo', '-', 'cut', 'copy', 'paste', 'paste:values', 'paste:special', '-', m.fill, m.clear, m.del, '-', 'selectAll', '-', 'find', 'replace', 'goto'] },
       { id: 'view', label: L('View', 'Exibir', 'Vista'), items: () => ['view:formulaBar', 'view:gridlines', 'view:sheetTabs', 'statusbar', '-', m.freeze, '-', m.zoom, '-', 'sheet:prev', 'sheet:next', '-', m.theme, m.accent, m.toolbar] },
       { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['cells:insertShift', 'rows:insert', 'cols:insert', 'sheet:insert', '-', 'function', m.autosum] },
       { id: 'format', label: L('Format', 'Formatar', 'Formato'), items: () => [m.number, m.text, m.color, m.fillColor, '-', m.align, m.merge, m.borders, '-', m.rows, m.cols, m.sheets, '-', 'dlg:formatCells', 'clear:formats'] },
@@ -104,7 +104,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
         id: 'home', label: L('Home', 'Página Inicial', 'Inicio'), groups: [
           { id: 'clipboard', label: L('Clipboard', 'Área de Transferência', 'Portapapeles'), icon: 'content_paste', prio: 3, cells: [
             { split: 'paste', size: 'large', menu: pasteMenu },
-            { rows: [['cut'], ['copy']] },
+            { rows: [['cut'], ['copy'], ['formatPainter']] },
           ] },
           { id: 'font', label: L('Font', 'Fonte', 'Fuente'), icon: 'text_format', prio: 8, launcher: 'dlg:formatCells', cells: [
             { rows: [

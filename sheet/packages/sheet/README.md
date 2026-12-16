@@ -196,7 +196,11 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
   and Clear All. A list cell shows its arrow; click it or press Alt+Down to pick an item. A typed value that breaks the
   rule opens the alert under the editor (Retry/Cancel, Yes/No/Cancel or OK/Cancel), and the input message shows beside
   the selected cell.
-- Context menu on the grid (cut, copy, paste, paste values, insert, delete, insert function,
+- Paste Special (Home › Paste, Ctrl+Alt+V): all, formulas, values, formats, validation, all except borders, column
+  widths, formulas or values with number formats; add, subtract, multiply or divide; Skip blanks, Transpose and Paste
+  Link. Format Painter (Home › Clipboard): one press paints the next selection, two quick presses keep it on until
+  Escape.
+- Context menu on the grid (cut, copy, paste, paste values, paste special, insert, delete, insert function,
   clear, merge, rows, columns, Format Cells), drag and drop of a spreadsheet
   to open it, unsaved-changes prompt on leaving the page.
 - A command whose API the element does not have stays hidden.
@@ -300,6 +304,8 @@ sheet.use({
 | `beginEdit(col, row, text?)` · `commitEdit()` · `cancelEdit()` | Inline editor. |
 | `undo()` · `redo()` · `canUndo()` · `canRedo()` | Undo and redo of typing, pasting, clearing, filling, formatting, merging, sizes, hiding, freezing and gridlines (100 steps). |
 | `copy()` · `cut()` · `paste(text?, { valuesOnly })` | The selection as tab-separated text (what goes to the clipboard); pasting inside the element brings formulas (relative references adjusted; a cut moves them unchanged) and formats; outside text becomes cells, as typed. |
+| `pasteSpecial({ what, operation, skipBlanks, transpose })` · `pasteLink()` · `getClipState()` | Paste Special of the last Copy made in the element: `what` is a `PasteWhat` (`'all'`, `'formulas'`, `'values'`, `'formats'`, `'validation'`, `'allExceptBorders'`, `'columnWidths'`, `'formulasAndNumberFormats'`, `'valuesAndNumberFormats'`), `operation` a `PasteOperation` (`'none'`, `'add'`, `'subtract'`, `'multiply'`, `'divide'`). One copy at the selection's top-left, or tiled over a selection that holds a whole number of copies; one undo step. Returns `'ok'`, `'same'` or a `PasteRefusal` (`'noClip'`, `'cut'`, `'size'`, `'edge'`, `'locked'`, `'error'`). `pasteLink()` writes formulas that point at the copied cells. `getClipState()` says whether a copy is held, whether it was a Cut and whether the Format Painter is on. |
+| `formatPainter(lock?)` · `cancelFormatPainter()` · `formatPainterMode` | Format Painter: picks the selection's formats and paints them on the next selection made with the mouse (`lock`: on every one, until Escape or `cancelFormatPainter()`). The `us-painter` event reports `{ active, locked }`. |
 | `fill('down' \| 'right')` · `clear('contents' \| 'formats' \| 'all')` | Fill down/right (formulas adjusted) and Clear. |
 | `autoFill(target, { copy })` · `autoFillDown()` | AutoFill, the fill handle: fills `target` (the selection extended down, up, right or left) with copies or series as Excel, formulas shifted; `copy` swaps a series and a copy (Ctrl). `autoFillDown()` is the double click (down as far as the column beside holds data). Return `null`, or a `FillRefusal` (`'shape'`, `'merge'`, `'array'`, `'noSheet'`, `'error'`); nothing changes then. |
 | `setFormat({ font, fill, border, align, numFmt })` | Formats the selection in one undo step: `font: { bold, italic, underline, strike, size, name, color }`, `fill: '#RRGGBB' \| null`, `align: { horizontal, vertical, wrapText, indent }`, `numFmt: 'percent' \| { code }`. Also `setFont`, `setAlignment`, `setNumberFormat`, `adjustDecimals(±1)`, `setBorders(kind)`. Whole columns/rows get the column/row style, like Excel. |

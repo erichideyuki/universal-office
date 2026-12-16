@@ -23,6 +23,7 @@ mod history;
 mod lanes;
 mod lines;
 mod ops;
+mod paste_special;
 mod pkg;
 mod read;
 mod sort;
@@ -38,6 +39,7 @@ pub use filter::FilterItems;
 pub use history::{CellSnap, HistoryLimits, SheetSnap, StructSnap, UndoEntry};
 pub use lines::LinesRefusal;
 pub use ops::{AutoSum, BorderKind, ClearKind, FindOptions, MergeKind, NumFmtArg};
+pub use paste_special::{PASTE_WHATS, PasteOp, PasteRefusal, PasteSpecial, PasteWhat};
 pub use read::{CellFormat, LinkFact, ResizePreview, SelectionStats, SheetFacts, TextWidths, normal_font, text_width_key};
 pub use sort::{SortKey, SortRefusal};
 pub use tabs::{SheetState, TabRefusal};
@@ -277,6 +279,8 @@ pub struct Session {
     pub(crate) redo: Vec<UndoEntry>,
     pub(crate) history_bytes: usize,
     pub(crate) clip: Option<Clip>,
+    /// The Format Painter's picked formats.
+    pub(crate) painter: Option<Clip>,
     pub(crate) random: RandomSource,
     pub(crate) opts: SessionOpts,
     pub(crate) translator: std::cell::RefCell<uo_calc::i18n::Translator>,
@@ -336,6 +340,7 @@ impl Session {
             redo: Vec::new(),
             history_bytes: 0,
             clip: None,
+            painter: None,
             random,
             opts,
             translator: std::cell::RefCell::new(uo_calc::i18n::Translator::new()),
@@ -427,6 +432,7 @@ impl Session {
         self.redo.clear();
         self.history_bytes = 0;
         self.clip = None;
+        self.painter = None;
         self.dirty = false;
         self.editing = None;
         // `calc.reset()`: the open-recalc decision (its writes mark their sheets, the `touched` hook)
@@ -776,6 +782,12 @@ impl Session {
     #[must_use]
     pub fn has_clipboard(&self) -> bool {
         self.clip.is_some()
+    }
+
+    /// The internal clipboard holds a Cut.
+    #[must_use]
+    pub fn clipboard_cut(&self) -> bool {
+        self.clip.as_ref().is_some_and(|c| c.cut)
     }
 
     /// The text the internal clipboard holds (the last copy).

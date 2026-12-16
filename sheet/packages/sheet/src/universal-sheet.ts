@@ -682,6 +682,7 @@ export class UniversalSheetElement extends HTMLElement {
     this.range = { c1: 1, r1: 1, c2: 1, r2: 1 };
     this.xs = new Float64Array(0);
     this.ys = new Float64Array(0);
+    this.endPainter();
     const p = this.openSession(bytes, gen);
     // the load's promise is handled here (a caller that does not await it sees no unhandled rejection); `ready` is the same promise
     p.catch(() => {});
@@ -961,7 +962,7 @@ export class UniversalSheetElement extends HTMLElement {
   private static readonly STRUCT_LABELS = new Set([
     'merge', 'unmerge', 'freeze', 'gridlines', 'columnWidth', 'rowHeight', 'hide', 'unhide',
     'insertRows', 'insertCols', 'deleteRows', 'deleteCols', 'insertCells', 'deleteCells', 'sort', 'removeDuplicates', 'filter',
-    'validation', 'clearValidation',
+    'validation', 'clearValidation', 'pasteSpecial',
   ]);
 
   /**
@@ -1436,7 +1437,7 @@ export class UniversalSheetElement extends HTMLElement {
       this.dragSelect((h) => {
         if (isCol) this.selectLines('cols', e.shiftKey ? this.sel.col : first.col, h.col);
         else this.selectLines('rows', e.shiftKey ? this.sel.row : first.row, h.row);
-      });
+      }, this.paintSelection);
       return;
     }
     if (!e.shiftKey && this.fillHandleAt(px, py)) { e.preventDefault(); this.fillGrab = true; this.dragFill(); return; }
@@ -1458,7 +1459,7 @@ export class UniversalSheetElement extends HTMLElement {
     else this.activate(hit.col, hit.row);
     this.emitSelection();
     this.paint();
-    this.dragSelect((h) => this.extendTo(h.col, h.row));
+    this.dragSelect((h) => this.extendTo(h.col, h.row), this.paintSelection);
   };
 
   /** Dragging with the button down extends the selection (scrolls at the edges). */
@@ -1624,6 +1625,12 @@ export class UniversalSheetElement extends HTMLElement {
     if (!v) return;
     const ctrl = e.ctrlKey || e.metaKey;
     const k = e.key;
+    // Escape ends the Format Painter
+    if (k === 'Escape' && this.painterMode !== 'off' && !this.editing) {
+      e.preventDefault();
+      this.cancelFormatPainter();
+      return;
+    }
     // Alt+Down opens the list of a cell with a list validation (Excel)
     if (e.altKey && !ctrl && k === 'ArrowDown' && !this.editing && this.activeHasList()) {
       e.preventDefault();
@@ -1933,6 +1940,7 @@ export class UniversalSheetElement extends HTMLElement {
       this.fileName = undefined;
       if (this.editing) this.cancelEdit();
       this.route('new_workbook', [], { select: false, structural: true, kind: 'new' });
+      this.endPainter();
       this.recoveredParts = [];
       reportRecovery(this, [], 'us-text-recovered');
       // a new workbook in the element (the bars rename the title on it), as a load
@@ -2050,6 +2058,75 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** Is there an internal copy to paste? */
   get hasClipboard(): boolean { return !!this.stateOrNull()?.clip; }
+
+  /** The internal copy as Paste Special sees it: one is held, it was a Cut, the Format Painter holds formats. */
+  getClipState(): { has: boolean; cut: boolean; painter: boolean } {
+    const r = this.read('clip_state') as { has: boolean; cut: boolean; painter: boolean } | undefined;
+    return r ?? { has: false, cut: false, painter: false };
+  }
+
+  /**
+   * Paste Special (Ctrl+Alt+V) of the last Copy made here: what is pasted, an operation with the destination's values, Skip blanks,
+   * Transpose. One copy at the selection's top-left, or tiled over a selection that holds a whole number of copies. One undo step.
+   */
+  pasteSpecial(o: PasteSpecialOptions): 'ok' | 'same' | PasteRefusal {
+    const flags = [o.skipBlanks, o.transpose].map((b) => (b ? '1' : '0')).join('');
+    const r = this.route('paste_special', [o.what, o.operation ?? 'none', flags], { structural: true, kind: 'paste' });
+    return r ? (r.result as 'ok' | 'same' | PasteRefusal) : 'error';
+  }
+
+  /** Paste Link: formulas pointing at the copied cells (`=$A$1` for one cell, relative references for a range). */
+  pasteLink(): 'ok' | 'same' | PasteRefusal {
+    const r = this.route('paste_link', [], { kind: 'paste' });
+    return r ? (r.result as 'ok' | 'same' | PasteRefusal) : 'error';
+  }
+
+  /**
+   * Format Painter: the selection's formats are picked and painted on the next selection made with the mouse (`lock`: on every one,
+   * until Escape or {@link cancelFormatPainter}, as a double click in Excel).
+   */
+  formatPainter(lock = false): boolean {
+    // picking changes nothing in the workbook (no `us-change`)
+    const r = this.route('painter_pick', []);
+    if (r?.result !== 'ok') return false;
+    this.painterMode = lock ? 'locked' : 'once';
+    this.canvas.style.cursor = 'copy';
+    this.dispatchEvent(new CustomEvent('us-painter', { detail: { active: true, locked: lock } }));
+    return true;
+  }
+
+  /** Ends the Format Painter. */
+  cancelFormatPainter(): void {
+    if (this.painterMode === 'off') return;
+    this.live()?.cmd('painter_clear');
+    this.endPainter();
+  }
+
+  /** The element's side of the Format Painter turned off (the session's is already gone after a load). */
+  private endPainter(): void {
+    if (this.painterMode === 'off') return;
+    this.painterMode = 'off';
+    this.canvas.style.cursor = '';
+    this.dispatchEvent(new CustomEvent('us-painter', { detail: { active: false, locked: false } }));
+  }
+
+  /** The Format Painter is on (`locked`: it stays on after painting). */
+  get formatPainterMode(): 'off' | 'once' | 'locked' { return this.painterMode; }
+
+  private painterMode: 'off' | 'once' | 'locked' = 'off';
+
+  /** A mouse selection ended: the Format Painter, when on, paints it. */
+  private paintSelection = (): void => {
+    if (this.painterMode === 'off') return;
+    // only a paint that changed something is a change
+    const r = this.route('painter_apply', []);
+    if (r?.result === 'ok') {
+      this.refresh(false);
+      this.changed('format');
+      this.paint();
+    }
+    if (this.painterMode === 'once') this.cancelFormatPainter();
+  };
 
   private onCopyEvent = (e: ClipboardEvent): void => {
     if (this.editing || !this.view) return;
@@ -3175,6 +3252,19 @@ export interface ValidationState { rule: SheetValidation | null; mixed: boolean;
  */
 export type ValidationRefusal =
   | 'noSheet' | 'locked' | 'bad' | 'source1' | 'source2' | 'order' | 'listTooLong' | 'listComma' | 'tooLong' | 'error';
+/** What Paste Special pastes. */
+export type PasteWhat =
+  | 'all' | 'formulas' | 'values' | 'formats' | 'validation' | 'allExceptBorders' | 'columnWidths' | 'formulasAndNumberFormats'
+  | 'valuesAndNumberFormats';
+/** Paste Special's operation with the destination's values. */
+export type PasteOperation = 'none' | 'add' | 'subtract' | 'multiply' | 'divide';
+/** The options of Paste Special. */
+export interface PasteSpecialOptions { what: PasteWhat; operation?: PasteOperation; skipBlanks?: boolean; transpose?: boolean }
+/**
+ * Why Paste Special did nothing: no copy made here (`noClip`), the copy was a Cut, the selection is not a whole number of copies
+ * (`size`), the paste runs past the sheet's edge, a validation this editor does not rewrite (`locked`); `error` = the command failed.
+ */
+export type PasteRefusal = 'noClip' | 'cut' | 'size' | 'edge' | 'locked' | 'error';
 /** The alert of a typed value that breaks its cell's validation (empty title and message: the default text). */
 export interface ValidationAlert { style: ValidationErrorStyle; title: string; message: string }
 

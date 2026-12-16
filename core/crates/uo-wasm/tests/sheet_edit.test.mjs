@@ -406,6 +406,43 @@ test('data validation: the dialog state, a list dropdown, the entry check, refus
   ed.free();
 });
 
+test('paste special, paste link and the format painter', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  const bar = (c, r) => { const b = ed.cmd('bar_text', c, r).result; return b.formula || b.edit; };
+  ed.cmd('select', 'A1'); ed.cmd('enter', '2');
+  ed.cmd('select', 'A2'); ed.cmd('enter', '=A1*3');
+  assert.deepEqual(ed.cmd('clip_state').result, { has: false, cut: false, painter: false });
+  assert.equal(ed.cmd('paste_special', 'all', 'none', '00').result, 'noClip');
+  ed.cmd('select', 'A1:A2');
+  ed.cmd('copy');
+  assert.deepEqual(ed.cmd('clip_state').result, { has: true, cut: false, painter: false });
+  ed.cmd('select', 'C1');
+  assert.equal(ed.cmd('paste_special', 'all', 'none', '01').result, 'ok');
+  assert.equal(bar(3, 1), '2');
+  assert.equal(bar(4, 1), '=C1*3');
+  ed.cmd('select', 'C3');
+  assert.equal(ed.cmd('paste_special', 'values', 'add', '00').result, 'ok');
+  assert.deepEqual([bar(3, 3), bar(3, 4)], ['2', '6']);
+  assert.equal(ed.cmd('paste_link').result, 'ok');
+  assert.equal(bar(3, 4), '=A2');
+  ed.cmd('select', 'E1:E3');
+  assert.equal(ed.cmd('paste_special', 'values', 'none', '00').result, 'size');
+  assert.throws(() => ed.cmd('paste_special', 'everything', 'none', '00'), SheetEditError);
+  ed.cmd('select', 'A1');
+  ed.cmd('numfmt', 'code:0.00');
+  assert.equal(ed.cmd('painter_pick').result, 'ok');
+  assert.equal(ed.cmd('clip_state').result.painter, true);
+  ed.cmd('select', 'C3:C4');
+  assert.equal(ed.cmd('painter_apply').result, 'ok');
+  ed.cmd('painter_clear');
+  assert.equal(ed.cmd('painter_apply').result, 'noClip');
+  ed.cmd('undo');
+  ed.cmd('select', 'A1');
+  ed.cmd('cut');
+  assert.equal(ed.cmd('paste_special', 'all', 'none', '00').result, 'cut');
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

@@ -22,8 +22,8 @@ use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
     AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
-    LinesRefusal, MergeKind, NumFmtArg, Rect, Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal,
-    ValidationRule, ValidationState,
+    LinesRefusal, MergeKind, NumFmtArg, PasteOp, PasteRefusal, PasteSpecial, PasteWhat, Rect, Session, SessionOpts, SheetState, SortKey,
+    SortRefusal, TabRefusal, ValidationRefusal, ValidationRule, ValidationState,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -769,6 +769,25 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             s.paste(text.as_deref(), values);
             (dash, true)
         }
+        // paste_special what op flags: flags = two 0/1 (skip blanks, transpose); `"ok"`, `"same"` or the refusal
+        "paste_special" => {
+            let what = PasteWhat::from_name(a0).ok_or("bad what")?;
+            let op = PasteOp::from_name(args.get(1).copied().unwrap_or("none")).ok_or("bad op")?;
+            let f = args.get(2).copied().unwrap_or("");
+            let bit = |i: usize| f.as_bytes().get(i) == Some(&b'1');
+            paste_result(s.paste_special(&PasteSpecial { what, op, skip_blanks: bit(0), transpose: bit(1) }))
+        }
+        "paste_link" => paste_result(s.paste_link()),
+        // clip_state: `{"has":b,"cut":b,"painter":b}` (Paste Special is offered after a Copy only)
+        "clip_state" => {
+            (format!("{{\"has\":{},\"cut\":{},\"painter\":{}}}", s.has_clipboard(), s.clipboard_cut(), s.format_painter_active()), false)
+        }
+        "painter_pick" => (js(if s.format_painter_pick() { "ok" } else { "same" }), false),
+        "painter_apply" => paste_result(s.format_painter_apply()),
+        "painter_clear" => {
+            s.format_painter_clear();
+            (dash, false)
+        }
         "clear" => {
             let k = match a0 {
                 "formats" => ClearKind::Formats,
@@ -1477,6 +1496,13 @@ fn sort_result(r: Result<String, SortRefusal>) -> (String, bool) {
     match r {
         Ok(j) => (j, true),
         Err(why) => (js(sort_refusal(why)), false),
+    }
+}
+
+fn paste_result(r: Result<bool, PasteRefusal>) -> (String, bool) {
+    match r {
+        Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
+        Err(why) => (js(why.name()), false),
     }
 }
 

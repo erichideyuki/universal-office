@@ -318,7 +318,30 @@ impl XfPool {
         if change.align.is_some() {
             rec.xf.apply_alignment = true;
         }
-        if same_xf(&rec, &src) {
+        self.intern(styles, from, &src, rec)
+    }
+
+    /// The xf equal to `from` with the number format (`num_fmt`) and/or the border (`border`) of `other` (Paste
+    /// Special's Formulas/Values and number formats, All except borders).
+    pub fn graft(&mut self, styles: &mut Styles, from: usize, other: usize, num_fmt: bool, border: bool) -> usize {
+        let src = self.xf_at(styles, from).or_else(|| self.xf_at(styles, 0)).unwrap_or_default();
+        let o = self.xf_at(styles, other).or_else(|| self.xf_at(styles, 0)).unwrap_or_default();
+        let mut rec = src.clone();
+        if num_fmt {
+            rec.xf.num_fmt_id = o.xf.num_fmt_id;
+            rec.xf.apply_number_format = o.xf.apply_number_format;
+        }
+        if border {
+            rec.xf.border_id = o.xf.border_id;
+            rec.xf.apply_border = o.xf.apply_border;
+        }
+        self.intern(styles, from, &src, rec)
+    }
+
+    /// `rec` (derived from `from`, whose record is `src`) as an xf index: `from` itself, one already derived, the
+    /// file's origin, or a new one.
+    fn intern(&mut self, styles: &mut Styles, from: usize, src: &PoolXf, rec: PoolXf) -> usize {
+        if same_xf(&rec, src) {
             return from;
         }
         let origin = if from >= self.base { self.added.get(from - self.base).map_or(from, |a| a.src) } else { from };

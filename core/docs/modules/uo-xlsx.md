@@ -2089,6 +2089,37 @@ arrow is painted. Not done: typed formulas are not checked before they are commi
 of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
 (as Excel).
 
+### Paste Special, Paste Link and the Format Painter (`session/paste_special.rs`; added 2026-12-16)
+
+Not a port. `paste_special(&PasteSpecial)` pastes the internal clip (the last Copy made here; after a Cut it refuses `Cut`, as
+Excel offers it only after Copy) at the selection: one copy at its top-left, or tiled when the selection holds a whole number of
+copies (otherwise `Size`; past the grid `Edge`). Everything is read before anything is written, so the copy may cover its source.
+What is pasted (`PasteWhat`): formulas move as Ctrl+V moves them (`copy_text`); values and constants are stored as they are,
+without the entry rules (`restore_stored` with the value's code), so a number keeps every digit, stays a number in a Text cell
+and brings no number format, and a text such as `123` or `1/2` stays text; formats
+are the cell style; the "and number formats" kinds graft the source's `numFmtId` onto the destination's xf and All except borders
+grafts the destination's `borderId` onto the source's (`XfPool::graft`); Column widths copies the source columns' widths
+(`columnWidth` undo label, structural). An operation (add, subtract, multiply, divide) combines two numbers, an empty cell
+counting as 0 (an empty source over an empty cell leaves it empty); a number held as text in the destination counts as that
+number and is written back as one (`parse_number_text`, the `VALUE` rules: Excel's way of converting text to numbers); when either
+side is a formula the result is one formula `=(dest)op(src)`; text, logicals and errors in the source paste as they are and in the
+destination stay; a division by zero writes `#DIV/0!`. Skip blanks leaves the destination of an
+empty source cell untouched. Transpose swaps rows and columns of the block and of every reference whose row and column are both
+relative (`transpose_formula`: the parsed AST's `Cell`/`Area` parts swapped); a reference with an absolute part (`$A1`, `A$1`,
+`$A$1`) keeps pointing at the same cells. Not measured in Excel for mixed references. Column widths checks only the last column
+against the grid's edge.
+All, All except borders and Validation also carry the source's data validations: each one cut to the copied range, moved (or
+transposed) to every tile, its formulas re-anchored (`pasted_validations`), each element rebuilt from its attributes (`Dv::element`: no `xr:uid` or other attribute of a namespace
+the destination sheet may not declare), and the destination range taken out of the others
+(`validation_step`); an x14 validation on either side refuses `Locked`. Cells and the frame change in one undo step
+(`pasteSpecial`). `paste_link()` writes `=$A$1` for one cell and relative references for a range, with the quoted sheet name when
+copied from another sheet (`pasteLink`). The Format Painter keeps its own clip (`format_painter_pick`), apart from the copy:
+`format_painter_apply` paints the styles over the selection from its top-left, the picked block repeated and cut at the
+selection's edge (one cell takes the block's size); one undo step (`formatPainter`). Not done: Paste Special of text from the
+system clipboard (HTML, Unicode text, picture); comments, merges and conditional formats are not carried by Paste Special or the
+painter; the painter does not copy row heights or column widths; Paste Special does not check the destination's validations (as
+Excel).
+
 ### Undo design and cap
 
 The TS change set, as T8: an entry holds per touched cell `{col, row, edit text, style, exists}` and, for structural actions, a

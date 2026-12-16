@@ -9,7 +9,6 @@
 
 use uo_calc::JsString;
 
-use super::history::SheetStep;
 use super::lines::BookStep;
 use super::ops::{a1, parse_range, split_sheet_ref};
 use super::syntax::LocaleSyntax;
@@ -181,6 +180,41 @@ impl Dv {
         })
     }
 
+    /// The validation as a new element of a sheet whose prefix is `p`, on `sqref`, with formulas `f1` / `f2` (attributes
+    /// this editor does not read, `xr:uid` among them, are left behind: a pasted copy is a new validation).
+    fn element(&self, p: &str, sqref: String, f1: Option<&str>, f2: Option<&str>) -> String {
+        let flag = |on: bool| if on { "1".to_owned() } else { "0".to_owned() };
+        let mut attrs: Vec<(&str, String)> = Vec::new();
+        if self.kind != "any" {
+            attrs.push(("type", self.kind.clone()));
+        }
+        if self.error_style != "stop" {
+            attrs.push(("errorStyle", self.error_style.clone()));
+        }
+        if self.operator != "between" {
+            attrs.push(("operator", self.operator.clone()));
+        }
+        for (k, on) in [
+            ("allowBlank", self.allow_blank),
+            ("showDropDown", self.hide_dropdown),
+            ("showInputMessage", self.show_input),
+            ("showErrorMessage", self.show_error),
+        ] {
+            if on {
+                attrs.push((k, flag(true)));
+            }
+        }
+        for (k, v) in
+            [("errorTitle", &self.error_title), ("error", &self.error), ("promptTitle", &self.prompt_title), ("prompt", &self.prompt)]
+        {
+            if !v.is_empty() {
+                attrs.push((k, v.clone()));
+            }
+        }
+        attrs.push(("sqref", sqref));
+        xv::build_validation(p, &attrs, f1, f2)
+    }
+
     fn holds(&self, col: u32, row: u32) -> bool {
         self.rects.iter().any(|r| r.c1 <= col && col <= r.c2 && r.r1 <= row && row <= r.r2)
     }
@@ -210,7 +244,7 @@ fn sq_rects(sq: &str) -> Vec<Rect> {
 
 /// A formula written for the cell `from` as written for the cell `to` (1-based col, row): its relative references
 /// move by the same offset, so each cell of the validation still checks the same neighbours (`None`: it does not parse).
-fn shift_formula(f: &str, from: (u32, u32), to: (u32, u32)) -> Option<String> {
+pub(crate) fn shift_formula(f: &str, from: (u32, u32), to: (u32, u32)) -> Option<String> {
     if from == to {
         return Some(f.to_owned());
     }
@@ -219,6 +253,55 @@ fn shift_formula(f: &str, from: (u32, u32), to: (u32, u32)) -> Option<String> {
     let node = uo_calc::parse::parse_formula(&mut ast, JsString::from_str_js(f).as_js(), &po).ok()?;
     let pr = uo_calc::print::PrintOptions { row: to.1 - 1, col: to.0 - 1, r1c1: false, ui: false };
     Some(uo_calc::print::print_formula(&ast, node, &pr).as_js().to_string_lossy())
+}
+
+/// A formula written for the cell `from` as written for the cell `to` with rows and columns swapped (Paste Special's
+/// Transpose): a reference relative in both its row and its column swaps its offsets; one absolute on either axis keeps
+/// pointing at the same cells (not measured in Excel: the safe reading, no reference lands on cells nobody meant).
+pub(crate) fn transpose_formula(f: &str, from: (u32, u32), to: (u32, u32)) -> Option<String> {
+    use uo_calc::ast::{Ast, Node, NodeId, Part, RefPart};
+    let mut ast = Ast::new();
+    let po = uo_calc::parse::ParseOptions { row: from.1 - 1, col: from.0 - 1, ..Default::default() };
+    let node = uo_calc::parse::parse_formula(&mut ast, JsString::from_str_js(f).as_js(), &po).ok()?;
+    let rel = |ast: &Ast, p: Part| ast.part(p).is_some_and(|r| !r.abs);
+    // a relative part re-aimed from `to` at the cell it reached from `from` (`row`: the row axis)
+    let keep = |ast: &mut Ast, p: Part, row: bool| -> Part {
+        match ast.part(p) {
+            Some(r) if !r.abs => {
+                let d = if row { f64::from(from.1) - f64::from(to.1) } else { f64::from(from.0) - f64::from(to.0) };
+                ast.pack_part(RefPart { n: r.n + d, abs: false })
+            }
+            _ => p,
+        }
+    };
+    for i in 0..ast.len() {
+        let id = NodeId(u32::try_from(i).ok()?);
+        let n = match *ast.node(id) {
+            Node::Cell { sheet, row, col } if rel(&ast, row) && rel(&ast, col) => Node::Cell { sheet, row: col, col: row },
+            Node::Cell { sheet, row, col } => {
+                let (row, col) = (keep(&mut ast, row, true), keep(&mut ast, col, false));
+                Node::Cell { sheet, row, col }
+            }
+            Node::Area { sheet, r1, c1, r2, c2 } if [r1, c1, r2, c2].iter().all(|&p| rel(&ast, p)) => {
+                Node::Area { sheet, r1: c1, c1: r1, r2: c2, c2: r2 }
+            }
+            Node::Area { sheet, r1, c1, r2, c2 } => {
+                let (r1, r2) = (keep(&mut ast, r1, true), keep(&mut ast, r2, true));
+                let (c1, c2) = (keep(&mut ast, c1, false), keep(&mut ast, c2, false));
+                Node::Area { sheet, r1, c1, r2, c2 }
+            }
+            _ => continue,
+        };
+        ast.set_node(id, n);
+    }
+    let pr = uo_calc::print::PrintOptions { row: to.1 - 1, col: to.0 - 1, r1c1: false, ui: false };
+    Some(uo_calc::print::print_formula(&ast, node, &pr).as_js().to_string_lossy())
+}
+
+/// The cells two rectangles share.
+fn intersect(a: &Rect, b: &Rect) -> Option<Rect> {
+    let r = Rect { c1: a.c1.max(b.c1), r1: a.r1.max(b.r1), c2: a.c2.min(b.c2), r2: a.r2.min(b.r2) };
+    (r.c1 <= r.c2 && r.r1 <= r.r2).then_some(r)
 }
 
 /// The sqref of ranges (each `A1` or `A1:B2`, as Excel writes them).
@@ -295,6 +378,11 @@ impl Session {
         let Some(si) = self.views.get(vi).map(|v| v.sheet) else { return Vec::new() };
         let Some(Some(f)) = self.book.frames.get(si) else { return Vec::new() };
         xv::main_validations(&f.suffix).unwrap_or_default().iter().filter_map(|e| Dv::read(e)).collect()
+    }
+
+    /// A range of view `vi` touches an x14 validation (read-only here).
+    pub(crate) fn x14_overlaps(&self, vi: usize, r: Rect) -> bool {
+        self.x14_rects(vi).iter().any(|x| overlaps(x, &r))
     }
 
     fn x14_rects(&self, vi: usize) -> Vec<Rect> {
@@ -546,8 +634,19 @@ impl Session {
     /// The frame with `range` taken out of each validation (one left with no cell goes) and `new` added; one undo
     /// step. Returns whether the frame changed.
     fn write_validations(&mut self, vi: usize, range: Rect, new: Option<String>, label: &'static str) -> bool {
+        let Ok(Some(book)) = self.validation_step(vi, range, new.into_iter().collect()) else { return false };
+        self.apply_book_step(&book, true);
+        self.push_undo_with(label, Vec::new(), Some(Box::new(book)));
+        self.dirty_sheets.insert(vi);
+        self.after_cells();
+        true
+    }
+
+    /// The frame step (not applied) of view `vi` with `range` taken out of each validation and `news` added
+    /// (`Ok(None)`: nothing changes; `Err`: the block cannot be rewritten).
+    pub(crate) fn validation_step(&self, vi: usize, range: Rect, news: Vec<String>) -> Result<Option<BookStep>, ()> {
         let si = self.views[vi].sheet;
-        let Some(Some(f)) = self.book.frames.get(si) else { return false };
+        let Some(Some(f)) = self.book.frames.get(si) else { return if news.is_empty() { Ok(None) } else { Err(()) } };
         let (prefix, before) = (f.prefix.clone(), f.suffix.clone());
         let mut els: Vec<String> = Vec::new();
         for el in xv::main_validations(&before).unwrap_or_default() {
@@ -567,23 +666,60 @@ impl Session {
             let moved = left.first().map(|r| (r.c1, r.r1)) != Some(d.anchor());
             // a formula that cannot move keeps its text rather than losing the whole validation
             let el = if moved { self.reanchor(&el, d.anchor(), (left[0].c1, left[0].r1)).unwrap_or(el) } else { el };
-            let Ok(el) = xv::with_sqref(&el, &sq_text(&left)) else { return false };
-            els.push(el);
+            els.push(xv::with_sqref(&el, &sq_text(&left)).map_err(|_| ())?);
         }
-        if let Some(n) = new {
-            els.push(n);
-        }
-        let Ok(after) = xv::put_validations(&before, &els) else { return false };
+        els.extend(news);
+        let after = xv::put_validations(&before, &els).map_err(|_| ())?;
         if *after == *before {
-            return false;
+            return Ok(None);
         }
-        let book = BookStep { frames: vec![(si, [prefix.clone(), before], [prefix, after.into_boxed_str()])], names: None };
-        self.apply_book_step(&book, true);
-        let steps: Vec<SheetStep> = Vec::new();
-        self.push_undo_with(label, steps, Some(Box::new(book)));
-        self.dirty_sheets.insert(vi);
-        self.after_cells();
-        true
+        Ok(Some(BookStep { frames: vec![(si, [prefix.clone(), before], [prefix, after.into_boxed_str()])], names: None }))
+    }
+
+    /// Paste Special's validations: each validation of view `src` that covers part of `clip`, cut to it and moved so
+    /// that `clip`'s top-left lands on `to` (`transpose`: rows and columns swapped), as new elements for view `vi`.
+    /// `Err(())`: the source touches an x14 validation this editor does not read.
+    pub(crate) fn pasted_validations(&self, src: usize, clip: Rect, to: (u32, u32), transpose: bool, vi: usize) -> Result<Vec<String>, ()> {
+        if self.x14_rects(src).iter().any(|r| overlaps(r, &clip)) {
+            return Err(());
+        }
+        let si = self.views[vi].sheet;
+        let p = self.book.frames.get(si).and_then(Option::as_ref).map(|f| xv::prefix(&f.suffix).unwrap_or_default()).unwrap_or_default();
+        let place = |c: u32, r: u32| -> (u32, u32) {
+            let (dc, dr) = (c - clip.c1, r - clip.r1);
+            if transpose { (to.0 + dr, to.1 + dc) } else { (to.0 + dc, to.1 + dr) }
+        };
+        let mut out = Vec::new();
+        for d in self.validations(src) {
+            let parts: Vec<Rect> = d.rects.iter().filter_map(|r| intersect(r, &clip)).collect();
+            let Some(first) = parts.first() else { continue };
+            let moved: Vec<Rect> = parts
+                .iter()
+                .filter_map(|r| {
+                    let (a, b) = (place(r.c1, r.r1), place(r.c2, r.r2));
+                    let rect = Rect { c1: a.0.min(b.0), r1: a.1.min(b.1), c2: a.0.max(b.0), r2: a.1.max(b.1) };
+                    (rect.c2 <= MAX_COLS && rect.r2 <= MAX_ROWS).then_some(rect)
+                })
+                .collect();
+            if moved.is_empty() {
+                continue;
+            }
+            // the first part's top-left, in its old and new place: the formulas move with it
+            let (old, new) = ((first.c1, first.r1), place(first.c1, first.r1));
+            let mut fs: [Option<String>; 2] = [d.f1.clone(), d.f2.clone()];
+            for f in fs.iter_mut().flatten() {
+                if f.starts_with('"') || uo_jsnum::parse::to_number(uo_jsnum::text::trim(f)).is_finite() {
+                    continue;
+                }
+                let g = shift_formula(f, d.anchor(), old).unwrap_or_else(|| f.clone());
+                let g = if transpose { transpose_formula(&g, old, new) } else { shift_formula(&g, old, new) };
+                if let Some(g) = g {
+                    *f = g;
+                }
+            }
+            out.push(d.element(&p, sq_text(&moved), fs[0].as_deref(), fs[1].as_deref()));
+        }
+        Ok(out)
     }
 
     /// An element whose first range now starts at `to`: its formulas' relative references moved so they still

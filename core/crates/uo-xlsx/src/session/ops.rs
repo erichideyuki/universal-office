@@ -1506,7 +1506,7 @@ impl Session {
     }
 
     /// `applyResizePreview(kind, index, px)`.
-    fn apply_resize(&mut self, vi: usize, cols: bool, index: u32, size_px: f64) {
+    pub(super) fn apply_resize(&mut self, vi: usize, cols: bool, index: u32, size_px: f64) {
         let px = uo_jsnum::math::max(0.0, uo_jsnum::math::round(size_px));
         let g = &mut self.views[vi].grid;
         if cols {
@@ -1530,7 +1530,7 @@ impl Session {
     }
 
     /// `commitResize(kind, index)`: the size into the model (`<col>` run split + `customWidth`; `<row ht customHeight>`).
-    fn commit_resize(&mut self, vi: usize, cols: bool, index: u32) {
+    pub(super) fn commit_resize(&mut self, vi: usize, cols: bool, index: u32) {
         let si = self.views[vi].sheet;
         if cols {
             let g = &self.views[vi].grid;
