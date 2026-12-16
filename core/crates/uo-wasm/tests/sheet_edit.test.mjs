@@ -443,6 +443,35 @@ test('paste special, paste link and the format painter', () => {
   ed.free();
 });
 
+test('page setup: the dialog state, a change, refusals and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  const start = ed.cmd('page_setup').result;
+  assert.equal(start.scale, 100);
+  assert.equal(start.fit, null);
+  assert.deepEqual(start.header, ['', '', '']);
+  const r = ed.cmd('set_page_setup', '9', 'landscape', '100', '1,0', '', '000001011', '0.5,0.5,1,1,0.4,0.4', '', 'Orçamento', '', '', 'Página &P', '', 'A1:C10', '1:1', '');
+  assert.equal(r.result, 'ok');
+  const p = ed.cmd('page_setup').result;
+  assert.equal(p.paper, 9);
+  assert.equal(p.landscape, true);
+  assert.deepEqual(p.fit, [1, 0]);
+  assert.deepEqual(p.margins, [0.5, 0.5, 1, 1, 0.4, 0.4]);
+  assert.equal(p.gridlines, true);
+  assert.equal(p.headings, false);
+  assert.equal(p.scaleWithDoc, true);
+  assert.deepEqual(p.header, ['', 'Orçamento', '']);
+  assert.equal(p.printArea, '$A$1:$C$10');
+  assert.equal(p.titleRows, '$1:$1');
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '5', '', '', '000000011', '', '', '', '', '', '', '', '', '', '').result, 'scale');
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '100', '', '', '000000011', '', '', '', '', '', '', '', 'Plan2!A1', '', '').result, 'area');
+  // a first page number that is no number, and a scale past 2^32 that would wrap back into 10..400
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '100', '', '-3', '000000011', '', '', '', '', '', '', '', '', '', '').result, 'firstPage');
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '4294967396', '', '', '000000011', '', '', '', '', '', '', '', '', '', '').result, 'scale');
+  ed.cmd('undo');
+  assert.deepEqual(ed.cmd('page_setup').result, start);
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

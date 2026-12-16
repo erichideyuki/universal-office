@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, filterMenu,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
@@ -388,6 +388,16 @@ class SheetChrome {
         })();
       },
       validation: () => { void validationDialog(d()); },
+      pageSetup: (tab) => { void pageSetupDialog(d(), tab); },
+      setPage: (change) => {
+        const p = this.el.getPageSetup();
+        if (!p) { const m = pageSetupRefused(d(), 'noSheet'); if (m) this.flash(m); return; }
+        change(p);
+        const why = this.el.setPageSetup(p);
+        const m = why === 'ok' || why === 'same' ? null : pageSetupRefused(d(), why);
+        if (m) this.flash(m);
+        this.after();
+      },
       pasteSpecial: () => { void pasteSpecialDialog(d()); },
       formatPainter: () => {
         const now = Date.now();

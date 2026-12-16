@@ -665,9 +665,15 @@ impl Session {
             }
         }
         if let Some((b, a)) = &step.names {
-            let names = if after { a } else { b };
+            let (names, other) = if after { (a, b) } else { (b, a) };
+            // a name the other side has and this one lacks goes (Page Setup's cleared print area)
+            let gone: Vec<(String, Option<f64>)> = other
+                .iter()
+                .filter(|o| !names.iter().any(|n| n.local_sheet_id == o.local_sheet_id && n.name.eq_ignore_ascii_case(&o.name)))
+                .map(|o| (o.name.clone(), o.local_sheet_id))
+                .collect();
             self.book.workbook.defined_names = names.clone();
-            let _ = crate::save::calc::update_defined_names(&mut self.book.pkg, names, &[]);
+            let _ = crate::save::calc::update_defined_names(&mut self.book.pkg, names, &gone);
             self.book.engine = None;
             let _ = self.ensure_engine();
             self.recalculate();

@@ -22,8 +22,8 @@ use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
     AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
-    LinesRefusal, MergeKind, NumFmtArg, PasteOp, PasteRefusal, PasteSpecial, PasteWhat, Rect, Session, SessionOpts, SheetState, SortKey,
-    SortRefusal, TabRefusal, ValidationRefusal, ValidationRule, ValidationState,
+    LinesRefusal, MergeKind, NumFmtArg, PageSetup, PageSetupRefusal, PasteOp, PasteRefusal, PasteSpecial, PasteWhat, Rect, Session,
+    SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal, ValidationRule, ValidationState,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -594,6 +594,61 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
                 ),
                 false,
             )
+        }
+        // page_setup: what Page Setup opens on for the active sheet (`null`: a chart sheet), see `page_setup_json`
+        "page_setup" => (s.page_setup().map_or(dash, |p| page_setup_json(&p)), false),
+        // set_page_setup paper orientation scale fit firstPage flags margins hL hC hR fL fC fR area titleRows titleCols:
+        // paper "" = kept; orientation "landscape"|"portrait"; fit "" (Adjust to) or "w,h"; firstPage "" = automatic;
+        // flags = nine 0/1 (over then down, black and white, draft, center horizontally, center vertically,
+        // gridlines, headings, scale with document, align with margins); margins "" (kept) or six inches
+        // "l,r,t,b,h,f"; `"ok"`, `"same"` or the refusal
+        "set_page_setup" => {
+            let at = |i: usize| args.get(i).copied().unwrap_or("").to_owned();
+            let f = at(5);
+            let bit = |i: usize| f.as_bytes().get(i) == Some(&b'1');
+            let nums = |t: &str| -> Option<Vec<f64>> {
+                if t.is_empty() {
+                    return None;
+                }
+                Some(t.split(',').map(|x| uo_jsnum::parse::to_number(x.trim_matches(' '))).collect())
+            };
+            let fit = nums(&at(3)).map(|v| {
+                let n = |x: Option<&f64>| {
+                    x.filter(|x| x.is_finite() && **x >= 0.0 && **x <= f64::from(u32::MAX))
+                        .map_or(u32::MAX, |x| uo_jsnum::conv::to_uint32(*x))
+                };
+                (n(v.first()), n(v.get(1)))
+            });
+            let margins = match nums(&at(6)) {
+                Some(v) if v.len() == 6 => Some([v[0], v[1], v[2], v[3], v[4], v[5]]),
+                Some(_) => Some([f64::NAN; 6]),
+                None => None,
+            };
+            let scale = uo_jsnum::parse::to_number(&at(2));
+            let p = PageSetup {
+                paper: at(0).parse().ok(),
+                landscape: at(1) == "landscape",
+                scale: if scale.is_finite() && scale >= 0.0 && scale <= f64::from(u32::MAX) { uo_jsnum::conv::to_uint32(scale) } else { 0 },
+                fit,
+                // text that is no page number is refused (`firstPage`), as `u32::MAX` is past Excel's limit
+                first_page: (!at(4).is_empty()).then(|| at(4).parse().unwrap_or(u32::MAX)),
+                over_then_down: bit(0),
+                black_and_white: bit(1),
+                draft: bit(2),
+                center_h: bit(3),
+                center_v: bit(4),
+                gridlines: bit(5),
+                headings: bit(6),
+                scale_with_doc: bit(7),
+                align_with_margins: bit(8),
+                margins,
+                header: [at(7), at(8), at(9)],
+                footer: [at(10), at(11), at(12)],
+                print_area: at(13),
+                title_rows: at(14),
+                title_cols: at(15),
+            };
+            page_setup_result(s.set_page_setup(&p))
         }
         // validation_state: what Data Validation opens on `{"rule":{…}|null,"mixed":b,"partial":b,"locked":b}`
         "validation_state" => (validation_state_json(&s.validation_state()), false),
@@ -1506,6 +1561,47 @@ fn paste_result(r: Result<bool, PasteRefusal>) -> (String, bool) {
         Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
         Err(why) => (js(why.name()), false),
     }
+}
+
+fn page_setup_result(r: Result<bool, PageSetupRefusal>) -> (String, bool) {
+    match r {
+        Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
+        Err(why) => (js(why.code()), false),
+    }
+}
+
+/// `{"paper":n|null,"landscape":b,"scale":n,"fit":[w,h]|null,"firstPage":n|null,"overThenDown":b,"blackAndWhite":b,
+/// "draft":b,"margins":[6 inches]|null,"centerH":b,"centerV":b,"gridlines":b,"headings":b,"header":[l,c,r],
+/// "footer":[l,c,r],"scaleWithDoc":b,"alignWithMargins":b,"printArea":s,"titleRows":s,"titleCols":s}`
+fn page_setup_json(p: &PageSetup) -> String {
+    let opt = |v: Option<u32>| v.map_or("null".to_owned(), |n| n.to_string());
+    let three = |a: &[String; 3]| format!("[{},{},{}]", js(&a[0]), js(&a[1]), js(&a[2]));
+    let margins = p.margins.map_or("null".to_owned(), |m| {
+        let parts: Vec<String> = m.iter().map(|v| num(*v)).collect();
+        format!("[{}]", parts.join(","))
+    });
+    format!(
+        "{{\"paper\":{},\"landscape\":{},\"scale\":{},\"fit\":{},\"firstPage\":{},\"overThenDown\":{},\"blackAndWhite\":{},\"draft\":{},\"margins\":{margins},\"centerH\":{},\"centerV\":{},\"gridlines\":{},\"headings\":{},\"header\":{},\"footer\":{},\"scaleWithDoc\":{},\"alignWithMargins\":{},\"printArea\":{},\"titleRows\":{},\"titleCols\":{}}}",
+        opt(p.paper),
+        p.landscape,
+        p.scale,
+        p.fit.map_or("null".to_owned(), |(w, h)| format!("[{w},{h}]")),
+        opt(p.first_page),
+        p.over_then_down,
+        p.black_and_white,
+        p.draft,
+        p.center_h,
+        p.center_v,
+        p.gridlines,
+        p.headings,
+        three(&p.header),
+        three(&p.footer),
+        p.scale_with_doc,
+        p.align_with_margins,
+        js(&p.print_area),
+        js(&p.title_rows),
+        js(&p.title_cols)
+    )
 }
 
 fn validation_result(r: Result<bool, ValidationRefusal>) -> (String, bool) {

@@ -2237,6 +2237,28 @@ export class UniversalSheetElement extends HTMLElement {
     return r ? { ...none, ...r } : none;
   }
 
+  // ───────────────────────── PAGE SETUP ─────────────────────────
+
+  /** Page Setup of the active sheet (`null`: a chart sheet or nothing open). */
+  getPageSetup(): SheetPageSetup | null {
+    return (this.read('page_setup') as SheetPageSetup | null | undefined) ?? null;
+  }
+
+  /**
+   * Page Setup's OK (and the Page Layout ribbon): `p` written to the active sheet as one undo step. `paper: null` and `margins: null`
+   * keep what the sheet has; a `<pageSetup>` made for another change names A4 when `paper` is `null`.
+   */
+  setPageSetup(p: SheetPageSetup): 'ok' | 'same' | PageSetupRefusal {
+    const flags = [p.overThenDown, p.blackAndWhite, p.draft, p.centerH, p.centerV, p.gridlines, p.headings, p.scaleWithDoc, p.alignWithMargins]
+      .map((b) => (b ? '1' : '0')).join('');
+    const r = this.route('set_page_setup', [
+      p.paper === null ? '' : String(p.paper), p.landscape ? 'landscape' : 'portrait', String(p.scale), p.fit ? p.fit.join(',') : '',
+      p.firstPage === null ? '' : String(p.firstPage), flags, p.margins ? p.margins.join(',') : '', ...p.header, ...p.footer,
+      p.printArea, p.titleRows, p.titleCols,
+    ], { kind: 'pageSetup' });
+    return r ? (r.result as 'ok' | 'same' | PageSetupRefusal) : 'error';
+  }
+
   // ───────────────────────── DATA VALIDATION ─────────────────────────
 
   /** What Data Validation opens on: the active cell's validation and what the selection holds. */
@@ -3270,6 +3292,42 @@ export interface PasteSpecialOptions { what: PasteWhat; operation?: PasteOperati
 export type PasteRefusal = 'noClip' | 'cut' | 'size' | 'edge' | 'locked' | 'error';
 /** The alert of a typed value that breaks its cell's validation (empty title and message: the default text). */
 export interface ValidationAlert { style: ValidationErrorStyle; title: string; message: string }
+
+/**
+ * Page Setup of the active sheet as the dialog shows it. `paper` is Excel's `paperSize` code (`null`: the sheet has no
+ * `<pageSetup>`; print and the PDF use A4); `margins` are inches (left, right, top, bottom, header, footer; `null`: the sheet has
+ * none; print and the PDF use 1.3, 1.3, 2, 2, 0.8 and 0.8 cm). `fit` = Fit to (pages wide, pages tall, 0 = automatic), `null` = Adjust to `scale` %. The header and footer are their left,
+ * center and right sections with Excel's codes (`&P`, `&N`, `&D`, `&T`, `&F`, `&A`) as typed. `printArea`, `titleRows` and
+ * `titleCols` are references of this sheet (`$A$1:$D$20`, `$1:$2`, `$A:$B`); empty = none.
+ */
+export interface SheetPageSetup {
+  paper: number | null;
+  landscape: boolean;
+  scale: number;
+  fit: [number, number] | null;
+  firstPage: number | null;
+  overThenDown: boolean;
+  blackAndWhite: boolean;
+  draft: boolean;
+  margins: [number, number, number, number, number, number] | null;
+  centerH: boolean;
+  centerV: boolean;
+  gridlines: boolean;
+  headings: boolean;
+  header: [string, string, string];
+  footer: [string, string, string];
+  scaleWithDoc: boolean;
+  alignWithMargins: boolean;
+  printArea: string;
+  titleRows: string;
+  titleCols: string;
+}
+/**
+ * Why Page Setup was not applied: no worksheet (a chart sheet), a scale outside 10 to 400, a fit count above 32767, a negative margin,
+ * a header or footer over 255 characters, a print area, rows or columns to repeat that are not of this sheet; `error` = the command
+ * failed.
+ */
+export type PageSetupRefusal = 'noSheet' | 'scale' | 'fit' | 'firstPage' | 'margins' | 'tooLong' | 'area' | 'titleRows' | 'titleCols' | 'error';
 
 /** Why an AutoFill changed nothing: the target does not extend the selection one way, merged cells or an array in the way. */
 export type FillRefusal = 'noSheet' | 'shape' | 'merge' | 'array' | 'error';

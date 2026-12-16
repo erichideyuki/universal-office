@@ -6,7 +6,7 @@
 import type { BarContext, BarItem, CompactConfig, MenuEntry, MenuItem, RibbonConfig } from '@universal-office/ui';
 import {
   accentMenu, alignMenu, autosumMenu, bordersMenu, clearMenu, deleteMenu, fillColorMenu, fillMenu, findMenu, sortFilterMenu, fontColorMenu, fontWidget,
-  formatCellsMenu, freezeMenu, sheetMenu, insertMenu, mergeMenu, orientationMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
+  formatCellsMenu, freezeMenu, marginsMenu, pageOrientationMenu, paperSizeMenu, printAreaMenu, sheetMenu, insertMenu, mergeMenu, orientationMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
   themeMenu, titleWidget, zoomItem, zoomMenu, type WidgetEnv,
 } from './chrome-widgets.js';
 
@@ -36,12 +36,18 @@ function menus(env: WidgetEnv, ctx: BarContext) {
     cols: sub('colsMenu', L('Columns', 'Colunas', 'Columnas'), 'view_column', () => ['col:width', 'col:autofit', '-', 'col:hide', 'col:unhide']),
     del: sub('deleteMenu', L('Delete', 'Excluir', 'Eliminar'), 'delete', deleteMenu),
     sheets: sub('sheetsMenu', L('Sheet', 'Planilha', 'Hoja'), 'tab', () => ['sheet:insert', 'sheet:delete', '-', ...sheetMenu(env, ctx)]),
+    page: sub('pageMenu', L('Page layout', 'Layout da página', 'Disposición de página'), 'description', () => [
+      sub('page:marginsMenu', L('Margins', 'Margens', 'Márgenes'), 'margin', marginsMenu),
+      sub('page:orientationMenu', L('Orientation', 'Orientação', 'Orientación'), 'crop_portrait', pageOrientationMenu),
+      sub('page:sizeMenu', L('Size', 'Tamanho', 'Tamaño'), 'description', paperSizeMenu),
+      '-', ...printAreaMenu(), 'page:printTitles', '-', 'page:gridlines', 'page:headings', '-', 'dlg:pageSetup',
+    ]),
     autosum: sub('autosumMenu', L('AutoSum', 'AutoSoma', 'Autosuma'), 'functions', autosumMenu),
   };
 }
 
 const fileMenu = (m: ReturnType<typeof menus>): MenuEntry[] => [
-  'new', 'open', '-', 'save', 'saveAs', m.exportAs, '-', 'print', '-', 'properties',
+  'new', 'open', '-', 'save', 'saveAs', m.exportAs, '-', 'dlg:pageSetup', 'print', '-', 'properties',
 ];
 
 export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
@@ -54,7 +60,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
       { id: 'edit', label: L('Edit', 'Editar', 'Editar'), items: () => ['undo', 'redo', '-', 'cut', 'copy', 'paste', 'paste:values', 'paste:special', '-', m.fill, m.clear, m.del, '-', 'selectAll', '-', 'find', 'replace', 'goto'] },
       { id: 'view', label: L('View', 'Exibir', 'Vista'), items: () => ['view:formulaBar', 'view:gridlines', 'view:sheetTabs', 'statusbar', '-', m.freeze, '-', m.zoom, '-', 'sheet:prev', 'sheet:next', '-', m.theme, m.accent, m.toolbar] },
       { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['cells:insertShift', 'rows:insert', 'cols:insert', 'sheet:insert', '-', 'function', m.autosum] },
-      { id: 'format', label: L('Format', 'Formatar', 'Formato'), items: () => [m.number, m.text, m.color, m.fillColor, '-', m.align, m.merge, m.borders, '-', m.rows, m.cols, m.sheets, '-', 'dlg:formatCells', 'clear:formats'] },
+      { id: 'format', label: L('Format', 'Formatar', 'Formato'), items: () => [m.number, m.text, m.color, m.fillColor, '-', m.align, m.merge, m.borders, '-', m.rows, m.cols, m.sheets, '-', m.page, '-', 'dlg:formatCells', 'clear:formats'] },
       { id: 'data', label: L('Data', 'Dados', 'Datos'), items: () => [...sortFilterMenu(), '-', 'data:removeDuplicates', 'data:validation'] },
       { id: 'tools', label: L('Tools', 'Ferramentas', 'Herramientas'), items: () => ['calc:now'] },
       { id: 'help', label: L('Help', 'Ajuda', 'Ayuda'), items: ['shortcuts', 'about'] },
@@ -145,6 +151,20 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
         id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), groups: [
           { id: 'sheets', label: L('Sheets', 'Planilhas', 'Hojas'), icon: 'add', prio: 5, cells: [large('sheet:insert')] },
           { id: 'functions', label: L('Functions', 'Funções', 'Funciones'), icon: 'functions', prio: 4, cells: [large('function'), { split: 'autosum', menu: autosumMenu, size: 'large' }] },
+        ],
+      },
+      {
+        id: 'pageLayout', label: L('Page Layout', 'Layout da Página', 'Disposición de página'), groups: [
+          { id: 'pageSetup', label: L('Page Setup', 'Configurar Página', 'Configurar página'), icon: 'description', prio: 5, launcher: 'dlg:pageSetup', cells: [
+            { menu: marginsMenu, id: 'page:marginsMenu', label: L('Margins', 'Margens', 'Márgenes'), icon: 'margin', size: 'large' },
+            { menu: pageOrientationMenu, id: 'page:orientationMenu', label: L('Orientation', 'Orientação', 'Orientación'), icon: 'crop_portrait', size: 'large' },
+            { menu: paperSizeMenu, id: 'page:sizeMenu', label: L('Size', 'Tamanho', 'Tamaño'), icon: 'description', size: 'large' },
+            { menu: printAreaMenu, id: 'page:printAreaMenu', label: L('Print Area', 'Área de Impressão', 'Área de impresión'), icon: 'print', size: 'large' },
+            large('page:printTitles'),
+          ] },
+          { id: 'sheetOptions', label: L('Sheet Options', 'Opções de Planilha', 'Opciones de la hoja'), icon: 'grid_on', prio: 4, launcher: 'dlg:pageSetup', cells: [
+            { rows: [[{ cmd: 'page:gridlines', label: true }], [{ cmd: 'page:headings', label: true }]] },
+          ] },
         ],
       },
       {

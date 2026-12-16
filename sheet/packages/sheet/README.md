@@ -202,6 +202,10 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
   widths, formulas or values with number formats; add, subtract, multiply or divide; Skip blanks, Transpose and Paste
   Link. Format Painter (Home › Clipboard): one press paints the next selection, two quick presses keep it on until
   Escape.
+- Page Setup (Page Layout tab, File › Page Setup, Format › Page layout): margins (Normal, Wide, Narrow or custom),
+  orientation, paper size, print area, print titles, gridlines and headings; the Page Setup dialog adds scaling (adjust
+  to a percentage or fit to pages), first page number, centering, header and footer sections, black and white, draft and
+  page order. Saved in the sheet and followed by print and PDF.
 - Context menu on the grid (cut, copy, paste, paste values, paste special, insert, delete, insert function,
   clear, merge, rows, columns, Format Cells), drag and drop of a spreadsheet
   to open it, unsaved-changes prompt on leaving the page.
@@ -306,6 +310,7 @@ sheet.use({
 | `beginEdit(col, row, text?)` · `commitEdit()` · `cancelEdit()` | Inline editor. |
 | `undo()` · `redo()` · `canUndo()` · `canRedo()` | Undo and redo of typing, pasting, clearing, filling, formatting, merging, sizes, hiding, freezing and gridlines (100 steps). |
 | `copy()` · `cut()` · `paste(text?, { valuesOnly })` | The selection as tab-separated text (what goes to the clipboard); pasting inside the element brings formulas (relative references adjusted; a cut moves them unchanged) and formats; outside text becomes cells, as typed. |
+| `getPageSetup()` · `setPageSetup(p)` | The active sheet's Page Setup as a `SheetPageSetup`: `paper` (Excel's `paperSize` code, `null` = not set), `landscape`, `scale` (10 to 400), `fit` (`[wide, tall]` pages, 0 = automatic; `null` = adjust to `scale`), `firstPage` (`null` = auto), `overThenDown`, `blackAndWhite`, `draft`, `margins` (left, right, top, bottom, header, footer in inches; `null` = not set), `centerH`, `centerV`, `gridlines`, `headings`, `header` and `footer` (left, center and right sections, with Excel's `&P`, `&N`, `&D`, `&T`, `&F`, `&A` codes), `scaleWithDoc`, `alignWithMargins`, `printArea`, `titleRows`, `titleCols` (as typed, like `A1:D20`, `$1:$2`, `$A:$B`). `getPageSetup()` is `null` on a chart sheet. `setPageSetup` writes only what changed, in one undo step, and returns `'ok'`, `'same'` or a `PageSetupRefusal` (`'noSheet'`, `'scale'`, `'fit'`, `'margins'`, `'tooLong'`, `'area'`, `'titleRows'`, `'titleCols'`, `'error'`). |
 | `pasteSpecial({ what, operation, skipBlanks, transpose })` · `pasteLink()` · `getClipState()` | Paste Special of the last Copy made in the element: `what` is a `PasteWhat` (`'all'`, `'formulas'`, `'values'`, `'formats'`, `'validation'`, `'allExceptBorders'`, `'columnWidths'`, `'formulasAndNumberFormats'`, `'valuesAndNumberFormats'`), `operation` a `PasteOperation` (`'none'`, `'add'`, `'subtract'`, `'multiply'`, `'divide'`). One copy at the selection's top-left, or tiled over a selection that holds a whole number of copies; one undo step. Returns `'ok'`, `'same'` or a `PasteRefusal` (`'noClip'`, `'cut'`, `'size'`, `'edge'`, `'locked'`, `'error'`). `pasteLink()` writes formulas that point at the copied cells. `getClipState()` says whether a copy is held, whether it was a Cut and whether the Format Painter is on. |
 | `formatPainter(lock?)` · `cancelFormatPainter()` · `formatPainterMode` | Format Painter: picks the selection's formats and paints them on the next selection made with the mouse (`lock`: on every one, until Escape or `cancelFormatPainter()`). The `us-painter` event reports `{ active, locked }`. |
 | `fill('down' \| 'right')` · `clear('contents' \| 'formats' \| 'all')` | Fill down/right (formulas adjusted) and Clear. |
@@ -417,12 +422,10 @@ they work on any keyboard layout). Help › Keyboard shortcuts lists them all.
 
 ## Current limitations
 
-Not yet available (and so not in the bars): inserting or deleting rows,
-columns and cells; sorting and filtering; inserting charts, images, shapes,
-comments and hyperlinks; editing conditional formatting, data validation and
-cell styles; renaming, deleting and moving sheets; Paste Special beyond
-values; page setup and print options (print and PDF follow the workbook's own
-page setup, paginated as Excel); right-to-left editing (right-to-left sheets are drawn only by
+Not yet available (and so not in the bars): inserting charts, images, shapes,
+comments and hyperlinks; editing conditional formatting and cell styles;
+copying sheets; page breaks, the header and footer presets and a different
+first or odd and even page header in Page Setup; right-to-left editing (right-to-left sheets are drawn only by
 `renderRegionToCanvas`); hiding the row and column headings.
 
 ## License

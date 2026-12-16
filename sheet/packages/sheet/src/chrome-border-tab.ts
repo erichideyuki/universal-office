@@ -247,7 +247,7 @@ export function borderPane(el: UniversalSheetElement, tx: (l: Lbl) => string, in
   note.textContent = tx({
     en: 'Pick a style and a color, then click a preset or an edge.',
     pt: 'Escolha um estilo e uma cor e clique em uma predefinição ou em uma borda.',
-    es: 'Elija un estilo y un color y haga clic en un preajuste o en un borde.',
+    es: 'Elige un estilo y un color y haz clic en un preajuste o en un borde.',
   });
   right.append(presets, preview, edgeRow, note);
   pane.append(linePart, right);

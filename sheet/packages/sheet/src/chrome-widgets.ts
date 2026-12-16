@@ -296,6 +296,10 @@ export const bordersMenu = (env?: WidgetEnv, ctx?: BarContext): MenuEntry[] => {
   out.push('-', 'borders:more');
   return out;
 };
+export const pageOrientationMenu = (): MenuEntry[] => ['page:orientation:portrait', 'page:orientation:landscape'];
+export const marginsMenu = (): MenuEntry[] => ['page:margins:normal', 'page:margins:wide', 'page:margins:narrow', '-', 'page:margins:custom'];
+export const paperSizeMenu = (): MenuEntry[] => ['page:size:1', 'page:size:5', 'page:size:9', 'page:size:8', 'page:size:11', 'page:size:13', 'page:size:7', 'page:size:3', '-', 'page:size:more'];
+export const printAreaMenu = (): MenuEntry[] => ['page:printArea:set', 'page:printArea:clear'];
 export const orientationMenu = (): MenuEntry[] => ['rotate:ccw', 'rotate:cw', 'rotate:vertical', 'rotate:up', 'rotate:down', '-', 'rotate:format'];
 export const mergeMenu = (): MenuEntry[] => ['merge:center', 'merge:across', 'merge:cells', 'merge:off'];
 export const autosumMenu = (): MenuEntry[] => ['autosum:sum', 'autosum:average', 'autosum:count', 'autosum:max', 'autosum:min', '-', 'function'];

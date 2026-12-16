@@ -2,13 +2,32 @@
 // atalho (os do Excel) e estado. Comando cuja API não existe fica oculto
 // (`supports`), como no Write; nada aqui promete o que o componente não faz.
 import type { Command, CommandRegistry } from '@universal-office/ui';
-import type { BorderLineStyle, BorderPen, UniversalSheetElement } from './universal-sheet.js';
+import type { BorderLineStyle, BorderPen, SheetPageSetup, UniversalSheetElement } from './universal-sheet.js';
 import type { SheetApp } from './chrome-app.js';
 import type { NumberFormatKind } from './number-formats.js';
 import { ICONS } from './chrome-icons.js';
 
 /** Zooms da lista (como o Excel). */
 export const ZOOMS = [25, 50, 75, 100, 125, 150, 200, 300];
+
+/** The paper sizes of Page Setup (Excel's `paperSize` codes). */
+export const PAPER_SIZES: [number, { en: string; pt: string; es: string }][] = [
+  [1, { en: 'Letter', pt: 'Carta', es: 'Carta' }],
+  [5, { en: 'Legal', pt: 'Ofício', es: 'Oficio' }],
+  [9, { en: 'A4', pt: 'A4', es: 'A4' }],
+  [8, { en: 'A3', pt: 'A3', es: 'A3' }],
+  [11, { en: 'A5', pt: 'A5', es: 'A5' }],
+  [13, { en: 'B5 (JIS)', pt: 'B5 (JIS)', es: 'B5 (JIS)' }],
+  [7, { en: 'Executive', pt: 'Executivo', es: 'Ejecutivo' }],
+  [3, { en: 'Tabloid', pt: 'Tabloide', es: 'Tabloide' }],
+];
+
+/** The margin presets of Page Layout › Margins (inches: left, right, top, bottom, header, footer). */
+export const MARGIN_PRESETS: [string, { en: string; pt: string; es: string }, [number, number, number, number, number, number]][] = [
+  ['normal', { en: 'Normal', pt: 'Normal', es: 'Normal' }, [0.7, 0.7, 0.75, 0.75, 0.3, 0.3]],
+  ['wide', { en: 'Wide', pt: 'Largo', es: 'Ancho' }, [1, 1, 1, 1, 0.5, 0.5]],
+  ['narrow', { en: 'Narrow', pt: 'Estreito', es: 'Estrecho' }, [0.25, 0.25, 0.75, 0.75, 0.3, 0.3]],
+];
 
 /** O que a barra montada oferece aos comandos (diálogos, painéis, modo). */
 export interface ChromeCtl {
@@ -42,6 +61,9 @@ export interface ChromeCtl {
   removeDuplicates(): void;
   /** Data › Data Tools › Data Validation: the dialog (Settings, Input Message, Error Alert) */
   validation(): void;
+  /** Page Layout › Page Setup: the dialog on a tab; `setPage` changes the active sheet's setup and flashes a refusal */
+  pageSetup(tab?: 'page' | 'margins' | 'headerFooter' | 'sheet'): void;
+  setPage(change: (p: SheetPageSetup) => void): void;
   pasteSpecial(): void;
   /** The Format Painter button: on for one paint; a second press within a double click keeps it on; a press while on ends it. */
   formatPainter(): void;
@@ -167,6 +189,34 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'filter:reapply', label: L('Reapply', 'Reaplicar', 'Volver a aplicar'), icon: 'refresh', supports: has('reapplyFilter'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('reapply') });
   cmd({ id: 'data:removeDuplicates', label: L('Remove duplicates…', 'Remover duplicatas…', 'Quitar duplicados…'), icon: 'remove_done', supports: has('removeDuplicates'), isEnabled: loaded, run: () => ctl.removeDuplicates() });
   cmd({ id: 'data:validation', label: L('Data validation…', 'Validação de dados…', 'Validación de datos…'), icon: 'list_alt', supports: has('setValidation'), isEnabled: loaded, run: () => ctl.validation() });
+  // Page Layout › Page Setup and Sheet Options (the active sheet's print setup)
+  // one read per bar refresh: every page command's state asks within the same task
+  let pageMemo: SheetPageSetup | null | undefined;
+  const page = (): SheetPageSetup | null => {
+    if (pageMemo === undefined) {
+      pageMemo = loaded() ? el.getPageSetup() : null;
+      queueMicrotask(() => { pageMemo = undefined; });
+    }
+    return pageMemo;
+  };
+  const pageCmd = { supports: has('setPageSetup'), isEnabled: (): boolean => page() !== null };
+  cmd({ id: 'dlg:pageSetup', label: L('Page setup…', 'Configurar página…', 'Configurar página…'), icon: 'description', ...pageCmd, run: () => ctl.pageSetup() });
+  cmd({ id: 'page:orientation:portrait', label: L('Portrait', 'Retrato', 'Vertical'), icon: 'crop_portrait', ...pageCmd, isChecked: () => page()?.landscape === false, run: () => ctl.setPage((p) => { p.landscape = false; }) });
+  cmd({ id: 'page:orientation:landscape', label: L('Landscape', 'Paisagem', 'Horizontal'), icon: 'crop_landscape', ...pageCmd, isChecked: () => page()?.landscape === true, run: () => ctl.setPage((p) => { p.landscape = true; }) });
+  for (const [key, label, m] of MARGIN_PRESETS) {
+    const same = (a: readonly number[] | null | undefined): boolean => !!a && a.every((v, k) => Math.abs(v - m[k]!) < 0.001);
+    cmd({ id: `page:margins:${key}`, label, icon: 'margin', ...pageCmd, isChecked: () => same(page()?.margins), run: () => ctl.setPage((p) => { p.margins = [...m]; }) });
+  }
+  cmd({ id: 'page:margins:custom', label: L('Custom margins…', 'Margens personalizadas…', 'Márgenes personalizados…'), icon: 'margin', ...pageCmd, run: () => ctl.pageSetup('margins') });
+  for (const [code, label] of PAPER_SIZES) {
+    cmd({ id: `page:size:${code}`, label, icon: 'description', ...pageCmd, isChecked: () => page()?.paper === code, run: () => ctl.setPage((p) => { p.paper = code; }) });
+  }
+  cmd({ id: 'page:size:more', label: L('More paper sizes…', 'Mais tamanhos de papel…', 'Más tamaños de papel…'), icon: 'description', ...pageCmd, run: () => ctl.pageSetup('page') });
+  cmd({ id: 'page:printArea:set', label: L('Set print area', 'Definir área de impressão', 'Establecer área de impresión'), icon: 'print', ...pageCmd, run: () => ctl.setPage((p) => { p.printArea = el.getSelection().range; }) });
+  cmd({ id: 'page:printArea:clear', label: L('Clear print area', 'Limpar área de impressão', 'Borrar área de impresión'), icon: 'print', ...pageCmd, isEnabled: () => !!page()?.printArea, run: () => ctl.setPage((p) => { p.printArea = ''; }) });
+  cmd({ id: 'page:printTitles', label: L('Print titles', 'Imprimir títulos', 'Imprimir títulos'), icon: 'title', ...pageCmd, run: () => ctl.pageSetup('sheet') });
+  cmd({ id: 'page:gridlines', label: L('Print gridlines', 'Imprimir linhas de grade', 'Imprimir líneas de división'), icon: 'grid_on', ...pageCmd, isChecked: () => page()?.gridlines === true, run: () => ctl.setPage((p) => { p.gridlines = !p.gridlines; }) });
+  cmd({ id: 'page:headings', label: L('Print headings', 'Imprimir títulos de linha e coluna', 'Imprimir encabezados'), icon: 'view_headline', ...pageCmd, isChecked: () => page()?.headings === true, run: () => ctl.setPage((p) => { p.headings = !p.headings; }) });
 
   cmd({ id: 'function', label: L('Insert function…', 'Inserir função…', 'Insertar función…'), icon: ICONS.fx, shortcut: 'Shift+F3', supports: has('insertFunction'), isEnabled: loaded, run: () => ctl.insertFunction() });
   for (const [fn, en, pt, es] of [['SUM', 'Sum', 'Soma', 'Suma'], ['AVERAGE', 'Average', 'Média', 'Promedio'], ['COUNT', 'Count numbers', 'Contar números', 'Contar números'], ['MAX', 'Max', 'Máx', 'Máx.'], ['MIN', 'Min', 'Mín', 'Mín.']] as const) {

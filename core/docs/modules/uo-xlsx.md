@@ -2089,6 +2089,32 @@ arrow is painted. Not done: typed formulas are not checked before they are commi
 of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
 (as Excel).
 
+### Page Setup (`session/page_setup.rs`, `save/page_setup.rs`; added 2026-12-16)
+
+Not a port. `page_setup()` reads the active worksheet's print setup from its frame (`None` on a chart sheet or without a
+frame) and `set_page_setup(&PageSetup)` writes it back in one undo step (`pageSetup`, a `BookStep` carrying the frame and the
+defined names). Only what changed against the current setup is written, so attributes and elements the dialog does not show
+(`r:id`, `copies`, `useFirstPageNumber` pairs, `differentFirst` and `differentOddEven` with their `firstHeader`, `evenHeader`…,
+`printOptions@gridLinesSet`, page breaks) are kept. The search for each element starts after `</customSheetViews>`, whose
+views hold their own copies of `printOptions`, `pageMargins`, `pageSetup` and `headerFooter`. New elements go in the schema's
+place (`AFTER_MERGES` in `save/frame.rs`); an element left with no attributes (or, for `headerFooter`, no children) is removed.
+Fit to pages is `sheetPr/pageSetUpPr@fitToPage` plus `pageSetup@fitToWidth`/`fitToHeight` (0 = automatic, 1 omitted, as
+Excel writes them); Adjust to is `scale` with `fitToPage` off. A header or footer is split into its `&L`, `&C` and `&R`
+sections (`split_sections`; text before any section code is the center section, a `&"font"` code is kept whole) and joined
+back with only the non-empty ones; each joined text has at most 255 characters (`TooLong`, as Excel's limit).
+Print area and print titles are the sheet's `_xlnm.Print_Area` and `_xlnm.Print_Titles` names (`localSheetId` = the sheet's
+index in the workbook): typed text is checked as an A1 range (an optional sheet name must be this sheet's), written as
+`'Sheet'!$A$1:$D$20`, and titles as `'Sheet'!$A:$B,'Sheet'!$1:$2` (columns first, as Excel); a cell range is taken for rows or
+columns too. Unchanged text keeps the name as it was, so a name Excel wrote in another form is not rewritten. Undo of a step
+that added a name now removes it (`apply_book_step` passes the other side's missing names to `update_defined_names`).
+The shell's margin presets (Normal 0.7/0.7/0.75/0.75/0.3/0.3, Wide 1/1/1/1/0.5/0.5, Narrow 0.25/0.25/0.75/0.75/0.3/0.3
+inches) are Excel's English presets from its documentation, not measured here. A sheet without `pageMargins` or `<pageSetup>`
+shows what print and the PDF use for it (the pt-BR margins and A4, `PT_BR_DEFAULT_MARGINS` and the export's default paper) and
+keeps them unset until edited; a `<pageSetup>` without `paperSize` reads as Letter (1), the schema's default, so a
+`<pageSetup>` created for another change (orientation, scale…) names A4 (`DEFAULT_PAPER`) and the sheet keeps printing on the
+paper it printed on. The first page number is refused above 32767 (`FirstPage`), a limit of this editor, not measured in Excel. Not done: page breaks, the header and footer presets, Different first page and odd and even pages, and chart
+sheets.
+
 ### Text orientation (`AlignChange::rotation`; added 2026-12-16)
 
 Not a port. `set_alignment(AlignChange { rotation })` writes the xf's `textRotation`: 1..=90 degrees counterclockwise,

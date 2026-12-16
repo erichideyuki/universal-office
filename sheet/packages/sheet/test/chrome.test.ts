@@ -237,7 +237,7 @@ describe('ribbon e barra inferior', () => {
     el.setAttribute('topbar', '');
     await settle();
     expect(top().querySelector('.uo-ribbon')).not.toBeNull();
-    expect(tabs()).toEqual(['file', 'home', 'insert', 'formulas', 'view', 'help']);
+    expect(tabs()).toEqual(['file', 'home', 'insert', 'pageLayout', 'formulas', 'data', 'view', 'help']);
     const groups = [...top().querySelectorAll<HTMLElement>('.uo-rpanel[data-tab="home"] .uo-rgroup, .uo-rgroup')].map((g) => g.dataset['g']);
     for (const g of ['clipboard', 'font', 'alignment', 'number', 'cells', 'editing']) expect(groups).toContain(g);
   });

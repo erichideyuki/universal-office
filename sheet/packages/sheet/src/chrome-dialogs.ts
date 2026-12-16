@@ -5,11 +5,12 @@
 import { uiDecimal, uiLocale, dialogTabs, openDialog, promptDialog, type CommandRegistry, type UiLang } from '@universal-office/ui';
 import type {
   UniversalSheetElement, SheetRange, SheetValidation, ValidationKind, ValidationRefusal, PasteWhat, PasteOperation, PasteRefusal,
+  SheetPageSetup, PageSetupRefusal,
 } from './universal-sheet.js';
 import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
 import { categoryOf } from './chrome-widgets.js';
-import { FONT_SIZES } from './chrome-commands.js';
+import { FONT_SIZES, MARGIN_PRESETS, PAPER_SIZES } from './chrome-commands.js';
 import { borderPane } from './chrome-border-tab.js';
 
 export interface DialogEnv {
@@ -801,14 +802,14 @@ const DV_REFUSED: Record<Exclude<ValidationRefusal, 'error'>, Tx> = {
     es: '⚠ La selección toca una validación que este editor no cambia',
   },
   bad: { en: '⚠ The validation could not be read', pt: '⚠ Não foi possível ler a validação', es: '⚠ No se pudo leer la validación' },
-  source1: { en: '⚠ Check the first value or formula', pt: '⚠ Verifique o primeiro valor ou fórmula', es: '⚠ Revise el primer valor o fórmula' },
-  source2: { en: '⚠ Check the second value or formula', pt: '⚠ Verifique o segundo valor ou fórmula', es: '⚠ Revise el segundo valor o fórmula' },
+  source1: { en: '⚠ Check the first value or formula', pt: '⚠ Verifique o primeiro valor ou fórmula', es: '⚠ Revisa el primer valor o fórmula' },
+  source2: { en: '⚠ Check the second value or formula', pt: '⚠ Verifique o segundo valor ou fórmula', es: '⚠ Revisa el segundo valor o fórmula' },
   order: { en: '⚠ The Maximum must be greater than or equal to the Minimum', pt: '⚠ O Máximo deve ser maior ou igual ao Mínimo', es: '⚠ El Máximo debe ser mayor o igual que el Mínimo' },
   listTooLong: { en: '⚠ A typed list can have up to 255 characters', pt: '⚠ Uma lista digitada pode ter até 255 caracteres', es: '⚠ Una lista escrita puede tener hasta 255 caracteres' },
   listComma: {
     en: '⚠ Separate the list items with the list separator of this workbook',
     pt: '⚠ Separe os itens da lista com o separador de lista desta pasta de trabalho',
-    es: '⚠ Separe los elementos de la lista con el separador de lista de este libro',
+    es: '⚠ Separa los elementos de la lista con el separador de lista de este libro',
   },
   tooLong: {
     en: '⚠ A title can have up to 32 characters, an input message up to 255 and an error message up to 225',
@@ -1076,6 +1077,201 @@ export async function pasteSpecialDialog(env: DialogEnv): Promise<void> {
       return report(env.el.pasteSpecial({
         what: w, operation: op.value(), skipBlanks: !skip.input.disabled && skip.input.checked, transpose: !transpose.input.disabled && transpose.input.checked,
       }));
+    },
+  });
+  await h.result;
+  env.after();
+}
+
+/** The paper a sheet without `<pageSetup>` shows: A4, the paper print and the PDF use for it. */
+const DEFAULT_PAPER = 9;
+
+/** The margins a sheet without `<pageMargins>` shows (inches): the ones print and the PDF use for it. */
+const DEFAULT_MARGINS: [number, number, number, number, number, number] = [1.3 / 2.54, 1.3 / 2.54, 2 / 2.54, 2 / 2.54, 0.8 / 2.54, 0.8 / 2.54];
+
+const PG_REFUSED: Record<Exclude<PageSetupRefusal, 'error'>, Tx> = {
+  noSheet: { en: '⚠ Page setup works on worksheets only', pt: '⚠ A configuração de página só funciona em planilhas', es: '⚠ La configuración de página solo funciona en hojas de cálculo' },
+  scale: { en: '⚠ Enter a scale between 10 and 400', pt: '⚠ Digite uma escala entre 10 e 400', es: '⚠ Escribe una escala entre 10 y 400' },
+  fit: { en: '⚠ Enter a number of pages between 1 and 32767', pt: '⚠ Digite um número de páginas entre 1 e 32767', es: '⚠ Escribe un número de páginas entre 1 y 32767' },
+  firstPage: { en: '⚠ Enter a first page number between 0 and 32767, or Auto', pt: '⚠ Digite um número de primeira página entre 0 e 32767, ou Automático', es: '⚠ Escribe un primer número de página entre 0 y 32767, o Automático' },
+  margins: { en: '⚠ Margins must be zero or more', pt: '⚠ As margens devem ser zero ou mais', es: '⚠ Los márgenes deben ser cero o más' },
+  tooLong: {
+    en: '⚠ A header or footer can have up to 255 characters',
+    pt: '⚠ Um cabeçalho ou rodapé pode ter até 255 caracteres',
+    es: '⚠ Un encabezado o pie de página puede tener hasta 255 caracteres',
+  },
+  area: { en: '⚠ Type a print area of this sheet, like A1:D20', pt: '⚠ Digite uma área de impressão desta planilha, como A1:D20', es: '⚠ Escribe un área de impresión de esta hoja, como A1:D20' },
+  titleRows: { en: '⚠ Type the rows to repeat, like $1:$2', pt: '⚠ Digite as linhas a repetir, como $1:$2', es: '⚠ Escribe las filas que se repiten, como $1:$2' },
+  titleCols: { en: '⚠ Type the columns to repeat, like $A:$B', pt: '⚠ Digite as colunas a repetir, como $A:$B', es: '⚠ Escribe las columnas que se repiten, como $A:$B' },
+};
+
+/** The message of a Page Setup refusal (null for `error`, already reported). */
+export function pageSetupRefused(env: DialogEnv, why: string): string | null {
+  return why in PG_REFUSED ? tx(env, PG_REFUSED[why as Exclude<PageSetupRefusal, 'error'>]) : null;
+}
+
+/** The tabs of Page Setup. */
+export type PageSetupTab = 'page' | 'margins' | 'headerFooter' | 'sheet';
+
+/**
+ * Page Setup (Page Layout › Page Setup), as Excel's: Page (orientation, scaling, paper, first page number), Margins (in cm, or inches
+ * in English, and Center on page), Header/Footer (the left, center and right sections of each, with Excel's codes) and Sheet (print
+ * area, print titles, print options, page order). A refusal keeps the dialog open on its tab.
+ */
+export async function pageSetupDialog(env: DialogEnv, tab: PageSetupTab = 'page'): Promise<void> {
+  const start = env.el.getPageSetup();
+  if (!start) { env.flash(tx(env, PG_REFUSED.noSheet)); return; }
+  const text = (v: string): HTMLInputElement => { const i = document.createElement('input'); i.type = 'text'; i.value = v; return i; };
+  const pane = (): HTMLDivElement => { const d = document.createElement('div'); d.className = 'us-fmt-pane'; return d; };
+  const head = (l: Tx): HTMLDivElement => { const d = document.createElement('div'); d.className = 'us-bd-head'; d.textContent = tx(env, l); return d; };
+  const row = (...kids: HTMLElement[]): HTMLDivElement => { const d = document.createElement('div'); d.className = 'us-fmt-checks'; d.append(...kids); return d; };
+  const radio = (name: string, l: Tx, on: boolean): { el: HTMLLabelElement; input: HTMLInputElement } => {
+    const el = document.createElement('label');
+    el.className = 'us-check';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.checked = on;
+    el.append(input, document.createTextNode(` ${tx(env, l)}`));
+    return { el, input };
+  };
+  const group = `us-pg-${Math.random().toString(36).slice(2)}`;
+  const dec = (n: number): string => String(Math.round(n * 100) / 100).replace('.', uiDecimal(env.lang));
+
+  // Page
+  const portrait = radio(`${group}-o`, { en: 'Portrait', pt: 'Retrato', es: 'Vertical' }, !start.landscape);
+  const landscape = radio(`${group}-o`, { en: 'Landscape', pt: 'Paisagem', es: 'Horizontal' }, start.landscape);
+  const adjust = radio(`${group}-s`, { en: 'Adjust to (% normal size):', pt: 'Ajustar para (% do tamanho normal):', es: 'Ajustar al (% del tamaño normal):' }, !start.fit);
+  const scale = text(String(start.scale));
+  const fitTo = radio(`${group}-s`, { en: 'Fit to (pages wide by tall, blank = automatic):', pt: 'Ajustar para (páginas de largura por altura, vazio = automático):', es: 'Ajustar a (páginas de ancho por alto, vacío = automático):' }, !!start.fit);
+  const auto = (n: number | undefined): string => (n === undefined ? '1' : n === 0 ? '' : String(n));
+  const wide = text(auto(start.fit?.[0]));
+  const tall = text(auto(start.fit?.[1]));
+  for (const i of [scale, wide, tall]) i.size = 5;
+  const paper = select(PAPER_SIZES.map(([v, l]) => [String(v), tx(env, l)]), String(start.paper ?? DEFAULT_PAPER));
+  if (start.paper !== null && !PAPER_SIZES.some(([v]) => v === start.paper)) {
+    const o = document.createElement('option');
+    o.value = String(start.paper);
+    o.textContent = tx(env, { en: `Paper ${start.paper}`, pt: `Papel ${start.paper}`, es: `Papel ${start.paper}` });
+    paper.appendChild(o);
+    paper.value = String(start.paper);
+  }
+  const AUTO = tx(env, { en: 'Auto', pt: 'Automático', es: 'Automático' });
+  const first = text(start.firstPage === null ? AUTO : String(start.firstPage));
+  const pagePane = pane();
+  pagePane.append(head({ en: 'Orientation', pt: 'Orientação', es: 'Orientación' }), row(portrait.el, landscape.el),
+    head({ en: 'Scaling', pt: 'Dimensionar', es: 'Escala' }), row(adjust.el, scale), row(fitTo.el, wide, tall),
+    field(tx(env, { en: 'Paper size:', pt: 'Tamanho do papel:', es: 'Tamaño del papel:' }), paper),
+    field(tx(env, { en: 'First page number:', pt: 'Número da primeira página:', es: 'Primer número de página:' }), first));
+
+  // Margins (cm, or inches in English)
+  const inches = uiDecimal(env.lang) === '.';
+  const unit = inches ? 1 : 2.54;
+  const shownMargins = start.margins ?? DEFAULT_MARGINS;
+  const MARGINS: Tx[] = [
+    { en: 'Left:', pt: 'Esquerda:', es: 'Izquierdo:' }, { en: 'Right:', pt: 'Direita:', es: 'Derecho:' }, { en: 'Top:', pt: 'Superior:', es: 'Superior:' },
+    { en: 'Bottom:', pt: 'Inferior:', es: 'Inferior:' }, { en: 'Header:', pt: 'Cabeçalho:', es: 'Encabezado:' }, { en: 'Footer:', pt: 'Rodapé:', es: 'Pie de página:' },
+  ];
+  const marginText = shownMargins.map((m) => dec(m * unit));
+  const marginInputs = marginText.map((v) => { const i = text(v); i.size = 6; return i; });
+  const centerH = check(tx(env, { en: 'Horizontally', pt: 'Horizontalmente', es: 'Horizontalmente' }), start.centerH);
+  const centerV = check(tx(env, { en: 'Vertically', pt: 'Verticalmente', es: 'Verticalmente' }), start.centerV);
+  const marginsPane = pane();
+  const grid = document.createElement('div');
+  grid.className = 'us-ps-grid';
+  grid.append(...marginInputs.map((i, k) => field(tx(env, MARGINS[k]!), i)));
+  marginsPane.append(head(inches ? { en: 'Margins (inches)', pt: 'Margens (polegadas)', es: 'Márgenes (pulgadas)' } : { en: 'Margins (cm)', pt: 'Margens (cm)', es: 'Márgenes (cm)' }), grid,
+    head({ en: 'Center on page', pt: 'Centralizar na página', es: 'Centrar en la página' }), row(centerH.el, centerV.el));
+
+  // Header/Footer
+  const SECTIONS: Tx[] = [{ en: 'Left section:', pt: 'Seção esquerda:', es: 'Sección izquierda:' }, { en: 'Center section:', pt: 'Seção central:', es: 'Sección central:' }, { en: 'Right section:', pt: 'Seção direita:', es: 'Sección derecha:' }];
+  const header = start.header.map((v) => text(v));
+  const footer = start.footer.map((v) => text(v));
+  const scaleDoc = check(tx(env, { en: 'Scale with document', pt: 'Dimensionar com o documento', es: 'Ajustar a escala del documento' }), start.scaleWithDoc);
+  const alignMargins = check(tx(env, { en: 'Align with page margins', pt: 'Alinhar com as margens da página', es: 'Alinear con márgenes de página' }), start.alignWithMargins);
+  const codes = document.createElement('div');
+  codes.className = 'us-bd-note';
+  codes.style.maxWidth = 'none';
+  codes.textContent = tx(env, {
+    en: 'Codes: &P page, &N pages, &D date, &T time, &F file, &A sheet, && an ampersand.',
+    pt: 'Códigos: &P página, &N páginas, &D data, &T hora, &F arquivo, &A planilha, && um "e" comercial.',
+    es: 'Códigos: &P página, &N páginas, &D fecha, &T hora, &F archivo, &A hoja, && una "y" comercial.',
+  });
+  const hfPane = pane();
+  const hfGrid = (inputs: HTMLInputElement[]): HTMLDivElement => { const g = document.createElement('div'); g.className = 'us-fmt-checks'; g.append(...inputs.map((i, k) => field(tx(env, SECTIONS[k]!), i))); return g; };
+  hfPane.append(head({ en: 'Header', pt: 'Cabeçalho', es: 'Encabezado' }), hfGrid(header), head({ en: 'Footer', pt: 'Rodapé', es: 'Pie de página' }), hfGrid(footer), codes, row(scaleDoc.el, alignMargins.el));
+
+  // Sheet
+  const area = text(start.printArea);
+  const rows = text(start.titleRows);
+  const cols = text(start.titleCols);
+  const gridlines = check(tx(env, { en: 'Gridlines', pt: 'Linhas de grade', es: 'Líneas de división' }), start.gridlines);
+  const bw = check(tx(env, { en: 'Black and white', pt: 'Preto e branco', es: 'Blanco y negro' }), start.blackAndWhite);
+  const draft = check(tx(env, { en: 'Draft quality', pt: 'Qualidade de rascunho', es: 'Calidad de borrador' }), start.draft);
+  const headings = check(tx(env, { en: 'Row and column headings', pt: 'Títulos de linha e coluna', es: 'Encabezados de filas y columnas' }), start.headings);
+  const down = radio(`${group}-p`, { en: 'Down, then over', pt: 'Abaixo e depois acima', es: 'Hacia abajo, luego hacia la derecha' }, !start.overThenDown);
+  const over = radio(`${group}-p`, { en: 'Over, then down', pt: 'Acima e depois abaixo', es: 'Hacia la derecha, luego hacia abajo' }, start.overThenDown);
+  const sheetPane = pane();
+  const printGrid = document.createElement('div');
+  printGrid.className = 'us-ps-grid';
+  printGrid.append(gridlines.el, headings.el, bw.el, draft.el);
+  sheetPane.append(field(tx(env, { en: 'Print area:', pt: 'Área de impressão:', es: 'Área de impresión:' }), area),
+    head({ en: 'Print titles', pt: 'Imprimir títulos', es: 'Imprimir títulos' }),
+    field(tx(env, { en: 'Rows to repeat at top:', pt: 'Linhas a repetir na parte superior:', es: 'Repetir filas en extremo superior:' }), rows),
+    field(tx(env, { en: 'Columns to repeat at left:', pt: 'Colunas a repetir à esquerda:', es: 'Repetir columnas a la izquierda:' }), cols),
+    head({ en: 'Print', pt: 'Imprimir', es: 'Imprimir' }), printGrid, head({ en: 'Page order', pt: 'Ordem da página', es: 'Orden de las páginas' }), row(down.el, over.el));
+
+  const tabs = dialogTabs([
+    { id: 'page', label: tx(env, { en: 'Page', pt: 'Página', es: 'Página' }), body: pagePane },
+    { id: 'margins', label: tx(env, { en: 'Margins', pt: 'Margens', es: 'Márgenes' }), body: marginsPane },
+    { id: 'headerFooter', label: tx(env, { en: 'Header/Footer', pt: 'Cabeçalho/Rodapé', es: 'Encabezado y pie de página' }), body: hfPane },
+    { id: 'sheet', label: tx(env, { en: 'Sheet', pt: 'Planilha', es: 'Hoja' }), body: sheetPane },
+  ], tab);
+  const whole = (s: string): number => (/^\s*\d+\s*$/.test(s) ? parseInt(s, 10) : NaN);
+  const flash = (why: PageSetupRefusal, t: PageSetupTab, focus?: HTMLInputElement): false => {
+    env.flash(tx(env, PG_REFUSED[why as Exclude<PageSetupRefusal, 'error'>]));
+    tabs.select(t);
+    focus?.focus();
+    return false;
+  };
+  const h = openDialog({
+    title: { en: 'Page Setup', pt: 'Configurar Página', es: 'Configurar página' }, body: tabs.el, layer: env.layer, lang: env.lang, width: 520,
+    actions: OK_CANCEL,
+    onAction: (id) => {
+      if (id !== 'ok') return true;
+      const sc = whole(scale.value);
+      if (adjust.input.checked && !(sc >= 10 && sc <= 400)) return flash('scale', 'page', scale);
+      const count = (i: HTMLInputElement): number => (i.value.trim() === '' ? 0 : whole(i.value));
+      const fw = count(wide);
+      const fh = count(tall);
+      if (fitTo.input.checked && !(fw >= 0 && fw <= 32767 && fh >= 0 && fh <= 32767)) return flash('fit', 'page', wide);
+      const fp = first.value.trim() === '' || first.value.trim() === AUTO ? null : whole(first.value);
+      if (fp !== null && !(fp >= 0 && fp <= 32767)) return flash('firstPage', 'page', first);
+      // a margin is sent only when typed: the shown text of a default stays the sheet's (or the locale's) value
+      const typed = marginInputs.some((i, k) => i.value !== marginText[k]);
+      let margins: SheetPageSetup['margins'] = start.margins;
+      if (typed) {
+        const m = marginInputs.map((i, k) => (i.value === marginText[k] ? shownMargins[k]! : num(i.value) / unit));
+        if (m.some((v) => !(v >= 0))) return flash('margins', 'margins', marginInputs.find((i, k) => !(m[k]! >= 0)));
+        margins = m as [number, number, number, number, number, number];
+      }
+      const next: SheetPageSetup = {
+        // a sheet that names no paper keeps naming none unless another one is picked
+        paper: start.paper === null && paper.value === String(DEFAULT_PAPER) ? null : Number(paper.value), landscape: landscape.input.checked, scale: adjust.input.checked ? sc : start.scale,
+        fit: fitTo.input.checked ? [fw, fh] : null, firstPage: fp, overThenDown: over.input.checked, blackAndWhite: bw.input.checked,
+        draft: draft.input.checked, margins, centerH: centerH.input.checked, centerV: centerV.input.checked, gridlines: gridlines.input.checked,
+        headings: headings.input.checked, header: header.map((i) => i.value) as [string, string, string], footer: footer.map((i) => i.value) as [string, string, string],
+        scaleWithDoc: scaleDoc.input.checked, alignWithMargins: alignMargins.input.checked, printArea: area.value, titleRows: rows.value, titleCols: cols.value,
+      };
+      const why = env.el.setPageSetup(next);
+      if (why === 'ok' || why === 'same') return true;
+      if (why === 'error' || why === 'noSheet') { const m = pageSetupRefused(env, why); if (m) env.flash(m); return true; }
+      const where: Record<string, [PageSetupTab, HTMLInputElement | undefined]> = {
+        scale: ['page', scale], fit: ['page', wide], firstPage: ['page', first], margins: ['margins', marginInputs[0]], tooLong: ['headerFooter', header[0]],
+        area: ['sheet', area], titleRows: ['sheet', rows], titleCols: ['sheet', cols],
+      };
+      const [t, f] = where[why] ?? ['page', undefined];
+      return flash(why, t, f);
     },
   });
   await h.result;

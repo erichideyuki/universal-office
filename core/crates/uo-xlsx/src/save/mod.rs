@@ -18,6 +18,7 @@ pub mod calc;
 pub use crate::engine;
 mod frame;
 pub(crate) mod lines;
+pub(crate) mod page_setup;
 mod rx;
 mod sheet_data;
 pub(crate) mod tabs;

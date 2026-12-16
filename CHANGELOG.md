@@ -6,6 +6,16 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Sheet: Page Setup
+
+- Page Layout (new ribbon tab), File › Page Setup and Format › Page layout: Margins (Normal, Wide, Narrow, Custom),
+  Orientation, Size, Print Area (set from the selection, or clear), Print Titles, and print Gridlines and Headings.
+- The Page Setup dialog, as Excel's: Page (orientation, adjust to a percentage or fit to pages wide by tall, paper size,
+  first page number), Margins (in cm, or inches in English, and center on page), Header/Footer (left, center and right
+  sections of each, with `&P`, `&N`, `&D`, `&T`, `&F` and `&A`) and Sheet (print area, rows and columns to repeat, print
+  options, page order). Print and PDF follow what it saves. One undo step; what the dialog does not show is kept.
+- New API: `getPageSetup`, `setPageSetup`, types `SheetPageSetup`, `PageSetupRefusal`.
+
 ### Sheet: insert and delete rows, columns and cells
 
 - Home › Cells › Insert and Delete, the Insert menu, the grid's context menu and Ctrl+Shift+= / Ctrl+- insert or delete cells
