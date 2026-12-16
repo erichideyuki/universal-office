@@ -192,6 +192,9 @@ struct Put {
     style: Option<Option<f64>>,
 }
 
+/// The Format Painter's cells and the style each takes (`None`: no style).
+pub(crate) type Painted = Vec<((u32, u32), Option<f64>)>;
+
 impl Session {
     /// `pasteSpecial(options)`: the last Copy pasted at the selection (one copy at its top-left, or tiled over a
     /// selection that holds a whole number of them). `Ok(false)`: nothing changed.
@@ -325,28 +328,40 @@ impl Session {
         if self.editing.is_some() {
             self.commit_edit();
         }
-        let (w, h) = (clip.rect.c2 - clip.rect.c1 + 1, clip.rect.r2 - clip.rect.r1 + 1);
-        let sel = self.clamped_range(self.sel.range);
-        let one = sel.c1 == sel.c2 && sel.r1 == sel.r2;
-        let area = if one { Rect { c1: sel.c1, r1: sel.r1, c2: sel.c1 + w - 1, r2: sel.r1 + h - 1 } } else { sel };
-        if area.c2 > MAX_COLS || area.r2 > MAX_ROWS {
-            return Err(PasteRefusal::Edge);
-        }
-        let styles: HashMap<(u32, u32), Option<f64>> = clip.cells.iter().map(|&(dc, dr, _, _, s)| ((dc, dr), s)).collect();
+        let (area, styles) = Self::painter_plan(&clip, self.clamped_range(self.sel.range)).ok_or(PasteRefusal::Edge)?;
         let vi = self.sel.sheet;
-        let mut puts = Vec::new();
-        for row in area.r1..=area.r2 {
-            for col in area.c1..=area.c2 {
-                let k = ((col - area.c1) % w, (row - area.r1) % h);
-                let style = styles.get(&k).copied().flatten();
-                puts.push(((col, row), Put { text: None, style: Some(style) }));
-            }
-        }
+        let puts = styles.into_iter().map(|(at, style)| (at, Put { text: None, style: Some(style) })).collect();
         let changed = self.write_puts(vi, puts, None, "formatPainter");
         self.activate(area.c1, area.r1);
         self.extend_to(area.c2, area.r2);
         self.after_cells();
         Ok(changed)
+    }
+
+    /// Where the Format Painter paints over `sel` and each cell's style (from its top-left: one copy on one cell,
+    /// repeated over a larger selection and cut at its edge); `None`: it would leave the grid.
+    fn painter_plan(clip: &Clip, sel: Rect) -> Option<(Rect, Painted)> {
+        let (w, h) = (clip.rect.c2 - clip.rect.c1 + 1, clip.rect.r2 - clip.rect.r1 + 1);
+        let one = sel.c1 == sel.c2 && sel.r1 == sel.r2;
+        let area = if one { Rect { c1: sel.c1, r1: sel.r1, c2: sel.c1 + w - 1, r2: sel.r1 + h - 1 } } else { sel };
+        if area.c2 > MAX_COLS || area.r2 > MAX_ROWS {
+            return None;
+        }
+        let styles: HashMap<(u32, u32), Option<f64>> = clip.cells.iter().map(|&(dc, dr, _, _, s)| ((dc, dr), s)).collect();
+        let mut out = Vec::new();
+        for row in area.r1..=area.r2 {
+            for col in area.c1..=area.c2 {
+                let k = ((col - area.c1) % w, (row - area.r1) % h);
+                out.push(((col, row), styles.get(&k).copied().flatten()));
+            }
+        }
+        Some((area, out))
+    }
+
+    /// The cells and styles the Format Painter's apply would write now (`None`: nothing picked, or off the grid).
+    pub(crate) fn painter_puts(&self) -> Option<Painted> {
+        let clip = self.painter.as_ref().filter(|c| c.sheet < self.views.len())?;
+        Self::painter_plan(clip, self.clamped_range(self.sel.range)).map(|(_, p)| p)
     }
 
     /// `formatPainterClear()`.

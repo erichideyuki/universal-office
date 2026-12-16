@@ -2089,6 +2089,36 @@ arrow is painted. Not done: typed formulas are not checked before they are commi
 of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
 (as Excel).
 
+### Sheet protection (`session/protection.rs`, `save/protection.rs`; added 2026-12-16)
+
+Not a port, and nothing here was measured in Excel. `sheet_protection()` reads the active worksheet's `<sheetProtection>`
+(`sheet="1"` on), whether it carries a password (`hashValue` or the legacy `password`) and its fifteen flags, each read
+against its schema default (`objects`, `scenarios`, `selectLockedCells`, `selectUnlockedCells` default to false; the others
+to true, where true means the action is protected). `protect_sheet(pw, allow)` writes the element with `algorithmName=
+"SHA-512"`, a 16-byte salt the host passes (the shell's `crypto.getRandomValues`; without one, derived from the password
+and the sheet, never from RAND's source), `spinCount="100000"`, `sheet="1"` and only the flags that
+differ from their defaults, placed before the first of the elements that follow it in `CT_Worksheet`. The hash is ECMA-376
+Part 1 §18.3.1.85's: SHA-512 of salt + UTF-16LE password, then `spinCount` rounds of SHA-512 of hash + the round as a
+little-endian u32 (SHA-512 and base64 are written here, with FIPS 180-4 test vectors). An empty password writes no hash.
+`unprotect_sheet(pw)` checks SHA-512 and the legacy 16-bit hash (`password="CBEB"`); another algorithm, a bad base64 or a
+`spinCount` over 10,000,000 is `Unsupported`, never a pass. Both are `Ok(false)` when nothing changes and clear the undo
+history (as Excel's Protect Sheet does), so no step can bring a protection back or take it off.
+
+Locked: a cell format's `<protection locked="0">` (and `hidden="1"`) on the `cellXfs` record; every cell is locked unless
+its xf says otherwise. `any_locked(rect)` looks at the present cells, then at rows with a custom format (their row style),
+then at the column styles for plain rows, so an empty cell of an unlocked column is unlocked; the `cellStyleXfs` record is
+not consulted. `protection_refusal(act)` is the one gate: content changes need every cell unlocked; formatting cells,
+columns and rows, inserting columns and rows, sorting, AutoFilter and hyperlinks follow their flags (sort and hyperlinks
+also need the cells unlocked; deleting rows or columns needs them allowed and every cell of the whole rows or columns
+unlocked); the Format Painter needs Format Cells and must change no painted cell's Locked or Hidden; merges, validation,
+Remove Duplicates and Insert/Delete Cells are refused. The wasm layer maps each op to its act before it runs: a paste
+checks the cells it writes (transposed for a transposed Paste Special; Column Widths is Format Columns), AutoSum the
+active cell or the row under a range, and Replace All each of its matches (on every sheet with All sheets,
+`replace_all_locked`). The shell opens no editor on a locked cell, and an editor left empty over a hidden formula keeps it. `set_cell_protection(locked, hidden)` writes `applyProtection="1"` and the `<protection>` child (after
+`<alignment>`), refused while the sheet is protected. A hidden formula's cell gives an empty formula bar while protected.
+Not done: the selection flags are stored but not enforced; objects, scenarios and pivot tables are stored only; workbook
+structure protection and Allow Edit Ranges have no editor; Format Cells shows the active cell's Locked and Hidden only.
+
 ### Hyperlinks (`session/links.rs`, `save/hyperlinks.rs`; added 2026-12-16)
 
 Not a port, and nothing here was measured in Excel. `hyperlink_state()` reads the active cell's link from the frame's

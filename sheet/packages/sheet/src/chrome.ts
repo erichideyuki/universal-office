@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, nameManagerDialog, defineNameDialog, hyperlinkDialog, linkRefused, filterMenu,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, nameManagerDialog, defineNameDialog, hyperlinkDialog, linkRefused, protectSheetDialog, unprotectSheetDialog, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
@@ -160,6 +160,7 @@ export const CHROME_CSS = /* css */ `
 .us-bd-edge .uo-ic { width: 20px; height: 20px; }
 .us-bd-diag { font-size: 18px; line-height: 1; }
 .us-bd-note { font-size: 12px; color: var(--u-color-on-surface-variant, #44474f); max-width: 220px; }
+.us-dialog-note { margin: 0; font-size: 12px; color: var(--u-color-on-surface-variant, #44474f); }
 @media (max-width: 560px) { .us-bd { flex-direction: column; } }
 .us-fmt-pane input[type=color] { width: 56px; height: 32px; padding: 2px; border-radius: 8px; border: 1px solid var(--u-color-outline-variant, #c4c6d0); background: transparent; }
 .us-props { border-collapse: collapse; width: 100%; font-size: 13px; }
@@ -391,6 +392,8 @@ class SheetChrome {
       nameManager: () => { void nameManagerDialog(d()); },
       defineName: () => { const env = d(); void defineNameDialog(env).then(() => env.after()); },
       hyperlink: () => { void hyperlinkDialog(d()); },
+      protectSheet: () => { void protectSheetDialog(d()); },
+      unprotectSheet: () => { void unprotectSheetDialog(d()); },
       clearHyperlinks: () => {
         const why = this.el.clearHyperlinks();
         if (why !== 'ok' && why !== 'same') { const m = linkRefused(d(), why); if (m) this.flash(m); }
@@ -557,6 +560,7 @@ class SheetChrome {
     const resync = (): void => this.sync();
     for (const t of ['us-selection', 'us-change', 'us-zoom', 'us-edit', 'us-painter']) el.addEventListener(t, resync, { signal });
     el.addEventListener('us-entry-error', ((e: CustomEvent<{ message: string }>) => { if (e.detail.message) this.flash(`⚠ ${e.detail.message}`); }) as EventListener, { signal });
+    el.addEventListener('us-protected', () => { this.flash(this.L.sheetProtected); }, { signal });
     el.addEventListener('us-fill-refused', ((e: CustomEvent<{ why: string }>) => { this.flash(this.L.fillRefused(e.detail.why)); }) as EventListener, { signal });
     el.addEventListener('us-filter-menu', ((e: CustomEvent<{ col: number }>) => { void filterMenu(this.dialogEnv(), e.detail.col); }) as EventListener, { signal });
     el.addEventListener('us-theme-change', () => { this.titleTheme(); this.sync(); }, { signal });

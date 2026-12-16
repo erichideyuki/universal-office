@@ -185,6 +185,8 @@ export class UniversalSheetElement extends HTMLElement {
    */
   private editor: HTMLInputElement | null = null;
   private editing: { col: number; row: number } | null = null;
+  /** The editor opened (F2/double click) over a formula the protection hides: left empty, it keeps the formula. */
+  private editHidden = false;
   /** The wrapper of the canvas, the status corner and the inline editor. */
   private wrap = document.createElement('div');
   /** The shadow root's column: top bar, grid and bottom bar (empty bars disappear). */
@@ -647,6 +649,8 @@ export class UniversalSheetElement extends HTMLElement {
   /** A command of the session failed: a trap stops the engine; a refusal is reported and nothing changes. */
   private commandFailed(op: string, why: unknown): void {
     if (typeof WebAssembly !== 'undefined' && why instanceof WebAssembly.RuntimeError) { this.fail('engine', why); return; }
+    // the sheet's protection refused the change: Excel's message, not an error of the engine
+    if ((why as { detail?: unknown } | null)?.detail === 'protected') { this.dispatchEvent(new CustomEvent('us-protected', { detail: { op } })); return; }
     console.warn(`universal-sheet: ${op}`, why);
     this.dispatchEvent(new CustomEvent('us-error', { detail: { code: 'command', op, message: why instanceof Error ? why.message : String(why) } }));
   }
@@ -1024,6 +1028,9 @@ export class UniversalSheetElement extends HTMLElement {
       if (al.rotation !== undefined) a.push(`rotate=${al.rotation}`);
     }
     if (change.numFmt !== undefined) a.push(`numfmt=${UniversalSheetElement.numFmtArg(change.numFmt)}`);
+    const pr = change.protection;
+    if (pr?.locked !== undefined) a.push(`locked=${pr.locked ? 1 : 0}`);
+    if (pr?.hidden !== undefined) a.push(`hidden=${pr.hidden ? 1 : 0}`);
     return a;
   }
 
@@ -2153,9 +2160,11 @@ export class UniversalSheetElement extends HTMLElement {
   getCellFormat(): {
     bold: boolean; italic: boolean; underline: boolean; strike: boolean; fontName: string; fontSize: number; color?: string;
     fill?: string; horizontal?: string; vertical?: string; wrap: boolean; indent: number; rotation: number; numFmtCode: string; merged: boolean;
+    /** Format Cells › Protection: the cell is locked (the default) / its formula is hidden, once the sheet is protected */
+    locked: boolean; hidden: boolean;
   } {
     const f = this.read('cell_format') as Record<string, unknown> | undefined;
-    if (!f) return { bold: false, italic: false, underline: false, strike: false, fontName: this.normalFont[0], fontSize: this.normalFont[1], wrap: false, indent: 0, rotation: 0, numFmtCode: 'General', merged: false };
+    if (!f) return { bold: false, italic: false, underline: false, strike: false, fontName: this.normalFont[0], fontSize: this.normalFont[1], wrap: false, indent: 0, rotation: 0, numFmtCode: 'General', merged: false, locked: true, hidden: false };
     const out = { ...f } as Record<string, unknown>;
     for (const k of ['color', 'fill', 'horizontal', 'vertical']) if (out[k] === null) delete out[k];
     return out as ReturnType<UniversalSheetElement['getCellFormat']>;
@@ -2308,6 +2317,42 @@ export class UniversalSheetElement extends HTMLElement {
   clearHyperlinks(): 'ok' | 'same' | HyperlinkRefusal {
     const r = this.route('clear_hyperlinks', [], { structural: true, kind: 'hyperlink' });
     return r ? (r.result as 'ok' | 'same' | HyperlinkRefusal) : 'error';
+  }
+
+  // ───────────────────────── SHEET PROTECTION ─────────────────────────
+
+  /** Whether the active sheet is protected, with a password or not, and what its users may still do (Protect Sheet's boxes). */
+  getSheetProtection(): SheetProtection {
+    const r = this.read('sheet_protection') as SheetProtection | undefined;
+    return r ?? { on: false, password: false, allow: { ...DEFAULT_PROTECT_ALLOW } };
+  }
+
+  /** Whether the protection of the active sheet lets cell `(col,row)`'s content change (always on an unprotected sheet). */
+  canEditCell(col: number, row: number): boolean {
+    return this.read('can_edit', col, row) !== false;
+  }
+
+  /**
+   * Protect Sheet's OK: the active sheet is protected; `password` (may be empty) is written as Excel writes it (SHA-512, salted, 100,000
+   * rounds), never in clear; `allow` sets the boxes (the others take Excel's defaults: select locked and unlocked cells). Locked cells
+   * (Format Cells › Protection, every cell by default) then refuse changes. The undo history is cleared, as Excel does.
+   */
+  protectSheet(password: string, allow: Partial<Record<ProtectBox, boolean>> = {}): 'ok' | 'same' | ProtectRefusal {
+    const bits = PROTECT_BOXES.map((k) => ((allow[k] ?? DEFAULT_PROTECT_ALLOW[k]) ? '1' : '0')).join('');
+    // the hash's salt from the browser's entropy (the engine's own random source is RAND's)
+    const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+    const r = this.route('protect_sheet', [password, bits, salt], { structural: true });
+    const why = r ? (r.result as 'ok' | 'same' | ProtectRefusal) : 'error';
+    if (why === 'ok') this.changed('protection');
+    return why;
+  }
+
+  /** Unprotect Sheet: `password` must match the sheet's (any, when it has none). The undo history is cleared, as Excel does. */
+  unprotectSheet(password = ''): 'ok' | 'same' | ProtectRefusal {
+    const r = this.route('unprotect_sheet', [password], { structural: true });
+    const why = r ? (r.result as 'ok' | 'same' | ProtectRefusal) : 'error';
+    if (why === 'ok') this.changed('protection');
+    return why;
   }
 
   // ───────────────────────── DATA VALIDATION ─────────────────────────
@@ -2884,6 +2929,14 @@ export class UniversalSheetElement extends HTMLElement {
     // editing another cell: commit it first (a refused value keeps its editor)
     if (this.editing && !this.commitEdit()) return;
     const origin = this.snapToMergeOrigin(col, row);
+    // a locked cell of a protected sheet opens no editor (Excel's message instead)
+    if (!this.canEditCell(origin.col, origin.row)) {
+      this.activate(origin.col, origin.row);
+      this.paint();
+      this.emitSelection();
+      this.dispatchEvent(new CustomEvent('us-protected', { detail: { op: 'begin_edit' } }));
+      return;
+    }
     this.activate(origin.col, origin.row);
     this.ensureVisible();
     this.paint();
@@ -2894,6 +2947,8 @@ export class UniversalSheetElement extends HTMLElement {
     // the formula in the formula language or the edit text of the constant (date, %, 15 digits)
     else if (keepCurrent) text = this.barText(origin.col, origin.row).edit;
     else text = '';
+    // a Hidden formula of a protected sheet opens empty: committing that empty text must not erase it
+    this.editHidden = initialText === undefined && keepCurrent && text === '' && this.getCellFormat().hidden && this.getSheetProtection().on;
 
     // position in canvas coordinates (CSS px relative to the wrap)
     const merge = this.mergeAt(origin.col, origin.row);
@@ -2981,6 +3036,7 @@ export class UniversalSheetElement extends HTMLElement {
     if (!this.editor || !this.editing) return true;
     const text = this.editor.value;
     const { col, row } = this.editing;
+    if (this.editHidden && text === '') { this.cancelEdit(); return true; }
     // Excel's data validation: a value that breaks the cell's rule opens its alert and the edit stays
     if (this.validationPass !== text) {
       const alert = this.entryAlert(col, row, text);
@@ -3021,6 +3077,8 @@ export class UniversalSheetElement extends HTMLElement {
       return res;
     } catch (x) {
       this.commandFailed('enter', x);
+      // a protected cell drops the typed text (the message was shown); anything else keeps the editor
+      if ((x as { detail?: unknown } | null)?.detail === 'protected') return { ok: true, views: new Set(), grew: false };
       return { ok: false, message: '' };
     }
   }
@@ -3397,6 +3455,31 @@ export interface HyperlinkState {
  */
 export type HyperlinkRefusal = 'noSheet' | 'address' | 'location' | 'partial' | 'large' | 'error';
 
+/** Protect Sheet's boxes ("Allow all users of this worksheet to"), in the order of the file's attributes. */
+export const PROTECT_BOXES = [
+  'selectLockedCells', 'selectUnlockedCells', 'formatCells', 'formatColumns', 'formatRows', 'insertColumns', 'insertRows',
+  'insertHyperlinks', 'deleteColumns', 'deleteRows', 'sort', 'autoFilter', 'pivotTables', 'objects', 'scenarios',
+] as const;
+export type ProtectBox = (typeof PROTECT_BOXES)[number];
+
+/** Protect Sheet's boxes as Excel opens them: only the two selections are allowed. */
+const DEFAULT_PROTECT_ALLOW: Record<ProtectBox, boolean> = Object.fromEntries(
+  PROTECT_BOXES.map((k) => [k, k === 'selectLockedCells' || k === 'selectUnlockedCells']),
+) as Record<ProtectBox, boolean>;
+
+/** The active sheet's protection: `on`, whether it has a `password`, and what `allow`s its boxes give. */
+export interface SheetProtection {
+  on: boolean;
+  password: boolean;
+  allow: Record<ProtectBox, boolean>;
+}
+
+/**
+ * Why a protection was not set or lifted: `nosheet` (no worksheet), `password` (the password does not match), `unsupported` (the file
+ * hashes it in a way this editor cannot check), `protected` (the sheet's protection refuses the change); `error` = the command failed.
+ */
+export type ProtectRefusal = 'nosheet' | 'password' | 'unsupported' | 'protected' | 'failed' | 'error';
+
 /** A defined name as the Name Manager lists it: `scope` is the index of its sheet tab (`null`: the workbook); `refersTo` is in the
  * formula language. */
 export interface SheetDefinedName {
@@ -3433,6 +3516,8 @@ export interface SheetFormatChange {
   align?: AlignChange;
   /** an item of Excel's list, a custom code or a built-in id */
   numFmt?: NumberFormatKind | { code: string } | { id: number; code?: string };
+  /** Format Cells › Protection (refused while the sheet is protected) */
+  protection?: { locked?: boolean; hidden?: boolean };
 }
 
 /** Find/Replace options (as Excel's box). */

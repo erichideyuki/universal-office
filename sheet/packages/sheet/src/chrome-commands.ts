@@ -34,7 +34,7 @@ export interface ChromeCtl {
   flash(msg: string): void;
   find(replace: boolean): void;
   goTo(): void;
-  formatCells(tab?: 'number' | 'alignment' | 'font' | 'border' | 'fill'): void;
+  formatCells(tab?: 'number' | 'alignment' | 'font' | 'border' | 'fill' | 'protection'): void;
   customNumberFormat(): void;
   columnWidth(): void;
   rowHeight(): void;
@@ -68,6 +68,9 @@ export interface ChromeCtl {
   hyperlink(): void;
   /** Home › Clear › Clear Hyperlinks: flashes a refusal */
   clearHyperlinks(): void;
+  /** Review › Protect: Protect Sheet (password and the allowed actions) and Unprotect Sheet (the password, if it has one) */
+  protectSheet(): void;
+  unprotectSheet(): void;
   /** Page Layout › Page Setup: the dialog on a tab; `setPage` changes the active sheet's setup and flashes a refusal */
   pageSetup(tab?: 'page' | 'margins' | 'headerFooter' | 'sheet'): void;
   setPage(change: (p: SheetPageSetup) => void): void;
@@ -199,6 +202,14 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'data:validation', label: L('Data validation…', 'Validação de dados…', 'Validación de datos…'), icon: 'list_alt', supports: has('setValidation'), isEnabled: loaded, run: () => ctl.validation() });
   // Insert › Links
   cmd({ id: 'dlg:hyperlink', label: L('Link…', 'Link…', 'Vínculo…'), icon: 'link', shortcut: 'Ctrl+K', supports: has('setHyperlink'), isEnabled: loaded, run: () => ctl.hyperlink() });
+  // Review › Protect (also Home › Format): the sheet's protection and the active cell's Locked
+  const prot = (): { on: boolean } => (loaded() ? el.getSheetProtection() : { on: false });
+  cmd({ id: 'review:protectSheet', label: L('Protect Sheet…', 'Proteger Planilha…', 'Proteger hoja…'), icon: 'gpp_maybe', supports: has('protectSheet'), isEnabled: () => loaded() && !prot().on, run: () => ctl.protectSheet() });
+  cmd({ id: 'review:unprotectSheet', label: L('Unprotect Sheet…', 'Desproteger Planilha…', 'Desproteger hoja…'), icon: 'gpp_maybe', supports: has('unprotectSheet'), isEnabled: () => loaded() && prot().on, run: () => ctl.unprotectSheet() });
+  cmd({
+    id: 'format:lockCell', label: L('Lock Cell', 'Bloquear Célula', 'Bloquear celda'), supports: has('protectSheet'), isEnabled: () => loaded() && !prot().on,
+    isChecked: () => loaded() && fmt().locked, run: () => el.setFormat({ protection: { locked: !fmt().locked } }),
+  });
   // Formulas › Defined Names
   cmd({ id: 'dlg:nameManager', label: L('Name Manager…', 'Gerenciador de Nomes…', 'Administrador de nombres…'), icon: 'bookmarks', shortcut: 'Ctrl+F3', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.nameManager() });
   cmd({ id: 'dlg:defineName', label: L('Define Name…', 'Definir Nome…', 'Definir nombre…'), icon: 'bookmark_add', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.defineName() });

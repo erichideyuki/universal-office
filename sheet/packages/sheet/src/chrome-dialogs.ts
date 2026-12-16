@@ -5,7 +5,7 @@
 import { uiDecimal, uiLocale, dialogTabs, openDialog, promptDialog, type CommandRegistry, type UiLang } from '@universal-office/ui';
 import type {
   UniversalSheetElement, SheetRange, SheetValidation, ValidationKind, ValidationRefusal, PasteWhat, PasteOperation, PasteRefusal,
-  SheetPageSetup, PageSetupRefusal, SheetDefinedName, NameRefusal, HyperlinkRefusal,
+  SheetPageSetup, PageSetupRefusal, SheetDefinedName, NameRefusal, HyperlinkRefusal, ProtectBox, ProtectRefusal,
 } from './universal-sheet.js';
 import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
@@ -231,7 +231,7 @@ const CATEGORIES: [string, { en: string; pt: string; es: string }][] = [
  * Formatar Células (Ctrl+1): guias Número, Alinhamento, Fonte, Borda e Preenchimento.
  * Só o que mudou é aplicado (the Border tab's edges are one more undo step).
  */
-export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignment' | 'font' | 'border' | 'fill' = 'number', borderColor = '#000000'): Promise<void> {
+export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignment' | 'font' | 'border' | 'fill' | 'protection' = 'number', borderColor = '#000000'): Promise<void> {
   const f = env.el.getCellFormat();
   const opt = (list: [string, { en: string; pt: string; es: string }][]): [string, string][] => list.map(([v, l]) => [v, tx(env, l)]);
   // Número
@@ -312,6 +312,21 @@ export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignme
   const fillPane = document.createElement('div');
   fillPane.className = 'us-fmt-pane';
   fillPane.append(field(tx(env, { en: 'Background color:', pt: 'Cor do plano de fundo:', es: 'Color de fondo:' }), fill), noFill.el);
+  // Proteção: only while the sheet is unprotected (Excel's note says when it takes effect)
+  const sheetOn = typeof env.el.getSheetProtection === 'function' && env.el.getSheetProtection().on;
+  const locked = check(tx(env, { en: 'Locked', pt: 'Bloqueadas', es: 'Bloqueada' }), f.locked);
+  const hidden = check(tx(env, { en: 'Hidden', pt: 'Ocultas', es: 'Oculta' }), f.hidden);
+  locked.input.disabled = hidden.input.disabled = sheetOn;
+  const protNote = document.createElement('p');
+  protNote.className = 'us-dialog-note';
+  protNote.textContent = tx(env, {
+    en: 'Locking cells or hiding formulas has no effect until you protect the worksheet (Review › Protect Sheet).',
+    pt: 'Bloquear células ou ocultar fórmulas não terá efeito até que você proteja a planilha (Revisão › Proteger Planilha).',
+    es: 'Bloquear celdas u ocultar fórmulas no tiene efecto hasta que protejas la hoja (Revisar › Proteger hoja).',
+  });
+  const protPane = document.createElement('div');
+  protPane.className = 'us-fmt-pane';
+  protPane.append(locked.el, hidden.el, protNote);
 
   // Borda (only when the element draws edges)
   const border = typeof env.el.setBorderEdges === 'function' ? borderPane(env.el, (l) => tx(env, l), borderColor) : null;
@@ -321,6 +336,7 @@ export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignme
     { id: 'font', label: tx(env, { en: 'Font', pt: 'Fonte', es: 'Fuente' }), body: fontPane },
     ...(border ? [{ id: 'border', label: tx(env, { en: 'Border', pt: 'Borda', es: 'Borde' }), body: border.el }] : []),
     { id: 'fill', label: tx(env, { en: 'Fill', pt: 'Preenchimento', es: 'Relleno' }), body: fillPane },
+    { id: 'protection', label: tx(env, { en: 'Protection', pt: 'Proteção', es: 'Proteger' }), body: protPane },
   ], tab === 'border' && !border ? 'number' : tab);
   const h = openDialog({
     title: { en: 'Format cells', pt: 'Formatar células', es: 'Formato de celdas' }, body: tabs.el, layer: env.layer, lang: env.lang, width: 460,
@@ -354,6 +370,11 @@ export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignme
   if (Object.keys(font).length) change.font = font;
   const newFill = noFill.input.checked ? null : fill.value.toUpperCase();
   if ((newFill ?? '') !== (f.fill ?? '').toUpperCase()) change.fill = newFill;
+  if (!sheetOn && (locked.input.checked !== f.locked || hidden.input.checked !== f.hidden)) {
+    change.protection = {};
+    if (locked.input.checked !== f.locked) change.protection.locked = locked.input.checked;
+    if (hidden.input.checked !== f.hidden) change.protection.hidden = hidden.input.checked;
+  }
   if (Object.keys(change).length) env.el.setFormat(change);
   const edges = border?.changes() ?? {};
   if (Object.keys(edges).length) env.el.setBorderEdges(edges);
@@ -1645,5 +1666,117 @@ export async function hyperlinkDialog(env: DialogEnv): Promise<void> {
   });
   queueMicrotask(() => (tabs.current() === 'place' ? cell : tabs.current() === 'mail' ? to : address).focus());
   await h.result;
+  env.after();
+}
+
+/** Protect Sheet's boxes as Excel lists them ("Allow all users of this worksheet to:"). */
+const PROTECT_LABELS: [ProtectBox, Tx][] = [
+  ['selectLockedCells', { en: 'Select locked cells', pt: 'Selecionar células bloqueadas', es: 'Seleccionar celdas bloqueadas' }],
+  ['selectUnlockedCells', { en: 'Select unlocked cells', pt: 'Selecionar células desbloqueadas', es: 'Seleccionar celdas desbloqueadas' }],
+  ['formatCells', { en: 'Format cells', pt: 'Formatar células', es: 'Aplicar formato a celdas' }],
+  ['formatColumns', { en: 'Format columns', pt: 'Formatar colunas', es: 'Aplicar formato a columnas' }],
+  ['formatRows', { en: 'Format rows', pt: 'Formatar linhas', es: 'Aplicar formato a filas' }],
+  ['insertColumns', { en: 'Insert columns', pt: 'Inserir colunas', es: 'Insertar columnas' }],
+  ['insertRows', { en: 'Insert rows', pt: 'Inserir linhas', es: 'Insertar filas' }],
+  ['insertHyperlinks', { en: 'Insert hyperlinks', pt: 'Inserir hiperlinks', es: 'Insertar hipervínculos' }],
+  ['deleteColumns', { en: 'Delete columns', pt: 'Excluir colunas', es: 'Eliminar columnas' }],
+  ['deleteRows', { en: 'Delete rows', pt: 'Excluir linhas', es: 'Eliminar filas' }],
+  ['sort', { en: 'Sort', pt: 'Classificar', es: 'Ordenar' }],
+  ['autoFilter', { en: 'Use AutoFilter', pt: 'Usar AutoFiltro', es: 'Usar Autofiltro' }],
+  ['pivotTables', { en: 'Use PivotTable & PivotChart', pt: 'Usar Tabela Dinâmica e Gráfico Dinâmico', es: 'Usar tabla dinámica y gráfico dinámico' }],
+  ['objects', { en: 'Edit objects', pt: 'Editar objetos', es: 'Modificar objetos' }],
+  ['scenarios', { en: 'Edit scenarios', pt: 'Editar cenários', es: 'Modificar escenarios' }],
+];
+
+const PROTECT_REFUSED: Record<Exclude<ProtectRefusal, 'error'>, Tx> = {
+  nosheet: { en: '⚠ Only a worksheet can be protected here', pt: '⚠ Só uma planilha pode ser protegida aqui', es: '⚠ Aquí solo se puede proteger una hoja de cálculo' },
+  password: { en: '⚠ The password you supplied is not correct. Verify that the CAPS LOCK key is off and be sure to use the correct capitalization', pt: '⚠ A senha fornecida não está correta. Verifique se a tecla CAPS LOCK está desligada e use as letras maiúsculas e minúsculas corretas', es: '⚠ La contraseña que ha especificado no es correcta. Compruebe que la tecla BLOQ MAYÚS está desactivada y que usa las mayúsculas y minúsculas correctas' },
+  unsupported: { en: '⚠ This file protects the sheet in a way this editor cannot check', pt: '⚠ Este arquivo protege a planilha de um jeito que este editor não consegue conferir', es: '⚠ Este archivo protege la hoja de una forma que este editor no puede comprobar' },
+  protected: { en: '⚠ The sheet is protected', pt: '⚠ A planilha está protegida', es: '⚠ La hoja está protegida' },
+  failed: { en: '⚠ Nothing was changed', pt: '⚠ Nada foi alterado', es: '⚠ No se cambió nada' },
+};
+
+/** The message of a refused protection (null: nothing to say). */
+export function protectRefused(env: DialogEnv, why: string): string | null {
+  return why in PROTECT_REFUSED ? tx(env, PROTECT_REFUSED[why as Exclude<ProtectRefusal, 'error'>]) : null;
+}
+
+/** A masked password box. */
+function passwordInput(): HTMLInputElement {
+  const i = document.createElement('input');
+  i.type = 'password';
+  i.autocomplete = 'off';
+  return i;
+}
+
+/** Excel's Confirm Password: the password typed again (null: cancelled). */
+async function confirmPassword(env: DialogEnv, note: Tx): Promise<string | null> {
+  const pw = passwordInput();
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  const p = document.createElement('p');
+  p.className = 'us-dialog-note';
+  p.textContent = tx(env, note);
+  body.append(field(tx(env, { en: 'Reenter password to proceed.', pt: 'Digite novamente a senha para continuar.', es: 'Vuelve a escribir la contraseña para continuar.' }), pw), p);
+  const h = openDialog({ title: { en: 'Confirm Password', pt: 'Confirmar Senha', es: 'Confirmar contraseña' }, body, layer: env.layer, lang: env.lang, width: 400, actions: OK_CANCEL });
+  queueMicrotask(() => pw.focus());
+  return (await h.result) === 'ok' ? pw.value : null;
+}
+
+/**
+ * Protect Sheet (Review › Protect): the password to unprotect it (optional; typed twice) and what every user may still do. Locked
+ * cells (Format Cells › Protection) then refuse changes. The undo history is cleared, as in Excel.
+ */
+export async function protectSheetDialog(env: DialogEnv): Promise<void> {
+  const st = env.el.getSheetProtection();
+  if (st.on) return;
+  const pw = passwordInput();
+  const boxes = PROTECT_LABELS.map(([k, l]) => [k, check(tx(env, l), st.allow[k])] as const);
+  const list = document.createElement('div');
+  list.className = 'us-fn-list us-filter-list';
+  for (const [, b] of boxes) list.append(b.el);
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  const lead = document.createElement('p');
+  lead.className = 'us-dialog-note';
+  lead.textContent = tx(env, { en: 'Allow all users of this worksheet to:', pt: 'Permitir que todos os usuários desta planilha possam:', es: 'Permitir a los usuarios de esta hoja de cálculo:' });
+  body.append(field(tx(env, { en: 'Password to unprotect sheet:', pt: 'Senha para desproteger a planilha:', es: 'Contraseña para desproteger la hoja:' }), pw), lead, list);
+  const h = openDialog({ title: { en: 'Protect Sheet', pt: 'Proteger Planilha', es: 'Proteger hoja' }, body, layer: env.layer, lang: env.lang, width: 420, actions: OK_CANCEL });
+  queueMicrotask(() => pw.focus());
+  if ((await h.result) !== 'ok') return;
+  const password = pw.value;
+  if (password) {
+    const again = await confirmPassword(env, {
+      en: 'Caution: If you lose or forget the password, it cannot be recovered.',
+      pt: 'Cuidado: se você perder ou esquecer a senha, não será possível recuperá-la.',
+      es: 'Precaución: si pierdes u olvidas la contraseña, no se puede recuperar.',
+    });
+    if (again === null) return;
+    if (again !== password) { env.flash(tx(env, { en: '⚠ Confirmation password is not identical', pt: '⚠ A senha de confirmação não é idêntica', es: '⚠ La contraseña de confirmación no es idéntica' })); return; }
+  }
+  const allow: Partial<Record<ProtectBox, boolean>> = {};
+  for (const [k, b] of boxes) allow[k] = b.input.checked;
+  const why = env.el.protectSheet(password, allow);
+  if (why !== 'ok' && why !== 'same') { const m = protectRefused(env, why); if (m) env.flash(m); }
+  env.after();
+}
+
+/** Unprotect Sheet: asks for the password when the sheet has one. */
+export async function unprotectSheetDialog(env: DialogEnv): Promise<void> {
+  const st = env.el.getSheetProtection();
+  if (!st.on) return;
+  let password = '';
+  if (st.password) {
+    const pw = passwordInput();
+    const body = document.createElement('div');
+    body.className = 'us-fmt-pane';
+    body.append(field(tx(env, { en: 'Password:', pt: 'Senha:', es: 'Contraseña:' }), pw));
+    const h = openDialog({ title: { en: 'Unprotect Sheet', pt: 'Desproteger Planilha', es: 'Desproteger hoja' }, body, layer: env.layer, lang: env.lang, width: 360, actions: OK_CANCEL });
+    queueMicrotask(() => pw.focus());
+    if ((await h.result) !== 'ok') return;
+    password = pw.value;
+  }
+  const why = env.el.unprotectSheet(password);
+  if (why !== 'ok' && why !== 'same') { const m = protectRefused(env, why); if (m) env.flash(m); }
   env.after();
 }

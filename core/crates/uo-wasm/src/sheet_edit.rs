@@ -19,12 +19,12 @@ use uo_xlsx::grid::cf::CfClock;
 use uo_xlsx::grid::{MeasureTable, NumberFormatKind, ViewportRequest};
 use uo_xlsx::read::model::{Border, BorderEdge};
 use uo_xlsx::rules::SheetRules;
-use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
+use uo_xlsx::save::{AlignChange, FontChange, ProtectionChange, StyleChange};
 use uo_xlsx::session::{
-    AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
-    LinesRefusal, LinkRefusal, LinkSpec, MergeKind, NameRefusal, NumFmtArg, PageSetup, PageSetupRefusal, PasteOp, PasteRefusal,
-    PasteSpecial, PasteWhat, Rect, Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal, ValidationRule,
-    ValidationState,
+    Act, AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
+    LinesRefusal, LinkRefusal, LinkSpec, MergeKind, NameRefusal, NumFmtArg, PROTECT_BOXES, PageSetup, PageSetupRefusal, PasteOp,
+    PasteRefusal, PasteSpecial, PasteWhat, ProtectRefusal, Rect, Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal,
+    ValidationRefusal, ValidationRule, ValidationState,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -394,6 +394,8 @@ fn style_change(s: &mut Session, args: &[&str]) -> Result<StyleChange, String> {
             "wrap" => (align.wrap_text, has_align) = (Some(flag(v)), true),
             "indent" => (align.indent, has_align) = (num_arg(v), true),
             "rotate" => (align.rotation, has_align) = (num_arg(v), true),
+            "locked" => c.protection.get_or_insert_with(ProtectionChange::default).locked = Some(flag(v)),
+            "hidden" => c.protection.get_or_insert_with(ProtectionChange::default).hidden = Some(flag(v)),
             "numfmt" => {
                 let f = num_fmt_arg(v).ok_or_else(|| format!("bad number format {v}"))?;
                 c.num_fmt = Some(s.resolve_num_fmt(&f));
@@ -476,8 +478,51 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
     let a0 = args.first().copied().unwrap_or("");
     let n0: usize = a0.parse().unwrap_or(usize::MAX);
     let dash = "null".to_owned();
+    // a protected sheet refuses the edit before it runs (the shell shows Excel's message)
+    if let Some(act) = protected_act(s, op, &args)
+        && let Some(why) = s.protection_refusal(act)
+    {
+        return Err(why.code().to_owned());
+    }
+    // Replace All writes only its matches, on every sheet with `a`: each locked match on a protected sheet refuses it
+    if op == "replace_all" && s.replace_all_locked(&u16s(a0), find_opts(args.get(2))) {
+        return Err(ProtectRefusal::Protected.code().to_owned());
+    }
     Ok(match op {
         "state" => (dash, false),
+        // sheet_protection: `{"on":b,"password":b,"allow":{box:b…}}` of the active sheet
+        "sheet_protection" => {
+            let p = s.sheet_protection();
+            let allow: Vec<String> = PROTECT_BOXES.iter().zip(p.allow).map(|(k, v)| format!("{}:{v}", js(k))).collect();
+            (format!("{{\"on\":{},\"password\":{},\"allow\":{{{}}}}}", p.on, p.has_password, allow.join(",")), false)
+        }
+        // protect_sheet password allow [salt]: allow = 15 `0`/`1` in the order of PROTECT_BOXES, salt = 32 hex digits;
+        // `"ok"`, `"same"` or the refusal
+        "protect_sheet" => {
+            let bits = args.get(1).copied().unwrap_or("");
+            let mut allow = uo_xlsx::session::DEFAULT_ALLOW;
+            for (i, a) in allow.iter_mut().enumerate() {
+                if let Some(b) = bits.as_bytes().get(i) {
+                    *a = *b == b'1';
+                }
+            }
+            // the salt: 32 hex digits from the host's entropy (crypto.getRandomValues)
+            let salt = args.get(2).filter(|h| h.len() == 32).and_then(|h| {
+                let mut out = [0u8; 16];
+                for (i, b) in out.iter_mut().enumerate() {
+                    *b = u8::from_str_radix(h.get(2 * i..2 * i + 2)?, 16).ok()?;
+                }
+                Some(out)
+            });
+            protect_result(s.protect_sheet(a0, &allow, salt))
+        }
+        "unprotect_sheet" => protect_result(s.unprotect_sheet(a0)),
+        // can_edit col row: whether the sheet's protection lets this cell's content change (`true` on an unprotected sheet)
+        "can_edit" => {
+            let (c, r) = (u(args.first()).ok_or("bad col")?, u(args.get(1)).ok_or("bad row")?);
+            let ok = s.protection_refusal(Act::Content(Rect { c1: c, r1: r, c2: c, r2: r })).is_none();
+            (ok.to_string(), false)
+        }
         "select" => {
             s.select_range(a0).map_err(|x| x.to_string())?;
             (dash, false)
@@ -1017,7 +1062,7 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             let opt = |v: &Option<String>| v.as_deref().map_or_else(|| "null".to_owned(), js);
             (
                 format!(
-                    "{{\"bold\":{},\"italic\":{},\"underline\":{},\"strike\":{},\"fontName\":{},\"fontSize\":{},\"color\":{},\"fill\":{},\"horizontal\":{},\"vertical\":{},\"wrap\":{},\"indent\":{},\"rotation\":{},\"numFmtCode\":{},\"merged\":{}}}",
+                    "{{\"bold\":{},\"italic\":{},\"underline\":{},\"strike\":{},\"fontName\":{},\"fontSize\":{},\"color\":{},\"fill\":{},\"horizontal\":{},\"vertical\":{},\"wrap\":{},\"indent\":{},\"rotation\":{},\"numFmtCode\":{},\"merged\":{},\"locked\":{},\"hidden\":{}}}",
                     f.bold,
                     f.italic,
                     f.underline,
@@ -1032,7 +1077,9 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
                     num(f.indent),
                     num(f.rotation),
                     js(&f.num_fmt_code),
-                    f.merged
+                    f.merged,
+                    !f.unlocked,
+                    f.hidden
                 ),
                 false,
             )
@@ -1630,6 +1677,71 @@ fn paste_result(r: Result<bool, PasteRefusal>) -> (String, bool) {
         Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
         Err(why) => (js(why.name()), false),
     }
+}
+
+fn protect_result(r: Result<bool, ProtectRefusal>) -> (String, bool) {
+    match r {
+        Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
+        Err(why) => (js(why.code()), false),
+    }
+}
+
+/// What an op does to a protected sheet ([`Session::protection_refusal`]); `None`: it changes nothing a protection
+/// guards (reads, selection, view, page setup, sheets, names, undo).
+fn protected_act(s: &Session, op: &str, args: &[&str]) -> Option<Act> {
+    let sel = s.selection();
+    let cell = |c: u32, r: u32| Rect { c1: c, r1: r, c2: c, r2: r };
+    let at = |i: usize| -> Option<Rect> { Some(cell(u(args.get(i))?, u(args.get(i + 1))?)) };
+    let a0 = args.first().copied().unwrap_or("");
+    Some(match op {
+        "enter" | "insert_function" => Act::Content(cell(sel.col, sel.row)),
+        "set_cell" | "begin_edit" => Act::Content(at(0)?),
+        "delete" | "fill_down" | "fill_right" | "cut" => Act::Content(sel.range),
+        "paste" => Act::Content(s.paste_rect(args.get(1).map(|t| t.encode_utf16().collect::<Vec<u16>>()).as_deref(), false)),
+        "paste_special" if a0 == "columnWidths" => Act::FormatColumns,
+        "paste_special" => Act::Content(s.paste_rect(None, args.get(2).is_some_and(|f| f.as_bytes().get(1) == Some(&b'1')))),
+        "paste_link" => Act::Content(s.paste_rect(None, false)),
+        "auto_fill" => Act::Content(rect_arg(args.first())?),
+        "auto_fill_down" => Act::Content(s.auto_fill_down_target()?),
+        "replace" => Act::Content(cell(sel.col, sel.row)),
+        "autosum" => {
+            // one cell: its editor; a range: the totals in the row under it
+            let r = sel.range;
+            if r.c1 == r.c2 && r.r1 == r.r2 {
+                Act::Content(cell(sel.col, sel.row))
+            } else {
+                let below = (r.r2 + 1).min(1_048_576);
+                Act::Content(Rect { r1: below, r2: below, ..r })
+            }
+        }
+        "clear" if a0 == "formats" => Act::FormatCells,
+        "clear" if a0 == "all" => {
+            if s.protection_refusal(Act::FormatCells).is_some() {
+                Act::FormatCells
+            } else {
+                Act::Content(sel.range)
+            }
+        }
+        "clear" => Act::Content(sel.range),
+        "format" | "font" | "fill" | "align" if args.iter().any(|a| a.starts_with("locked=") || a.starts_with("hidden=")) => Act::Never,
+        "format" | "font" | "fill" | "align" | "numfmt" | "decimals" | "border" | "border_edges" => Act::FormatCells,
+        "painter_apply" => Act::Paint,
+        "merge" | "unmerge" | "set_validation" | "clear_validation" | "remove_duplicates" | "toggle_filter" | "insert_cells"
+        | "delete_cells" => Act::Never,
+        "insert_lines" if a0 == "cols" => Act::InsertColumns,
+        "insert_lines" => Act::InsertRows,
+        "delete_lines" if a0 == "cols" => Act::DeleteColumns(sel.range),
+        "delete_lines" => Act::DeleteRows(sel.range),
+        "col_width" | "autofit_cols" => Act::FormatColumns,
+        "row_height" | "autofit_rows" => Act::FormatRows,
+        "hide" | "unhide" | "resize_drag" if a0 == "cols" || a0 == "col" => Act::FormatColumns,
+        "hide" | "unhide" | "resize_drag" => Act::FormatRows,
+        "set_hyperlink" | "clear_hyperlinks" => Act::Hyperlinks(sel.range),
+        "sort" => Act::Sort(rect_arg(args.get(2)).unwrap_or_else(|| s.current_region())),
+        "sort_filter" => Act::Sort(s.auto_filter_range()?),
+        "set_filter" | "set_filter_except" | "clear_filters" | "reapply_filter" => Act::AutoFilter,
+        _ => return None,
+    })
 }
 
 fn link_result(r: Result<bool, LinkRefusal>) -> (String, bool) {

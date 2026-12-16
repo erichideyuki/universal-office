@@ -529,6 +529,57 @@ test('hyperlinks: the state, an address with its text and tip, a place in the wo
   ed.free();
 });
 
+test('protect sheet: the state, a password, locked and unlocked cells, the refused edit, Hidden, unprotect', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  ed.cmd('set_cell', 1, 1, '5');
+  ed.cmd('set_cell', 2, 1, '=A1*2');
+  const off = ed.cmd('sheet_protection').result;
+  assert.equal(off.on, false);
+  assert.equal(off.allow.selectLockedCells, true);
+  // C1 unlocked, B1 hidden
+  ed.cmd('select', 'C1');
+  ed.cmd('format', 'locked=0');
+  assert.equal(ed.cmd('cell_format').result.locked, false);
+  ed.cmd('select', 'B1');
+  ed.cmd('format', 'hidden=1');
+  assert.equal(ed.cmd('cell_format').result.hidden, true);
+  // protect with a password, Format Cells allowed
+  const bits = '111' + '0'.repeat(12);
+  assert.equal(ed.cmd('protect_sheet', 'segredo', bits).result, 'ok');
+  const on = ed.cmd('sheet_protection').result;
+  assert.deepEqual([on.on, on.password, on.allow.formatCells, on.allow.formatColumns], [true, true, true, false]);
+  const refused = (f) => assert.throws(f, (e) => e instanceof SheetEditError && e.detail === 'protected');
+  assert.deepEqual([ed.cmd('can_edit', 1, 1).result, ed.cmd('can_edit', 3, 1).result], [false, true]);
+  refused(() => ed.cmd('set_cell', 1, 1, '9'));
+  refused(() => ed.cmd('begin_edit', 1, 1, 'empty'));
+  refused(() => ed.cmd('col_width', 20));
+  refused(() => ed.cmd('merge', 'center'));
+  ed.cmd('select', 'B1');
+  refused(() => ed.cmd('format', 'locked=0'));
+  assert.equal(ed.cmd('bar_text', 2, 1).result.edit, '');
+  ed.cmd('format', 'bold=1');
+  ed.cmd('set_cell', 3, 1, '7');
+  assert.equal(ed.cmd('display', 3, 1).result, '7');
+  // Replace All counts only its matches: C1 (unlocked) changes, A1 (locked) refuses
+  assert.equal(ed.cmd('replace_all', '7', '8', '').result, 1);
+  refused(() => ed.cmd('replace_all', '5', '6', ''));
+  // AutoSum on the unlocked C1 alone opens its formula; a transposed paste into locked cells is refused
+  ed.cmd('select', 'C1');
+  ed.cmd('autosum');
+  ed.cmd('cancel');
+  ed.cmd('select', 'D1:F1');
+  ed.cmd('copy');
+  ed.cmd('select', 'C1');
+  refused(() => ed.cmd('paste_special', 'all', 'none', '01'));
+  // the wrong password keeps it
+  assert.equal(ed.cmd('unprotect_sheet', 'Segredo').result, 'password');
+  assert.equal(ed.cmd('unprotect_sheet', 'segredo').result, 'ok');
+  assert.equal(ed.cmd('can_edit', 1, 1).result, true);
+  ed.cmd('set_cell', 1, 1, '9');
+  assert.equal(ed.cmd('display', 1, 1).result, '9');
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

@@ -6,6 +6,20 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Sheet: Protect Sheet and cell protection
+
+- Review tab (new) › Protect, Tools menu and Home › Format: Protect Sheet protects the active sheet with an optional
+  password (typed twice) and Excel's "Allow all users of this worksheet to" boxes; Unprotect Sheet asks for the password.
+  The password is saved as Excel saves it (SHA-512, salted, 100,000 rounds), never in clear; files protected by Excel,
+  also with the older short hash, open with their password.
+- While a sheet is protected, its locked cells refuse typing, pasting, filling, clearing and the other changes, with
+  Excel's message; formatting, inserting, deleting, sorting, filtering and links follow the boxes. Hidden formulas leave
+  the formula bar.
+- Format Cells › Protection (new tab) and Home › Format › Lock Cell set a cell's Locked and Hidden.
+- New API: `getSheetProtection`, `protectSheet`, `unprotectSheet`, `canEditCell`, `setFormat({ protection })`,
+  `getCellFormat().locked/hidden`, the `us-protected` event, `PROTECT_BOXES` and types `SheetProtection`, `ProtectBox`,
+  `ProtectRefusal`.
+
 ### Sheet: Insert Link and Clear Hyperlinks
 
 - Insert › Links (new ribbon group), the Insert menu, the grid's context menu and Ctrl+K: Insert Hyperlink links the

@@ -101,6 +101,17 @@ pub struct StyleChange {
     pub border: Option<Option<Border>>,
     /// Alignment.
     pub align: Option<AlignChange>,
+    /// Protection (Format Cells > Protection): `locked`, `hidden`.
+    pub protection: Option<ProtectionChange>,
+}
+
+/// The Protection tab of Format Cells; `None` keeps the cell's value.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct ProtectionChange {
+    /// Locked.
+    pub locked: Option<bool>,
+    /// Hidden (the formula).
+    pub hidden: Option<bool>,
 }
 
 #[derive(Clone, Debug)]
@@ -147,6 +158,8 @@ fn same_xf(a: &PoolXf, b: &PoolXf) -> bool {
         && a.xf.wrap_text == b.xf.wrap_text
         && a.xf.indent == b.xf.indent
         && a.xf.text_rotation == b.xf.text_rotation
+        && a.xf.unlocked == b.xf.unlocked
+        && a.xf.hidden == b.xf.hidden
 }
 
 fn same_font(a: &Font, b: &Font) -> bool {
@@ -312,6 +325,14 @@ impl XfPool {
             if let Some(r) = a.rotation {
                 let valid = r == 255.0 || ((1.0..=180.0).contains(&r) && r == uo_jsnum::math::floor(r));
                 rec.xf.text_rotation = valid.then_some(r);
+            }
+        }
+        if let Some(pc) = change.protection {
+            if let Some(l) = pc.locked {
+                rec.xf.unlocked = !l;
+            }
+            if let Some(h) = pc.hidden {
+                rec.xf.hidden = h;
             }
         }
         if rec.xf.font_id != src.xf.font_id {
@@ -823,6 +844,35 @@ fn rewrite_xf(xml: &str, src: Option<&CellXf>, x: &PoolXf, p: &str) -> Result<St
         // `<alignment>` is the first child of CT_Xf
         body = format!("{al}{body}");
         rest = if body.is_empty() { "/>".to_owned() } else { format!(">{body}</{p}xf>") };
+    }
+    if s.unlocked != xf.unlocked || s.hidden != xf.hidden {
+        open = set_attr(&open, "applyProtection", Some("1"))?;
+        let mut body = if rest.starts_with("/>") {
+            String::new()
+        } else {
+            let r1 = &rest[1..];
+            match Rx::new(&format!(r"</{p}xf>$"))?.find(r1, 0) {
+                Some(m) => format!("{}{}", &r1[..m.start()], &r1[m.end()..]),
+                None => r1.to_owned(),
+            }
+        };
+        if let Some(m) = Rx::new(&format!(r"<{p}protection\b[^>]*?(?:/>|>[\s\S]*?</{p}protection>)"))?.find(&body, 0) {
+            body = format!("{}{}", &body[..m.start()], &body[m.end()..]);
+        }
+        let mut pr = String::new();
+        if xf.unlocked {
+            pr.push_str(" locked=\"0\"");
+        }
+        if xf.hidden {
+            pr.push_str(" hidden=\"1\"");
+        }
+        // CT_Xf: alignment, protection, extLst
+        let at = match Rx::new(&format!(r"</{p}alignment>|<{p}alignment\b[^>]*?/>"))?.find(&body, 0) {
+            Some(m) => m.end(),
+            None => 0,
+        };
+        body = format!("{}<{p}protection{pr}/>{}", &body[..at], &body[at..]);
+        rest = format!(">{body}</{p}xf>");
     }
     Ok(format!("{open}{rest}"))
 }

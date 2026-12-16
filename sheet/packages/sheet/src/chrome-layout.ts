@@ -62,7 +62,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
       { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['cells:insertShift', 'rows:insert', 'cols:insert', 'sheet:insert', '-', 'function', m.autosum, '-', 'dlg:hyperlink', '-', 'dlg:defineName', 'dlg:nameManager'] },
       { id: 'format', label: L('Format', 'Formatar', 'Formato'), items: () => [m.number, m.text, m.color, m.fillColor, '-', m.align, m.merge, m.borders, '-', m.rows, m.cols, m.sheets, '-', m.page, '-', 'dlg:formatCells', 'clear:formats'] },
       { id: 'data', label: L('Data', 'Dados', 'Datos'), items: () => [...sortFilterMenu(), '-', 'data:removeDuplicates', 'data:validation'] },
-      { id: 'tools', label: L('Tools', 'Ferramentas', 'Herramientas'), items: () => ['calc:now'] },
+      { id: 'tools', label: L('Tools', 'Ferramentas', 'Herramientas'), items: () => ['calc:now', '-', 'review:protectSheet', 'review:unprotectSheet'] },
       { id: 'help', label: L('Help', 'Ajuda', 'Ayuda'), items: ['shortcuts', 'about'] },
     ],
     groups: [
@@ -190,6 +190,11 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
             { rows: [[{ cmd: 'filter:clear', label: true }], [{ cmd: 'filter:reapply', label: true }]] },
           ] },
           { id: 'dataTools', label: L('Data Tools', 'Ferramentas de Dados', 'Herramientas de datos'), icon: 'table_view', prio: 4, cells: [large('data:removeDuplicates'), large('data:validation')] },
+        ],
+      },
+      {
+        id: 'review', label: L('Review', 'Revisão', 'Revisar'), groups: [
+          { id: 'protect', label: L('Protect', 'Proteger', 'Proteger'), icon: 'gpp_maybe', prio: 5, cells: [large('review:protectSheet'), large('review:unprotectSheet')] },
         ],
       },
       {

@@ -54,6 +54,7 @@ export const LABELS = {
       ? `${removed} duplicate ${removed === 1 ? 'value' : 'values'} found and removed; ${remaining} unique ${remaining === 1 ? 'value remains' : 'values remain'}`
       : 'No duplicate values found',
     unsaved: 'You have unsaved changes',
+    sheetProtected: '⚠ The cell or chart you\'re trying to change is on a protected sheet. To make a change, unprotect the sheet (Review › Unprotect Sheet)',
   },
   pt: {
     untitled: 'Pasta1',
@@ -108,6 +109,7 @@ export const LABELS = {
       ? `${removed} ${removed === 1 ? 'valor duplicado encontrado e removido' : 'valores duplicados encontrados e removidos'}; ${remaining} ${remaining === 1 ? 'valor exclusivo permanece' : 'valores exclusivos permanecem'}`
       : 'Nenhum valor duplicado encontrado',
     unsaved: 'Há alterações não salvas',
+    sheetProtected: '⚠ A célula ou o gráfico que você está tentando alterar está em uma planilha protegida. Para fazer uma alteração, desproteja a planilha (Revisão › Desproteger Planilha)',
   },
   es: {
     untitled: 'Libro1',
@@ -162,6 +164,7 @@ export const LABELS = {
       ? `Se encontraron y quitaron ${removed} ${removed === 1 ? 'valor duplicado' : 'valores duplicados'}; ${remaining === 1 ? 'queda 1 valor único' : `quedan ${remaining} valores únicos`}`
       : 'No se encontraron valores duplicados',
     unsaved: 'Tienes cambios sin guardar',
+    sheetProtected: '⚠ La celda o el gráfico que intentas cambiar está en una hoja protegida. Para hacer un cambio, desprotege la hoja (Revisar › Desproteger hoja)',
   },
 };
 

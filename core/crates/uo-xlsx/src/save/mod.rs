@@ -20,6 +20,7 @@ mod frame;
 pub(crate) mod hyperlinks;
 pub(crate) mod lines;
 pub(crate) mod page_setup;
+pub(crate) mod protection;
 mod rx;
 mod sheet_data;
 pub(crate) mod tabs;
@@ -28,7 +29,7 @@ pub(crate) mod validations;
 pub mod xfpool;
 
 pub use frame::FrameEdits;
-pub use xfpool::{AlignChange, FontChange, NumFmtChange, PoolXf, StyleChange, XfPool};
+pub use xfpool::{AlignChange, FontChange, NumFmtChange, PoolXf, ProtectionChange, StyleChange, XfPool};
 
 use std::collections::BTreeSet;
 

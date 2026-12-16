@@ -336,7 +336,7 @@ export const formatCellsMenu = (env: WidgetEnv, ctx: BarContext): MenuEntry[] =>
   { id: 'hideUnhide', label: { en: 'Hide & unhide', pt: 'Ocultar e reexibir', es: 'Ocultar y mostrar' }, icon: 'visibility_off', submenu: ['row:hide', 'col:hide', 'sheet:hide', '-', 'row:unhide', 'col:unhide', 'sheet:unhide'] },
   '-',
   { id: 'organizeSheets', label: { en: 'Organize sheets', pt: 'Organizar planilhas', es: 'Organizar hojas' }, icon: 'tab', submenu: () => ['sheet:rename', 'sheet:move', { id: 'tabColor', label: { en: 'Tab Color', pt: 'Cor da Guia', es: 'Color de pestaña' }, icon: 'palette', submenu: () => tabColorMenu(env, ctx) }] },
-  '-', 'dlg:formatCells',
+  '-', 'review:protectSheet', 'review:unprotectSheet', 'format:lockCell', 'dlg:formatCells',
 ];
 
 // ── tema ── sem `theme`, o componente segue a página (color-scheme do contexto);

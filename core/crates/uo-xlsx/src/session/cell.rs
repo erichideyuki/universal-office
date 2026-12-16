@@ -321,6 +321,10 @@ impl Session {
         }
         let ix = self.ix(vi);
         let (r0, c0) = (row - 1, col - 1);
+        // a protected sheet hides the formula of a Hidden cell
+        if self.has_formula_cell(vi, col, row) && self.formula_hidden(vi, col, row) {
+            return BarText::default();
+        }
         if (self.has_formula_cell(vi, col, row) || self.has_arrays(vi) || self.book.engine.is_some())
             && self.ensure_engine().is_ok()
             && let Some(e) = self.book.engine.as_ref()

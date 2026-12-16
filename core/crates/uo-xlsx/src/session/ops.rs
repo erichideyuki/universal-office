@@ -1371,25 +1371,12 @@ impl Session {
         if srch.is_empty() {
             return 0;
         }
-        let sheets: Vec<usize> = if o.all_sheets { (0..self.views.len()).collect() } else { vec![self.sel.sheet] };
+        let found = self.replace_hits(&srch, o);
         let mut steps = Vec::new();
         let mut count = 0;
         // Excel: one calculation for the whole Replace All
         let batch = self.begin_batch();
-        for sheet in sheets {
-            if sheet >= self.views.len() || self.is_chartsheet(sheet) {
-                continue;
-            }
-            let mut hits = Vec::new();
-            for (col, row) in self.cells_in(sheet, Rect { c1: 1, r1: 1, c2: MAX_COLS, r2: MAX_ROWS }) {
-                let t = self.search_text(sheet, col, row, false);
-                if srch.matches(&t) {
-                    hits.push((col, row));
-                }
-            }
-            if hits.is_empty() {
-                continue;
-            }
+        for (sheet, hits) in found {
             let pending = self.begin_cells(sheet, &hits);
             for &(col, row) in &hits {
                 if self.replace_in(sheet, col, row, &srch, repl) {
@@ -1405,6 +1392,40 @@ impl Session {
             self.after_cells();
         }
         count
+    }
+
+    /// The cells Replace All would change: per searched sheet (the active one, or every worksheet), its matches.
+    fn replace_hits(&mut self, srch: &Search<'_>, o: FindOptions) -> Vec<(usize, Vec<(u32, u32)>)> {
+        let sheets: Vec<usize> = if o.all_sheets { (0..self.views.len()).collect() } else { vec![self.sel.sheet] };
+        let mut out = Vec::new();
+        for sheet in sheets {
+            if sheet >= self.views.len() || self.is_chartsheet(sheet) {
+                continue;
+            }
+            let mut hits = Vec::new();
+            for (col, row) in self.cells_in(sheet, Rect { c1: 1, r1: 1, c2: MAX_COLS, r2: MAX_ROWS }) {
+                let t = self.search_text(sheet, col, row, false);
+                if srch.matches(&t) {
+                    hits.push((col, row));
+                }
+            }
+            if !hits.is_empty() {
+                out.push((sheet, hits));
+            }
+        }
+        out
+    }
+
+    /// Whether Replace All would write a locked cell of a protected sheet (it then changes nothing).
+    pub fn replace_all_locked(&mut self, query: &[u16], o: FindOptions) -> bool {
+        let srch = self.search(query, o);
+        if srch.is_empty() {
+            return false;
+        }
+        let found = self.replace_hits(&srch, o);
+        found.iter().any(|(vi, hits)| {
+            self.protected_el(*vi).is_some() && hits.iter().any(|&(c, r)| self.any_locked(*vi, Rect { c1: c, r1: r, c2: c, r2: r }))
+        })
     }
 
     // ---------------------------------------------------------------- panes, grid lines
