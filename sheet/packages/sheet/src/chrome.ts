@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, nameManagerDialog, defineNameDialog, filterMenu,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, nameManagerDialog, defineNameDialog, hyperlinkDialog, linkRefused, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
@@ -390,6 +390,12 @@ class SheetChrome {
       validation: () => { void validationDialog(d()); },
       nameManager: () => { void nameManagerDialog(d()); },
       defineName: () => { const env = d(); void defineNameDialog(env).then(() => env.after()); },
+      hyperlink: () => { void hyperlinkDialog(d()); },
+      clearHyperlinks: () => {
+        const why = this.el.clearHyperlinks();
+        if (why !== 'ok' && why !== 'same') { const m = linkRefused(d(), why); if (m) this.flash(m); }
+        this.after();
+      },
       pageSetup: (tab) => { void pageSetupDialog(d(), tab); },
       setPage: (change) => {
         const p = this.el.getPageSetup();
@@ -602,7 +608,7 @@ class SheetChrome {
       if (isField(path[0])) return;
       e.preventDefault();
       const items: MenuEntry[] = [
-        'cut', 'copy', 'paste', 'paste:values', 'paste:special', '-', 'cells:insert', 'cells:delete', 'clear:contents', 'clear:formats', '-', 'function', '-',
+        'cut', 'copy', 'paste', 'paste:values', 'paste:special', '-', 'cells:insert', 'cells:delete', 'clear:contents', 'clear:formats', '-', 'function', 'dlg:hyperlink', '-',
         { id: 'ctx:merge', label: { en: 'Merge', pt: 'Mesclar', es: 'Combinar' }, icon: 'cell_merge', submenu: ['merge:center', 'merge:across', 'merge:cells', 'merge:off'] },
         { id: 'ctx:rows', label: { en: 'Rows', pt: 'Linhas', es: 'Filas' }, icon: 'table_rows', submenu: ['row:height', 'row:autofit', '-', 'row:hide', 'row:unhide'] },
         { id: 'ctx:cols', label: { en: 'Columns', pt: 'Colunas', es: 'Columnas' }, icon: 'view_column', submenu: ['col:width', 'col:autofit', '-', 'col:hide', 'col:unhide'] },

@@ -51,19 +51,26 @@ type MovedCell = ((u32, u32), (u32, u32), Vec<u16>, Option<f64>);
 /// The formula changes of another sheet: `(view, [(row, col, code)])`.
 type OtherSheet = (usize, Vec<(u32, u32, Vec<u16>)>);
 
-/// The XML of the workbook a step changed besides the cells: worksheet frames and defined names.
+/// The text of one package part before and after: `(part name, before, after)`, `None` where the part does not exist
+/// (a worksheet's relationships when a hyperlink adds the first one).
+pub(crate) type PartStep = (String, [Option<Box<str>>; 2]);
+
+/// The XML of the workbook a step changed besides the cells: worksheet frames, defined names and other parts.
 #[derive(Clone, Debug, PartialEq, Default)]
 pub(crate) struct BookStep {
     /// The frames that changed.
     pub frames: Vec<FrameStep>,
     /// The defined names before and after.
     pub names: Option<(Vec<DefinedName>, Vec<DefinedName>)>,
+    /// Other parts that changed (set before the frames are read again).
+    pub parts: Vec<PartStep>,
 }
 
 impl BookStep {
     pub(crate) fn heap_bytes(&self) -> usize {
         self.frames.iter().map(|(_, b, a)| b.iter().chain(a).map(|s| s.len()).sum::<usize>()).sum::<usize>()
             + self.names.as_ref().map_or(0, |(b, a)| b.iter().chain(a).map(|d| d.name.len() + d.formula.len() + 48).sum())
+            + self.parts.iter().map(|(n, t)| n.len() + t.iter().flatten().map(|s| s.len()).sum::<usize>()).sum::<usize>()
     }
 }
 
@@ -653,6 +660,15 @@ impl Session {
     /// One side of a [`BookStep`]: the frames, the sheet model read from them, the names (the engine is rebuilt
     /// around new names).
     pub(crate) fn apply_book_step(&mut self, step: &BookStep, after: bool) {
+        // the parts first: a frame read again resolves its hyperlinks through them
+        for (name, t) in &step.parts {
+            match &t[usize::from(after)] {
+                Some(text) => self.book.pkg.set_part_text(name.clone(), text.to_string()),
+                None => {
+                    self.book.pkg.remove_part(name);
+                }
+            }
+        }
         for (si, b, a) in &step.frames {
             let side = if after { a } else { b };
             if let Some(Some(f)) = self.book.frames.get_mut(*si) {

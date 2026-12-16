@@ -6,6 +6,15 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### Sheet: Insert Link and Clear Hyperlinks
+
+- Insert › Links (new ribbon group), the Insert menu, the grid's context menu and Ctrl+K: Insert Hyperlink links the
+  selection to a web page or file address, a place in the workbook (a sheet and a cell, or a defined name) or an e-mail
+  address with a subject, with Text to display and ScreenTip; over a link it opens as Edit Hyperlink, with Remove Link.
+  The cells take the hyperlink look (underline and the theme's hyperlink color). One undo step, saved in the sheet.
+- Home › Clear › Clear hyperlinks removes the selection's links and keeps their text and look.
+- New API: `getHyperlinkState`, `setHyperlink`, `clearHyperlinks`, types `HyperlinkState`, `HyperlinkRefusal`.
+
 ### Sheet: Name Manager and Define Name
 
 - Formulas › Defined Names (new ribbon group) and the Insert menu: the Name Manager (Ctrl+F3) lists the workbook's names

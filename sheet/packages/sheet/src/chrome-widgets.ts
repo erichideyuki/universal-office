@@ -305,7 +305,7 @@ export const mergeMenu = (): MenuEntry[] => ['merge:center', 'merge:across', 'me
 export const autosumMenu = (): MenuEntry[] => ['autosum:sum', 'autosum:average', 'autosum:count', 'autosum:max', 'autosum:min', '-', 'function'];
 export const insertMenu = (): MenuEntry[] => ['cells:insertShift', '-', 'rows:insert', 'cols:insert', '-', 'sheet:insert'];
 export const deleteMenu = (): MenuEntry[] => ['cells:deleteShift', '-', 'rows:delete', 'cols:delete', '-', 'sheet:delete'];
-export const clearMenu = (): MenuEntry[] => ['clear:all', 'clear:formats', 'clear:contents'];
+export const clearMenu = (): MenuEntry[] => ['clear:all', 'clear:formats', 'clear:contents', 'clear:hyperlinks'];
 export const fillMenu = (): MenuEntry[] => ['fill:down', 'fill:right'];
 export const freezeMenu = (): MenuEntry[] => ['freeze:panes', 'freeze:topRow', 'freeze:firstCol', '-', 'freeze:off'];
 export const findMenu = (): MenuEntry[] => ['find', 'replace', 'goto'];

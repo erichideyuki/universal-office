@@ -673,7 +673,7 @@ impl Session {
         if *after == *before {
             return Ok(None);
         }
-        Ok(Some(BookStep { frames: vec![(si, [prefix.clone(), before], [prefix, after.into_boxed_str()])], names: None }))
+        Ok(Some(BookStep { frames: vec![(si, [prefix.clone(), before], [prefix, after.into_boxed_str()])], ..Default::default() }))
     }
 
     /// Paste Special's validations: each validation of view `src` that covers part of `clip`, cut to it and moved so

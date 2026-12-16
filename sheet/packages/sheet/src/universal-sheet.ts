@@ -964,7 +964,7 @@ export class UniversalSheetElement extends HTMLElement {
   private static readonly STRUCT_LABELS = new Set([
     'merge', 'unmerge', 'freeze', 'gridlines', 'columnWidth', 'rowHeight', 'hide', 'unhide',
     'insertRows', 'insertCols', 'deleteRows', 'deleteCols', 'insertCells', 'deleteCells', 'sort', 'removeDuplicates', 'filter',
-    'validation', 'clearValidation', 'pasteSpecial',
+    'validation', 'clearValidation', 'pasteSpecial', 'hyperlink',
   ]);
 
   /**
@@ -2284,6 +2284,32 @@ export class UniversalSheetElement extends HTMLElement {
     return r ? (r.result as 'ok' | 'same' | NameRefusal) : 'error';
   }
 
+  // ───────────────────────── HYPERLINKS ─────────────────────────
+
+  /** What Insert Link opens on: the active cell's hyperlink, and the text to display (`null`: a formula or several cells, not editable). */
+  getHyperlinkState(): HyperlinkState {
+    const r = this.read('hyperlink_state') as HyperlinkState | undefined;
+    return r ?? { has: false, target: null, location: null, tooltip: null, text: null };
+  }
+
+  /**
+   * Insert Link's OK: an address (`target`: a web page, a file or `mailto:`) or a place in the workbook (`location`: `Sheet!A1` or a
+   * defined name), one of the two, on the selection. An empty cell gets the address or the place as its text; `text` replaces the
+   * active cell's text (one cell, no formula). The cells take the Hyperlink look (underline, the theme's hyperlink color). Links inside
+   * the selection are replaced. One undo step.
+   */
+  setHyperlink(link: { target?: string; location?: string; tooltip?: string; text?: string }): 'ok' | 'same' | HyperlinkRefusal {
+    const r = this.route('set_hyperlink', [link.target ?? '', link.location ?? '', link.tooltip ?? '', link.text ?? ''],
+      { structural: true, kind: 'hyperlink' });
+    return r ? (r.result as 'ok' | 'same' | HyperlinkRefusal) : 'error';
+  }
+
+  /** Clear Hyperlinks (Home › Clear) and Remove Link: the selection's links go; the cells keep their text and look. One undo step. */
+  clearHyperlinks(): 'ok' | 'same' | HyperlinkRefusal {
+    const r = this.route('clear_hyperlinks', [], { structural: true, kind: 'hyperlink' });
+    return r ? (r.result as 'ok' | 'same' | HyperlinkRefusal) : 'error';
+  }
+
   // ───────────────────────── DATA VALIDATION ─────────────────────────
 
   /** What Data Validation opens on: the active cell's validation and what the selection holds. */
@@ -3353,6 +3379,23 @@ export interface SheetPageSetup {
  * failed.
  */
 export type PageSetupRefusal = 'noSheet' | 'scale' | 'fit' | 'firstPage' | 'margins' | 'tooLong' | 'area' | 'titleRows' | 'titleCols' | 'error';
+
+/** The active cell's hyperlink as Insert Link opens on it; `text` is null when the text to display cannot be changed (a formula or
+ * several cells). */
+export interface HyperlinkState {
+  has: boolean;
+  target: string | null;
+  location: string | null;
+  tooltip: string | null;
+  text: string | null;
+}
+
+/**
+ * Why a link was not set or cleared: `noSheet` (no sheet open), `address` (neither an address nor a place, both, or an address over
+ * 2,079 characters), `location` (the place is no cell of a known sheet and no defined name), `partial` (the selection cuts an existing
+ * link), `large` (the selection is too big); `error` = the command failed.
+ */
+export type HyperlinkRefusal = 'noSheet' | 'address' | 'location' | 'partial' | 'large' | 'error';
 
 /** A defined name as the Name Manager lists it: `scope` is the index of its sheet tab (`null`: the workbook); `refersTo` is in the
  * formula language. */

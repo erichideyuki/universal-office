@@ -2089,6 +2089,28 @@ arrow is painted. Not done: typed formulas are not checked before they are commi
 of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
 (as Excel).
 
+### Hyperlinks (`session/links.rs`, `save/hyperlinks.rs`; added 2026-12-16)
+
+Not a port, and nothing here was measured in Excel. `hyperlink_state()` reads the active cell's link from the frame's
+`<hyperlinks>` (the address through the sheet's relationships), with the text to display only for one cell (or the active
+merge) that holds no formula. `set_hyperlink(spec)` takes exactly one of an address (at most `MAX_LINK_LEN` UTF-16 units)
+or a place (`Sheet!A1` with a known sheet, an A1 reference, or a defined name that is not hidden). The link covers the
+whole selection (a whole column links `A1:A1048576`), widened to the one link that holds it, so one cell of `B2:C3` edits
+or clears all of `B2:C3`; the look and the text go only to cells of the used range. Links wholly inside are replaced; one
+that only overlaps is refused (`Partial`), where Excel would split it. The new element is written in the order `ref`,
+`r:id`, `location`, `tooltip`, `display`, the `<hyperlinks>` block before the elements that follow it in `CT_Worksheet`;
+`r:id` is always spelled so (the reader looks for it), with its own `xmlns:r` when the root binds `r` otherwise. An
+address gets a new external relationship, and relationships no kept link uses go. Text: the given text on the active cell,
+else the address or place only when that cell is empty. It is written as typed when the cell then shows it (`5` stays a
+number), else with the text prefix (`007`, `1/2`, `TRUE`); a leading `=`, `@`, `'` or a sign before something that is no
+number always gets it. Look: each cell's font gets a single underline and the theme's `hlink` color (`#0563C1` without a
+theme), not the built-in Hyperlink cell style. The same link, look and text again change nothing (`Ok(false)`, no undo
+step). `clear_hyperlinks()` removes the selection's links (the cells keep text and look, as Excel's Clear Hyperlinks
+without its Clear Formats). Both are one undo step (label `hyperlink`): the cells, the frame and the relationships part
+through `BookStep.parts`. Not done: Create New Document and Browse; a Text to display over several cells. The dialog
+(`chrome-dialogs.ts`) gives a web address typed without a scheme `http://`, as Excel does, and keeps a `mailto:`'s cc and
+body.
+
 ### Defined names (`session/names.rs`, `save/tabs.rs` `rename_name`, `uo_calc::sheets::rename_name_refs`; added 2026-12-16)
 
 Not a port. `defined_names()` lists the user's names (not `hidden`, not `_xlnm.`), with the scope as a view index and Refers

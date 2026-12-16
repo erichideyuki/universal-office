@@ -22,8 +22,9 @@ use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
     AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
-    LinesRefusal, MergeKind, NameRefusal, NumFmtArg, PageSetup, PageSetupRefusal, PasteOp, PasteRefusal, PasteSpecial, PasteWhat, Rect,
-    Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal, ValidationRule, ValidationState,
+    LinesRefusal, LinkRefusal, LinkSpec, MergeKind, NameRefusal, NumFmtArg, PageSetup, PageSetupRefusal, PasteOp, PasteRefusal,
+    PasteSpecial, PasteWhat, Rect, Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal, ValidationRefusal, ValidationRule,
+    ValidationState,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -691,6 +692,33 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             }
             name_result(s.delete_defined_names(&which))
         }
+        // hyperlink_state: what Insert Link opens on `{"has":b,"target":s|null,"location":s|null,"tooltip":s|null,
+        // "text":s|null}` (`text` null: the text to display cannot be changed here)
+        "hyperlink_state" => {
+            let st = s.hyperlink_state();
+            let o = |v: &Option<String>| v.as_deref().map_or("null".to_owned(), js);
+            (
+                format!(
+                    "{{\"has\":{},\"target\":{},\"location\":{},\"tooltip\":{},\"text\":{}}}",
+                    st.has,
+                    o(&st.target),
+                    o(&st.location),
+                    o(&st.tooltip),
+                    o(&st.text)
+                ),
+                false,
+            )
+        }
+        // set_hyperlink target location tooltip text: an address or a place on the selection (one of the two; empty
+        // values are absent); `"ok"`, `"same"` or the refusal (`noSheet`, `address`, `location`, `partial`, `large`,
+        // `error`)
+        "set_hyperlink" => {
+            let at = |i: usize| Some(args.get(i).copied().unwrap_or("").to_owned()).filter(|t| !t.is_empty());
+            let spec = LinkSpec { target: at(0), location: at(1), tooltip: at(2), text: at(3) };
+            link_result(s.set_hyperlink(&spec))
+        }
+        // clear_hyperlinks: the selection's hyperlinks go (the cells keep their look and text)
+        "clear_hyperlinks" => link_result(s.clear_hyperlinks()),
         // validation_state: what Data Validation opens on `{"rule":{…}|null,"mixed":b,"partial":b,"locked":b}`
         "validation_state" => (validation_state_json(&s.validation_state()), false),
         // set_validation kind operator source1 source2 flags errorStyle promptTitle prompt errorTitle error: flags = four
@@ -1601,6 +1629,13 @@ fn paste_result(r: Result<bool, PasteRefusal>) -> (String, bool) {
     match r {
         Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
         Err(why) => (js(why.name()), false),
+    }
+}
+
+fn link_result(r: Result<bool, LinkRefusal>) -> (String, bool) {
+    match r {
+        Ok(changed) => (js(if changed { "ok" } else { "same" }), changed),
+        Err(why) => (js(why.code()), false),
     }
 }
 

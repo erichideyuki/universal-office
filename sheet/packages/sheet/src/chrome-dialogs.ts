@@ -5,7 +5,7 @@
 import { uiDecimal, uiLocale, dialogTabs, openDialog, promptDialog, type CommandRegistry, type UiLang } from '@universal-office/ui';
 import type {
   UniversalSheetElement, SheetRange, SheetValidation, ValidationKind, ValidationRefusal, PasteWhat, PasteOperation, PasteRefusal,
-  SheetPageSetup, PageSetupRefusal, SheetDefinedName, NameRefusal,
+  SheetPageSetup, PageSetupRefusal, SheetDefinedName, NameRefusal, HyperlinkRefusal,
 } from './universal-sheet.js';
 import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
@@ -1435,6 +1435,215 @@ export async function nameManagerDialog(env: DialogEnv): Promise<void> {
     },
   });
   list.addEventListener('dblclick', () => void run('edit'));
+  await h.result;
+  env.after();
+}
+
+const LINK_REFUSED: Record<Exclude<HyperlinkRefusal, 'error'>, Tx> = {
+  noSheet: { en: '⚠ Open a worksheet first', pt: '⚠ Abra uma planilha primeiro', es: '⚠ Abre una hoja primero' },
+  address: { en: '⚠ Type an address of up to 2,079 characters', pt: '⚠ Digite um endereço de até 2.079 caracteres', es: '⚠ Escribe una dirección de hasta 2079 caracteres' },
+  location: { en: "⚠ Reference isn't valid", pt: '⚠ A referência não é válida', es: '⚠ La referencia no es válida' },
+  partial: {
+    en: '⚠ The selection cuts across a link: select all of its cells or none',
+    pt: '⚠ A seleção corta um link: selecione todas as células dele ou nenhuma',
+    es: '⚠ La selección corta un vínculo: selecciona todas sus celdas o ninguna',
+  },
+  large: { en: '⚠ The selection is too large for a link', pt: '⚠ A seleção é grande demais para um link', es: '⚠ La selección es demasiado grande para un vínculo' },
+};
+
+/** The message of a link refusal (null for `error`, already reported). */
+export function linkRefused(env: DialogEnv, why: string): string | null {
+  return why in LINK_REFUSED ? tx(env, LINK_REFUSED[why as Exclude<HyperlinkRefusal, 'error'>]) : null;
+}
+
+/** A sheet name as a reference writes it: quoted when it is not a plain name (`'Q1 2026'!A1`). */
+function sheetPart(name: string): string {
+  return /^[A-Za-z_][A-Za-z0-9_.]*$/.test(name) && !/^[A-Za-z]{1,3}\d+$/.test(name) ? name : `'${name.replace(/'/g, "''")}'`;
+}
+
+/** A place in the workbook split as the dialog shows it: the sheet (or the defined name) and the cell. */
+function splitPlace(loc: string, sheets: string[]): { sheet: string | null; name: string | null; cell: string } {
+  const bang = loc.lastIndexOf('!');
+  if (bang >= 0) {
+    let sh = loc.slice(0, bang);
+    if (sh.startsWith("'") && sh.endsWith("'") && sh.length >= 2) sh = sh.slice(1, -1).replace(/''/g, "'");
+    const at = sheets.find((n) => n.toLowerCase() === sh.toLowerCase()) ?? null;
+    return { sheet: at, name: null, cell: loc.slice(bang + 1) };
+  }
+  return /^\$?[A-Za-z]{1,3}\$?\d+(:\$?[A-Za-z]{1,3}\$?\d+)?$/.test(loc) ? { sheet: null, name: null, cell: loc } : { sheet: null, name: loc, cell: '' };
+}
+
+/** `mailto:` split into the address, the subject and the rest of the query (cc, body…), which the dialog does not show
+ * and keeps. */
+function splitMail(target: string): { to: string; subject: string; rest: string[] } {
+  const body = target.slice('mailto:'.length);
+  const q = body.indexOf('?');
+  const dec = (v: string): string => { try { return decodeURIComponent(v); } catch { return v; } };
+  const to = dec(q < 0 ? body : body.slice(0, q));
+  const params = q < 0 ? [] : body.slice(q + 1).split('&').filter(Boolean);
+  const sub = params.find((p) => /^subject=/i.test(p));
+  return { to, subject: sub ? dec(sub.slice('subject='.length).replace(/\+/g, ' ')) : '', rest: params.filter((p) => p !== sub) };
+}
+
+/** An address as Insert Link takes it: a web address typed without a scheme (`www.example.com`) gets `http://`, as in
+ * Excel; a scheme, a path or a place inside a file is kept. */
+function webAddress(v: string): string {
+  if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(v) || /^[\\/.#~]/.test(v)) return v;
+  return /^[^\s/\\]+\.[^\s/\\]+/.test(v) ? `http://${v}` : v;
+}
+
+/**
+ * Insert Link (Ctrl+K) and Edit Hyperlink: Link to an existing file or web page (the address), a place in this document (a sheet and
+ * a cell, or a defined name) or an e-mail address (with a subject, as `mailto:`); Text to display (only for one cell that is no
+ * formula); ScreenTip. Edit Hyperlink adds Remove Link. A refused address or place keeps the dialog open; a refusal over
+ * the selection (it cuts a link, or is too large) closes it, since the selection has to change first.
+ */
+export async function hyperlinkDialog(env: DialogEnv): Promise<void> {
+  const st = env.el.getHyperlinkState();
+  const sheets = env.el.getSheetNames();
+  const input = (value: string): HTMLInputElement => {
+    const i = document.createElement('input');
+    i.type = 'text';
+    i.value = value;
+    return i;
+  };
+  const isMail = !!st.target && /^mailto:/i.test(st.target);
+  const mail = isMail ? splitMail(st.target!) : { to: '', subject: '', rest: [] as string[] };
+  const place = st.location ? splitPlace(st.location, sheets) : { sheet: null, name: null, cell: '' };
+
+  // Existing File or Web Page
+  const address = input(st.target && !isMail ? st.target : '');
+  const webPane = document.createElement('div');
+  webPane.className = 'us-fmt-pane';
+  webPane.append(field(tx(env, { en: 'Address:', pt: 'Endereço:', es: 'Dirección:' }), address));
+
+  // Place in This Document: the cell reference, then the sheets and the defined names
+  const cell = input(place.cell || 'A1');
+  const where = document.createElement('select');
+  where.size = 8;
+  where.className = 'us-sheet-list';
+  where.style.width = '100%';
+  const group = (label: Tx, items: [string, string][]): void => {
+    if (!items.length) return;
+    const g = document.createElement('optgroup');
+    g.label = tx(env, label);
+    for (const [v, l] of items) {
+      const o = document.createElement('option');
+      o.value = v;
+      o.textContent = l;
+      g.appendChild(o);
+    }
+    where.appendChild(g);
+  };
+  group({ en: 'Cell Reference', pt: 'Referência de Célula', es: 'Referencia de celda' }, sheets.map((n, i): [string, string] => [`s:${i}`, n]));
+  const names = env.el.getDefinedNames().filter((n) => n.scope === null || n.scope === env.el.activeSheet);
+  group({ en: 'Defined Names', pt: 'Nomes Definidos', es: 'Nombres definidos' }, names.map((n): [string, string] => [`n:${n.name}`, n.name]));
+  if (place.name) where.value = `n:${names.find((n) => n.name.toLowerCase() === place.name!.toLowerCase())?.name ?? place.name}`;
+  else {
+    const i = place.sheet === null ? env.el.activeSheet : sheets.indexOf(place.sheet);
+    where.value = `s:${i < 0 ? env.el.activeSheet : i}`;
+  }
+  const syncCell = (): void => { cell.disabled = where.value.startsWith('n:'); };
+  where.addEventListener('change', syncCell);
+  syncCell();
+  const placePane = document.createElement('div');
+  placePane.className = 'us-fmt-pane';
+  placePane.append(
+    field(tx(env, { en: 'Type the cell reference:', pt: 'Digite a referência da célula:', es: 'Escribe la referencia de celda:' }), cell),
+    field(tx(env, { en: 'Or select a place in this document:', pt: 'Ou selecione um local neste documento:', es: 'O selecciona un lugar de este documento:' }), where),
+  );
+
+  // E-mail Address
+  const to = input(mail.to);
+  const subject = input(mail.subject);
+  const mailPane = document.createElement('div');
+  mailPane.className = 'us-fmt-pane';
+  mailPane.append(
+    field(tx(env, { en: 'E-mail address:', pt: 'Endereço de email:', es: 'Dirección de correo electrónico:' }), to),
+    field(tx(env, { en: 'Subject:', pt: 'Assunto:', es: 'Asunto:' }), subject),
+  );
+
+  // what the link already holds goes back unchanged unless its fields are edited (a place this list cannot show, a
+  // file address typed elsewhere)
+  const start = st.location ? 'place' : isMail ? 'mail' : 'web';
+  const touched = new Set<string>();
+  for (const [tab, els] of [['web', [address]], ['place', [cell, where]], ['mail', [to, subject]]] as const) {
+    for (const e of els) { e.addEventListener('input', () => touched.add(tab)); e.addEventListener('change', () => touched.add(tab)); }
+  }
+  const tabs = dialogTabs([
+    { id: 'web', label: tx(env, { en: 'Existing File or Web Page', pt: 'Arquivo ou Página da Web Existente', es: 'Archivo o página web existente' }), body: webPane },
+    { id: 'place', label: tx(env, { en: 'Place in This Document', pt: 'Colocar neste Documento', es: 'Lugar de este documento' }), body: placePane },
+    { id: 'mail', label: tx(env, { en: 'E-mail Address', pt: 'Endereço de Email', es: 'Dirección de correo electrónico' }), body: mailPane },
+  ], start);
+
+  // Text to display follows what is typed until it is edited (as in Excel), when the cell has no text yet
+  const text = input(st.text ?? tx(env, { en: '<<Selection in Document>>', pt: '<<Seleção no Documento>>', es: '<<Selección en el documento>>' }));
+  text.disabled = st.text === null;
+  let follow = st.text === '';
+  text.addEventListener('input', () => { follow = false; });
+  const echo = (v: () => string) => (): void => { if (follow) text.value = v(); };
+  address.addEventListener('input', echo(() => address.value));
+  to.addEventListener('input', echo(() => (to.value ? `mailto:${to.value}` : '')));
+  const tip = input(st.tooltip ?? '');
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  body.append(
+    field(tx(env, { en: 'Text to display:', pt: 'Texto para exibição:', es: 'Texto:' }), text),
+    tabs.el,
+    field(tx(env, { en: 'ScreenTip:', pt: 'Dica de tela:', es: 'Info. en pantalla:' }), tip),
+  );
+
+  const target = (): { target?: string; location?: string; focus: HTMLInputElement | HTMLSelectElement } => {
+    const t = tabs.current();
+    if (st.has && t === start && !touched.has(t)) {
+      return st.location ? { location: st.location, focus: cell } : { target: st.target ?? '', focus: t === 'mail' ? to : address };
+    }
+    if (t === 'place') {
+      if (where.value.startsWith('n:')) return { location: where.value.slice(2), focus: where };
+      const i = where.value.startsWith('s:') ? Number(where.value.slice(2)) : env.el.activeSheet;
+      const sh = sheets[Number.isFinite(i) ? i : env.el.activeSheet] ?? '';
+      const c = cell.value.trim();
+      return { location: c ? `${sheetPart(sh)}!${c}` : '', focus: cell };
+    }
+    if (t === 'mail') {
+      const a = to.value.trim().replace(/^mailto:/i, '');
+      const sub = subject.value.trim();
+      const query = [...(sub ? [`subject=${encodeURIComponent(sub)}`] : []), ...mail.rest].join('&');
+      return { target: a ? `mailto:${a}${query ? `?${query}` : ''}` : '', focus: to };
+    }
+    return { target: webAddress(address.value.trim()), focus: address };
+  };
+  const actions = st.has
+    ? [{ id: 'remove', label: { en: 'Remove Link', pt: 'Remover Link', es: 'Quitar vínculo' } }, ...OK_CANCEL]
+    : OK_CANCEL;
+  const h = openDialog({
+    title: st.has ? { en: 'Edit Hyperlink', pt: 'Editar Hiperlink', es: 'Modificar hipervínculo' } : { en: 'Insert Hyperlink', pt: 'Inserir Hiperlink', es: 'Insertar hipervínculo' },
+    body, layer: env.layer, lang: env.lang, width: 540, actions,
+    onAction: (id) => {
+      if (id === 'remove') {
+        const why = env.el.clearHyperlinks();
+        if (why !== 'ok' && why !== 'same') { const m = linkRefused(env, why); if (m) env.flash(m); }
+        return true;
+      }
+      if (id !== 'ok') return true;
+      const t = target();
+      // the text goes along whenever it can be changed: the engine writes it only when the cell shows something else
+      const changed = !text.disabled && text.value !== '';
+      const why = env.el.setHyperlink({
+        ...(t.target !== undefined ? { target: t.target } : {}),
+        ...(t.location !== undefined ? { location: t.location } : {}),
+        tooltip: tip.value,
+        ...(changed ? { text: text.value } : {}),
+      });
+      if (why === 'ok' || why === 'same') return true;
+      const m = linkRefused(env, why);
+      if (m) env.flash(m);
+      if (why !== 'address' && why !== 'location') return true;
+      t.focus.focus();
+      return false;
+    },
+  });
+  queueMicrotask(() => (tabs.current() === 'place' ? cell : tabs.current() === 'mail' ? to : address).focus());
   await h.result;
   env.after();
 }

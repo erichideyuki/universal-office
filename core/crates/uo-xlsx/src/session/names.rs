@@ -281,7 +281,7 @@ impl Session {
         if before == after {
             return false;
         }
-        let book = super::lines::BookStep { frames: Vec::new(), names: Some((before, after)) };
+        let book = super::lines::BookStep { names: Some((before, after)), ..Default::default() };
         self.apply_book_step(&book, true);
         self.push_undo_with("name", Vec::new(), Some(Box::new(book)));
         self.dirty_sheets.insert(self.sel.sheet);

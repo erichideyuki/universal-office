@@ -504,6 +504,31 @@ test('defined names: the list, a new name in the formula language, a rename that
   ed.free();
 });
 
+test('hyperlinks: the state, an address with its text and tip, a place in the workbook, refusals, clear and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  ed.cmd('select', 'B1');
+  assert.deepEqual(ed.cmd('hyperlink_state').result, { has: false, target: null, location: null, tooltip: null, text: '' });
+  assert.equal(ed.cmd('set_hyperlink', 'https://x.example/', '', 'Dica', '').result, 'ok');
+  assert.deepEqual(ed.cmd('hyperlink_state').result,
+    { has: true, target: 'https://x.example/', location: null, tooltip: 'Dica', text: 'https://x.example/' });
+  assert.equal(ed.cmd('display', 2, 1).result, 'https://x.example/');
+  // a place in the workbook, with the text given
+  ed.cmd('select', 'C2');
+  assert.equal(ed.cmd('set_hyperlink', '', 'Planilha1!A1', '', 'Ir').result, 'ok');
+  assert.equal(ed.cmd('display', 3, 2).result, 'Ir');
+  assert.equal(ed.cmd('hyperlink_state').result.location, 'Planilha1!A1');
+  assert.equal(ed.cmd('set_hyperlink', '', '', '', '').result, 'address');
+  assert.equal(ed.cmd('set_hyperlink', '', 'Nada!A1', '', '').result, 'location');
+  // clear keeps the text, undo brings the link back
+  assert.equal(ed.cmd('clear_hyperlinks').result, 'ok');
+  assert.equal(ed.cmd('hyperlink_state').result.has, false);
+  assert.equal(ed.cmd('display', 3, 2).result, 'Ir');
+  assert.equal(ed.cmd('clear_hyperlinks').result, 'same');
+  ed.cmd('undo');
+  assert.equal(ed.cmd('hyperlink_state').result.location, 'Planilha1!A1');
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

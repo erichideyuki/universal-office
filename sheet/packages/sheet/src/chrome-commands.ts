@@ -64,6 +64,10 @@ export interface ChromeCtl {
   /** Formulas › Defined Names: the Name Manager, and Define Name (the New Name dialog over the selection) */
   nameManager(): void;
   defineName(): void;
+  /** Insert › Link (Ctrl+K): Insert Hyperlink, or Edit Hyperlink over a cell that has one */
+  hyperlink(): void;
+  /** Home › Clear › Clear Hyperlinks: flashes a refusal */
+  clearHyperlinks(): void;
   /** Page Layout › Page Setup: the dialog on a tab; `setPage` changes the active sheet's setup and flashes a refusal */
   pageSetup(tab?: 'page' | 'margins' | 'headerFooter' | 'sheet'): void;
   setPage(change: (p: SheetPageSetup) => void): void;
@@ -131,6 +135,7 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'fill:right', label: L('Fill right', 'Preencher à direita', 'Rellenar hacia la derecha'), icon: 'arrow_forward', shortcut: 'Ctrl+R', supports: has('fill'), isEnabled: loaded, run: () => el.fill('right') });
   cmd({ id: 'clear:all', label: L('Clear all', 'Limpar tudo', 'Borrar todo'), icon: 'delete_sweep', supports: has('clear'), isEnabled: loaded, run: () => el.clear('all') });
   cmd({ id: 'clear:formats', label: L('Clear formats', 'Limpar formatos', 'Borrar formatos'), icon: 'format_clear', supports: has('clear'), isEnabled: loaded, run: () => el.clear('formats') });
+  cmd({ id: 'clear:hyperlinks', label: L('Clear hyperlinks', 'Limpar hiperlinks', 'Borrar hipervínculos'), icon: 'link_off', supports: has('clearHyperlinks'), isEnabled: loaded, run: () => ctl.clearHyperlinks() });
   cmd({ id: 'clear:contents', label: L('Clear contents', 'Limpar conteúdo', 'Borrar contenido'), icon: 'ink_eraser', shortcut: 'Delete', supports: has('clear'), isEnabled: loaded, run: () => el.clear('contents') });
   cmd({ id: 'find', label: L('Find…', 'Localizar…', 'Buscar…'), icon: 'search', shortcut: 'Ctrl+F', supports: has('find'), isEnabled: loaded, run: () => ctl.find(false) });
   cmd({ id: 'replace', label: L('Replace…', 'Substituir…', 'Reemplazar…'), icon: 'find_replace', shortcut: 'Ctrl+H', supports: has('replaceAll'), isEnabled: loaded, run: () => ctl.find(true) });
@@ -192,6 +197,8 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'filter:reapply', label: L('Reapply', 'Reaplicar', 'Volver a aplicar'), icon: 'refresh', supports: has('reapplyFilter'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('reapply') });
   cmd({ id: 'data:removeDuplicates', label: L('Remove duplicates…', 'Remover duplicatas…', 'Quitar duplicados…'), icon: 'remove_done', supports: has('removeDuplicates'), isEnabled: loaded, run: () => ctl.removeDuplicates() });
   cmd({ id: 'data:validation', label: L('Data validation…', 'Validação de dados…', 'Validación de datos…'), icon: 'list_alt', supports: has('setValidation'), isEnabled: loaded, run: () => ctl.validation() });
+  // Insert › Links
+  cmd({ id: 'dlg:hyperlink', label: L('Link…', 'Link…', 'Vínculo…'), icon: 'link', shortcut: 'Ctrl+K', supports: has('setHyperlink'), isEnabled: loaded, run: () => ctl.hyperlink() });
   // Formulas › Defined Names
   cmd({ id: 'dlg:nameManager', label: L('Name Manager…', 'Gerenciador de Nomes…', 'Administrador de nombres…'), icon: 'bookmarks', shortcut: 'Ctrl+F3', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.nameManager() });
   cmd({ id: 'dlg:defineName', label: L('Define Name…', 'Definir Nome…', 'Definir nombre…'), icon: 'bookmark_add', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.defineName() });
