@@ -228,6 +228,141 @@ fn tidy(xml: &str, container: &str, child: &str) -> Result<String, SaveError> {
     })
 }
 
+/// Each `name` element's attribute `at` rewritten by `f` (`None` from `f`: kept as is). `None`: nothing changed.
+pub(crate) fn map_attr(xml: &str, name: &str, at: &str, mut f: impl FnMut(&str) -> Option<String>) -> Result<Option<String>, SaveError> {
+    let mut changed = false;
+    let out = each_element(xml, name, |el| {
+        let tag = start_tag(el);
+        if let Some((v, r)) = attr(tag, at)?
+            && let Some(n) = f(&v)
+            && n != v
+        {
+            changed = true;
+            return Ok(Some(format!("{}{}", with_attr(tag, r, &n), &el[tag.len()..])));
+        }
+        Ok(Some(el.to_owned()))
+    })?;
+    Ok(changed.then_some(out))
+}
+
+/// Where `<customSheetViews>` starts (its views hold `<autoFilter>`s of their own, not the worksheet's).
+fn custom_views_at(xml: &str) -> Result<usize, SaveError> {
+    Ok(Rx::new(r"<(?:[A-Za-z_][\w.-]*:)?customSheetViews[\s/>]")?.find(xml, 0).map_or(xml.len(), |m| m.start()))
+}
+
+/// The worksheet's `<autoFilter>` element (its direct child, not a custom view's) in a frame suffix.
+pub(crate) fn auto_filter_element(xml: &str) -> Result<Option<String>, SaveError> {
+    let xml = &xml[..custom_views_at(xml)?];
+    let mut found = None;
+    each_element(xml, "autoFilter", |el| {
+        if found.is_none() {
+            found = Some(el.to_owned());
+        }
+        Ok(Some(el.to_owned()))
+    })?;
+    Ok(found)
+}
+
+/// The frame suffix with its `<autoFilter>` replaced by `block` (`None`: removed), or `block` inserted where the
+/// schema puts it (before `<sortState>`, `<mergeCells>` and what follows them).
+pub(crate) fn put_auto_filter(xml: &str, block: Option<&str>) -> Result<String, SaveError> {
+    let (head, tail) = xml.split_at(custom_views_at(xml)?);
+    let mut placed = false;
+    let mut out = each_element(head, "autoFilter", |_| {
+        if placed {
+            return Ok(None);
+        }
+        placed = true;
+        Ok(block.map(str::to_owned))
+    })?;
+    out.push_str(tail);
+    let Some(block) = block else { return Ok(out) };
+    if placed {
+        return Ok(out);
+    }
+    let p = Rx::new(r"</((?:[A-Za-z_][\w.-]*:)?)worksheet>")?
+        .find(&out, 0)
+        .and_then(|m| m.group(1))
+        .map(|r| out[r].to_owned())
+        .unwrap_or_default();
+    let block = if p.is_empty() {
+        block.to_owned()
+    } else {
+        block
+            .replacen("<autoFilter", &format!("<{p}autoFilter"), 1)
+            .replace("</autoFilter>", &format!("</{p}autoFilter>"))
+            .replace("<filter", &format!("<{p}filter"))
+            .replace("</filter", &format!("</{p}filter"))
+    };
+    let mut at: Option<usize> = None;
+    for name in ["sortState", "dataConsolidate", "customSheetViews", "mergeCells"].iter().chain(super::frame::AFTER_MERGES.iter()) {
+        if let Some(m) = Rx::new(&format!(r"<{p}{name}[\s/>]"))?.find(&out, 0)
+            && at.is_none_or(|a| m.start() < a)
+        {
+            at = Some(m.start());
+        }
+    }
+    let at = at.or_else(|| out.rfind(&format!("</{p}worksheet>"))).unwrap_or(out.len());
+    Ok(format!("{}{}{}", &out[..at], block, &out[at..]))
+}
+
+/// One `<filterColumn colId="col">` of an `<autoFilter>` element replaced by `column` (`None`: removed).
+pub(crate) fn put_filter_column(el: &str, col: u32, column: Option<&str>) -> Result<String, SaveError> {
+    let id = col.to_string();
+    let mut x = each_element(el, "filterColumn", |c| {
+        Ok(attr(start_tag(c), "colId")?.is_none_or(|(v, _)| uo_jsnum::text::trim(&v) != id).then(|| c.to_owned()))
+    })?;
+    if let Some(column) = column {
+        let tag = start_tag(&x).to_owned();
+        if tag.ends_with("/>") {
+            let name = tag[1..]
+                .split(|ch: char| uo_jsnum::text::is_js_space(ch) || ch == '/' || ch == '>')
+                .next()
+                .unwrap_or("autoFilter")
+                .to_owned();
+            x = format!("{}>{column}</{name}>{}", uo_jsnum::text::trim_end(&tag[..tag.len() - 2]), &x[tag.len()..]);
+        } else if let Some(i) = x.rfind("</") {
+            x.insert_str(i, column);
+        }
+    }
+    Ok(x)
+}
+
+/// The plain criteria of one filter column: its values and whether blanks pass (`None`: criteria that are not a value list).
+pub(crate) type FilterValues = Option<(Vec<String>, bool)>;
+
+/// The `colId`s of an `<autoFilter>` element's filter columns, each with whether its criteria are a plain value list
+/// (`<filters>` of `<filter val>` and `blank`, no date groups) and that list: `(col, Some((values, blanks)))`.
+pub(crate) fn filter_columns(el: &str) -> Result<Vec<(u32, FilterValues)>, SaveError> {
+    let mut out = Vec::new();
+    let val = Rx::new(r#"<(?:[A-Za-z_][\w.-]*:)?filter\s[^>]*?\bval\s*=\s*(?:"([^"]*)"|'([^']*)')"#)?;
+    each_element(el, "filterColumn", |c| {
+        let tag = start_tag(c);
+        let Some(id) = attr(tag, "colId")?.and_then(|(v, _)| uo_jsnum::text::trim(&v).parse::<u32>().ok()) else {
+            return Ok(Some(c.to_owned()));
+        };
+        let inner = &c[tag.len()..];
+        let plain = Rx::new(r"<(?:[A-Za-z_][\w.-]*:)?filters[\s/>]")?.find(inner, 0).is_some()
+            && Rx::new(r"<(?:[A-Za-z_][\w.-]*:)?(?:dateGroupItem|customFilters|top10|dynamicFilter|colorFilter|iconFilter)[\s/>]")?
+                .find(inner, 0)
+                .is_none();
+        let crit = if plain {
+            let ft = Rx::new(r"<(?:[A-Za-z_][\w.-]*:)?filters\b[^>]*>")?
+                .find(inner, 0)
+                .map(|m| inner[m.start()..m.end()].to_owned())
+                .unwrap_or_default();
+            let blanks = attr(&format!(" {}", ft.trim_start_matches('<')), "blank")?.is_some_and(|(v, _)| v == "1" || v == "true");
+            let vals = val.find_all(inner).iter().filter_map(|m| m.group(1).or_else(|| m.group(2)).map(|r| unescape(&inner[r]))).collect();
+            Some((vals, blanks))
+        } else {
+            None
+        };
+        out.push((id, crit));
+        Ok(Some(c.to_owned()))
+    })?;
+    Ok(out)
+}
+
 /// The frame text (prefix or suffix of a worksheet part) after the change; `None` when nothing changed.
 pub(crate) fn shift_frame(xml: &str, fs: &FrameShift<'_>) -> Result<Option<String>, SaveError> {
     let mut x = xml.to_owned();

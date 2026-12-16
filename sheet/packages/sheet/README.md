@@ -181,6 +181,8 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
     Font and Fill tabs), Clear formats.
   - **Tools** — Calculate now. **Help** — Keyboard shortcuts, About.
 - Home › Cells: Insert and Delete (cells, rows, columns; Ctrl+Shift+= and Ctrl+-).
+- Data (ribbon tab and menu) and Home › Editing › Sort & Filter: Sort A to Z, Sort Z to A, Custom sort (three levels,
+  headers), Filter (Ctrl+Shift+L), Clear, Reapply, Remove Duplicates; the filter arrow's menu (sort, clear, search, values).
 - Context menu on the grid (cut, copy, paste, paste values, insert, delete, insert function,
   clear, merge, rows, columns, Format Cells), drag and drop of a spreadsheet
   to open it, unsaved-changes prompt on leaving the page.
@@ -290,6 +292,8 @@ sheet.use({
 | `getCellFormat()` | Formatting of the active cell (font, fill, alignment, wrap, number format code, merged). |
 | `merge('center' \| 'across' \| 'cells')` · `unmerge()` · `mergeLosesData()` | Merge cells (only the upper-left value is kept, like Excel). |
 | `insertCells('down' \| 'right' \| 'rows' \| 'cols')` · `deleteCells('up' \| 'left' \| 'rows' \| 'cols')` · `selectionLines()` | Insert or delete cells, whole rows or whole columns at the selection (formulas, names, formats, conditional formats and validations follow, as Excel). Returns `null` when done, or a `LinesRefusal` (`'offSheet'`, `'array'`, `'merge'`, `'table'`, `'object'`, `'filter'`, `'noSheet'`, `'error'`) when it would break something the editor cannot move yet; nothing changes then. `selectionLines()` says whether whole rows or columns are selected. |
+| `sort(keys, { header, range })` · `sortQuick(descending?)` · `removeDuplicates(cols, { header, range })` · `currentRegion()` | Sort rows by up to any number of columns, as Excel (numbers, text ignoring case, logicals, errors; blanks last; ties keep their order; formulas follow their rows), and Remove Duplicates. Without `range`, the block around the active cell. Return `null` (or `{ removed, remaining }`) when done, or a `SortRefusal` (`'empty'`, `'merge'`, `'array'`, `'table'`, `'object'`, `'hidden'`, `'noSheet'`, `'error'`); nothing changes then. |
+| `toggleFilter()` · `filterRange` · `filterItems(col)` · `setFilter(col, values \| null, blanks?)` · `setFilterExcept(col, excluded, blanks?)` · `clearFilters()` · `reapplyFilter()` · `sortFilterColumn(col, descending?)` | The AutoFilter: arrows on the header row, value lists per column (rows that fail are hidden and the criteria saved in the file). A click on an arrow fires `us-filter-menu` (`{ col, x, y }`); the bars open the filter menu. |
 | `freezePanes(cols?, rows?)` · `frozenPanes` | Freeze panes (no arguments: at the active cell; `0, 0` unfreezes). |
 | `showGridlines` | Gridlines on the active sheet (saved). |
 | `columnWidth(col?)` · `setColumnWidth(w)` · `rowHeightPt(row?)` · `setRowHeight(pt)` · `autofitColumns()` · `autofitRows()` · `setHidden('cols' \| 'rows', hidden)` | Sizes (column width in characters, as Excel shows it; row height in points) and hide/unhide for the selection. |

@@ -5,7 +5,7 @@
 // controles; o que cada um faz está em chrome-commands.ts / chrome-widgets.ts.
 import type { BarContext, BarItem, CompactConfig, MenuEntry, MenuItem, RibbonConfig } from '@universal-office/ui';
 import {
-  accentMenu, alignMenu, autosumMenu, bordersMenu, clearMenu, deleteMenu, fillColorMenu, fillMenu, findMenu, fontColorMenu, fontWidget,
+  accentMenu, alignMenu, autosumMenu, bordersMenu, clearMenu, deleteMenu, fillColorMenu, fillMenu, findMenu, sortFilterMenu, fontColorMenu, fontWidget,
   formatCellsMenu, freezeMenu, insertMenu, mergeMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
   themeMenu, titleWidget, zoomItem, zoomMenu, type WidgetEnv,
 } from './chrome-widgets.js';
@@ -54,6 +54,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
       { id: 'view', label: L('View', 'Exibir', 'Vista'), items: () => ['view:formulaBar', 'view:gridlines', 'view:sheetTabs', 'statusbar', '-', m.freeze, '-', m.zoom, '-', 'sheet:prev', 'sheet:next', '-', m.theme, m.accent, m.toolbar] },
       { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['cells:insertShift', 'rows:insert', 'cols:insert', 'sheet:insert', '-', 'function', m.autosum] },
       { id: 'format', label: L('Format', 'Formatar', 'Formato'), items: () => [m.number, m.text, m.color, m.fillColor, '-', m.align, m.merge, m.borders, '-', m.rows, m.cols, '-', 'dlg:formatCells', 'clear:formats'] },
+      { id: 'data', label: L('Data', 'Dados', 'Datos'), items: () => [...sortFilterMenu(), '-', 'data:removeDuplicates'] },
       { id: 'tools', label: L('Tools', 'Ferramentas', 'Herramientas'), items: () => ['calc:now'] },
       { id: 'help', label: L('Help', 'Ajuda', 'Ayuda'), items: ['shortcuts', 'about'] },
     ],
@@ -83,7 +84,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
       ] },
       { id: 'functions', label: L('Functions', 'Funções', 'Funciones'), icon: 'functions', prio: 3, items: [{ split: 'autosum', menu: autosumMenu }] },
       { id: 'extras', label: L('More tools', 'Mais ferramentas', 'Más herramientas'), icon: 'more_horiz', prio: 0, items: [
-        'underline', 'grow', 'shrink', 'indent', 'outdent', 'freeze:panes', 'view:gridlines', 'col:autofit', 'clear:formats', 'find',
+        'underline', 'grow', 'shrink', 'indent', 'outdent', 'freeze:panes', 'view:gridlines', 'col:autofit', 'clear:formats', 'find', 'sort:asc', 'filter:toggle',
       ] },
     ],
   };
@@ -133,6 +134,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
               [{ menu: fillMenu, id: 'fill:menu', label: L('Fill', 'Preencher', 'Rellenar'), icon: 'arrow_forward', showLabel: true }],
               [{ menu: clearMenu, id: 'clear:menu', label: L('Clear', 'Limpar', 'Borrar'), icon: 'ink_eraser', showLabel: true }],
             ] },
+            { menu: sortFilterMenu, id: 'sortFilter:menu', label: L('Sort & Filter', 'Classificar e Filtrar', 'Ordenar y filtrar'), icon: 'sort', size: 'large' },
             { menu: findMenu, id: 'find:menu', label: L('Find & Select', 'Localizar e Selecionar', 'Buscar y seleccionar'), icon: 'search', size: 'large' },
           ] },
         ],
@@ -150,6 +152,17 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
             { split: 'autosum', menu: autosumMenu, size: 'large' },
           ] },
           { id: 'calculation', label: L('Calculation', 'Cálculo', 'Cálculo'), icon: 'calculate', prio: 4, cells: [large('calc:now')] },
+        ],
+      },
+      {
+        id: 'data', label: L('Data', 'Dados', 'Datos'), groups: [
+          { id: 'sortFilter', label: L('Sort & Filter', 'Classificar e Filtrar', 'Ordenar y filtrar'), icon: 'sort', prio: 5, cells: [
+            { rows: [['sort:asc'], ['sort:desc']] },
+            large('sort:custom'),
+            large('filter:toggle'),
+            { rows: [[{ cmd: 'filter:clear', label: true }], [{ cmd: 'filter:reapply', label: true }]] },
+          ] },
+          { id: 'dataTools', label: L('Data Tools', 'Ferramentas de Dados', 'Herramientas de datos'), icon: 'table_view', prio: 4, cells: [large('data:removeDuplicates')] },
         ],
       },
       {

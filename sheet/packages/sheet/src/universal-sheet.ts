@@ -937,7 +937,7 @@ export class UniversalSheetElement extends HTMLElement {
   /** Structures that change the geometry (undo labels): their undo/redo re-reads the facts of the view. */
   private static readonly STRUCT_LABELS = new Set([
     'merge', 'unmerge', 'freeze', 'gridlines', 'columnWidth', 'rowHeight', 'hide', 'unhide',
-    'insertRows', 'insertCols', 'deleteRows', 'deleteCols', 'insertCells', 'deleteCells',
+    'insertRows', 'insertCols', 'deleteRows', 'deleteCols', 'insertCells', 'deleteCells', 'sort', 'removeDuplicates', 'filter',
   ]);
 
   /**
@@ -1372,6 +1372,15 @@ export class UniversalSheetElement extends HTMLElement {
     }
     const hit = this.cellAt(px - HEADER_W, py - HEADER_H);
     if (!hit) return;
+    // a filter arrow opens its menu (the chrome listens), the selection stays
+    const arrow = e.shiftKey ? null : this.filterArrowAt(px, py, hit);
+    if (arrow !== null) {
+      const box = this.canvas.getBoundingClientRect();
+      const x = box.left + HEADER_W + this.colX(arrow) + ((this.xs[arrow] ?? 0) - (this.xs[arrow - 1] ?? 0));
+      const y = box.top + HEADER_H + this.rowY(hit.row) + ((this.ys[hit.row] ?? 0) - (this.ys[hit.row - 1] ?? 0));
+      this.dispatchEvent(new CustomEvent('us-filter-menu', { detail: { col: arrow, x, y } }));
+      return;
+    }
     // a click inside a merge → the active cell is its origin; Shift+click extends
     if (e.shiftKey) this.extendTo(hit.col, hit.row);
     else this.activate(hit.col, hit.row);
@@ -2059,6 +2068,128 @@ export class UniversalSheetElement extends HTMLElement {
     return r.result === 'ok' ? null : (r.result as LinesRefusal);
   }
 
+  // ───────────────────────── SORT AND FILTER ─────────────────────────
+
+  /**
+   * The block around the active cell, as Excel's Sort and Filter take it (a multi-cell selection: itself), with Excel's guess of
+   * a header row. Null before `ready`.
+   */
+  currentRegion(): (SheetRange & { header: boolean }) | null {
+    const r = this.read('current_region') as { c1: number; r1: number; c2: number; r2: number; header: boolean } | undefined;
+    return r ? { c1: r.c1, r1: r.r1, c2: r.c2, r2: r.r2, header: r.header } : null;
+  }
+
+  /**
+   * Sort (Data › Sort): `keys` are 1-based sheet columns, the first decides. As Excel: numbers, then text (locale order, case
+   * ignored), then logicals, then errors, blanks last in either direction; ties keep their order; formulas move with their rows.
+   * `range` absent = the current region. With filter criteria on rows of the range, only its shown rows move. Null when done, else
+   * why nothing changed.
+   */
+  sort(keys: { col: number; descending?: boolean }[], o: { header?: boolean; range?: SheetRange } = {}): SortRefusal | null {
+    if (!keys.length) return null;
+    const k = keys.map((x) => `${x.col}:${x.descending ? 'd' : 'a'}`).join(',');
+    return this.sortOp('sort', [o.header ? 1 : 0, k, UniversalSheetElement.rectArg(o.range)]);
+  }
+
+  /** Sort A to Z / Z to A (Home › Editing): the current region by the active cell's column, its header guessed as Excel does. */
+  sortQuick(descending = false): SortRefusal | null {
+    const region = this.currentRegion();
+    if (!region) return 'noSheet';
+    const col = Math.min(Math.max(this.sel.col, region.c1), region.c2);
+    return this.sort([{ col, descending }], { header: region.header, range: region });
+  }
+
+  /**
+   * Remove Duplicates (Data › Data Tools): rows equal in `cols` (case ignored) after the first are removed and the kept rows packed
+   * up. Refused (`hidden`) over hidden or filtered rows. `{ removed, remaining }`, or why nothing changed.
+   */
+  removeDuplicates(cols: number[], o: { header?: boolean; range?: SheetRange } = {}): { removed: number; remaining: number } | SortRefusal {
+    const r = this.route('remove_duplicates', [o.header ? 1 : 0, cols.join(','), UniversalSheetElement.rectArg(o.range)], { structural: true, kind: 'structure' });
+    if (!r) return 'error';
+    return typeof r.result === 'string' ? (r.result as SortRefusal) : (r.result as { removed: number; remaining: number });
+  }
+
+  /** Filter (Ctrl+Shift+L): turns the AutoFilter of the current region on, or off with every row shown. True when it is now on. */
+  toggleFilter(): boolean | SortRefusal {
+    const r = this.route('toggle_filter', [], { structural: true, kind: 'structure' });
+    if (!r) return 'error';
+    return r.result === 'on' ? true : r.result === 'off' ? false : (r.result as SortRefusal);
+  }
+
+  /** The text a cell displays (its number format applied), '' before `ready`. */
+  cellText(col: number, row: number): string {
+    return String(this.read('display', col, row) ?? '');
+  }
+
+  /** The AutoFilter range of the active sheet (its first row holds the arrows), or null. */
+  get filterRange(): SheetRange | null {
+    const r = this.read('filter_range') as SheetRange | null | undefined;
+    return r ?? null;
+  }
+
+  /**
+   * The values of the filter menu of `col` (as displayed, one per case-insensitive value, sorted): `shown` = ticked. `blanks`: the (Blanks) item,
+   * null when the column has no blank cell. `active`: the column has criteria; `other`: criteria this editor cannot show (date
+   * groups, custom, top 10, colors), which a new value list replaces; `truncated`: the column has more values than listed (10,000).
+   * Null outside the filter.
+   */
+  filterItems(col: number): SheetFilterItems | null {
+    const r = this.read('filter_items', col) as { values: [string, boolean][]; blanks: boolean | null; active: boolean; other: boolean; truncated: boolean } | null | undefined;
+    if (!r) return null;
+    return { values: r.values.map(([text, shown]) => ({ text, shown })), blanks: r.blanks, active: r.active, other: r.other, truncated: r.truncated };
+  }
+
+  /** Keeps the rows of `col` whose displayed value is in `values` (and the blank ones when `blanks`); null clears the column. */
+  setFilter(col: number, values: string[] | null, blanks = false): SortRefusal | null {
+    return this.sortOp('set_filter', values ? [col, blanks ? 1 : 0, ...values] : [col, '-']);
+  }
+
+  /**
+   * Keeps every value of `col` but `excluded` (and the blank cells when `blanks`): for a menu that lists only part of a column
+   * (`filterItems(col).truncated`), so the values it never listed stay shown.
+   */
+  setFilterExcept(col: number, excluded: string[], blanks = true): SortRefusal | null {
+    return this.sortOp('set_filter_except', [col, blanks ? 1 : 0, ...excluded]);
+  }
+
+  /** Clear (Data › Sort & Filter): every criterion off, every row shown, the arrows stay. */
+  clearFilters(): SortRefusal | null {
+    return this.sortOp('clear_filters', []);
+  }
+
+  /** Reapply: the criteria evaluated again against the current values. */
+  reapplyFilter(): SortRefusal | null {
+    return this.sortOp('reapply_filter', []);
+  }
+
+  /** Sort A to Z / Z to A of the filter menu: the filter range below its header, by `col`. */
+  sortFilterColumn(col: number, descending = false): SortRefusal | null {
+    return this.sortOp('sort_filter', [col, descending ? 'd' : 'a']);
+  }
+
+  private sortOp(op: string, args: unknown[]): SortRefusal | null {
+    const r = this.route(op, args, { structural: true, kind: 'structure' });
+    if (!r) return 'error';
+    return r.result === 'ok' ? null : (r.result as SortRefusal);
+  }
+
+  private static rectArg(r?: SheetRange): string {
+    return r ? `${r.c1},${r.r1},${r.c2},${r.r2}` : '-';
+  }
+
+  /**
+   * The filter arrow under a click (CSS px of the canvas): its column, or null. The arrow sits at the right and bottom of the
+   * header cell, as the core paints it.
+   */
+  private filterArrowAt(px: number, py: number, hit: { col: number; row: number }): number | null {
+    const f = this.filterRange;
+    if (!f || hit.row !== f.r1 || hit.col < f.c1 || hit.col > f.c2) return null;
+    const right = HEADER_W + this.colX(hit.col) + ((this.xs[hit.col] ?? 0) - (this.xs[hit.col - 1] ?? 0));
+    const bottom = HEADER_H + this.rowY(hit.row) + ((this.ys[hit.row] ?? 0) - (this.ys[hit.row - 1] ?? 0));
+    const size = Math.max(9, Math.round(17 * this.zoom));
+    return px >= right - size && py >= bottom - size ? hit.col : null;
+  }
+
   // ───────────────────────── VIEW: PANES AND GRID ─────────────────────────
 
   /** The frozen panes of the active sheet (0 = none). */
@@ -2501,6 +2632,21 @@ function colLetters(col: number): string {
   let c = col;
   while (c > 0) { const r = (c - 1) % 26; s = String.fromCharCode(65 + r) + s; c = Math.floor((c - 1) / 26); }
   return s;
+}
+
+/** A block of cells, 1-based and inclusive. */
+export interface SheetRange { c1: number; r1: number; c2: number; r2: number }
+
+/** Why Sort, Remove Duplicates or Filter changed nothing. */
+export type SortRefusal = 'noSheet' | 'empty' | 'merge' | 'array' | 'table' | 'object' | 'hidden' | 'error';
+
+/** The filter menu of one column (`filterItems`). */
+export interface SheetFilterItems {
+  values: { text: string; shown: boolean }[];
+  blanks: boolean | null;
+  active: boolean;
+  other: boolean;
+  truncated: boolean;
 }
 
 /** Why Insert or Delete changed nothing: no worksheet, cells would leave the grid, an array or data table, merged cells, a table or

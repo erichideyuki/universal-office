@@ -16,6 +16,19 @@ Changes per version of the published UniversalOffice packages (npm
   source ranges, comments, drawings and charts in the moving area, charts reading the sheet, multi-cell arrays or merges cut
   by the change, data tables, and column changes across a filter with criteria.
 
+### Sheet: sort, filter and remove duplicates
+
+- Data (new ribbon tab and menu) and Home › Editing › Sort & Filter: Sort A to Z / Z to A by the active column, Custom sort
+  (up to three levels, "My data has headers"), Filter (Ctrl+Shift+L) with a menu on each arrow (sort, clear, search, value
+  list with Select All and Blanks), Clear, Reapply and Remove Duplicates, as Excel: numbers, then text ignoring case, then
+  logicals and errors, blanks last; formulas follow their rows; filtered rows are hidden and the criteria saved in the file.
+  One undo step each. New API: `sort`, `sortQuick`, `removeDuplicates`, `currentRegion`, `toggleFilter`, `filterRange`,
+  `filterItems`, `setFilter`, `setFilterExcept`, `clearFilters`, `reapplyFilter`, `sortFilterColumn`, `cellText`, event `us-filter-menu`, types
+  `SortRefusal`, `SheetRange`, `SheetFilterItems`.
+- Refused, with a message and nothing changed: merges, CSE arrays, data tables and spilling formulas in the range, tables or
+  pivot tables overlapping it, comments and multi-cell links in it, and Remove Duplicates over hidden rows. Filter criteria other than value lists (dates, custom,
+  top 10, colors) are kept as they were.
+
 ## 0.11.0 — 2026-12-14
 
 All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/fonts` 0.11.0 and name

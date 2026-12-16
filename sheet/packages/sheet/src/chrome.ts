@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmMerge, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog,
+  aboutDialog, columnWidthDialog, confirmMerge, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import type { WidgetEnv } from './chrome-widgets.js';
@@ -126,6 +126,7 @@ export const CHROME_CSS = /* css */ `
 .us-find-opts .uo-field { flex: 1 1 0; }
 .us-find-msg { min-height: 18px; font-size: 12.5px; color: var(--u-color-on-surface-variant, #44474f); }
 .us-check { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.us-filter-list { display: flex; flex-direction: column; gap: 2px; max-height: min(45vh, 320px); overflow: auto; box-sizing: border-box; }
 .us-fn-list {
   width: 100%; border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; padding: 4px;
   background: var(--u-color-surface-container-lowest, light-dark(#fff, #121316)); color: inherit; font: inherit; font-size: 13px;
@@ -327,6 +328,32 @@ class SheetChrome {
           this.after();
         })();
       },
+      sort: (how) => {
+        void (async () => {
+          let why: string | null;
+          if (how === 'custom') {
+            const o = await sortDialog(d());
+            if (!o) return;
+            why = this.el.sort(o.keys, { header: o.header, range: o.range });
+          } else why = this.el.sortQuick(how === 'desc');
+          if (why && why !== 'error') this.flash(this.L.sortRefused(why));
+          this.after();
+        })();
+      },
+      removeDuplicates: () => {
+        void (async () => {
+          const o = await removeDuplicatesDialog(d());
+          if (!o) return;
+          const r = this.el.removeDuplicates(o.cols, { header: o.header, range: o.range });
+          if (typeof r === 'string') { if (r !== 'error') this.flash(this.L.sortRefused(r)); } else this.flash(this.L.duplicates(r.removed, r.remaining));
+          this.after();
+        })();
+      },
+      filter: (how) => {
+        const why = how === 'toggle' ? this.el.toggleFilter() : how === 'clear' ? this.el.clearFilters() : this.el.reapplyFilter();
+        if (typeof why === 'string' && why !== 'error') this.flash(this.L.sortRefused(why));
+        this.after();
+      },
       insertSheet: () => {
         try { this.flash(this.L.sheetAdded(this.el.addSheet())); } catch (e) { this.flash(this.L.failed(String(e))); }
         this.after();
@@ -425,6 +452,7 @@ class SheetChrome {
     const resync = (): void => this.sync();
     for (const t of ['us-selection', 'us-change', 'us-zoom', 'us-edit']) el.addEventListener(t, resync, { signal });
     el.addEventListener('us-entry-error', ((e: CustomEvent<{ message: string }>) => { if (e.detail.message) this.flash(`⚠ ${e.detail.message}`); }) as EventListener, { signal });
+    el.addEventListener('us-filter-menu', ((e: CustomEvent<{ col: number }>) => { void filterMenu(this.dialogEnv(), e.detail.col); }) as EventListener, { signal });
     el.addEventListener('us-theme-change', () => { this.titleTheme(); this.sync(); }, { signal });
     el.addEventListener('focusin', () => { lastFocused = new WeakRef(el); }, { signal });
   }

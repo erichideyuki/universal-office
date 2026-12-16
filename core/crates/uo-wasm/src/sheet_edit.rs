@@ -21,7 +21,8 @@ use uo_xlsx::read::model::{Border, BorderEdge};
 use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
-    AutoSum, BorderKind, ClearKind, EditResult, FindOptions, HistoryLimits, LinesRefusal, MergeKind, NumFmtArg, Session, SessionOpts,
+    AutoSum, BorderKind, ClearKind, EditResult, FindOptions, HistoryLimits, LinesRefusal, MergeKind, NumFmtArg, Rect, Session, SessionOpts,
+    SortKey, SortRefusal,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -549,6 +550,74 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
                 Err(why) => (js(lines_refusal(why)), false),
             }
         }
+        // sort header(0|1) keys(col:a|d,…) range(c1,r1,c2,r2|-): `"ok"` or the refusal (`noSheet`, `empty`, `merge`,
+        // `array`, `table`, `object`; nothing changed)
+        "sort" => {
+            let keys: Vec<SortKey> = args
+                .get(1)
+                .copied()
+                .unwrap_or("")
+                .split(',')
+                .filter_map(|k| {
+                    let (c, d) = k.split_once(':').unwrap_or((k, "a"));
+                    Some(SortKey { col: c.trim().parse().ok()?, descending: d == "d" })
+                })
+                .collect();
+            sort_result(s.sort(rect_arg(args.get(2)), &keys, a0 == "1").map(|()| js("ok")))
+        }
+        // remove_duplicates header(0|1) cols(1,2,…|-) range: `{"removed":n,"remaining":n}` or the refusal
+        "remove_duplicates" => {
+            let cols = lines_arg(args.get(1)).unwrap_or_default();
+            sort_result(
+                s.remove_duplicates(rect_arg(args.get(2)), &cols, a0 == "1").map(|(a, b)| format!("{{\"removed\":{a},\"remaining\":{b}}}")),
+            )
+        }
+        // current_region: the block around the active cell (a range: itself) and Excel's guess of a header row
+        "current_region" => {
+            let r = s.current_region();
+            let h = s.guess_header(r);
+            (format!("{{\"c1\":{},\"r1\":{},\"c2\":{},\"r2\":{},\"header\":{h}}}", r.c1, r.r1, r.c2, r.r2), false)
+        }
+        "toggle_filter" => sort_result(s.toggle_auto_filter().map(|on| js(if on { "on" } else { "off" }))),
+        "filter_range" => {
+            (s.auto_filter_range().map_or(dash, |r| format!("{{\"c1\":{},\"r1\":{},\"c2\":{},\"r2\":{}}}", r.c1, r.r1, r.c2, r.r2)), false)
+        }
+        // filter_items col: `{"values":[[text,shown]…],"blanks":null|bool,"active":bool,"other":bool,"truncated":bool}` or null
+        "filter_items" => match s.filter_items(u(args.first()).ok_or("bad col")?) {
+            Some(f) => {
+                let vals: Vec<String> = f.values.iter().map(|(t, on)| format!("[{},{on}]", js(t))).collect();
+                let blanks = f.blanks.map_or("null".to_owned(), |b| b.to_string());
+                (
+                    format!(
+                        "{{\"values\":[{}],\"blanks\":{blanks},\"active\":{},\"other\":{},\"truncated\":{}}}",
+                        vals.join(","),
+                        f.active,
+                        f.other,
+                        f.truncated
+                    ),
+                    false,
+                )
+            }
+            None => (dash, false),
+        },
+        // set_filter col blanks(0|1|-) values…: `-` clears the column's criteria
+        "set_filter" => {
+            let col = u(args.first()).ok_or("bad col")?;
+            let b = args.get(1).copied().unwrap_or("-");
+            let vals: Vec<String> = args.iter().skip(2).map(|x| (*x).to_owned()).collect();
+            let r = if b == "-" { s.set_column_filter(col, None, false) } else { s.set_column_filter(col, Some(&vals), b == "1") };
+            sort_result(r.map(|()| js("ok")))
+        }
+        // set_filter_except col blanks(0|1) excluded…: every value of the column but `excluded` (a menu that lists only part)
+        "set_filter_except" => {
+            let col = u(args.first()).ok_or("bad col")?;
+            let b = args.get(1).copied().unwrap_or("0");
+            let vals: Vec<String> = args.iter().skip(2).map(|x| (*x).to_owned()).collect();
+            sort_result(s.set_column_filter_except(col, &vals, b == "1").map(|()| js("ok")))
+        }
+        "clear_filters" => sort_result(s.clear_filters().map(|()| js("ok"))),
+        "reapply_filter" => sort_result(s.reapply_filter().map(|()| js("ok"))),
+        "sort_filter" => sort_result(s.sort_filter_column(u(args.first()).ok_or("bad col")?, args.get(1) == Some(&"d")).map(|()| js("ok"))),
         "fill_down" => {
             s.fill(true);
             (dash, true)
@@ -1227,6 +1296,33 @@ pub unsafe extern "C" fn uo_sheet_edit_bitmap(h: *mut UoSheetEditor, handle: u32
 #[unsafe(no_mangle)]
 pub extern "C" fn uo_sheet_edit_live_bytes() -> u64 {
     uo_alloc::global_stats().1
+}
+
+fn sort_refusal(why: SortRefusal) -> &'static str {
+    match why {
+        SortRefusal::NoSheet => "noSheet",
+        SortRefusal::Empty => "empty",
+        SortRefusal::Merge => "merge",
+        SortRefusal::Array => "array",
+        SortRefusal::Table => "table",
+        SortRefusal::Object => "object",
+        SortRefusal::Hidden => "hidden",
+    }
+}
+
+/// A sort or filter result: the JSON and changed, or the refusal (as a string, unchanged).
+fn sort_result(r: Result<String, SortRefusal>) -> (String, bool) {
+    match r {
+        Ok(j) => (j, true),
+        Err(why) => (js(sort_refusal(why)), false),
+    }
+}
+
+/// `c1,r1,c2,r2` (1-based) or `-`/absent.
+fn rect_arg(a: Option<&&str>) -> Option<Rect> {
+    let v: Vec<u32> = a?.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+    let [c1, r1, c2, r2] = v[..] else { return None };
+    (c1 >= 1 && r1 >= 1 && c1 <= c2 && r1 <= r2 && c2 <= 16_384 && r2 <= 1_048_576).then_some(Rect { c1, r1, c2, r2 })
 }
 
 fn lines_refusal(why: LinesRefusal) -> &'static str {

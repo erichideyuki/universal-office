@@ -28,8 +28,12 @@ export interface ChromeCtl {
   paste(valuesOnly: boolean): void;
   copy(cut: boolean): void;
   insertSheet(): void;
-  /** Inserir/Excluir: `mode` ausente = linhas/colunas inteiras da seleção ou o diálogo (como Ctrl++ e Ctrl+- do Excel) */
+  /** Insert/Delete: no `mode` = the selection's whole rows/columns, or the dialog (as Excel's Ctrl++ and Ctrl+-) */
   lines(insert: boolean, mode?: 'shift' | 'rows' | 'cols'): void;
+  /** Data › Sort & Filter and Data Tools: `quick` = A to Z / Z to A of the current region, `custom` = the Sort dialog */
+  sort(how: 'asc' | 'desc' | 'custom'): void;
+  removeDuplicates(): void;
+  filter(how: 'toggle' | 'clear' | 'reapply'): void;
   toolbarMode(): 'compact' | 'ribbon';
   setToolbarMode(m: 'compact' | 'ribbon'): void;
   formulaBarOn(): boolean;
@@ -116,6 +120,16 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'cells:deleteShift', label: L('Delete cells…', 'Excluir células…', 'Eliminar celdas…'), icon: 'disabled_by_default', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'shift') });
   cmd({ id: 'rows:delete', label: L('Delete sheet rows', 'Excluir linhas da planilha', 'Eliminar filas de hoja'), icon: 'delete', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'rows') });
   cmd({ id: 'cols:delete', label: L('Delete sheet columns', 'Excluir colunas da planilha', 'Eliminar columnas de hoja'), icon: 'delete', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'cols') });
+
+  // ── Dados ──
+  cmd({ id: 'sort:asc', label: L('Sort A to Z', 'Classificar de A a Z', 'Ordenar de A a Z'), icon: 'sort_by_alpha', supports: has('sort'), isEnabled: loaded, run: () => ctl.sort('asc') });
+  cmd({ id: 'sort:desc', label: L('Sort Z to A', 'Classificar de Z a A', 'Ordenar de Z a A'), icon: 'sort_by_alpha', supports: has('sort'), isEnabled: loaded, run: () => ctl.sort('desc') });
+  cmd({ id: 'sort:custom', label: L('Custom sort…', 'Classificação personalizada…', 'Orden personalizado…'), icon: 'sort', supports: has('sort'), isEnabled: loaded, run: () => ctl.sort('custom') });
+  cmd({ id: 'filter:toggle', label: L('Filter', 'Filtro', 'Filtro'), icon: ICONS.filter, shortcut: 'Ctrl+Shift+L', supports: has('toggleFilter'), isEnabled: loaded, isChecked: () => loaded() && el.filterRange !== null, run: () => ctl.filter('toggle') });
+  cmd({ id: 'filter:clear', label: L('Clear', 'Limpar', 'Borrar'), icon: 'format_clear', supports: has('clearFilters'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('clear') });
+  cmd({ id: 'filter:reapply', label: L('Reapply', 'Reaplicar', 'Volver a aplicar'), icon: 'refresh', supports: has('reapplyFilter'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('reapply') });
+  cmd({ id: 'data:removeDuplicates', label: L('Remove duplicates…', 'Remover duplicatas…', 'Quitar duplicados…'), icon: 'remove_done', supports: has('removeDuplicates'), isEnabled: loaded, run: () => ctl.removeDuplicates() });
+
   cmd({ id: 'function', label: L('Insert function…', 'Inserir função…', 'Insertar función…'), icon: ICONS.fx, shortcut: 'Shift+F3', supports: has('insertFunction'), isEnabled: loaded, run: () => ctl.insertFunction() });
   for (const [fn, en, pt, es] of [['SUM', 'Sum', 'Soma', 'Suma'], ['AVERAGE', 'Average', 'Média', 'Promedio'], ['COUNT', 'Count numbers', 'Contar números', 'Contar números'], ['MAX', 'Max', 'Máx', 'Máx.'], ['MIN', 'Min', 'Mín', 'Mín.']] as const) {
     cmd({ id: `autosum:${fn.toLowerCase()}`, label: L(en, pt, es), icon: fn === 'SUM' ? 'functions' : undefined, ...(fn === 'SUM' ? { shortcut: 'Alt+=' } : {}), supports: has('autoSum'), isEnabled: loaded, run: () => el.autoSum(fn) });

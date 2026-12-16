@@ -3,7 +3,8 @@
 // Função, Formatar Células, Mais Formatos de Número, Propriedades, Atalhos e
 // Sobre. Cada um só chama a API pública do <universal-sheet>.
 import { uiDecimal, uiLocale, dialogTabs, openDialog, promptDialog, type CommandRegistry, type UiLang } from '@universal-office/ui';
-import type { UniversalSheetElement } from './universal-sheet.js';
+import type { UniversalSheetElement, SheetRange } from './universal-sheet.js';
+import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
 import { categoryOf } from './chrome-widgets.js';
 import { FONT_SIZES } from './chrome-commands.js';
@@ -440,7 +441,7 @@ export async function linesDialog(env: DialogEnv, insert: boolean): Promise<'dow
     : [['left', { en: 'Shift cells left', pt: 'Deslocar células para a esquerda', es: 'Desplazar las celdas hacia la izquierda' }],
       ['up', { en: 'Shift cells up', pt: 'Deslocar células para cima', es: 'Desplazar las celdas hacia arriba' }]];
   opts.push(['rows', { en: 'Entire row', pt: 'Linha inteira', es: 'Toda la fila' }], ['cols', { en: 'Entire column', pt: 'Coluna inteira', es: 'Toda la columna' }]);
-  // como o Excel: seleção mais larga que alta desloca na vertical
+  // as Excel: a selection wider than tall shifts vertically
   const s = env.el.getSelection();
   const first = (s.c2 - s.c1) > (s.r2 - s.r1) ? (insert ? 'down' : 'up') : (insert ? 'right' : 'left');
   const name = `us-lines-${Math.random().toString(36).slice(2)}`;
@@ -464,4 +465,212 @@ export async function linesDialog(env: DialogEnv, insert: boolean): Promise<'dow
   }).result;
   if (r !== 'ok') return null;
   return (inputs.find((i) => i.checked)?.value ?? first) as 'down' | 'right' | 'up' | 'left' | 'rows' | 'cols';
+}
+
+type Tx = { en: string; pt: string; es: string };
+const OK_CANCEL: { id: string; label: Tx; primary?: boolean }[] = [
+  { id: 'cancel', label: { en: 'Cancel', pt: 'Cancelar', es: 'Cancelar' } },
+  { id: 'ok', label: { en: 'OK', pt: 'OK', es: 'Aceptar' }, primary: true },
+];
+
+/** The column names of a block as Excel's Sort and Remove Duplicates list them: the header text, else "Column X". */
+function columnNames(env: DialogEnv, r: { c1: number; r1: number; c2: number }, header: boolean): [number, string][] {
+  const word = tx(env, { en: 'Column', pt: 'Coluna', es: 'Columna' });
+  const out: [number, string][] = [];
+  for (let c = r.c1; c <= r.c2; c++) {
+    const letter = rowColToRef(c, 1).replace(/\d+$/, '');
+    const text = header ? env.el.cellText(c, r.r1).trim() : '';
+    out.push([c, text || `${word} ${letter}`]);
+  }
+  return out;
+}
+
+/**
+ * Sort (Data › Sort): up to three levels (column and order) and "My data has headers", over the current region. Null = cancelled.
+ */
+export async function sortDialog(env: DialogEnv): Promise<{ keys: { col: number; descending: boolean }[]; header: boolean; range: SheetRange } | null> {
+  const region = env.el.currentRegion();
+  if (!region) return null;
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  const head = check(tx(env, { en: 'My data has headers', pt: 'Meus dados contêm cabeçalhos', es: 'Mis datos tienen encabezados' }), region.header);
+  body.appendChild(head.el);
+  const none = tx(env, { en: '(none)', pt: '(nenhuma)', es: '(ninguna)' });
+  const orders: [string, string][] = [
+    ['a', tx(env, { en: 'A to Z, smallest to largest', pt: 'De A a Z, do menor para o maior', es: 'De A a Z, de menor a mayor' })],
+    ['d', tx(env, { en: 'Z to A, largest to smallest', pt: 'De Z a A, do maior para o menor', es: 'De Z a A, de mayor a menor' })],
+  ];
+  const levels: { col: HTMLSelectElement; order: HTMLSelectElement }[] = [];
+  const active = Math.min(Math.max(env.el.getSelection().col, region.c1), region.c2);
+  const fill = (): void => {
+    const names = columnNames(env, region, head.input.checked);
+    levels.forEach((lv, i) => {
+      const keep = lv.col.value;
+      lv.col.replaceChildren();
+      const opts: [string, string][] = (i ? [['', none] as [string, string]] : []).concat(names.map(([c, n]) => [String(c), n]));
+      for (const [v, l] of opts) {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = l;
+        lv.col.appendChild(o);
+      }
+      lv.col.value = keep || (i ? '' : String(active));
+    });
+  };
+  const titles: Tx[] = [
+    { en: 'Sort by', pt: 'Classificar por', es: 'Ordenar por' },
+    { en: 'Then by', pt: 'E depois por', es: 'Luego por' },
+    { en: 'Then by', pt: 'E depois por', es: 'Luego por' },
+  ];
+  for (const t of titles) {
+    const row = document.createElement('div');
+    row.className = 'us-find-opts';
+    const col = document.createElement('select');
+    const order = select(orders, 'a');
+    row.append(field(tx(env, t), col), field(tx(env, { en: 'Order', pt: 'Ordem', es: 'Criterio de ordenación' }), order));
+    levels.push({ col, order });
+    body.appendChild(row);
+  }
+  fill();
+  head.input.addEventListener('change', fill);
+  const r = await openDialog({ title: { en: 'Sort', pt: 'Classificar', es: 'Ordenar' }, body, layer: env.layer, lang: env.lang, width: 460, actions: OK_CANCEL }).result;
+  if (r !== 'ok') return null;
+  const keys = levels.filter((lv) => lv.col.value).map((lv) => ({ col: Number(lv.col.value), descending: lv.order.value === 'd' }));
+  return keys.length ? { keys, header: head.input.checked, range: region } : null;
+}
+
+/** Remove Duplicates (Data › Data Tools): the columns compared and "My data has headers". Null = cancelled. */
+export async function removeDuplicatesDialog(env: DialogEnv): Promise<{ cols: number[]; header: boolean; range: SheetRange } | null> {
+  const region = env.el.currentRegion();
+  if (!region) return null;
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  const head = check(tx(env, { en: 'My data has headers', pt: 'Meus dados contêm cabeçalhos', es: 'Mis datos tienen encabezados' }), region.header);
+  const list = document.createElement('div');
+  list.className = 'us-fn-list us-filter-list';
+  const boxes: [number, HTMLInputElement][] = [];
+  const fill = (): void => {
+    const on = new Map(boxes.map(([c, i]) => [c, i.checked]));
+    boxes.length = 0;
+    list.replaceChildren();
+    for (const [c, name] of columnNames(env, region, head.input.checked)) {
+      const b = check(name, on.get(c) ?? true);
+      boxes.push([c, b.input]);
+      list.appendChild(b.el);
+    }
+  };
+  const all = document.createElement('div');
+  all.className = 'us-find-opts';
+  for (const [label, v] of [[{ en: 'Select All', pt: 'Selecionar Tudo', es: 'Seleccionar todo' }, true], [{ en: 'Unselect All', pt: 'Desmarcar Tudo', es: 'Anular selección' }, false]] as [Tx, boolean][]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'uo-pill';
+    b.textContent = tx(env, label);
+    b.addEventListener('click', () => { for (const [, i] of boxes) i.checked = v; });
+    all.appendChild(b);
+  }
+  body.append(all, head.el, list);
+  fill();
+  head.input.addEventListener('change', fill);
+  const r = await openDialog({ title: { en: 'Remove Duplicates', pt: 'Remover Duplicatas', es: 'Quitar duplicados' }, body, layer: env.layer, lang: env.lang, width: 400, actions: OK_CANCEL }).result;
+  if (r !== 'ok') return null;
+  const cols = boxes.filter(([, i]) => i.checked).map(([c]) => c);
+  return cols.length ? { cols, header: head.input.checked, range: region } : null;
+}
+
+/**
+ * The menu of a filter arrow: Sort A to Z / Z to A, Clear Filter, a search box and the value list with (Select All) and
+ * (Blanks). Applies what was chosen; refusals are flashed.
+ */
+export async function filterMenu(env: DialogEnv, col: number): Promise<void> {
+  const items = env.el.filterItems(col);
+  const range = env.el.filterRange;
+  if (!items || !range) return;
+  const body = document.createElement('div');
+  body.className = 'us-fmt-pane';
+  const acts = document.createElement('div');
+  acts.className = 'us-find-opts';
+  let action: 'asc' | 'desc' | 'clear' | null = null;
+  let handle: { close(id: string): void } | null = null;
+  const btn = (label: Tx, a: 'asc' | 'desc' | 'clear', enabled = true): void => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'uo-pill';
+    b.textContent = tx(env, label);
+    b.disabled = !enabled;
+    b.addEventListener('click', () => { action = a; handle?.close('ok'); });
+    acts.appendChild(b);
+  };
+  btn({ en: 'Sort A to Z', pt: 'Classificar de A a Z', es: 'Ordenar de A a Z' }, 'asc');
+  btn({ en: 'Sort Z to A', pt: 'Classificar de Z a A', es: 'Ordenar de Z a A' }, 'desc');
+  btn({ en: 'Clear Filter', pt: 'Limpar Filtro', es: 'Borrar filtro' }, 'clear', items.active);
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.placeholder = tx(env, { en: 'Search', pt: 'Pesquisar', es: 'Buscar' });
+  const list = document.createElement('div');
+  list.className = 'us-fn-list us-filter-list';
+  const allBox = check(tx(env, { en: '(Select All)', pt: '(Selecionar Tudo)', es: '(Seleccionar todo)' }));
+  list.appendChild(allBox.el);
+  const rows: { text: string; input: HTMLInputElement; el: HTMLElement; blank: boolean }[] = [];
+  for (const v of items.values) {
+    const b = check(v.text, v.shown);
+    rows.push({ text: v.text.toLowerCase(), input: b.input, el: b.el, blank: false });
+    list.appendChild(b.el);
+  }
+  if (items.blanks !== null) {
+    const b = check(tx(env, { en: '(Blanks)', pt: '(Vazias)', es: '(Vacías)' }), items.blanks);
+    rows.push({ text: '', input: b.input, el: b.el, blank: true });
+    list.appendChild(b.el);
+  }
+  let dirty = false;
+  list.addEventListener('change', () => { dirty = true; });
+  const note = document.createElement('div');
+  note.className = 'us-find-msg';
+  note.textContent = items.truncated ? tx(env, { en: 'Not all items showing', pt: 'Nem todos os itens estão sendo mostrados', es: 'No se muestran todos los elementos' }) : '';
+  const visible = (): typeof rows => rows.filter((r) => !r.el.hidden);
+  const syncAll = (): void => {
+    const v = visible();
+    const on = v.filter((r) => r.input.checked).length;
+    allBox.input.checked = v.length > 0 && on === v.length;
+    allBox.input.indeterminate = on > 0 && on < v.length;
+  };
+  allBox.input.addEventListener('change', () => { for (const r of visible()) r.input.checked = allBox.input.checked; syncAll(); });
+  for (const r of rows) r.input.addEventListener('change', syncAll);
+  search.addEventListener('input', () => {
+    dirty = true;
+    const q = search.value.trim().toLowerCase();
+    // as Excel: a search shows only the matches, ticked, and OK keeps only them
+    for (const r of rows) {
+      r.el.hidden = !!q && (r.blank || !r.text.includes(q));
+      if (q) r.input.checked = !r.el.hidden;
+    }
+    syncAll();
+  });
+  syncAll();
+  body.append(acts, search, list);
+  if (items.truncated) body.appendChild(note);
+  const name = columnNames(env, { c1: col, r1: range.r1, c2: col }, true)[0]?.[1] ?? '';
+  const h = openDialog({ title: { en: `Filter: ${name}`, pt: `Filtro: ${name}`, es: `Filtro: ${name}` }, body, layer: env.layer, lang: env.lang, width: 360, actions: OK_CANCEL });
+  handle = h;
+  const r = await h.result;
+  if (r !== 'ok') return;
+  let why: string | null;
+  if (action === 'asc' || action === 'desc') why = env.el.sortFilterColumn(col, action === 'desc');
+  else if (action === 'clear') why = env.el.setFilter(col, null);
+  else if (!dirty) return;
+  else if (items.truncated && !search.value.trim()) {
+    // a partial list: what was unticked goes, the values never listed stay shown
+    const excluded = rows.filter((x) => !x.blank && !x.input.checked).map((x) => items.values[rows.indexOf(x)]!.text);
+    const blanks = rows.find((x) => x.blank)?.input.checked ?? true;
+    why = excluded.length || !blanks ? env.el.setFilterExcept(col, excluded, blanks) : env.el.setFilter(col, null);
+  } else {
+    const chosen = visible().filter((x) => x.input.checked);
+    const values = chosen.filter((x) => !x.blank).map((x) => items.values[rows.indexOf(x)]!.text);
+    const blanks = chosen.some((x) => x.blank);
+    // every item ticked and no search: the column's criteria go (as Excel's Select All)
+    const everything = !search.value.trim() && rows.every((x) => x.input.checked);
+    why = everything ? env.el.setFilter(col, null) : env.el.setFilter(col, values, blanks);
+  }
+  if (why && why !== 'error') env.flash(env.L.sortRefused(why));
+  env.after();
 }

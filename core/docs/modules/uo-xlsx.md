@@ -1272,7 +1272,7 @@ Run: `node core/crates/uo-xlsx/js/capture-edit.mjs` (3.2 s; `--only <substring o
 
 ### What the element does NOT have (so C5b does not port it)
 
-The TS element has no (insert/delete rows, columns and cells were added natively later, see "Insert and delete rows, columns and cells" below): insert/delete rows, columns or cells; sort; filter UI (the autofilter/table layer is read and painted only); series fill and the fill handle
+The TS element has no (insert/delete rows, columns and cells, sort and the filter UI were added natively later, see "Insert and delete rows, columns and cells" and "Sort, Remove Duplicates and the AutoFilter" below): insert/delete rows, columns or cells; sort; filter UI (the autofilter/table layer is read and painted only); series fill and the fill handle
 (Fill Down/Right only); delete, rename, move or copy of a sheet (only `addSheet` at the end); defined-name editing (`updateDefinedNames` is a `sheet-core` library
 function the host calls, `save-calc.ts:190`; the element never does); conditional-format, table, validation, comment, hyperlink or chart editing; page setup; outline
 groups; paste-special other than values. They are absent from the inventory and from the capture; a backlog item, not part of the port.
@@ -1906,6 +1906,10 @@ count`, `freeze_panes(cols?, rows?)`, `set_show_gridlines`, `set_column_width(ch
 `resize_drag(cols, index, px)`, `autofit_columns`, `autofit_rows`, `set_hidden(cols, hidden)`, `column_width`, `row_height_pt`,
 `auto_sum(fn) -> AutoSum`, `insert_function(name)`, `function_names()`, `recalculate()`, `add_sheet(name?) -> name`, `new_workbook()`,
 `insert_lines(cols)`, `delete_lines(cols)`, `insert_cells(right)`, `delete_cells(left)` (each `Result<(), LinesRefusal>`),
+`current_region()`, `guess_header(rect)`, `sort(range?, keys, header)`, `remove_duplicates(range?, cols, header) -> (removed, remaining)`,
+`toggle_auto_filter() -> on`, `auto_filter_range()`, `filter_items(col) -> FilterItems`, `set_column_filter(col, values?, blanks)`,
+`set_column_filter_except(col, excluded, blanks)`,
+`clear_filters()`, `reapply_filter()`, `sort_filter_column(col, descending)` (each `Result<_, SortRefusal>`),
 `undo()`, `redo()`, `can_undo/can_redo`, `undo_label/redo_label`, `undo_entries/redo_entries`, `save() -> bytes`, `is_dirty/set_dirty`,
 `history_bytes`, `clear_caches`. Public state: `book`, `pool`, `styles`, `views` (per sheet the `SheetGrid` the TS `SheetView` is),
 `dirty_sheets`/`merge_dirty`/`view_dirty`, `editing`, `measure`/`measurer`.
@@ -1935,6 +1939,38 @@ Not a port: the TS element never had it. Rules, as Excel:
   defined names before and after. Undo and redo of these entries clear the sheet's cells first (whole-sheet `clear_scope`), then
   write the snapshot.
 - Not adjusted yet: frozen panes, print areas set as sheet XML (the defined name moves), rich-text runs of moved cells (kept as text).
+
+### Sort, Remove Duplicates and the AutoFilter (`session/sort.rs`, `session/filter.rs`; added 2026-12-16)
+
+Not a port: the TS element never had them. Rules, as Excel:
+
+- **Range.** An explicit range, or the current region: the selection when it has several cells, else the block of filled cells
+  around the active cell (grown by filled rows and columns, diagonals included). The header guess: the first row is all text and
+  some column holds a non-text value below it.
+- **Order.** Per key: numbers, then text (locale collation of `uo_text`, case ignored), then logicals, then errors; blanks last
+  in both directions. The sort is stable, so ties keep their order. Only rows move (top to bottom); no case-sensitive or
+  left-to-right option yet.
+- **What moves.** Contents and styles of the range's cells, row by row; formulas are adjusted as if copied to their new row
+  (relative references move with them, absolute ones stay), as Excel does. Hyperlinks of single cells move with their row.
+  When the AutoFilter has criteria and the range meets the filter range, only shown rows are sorted (hidden ones stay in place).
+- **Remove Duplicates.** Rows whose compared columns are equal (case ignored, numbers to 15 digits, errors by kind) after the
+  first are removed (one hash pass); the kept rows are packed up, the freed rows at the bottom are cleared, the links of removed
+  rows dropped. Refused (`hidden`) when a row of the range is hidden, filtered or by hand, as the kept rows would move into it.
+- **AutoFilter.** `toggle_auto_filter` writes `<autoFilter ref="current region"/>` in the sheet frame (or removes it and shows
+  every row). A column's criteria are a value list (`<filters blank="1"><filter val/>…</filters>`); a row passes when the text it
+  displays (number format applied) matches a value, case ignored, or is blank with `blank`. Rows that fail are hidden (row
+  attribute `hidden`), the rest shown. Criteria this editor cannot evaluate (date groups, custom, top 10, dynamic, color, icon)
+  are kept and leave their rows as they were; a new value list for that column replaces them. Clear removes every
+  `<filterColumn>`; Reapply evaluates again. Setting a column, Clear and Reapply first grow the `ref` over the filled rows right
+  below it, as Excel does. The menu lists at most 10,000 values (`truncated`); for such a column the shell sends what was
+  unticked (`set_column_filter_except`) and the list written is every other distinct value. Only the worksheet's own
+  `<autoFilter>` is read and written, never one inside `<customSheetViews>`. The filter arrows are painted from the parsed `auto_filter`, re-read after each change.
+- **Refusals** (`SortRefusal`, nothing changes): `empty` (no data), `merge` (a merge inside the range), `array` (a CSE array,
+  a data table or a dynamic formula that spills over several cells, or a cell an array or a spill fills from anywhere), `hidden`
+  (Remove Duplicates over hidden rows), `table` (a table or pivot table overlaps), `object` (a comment,
+  or a hyperlink over several cells, in the range), `noSheet` (a chartsheet).
+- **Undo.** One entry (`sort`, `removeDuplicates`, `filter`): cells, row attributes and the sheet frame (`BookStep`).
+- Not written yet: the `_xlnm._FilterDatabase` defined name Excel adds with a filter, `<sortState>` after a sort.
 
 ### Undo design and cap
 

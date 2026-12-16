@@ -287,6 +287,7 @@ export const clearMenu = (): MenuEntry[] => ['clear:all', 'clear:formats', 'clea
 export const fillMenu = (): MenuEntry[] => ['fill:down', 'fill:right'];
 export const freezeMenu = (): MenuEntry[] => ['freeze:panes', 'freeze:topRow', 'freeze:firstCol', '-', 'freeze:off'];
 export const findMenu = (): MenuEntry[] => ['find', 'replace', 'goto'];
+export const sortFilterMenu = (): MenuEntry[] => ['sort:asc', 'sort:desc', 'sort:custom', '-', 'filter:toggle', 'filter:clear', 'filter:reapply'];
 export const pasteMenu = (): MenuEntry[] => ['paste', 'paste:values'];
 export const alignMenu = (): MenuEntry[] => ['align:left', 'align:center', 'align:right', '-', 'valign:top', 'valign:center', 'valign:bottom', '-', 'indent', 'outdent', '-', 'wrap'];
 /** Formatar (grupo Células do Excel): tamanho, visibilidade e Formatar Células. */

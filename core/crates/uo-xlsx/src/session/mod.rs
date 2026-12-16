@@ -15,6 +15,7 @@
 
 mod cell;
 mod excel;
+mod filter;
 mod glob;
 mod history;
 mod lanes;
@@ -22,14 +23,17 @@ mod lines;
 mod ops;
 mod pkg;
 mod read;
+mod sort;
 mod stored;
 mod syntax;
 
 pub use cell::{BarText, EditResult};
+pub use filter::FilterItems;
 pub use history::{CellSnap, HistoryLimits, SheetSnap, StructSnap, UndoEntry};
 pub use lines::LinesRefusal;
 pub use ops::{AutoSum, BorderKind, ClearKind, FindOptions, MergeKind, NumFmtArg};
 pub use read::{CellFormat, LinkFact, ResizePreview, SelectionStats, SheetFacts, TextWidths, normal_font, text_width_key};
+pub use sort::{SortKey, SortRefusal};
 
 use std::collections::BTreeSet;
 

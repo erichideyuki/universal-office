@@ -30,6 +30,17 @@ export const LABELS = {
       object: '⚠ A picture, chart or comment is in the way',
       filter: '⚠ This would change part of a filtered range',
     } as Record<string, string>)[why] ?? '⚠ Nothing was inserted or deleted',
+    sortRefused: (why: string) => ({
+      empty: '⚠ Select a cell in a block of data first',
+      array: '⚠ You can\'t change part of an array or data table',
+      merge: '⚠ To do this, all the merged cells need to be the same size',
+      table: '⚠ A table or PivotTable is in the way',
+      object: '⚠ A comment or a link over several cells is in the way',
+      hidden: '⚠ Show the hidden or filtered rows first',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was changed',
+    duplicates: (removed: number, remaining: number) => removed
+      ? `${removed} duplicate ${removed === 1 ? 'value' : 'values'} found and removed; ${remaining} unique ${remaining === 1 ? 'value remains' : 'values remain'}`
+      : 'No duplicate values found',
     unsaved: 'You have unsaved changes',
   },
   pt: {
@@ -61,6 +72,17 @@ export const LABELS = {
       object: '⚠ Uma imagem, gráfico ou comentário está no caminho',
       filter: '⚠ Isso alteraria parte de um intervalo filtrado',
     } as Record<string, string>)[why] ?? '⚠ Nada foi inserido nem excluído',
+    sortRefused: (why: string) => ({
+      empty: '⚠ Selecione antes uma célula de um bloco de dados',
+      array: '⚠ Não é possível alterar parte de uma matriz ou tabela de dados',
+      merge: '⚠ Para isso, todas as células mescladas precisam ter o mesmo tamanho',
+      table: '⚠ Uma tabela ou Tabela Dinâmica está no caminho',
+      object: '⚠ Um comentário ou um link sobre várias células está no caminho',
+      hidden: '⚠ Reexiba antes as linhas ocultas ou filtradas',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi alterado',
+    duplicates: (removed: number, remaining: number) => removed
+      ? `${removed} ${removed === 1 ? 'valor duplicado encontrado e removido' : 'valores duplicados encontrados e removidos'}; ${remaining} ${remaining === 1 ? 'valor exclusivo permanece' : 'valores exclusivos permanecem'}`
+      : 'Nenhum valor duplicado encontrado',
     unsaved: 'Há alterações não salvas',
   },
   es: {
@@ -92,6 +114,17 @@ export const LABELS = {
       object: '⚠ Hay una imagen, gráfico o comentario en el camino',
       filter: '⚠ Esto cambiaría parte de un rango filtrado',
     } as Record<string, string>)[why] ?? '⚠ No se insertó ni eliminó nada',
+    sortRefused: (why: string) => ({
+      empty: '⚠ Seleccione antes una celda de un bloque de datos',
+      array: '⚠ No se puede cambiar parte de una matriz o tabla de datos',
+      merge: '⚠ Para hacerlo, todas las celdas combinadas deben tener el mismo tamaño',
+      table: '⚠ Hay una tabla o tabla dinámica en el camino',
+      object: '⚠ Hay un comentario o un vínculo sobre varias celdas en el camino',
+      hidden: '⚠ Muestre antes las filas ocultas o filtradas',
+    } as Record<string, string>)[why] ?? '⚠ No se cambió nada',
+    duplicates: (removed: number, remaining: number) => removed
+      ? `Se encontraron y quitaron ${removed} ${removed === 1 ? 'valor duplicado' : 'valores duplicados'}; ${remaining === 1 ? 'queda 1 valor único' : `quedan ${remaining} valores únicos`}`
+      : 'No se encontraron valores duplicados',
     unsaved: 'Tienes cambios sin guardar',
   },
 };

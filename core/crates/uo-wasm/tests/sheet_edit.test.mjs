@@ -234,6 +234,54 @@ test('insert and delete rows, columns and cells: formulas follow, refusals chang
   ed.free();
 });
 
+test('sort, remove duplicates and the AutoFilter: Excel order, formulas move, hidden rows, refusals, undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  for (const [ref, v] of [['A1', 'Name'], ['B1', 'Qty'], ['A2', 'pear'], ['B2', '3'], ['A3', 'Apple'], ['B3', '1'], ['A4', 'apple'], ['B4', '2'], ['C2', '=B2*10'], ['C3', '=B3*10'], ['C4', '=B4*10']]) { ed.cmd('select', ref); ed.cmd('enter', v); }
+  ed.cmd('select', 'B3');
+  assert.deepEqual(ed.cmd('current_region').result, { c1: 1, r1: 1, c2: 3, r2: 4, header: true });
+  let r = ed.cmd('sort', '1', '1:a,2:d', '-');
+  assert.equal(r.result, 'ok');
+  assert.equal(r.state.undoLabel, 'sort');
+  // case ignored, ties keep the second key (descending), the formulas follow their rows
+  assert.equal(at('A2'), 'apple');
+  assert.equal(at('C2'), '=B2*10');
+  assert.equal(at('B2'), '2');
+  assert.equal(at('A4'), 'pear');
+  assert.equal(ed.cmd('undo').result, true);
+  assert.equal(at('A2'), 'pear');
+  r = ed.cmd('remove_duplicates', '1', '1', '1,1,3,4');
+  assert.deepEqual(r.result, { removed: 1, remaining: 2 });
+  assert.equal(at('A3'), 'Apple');
+  assert.equal(at('A4'), '');
+  ed.cmd('undo');
+  ed.cmd('select', 'A1');
+  assert.equal(ed.cmd('toggle_filter').result, 'on');
+  assert.deepEqual(ed.cmd('filter_range').result, { c1: 1, r1: 1, c2: 3, r2: 4 });
+  const items = ed.cmd('filter_items', '1').result;
+  assert.deepEqual(items.values.map(([t]) => t), ['Apple', 'pear']);
+  assert.equal(items.active, false);
+  assert.equal(ed.cmd('set_filter', '1', '0', 'pear').result, 'ok');
+  assert.equal(ed.cmd('filter_items', '1').result.active, true);
+  assert.equal(ed.cmd('row_height_pt', '3').result, 0);
+  assert.equal(items.truncated, false);
+  // the long-list form: every value but the unticked ones stays shown
+  assert.equal(ed.cmd('set_filter_except', '1', '1', 'apple').result, 'ok');
+  assert.equal(ed.cmd('row_height_pt', '3').result, 0);
+  assert.notEqual(ed.cmd('row_height_pt', '2').result, 0);
+  assert.equal(ed.cmd('clear_filters').result, 'ok');
+  assert.notEqual(ed.cmd('row_height_pt', '3').result, 0);
+  assert.equal(ed.cmd('toggle_filter').result, 'off');
+  assert.equal(ed.cmd('filter_range').result, null);
+  // an empty sheet region is refused and changes nothing
+  ed.cmd('select', 'K20');
+  const label = ed.state().undoLabel;
+  r = ed.cmd('sort', '0', '11:a', '-');
+  assert.equal(r.result, 'empty');
+  assert.equal(r.state.undoLabel, label);
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

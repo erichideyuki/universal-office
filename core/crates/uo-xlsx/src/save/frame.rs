@@ -12,7 +12,7 @@ use super::text::{esc_attr, put_num};
 use crate::read::model::{ColDef, PaneInfo, Worksheet};
 
 /// Elements of CT_Worksheet after `<mergeCells>` (schema order).
-const AFTER_MERGES: [&str; 24] = [
+pub(crate) const AFTER_MERGES: [&str; 24] = [
     "phoneticPr",
     "conditionalFormatting",
     "dataValidations",
