@@ -58,6 +58,10 @@ pub struct SheetRules {
     /// them as constants), Clear Formats. A range holding only PART of an array is refused by Excel as a whole ("You
     /// can't change part of an array"), not measurable through COM: the session keeps refusing just the array's cells.
     pub ts_clear_refuses_arrays: bool,
+    /// Row auto-fit of turned text (`textRotation`): the TS fits a row to its fonts only, so turned text is clipped to a
+    /// one-line row; this editor grows the row to the turned box as the paint draws it (`grid::fit::rotated_height_px`).
+    /// Excel grows such rows too; the height it gives is not measured here.
+    pub ts_fit_ignores_rotation: bool,
 }
 
 impl SheetRules {
@@ -74,6 +78,7 @@ impl SheetRules {
             ts_circular: true,
             ts_undo_reenters_text: true,
             ts_clear_refuses_arrays: true,
+            ts_fit_ignores_rotation: true,
         }
     }
 

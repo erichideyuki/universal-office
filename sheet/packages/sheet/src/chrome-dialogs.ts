@@ -257,10 +257,22 @@ export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignme
   indent.value = String(f.indent);
   const wrap = check(tx(env, { en: 'Wrap text', pt: 'Quebrar texto automaticamente', es: 'Ajustar texto' }), f.wrap);
   const merge = check(tx(env, { en: 'Merge cells', pt: 'Mesclar células', es: 'Combinar celdas' }), f.merged);
+  // Orientation: degrees as Excel shows them (positive counterclockwise), or vertical text
+  const degOf = (r: number): number => (r === 255 ? 0 : r <= 90 ? r : -(r - 90));
+  const degrees = document.createElement('input');
+  degrees.type = 'number';
+  degrees.min = '-90';
+  degrees.max = '90';
+  degrees.value = String(degOf(f.rotation));
+  const vertical = check(tx(env, { en: 'Vertical text', pt: 'Texto vertical', es: 'Texto vertical' }), f.rotation === 255);
+  const syncDeg = (): void => { degrees.disabled = vertical.input.checked; };
+  vertical.input.addEventListener('change', syncDeg);
+  syncDeg();
   const alignPane = document.createElement('div');
   alignPane.className = 'us-fmt-pane';
   alignPane.append(field(tx(env, { en: 'Horizontal:', pt: 'Horizontal:', es: 'Horizontal:' }), hal), field(tx(env, { en: 'Vertical:', pt: 'Vertical:', es: 'Vertical:' }), val),
-    field(tx(env, { en: 'Indent:', pt: 'Recuo:', es: 'Sangría:' }), indent), wrap.el, merge.el);
+    field(tx(env, { en: 'Indent:', pt: 'Recuo:', es: 'Sangría:' }), indent), wrap.el, merge.el,
+    field(tx(env, { en: 'Orientation (degrees):', pt: 'Orientação (graus):', es: 'Orientación (grados):' }), degrees), vertical.el);
   // Fonte
   const fontName = document.createElement('input');
   fontName.type = 'text';
@@ -324,6 +336,9 @@ export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignme
   if (wrap.input.checked !== f.wrap) align.wrapText = wrap.input.checked;
   const ind = Math.max(0, Math.min(250, Math.floor(num(indent.value) || 0)));
   if (ind !== f.indent) align.indent = ind;
+  const deg = Math.max(-90, Math.min(90, Math.round(num(degrees.value) || 0)));
+  const rot = vertical.input.checked ? 255 : deg >= 0 ? deg : 90 - deg;
+  if (rot !== f.rotation) align.rotation = rot;
   if (Object.keys(align).length) change.align = align;
   const font: NonNullable<typeof change.font> = {};
   if (fontName.value.trim() && fontName.value.trim() !== f.fontName) font.name = fontName.value.trim();

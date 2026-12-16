@@ -828,7 +828,7 @@ impl Session {
         }
         let refit = c.font.as_ref().is_some_and(|f| {
             f.size.is_some_and(|s| s != 0.0 && !s.is_nan()) || f.name.as_deref().is_some_and(|n| !n.is_empty()) || f.bold.is_some()
-        }) || c.align.as_ref().is_some_and(|a| a.wrap_text.is_some());
+        }) || c.align.as_ref().is_some_and(|a| a.wrap_text.is_some() || a.rotation.is_some());
         self.apply_style("format", &StyleOp::Change(&c), refit, None);
     }
 

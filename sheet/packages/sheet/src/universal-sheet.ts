@@ -156,6 +156,8 @@ export interface AlignChange {
   vertical?: string | null;
   wrapText?: boolean;
   indent?: number;
+  /** `textRotation`: 0 none, 1 to 90 degrees counterclockwise, 91 to 180 for 1 to 90 degrees clockwise, 255 vertical text. */
+  rotation?: number;
 }
 
 /** One edge of a cell border: the Excel style (`thin`, `medium`, `thick`, `dashed`, `dotted`, `double`…) and `#RRGGBB`. */
@@ -1019,6 +1021,7 @@ export class UniversalSheetElement extends HTMLElement {
       if (al.vertical !== undefined) a.push(`v=${al.vertical ?? 'null'}`);
       if (al.wrapText !== undefined) a.push(`wrap=${al.wrapText ? 1 : 0}`);
       if (al.indent !== undefined) a.push(`indent=${al.indent}`);
+      if (al.rotation !== undefined) a.push(`rotate=${al.rotation}`);
     }
     if (change.numFmt !== undefined) a.push(`numfmt=${UniversalSheetElement.numFmtArg(change.numFmt)}`);
     return a;
@@ -2149,10 +2152,10 @@ export class UniversalSheetElement extends HTMLElement {
    */
   getCellFormat(): {
     bold: boolean; italic: boolean; underline: boolean; strike: boolean; fontName: string; fontSize: number; color?: string;
-    fill?: string; horizontal?: string; vertical?: string; wrap: boolean; indent: number; numFmtCode: string; merged: boolean;
+    fill?: string; horizontal?: string; vertical?: string; wrap: boolean; indent: number; rotation: number; numFmtCode: string; merged: boolean;
   } {
     const f = this.read('cell_format') as Record<string, unknown> | undefined;
-    if (!f) return { bold: false, italic: false, underline: false, strike: false, fontName: this.normalFont[0], fontSize: this.normalFont[1], wrap: false, indent: 0, numFmtCode: 'General', merged: false };
+    if (!f) return { bold: false, italic: false, underline: false, strike: false, fontName: this.normalFont[0], fontSize: this.normalFont[1], wrap: false, indent: 0, rotation: 0, numFmtCode: 'General', merged: false };
     const out = { ...f } as Record<string, unknown>;
     for (const k of ['color', 'fill', 'horizontal', 'vertical']) if (out[k] === null) delete out[k];
     return out as ReturnType<UniversalSheetElement['getCellFormat']>;
@@ -2191,7 +2194,7 @@ export class UniversalSheetElement extends HTMLElement {
   /** The font of the selection (bold, italic, size, colour…). */
   setFont(font: FontChange): void { this.setFormat({ font }); }
 
-  /** The alignment of the selection (horizontal, vertical, wrap text, indent). */
+  /** The alignment of the selection (horizontal, vertical, wrap text, indent, rotation). */
   setAlignment(align: AlignChange): void { this.setFormat({ align }); }
 
   /** The number format of the selection: an item of Excel's list or a code (More Formats). */

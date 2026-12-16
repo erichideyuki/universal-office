@@ -59,6 +59,8 @@ pub struct CellFormat {
     pub wrap: bool,
     /// `indent`.
     pub indent: f64,
+    /// `textRotation` (0 when none; see [`crate::save::xfpool::AlignChange::rotation`]).
+    pub rotation: f64,
     /// The number format code (`General` when none).
     pub num_fmt_code: String,
     /// The active cell is in a merge.
@@ -156,6 +158,7 @@ impl Session {
             vertical: xf.vertical.clone().filter(|v| !v.is_empty()),
             wrap: xf.wrap_text,
             indent: xf.indent.unwrap_or(0.0),
+            rotation: xf.text_rotation.unwrap_or(0.0),
             num_fmt_code: code,
             merged,
         }

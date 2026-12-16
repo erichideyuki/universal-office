@@ -80,6 +80,9 @@ pub struct AlignChange {
     pub wrap_text: Option<bool>,
     /// Indent.
     pub indent: Option<f64>,
+    /// `textRotation`: 0 none, `1..=90` degrees counterclockwise, `91..=180` 1 to 90 degrees clockwise, 255 vertical
+    /// text (anything else counts as 0).
+    pub rotation: Option<f64>,
 }
 
 /// `StyleChange`: what the bars apply to a cell. `fill: Some(None)` = no fill; `border: Some(None)` = no borders
@@ -143,6 +146,7 @@ fn same_xf(a: &PoolXf, b: &PoolXf) -> bool {
         && a.xf.vertical == b.xf.vertical
         && a.xf.wrap_text == b.xf.wrap_text
         && a.xf.indent == b.xf.indent
+        && a.xf.text_rotation == b.xf.text_rotation
 }
 
 fn same_font(a: &Font, b: &Font) -> bool {
@@ -304,6 +308,10 @@ impl XfPool {
             }
             if let Some(i) = a.indent {
                 rec.xf.indent = if i > 0.0 { Some(i) } else { None };
+            }
+            if let Some(r) = a.rotation {
+                let valid = r == 255.0 || ((1.0..=180.0).contains(&r) && r == uo_jsnum::math::floor(r));
+                rec.xf.text_rotation = valid.then_some(r);
             }
         }
         if rec.xf.font_id != src.xf.font_id {
@@ -794,7 +802,8 @@ fn rewrite_xf(xml: &str, src: Option<&CellXf>, x: &PoolXf, p: &str) -> Result<St
     let align_changed = s.horizontal != xf.horizontal
         || s.vertical != xf.vertical
         || s.wrap_text != xf.wrap_text
-        || s.indent.unwrap_or(0.0) != xf.indent.unwrap_or(0.0);
+        || s.indent.unwrap_or(0.0) != xf.indent.unwrap_or(0.0)
+        || s.text_rotation.unwrap_or(0.0) != xf.text_rotation.unwrap_or(0.0);
     if align_changed {
         open = set_attr(&open, "applyAlignment", Some("1"))?;
         let al = alignment_xml(xf, p);

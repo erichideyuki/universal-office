@@ -200,6 +200,17 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'indent', label: L('Increase indent', 'Aumentar recuo', 'Aumentar sangría'), icon: 'format_indent_increase', supports: has('setAlignment'), isEnabled: loaded, run: () => el.setAlignment({ horizontal: fmt().horizontal === 'right' ? 'right' : 'left', indent: indentOf(el) + 1 }) });
   cmd({ id: 'outdent', label: L('Decrease indent', 'Diminuir recuo', 'Disminuir sangría'), icon: 'format_indent_decrease', supports: has('setAlignment'), isEnabled: () => loaded() && indentOf(el) > 0, run: () => el.setAlignment({ indent: Math.max(0, indentOf(el) - 1) }) });
   cmd({ id: 'wrap', label: L('Wrap text', 'Quebrar texto automaticamente', 'Ajustar texto'), icon: 'wrap_text', supports: has('setAlignment'), isEnabled: loaded, isChecked: () => loaded() && fmt().wrap, run: () => el.setAlignment({ wrapText: !fmt().wrap }) });
+  // Orientation: each angle a toggle, as Excel's menu (the checked one takes the text back to straight)
+  const rotate = (id: string, label: ReturnType<typeof L>, icon: string, r: number): void => cmd({
+    id, label, icon, supports: has('setAlignment'), isEnabled: loaded, isChecked: () => loaded() && fmt().rotation === r,
+    run: () => el.setAlignment({ rotation: fmt().rotation === r ? 0 : r }),
+  });
+  rotate('rotate:ccw', L('Angle counterclockwise', 'Inclinar no sentido anti-horário', 'Ángulo ascendente'), 'text_rotate_up', 45);
+  rotate('rotate:cw', L('Angle clockwise', 'Inclinar no sentido horário', 'Ángulo descendente'), 'text_rotation_down', 135);
+  rotate('rotate:vertical', L('Vertical text', 'Texto vertical', 'Texto vertical'), 'text_rotate_vertical', 255);
+  rotate('rotate:up', L('Rotate text up', 'Girar texto para cima', 'Girar texto hacia arriba'), 'rotate_90_degrees_ccw', 90);
+  rotate('rotate:down', L('Rotate text down', 'Girar texto para baixo', 'Girar texto hacia abajo'), 'rotate_90_degrees_cw', 180);
+  cmd({ id: 'rotate:format', label: L('Format cell alignment…', 'Formatar alinhamento da célula…', 'Formato de alineación de celdas…'), icon: 'tune', supports: has('setFormat'), isEnabled: loaded, run: () => ctl.formatCells('alignment') });
   cmd({ id: 'merge:center', label: L('Merge & center', 'Mesclar e centralizar', 'Combinar y centrar'), icon: 'cell_merge', supports: has('merge'), isEnabled: loaded, isChecked: () => loaded() && fmt().merged, run: () => (fmt().merged ? el.unmerge() : ctl.merge('center')) });
   cmd({ id: 'merge:across', label: L('Merge across', 'Mesclar através', 'Combinar horizontalmente'), icon: 'cell_merge', supports: has('merge'), isEnabled: loaded, run: () => ctl.merge('across') });
   cmd({ id: 'merge:cells', label: L('Merge cells', 'Mesclar células', 'Combinar celdas'), icon: 'cell_merge', supports: has('merge'), isEnabled: loaded, run: () => ctl.merge('cells') });

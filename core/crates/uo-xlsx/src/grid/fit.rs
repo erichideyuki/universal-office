@@ -18,7 +18,7 @@ use super::geometry::{MergeIndex, MergeRect, Runs, SheetGrid};
 use super::measure::{FontEnv, FontRequest, MeasureTable};
 use super::metrics::row_pt_to_px;
 use super::style::{FitFacts, HAlign, StyleTable};
-use super::text::{FontMetrics, autofit_wrap_width_px, wrap_lines};
+use super::text::{CellKind, FontMetrics, autofit_wrap_width_px, text_width, wrap_lines};
 use crate::book::Book;
 use crate::read::model::{Font, Styles};
 use crate::read::sst::RunPropsTable;
@@ -118,6 +118,8 @@ struct Shared<'a> {
     sheet_custom: bool,
     loose_ht: bool,
     zero_height: bool,
+    /// Turned text grows its row ([`crate::rules::SheetRules::ts_fit_ignores_rotation`] off).
+    fit_turned: bool,
 }
 
 /// A cell to fit: a live one of the store or a shadowed duplicate of the file order.
@@ -130,6 +132,7 @@ enum Src<'a> {
 /// Shared strings the sheet references are decoded here (rich runs and wrapped text need them).
 pub fn fit_row_heights(book: &mut Book, sheet: usize, styles: &StyleTable, grid: &SheetGrid, env: &mut FitEnv<'_>) -> RowFit {
     let ix = SheetIx(u32::try_from(sheet).unwrap_or(u32::MAX));
+    let fit_turned = !book.rules.ts_fit_ignores_rotation;
     preload_shared_strings(book, ix);
     let mut out = RowFit::default();
     let Some(ws) = book.sheets.get(sheet).and_then(Option::as_ref) else { return out };
@@ -197,6 +200,7 @@ pub fn fit_row_heights(book: &mut Book, sheet: usize, styles: &StyleTable, grid:
         sheet_custom,
         loose_ht,
         zero_height: sfp.is_some_and(|s| s.zero_height),
+        fit_turned,
     };
     let mut scratch: Vec<u16> = Vec::new();
     let mut wrap_buf: Vec<(u32, u32)> = Vec::new();
@@ -278,6 +282,7 @@ pub fn fit_row_heights(book: &mut Book, sheet: usize, styles: &StyleTable, grid:
                     && (*s != 0 || !any_row_style)
                     && simple_kinds
                     && !styles.xf(if *s == 0 { 0.0 } else { f64::from(*s - 1) }).wrap
+                    && (!fit_turned || styles.xf(if *s == 0 { 0.0 } else { f64::from(*s - 1) }).rotation == 0.0)
                 {
                     let f = styles.fit_of(if *s == 0 { 0.0 } else { f64::from(*s - 1) });
                     for i in 0..chunk.len() {
@@ -402,7 +407,10 @@ fn apply_cell(
             acc.add(l, rf.px, rf.desc);
         }
     }
-    if !styles.xf(xf_ix).wrap {
+    let rotation = styles.xf(xf_ix).rotation;
+    let wrap = styles.xf(xf_ix).wrap;
+    let turned = x.fit_turned && rotation != 0.0;
+    if !wrap && !turned {
         return;
     }
     let col1 = col0.saturating_add(1);
@@ -418,6 +426,17 @@ fn apply_cell(
     let CellRead::Input(inp) = read else { return };
     let text = display_text(&inp);
     if text.is_empty() {
+        return;
+    }
+    if turned && inp.kind == CellKind::Text {
+        // turned text, as the paint draws it (text only, one line, wrapped or not): the height of its turned box
+        out.wrap_fit = true;
+        let fid = env.fonts.font(&font_request(font, styles), env.env);
+        let metrics = env.fonts.metrics(fid);
+        acc.add(l, rotated_height_px(&metrics, &text, rotation, f.px), f.desc);
+        return;
+    }
+    if !wrap {
         return;
     }
     // "center across selection": the useful width reaches the end of the selection
@@ -447,6 +466,26 @@ fn apply_cell(
     wrap_lines(&metrics, &text, max_w, usize::MAX, wrap_buf);
     let lines = i32::try_from(wrap_buf.len().max(1)).unwrap_or(i32::MAX);
     acc.add(l, lines.saturating_mul(f.px), f.desc);
+}
+
+/// The height (px) of the box a one-line text turned by `textRotation` takes: its code points stacked for `255`
+/// (vertical text), otherwise the width and the line height projected on the vertical (`1..=90` counterclockwise,
+/// `91..=180` clockwise), with the paint's two pixels of insets. The cell's font only (rich runs in other sizes are not
+/// measured). Not measured in Excel: the geometry of the paint (`view::text::paint_rotated`).
+fn rotated_height_px<M: FontMetrics + ?Sized>(m: &M, text: &[u16], rotation: f64, line_px: i32) -> i32 {
+    if rotation == 255.0 {
+        let n = char::decode_utf16(text.iter().copied()).count();
+        return i32::try_from(n).unwrap_or(i32::MAX).saturating_mul(line_px).saturating_add(2);
+    }
+    let deg = if rotation <= 90.0 { rotation } else { rotation - 90.0 };
+    let rad = deg * std::f64::consts::PI / 180.0;
+    let w = text_width(m, text, f64::INFINITY);
+    let h = w * uo_jsnum::math::abs(uo_jsnum::math::sin(rad)) + f64::from(line_px) * uo_jsnum::math::abs(uo_jsnum::math::cos(rad));
+    // a whole pixel up (`as` saturates)
+    #[allow(clippy::cast_possible_truncation)]
+    let px = uo_jsnum::math::ceil(h) as i32;
+    // the paint's clip and anchor leave a pixel each side
+    px.saturating_add(2).max(line_px)
 }
 
 /// The height and the paint descent of a finished row.

@@ -575,7 +575,12 @@ impl Session {
                 }
             }
         });
+        let styled = puts.iter().any(|(_, p)| p.style.is_some());
         let (cells, same) = self.finish_cells(vi, pending);
+        if styled && !same {
+            // a style can change a row's height (wrap, turned text, font size)
+            self.fit_rows(vi);
+        }
         if let Some(b) = &book {
             self.apply_book_step(b, true);
         }

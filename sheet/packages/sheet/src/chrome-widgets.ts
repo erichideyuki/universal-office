@@ -296,6 +296,7 @@ export const bordersMenu = (env?: WidgetEnv, ctx?: BarContext): MenuEntry[] => {
   out.push('-', 'borders:more');
   return out;
 };
+export const orientationMenu = (): MenuEntry[] => ['rotate:ccw', 'rotate:cw', 'rotate:vertical', 'rotate:up', 'rotate:down', '-', 'rotate:format'];
 export const mergeMenu = (): MenuEntry[] => ['merge:center', 'merge:across', 'merge:cells', 'merge:off'];
 export const autosumMenu = (): MenuEntry[] => ['autosum:sum', 'autosum:average', 'autosum:count', 'autosum:max', 'autosum:min', '-', 'function'];
 export const insertMenu = (): MenuEntry[] => ['cells:insertShift', '-', 'rows:insert', 'cols:insert', '-', 'sheet:insert'];
@@ -306,7 +307,7 @@ export const freezeMenu = (): MenuEntry[] => ['freeze:panes', 'freeze:topRow', '
 export const findMenu = (): MenuEntry[] => ['find', 'replace', 'goto'];
 export const sortFilterMenu = (): MenuEntry[] => ['sort:asc', 'sort:desc', 'sort:custom', '-', 'filter:toggle', 'filter:clear', 'filter:reapply'];
 export const pasteMenu = (): MenuEntry[] => ['paste', 'paste:values', '-', 'paste:special'];
-export const alignMenu = (): MenuEntry[] => ['align:left', 'align:center', 'align:right', '-', 'valign:top', 'valign:center', 'valign:bottom', '-', 'indent', 'outdent', '-', 'wrap'];
+export const alignMenu = (): MenuEntry[] => ['align:left', 'align:center', 'align:right', '-', 'valign:top', 'valign:center', 'valign:bottom', '-', 'indent', 'outdent', '-', 'wrap', '-', ...orientationMenu()];
 /** Tab Color: No Color, the Office palette and More Colors (the active sheet's tab). */
 export const tabColorMenu = (env: WidgetEnv, ctx: BarContext): MenuEntry[] => {
   const pick = (hex: string): void => { env.ctl.setTabColor(hex); ctx.after(); };

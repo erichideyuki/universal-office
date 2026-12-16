@@ -2089,6 +2089,20 @@ arrow is painted. Not done: typed formulas are not checked before they are commi
 of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
 (as Excel).
 
+### Text orientation (`AlignChange::rotation`; added 2026-12-16)
+
+Not a port. `set_alignment(AlignChange { rotation })` writes the xf's `textRotation`: 1..=90 degrees counterclockwise,
+91..=180 for 1 to 90 degrees clockwise, 255 vertical text; 0, a fraction or any other value clears it. The pool now tells xfs
+apart by their rotation (`same_xf`), and a changed rotation rewrites `<alignment>` (`applyAlignment`). The shell's
+Orientation menu offers Excel's five angles (45, 135, 255, 90, 180), each a toggle, and Format Cells ▸ Alignment any whole angle
+from -90 to 90 (positive counterclockwise) or vertical text. A rotation change refits the rows as a wrap change does: turned text
+(text values only, one line whether wrapped or not, as the paint draws it; the fit's one-style fast path is skipped for a turned xf) asks for the height of its turned box, `width·|sin| + line·|cos|`, or one
+line per code point for vertical text, plus the paint's two pixels of insets (`grid::fit::rotated_height_px`; the cell's font
+only, not rich runs). Paste Special and the Format Painter refit the rows when they change styles.
+**Rule** `SheetRules::ts_fit_ignores_rotation` (on in `ts_strict()`, so the TS parity replays keep their font-only rows; off
+= the default): turned text grows its row on open as well as after an edit. Not measured in Excel: the height Excel gives a row of
+turned text, and numbers are not turned (the paint turns text only).
+
 ### Paste Special, Paste Link and the Format Painter (`session/paste_special.rs`; added 2026-12-16)
 
 Not a port. `paste_special(&PasteSpecial)` pastes the internal clip (the last Copy made here; after a Cut it refuses `Cut`, as

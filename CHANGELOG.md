@@ -30,6 +30,14 @@ Changes per version of the published UniversalOffice packages (npm
   top 10, colors) are kept as they were.
 
 
+### Sheet: text orientation
+
+- Home › Alignment › Orientation turns the text: angle counterclockwise or clockwise, vertical text, rotate up or down,
+  each a toggle as in Excel, and Format Cells › Alignment takes any angle from -90 to 90 degrees or vertical text.
+- The row's height grows to hold turned text, as it does for wrapped text.
+- `setAlignment({ rotation })` writes `textRotation`; `getCellFormat().rotation` reads it.
+- Fixed: two styles that differed only in their text rotation could be merged into one when a format was applied.
+
 ### Sheet: Paste Special and Format Painter
 
 - Home › Paste › Paste Special (Ctrl+Alt+V, also in the Edit and context menus) pastes the last Copy as all, formulas,

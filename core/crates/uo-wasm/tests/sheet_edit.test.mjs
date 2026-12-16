@@ -500,7 +500,11 @@ test('S1: the reads of the session (facts, format, display, stats, edges, Ctrl+a
   assert.ok(Array.isArray(ed.cmd('names').result));
   ed.cmd('select', 'B2');
   const f = ed.cmd('cell_format').result;
-  for (const k of ['bold', 'italic', 'underline', 'strike', 'fontName', 'fontSize', 'wrap', 'indent', 'numFmtCode', 'merged']) assert.ok(k in f, k);
+  for (const k of ['bold', 'italic', 'underline', 'strike', 'fontName', 'fontSize', 'wrap', 'indent', 'rotation', 'numFmtCode', 'merged']) assert.ok(k in f, k);
+  ed.cmd('align', 'rotate=90');
+  assert.equal(ed.cmd('cell_format').result.rotation, 90);
+  ed.cmd('align', 'rotate=0');
+  assert.equal(ed.cmd('cell_format').result.rotation, 0);
   ed.cmd('select', 'A1');
   ed.cmd('enter', '1234,5');
   assert.equal(ed.cmd('display', 1, 1).result, '1234,5');

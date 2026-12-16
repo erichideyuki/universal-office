@@ -368,7 +368,7 @@ fn edge_state_json(e: &EdgeState) -> String {
 }
 
 /// The key=value arguments of `format` (`font`, `fill`, `align` are the same command): `bold italic underline strike size
-/// name color` (font, `color=null` automatic), `fill` (`#RRGGBB` | `null`), `h`/`v` (alignment or `null`), `wrap`, `indent`,
+/// name color` (font, `color=null` automatic), `fill` (`#RRGGBB` | `null`), `h`/`v` (alignment or `null`), `wrap`, `indent`, `rotate`,
 /// `numfmt` (see [`num_fmt_arg`]), `border=null` or `border.left|right|top|bottom|diagonal=style:color`.
 fn style_change(s: &mut Session, args: &[&str]) -> Result<StyleChange, String> {
     let mut c = StyleChange::default();
@@ -392,6 +392,7 @@ fn style_change(s: &mut Session, args: &[&str]) -> Result<StyleChange, String> {
             "v" => (align.vertical, has_align) = (Some(opt_text(v)), true),
             "wrap" => (align.wrap_text, has_align) = (Some(flag(v)), true),
             "indent" => (align.indent, has_align) = (num_arg(v), true),
+            "rotate" => (align.rotation, has_align) = (num_arg(v), true),
             "numfmt" => {
                 let f = num_fmt_arg(v).ok_or_else(|| format!("bad number format {v}"))?;
                 c.num_fmt = Some(s.resolve_num_fmt(&f));
@@ -892,7 +893,7 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             let opt = |v: &Option<String>| v.as_deref().map_or_else(|| "null".to_owned(), js);
             (
                 format!(
-                    "{{\"bold\":{},\"italic\":{},\"underline\":{},\"strike\":{},\"fontName\":{},\"fontSize\":{},\"color\":{},\"fill\":{},\"horizontal\":{},\"vertical\":{},\"wrap\":{},\"indent\":{},\"numFmtCode\":{},\"merged\":{}}}",
+                    "{{\"bold\":{},\"italic\":{},\"underline\":{},\"strike\":{},\"fontName\":{},\"fontSize\":{},\"color\":{},\"fill\":{},\"horizontal\":{},\"vertical\":{},\"wrap\":{},\"indent\":{},\"rotation\":{},\"numFmtCode\":{},\"merged\":{}}}",
                     f.bold,
                     f.italic,
                     f.underline,
@@ -905,6 +906,7 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
                     opt(&f.vertical),
                     f.wrap,
                     num(f.indent),
+                    num(f.rotation),
                     js(&f.num_fmt_code),
                     f.merged
                 ),

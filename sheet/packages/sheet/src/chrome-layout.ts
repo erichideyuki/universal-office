@@ -6,7 +6,7 @@
 import type { BarContext, BarItem, CompactConfig, MenuEntry, MenuItem, RibbonConfig } from '@universal-office/ui';
 import {
   accentMenu, alignMenu, autosumMenu, bordersMenu, clearMenu, deleteMenu, fillColorMenu, fillMenu, findMenu, sortFilterMenu, fontColorMenu, fontWidget,
-  formatCellsMenu, freezeMenu, sheetMenu, insertMenu, mergeMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
+  formatCellsMenu, freezeMenu, sheetMenu, insertMenu, mergeMenu, orientationMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
   themeMenu, titleWidget, zoomItem, zoomMenu, type WidgetEnv,
 } from './chrome-widgets.js';
 
@@ -81,6 +81,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
       { id: 'align', label: L('Alignment', 'Alinhamento', 'Alineación'), icon: 'format_align_left', prio: 5, items: [
         { menu: () => ['align:left', 'align:center', 'align:right'], id: 'align:menu', label: L('Horizontal align', 'Alinhamento horizontal', 'Alineación horizontal'), icon: 'format_align_left' },
         { menu: () => ['valign:top', 'valign:center', 'valign:bottom'], id: 'valign:menu', label: L('Vertical align', 'Alinhamento vertical', 'Alineación vertical'), icon: 'vertical_align_bottom' },
+        { menu: orientationMenu, id: 'rotate:menu', label: L('Orientation', 'Orientação', 'Orientación'), icon: 'text_rotate_up' },
         'wrap',
       ] },
       { id: 'functions', label: L('Functions', 'Funções', 'Funciones'), icon: 'functions', prio: 3, items: [{ split: 'autosum', menu: autosumMenu }] },
@@ -114,7 +115,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
           ] },
           { id: 'alignment', label: L('Alignment', 'Alinhamento', 'Alineación'), icon: 'format_align_left', prio: 7, launcher: 'dlg:formatCells', cells: [
             { rows: [
-              ['valign:top', 'valign:center', 'valign:bottom', { cmd: 'wrap', label: true }],
+              ['valign:top', 'valign:center', 'valign:bottom', { menu: orientationMenu, id: 'rotate:menu', label: L('Orientation', 'Orientação', 'Orientación'), icon: 'text_rotate_up' }, { cmd: 'wrap', label: true }],
               ['align:left', 'align:center', 'align:right', 'outdent', 'indent', { split: 'merge:center', menu: mergeMenu, label: true }],
             ] },
           ] },
