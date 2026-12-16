@@ -28,6 +28,8 @@ export interface ChromeCtl {
   paste(valuesOnly: boolean): void;
   copy(cut: boolean): void;
   insertSheet(): void;
+  /** Inserir/Excluir: `mode` ausente = linhas/colunas inteiras da seleção ou o diálogo (como Ctrl++ e Ctrl+- do Excel) */
+  lines(insert: boolean, mode?: 'shift' | 'rows' | 'cols'): void;
   toolbarMode(): 'compact' | 'ribbon';
   setToolbarMode(m: 'compact' | 'ribbon'): void;
   formulaBarOn(): boolean;
@@ -106,6 +108,14 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
 
   // ── Inserir ──
   cmd({ id: 'sheet:insert', label: L('Insert sheet', 'Inserir planilha', 'Insertar hoja'), icon: ICONS.addSheet, shortcut: 'Shift+F11', supports: has('addSheet'), isEnabled: loaded, run: () => ctl.insertSheet() });
+  cmd({ id: 'cells:insert', label: L('Insert…', 'Inserir…', 'Insertar…'), icon: 'add_box', shortcut: 'Ctrl+Shift+=', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true) });
+  cmd({ id: 'cells:insertShift', label: L('Insert cells…', 'Inserir células…', 'Insertar celdas…'), icon: 'add_box', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true, 'shift') });
+  cmd({ id: 'rows:insert', label: L('Insert sheet rows', 'Inserir linhas na planilha', 'Insertar filas de hoja'), icon: 'add_row_above', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true, 'rows') });
+  cmd({ id: 'cols:insert', label: L('Insert sheet columns', 'Inserir colunas na planilha', 'Insertar columnas de hoja'), icon: 'add_column_left', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true, 'cols') });
+  cmd({ id: 'cells:delete', label: L('Delete…', 'Excluir…', 'Eliminar…'), icon: 'disabled_by_default', shortcut: 'Ctrl+-', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false) });
+  cmd({ id: 'cells:deleteShift', label: L('Delete cells…', 'Excluir células…', 'Eliminar celdas…'), icon: 'disabled_by_default', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'shift') });
+  cmd({ id: 'rows:delete', label: L('Delete sheet rows', 'Excluir linhas da planilha', 'Eliminar filas de hoja'), icon: 'delete', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'rows') });
+  cmd({ id: 'cols:delete', label: L('Delete sheet columns', 'Excluir colunas da planilha', 'Eliminar columnas de hoja'), icon: 'delete', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'cols') });
   cmd({ id: 'function', label: L('Insert function…', 'Inserir função…', 'Insertar función…'), icon: ICONS.fx, shortcut: 'Shift+F3', supports: has('insertFunction'), isEnabled: loaded, run: () => ctl.insertFunction() });
   for (const [fn, en, pt, es] of [['SUM', 'Sum', 'Soma', 'Suma'], ['AVERAGE', 'Average', 'Média', 'Promedio'], ['COUNT', 'Count numbers', 'Contar números', 'Contar números'], ['MAX', 'Max', 'Máx', 'Máx.'], ['MIN', 'Min', 'Mín', 'Mín.']] as const) {
     cmd({ id: `autosum:${fn.toLowerCase()}`, label: L(en, pt, es), icon: fn === 'SUM' ? 'functions' : undefined, ...(fn === 'SUM' ? { shortcut: 'Alt+=' } : {}), supports: has('autoSum'), isEnabled: loaded, run: () => el.autoSum(fn) });

@@ -22,6 +22,14 @@ export const LABELS = {
     mergeLoses: 'Merging cells only keeps the upper-left value and discards other values.',
     copied: 'Copied — paste with Ctrl+V',
     clipboardBlocked: 'Use Ctrl+V to paste from the clipboard',
+    linesRefused: (why: string) => ({
+      offSheet: '⚠ Cells with data would be pushed off the end of the sheet',
+      array: '⚠ You can\'t change part of an array or data table',
+      merge: '⚠ This would change part of a merged cell',
+      table: '⚠ A table or PivotTable is in the way',
+      object: '⚠ A picture, chart or comment is in the way',
+      filter: '⚠ This would change part of a filtered range',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was inserted or deleted',
     unsaved: 'You have unsaved changes',
   },
   pt: {
@@ -45,6 +53,14 @@ export const LABELS = {
     mergeLoses: 'Mesclar células só mantém o valor superior esquerdo e descarta os outros valores.',
     copied: 'Copiado — cole com Ctrl+V',
     clipboardBlocked: 'Use Ctrl+V para colar da área de transferência',
+    linesRefused: (why: string) => ({
+      offSheet: '⚠ Células com dados seriam empurradas para fora da planilha',
+      array: '⚠ Não é possível alterar parte de uma matriz ou tabela de dados',
+      merge: '⚠ Isso alteraria parte de uma célula mesclada',
+      table: '⚠ Uma tabela ou tabela dinâmica está no caminho',
+      object: '⚠ Uma imagem, gráfico ou comentário está no caminho',
+      filter: '⚠ Isso alteraria parte de um intervalo filtrado',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi inserido nem excluído',
     unsaved: 'Há alterações não salvas',
   },
   es: {
@@ -68,6 +84,14 @@ export const LABELS = {
     mergeLoses: 'Al combinar celdas, solo se conserva el valor superior izquierdo y se descartan los demás valores.',
     copied: 'Copiado — pega con Ctrl+V',
     clipboardBlocked: 'Usa Ctrl+V para pegar desde el portapapeles',
+    linesRefused: (why: string) => ({
+      offSheet: '⚠ Las celdas con datos quedarían fuera de la hoja',
+      array: '⚠ No se puede cambiar parte de una matriz o tabla de datos',
+      merge: '⚠ Esto cambiaría parte de una celda combinada',
+      table: '⚠ Hay una tabla o tabla dinámica en el camino',
+      object: '⚠ Hay una imagen, gráfico o comentario en el camino',
+      filter: '⚠ Esto cambiaría parte de un rango filtrado',
+    } as Record<string, string>)[why] ?? '⚠ No se insertó ni eliminó nada',
     unsaved: 'Tienes cambios sin guardar',
   },
 };

@@ -168,7 +168,7 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
   - **View** — Formula bar, Gridlines, Sheet tabs, Status bar, Freeze (panes
     at the active cell, top row, first column, unfreeze), Zoom, previous/next
     sheet, Theme, Accent color, Toolbar (compact or ribbon).
-  - **Insert** — Sheet, Function, AutoSum (Sum, Average, Count numbers, Max,
+  - **Insert** — Cells…, Rows, Columns, Sheet, Function, AutoSum (Sum, Average, Count numbers, Max,
     Min).
   - **Format** — Number (General, Number, Currency, Accounting, Short date,
     Long date, Time, Percentage, Fraction, Scientific, Text, More number
@@ -180,7 +180,8 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
     (height/width, AutoFit, hide, unhide), Format Cells… (Number, Alignment,
     Font and Fill tabs), Clear formats.
   - **Tools** — Calculate now. **Help** — Keyboard shortcuts, About.
-- Context menu on the grid (cut, copy, paste, paste values, insert function,
+- Home › Cells: Insert and Delete (cells, rows, columns; Ctrl+Shift+= and Ctrl+-).
+- Context menu on the grid (cut, copy, paste, paste values, insert, delete, insert function,
   clear, merge, rows, columns, Format Cells), drag and drop of a spreadsheet
   to open it, unsaved-changes prompt on leaving the page.
 - A command whose API the element does not have stays hidden.
@@ -288,6 +289,7 @@ sheet.use({
 | `setFormat({ font, fill, border, align, numFmt })` | Formats the selection in one undo step: `font: { bold, italic, underline, strike, size, name, color }`, `fill: '#RRGGBB' \| null`, `align: { horizontal, vertical, wrapText, indent }`, `numFmt: 'percent' \| { code }`. Also `setFont`, `setAlignment`, `setNumberFormat`, `adjustDecimals(±1)`, `setBorders(kind)`. Whole columns/rows get the column/row style, like Excel. |
 | `getCellFormat()` | Formatting of the active cell (font, fill, alignment, wrap, number format code, merged). |
 | `merge('center' \| 'across' \| 'cells')` · `unmerge()` · `mergeLosesData()` | Merge cells (only the upper-left value is kept, like Excel). |
+| `insertCells('down' \| 'right' \| 'rows' \| 'cols')` · `deleteCells('up' \| 'left' \| 'rows' \| 'cols')` · `selectionLines()` | Insert or delete cells, whole rows or whole columns at the selection (formulas, names, formats, conditional formats and validations follow, as Excel). Returns `null` when done, or a `LinesRefusal` (`'offSheet'`, `'array'`, `'merge'`, `'table'`, `'object'`, `'filter'`, `'noSheet'`, `'error'`) when it would break something the editor cannot move yet; nothing changes then. `selectionLines()` says whether whole rows or columns are selected. |
 | `freezePanes(cols?, rows?)` · `frozenPanes` | Freeze panes (no arguments: at the active cell; `0, 0` unfreezes). |
 | `showGridlines` | Gridlines on the active sheet (saved). |
 | `columnWidth(col?)` · `setColumnWidth(w)` · `rowHeightPt(row?)` · `setRowHeight(pt)` · `autofitColumns()` · `autofitRows()` · `setHidden('cols' \| 'rows', hidden)` | Sizes (column width in characters, as Excel shows it; row height in points) and hide/unhide for the selection. |

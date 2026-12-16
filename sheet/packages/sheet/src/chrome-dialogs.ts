@@ -429,3 +429,39 @@ export function aboutDialog(env: DialogEnv): void {
   box.append(b, p);
   openDialog({ title: { en: 'About', pt: 'Sobre', es: 'Acerca de' }, body: box, layer: env.layer, lang: env.lang, width: 400 });
 }
+
+/** Inserir / Excluir (Página Inicial › Células e menu de contexto): deslocar células, linha inteira ou coluna inteira. */
+export async function linesDialog(env: DialogEnv, insert: boolean): Promise<'down' | 'right' | 'up' | 'left' | 'rows' | 'cols' | null> {
+  const body = document.createElement('div');
+  body.className = 'us-radios';
+  const opts: [string, { en: string; pt: string; es: string }][] = insert
+    ? [['right', { en: 'Shift cells right', pt: 'Deslocar células para a direita', es: 'Desplazar las celdas hacia la derecha' }],
+      ['down', { en: 'Shift cells down', pt: 'Deslocar células para baixo', es: 'Desplazar las celdas hacia abajo' }]]
+    : [['left', { en: 'Shift cells left', pt: 'Deslocar células para a esquerda', es: 'Desplazar las celdas hacia la izquierda' }],
+      ['up', { en: 'Shift cells up', pt: 'Deslocar células para cima', es: 'Desplazar las celdas hacia arriba' }]];
+  opts.push(['rows', { en: 'Entire row', pt: 'Linha inteira', es: 'Toda la fila' }], ['cols', { en: 'Entire column', pt: 'Coluna inteira', es: 'Toda la columna' }]);
+  // como o Excel: seleção mais larga que alta desloca na vertical
+  const s = env.el.getSelection();
+  const first = (s.c2 - s.c1) > (s.r2 - s.r1) ? (insert ? 'down' : 'up') : (insert ? 'right' : 'left');
+  const name = `us-lines-${Math.random().toString(36).slice(2)}`;
+  const inputs: HTMLInputElement[] = [];
+  for (const [v, l] of opts) {
+    const row = document.createElement('label');
+    row.className = 'us-check';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = v;
+    input.checked = v === first;
+    inputs.push(input);
+    row.append(input, document.createTextNode(` ${tx(env, l)}`));
+    body.appendChild(row);
+  }
+  const r = await openDialog({
+    title: insert ? { en: 'Insert', pt: 'Inserir', es: 'Insertar' } : { en: 'Delete', pt: 'Excluir', es: 'Eliminar' },
+    body, layer: env.layer, lang: env.lang, width: 300,
+    actions: [{ id: 'cancel', label: { en: 'Cancel', pt: 'Cancelar', es: 'Cancelar' } }, { id: 'ok', label: { en: 'OK', pt: 'OK', es: 'Aceptar' }, primary: true }],
+  }).result;
+  if (r !== 'ok') return null;
+  return (inputs.find((i) => i.checked)?.value ?? first) as 'down' | 'right' | 'up' | 'left' | 'rows' | 'cols';
+}

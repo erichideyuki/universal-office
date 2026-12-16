@@ -21,7 +21,7 @@ use uo_xlsx::read::model::{Border, BorderEdge};
 use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
-    AutoSum, BorderKind, ClearKind, EditResult, FindOptions, HistoryLimits, MergeKind, NumFmtArg, Session, SessionOpts,
+    AutoSum, BorderKind, ClearKind, EditResult, FindOptions, HistoryLimits, LinesRefusal, MergeKind, NumFmtArg, Session, SessionOpts,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -535,6 +535,20 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             (dash, true)
         }
         "merge_loses_data" => (s.merge_loses_data().to_string(), false),
+        // insert_lines rows|cols, delete_lines rows|cols, insert_cells down|right, delete_cells up|left:
+        // `"ok"` or the refusal (`noSheet`, `offSheet`, `array`, `merge`, `table`, `object`, `filter`; nothing changed)
+        "insert_lines" | "delete_lines" | "insert_cells" | "delete_cells" => {
+            let r = match op {
+                "insert_lines" => s.insert_lines(a0 == "cols"),
+                "delete_lines" => s.delete_lines(a0 == "cols"),
+                "insert_cells" => s.insert_cells(a0 == "right"),
+                _ => s.delete_cells(a0 == "left"),
+            };
+            match r {
+                Ok(()) => (js("ok"), true),
+                Err(why) => (js(lines_refusal(why)), false),
+            }
+        }
         "fill_down" => {
             s.fill(true);
             (dash, true)
@@ -1213,4 +1227,16 @@ pub unsafe extern "C" fn uo_sheet_edit_bitmap(h: *mut UoSheetEditor, handle: u32
 #[unsafe(no_mangle)]
 pub extern "C" fn uo_sheet_edit_live_bytes() -> u64 {
     uo_alloc::global_stats().1
+}
+
+fn lines_refusal(why: LinesRefusal) -> &'static str {
+    match why {
+        LinesRefusal::NoSheet => "noSheet",
+        LinesRefusal::OffSheet => "offSheet",
+        LinesRefusal::Array => "array",
+        LinesRefusal::Merge => "merge",
+        LinesRefusal::Table => "table",
+        LinesRefusal::Object => "object",
+        LinesRefusal::Filter => "filter",
+    }
 }

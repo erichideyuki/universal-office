@@ -17,6 +17,7 @@ pub mod calc;
 /// The engine of an opened workbook (moved to the crate root for the viewer's open-recalc, C4b; the path stays).
 pub use crate::engine;
 mod frame;
+pub(crate) mod lines;
 mod rx;
 mod sheet_data;
 mod text;

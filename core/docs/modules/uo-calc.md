@@ -1658,6 +1658,16 @@ nothing; text-50k-ops is the integer fast path of stage 5). volatile-10k formats
 evaluator: per-evaluation compile of the unshared `A{i}*2+i` lists 13%, `eval_program` 13%, `evaluate` 12%). The
 frame budgets of the viewport are in `uo-xlsx.md` C4b "Budgets" (stage 5b note).
 
+## Moving references (`shift.rs`, added 2026-12-16)
+
+`LineShift { cols, at, count, insert, band }` describes an insert or delete of rows or columns, or of a band of cells (`band`:
+the rows or columns that move). `shift_formula(text, &FormulaPlace, &LineShift)` parses a formula at its old place and prints it at
+its new place with every reference moved: a deleted cell is `#REF!`, a range shrinks and is `#REF!` only when wholly deleted, an
+insert inside a range grows it, a range that leaves the band of a cell shift stays. It returns `None` when nothing changed, so an
+untouched formula keeps its text. `shift_sqref` and `sqref_anchor` do the same for a space-separated list of ranges;
+`translate_formula(text, from, to)` moves a formula as a copy (relative references follow), used when a conditional format or
+validation loses its first cell. Callers: `uo-xlsx` `session/lines.rs` and `save/lines.rs`.
+
 ## Frontiers (closed scope per frontier; all Opus)
 
 | # | Scope | Delivers | Captures | Lines | Needs |

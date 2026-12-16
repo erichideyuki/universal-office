@@ -4,6 +4,18 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
+## Unreleased
+
+### Sheet: insert and delete rows, columns and cells
+
+- Home › Cells › Insert and Delete, the Insert menu, the grid's context menu and Ctrl+Shift+= / Ctrl+- insert or delete cells
+  (shifting right or down, left or up), whole rows or whole columns, as Excel: formulas in every sheet, defined names, formats,
+  sizes, hidden lines, merges, conditional formats, data validations, hyperlinks and the autofilter follow; references to
+  deleted cells become `#REF!`. One undo step. New API: `insertCells`, `deleteCells`, `selectionLines`, type `LinesRefusal`.
+- Refused, with a message and nothing changed, where the editor cannot move something yet: tables, pivot tables and their
+  source ranges, comments, drawings and charts in the moving area, charts reading the sheet, multi-cell arrays or merges cut
+  by the change, data tables, and column changes across a filter with criteria.
+
 ## 0.11.0 — 2026-12-14
 
 All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/fonts` 0.11.0 and name

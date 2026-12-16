@@ -5,8 +5,8 @@
 // controles; o que cada um faz está em chrome-commands.ts / chrome-widgets.ts.
 import type { BarContext, BarItem, CompactConfig, MenuEntry, MenuItem, RibbonConfig } from '@universal-office/ui';
 import {
-  accentMenu, alignMenu, autosumMenu, bordersMenu, clearMenu, fillColorMenu, fillMenu, findMenu, fontColorMenu, fontWidget,
-  formatCellsMenu, freezeMenu, mergeMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
+  accentMenu, alignMenu, autosumMenu, bordersMenu, clearMenu, deleteMenu, fillColorMenu, fillMenu, findMenu, fontColorMenu, fontWidget,
+  formatCellsMenu, freezeMenu, insertMenu, mergeMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
   themeMenu, titleWidget, zoomItem, zoomMenu, type WidgetEnv,
 } from './chrome-widgets.js';
 
@@ -34,6 +34,7 @@ function menus(env: WidgetEnv, ctx: BarContext) {
     fillColor: sub('fillColorMenu', L('Fill color', 'Cor de preenchimento', 'Color de relleno'), 'format_color_fill', () => fillColorMenu(env, ctx)),
     rows: sub('rowsMenu', L('Rows', 'Linhas', 'Filas'), 'table_rows', () => ['row:height', 'row:autofit', '-', 'row:hide', 'row:unhide']),
     cols: sub('colsMenu', L('Columns', 'Colunas', 'Columnas'), 'view_column', () => ['col:width', 'col:autofit', '-', 'col:hide', 'col:unhide']),
+    del: sub('deleteMenu', L('Delete', 'Excluir', 'Eliminar'), 'delete', deleteMenu),
     autosum: sub('autosumMenu', L('AutoSum', 'AutoSoma', 'Autosuma'), 'functions', autosumMenu),
   };
 }
@@ -49,9 +50,9 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
     trailing: [saveWidget(env)],
     menus: [
       { id: 'file', label: L('File', 'Arquivo', 'Archivo'), items: () => fileMenu(m) },
-      { id: 'edit', label: L('Edit', 'Editar', 'Editar'), items: () => ['undo', 'redo', '-', 'cut', 'copy', 'paste', 'paste:values', '-', m.fill, m.clear, '-', 'selectAll', '-', 'find', 'replace', 'goto'] },
+      { id: 'edit', label: L('Edit', 'Editar', 'Editar'), items: () => ['undo', 'redo', '-', 'cut', 'copy', 'paste', 'paste:values', '-', m.fill, m.clear, m.del, '-', 'selectAll', '-', 'find', 'replace', 'goto'] },
       { id: 'view', label: L('View', 'Exibir', 'Vista'), items: () => ['view:formulaBar', 'view:gridlines', 'view:sheetTabs', 'statusbar', '-', m.freeze, '-', m.zoom, '-', 'sheet:prev', 'sheet:next', '-', m.theme, m.accent, m.toolbar] },
-      { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['sheet:insert', '-', 'function', m.autosum] },
+      { id: 'insert', label: L('Insert', 'Inserir', 'Insertar'), items: () => ['cells:insertShift', 'rows:insert', 'cols:insert', 'sheet:insert', '-', 'function', m.autosum] },
       { id: 'format', label: L('Format', 'Formatar', 'Formato'), items: () => [m.number, m.text, m.color, m.fillColor, '-', m.align, m.merge, m.borders, '-', m.rows, m.cols, '-', 'dlg:formatCells', 'clear:formats'] },
       { id: 'tools', label: L('Tools', 'Ferramentas', 'Herramientas'), items: () => ['calc:now'] },
       { id: 'help', label: L('Help', 'Ajuda', 'Ayuda'), items: ['shortcuts', 'about'] },
@@ -122,6 +123,8 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
             ] },
           ] },
           { id: 'cells', label: L('Cells', 'Células', 'Celdas'), icon: 'table_view', prio: 4, cells: [
+            { split: 'cells:insert', menu: insertMenu, size: 'large' },
+            { split: 'cells:delete', menu: deleteMenu, size: 'large' },
             { menu: formatCellsMenu, id: 'format:menu', label: L('Format', 'Formatar', 'Formato'), icon: 'tune', size: 'large' },
           ] },
           { id: 'editing', label: L('Editing', 'Edição', 'Edición'), icon: 'functions', prio: 5, cells: [

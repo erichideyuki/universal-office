@@ -935,7 +935,10 @@ export class UniversalSheetElement extends HTMLElement {
   }
 
   /** Structures that change the geometry (undo labels): their undo/redo re-reads the facts of the view. */
-  private static readonly STRUCT_LABELS = new Set(['merge', 'unmerge', 'freeze', 'gridlines', 'columnWidth', 'rowHeight', 'hide', 'unhide']);
+  private static readonly STRUCT_LABELS = new Set([
+    'merge', 'unmerge', 'freeze', 'gridlines', 'columnWidth', 'rowHeight', 'hide', 'unhide',
+    'insertRows', 'insertCols', 'deleteRows', 'deleteCols', 'insertCells', 'deleteCells',
+  ]);
 
   /**
    * One operation of the session: the element's selection goes first, the state comes back. `structural`: the facts of the view are
@@ -2026,6 +2029,36 @@ export class UniversalSheetElement extends HTMLElement {
     this.route('unmerge', [], { structural: true, kind: 'merge' });
   }
 
+  // ───────────────────────── INSERT AND DELETE ─────────────────────────
+
+  /** Whole rows (`rows`), whole columns (`cols`) or neither in the selection, as Insert and Delete read it. */
+  selectionLines(): 'rows' | 'cols' | null {
+    const r = this.range;
+    if (r.c1 === 1 && r.c2 >= MAX_COLS) return 'rows';
+    if (r.r1 === 1 && r.r2 >= MAX_ROWS) return 'cols';
+    return null;
+  }
+
+  /**
+   * Insert (Home › Cells › Insert): `rows` / `cols` = Insert Sheet Rows / Columns at the rows or columns of the selection, `down` /
+   * `right` = Insert Cells shifting the selected cells. As Excel, formulas, defined names, merges, validations, conditional formats
+   * and links follow. Null when done, else why nothing changed (`LinesRefusal`).
+   */
+  insertCells(mode: 'down' | 'right' | 'rows' | 'cols'): LinesRefusal | null {
+    return this.lines(mode === 'rows' || mode === 'cols' ? 'insert_lines' : 'insert_cells', mode);
+  }
+
+  /** Delete (Home › Cells › Delete): `rows` / `cols` = Delete Sheet Rows / Columns, `up` / `left` = Delete Cells shifting the rest. */
+  deleteCells(mode: 'up' | 'left' | 'rows' | 'cols'): LinesRefusal | null {
+    return this.lines(mode === 'rows' || mode === 'cols' ? 'delete_lines' : 'delete_cells', mode);
+  }
+
+  private lines(op: string, mode: string): LinesRefusal | null {
+    const r = this.route(op, [mode], { structural: true, kind: 'structure' });
+    if (!r) return 'error';
+    return r.result === 'ok' ? null : (r.result as LinesRefusal);
+  }
+
   // ───────────────────────── VIEW: PANES AND GRID ─────────────────────────
 
   /** The frozen panes of the active sheet (0 = none). */
@@ -2469,6 +2502,10 @@ function colLetters(col: number): string {
   while (c > 0) { const r = (c - 1) % 26; s = String.fromCharCode(65 + r) + s; c = Math.floor((c - 1) / 26); }
   return s;
 }
+
+/** Why Insert or Delete changed nothing: no worksheet, cells would leave the grid, an array or data table, merged cells, a table or
+ * pivot table, a drawing, chart or comment, a filtered auto filter; `error` = the command failed (`us-error`). */
+export type LinesRefusal = 'noSheet' | 'offSheet' | 'array' | 'merge' | 'table' | 'object' | 'filter' | 'error';
 
 /** The limits of Excel's grid (row 1048576, column XFD). */
 const MAX_ROWS = 1048576;

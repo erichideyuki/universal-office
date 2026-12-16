@@ -1272,7 +1272,7 @@ Run: `node core/crates/uo-xlsx/js/capture-edit.mjs` (3.2 s; `--only <substring o
 
 ### What the element does NOT have (so C5b does not port it)
 
-The TS element has no: insert/delete rows, columns or cells; sort; filter UI (the autofilter/table layer is read and painted only); series fill and the fill handle
+The TS element has no (insert/delete rows, columns and cells were added natively later, see "Insert and delete rows, columns and cells" below): insert/delete rows, columns or cells; sort; filter UI (the autofilter/table layer is read and painted only); series fill and the fill handle
 (Fill Down/Right only); delete, rename, move or copy of a sheet (only `addSheet` at the end); defined-name editing (`updateDefinedNames` is a `sheet-core` library
 function the host calls, `save-calc.ts:190`; the element never does); conditional-format, table, validation, comment, hyperlink or chart editing; page setup; outline
 groups; paste-special other than values. They are absent from the inventory and from the capture; a backlog item, not part of the port.
@@ -1905,9 +1905,36 @@ ghost }`, the editor `begin_edit(col, row, initial, keep_current)` / `set_editor
 count`, `freeze_panes(cols?, rows?)`, `set_show_gridlines`, `set_column_width(chars, cols?)`, `set_row_height(pt, rows?)`,
 `resize_drag(cols, index, px)`, `autofit_columns`, `autofit_rows`, `set_hidden(cols, hidden)`, `column_width`, `row_height_pt`,
 `auto_sum(fn) -> AutoSum`, `insert_function(name)`, `function_names()`, `recalculate()`, `add_sheet(name?) -> name`, `new_workbook()`,
+`insert_lines(cols)`, `delete_lines(cols)`, `insert_cells(right)`, `delete_cells(left)` (each `Result<(), LinesRefusal>`),
 `undo()`, `redo()`, `can_undo/can_redo`, `undo_label/redo_label`, `undo_entries/redo_entries`, `save() -> bytes`, `is_dirty/set_dirty`,
 `history_bytes`, `clear_caches`. Public state: `book`, `pool`, `styles`, `views` (per sheet the `SheetGrid` the TS `SheetView` is),
 `dirty_sheets`/`merge_dirty`/`view_dirty`, `editing`, `measure`/`measurer`.
+
+### Insert and delete rows, columns and cells (`session/lines.rs`, `save/lines.rs`; added 2026-12-16)
+
+Not a port: the TS element never had it. Rules, as Excel:
+
+- **What moves.** Whole rows/columns (`insert_lines`/`delete_lines`, the selection's rows or columns) or a band of cells
+  (`insert_cells(right)` shifts the selection's rows right / its columns down; `delete_cells(left)` the reverse). Cells, styles,
+  row heights and column widths (runs), hidden lines, merges, and the sheet's XML that names cells move: conditional formats,
+  data validations, their x14 forms, sparklines, hyperlinks, ignored errors, protected ranges, the autoFilter ref, its
+  sortState (shifted once), the dimension. Defined names and formulas in every sheet are rewritten by `uo_calc::shift`.
+- **References.** A reference to a deleted cell becomes `#REF!`; a range loses the deleted lines and is `#REF!` only when all are
+  gone; an insert inside a range grows it; a range that leaves the band of a cell shift stays as written. A conditional format or
+  validation whose first cell is deleted keeps its formula, translated to the new first cell (relative references follow).
+- **Inserted lines** take the format of the line before them (above or left), are never hidden, and the inherited formats stop
+  past 1,048,576 cells (`MAX_INHERITED`) so a huge insert stays cheap.
+- **Arrays.** A multi-cell CSE array that moves whole goes with its cells; one that does not move but reads moved cells is cleared
+  and rewritten (its `clear_scope`), so the store never holds two copies.
+- **Refusals** (`LinesRefusal`, nothing changes and no undo entry): `NoSheet` (a chartsheet), `OffSheet` (cells would be pushed past
+  the last row or column), `Array` (a multi-cell array cut by the change, or any data table on the sheet), `Merge` (a merge cut
+  by a cell shift), `Table` (a table or pivot table in the moving zone, or a pivot cache whose source range is on the sheet in
+  the zone, or reads a defined name on it), `Object` (comments, drawings or chart anchors in the zone, or a chart that reads the
+  sheet), `Filter` (a column change across an autoFilter with criteria). These are things the save cannot yet rewrite.
+- **Undo** holds the cells of the whole moved area (as other entries) plus a `BookStep`: each touched sheet's XML frame and the
+  defined names before and after. Undo and redo of these entries clear the sheet's cells first (whole-sheet `clear_scope`), then
+  write the snapshot.
+- Not adjusted yet: frozen panes, print areas set as sheet XML (the defined name moves), rich-text runs of moved cells (kept as text).
 
 ### Undo design and cap
 

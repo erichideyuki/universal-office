@@ -22,7 +22,7 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmMerge, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog,
+  aboutDialog, columnWidthDialog, confirmMerge, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
 import type { WidgetEnv } from './chrome-widgets.js';
@@ -154,7 +154,7 @@ const GRID_KEYS = new Set(['Ctrl+Z', 'Ctrl+Y', 'Ctrl+A', 'Ctrl+C', 'Ctrl+X', 'Ct
 /** Atalhos de APLICATIVO (valem com o foco num campo e fora do elemento). */
 const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace', 'goto']);
 /** Atalhos extras do Excel para o mesmo comando. */
-const ALIASES: Record<string, string> = { F5: 'goto', 'Ctrl+Shift+F': 'dlg:formatCells', 'Ctrl+Shift+P': 'dlg:formatCells' };
+const ALIASES: Record<string, string> = { F5: 'goto', 'Ctrl++': 'cells:insert', 'Ctrl+Shift++': 'cells:insert', 'Ctrl+Shift+F': 'dlg:formatCells', 'Ctrl+Shift+P': 'dlg:formatCells' };
 
 let lastFocused: WeakRef<UniversalSheetElement> | null = null;
 
@@ -315,6 +315,18 @@ class SheetChrome {
         if (valuesOnly || !navigator.clipboard?.readText) { internal(); return; }
         void navigator.clipboard.readText().then((t) => { if (t) { this.el.paste(t, opts); this.after(); } else internal(); }, internal);
       },
+      lines: (insert, mode) => {
+        void (async () => {
+          const whole = mode === 'rows' || mode === 'cols' ? mode : mode === 'shift' ? null : this.el.selectionLines();
+          const m = whole ?? await linesDialog(d(), insert);
+          if (!m) return;
+          const why = insert
+            ? this.el.insertCells(m as 'down' | 'right' | 'rows' | 'cols')
+            : this.el.deleteCells(m as 'up' | 'left' | 'rows' | 'cols');
+          if (why && why !== 'error') this.flash(this.L.linesRefused(why));
+          this.after();
+        })();
+      },
       insertSheet: () => {
         try { this.flash(this.L.sheetAdded(this.el.addSheet())); } catch (e) { this.flash(this.L.failed(String(e))); }
         this.after();
@@ -462,7 +474,7 @@ class SheetChrome {
       if (isField(path[0])) return;
       e.preventDefault();
       const items: MenuEntry[] = [
-        'cut', 'copy', 'paste', 'paste:values', '-', 'function', '-', 'clear:contents', 'clear:formats', '-',
+        'cut', 'copy', 'paste', 'paste:values', '-', 'cells:insert', 'cells:delete', 'clear:contents', 'clear:formats', '-', 'function', '-',
         { id: 'ctx:merge', label: { en: 'Merge', pt: 'Mesclar', es: 'Combinar' }, icon: 'cell_merge', submenu: ['merge:center', 'merge:across', 'merge:cells', 'merge:off'] },
         { id: 'ctx:rows', label: { en: 'Rows', pt: 'Linhas', es: 'Filas' }, icon: 'table_rows', submenu: ['row:height', 'row:autofit', '-', 'row:hide', 'row:unhide'] },
         { id: 'ctx:cols', label: { en: 'Columns', pt: 'Colunas', es: 'Columnas' }, icon: 'view_column', submenu: ['col:width', 'col:autofit', '-', 'col:hide', 'col:unhide'] },

@@ -197,6 +197,43 @@ test('the viewport shows the edit', () => {
   ed.free();
 });
 
+test('insert and delete rows, columns and cells: formulas follow, refusals change nothing, undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  for (const [ref, v] of [['A1', '1'], ['A2', '2'], ['A3', '3'], ['B1', '=SUM(A1:A3)'], ['C1', '=A3*2']]) { ed.cmd('select', ref); ed.cmd('enter', v); }
+  ed.cmd('select', '2:2');
+  let r = ed.cmd('insert_lines', 'rows');
+  assert.equal(r.result, 'ok');
+  assert.equal(r.state.undoLabel, 'insertRows');
+  assert.equal(at('B1'), '=SUM(A1:A4)');
+  assert.equal(at('C1'), '=A4*2');
+  assert.equal(at('A4'), '3');
+  ed.cmd('select', 'A:A');
+  r = ed.cmd('delete_lines', 'cols');
+  assert.equal(r.result, 'ok');
+  assert.equal(at('A1'), '=SUM(#REF!)');
+  assert.equal(ed.cmd('undo').result, true);
+  assert.equal(at('B1'), '=SUM(A1:A4)');
+  ed.cmd('select', 'A2');
+  assert.equal(ed.cmd('delete_cells', 'up').result, 'ok');
+  assert.equal(at('B1'), '=SUM(A1:A3)');
+  assert.equal(at('A3'), '3');
+  ed.cmd('select', 'A1');
+  assert.equal(ed.cmd('insert_cells', 'right').result, 'ok');
+  // as Excel, a range that leaves the shifted band (A1:A3 across row 1 only) stays where it is
+  assert.equal(at('C1'), '=SUM(A1:A3)');
+  assert.equal(at('B1'), '1');
+  // a cell shift through merged cells is refused and changes nothing
+  ed.cmd('select', 'E5:F5');
+  ed.cmd('merge', 'cells');
+  ed.cmd('select', 'E1');
+  const label = ed.state().undoLabel;
+  r = ed.cmd('insert_cells', 'down');
+  assert.equal(r.result, 'merge');
+  assert.equal(r.state.undoLabel, label);
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);
