@@ -21,8 +21,8 @@ use uo_xlsx::read::model::{Border, BorderEdge};
 use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
-    AutoSum, BorderKind, ClearKind, EditResult, FillRefusal, FindOptions, HistoryLimits, LinesRefusal, MergeKind, NumFmtArg, Rect, Session,
-    SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal,
+    AutoSum, BORDER_STYLES, BorderKind, BorderSpec, ClearKind, EdgeState, EditResult, FillRefusal, FindOptions, HistoryLimits,
+    LinesRefusal, MergeKind, NumFmtArg, Rect, Session, SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -324,6 +324,48 @@ fn edge(v: &str) -> Option<BorderEdge> {
     (!style.is_empty()).then(|| BorderEdge { style: style.to_owned(), color: color.to_owned() })
 }
 
+/// `style:color` of a Border-tab edge: a style of [`BORDER_STYLES`] and a `#RRGGBB` colour.
+fn pen(v: &str) -> Result<BorderEdge, String> {
+    let (style, color) = v.split_once(':').ok_or_else(|| format!("bad border edge {v}"))?;
+    let hex = color.len() == 7 && color.starts_with('#') && color[1..].bytes().all(|b| b.is_ascii_hexdigit());
+    if !BORDER_STYLES.contains(&style) || !hex {
+        return Err(format!("bad border edge {v}"));
+    }
+    Ok(BorderEdge { style: style.to_owned(), color: color.to_owned() })
+}
+
+/// The `key=style:color` / `key=none` arguments of `border_edges` (keys `top bottom left right insideH insideV diagUp
+/// diagDown`).
+fn border_spec(args: &[&str]) -> Result<BorderSpec, String> {
+    let mut spec = BorderSpec::default();
+    for a in args {
+        let (k, v) = a.split_once('=').ok_or_else(|| format!("bad border argument {a}"))?;
+        let how = if v == "none" { Some(None) } else { Some(Some(pen(v)?)) };
+        let slot = match k {
+            "top" => &mut spec.top,
+            "bottom" => &mut spec.bottom,
+            "left" => &mut spec.left,
+            "right" => &mut spec.right,
+            "insideH" => &mut spec.inside_h,
+            "insideV" => &mut spec.inside_v,
+            "diagUp" => &mut spec.diag_up,
+            "diagDown" => &mut spec.diag_down,
+            _ => return Err(format!("bad border key {k}")),
+        };
+        *slot = how;
+    }
+    Ok(spec)
+}
+
+/// An [`EdgeState`] as JSON: `null` (no line), `"mixed"`, or `{"style","color"}`.
+fn edge_state_json(e: &EdgeState) -> String {
+    match e {
+        EdgeState::None => "null".to_owned(),
+        EdgeState::Mixed => "\"mixed\"".to_owned(),
+        EdgeState::Edge(b) => format!("{{\"style\":{},\"color\":{}}}", js(&b.style), js(&b.color)),
+    }
+}
+
 /// The key=value arguments of `format` (`font`, `fill`, `align` are the same command): `bold italic underline strike size
 /// name color` (font, `color=null` automatic), `fill` (`#RRGGBB` | `null`), `h`/`v` (alignment or `null`), `wrap`, `indent`,
 /// `numfmt` (see [`num_fmt_arg`]), `border=null` or `border.left|right|top|bottom|diagonal=style:color`.
@@ -526,6 +568,30 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             };
             s.set_borders(kind, args.get(1).copied().unwrap_or("#000000"));
             (dash, true)
+        }
+        "border_edges" => {
+            let spec = border_spec(&args)?;
+            s.set_border_edges(&spec);
+            (dash, !spec.is_empty())
+        }
+        "border_state" => {
+            let st = s.border_state();
+            (
+                format!(
+                    "{{\"top\":{},\"bottom\":{},\"left\":{},\"right\":{},\"insideH\":{},\"insideV\":{},\"diagUp\":{},\"diagDown\":{},\"multiRow\":{},\"multiCol\":{}}}",
+                    edge_state_json(&st.top),
+                    edge_state_json(&st.bottom),
+                    edge_state_json(&st.left),
+                    edge_state_json(&st.right),
+                    edge_state_json(&st.inside_h),
+                    edge_state_json(&st.inside_v),
+                    edge_state_json(&st.diag_up),
+                    edge_state_json(&st.diag_down),
+                    st.multi_row,
+                    st.multi_col
+                ),
+                false,
+            )
         }
         "merge" => {
             let kind = match a0 {

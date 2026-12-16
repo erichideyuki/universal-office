@@ -255,7 +255,7 @@ pub struct Fill {
 }
 
 /// One border edge.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct BorderEdge {
     /// `style`.
     pub style: String,

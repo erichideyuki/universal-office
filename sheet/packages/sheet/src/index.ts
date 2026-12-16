@@ -2,6 +2,7 @@ export {
   UniversalSheetElement, formatNumeric, loadFormatNumeric,
   type SheetFormatChange, type FindOptions, type FontChange, type AlignChange, type Border, type BorderEdge, type EditResult, type SheetErrorCode,
   type LinesRefusal, type SortRefusal, type FillRefusal, type SheetVisibility, type SheetTabResult, type SheetRange, type SheetFilterItems,
+  BORDER_LINE_STYLES, BORDER_EDGE_KEYS, type BorderLineStyle, type BorderPen, type BorderEdgeKey, type BorderEdges, type BorderState,
 } from './universal-sheet.js';
 export type { NumberFormatKind } from './number-formats.js';
 // plugins (o mesmo modelo do <universal-write>: use/unuse, register, toolbar)

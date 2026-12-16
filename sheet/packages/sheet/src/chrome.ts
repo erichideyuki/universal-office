@@ -138,6 +138,27 @@ export const CHROME_CSS = /* css */ `
   width: 100%; border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; padding: 4px;
   background: var(--u-color-surface-container-lowest, light-dark(#fff, #121316)); color: inherit; font: inherit; font-size: 13px;
 }
+/* Format Cells › Border */
+.us-bd { flex-direction: row; gap: 16px; align-items: flex-start; }
+.us-bd-line { display: flex; flex-direction: column; gap: 6px; }
+.us-bd-head { font-size: 12.5px; color: var(--u-color-on-surface-variant, #44474f); }
+.us-bd-styles { display: grid; grid-template-columns: repeat(2, auto); gap: 2px; border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; padding: 4px; }
+.us-bd-style, .us-bd-edge, .us-bd-preset { border: 1px solid transparent; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; padding: 3px 4px; font: inherit; }
+.us-bd-style svg { display: block; }
+.us-bd-style[aria-selected=true], .us-bd-edge[aria-pressed=true] { border-color: var(--u-color-primary, #2e8b4e); background: color-mix(in srgb, var(--u-color-primary, #2e8b4e) 14%, transparent); }
+.us-bd-edge[aria-pressed=mixed] { border-style: dashed; border-color: var(--u-color-outline, #74777f); }
+.us-bd-style:focus-visible, .us-bd-edge:focus-visible, .us-bd-preset:focus-visible { outline: 2px solid var(--u-color-primary, #2e8b4e); outline-offset: 1px; }
+.us-bd-right { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.us-bd-presets { display: flex; gap: 6px; }
+.us-bd-preset { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; min-width: 64px; border-color: var(--u-color-outline-variant, #c4c6d0); }
+.us-bd-preset:disabled, .us-bd-edge:disabled { opacity: .4; cursor: default; }
+.us-bd-preview { border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; background: var(--u-color-surface-container-lowest, light-dark(#fff, #121316)); }
+.us-bd-edges { display: grid; grid-template-columns: repeat(4, 32px); gap: 4px; }
+.us-bd-edge { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-color: var(--u-color-outline-variant, #c4c6d0); }
+.us-bd-edge .uo-ic { width: 20px; height: 20px; }
+.us-bd-diag { font-size: 18px; line-height: 1; }
+.us-bd-note { font-size: 12px; color: var(--u-color-on-surface-variant, #44474f); max-width: 220px; }
+@media (max-width: 560px) { .us-bd { flex-direction: column; } }
 .us-fmt-pane input[type=color] { width: 56px; height: 32px; padding: 2px; border-radius: 8px; border: 1px solid var(--u-color-outline-variant, #c4c6d0); background: transparent; }
 .us-props { border-collapse: collapse; width: 100%; font-size: 13px; }
 .us-props th { text-align: left; font-weight: 500; color: var(--u-color-on-surface-variant, #44474f); padding: 4px 16px 4px 0; vertical-align: top; white-space: nowrap; }
@@ -304,7 +325,7 @@ class SheetChrome {
       flash: (m) => this.flash(m),
       find: (replace) => findDialog(d(), replace),
       goTo: () => { void goToDialog(d()); },
-      formatCells: (tab) => { void formatCellsDialog(d(), tab); },
+      formatCells: (tab) => { void formatCellsDialog(d(), tab, this.app.borderColor); },
       customNumberFormat: () => { void customNumberFormatDialog(d()); },
       columnWidth: () => { void columnWidthDialog(d()); },
       rowHeight: () => { void rowHeightDialog(d()); },

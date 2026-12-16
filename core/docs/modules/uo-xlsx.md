@@ -2038,6 +2038,29 @@ double click: the selection filled down while the column on its left (else its r
 holds anything. The view draws the handle (6 px, the accent, on a white square) on the bottom-right corner of the selection,
 except on whole rows or columns and while editing.
 
+### Borders: edges, styles, diagonals (`session/borders.rs`; added 2026-12-16)
+
+Not a port: the TS element had only the Borders button (`set_borders`, thin or medium, black or one colour). `set_border_edges(
+spec)` is Format Cells ▸ Border and the Borders gallery's other presets: a `BorderSpec` holds eight edges of the selection
+(clamped to the used range), each `None` (left as it is), `Some(None)` (cleared) or `Some(Some(edge))` (drawn): the range's
+top, bottom, left and right, the lines between its rows (`inside_h`) and columns (`inside_v`), and the cells' diagonals. Per
+cell, an outline edge applies on the range's side and the inside edge elsewhere, so a cell's top is `top` on the first row and
+`inside_h` below it. The file has one `<diagonal>` per border with `diagonalUp`/`diagonalDown` flags, so the last diagonal
+drawn gives the line both directions share; clearing both drops it. One undo entry `borders` (`apply_style`; nothing at all
+when the spec is empty, and a cell whose border would not change keeps its xf). A border left with no edge falls back to the
+empty border (`border: Some(None)`). Any of the 13 `ST_BorderStyle` line styles (`BORDER_STYLES`, Excel's Style list order) and
+any colour; the save writes `diagonalUp`/`diagonalDown`, which `border_xml` and the pool's new borders dropped before.
+`border_state()` is what the tab shows: each edge `None`, `Edge(edge)` (the same line on every cell; colours compared in upper
+case) or `Mixed`. An inside line counts as drawn by either neighbour (the upper cell's bottom, else the lower cell's top; the
+left cell's right, else the right cell's left), and is `None` on a one-row or one-column range; `multi_row`/`multi_col` say
+whether the range has inside lines at all (a range that is exactly one merged cell has none, and `set_border_edges` drops
+the inside edges there rather than write them onto the hidden cells). Past `MAX_FORMAT_CELLS` cells only the existing cells
+are read; a cell that does not exist counts as no border for the edges it lies on (an outline edge only when its own row or
+column has a gap). Not done: Draw Border and
+Draw Border Grid (the pen tools), Erase Border, Line Style as a pen for the buttons (the buttons use the Line Color only), and
+the shared edge of a neighbouring cell outside the range (as Excel, clearing a range's top leaves the bottom line of the cell
+above).
+
 ### Undo design and cap
 
 The TS change set, as T8: an entry holds per touched cell `{col, row, edit text, style, exists}` and, for structural actions, a

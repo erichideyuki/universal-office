@@ -8,6 +8,7 @@ import { rowColToRef } from './refs.js';
 import type { ChromeLabels } from './chrome-labels.js';
 import { categoryOf } from './chrome-widgets.js';
 import { FONT_SIZES } from './chrome-commands.js';
+import { borderPane } from './chrome-border-tab.js';
 
 export interface DialogEnv {
   el: UniversalSheetElement;
@@ -224,10 +225,10 @@ const CATEGORIES: [string, { en: string; pt: string; es: string }][] = [
 ];
 
 /**
- * Formatar Células (Ctrl+1): guias Número, Alinhamento, Fonte e Preenchimento.
- * Só o que mudou é aplicado — de uma vez (uma ação de Desfazer).
+ * Formatar Células (Ctrl+1): guias Número, Alinhamento, Fonte, Borda e Preenchimento.
+ * Só o que mudou é aplicado (the Border tab's edges are one more undo step).
  */
-export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignment' | 'font' | 'fill' = 'number'): Promise<void> {
+export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignment' | 'font' | 'border' | 'fill' = 'number', borderColor = '#000000'): Promise<void> {
   const f = env.el.getCellFormat();
   const opt = (list: [string, { en: string; pt: string; es: string }][]): [string, string][] => list.map(([v, l]) => [v, tx(env, l)]);
   // Número
@@ -297,12 +298,15 @@ export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignme
   fillPane.className = 'us-fmt-pane';
   fillPane.append(field(tx(env, { en: 'Background color:', pt: 'Cor do plano de fundo:', es: 'Color de fondo:' }), fill), noFill.el);
 
+  // Borda (only when the element draws edges)
+  const border = typeof env.el.setBorderEdges === 'function' ? borderPane(env.el, (l) => tx(env, l), borderColor) : null;
   const tabs = dialogTabs([
     { id: 'number', label: tx(env, { en: 'Number', pt: 'Número', es: 'Número' }), body: numberPane },
     { id: 'alignment', label: tx(env, { en: 'Alignment', pt: 'Alinhamento', es: 'Alineación' }), body: alignPane },
     { id: 'font', label: tx(env, { en: 'Font', pt: 'Fonte', es: 'Fuente' }), body: fontPane },
+    ...(border ? [{ id: 'border', label: tx(env, { en: 'Border', pt: 'Borda', es: 'Borde' }), body: border.el }] : []),
     { id: 'fill', label: tx(env, { en: 'Fill', pt: 'Preenchimento', es: 'Relleno' }), body: fillPane },
-  ], tab);
+  ], tab === 'border' && !border ? 'number' : tab);
   const h = openDialog({
     title: { en: 'Format cells', pt: 'Formatar células', es: 'Formato de celdas' }, body: tabs.el, layer: env.layer, lang: env.lang, width: 460,
     actions: [{ id: 'cancel', label: { en: 'Cancel', pt: 'Cancelar', es: 'Cancelar' } }, { id: 'ok', label: { en: 'OK', pt: 'OK', es: 'Aceptar' }, primary: true }],
@@ -333,6 +337,8 @@ export async function formatCellsDialog(env: DialogEnv, tab: 'number' | 'alignme
   const newFill = noFill.input.checked ? null : fill.value.toUpperCase();
   if ((newFill ?? '') !== (f.fill ?? '').toUpperCase()) change.fill = newFill;
   if (Object.keys(change).length) env.el.setFormat(change);
+  const edges = border?.changes() ?? {};
+  if (Object.keys(edges).length) env.el.setBorderEdges(edges);
   if (merge.input.checked !== f.merged) { if (merge.input.checked) env.el.merge('cells'); else env.el.unmerge(); }
   env.after();
 }

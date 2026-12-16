@@ -176,9 +176,12 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
     (bold, italic, underline, strikethrough, bigger/smaller), Font color,
     Fill color, Alignment (horizontal, vertical, indent, wrap), Merge cells
     (merge & center, merge across, merge cells, unmerge), Borders (bottom,
-    top, left, right, none, all, outside, thick outside), Rows and Columns
-    (height/width, AutoFit, hide, unhide), Format Cells… (Number, Alignment,
-    Font and Fill tabs), Clear formats.
+    top, left, right, none, all, outside, thick outside, bottom double, thick
+    bottom, top and bottom, top and thick bottom, top and double bottom, Line
+    color, More borders…), Rows and Columns (height/width, AutoFit, hide,
+    unhide), Format Cells… (Number, Alignment, Font, Border and Fill tabs; the
+    Border tab has 13 line styles, colors, the None/Outline/Inside presets, the
+    inside lines and both diagonals), Clear formats.
   - **Tools** — Calculate now. **Help** — Keyboard shortcuts, About.
 - Home › Cells: Insert and Delete (cells, rows, columns; Ctrl+Shift+= and Ctrl+-).
 - Data (ribbon tab and menu) and Home › Editing › Sort & Filter: Sort A to Z, Sort Z to A, Custom sort (three levels,
@@ -295,6 +298,7 @@ sheet.use({
 | `fill('down' \| 'right')` · `clear('contents' \| 'formats' \| 'all')` | Fill down/right (formulas adjusted) and Clear. |
 | `autoFill(target, { copy })` · `autoFillDown()` | AutoFill, the fill handle: fills `target` (the selection extended down, up, right or left) with copies or series as Excel, formulas shifted; `copy` swaps a series and a copy (Ctrl). `autoFillDown()` is the double click (down as far as the column beside holds data). Return `null`, or a `FillRefusal` (`'shape'`, `'merge'`, `'array'`, `'noSheet'`, `'error'`); nothing changes then. |
 | `setFormat({ font, fill, border, align, numFmt })` | Formats the selection in one undo step: `font: { bold, italic, underline, strike, size, name, color }`, `fill: '#RRGGBB' \| null`, `align: { horizontal, vertical, wrapText, indent }`, `numFmt: 'percent' \| { code }`. Also `setFont`, `setAlignment`, `setNumberFormat`, `adjustDecimals(±1)`, `setBorders(kind)`. Whole columns/rows get the column/row style, like Excel. |
+| `setBorderEdges(edges)` · `getBorderState()` | Format Cells › Border: each edge of the selection (`top`, `bottom`, `left`, `right`, `insideH`, `insideV`, `diagUp`, `diagDown`) drawn with a pen `{ style, color }` (`BORDER_LINE_STYLES`: the 13 Excel line styles), cleared (`null`) or left out (kept). One undo step. `getBorderState()` reads each edge as a pen, `null` or `'mixed'`, and `multiRow`/`multiCol` (whether the selection has inside lines). |
 | `getCellFormat()` | Formatting of the active cell (font, fill, alignment, wrap, number format code, merged). |
 | `merge('center' \| 'across' \| 'cells')` · `unmerge()` · `mergeLosesData()` | Merge cells (only the upper-left value is kept, like Excel). |
 | `insertCells('down' \| 'right' \| 'rows' \| 'cols')` · `deleteCells('up' \| 'left' \| 'rows' \| 'cols')` · `selectionLines()` | Insert or delete cells, whole rows or whole columns at the selection (formulas, names, formats, conditional formats and validations follow, as Excel). Returns `null` when done, or a `LinesRefusal` (`'offSheet'`, `'array'`, `'merge'`, `'table'`, `'object'`, `'filter'`, `'noSheet'`, `'error'`) when it would break something the editor cannot move yet; nothing changes then. `selectionLines()` says whether whole rows or columns are selected. |

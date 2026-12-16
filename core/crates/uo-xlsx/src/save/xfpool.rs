@@ -428,6 +428,8 @@ impl XfPool {
             top: edge(&b.top),
             bottom: edge(&b.bottom),
             diagonal: edge(&b.diagonal),
+            diagonal_up: b.diagonal_up,
+            diagonal_down: b.diagonal_down,
             ..Border::default()
         };
         styles.borders.push(nb.clone());
@@ -689,8 +691,14 @@ fn border_xml(b: &Border, p: &str) -> String {
         Some(e) if !e.style.is_empty() => format!("<{p}{k} style=\"{}\"><{p}color rgb=\"{}\"/></{p}{k}>", e.style, argb(&e.color)),
         _ => format!("<{p}{k}/>"),
     };
+    let diag = match (b.diagonal_up, b.diagonal_down) {
+        (true, true) => " diagonalUp=\"1\" diagonalDown=\"1\"",
+        (true, false) => " diagonalUp=\"1\"",
+        (false, true) => " diagonalDown=\"1\"",
+        (false, false) => "",
+    };
     format!(
-        "<{p}border>{}{}{}{}{}</{p}border>",
+        "<{p}border{diag}>{}{}{}{}{}</{p}border>",
         edge("left", &b.left),
         edge("right", &b.right),
         edge("top", &b.top),

@@ -29,7 +29,7 @@ function menus(env: WidgetEnv, ctx: BarContext) {
     text: sub('textMenu', L('Text', 'Texto', 'Texto'), 'format_bold', () => ['bold', 'italic', 'underline', 'strike', '-', 'grow', 'shrink']),
     align: sub('alignMenu', L('Alignment', 'Alinhamento', 'Alineación'), 'format_align_left', alignMenu),
     merge: sub('mergeMenu', L('Merge cells', 'Mesclar células', 'Combinar celdas'), 'cell_merge', mergeMenu),
-    borders: sub('bordersMenu', L('Borders', 'Bordas', 'Bordes'), 'border_all', bordersMenu),
+    borders: sub('bordersMenu', L('Borders', 'Bordas', 'Bordes'), 'border_all', () => bordersMenu(env, ctx)),
     color: sub('colorMenu', L('Font color', 'Cor da fonte', 'Color de fuente'), 'format_color_text', () => fontColorMenu(env, ctx)),
     fillColor: sub('fillColorMenu', L('Fill color', 'Cor de preenchimento', 'Color de relleno'), 'format_color_fill', () => fillColorMenu(env, ctx)),
     rows: sub('rowsMenu', L('Rows', 'Linhas', 'Filas'), 'table_rows', () => ['row:height', 'row:autofit', '-', 'row:hide', 'row:unhide']),
@@ -75,7 +75,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
       ] },
       { id: 'cells', label: L('Cells', 'Células', 'Celdas'), icon: 'format_color_fill', prio: 6, items: [
         { split: 'fillColor', menu: () => fillColorMenu(env, ctx) },
-        { split: 'borders:bottom', menu: bordersMenu },
+        { split: 'borders:bottom', menu: () => bordersMenu(env, ctx) },
         { split: 'merge:center', menu: mergeMenu },
       ] },
       { id: 'align', label: L('Alignment', 'Alinhamento', 'Alineación'), icon: 'format_align_left', prio: 5, items: [
@@ -109,7 +109,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
           { id: 'font', label: L('Font', 'Fonte', 'Fuente'), icon: 'text_format', prio: 8, launcher: 'dlg:formatCells', cells: [
             { rows: [
               [fontWidget(env, 140), sizeWidget(env, 'dropdown'), 'grow', 'shrink'],
-              ['bold', 'italic', 'underline', 'strike', { split: 'borders:bottom', menu: bordersMenu }, { split: 'fillColor', menu: () => fillColorMenu(env, ctx) }, { split: 'fontColor', menu: () => fontColorMenu(env, ctx) }],
+              ['bold', 'italic', 'underline', 'strike', { split: 'borders:bottom', menu: () => bordersMenu(env, ctx) }, { split: 'fillColor', menu: () => fillColorMenu(env, ctx) }, { split: 'fontColor', menu: () => fontColorMenu(env, ctx) }],
             ] },
           ] },
           { id: 'alignment', label: L('Alignment', 'Alinhamento', 'Alineación'), icon: 'format_align_left', prio: 7, launcher: 'dlg:formatCells', cells: [

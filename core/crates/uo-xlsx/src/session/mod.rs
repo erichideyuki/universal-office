@@ -14,6 +14,7 @@
 //! oldest first, the newest kept), the cells of a step in compact lanes (`lanes.rs`).
 
 mod autofill;
+mod borders;
 mod cell;
 mod excel;
 mod filter;
@@ -30,6 +31,7 @@ mod syntax;
 mod tabs;
 
 pub use autofill::FillRefusal;
+pub use borders::{BORDER_STYLES, BorderSpec, BorderState, EdgeSet, EdgeState};
 pub use cell::{BarText, EditResult};
 pub use filter::FilterItems;
 pub use history::{CellSnap, HistoryLimits, SheetSnap, StructSnap, UndoEntry};

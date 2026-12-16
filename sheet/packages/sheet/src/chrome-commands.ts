@@ -2,7 +2,7 @@
 // atalho (os do Excel) e estado. Comando cuja API não existe fica oculto
 // (`supports`), como no Write; nada aqui promete o que o componente não faz.
 import type { Command, CommandRegistry } from '@universal-office/ui';
-import type { UniversalSheetElement } from './universal-sheet.js';
+import type { BorderLineStyle, BorderPen, UniversalSheetElement } from './universal-sheet.js';
 import type { SheetApp } from './chrome-app.js';
 import type { NumberFormatKind } from './number-formats.js';
 import { ICONS } from './chrome-icons.js';
@@ -15,7 +15,7 @@ export interface ChromeCtl {
   flash(msg: string): void;
   find(replace: boolean): void;
   goTo(): void;
-  formatCells(tab?: 'number' | 'alignment' | 'font' | 'fill'): void;
+  formatCells(tab?: 'number' | 'alignment' | 'font' | 'border' | 'fill'): void;
   customNumberFormat(): void;
   columnWidth(): void;
   rowHeight(): void;
@@ -220,7 +220,17 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
     ['all', 'All borders', 'Todas as bordas', 'Todos los bordes', 'border_all', undefined],
     ['outside', 'Outside borders', 'Bordas externas', 'Bordes externos', 'border_outer', 'Ctrl+Shift+7'],
     ['thickOutside', 'Thick outside borders', 'Bordas externas espessas', 'Borde de cuadro grueso', 'border_style', undefined],
-  ] as const) cmd({ id: `borders:${k}`, label: L(en, pt, es), icon, ...(sc ? { shortcut: sc } : {}), supports: has('setBorders'), isEnabled: loaded, run: () => el.setBorders(k) });
+  ] as const) cmd({ id: `borders:${k}`, label: L(en, pt, es), icon, ...(sc ? { shortcut: sc } : {}), supports: has('setBorders'), isEnabled: loaded, run: () => el.setBorders(k, app.borderColor) });
+  // the other presets of Excel's Borders gallery, drawn in the Line Color
+  const pen = (style: BorderLineStyle): BorderPen => ({ style, color: app.borderColor });
+  for (const [k, en, pt, es, icon, edges] of [
+    ['bottomDouble', 'Bottom double border', 'Borda dupla inferior', 'Borde doble inferior', 'border_bottom', () => ({ bottom: pen('double') })],
+    ['thickBottom', 'Thick bottom border', 'Borda inferior espessa', 'Borde inferior grueso', 'border_bottom', () => ({ bottom: pen('medium') })],
+    ['topBottom', 'Top and bottom border', 'Borda superior e inferior', 'Borde superior e inferior', 'border_horizontal', () => ({ top: pen('thin'), bottom: pen('thin') })],
+    ['topThickBottom', 'Top and thick bottom border', 'Borda superior e inferior espessa', 'Borde superior e inferior grueso', 'border_horizontal', () => ({ top: pen('thin'), bottom: pen('medium') })],
+    ['topDoubleBottom', 'Top and double bottom border', 'Borda superior e inferior dupla', 'Borde superior e inferior doble', 'border_horizontal', () => ({ top: pen('thin'), bottom: pen('double') })],
+  ] as const) cmd({ id: `borders:${k}`, label: L(en, pt, es), icon, supports: has('setBorderEdges'), isEnabled: loaded, run: () => el.setBorderEdges(edges()) });
+  cmd({ id: 'borders:more', label: L('More borders…', 'Mais bordas…', 'Más bordes…'), icon: 'border_style', supports: has('setBorderEdges'), isEnabled: loaded, run: () => ctl.formatCells('border') });
 
   // ── células: tamanho e visibilidade ──
   cmd({ id: 'row:height', label: L('Row height…', 'Altura da linha…', 'Alto de fila…'), icon: 'height', supports: has('setRowHeight'), isEnabled: loaded, run: () => ctl.rowHeight() });

@@ -30,6 +30,15 @@ Changes per version of the published UniversalOffice packages (npm
   top 10, colors) are kept as they were.
 
 
+### Sheet: full borders
+
+- Format Cells has a Border tab (also Home › Font › Borders › More Borders): 13 line styles, any color, the None, Outline and
+  Inside presets, a button per edge including the lines inside the selection and both diagonals, and a preview that shows
+  mixed edges. The Borders menu adds Excel's other presets (bottom double, thick bottom, top and bottom, top and thick bottom,
+  top and double bottom) and Line Color, which the border buttons then draw with. Diagonal borders are now saved. One undo
+  step. New API: `setBorderEdges`, `getBorderState`, `BORDER_LINE_STYLES`, `BORDER_EDGE_KEYS`, types `BorderPen`,
+  `BorderEdges`, `BorderState`, `BorderLineStyle`, `BorderEdgeKey`.
+
 ### Sheet: fill handle
 
 - The fill handle on the selection's corner: drag it down, up, right or left to copy the cells or continue their series, as

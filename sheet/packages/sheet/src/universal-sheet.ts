@@ -2102,6 +2102,28 @@ export class UniversalSheetElement extends HTMLElement {
     this.route('border', [kind, color], { kind: 'borders' });
   }
 
+  /**
+   * Format Cells › Border: each edge of the selection drawn with a pen, cleared (`null`) or left as it is (key left out). The
+   * outline edges are the range's sides, `insideH`/`insideV` the lines between its rows/columns, `diagUp`/`diagDown` the cells'
+   * diagonals (one line style serves both). `color` #RRGGBB.
+   */
+  setBorderEdges(edges: BorderEdges): void {
+    const args: string[] = [];
+    for (const k of BORDER_EDGE_KEYS) {
+      const p = edges[k];
+      if (p === undefined) continue;
+      args.push(p ? `${k}=${p.style}:${p.color.toUpperCase()}` : `${k}=none`);
+    }
+    if (args.length) this.route('border_edges', args, { kind: 'borders' });
+  }
+
+  /** The eight edges of the selection as the Border tab shows them: a pen, `null` (no line) or `'mixed'`. */
+  getBorderState(): BorderState {
+    const r = this.read('border_state') as BorderState | undefined;
+    const none = { ...Object.fromEntries(BORDER_EDGE_KEYS.map((k) => [k, null])), multiRow: false, multiCol: false } as BorderState;
+    return r ? { ...none, ...r } : none;
+  }
+
   // ───────────────────────── MERGE ─────────────────────────
 
   /** Do the other cells of the selection hold content (a merge keeps only the upper-left one)? */
@@ -2801,6 +2823,24 @@ export interface SheetFilterItems {
   other: boolean;
   truncated: boolean;
 }
+
+/** The line styles of a cell border, in the order of Excel's Style list. */
+export const BORDER_LINE_STYLES = [
+  'hair', 'dotted', 'dashDotDot', 'dashDot', 'dashed', 'thin', 'mediumDashDotDot', 'slantDashDot', 'mediumDashDot', 'mediumDashed', 'medium', 'thick', 'double',
+] as const;
+export type BorderLineStyle = (typeof BORDER_LINE_STYLES)[number];
+/** A border line: style and #RRGGBB colour. */
+export interface BorderPen { style: BorderLineStyle; color: string }
+/** The edges of a selection the Border tab sets. */
+export const BORDER_EDGE_KEYS = ['top', 'bottom', 'left', 'right', 'insideH', 'insideV', 'diagUp', 'diagDown'] as const;
+export type BorderEdgeKey = (typeof BORDER_EDGE_KEYS)[number];
+/** `setBorderEdges`: a pen draws the edge, `null` clears it, a key left out keeps it. */
+export type BorderEdges = Partial<Record<BorderEdgeKey, BorderPen | null>>;
+/**
+ * `getBorderState`: each edge's pen, `null` (no line) or `'mixed'` (lines that differ); `multiRow`/`multiCol` say whether the
+ * selection (cut at the used area, a single merged cell counting as one) has lines inside it.
+ */
+export type BorderState = Record<BorderEdgeKey, BorderPen | null | 'mixed'> & { multiRow: boolean; multiCol: boolean };
 
 /** Why an AutoFill changed nothing: the target does not extend the selection one way, merged cells or an array in the way. */
 export type FillRefusal = 'noSheet' | 'shape' | 'merge' | 'array' | 'error';

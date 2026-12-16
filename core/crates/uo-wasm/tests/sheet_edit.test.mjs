@@ -340,6 +340,32 @@ test('AutoFill: the fill handle drag, Ctrl, the double click and a refusal', () 
   ed.free();
 });
 
+test('Border tab: edges in any style, the state, undo and bad pens', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  ed.cmd('select', 'B2'); ed.cmd('enter', '1');
+  ed.cmd('select', 'C3'); ed.cmd('enter', '1');
+  ed.cmd('select', 'B2:C3');
+  ed.cmd('border_edges', 'top=double:#FF0000', 'insideH=dotted:#00B050', 'diagUp=thin:#000000');
+  let st = ed.cmd('border_state').result;
+  assert.deepEqual(st.top, { style: 'double', color: '#FF0000' });
+  assert.deepEqual(st.insideH, { style: 'dotted', color: '#00B050' });
+  assert.deepEqual(st.diagUp, { style: 'thin', color: '#000000' });
+  assert.equal(st.bottom, null);
+  assert.equal(st.diagDown, null);
+  assert.equal(st.multiRow, true);
+  assert.equal(st.multiCol, true);
+  ed.cmd('select', 'B2');
+  ed.cmd('border_edges', 'top=none');
+  ed.cmd('select', 'B2:C3');
+  assert.equal(ed.cmd('border_state').result.top, 'mixed');
+  ed.cmd('undo');
+  assert.deepEqual(ed.cmd('border_state').result.top, { style: 'double', color: '#FF0000' });
+  assert.throws(() => ed.cmd('border_edges', 'top=wavy:#000000'), SheetEditError);
+  assert.throws(() => ed.cmd('border_edges', 'top=thin:red'), SheetEditError);
+  assert.throws(() => ed.cmd('border_edges', 'middle=thin:#000000'), SheetEditError);
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

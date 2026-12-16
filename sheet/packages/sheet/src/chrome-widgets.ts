@@ -276,9 +276,26 @@ export const fillColorMenu = (env: WidgetEnv, ctx: BarContext): MenuEntry[] => {
   ];
 };
 
-export const bordersMenu = (): MenuEntry[] => [
-  'borders:bottom', 'borders:top', 'borders:left', 'borders:right', '-', 'borders:none', 'borders:all', 'borders:outside', 'borders:thickOutside',
-];
+/** Excel's Borders gallery: the edges, the presets, Line Color (the pen of the buttons) and More Borders (the Border tab). */
+export const bordersMenu = (env?: WidgetEnv, ctx?: BarContext): MenuEntry[] => {
+  const out: MenuEntry[] = [
+    'borders:bottom', 'borders:top', 'borders:left', 'borders:right', '-', 'borders:none', 'borders:all', 'borders:outside', 'borders:thickOutside',
+    'borders:bottomDouble', 'borders:thickBottom', 'borders:topBottom', 'borders:topThickBottom', 'borders:topDoubleBottom',
+  ];
+  if (env && ctx) {
+    const pick = (hex: string): void => { env.app.borderColor = hex.toUpperCase(); ctx.after(); };
+    out.push('-', {
+      id: 'borders:lineColor', icon: 'border_color', label: { en: 'Line color', pt: 'Cor da linha', es: 'Color de línea' },
+      submenu: () => [
+        { id: 'borders:lineColor:auto', label: { en: 'Automatic', pt: 'Automático', es: 'Automático' }, swatch: '#000000', checked: env.app.borderColor === '#000000', onClick: () => pick('#000000') },
+        { content: (close) => colorGrid({ colors: OFFICE_COLORS.map((h) => ({ value: `#${h}`, css: `#${h}` })), selected: env.app.borderColor, onPick: pick, close }) },
+        moreColors(ctx, t(ctx, { en: 'More colors…', pt: 'Mais cores…', es: 'Más colores…' }), pick),
+      ],
+    });
+  }
+  out.push('-', 'borders:more');
+  return out;
+};
 export const mergeMenu = (): MenuEntry[] => ['merge:center', 'merge:across', 'merge:cells', 'merge:off'];
 export const autosumMenu = (): MenuEntry[] => ['autosum:sum', 'autosum:average', 'autosum:count', 'autosum:max', 'autosum:min', '-', 'function'];
 export const insertMenu = (): MenuEntry[] => ['cells:insertShift', '-', 'rows:insert', 'cols:insert', '-', 'sheet:insert'];

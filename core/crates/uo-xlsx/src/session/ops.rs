@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use uo_calc::JsString;
 use uo_calc::store::RowMeta;
 
+use super::borders::{BorderSpec, edges_border};
 use super::cell::{format_of, xf_index};
 use super::excel::{excel_fold, excel_fold_units};
 use super::glob::Glob;
@@ -459,6 +460,11 @@ enum StyleOp<'a> {
         color: &'a str,
         rect: Rect,
     },
+    /// Format Cells ▸ Border: the edges of `rect`.
+    Edges {
+        spec: &'a BorderSpec,
+        rect: Rect,
+    },
 }
 
 impl Session {
@@ -651,6 +657,16 @@ impl Session {
                     }
                     self.pool.apply(&mut self.book.styles, from, &StyleChange { border: Some(Some(b)), ..StyleChange::default() })
                 }
+            }
+            StyleOp::Edges { spec, rect } => {
+                let bid = self.book.styles.cell_xfs.get(from).map_or(0.0, |x| x.border_id);
+                let cur = xf_index(bid).and_then(|i| self.book.styles.borders.get(i)).cloned().unwrap_or_default();
+                let b = edges_border(&cur, spec, col, row, *rect);
+                if b == cur {
+                    return xf;
+                }
+                let border = if b.is_empty() { None } else { Some(b) };
+                self.pool.apply(&mut self.book.styles, from, &StyleChange { border: Some(border), ..StyleChange::default() })
             }
         };
         nx as f64
@@ -856,6 +872,24 @@ impl Session {
     pub fn set_borders(&mut self, kind: BorderKind, color: &str) {
         let r = self.clamped_range(self.sel.range);
         self.apply_style("borders", &StyleOp::Borders { kind, color, rect: r }, false, Some(r));
+    }
+
+    /// `setBorderEdges(spec)`: Format Cells ▸ Border, and the Borders menu's presets drawn with the chosen line style and
+    /// colour. Each edge of the selection is drawn, cleared or left as it is.
+    pub fn set_border_edges(&mut self, spec: &BorderSpec) {
+        if spec.is_empty() {
+            return;
+        }
+        let r = self.clamped_range(self.sel.range);
+        if self.is_one_merge(self.sel.sheet, r) && (spec.inside_h.is_some() || spec.inside_v.is_some()) {
+            // one merged cell has no inside lines: none written onto its hidden cells
+            let outer = BorderSpec { inside_h: None, inside_v: None, ..spec.clone() };
+            if !outer.is_empty() {
+                self.apply_style("borders", &StyleOp::Edges { spec: &outer, rect: r }, false, Some(r));
+            }
+            return;
+        }
+        self.apply_style("borders", &StyleOp::Edges { spec, rect: r }, false, Some(r));
     }
 
     // ---------------------------------------------------------------- merges
