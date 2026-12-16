@@ -312,6 +312,34 @@ test('sheet tabs: rename rewrites formulas, hide, tab color, move and delete wit
   ed.free();
 });
 
+test('AutoFill: the fill handle drag, Ctrl, the double click and a refusal', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  ed.cmd('select', 'A1'); ed.cmd('enter', '1');
+  ed.cmd('select', 'A2'); ed.cmd('enter', '3');
+  ed.cmd('select', 'A1:A2');
+  let r = ed.cmd('auto_fill', '1,1,1,4', '0');
+  assert.equal(r.result, 'ok');
+  assert.deepEqual(r.state.range, [1, 1, 1, 4]);
+  assert.equal(at('A4'), '7');
+  ed.cmd('select', 'B1'); ed.cmd('enter', 'Mon');
+  ed.cmd('select', 'B1');
+  assert.equal(ed.cmd('auto_fill', '2,1,2,2', '1').result, 'ok');
+  assert.equal(at('B2'), 'Mon');
+  ed.cmd('select', 'C1'); ed.cmd('enter', '=A1*2');
+  ed.cmd('select', 'C1');
+  r = ed.cmd('auto_fill_down');
+  assert.equal(r.result, 'ok');
+  // the column on the left (B, two rows) sets how far
+  assert.deepEqual(r.state.range, [3, 1, 3, 2]);
+  assert.equal(at('C2'), '=A2*2');
+  ed.cmd('select', 'A4');
+  assert.equal(ed.cmd('auto_fill_down').result, 'none');
+  ed.cmd('select', 'A1');
+  assert.equal(ed.cmd('auto_fill', '1,1,2,2', '0').result, 'shape');
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);

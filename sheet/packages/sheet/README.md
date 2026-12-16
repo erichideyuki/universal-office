@@ -185,6 +185,9 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
   headers), Filter (Ctrl+Shift+L), Clear, Reapply, Remove Duplicates; the filter arrow's menu (sort, clear, search, values).
 - Sheet tabs: double-click to rename, right-click for Insert, Delete, Rename, Move, Tab Color, Hide and Unhide (also under
   Home › Cells › Format › Organize sheets and Hide & unhide, and the Format menu); Ctrl+PageUp/PageDown skip hidden sheets.
+- Fill handle: drag the square on the selection's corner to copy or continue a series (numbers, dates by day or month,
+  month and weekday names in English, Portuguese and Spanish, text ending in a number); Ctrl swaps series and copy;
+  double-click fills down beside the data.
 - Context menu on the grid (cut, copy, paste, paste values, insert, delete, insert function,
   clear, merge, rows, columns, Format Cells), drag and drop of a spreadsheet
   to open it, unsaved-changes prompt on leaving the page.
@@ -290,6 +293,7 @@ sheet.use({
 | `undo()` · `redo()` · `canUndo()` · `canRedo()` | Undo and redo of typing, pasting, clearing, filling, formatting, merging, sizes, hiding, freezing and gridlines (100 steps). |
 | `copy()` · `cut()` · `paste(text?, { valuesOnly })` | The selection as tab-separated text (what goes to the clipboard); pasting inside the element brings formulas (relative references adjusted; a cut moves them unchanged) and formats; outside text becomes cells, as typed. |
 | `fill('down' \| 'right')` · `clear('contents' \| 'formats' \| 'all')` | Fill down/right (formulas adjusted) and Clear. |
+| `autoFill(target, { copy })` · `autoFillDown()` | AutoFill, the fill handle: fills `target` (the selection extended down, up, right or left) with copies or series as Excel, formulas shifted; `copy` swaps a series and a copy (Ctrl). `autoFillDown()` is the double click (down as far as the column beside holds data). Return `null`, or a `FillRefusal` (`'shape'`, `'merge'`, `'array'`, `'noSheet'`, `'error'`); nothing changes then. |
 | `setFormat({ font, fill, border, align, numFmt })` | Formats the selection in one undo step: `font: { bold, italic, underline, strike, size, name, color }`, `fill: '#RRGGBB' \| null`, `align: { horizontal, vertical, wrapText, indent }`, `numFmt: 'percent' \| { code }`. Also `setFont`, `setAlignment`, `setNumberFormat`, `adjustDecimals(±1)`, `setBorders(kind)`. Whole columns/rows get the column/row style, like Excel. |
 | `getCellFormat()` | Formatting of the active cell (font, fill, alignment, wrap, number format code, merged). |
 | `merge('center' \| 'across' \| 'cells')` · `unmerge()` · `mergeLosesData()` | Merge cells (only the upper-left value is kept, like Excel). |

@@ -13,6 +13,7 @@
 //! ([`StructSnap`]). 100 entries (`UNDO_LIMIT`, Excel's depth) and a byte cap (SH5: 64 MiB on wasm32, 1 GiB native;
 //! oldest first, the newest kept), the cells of a step in compact lanes (`lanes.rs`).
 
+mod autofill;
 mod cell;
 mod excel;
 mod filter;
@@ -28,6 +29,7 @@ mod stored;
 mod syntax;
 mod tabs;
 
+pub use autofill::FillRefusal;
 pub use cell::{BarText, EditResult};
 pub use filter::FilterItems;
 pub use history::{CellSnap, HistoryLimits, SheetSnap, StructSnap, UndoEntry};

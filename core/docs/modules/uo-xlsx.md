@@ -2008,6 +2008,36 @@ these either. Indexes are view (tab) indexes; the package side works on `<sheet>
 - **Protection.** Every command is refused (`Protected`) when `<workbookProtection lockStructure="1">`.
 - Not done: Copy sheet; `docProps/app.xml` titles of parts are left as they were (Excel rewrites them on its next save).
 
+### AutoFill, the fill handle (`session/autofill.rs`; added 2026-12-16)
+
+Not a port: the TS element had only Fill Down/Right. `auto_fill(target, ctrl)` fills `target`, the selection extended on
+exactly one side (`Shape` otherwise), and selects it; one undo entry `autoFill`. Each line along the drag (a column for a
+vertical drag, a row for a horizontal one) repeats the source cells as a block (`i mod n`, the block index `i div n`, negative
+when dragging up or left, so series run backwards there), and consecutive source cells of one kind form a run that continues
+as one series:
+
+- **Numbers.** One number is copied; two follow their step; three or more their linear least-squares fit over 0, 1, 2…
+  (Excel's Fill Series trend). One date (Date format category) counts by a day, one time (Time category) by an hour. Dates that
+  share a day of the month and a time of day and step by a constant number of months continue by months, the day capped at the
+  month's end (31 Jan, 31 Mar → 31 May, 31 Jul, 30 Sep); other dates follow the linear fit.
+- **Names.** Month and weekday names, full and short, in English, Portuguese and Spanish (the workbook's language first, short
+  lists before full ones, so `mar` is a month); a run must share one list and step evenly (otherwise it is copied). The case
+  typed is kept: all capitals, a capital first, or lower case.
+- **Counted text.** Text ending in 1-15 digits counts that number up by its step (`Item 9` → `Item 10`; `Lote 007` → `Lote
+  008`, zero padding kept). Below zero the number's absolute value is written. A leading number (`1st`) and Excel's quarter
+  cycle (`Q1`…`Q4`) are not recognised.
+- **Copies.** Formulas (relative references shifted, through `copy_text`), plain text, logicals, errors and empty cells.
+- **Ctrl** (`ctrl`): a lone plain number counts by 1; every other run is copied.
+
+Series values are written as stored content (`restore_stored`, no entry parse), then the source cell's style: a number keeps
+every digit of its trend and stays a number over a Text-formatted cell, a name or a count stays text (`1-2` is not read as a
+date). Copies go through `write_copy` (the entry of `copy_text`, as Fill Down). Refused, nothing changed: merged cells meeting
+the target (`Merge`), a data table, a legacy array formula over more than one cell, or a cell of an array or spill outside the
+source in the target (`Array`); a one-cell legacy array is written over like any formula. `auto_fill_down_target()` is the
+double click: the selection filled down while the column on its left (else its right) holds data and no selected column below
+holds anything. The view draws the handle (6 px, the accent, on a white square) on the bottom-right corner of the selection,
+except on whole rows or columns and while editing.
+
 ### Undo design and cap
 
 The TS change set, as T8: an entry holds per touched cell `{col, row, edit text, style, exists}` and, for structural actions, a

@@ -30,6 +30,14 @@ Changes per version of the published UniversalOffice packages (npm
   top 10, colors) are kept as they were.
 
 
+### Sheet: fill handle
+
+- The fill handle on the selection's corner: drag it down, up, right or left to copy the cells or continue their series, as
+  Excel: numbers (one is copied, two or more follow their trend), dates by day or by month, times by hour, month and weekday
+  names in English, Portuguese and Spanish (case kept) and text ending in a number (`Item 9` → `Item 10`); formulas are
+  copied with their references shifted. Ctrl at release swaps series and copy; a double click fills down beside the data.
+  One undo step. New API: `autoFill`, `autoFillDown`, type `FillRefusal`.
+
 ### Sheet: rename, delete, move, hide and color sheet tabs
 
 - Double-click a tab to rename it; right-click for Insert, Delete, Rename, Move, Tab Color, Hide and Unhide (also in Home ›

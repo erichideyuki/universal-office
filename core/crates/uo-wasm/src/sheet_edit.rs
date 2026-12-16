@@ -21,8 +21,8 @@ use uo_xlsx::read::model::{Border, BorderEdge};
 use uo_xlsx::rules::SheetRules;
 use uo_xlsx::save::{AlignChange, FontChange, StyleChange};
 use uo_xlsx::session::{
-    AutoSum, BorderKind, ClearKind, EditResult, FindOptions, HistoryLimits, LinesRefusal, MergeKind, NumFmtArg, Rect, Session, SessionOpts,
-    SheetState, SortKey, SortRefusal, TabRefusal,
+    AutoSum, BorderKind, ClearKind, EditResult, FillRefusal, FindOptions, HistoryLimits, LinesRefusal, MergeKind, NumFmtArg, Rect, Session,
+    SessionOpts, SheetState, SortKey, SortRefusal, TabRefusal,
 };
 use uo_xlsx::view::{ViewError, ViewParams, Viewer};
 
@@ -636,6 +636,16 @@ fn run(e: &mut UoSheetEditor, line: &str) -> Result<(String, bool), String> {
             s.fill(false);
             (dash, true)
         }
+        // auto_fill c1,r1,c2,r2 ctrl(0|1): the fill handle dragged to the target (it extends the selection one way)
+        "auto_fill" => {
+            let target = rect_arg(args.first()).ok_or("bad target")?;
+            fill_result(s.auto_fill(target, args.get(1) == Some(&"1")))
+        }
+        // auto_fill_down: the double click on the fill handle (down beside the data); `none` when nothing to fill
+        "auto_fill_down" => match s.auto_fill_down_target() {
+            Some(t) => fill_result(s.auto_fill(t, false)),
+            None => (js("none"), false),
+        },
         "copy" => (js16(&s.copy(false)), false),
         "cut" => (js16(&s.copy(true)), false),
         "paste" => {
@@ -1353,6 +1363,21 @@ fn sort_result(r: Result<String, SortRefusal>) -> (String, bool) {
     match r {
         Ok(j) => (j, true),
         Err(why) => (js(sort_refusal(why)), false),
+    }
+}
+
+fn fill_result(r: Result<(), FillRefusal>) -> (String, bool) {
+    match r {
+        Ok(()) => (js("ok"), true),
+        Err(why) => (
+            js(match why {
+                FillRefusal::NoSheet => "noSheet",
+                FillRefusal::Shape => "shape",
+                FillRefusal::Merge => "merge",
+                FillRefusal::Array => "array",
+            }),
+            false,
+        ),
     }
 }
 

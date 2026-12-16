@@ -30,6 +30,10 @@ export const LABELS = {
       object: '⚠ A picture, chart or comment is in the way',
       filter: '⚠ This would change part of a filtered range',
     } as Record<string, string>)[why] ?? '⚠ Nothing was inserted or deleted',
+    fillRefused: (why: string) => ({
+      merge: '⚠ To do this, all the merged cells need to be the same size',
+      array: '⚠ You can\'t change part of an array',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was filled',
     sortRefused: (why: string) => ({
       empty: '⚠ Select a cell in a block of data first',
       array: '⚠ You can\'t change part of an array or data table',
@@ -80,6 +84,10 @@ export const LABELS = {
       object: '⚠ Uma imagem, gráfico ou comentário está no caminho',
       filter: '⚠ Isso alteraria parte de um intervalo filtrado',
     } as Record<string, string>)[why] ?? '⚠ Nada foi inserido nem excluído',
+    fillRefused: (why: string) => ({
+      merge: '⚠ Para fazer isso, todas as células mescladas precisam ter o mesmo tamanho',
+      array: '⚠ Não é possível alterar parte de uma matriz',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi preenchido',
     sortRefused: (why: string) => ({
       empty: '⚠ Selecione antes uma célula de um bloco de dados',
       array: '⚠ Não é possível alterar parte de uma matriz ou tabela de dados',
@@ -130,6 +138,10 @@ export const LABELS = {
       object: '⚠ Hay una imagen, gráfico o comentario en el camino',
       filter: '⚠ Esto cambiaría parte de un rango filtrado',
     } as Record<string, string>)[why] ?? '⚠ No se insertó ni eliminó nada',
+    fillRefused: (why: string) => ({
+      merge: '⚠ Para hacer esto, todas las celdas combinadas deben tener el mismo tamaño',
+      array: '⚠ No se puede cambiar parte de una matriz',
+    } as Record<string, string>)[why] ?? '⚠ No se rellenó nada',
     sortRefused: (why: string) => ({
       empty: '⚠ Seleccione antes una celda de un bloque de datos',
       array: '⚠ No se puede cambiar parte de una matriz o tabla de datos',

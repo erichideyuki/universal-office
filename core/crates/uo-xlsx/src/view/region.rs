@@ -978,6 +978,14 @@ fn paint_selection(g: &mut Rg<'_>, p: &ViewParams, vw: f64, vh: f64, fw: f64, fh
         g.o.line_width(1.0);
         g.o.stroke_rect(al + 2.5, at + 2.5, sxf(span[1]) - al - 5.0, syf(span[3]) - at - 5.0);
     }
+    // the fill handle: a small square on the bottom-right corner (not on whole rows or columns, nor while editing)
+    if p.editing.is_none() && rc2 < 16_384 && rr2 < 1_048_576 && rc2 <= max_col && rr2 <= max_row {
+        let (hx, hy) = (left + w, top + h);
+        g.o.fill_style("#ffffff");
+        g.o.fill_rect(hx - 4.5, hy - 4.5, 8.0, 8.0);
+        g.o.fill_style(accent);
+        g.o.fill_rect(hx - 3.5, hy - 3.5, 6.0, 6.0);
+    }
     g.o.restore();
 }
 

@@ -503,6 +503,7 @@ class SheetChrome {
     const resync = (): void => this.sync();
     for (const t of ['us-selection', 'us-change', 'us-zoom', 'us-edit']) el.addEventListener(t, resync, { signal });
     el.addEventListener('us-entry-error', ((e: CustomEvent<{ message: string }>) => { if (e.detail.message) this.flash(`⚠ ${e.detail.message}`); }) as EventListener, { signal });
+    el.addEventListener('us-fill-refused', ((e: CustomEvent<{ why: string }>) => { this.flash(this.L.fillRefused(e.detail.why)); }) as EventListener, { signal });
     el.addEventListener('us-filter-menu', ((e: CustomEvent<{ col: number }>) => { void filterMenu(this.dialogEnv(), e.detail.col); }) as EventListener, { signal });
     el.addEventListener('us-theme-change', () => { this.titleTheme(); this.sync(); }, { signal });
     el.addEventListener('focusin', () => { lastFocused = new WeakRef(el); }, { signal });

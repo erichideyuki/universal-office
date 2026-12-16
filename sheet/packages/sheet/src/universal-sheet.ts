@@ -533,6 +533,8 @@ export class UniversalSheetElement extends HTMLElement {
   private normalFont: [string, number] = ['Calibri', 11];
   /** The last state of the session. */
   private rustState: SheetEditState | null = null;
+  /** The pointer went down on the fill handle: the click that follows is not a hyperlink click. */
+  private fillGrab = false;
   /** The live preview of a header-edge drag (px at zoom 1). */
   private dragPreview: { kind: 'col' | 'row'; index: number; px: number } | null = null;
 
@@ -1209,6 +1211,48 @@ export class UniversalSheetElement extends HTMLElement {
     return indexScreenPos(this.ys, row, this.view?.frozenRows ?? 0, this.scrollY);
   }
 
+  /** Is (px, py) (canvas px) on the fill handle, the square on the bottom-right corner of the selection? */
+  private fillHandleAt(px: number, py: number): boolean {
+    const r = this.range;
+    if (!this.view || this.view.chartsheet || this.editing || this.capture || r.c2 >= MAX_COLS || r.r2 >= MAX_ROWS) return false;
+    const hx = HEADER_W + this.colX(r.c2) + ((this.xs[r.c2] ?? 0) - (this.xs[r.c2 - 1] ?? 0));
+    const hy = HEADER_H + this.rowY(r.r2) + ((this.ys[r.r2] ?? 0) - (this.ys[r.r2 - 1] ?? 0));
+    // a corner scrolled under the frozen panes is hidden there
+    const minX = HEADER_W + (r.c2 > this.view.frozenCols ? this.frozenW() : 0);
+    const minY = HEADER_H + (r.r2 > this.view.frozenRows ? this.frozenH() : 0);
+    if (hx <= minX || hy <= minY || Math.abs(px - hx) > 5 || Math.abs(py - hy) > 5) return false;
+    // a filter arrow in the corner keeps its click
+    const hit = this.cellAt(Math.max(0, px - HEADER_W), Math.max(0, py - HEADER_H));
+    return !(hit && this.filterArrowAt(px, py, hit) !== null);
+  }
+
+  /**
+   * Dragging the fill handle: the selection grows toward the pointer along the axis it moved out furthest (shown while dragging)
+   * and is filled on release; Ctrl held at release swaps a series and a copy. Escape-free: releasing inside the selection does nothing.
+   */
+  private dragFill(): void {
+    const src = { ...this.range };
+    const sel = { ...this.sel };
+    const corner = { ...this.corner };
+    let target = { ...src };
+    this.dragSelect((h) => {
+      const down = h.row - src.r2, up = src.r1 - h.row, right = h.col - src.c2, left = src.c1 - h.col;
+      const vOut = Math.max(down, up, 0), hOut = Math.max(right, left, 0);
+      target = { ...src };
+      if (vOut > 0 && vOut >= hOut) { if (down > 0) target.r2 = h.row; else target.r1 = h.row; }
+      else if (hOut > 0) { if (right > 0) target.c2 = h.col; else target.c1 = h.col; }
+      this.range = { ...target };
+    }, (ev) => {
+      this.range = src;
+      this.sel = sel;
+      this.corner = corner;
+      if (target.c1 === src.c1 && target.c2 === src.c2 && target.r1 === src.r1 && target.r2 === src.r2) { this.emitSelection(); this.paint(); return; }
+      const why = this.autoFill(target, { copy: ev.ctrlKey || ev.metaKey });
+      if (why && why !== 'error' && why !== 'shape') this.dispatchEvent(new CustomEvent('us-fill-refused', { detail: { why } }));
+      if (why) { this.emitSelection(); this.paint(); }
+    });
+  }
+
   private resize(): void {
     const dpr = window.devicePixelRatio || 1;
     const w = this.canvas.clientWidth || 800;
@@ -1370,6 +1414,7 @@ export class UniversalSheetElement extends HTMLElement {
       });
       return;
     }
+    if (!e.shiftKey && this.fillHandleAt(px, py)) { e.preventDefault(); this.fillGrab = true; this.dragFill(); return; }
     const hit = this.cellAt(px - HEADER_W, py - HEADER_H);
     if (!hit) return;
     // a filter arrow opens its menu (the chrome listens), the selection stays
@@ -1390,7 +1435,7 @@ export class UniversalSheetElement extends HTMLElement {
   };
 
   /** Dragging with the button down extends the selection (scrolls at the edges). */
-  private dragSelect(onCell: (h: { col: number; row: number }) => void): void {
+  private dragSelect(onCell: (h: { col: number; row: number }) => void, onEnd?: (ev: MouseEvent) => void): void {
     const move = (ev: MouseEvent): void => {
       const r = this.canvas.getBoundingClientRect();
       const x = ev.clientX - r.left, y = ev.clientY - r.top;
@@ -1406,9 +1451,10 @@ export class UniversalSheetElement extends HTMLElement {
       this.emitSelection();
       this.paint();
     };
-    const up = (): void => {
+    const up = (ev: MouseEvent): void => {
       window.removeEventListener('mousemove', move);
       window.removeEventListener('mouseup', up);
+      onEnd?.(ev);
     };
     window.addEventListener('mousemove', move);
     window.addEventListener('mouseup', up);
@@ -1416,7 +1462,10 @@ export class UniversalSheetElement extends HTMLElement {
 
   /** A simple click follows a hyperlink (as the reference app). */
   private onClick = (e: MouseEvent): void => {
-    if (e.detail > 1) return; // the 2nd click of a double click → the dblclick acts
+    // the click that ends a grab of the fill handle follows no link
+    const grab = this.fillGrab;
+    this.fillGrab = false;
+    if (grab || e.detail > 1) return; // the 2nd click of a double click → the dblclick acts
     const v = this.view;
     if (!v || v.hyperlinkAt.size === 0) return;
     const rect = this.canvas.getBoundingClientRect();
@@ -1443,6 +1492,8 @@ export class UniversalSheetElement extends HTMLElement {
     const rh = v ? this.resizeHitAt(px, py) : null;
     if (rh) {
       cursor = rh.kind === 'col' ? 'col-resize' : 'row-resize';
+    } else if (this.fillHandleAt(px, py)) {
+      cursor = 'crosshair';
     } else if (v && px >= HEADER_W && py >= HEADER_H) {
       const hit = this.cellAt(px - HEADER_W, py - HEADER_H);
       if (hit) {
@@ -1529,6 +1580,12 @@ export class UniversalSheetElement extends HTMLElement {
     const rh = this.resizeHitAt(e.clientX - rect.left, e.clientY - rect.top);
     if (rh) {
       if (rh.kind === 'col' && this.live()) { this.provideAutofit([rh.index]); this.route('autofit_cols', [String(rh.index)], { structural: true, kind: 'resize' }); }
+      return;
+    }
+    // a double click on the fill handle fills down beside the data
+    if (this.fillHandleAt(e.clientX - rect.left, e.clientY - rect.top)) {
+      const why = this.autoFillDown();
+      if (why && why !== 'error' && why !== 'shape') this.dispatchEvent(new CustomEvent('us-fill-refused', { detail: { why } }));
       return;
     }
     // Excel: a double click on the active cell edits it with its content (caret at the end, no selection)
@@ -1911,6 +1968,31 @@ export class UniversalSheetElement extends HTMLElement {
   /** Fill Down (Ctrl+D) / Right (Ctrl+R): copies the first row/column (or the neighbour, for one) adjusting the formulas. */
   fill(dir: 'down' | 'right'): void {
     this.route(dir === 'down' ? 'fill_down' : 'fill_right', [], { kind: 'fill' });
+  }
+
+  /**
+   * AutoFill, the fill handle: fills `target`, which extends the selection down, up, right or left, from the selection as Excel
+   * does (copies, number and date series, month and weekday names, text ending in a number; formulas shifted). `copy` (Ctrl
+   * held) swaps a series and a copy. The selection becomes `target`. Null when filled, or why nothing changed.
+   */
+  autoFill(target: SheetRange, o: { copy?: boolean } = {}): FillRefusal | null {
+    return this.fillOp('auto_fill', [UniversalSheetElement.rectArg(target), o.copy ? 1 : 0]);
+  }
+
+  /** The double click on the fill handle: fills the selection down as far as the column beside it holds data. */
+  autoFillDown(): FillRefusal | null {
+    return this.fillOp('auto_fill_down', []);
+  }
+
+  /** An AutoFill command: the change (and its `us-change`) only when cells were filled. */
+  private fillOp(op: string, args: unknown[]): FillRefusal | null {
+    const r = this.route(op, args);
+    if (!r) return 'error';
+    if (r.result !== 'ok') return r.result === 'none' ? null : (r.result as FillRefusal);
+    this.refresh(false);
+    this.changed('fill');
+    this.paint();
+    return null;
   }
 
   /**
@@ -2719,6 +2801,9 @@ export interface SheetFilterItems {
   other: boolean;
   truncated: boolean;
 }
+
+/** Why an AutoFill changed nothing: the target does not extend the selection one way, merged cells or an array in the way. */
+export type FillRefusal = 'noSheet' | 'shape' | 'merge' | 'array' | 'error';
 
 /** Why Insert or Delete changed nothing: no worksheet, cells would leave the grid, an array or data table, merged cells, a table or
  * pivot table, a drawing, chart or comment, a filtered auto filter; `error` = the command failed (`us-error`). */

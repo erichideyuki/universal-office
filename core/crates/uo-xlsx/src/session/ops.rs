@@ -973,7 +973,7 @@ impl Session {
 
     /// `writeCopy(col, row, dcol, drow, shift, valuesOnly, from)`.
     #[allow(clippy::too_many_arguments)]
-    fn write_copy(
+    pub(super) fn write_copy(
         &mut self,
         col: u32,
         row: u32,
