@@ -4,7 +4,16 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
-## Unreleased
+## 0.11.1 — 2026-12-23
+
+All npm and NuGet packages ship as 0.11.1: a fix in applying content to a template in .NET, and the Sheet editor's new commands
+(sort, filter, borders, data validation, page setup, names, links and protection, among others).
+
+### .NET (Docx): applying content keeps the size of the template's pictures
+
+- `DocxTemplate.ApplyContent` with `FitPictures` (the default) shrinks only the pictures of the applied content that do not
+  fit the template's page or column. It also shrank the template's own: a full-page cover anchored to the page came out at
+  the width of the text area (71% on A4 with 3 cm margins). `DocxPictures.FitToPage` still fits the whole body.
 
 ### Sheet: Protect Sheet and cell protection
 
@@ -127,6 +136,7 @@ Changes per version of the published UniversalOffice packages (npm
   `setTabColor`, types `SheetVisibility`, `SheetTabResult`.
 - Refused, with a message and nothing changed: invalid or taken names, hiding or deleting the last visible sheet, deleting a
   sheet a pivot table reads, and any of them when the workbook structure is protected.
+
 ## 0.11.0 — 2026-12-14
 
 All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/fonts` 0.11.0 and name
