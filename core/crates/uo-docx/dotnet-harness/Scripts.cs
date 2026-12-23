@@ -188,10 +188,14 @@ internal static class Scripts
                 DocxTemplate.Empty(doc);
                 break;
             case "apply":
-                DocxTemplate.ApplyContent(doc, next, new DocxApplyContentOptions { SampleMarkers = ["#{Heading1}", "#{Normal}"] });
+                // the frozen C# fitted the template's own pictures too, the product only the content's (0.11.1): the fit of the whole
+                // body runs apart, the same on both
+                DocxTemplate.ApplyContent(doc, next, new DocxApplyContentOptions { SampleMarkers = ["#{Heading1}", "#{Normal}"], FitPictures = false });
+                DocxPictures.FitToPage(doc);
                 break;
             case "applysec":
-                DocxTemplate.ApplyContent(doc, next, new DocxApplyContentOptions { PreserveSections = true, FitPictures = true });
+                DocxTemplate.ApplyContent(doc, next, new DocxApplyContentOptions { PreserveSections = true, FitPictures = false });
+                DocxPictures.FitToPage(doc);
                 break;
             case "import":
                 DocxTemplate.ImportBody(doc, DocxDocument.Open(next));

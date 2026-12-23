@@ -506,6 +506,11 @@ Fuzzing (stable driver, `fuzz/src/d3.rs`, 150 s each after the seeds of the fixt
 | M4 | the facade's handles (design §4); the test lives with `uo-ffi`/`core/dotnet` |
 | M5 | no cache outlives a document (the arena and the package's inflated parts go with it); the arena is bounded by the package caps plus the work done |
 
+**`ApplyContent` and the template's pictures (0.11.1):** the C# 0.9 fitted every body picture after the import, the
+template's own included, so a full-page cover shrank to the text area. The product now fits only the imported blocks
+(`template_pictures.rs`). The parity scripts `apply`/`applysec` (Rust and `Scripts.cs`) import with `fit_pictures` off and
+then call `fit_to_page`, which is what the C# did, so the captures stay as they were.
+
 ## 9. Security review of the sanitizer
 
 The sanitizer (`DocxSanitizer`) is the host's security boundary. The port kept the C# behaviour exactly

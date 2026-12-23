@@ -169,6 +169,14 @@ fn utc_o(d: Option<UtcDateTime>) -> String {
     d.map_or_else(|| "<null>".to_owned(), |d| d.round_trip())
 }
 
+/// `apply_content` as the C# 0.9 ran it, which fitted the template's own pictures too; the product fits only the
+/// content's (0.11.1, `template_pictures.rs`).
+fn apply_as_csharp_09(doc: &mut DocxDocument, content: &[u8], options: ApplyContentOptions) -> Result<(), ApiError> {
+    template::apply_content(doc, content, &ApplyContentOptions { fit_pictures: false, ..options })?;
+    pictures::fit_to_page(doc)?;
+    Ok(())
+}
+
 /// `csharp_09`: the sanitizer as the C# 0.9 ran it (the findings S1-S5 of `uo-docx-d3.md` 9 left alone), for the
 /// comparison with the frozen C#; `false` runs the product rules (SEC2).
 fn run(script: &str, bytes: &[u8], next: &[u8], log: &mut Vec<String>, csharp_09: bool) -> Result<Vec<(String, Vec<u8>)>, ApiError> {
@@ -196,16 +204,14 @@ fn run(script: &str, bytes: &[u8], next: &[u8], log: &mut Vec<String>, csharp_09
             stage.finish(&mut doc, &verdicts)?;
         }
         "empty" => template::empty(&mut doc)?,
-        "apply" => template::apply_content(
+        "apply" => apply_as_csharp_09(
             &mut doc,
             next,
-            &ApplyContentOptions { sample_markers: vec!["#{Heading1}".into(), "#{Normal}".into()], ..ApplyContentOptions::default() },
+            ApplyContentOptions { sample_markers: vec!["#{Heading1}".into(), "#{Normal}".into()], ..ApplyContentOptions::default() },
         )?,
-        "applysec" => template::apply_content(
-            &mut doc,
-            next,
-            &ApplyContentOptions { preserve_sections: true, fit_pictures: true, ..ApplyContentOptions::default() },
-        )?,
+        "applysec" => {
+            apply_as_csharp_09(&mut doc, next, ApplyContentOptions { preserve_sections: true, ..ApplyContentOptions::default() })?;
+        }
         "import" => {
             let mut src = DocxDocument::open(next)?;
             src.set_seed(0xD00D);

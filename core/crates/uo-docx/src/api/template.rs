@@ -14,7 +14,7 @@ use super::{pictures, review, sections, styles};
 pub struct ApplyContentOptions {
     /// texts that mark the template's sample paragraphs (removed first; case-sensitive, whole word)
     pub sample_markers: Vec<String>,
-    /// shrink the body pictures that do not fit the template's page (or column)
+    /// shrink the content's pictures that do not fit the template's page (or column); the template's own keep their size
     pub fit_pictures: bool,
     /// keep the content's sections (breaks and columns) instead of flattening them
     pub preserve_sections: bool,
@@ -66,7 +66,7 @@ pub fn empty(doc: &mut DocxDocument) -> Result<()> {
 /// Applies the content (another .docx) to the template (see the C# documentation): samples
 /// out, revisions accepted and comments removed in the content, its body imported at the end
 /// of the template's LAST section with the template's styles, trailing empty paragraphs
-/// dropped, pictures fitted. The content opens with the template's limits.
+/// dropped, the content's pictures fitted. The content opens with the template's limits.
 pub fn apply_content(template: &mut DocxDocument, content_docx: &[u8], options: &ApplyContentOptions) -> Result<()> {
     if !options.sample_markers.is_empty() {
         let m: Vec<&str> = options.sample_markers.iter().map(String::as_str).collect();
@@ -84,12 +84,14 @@ pub fn apply_content(template: &mut DocxDocument, content_docx: &[u8], options: 
         Some(ts) if options.preserve_sections => has_own_sections(template, &mut content, ts)?,
         _ => false,
     };
-    match template_section {
-        Some(ts) if own => trailing = import_with_sections(template, &mut content, ts, trailing)?,
-        _ => {
-            Importer::new(template, &mut content)?.import_body(None)?;
+    let imported = match template_section {
+        Some(ts) if own => {
+            let (imported, left) = import_with_sections(template, &mut content, ts, trailing)?;
+            trailing = left;
+            imported
         }
-    }
+        _ => Importer::new(template, &mut content)?.import_body(None)?,
+    };
     review::accept_all_revisions(template)?;
     review::remove_comments(template)?;
     if let Some(t) = trailing
@@ -106,7 +108,8 @@ pub fn apply_content(template: &mut DocxDocument, content_docx: &[u8], options: 
         }
     }
     if options.fit_pictures {
-        pictures::fit_to_page(template)?;
+        // never the template's own: a full-page cover is larger than the text area on purpose
+        pictures::fit_within(template, &imported)?;
     }
     Ok(())
 }
@@ -124,14 +127,14 @@ fn has_own_sections(template: &mut DocxDocument, content: &mut DocxDocument, tem
     Ok(!same)
 }
 
-/// Imports with the content's sections; returns the template's trailing empty paragraph that
-/// may still leave (`None` if it became the template's section break).
+/// Imports with the content's sections; returns the imported blocks and the template's trailing
+/// empty paragraph that may still leave (`None` if it became the template's section break).
 fn import_with_sections(
     template: &mut DocxDocument,
     content: &mut DocxDocument,
     template_section: NodeId,
     trailing: Option<NodeId>,
-) -> Result<Option<NodeId>> {
+) -> Result<(Vec<NodeId>, Option<NodeId>)> {
     let blocks = body_blocks(template)?;
     let dom = template.dom();
     let last_break = blocks.iter().rposition(|&b| sections::break_of(dom, b).is_some());
@@ -141,7 +144,7 @@ fn import_with_sections(
     let original = template.dom_mut().deep_clone(template_section);
     let mut index = 0usize;
     let no_break = last_break.is_none();
-    Importer::new(template, content)?.import_body(Some(&mut |dom: &mut Dom, source_break: NodeId| {
+    let imported = Importer::new(template, content)?.import_body(Some(&mut |dom: &mut Dom, source_break: NodeId| {
         let first = index == 0;
         index += 1;
         let ty = if first && has_template_part { Some("continuous".to_owned()) } else { sections::start_type(dom, Some(source_break)) };
@@ -155,9 +158,9 @@ fn import_with_sections(
     let merged = sections::merge(dom, original, copy, final_type.as_deref(), final_is_first && !has_template_part && no_break);
     dom.replace_with(template_section, &[merged])?;
     if !has_template_part {
-        return Ok(trailing);
+        return Ok((imported, trailing));
     }
-    let Some(&last) = template_part.last() else { return Ok(trailing) };
+    let Some(&last) = template_part.last() else { return Ok((imported, trailing)) };
     let carrier = if dom.is(last, n::p) { Some(last) } else { trailing };
     let carrier = match carrier {
         Some(c) => c,
@@ -169,7 +172,7 @@ fn import_with_sections(
     };
     let ppr = ooxml::ensure_ppr(dom, carrier);
     ooxml::set(dom, ppr, original, order::PPR);
-    Ok(if Some(carrier) == trailing { None } else { trailing })
+    Ok((imported, if Some(carrier) == trailing { None } else { trailing }))
 }
 
 /// Imports the body of `source` at the end of `target`'s last section with the target's
