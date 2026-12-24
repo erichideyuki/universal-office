@@ -1077,14 +1077,16 @@ impl Evaluator<'_> {
 
     // ---- functions ----
 
-    /// `eta(name, s)`: a function used as a value — a LAMBDA that applies it in array context.
+    /// `eta(name, s)`: a function used as a value — a LAMBDA that applies it in array context, with as many parameters
+    /// as the function requires (PERCENTOF has two: GROUPBY and PIVOTBY then pass the total too).
     fn eta(&mut self, name: JsStr<'_>, s: Scope) -> Value {
         let Some(f) = crate::fnreg::lookup_fn(name) else { return Value::Scalar(Scalar::Err(ErrorCode::Name)) };
         let x = self.ast.intern(JsStr::Latin1(b"X"));
         let start = self.st.syms.len() as u32;
-        self.st.syms.push(x);
+        let len = f.entry().def.map_or(1, |d| u32::from(d.min_args).max(1));
+        self.st.syms.extend(core::iter::repeat_n(x, len as usize));
         self.st.lambdas.push(LambdaRec {
-            params: Span { start, len: 1 },
+            params: Span { start, len },
             optional: Span { start, len: 0 },
             body: LambdaBody::Eta { f, sheet: s.sheet, row: s.row, col: s.col },
             env: None,

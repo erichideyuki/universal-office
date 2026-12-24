@@ -39,6 +39,8 @@
 //! `@ printer SX SY OX OY`: the printer fitted a page to a paper of another size; that page of ours is scaled and moved the
 //! same way.
 //!
+//! `UO_CONF_DUMP=<name>` prints both sides of a document (`*`: of every one).
+//!
 //! A document with a picture, a gradient or a pattern is compared in part.
 
 use std::path::Path;
@@ -261,6 +263,9 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
     let with_pictures = case.package().any(|p| p.name.starts_with("xl/media/"));
     let images: Vec<Vec<PrintedImage>> =
         if with_pictures { printed(case, fonts)?.into_iter().map(|p| p.images).collect() } else { Vec::new() };
+    if std::env::var("UO_CONF_DUMP").is_ok_and(|n| n == case.name || n == "*") {
+        dump(&case.name, record, &got, &images);
+    }
     let printer = case.prop("printer").map(numbers::<4>).transpose()?;
     out.add("pages", want.len().abs_diff(got.len()) as f64);
     if want.len() != got.len() {
@@ -288,6 +293,27 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
         d.pictures(&e.pictures, images.get(k).map_or(&[], Vec::as_slice));
     }
     Ok(())
+}
+
+/// `UO_CONF_DUMP=<name>`: the record and what the engine drew.
+fn dump(name: &str, record: &str, got: &[pdf::Page], images: &[Vec<PrintedImage>]) {
+    println!("--- Excel {name}\n{record}");
+    for (k, p) in got.iter().enumerate() {
+        println!("--- the engine\npage {} {}", p.w, p.h);
+        for (what, runs) in [("", &p.cells), ("d ", &p.drawn)] {
+            for r in runs.iter().filter(|r| r.seen) {
+                println!("{what}{:.2} {:.2} {:?}\t{:.2} {}", r.base, r.size, r.look, r.x, r.text);
+            }
+        }
+        for (what, parts) in [("e", &p.parts), ("p", &p.drawn_parts)] {
+            for q in parts {
+                println!("{what} {:?} {:?} {:?}\t{:.2?}", q.color, q.width, q.dash, q.b);
+            }
+        }
+        for i in images.get(k).into_iter().flatten() {
+            println!("i {:.2?} {:?}", i.rect, i.px);
+        }
+    }
 }
 
 /// The page as the printer scaled and moved it.

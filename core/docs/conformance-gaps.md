@@ -212,13 +212,7 @@ the line and the `@ why`.
 
 ## Formulas (`calc/`)
 
-- Excel rewrites a formula on entry and the engine keeps it as typed: 1E-10 becomes 0.0000000001, literals are cut to
-  15 digits, P2!A1 becomes 'P2'!A1, A1:A1048576 becomes A:A, Tbl[[:]] becomes Tbl[:]. Nearly all of the `formula` and
-  `local` distances: math/COS, cmp/NUM, stat-dist/F.INV.RT.
-- GROUPBY and PIVOTBY with PERCENTOF give #VALUE!: dyn/GROUPBY, dyn/PIVOTBY.
-- General in a narrow column loses a digit when the number rounds up to one more integer digit (9.5168879 is 9,51689
-  here and 9,516888 in Excel): `text` distances, eng/BESSELI. Probably `general_body` in `uo-numfmt/src/digits.rs`.
-- The legacy formula =INDEX(A1:A3*10,2) is shown by Excel 365 with an @: core/II.
+- The bar shows ='TRUE'!A1 where Portuguese Excel has =TRUE!A1: the quotes follow the language: entry/rewrite.
 - The COUP* functions with settlement on serial 0: fin/COUPDAYBS.
 - The 15th digit of some statistical, complex and financial functions (order of the operations): stat-dist, eng/IMCSC,
   fin/PPMT.

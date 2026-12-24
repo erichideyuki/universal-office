@@ -2,39 +2,18 @@
 # A line of a group says how many documents it has, and how many of them are compared only in part.
 # Written by `cargo conformance --bless`: review the difference before committing it.
 calc/cmp	documents=2 in-part=2
-calc/cmp/NUM	core-cmpnum-133:formula=30 core-cmpnum-133:local=30 core-cmpnum-134:formula=28 core-cmpnum-134:local=28 core-cmpnum-135:formula=30 core-cmpnum-135:local=30 core-cmpnum-136:formula=30 core-cmpnum-136:local=30 core-cmpnum-137:formula=28 core-cmpnum-137:local=28 core-cmpnum-138:formula=30 core-cmpnum-138:local=30 core-cmpnum-139:formula=30 core-cmpnum-139:local=30 core-cmpnum-140:formula=28 core-cmpnum-140:local=28 core-cmpnum-141:formula=30 core-cmpnum-141:local=30 core-cmpnum-142:formula=30 core-cmpnum-142:local=30 core-cmpnum-143:formula=28 core-cmpnum-143:local=28 core-cmpnum-144:formula=30 core-cmpnum-144:local=30 core-cmpnum-145:formula=30 core-cmpnum-145:local=30 core-cmpnum-146:formula=28 core-cmpnum-146:local=28 core-cmpnum-147:formula=30 core-cmpnum-147:local=30 core-cmpnum-148:formula=30 core-cmpnum-148:local=30 core-cmpnum-149:formula=28 core-cmpnum-149:local=28 core-cmpnum-150:formula=30 core-cmpnum-150:local=30 core-cmpnum-151:formula=30 core-cmpnum-151:local=30 core-cmpnum-152:formula=28 core-cmpnum-152:local=28 core-cmpnum-153:formula=30 core-cmpnum-153:local=30 core-cmpnum-161:formula=1 core-cmpnum-161:local=1
 calc/contract	documents=1
 calc/core	documents=14 in-part=11
-calc/core/CMP	100:formula=17 100:local=17 101:formula=18 101:local=18 102:formula=17 102:local=17
-calc/core/CONCAT	73:formula=19 73:local=19 76:formula=1 76:local=1 77:formula=3 77:local=3 79:formula=11 79:local=11 81:formula=1 81:local=1 82:formula=1 82:local=1 87:formula=15 87:local=15
-calc/core/II	271:formula=1 309:formula=1 347:formula=1
-calc/core/NEARZERO	153:formula=17 153:local=17 154:formula=30 154:local=30 163:formula=19 163:local=19 172:formula=16 172:local=16 173:formula=15 173:local=15 223:formula=19 223:local=19
-calc/core/OP	49:formula=9 49:local=9
-calc/core/SHEETS	670:formula=2 670:local=2 672:formula=2 672:local=2 674:formula=2 674:local=2 675:formula=2 675:local=2 676:formula=2 676:local=2 679=9 679:formula=2 679:local=2 680=8 682:formula=2 682:local=2 683:formula=2 683:local=2
-calc/core/TABLE	701:formula=2 703:formula=12 704:formula=14 713:formula=12
+calc/core/SHEETS	679=9 680=8
 calc/date	documents=23 in-part=9
-calc/date/DAY	256:formula=9 256:local=9 259:formula=11 259:local=11
-calc/date/HOUR	299:formula=9 299:local=9 302:formula=11 302:local=11
-calc/date/MINUTE	342:formula=9 342:local=9 345:formula=11 345:local=11
-calc/date/MONTH	213:formula=9 213:local=9 216:formula=11 216:local=11
-calc/date/SECOND	385:formula=9 385:local=9 388:formula=11 388:local=11 390=15 390:text=1
-calc/date/YEAR	170:formula=9 170:local=9 173:formula=11 173:local=11
+calc/date/SECOND	390=15 390:text=1
 calc/db	documents=12 in-part=12
-calc/db/DAVERAGE	apple_or_pear:text=2 or2:text=1
 calc/dyn	documents=21 in-part=2
-calc/dyn/GROUPBY	291=16 291:cells=64 292=16 292:cells=64 293=16 293:cells=80
-calc/dyn/PIVOTBY	294=16 294:cells=176
 calc/eng	documents=54
-calc/eng/BESSELI	124:formula=11 124:local=11 125:formula=11 125:local=11 43:text=2
-calc/eng/BESSELJ	124:formula=11 124:local=11 125:formula=11 125:local=11
-calc/eng/BESSELK	124:formula=11 124:local=11 125:formula=11 125:local=11 2:text=1 54:text=1 76=1
-calc/eng/BESSELY	124:formula=11 124:local=11 125:formula=11 125:local=11 29:text=3
-calc/eng/COMPLEX	20:formula=11 20:local=11 21:formula=18 21:local=18 22:formula=13 22:local=13 25:formula=11 25:local=11 26:formula=21 26:local=21 29:formula=1 29:local=1
-calc/eng/CONVERT	115=1 211=1 296:text=1 615=1
-calc/eng/ERF	9:formula=11 9:local=11
-calc/eng/ERF.PRECISE	9:formula=11 9:local=11
-calc/eng/ERFC	21=1 6=1 9:formula=11 9:local=11
-calc/eng/ERFC.PRECISE	21=1 6=1 9:formula=11 9:local=11
+calc/eng/BESSELK	76=1
+calc/eng/CONVERT	115=1 211=1 615=1
+calc/eng/ERFC	21=1 6=1
+calc/eng/ERFC.PRECISE	21=1 6=1
 calc/eng/IMCOS	44=15
 calc/eng/IMCOT	42=3 44=10
 calc/eng/IMCSC	10=1 11=1 15=2 44=7
@@ -44,6 +23,7 @@ calc/eng/IMSEC	15=2 44=2
 calc/eng/IMSECH	44=2
 calc/eng/IMSIN	44=2
 calc/eng/IMTAN	15=1
+calc/entry/rewrite	79:local=2
 calc/fin	documents=55 in-part=11
 calc/fin/ACCRINT	5=13 5:text=5
 calc/fin/COUPDAYBS	224=15 224:text=2
@@ -53,20 +33,15 @@ calc/fin/COUPNUM	224=16 224:text=5
 calc/fin/COUPPCD	224=15 224:text=3
 calc/fin/CUMIPMT	16=1
 calc/fin/CUMPRINC	1=1 7=1
-calc/fin/DURATION	15:text=1 18=1 29=1
-calc/fin/FV	49:formula=11 49:local=11 50:formula=11 50:local=11 51:formula=11 51:local=11 52:formula=11 52:local=11 53:formula=11 53:local=11 54:formula=11 54:local=11 55:formula=11 55:local=11 56:formula=11 56:local=11
+calc/fin/DURATION	18=1 29=1
 calc/fin/IPMT	2=1 43=1 8=2
 calc/fin/IRR	10=1 11=1 2=3 3=3 4=1 5=3 6=1
 calc/fin/MDURATION	43=1
-calc/fin/NPER	13:formula=11 13:local=11 13:text=8 3:text=2
 calc/fin/ODDFPRICE	4=9
 calc/fin/ODDFYIELD	1=4 12=4 17=4 2=4 22=4 27=4 3=6 32=4 37=4 42=4 47=4 48=4 49=4 50=4 7=4
-calc/fin/ODDLPRICE	10:text=2 15:text=2 1:text=2 20:text=2 25:text=2 2:text=2 30:text=2 35:text=2 3:text=2 40:text=2 45:text=2 46:text=2 47:text=2 48:text=2 4:text=2 5:text=1
-calc/fin/PMT	101=1 105=1 106=1 108=1 109=1 112=1 112:cells=2 113=1 23=2 24=1 49:formula=11 49:local=11 50:formula=11 50:local=11 51:formula=11 51:local=11 52:formula=11 52:local=11 53:formula=11 53:local=11 54:formula=11 54:local=11 55:formula=11 55:local=11 56:formula=11 56:local=11 64=1 65=1 67=1 69=1 86=1 91=1 95=1 96=1 97=1
+calc/fin/PMT	101=1 105=1 106=1 108=1 109=1 112=1 112:cells=2 113=1 23=2 24=1 64=1 65=1 67=1 69=1 86=1 91=1 95=1 96=1 97=1
 calc/fin/PPMT	12=1 13=1 33=1 9=1
 calc/fin/PRICE	16=1 20=1
-calc/fin/PRICEMAT	11:text=2 15:text=1 17:text=1 18:text=3 2:text=2 3:text=2 4:text=3 8:text=2 9:text=1
-calc/fin/PV	49:formula=11 49:local=11 50:formula=11 50:local=11 51:formula=11 51:local=11 52:formula=11 52:local=11 53:formula=11 53:local=11 54:formula=11 54:local=11 55:formula=11 55:local=11 56:formula=11 56:local=11
 calc/fin/RATE	1=2 10=3 12=4 14=3 15=1 16=5 17=15 2=16 20=16 20:text=5 21=3 22=15 26=2 2:text=5 3=3 31=2 36=2 4=15 40=2 41=2 42=2 45=2 46=2 47=2 5=4 50=16 50:text=5 51=2 52=3 53=2 54=2 57=2 57:cells=4 58=2 6=2 7=3 9=1
 calc/fin/VDB	33=2 57=15
 calc/fin/XIRR	1=7 10=16 10:text=5 11=8 13=8 14=6 2=6 3=8 4=8 5=8 9=16 9:text=5
@@ -77,23 +52,13 @@ calc/fix-cube/ERROR.TYPE	65=16
 calc/fix-cube/ISERROR	64=16
 calc/fix-db	documents=2
 calc/fix-elapsed	documents=1
-calc/fix-elapsed/TEXT	100:formula=1 100:local=1 106:formula=1 106:local=1 112:formula=1 112:local=1 118:formula=1 118:local=1 124:formula=1 124:local=1 130:formula=1 130:local=1 136:formula=1 136:local=1 34:formula=1 34:local=1 40:formula=1 40:local=1 417:formula=1 417:local=1 431:formula=1 431:local=1 445:formula=1 445:local=1 457:formula=1 457:local=1 46:formula=1 46:local=1 471:formula=1 471:local=1 483:formula=1 483:local=1 494:formula=1 494:local=1 506:formula=1 506:local=1 518:formula=1 518:local=1 52:formula=1 52:local=1 544:formula=1 544:local=1 553:formula=1 553:local=1 558:formula=1 558:local=1 563:formula=1 563:local=1 572=1 574=1 576=1 578=1 580=1 581=3 582=1 583=3 584=1 585=6 58:formula=1 58:local=1 64:formula=1 64:local=1 70:formula=1 70:local=1 76:formula=1 76:local=1 82:formula=1 82:local=1 88:formula=1 88:local=1 94:formula=1 94:local=1
+calc/fix-elapsed/TEXT	572=1 574=1 576=1 578=1 580=1 581=3 582=1 583=3 584=1 585=6
 calc/fix-libm	documents=19
-calc/fix-libm/COSH	877:text=1
-calc/fix-libm/SINH	876:text=1
 calc/fix-math	documents=6 in-part=1
-calc/fix-math/COS	135:formula=1 135:local=1
-calc/fix-math/DEGREES	140:formula=1 140:local=1
-calc/fix-math/ECMA.CEILING	245:formula=1 245:local=1 246:formula=1 246:local=1 247:formula=1 247:local=1 248:formula=1 248:local=1 249:formula=1 249:local=1 250:formula=1 250:local=1 251:formula=1 251:local=1 252:formula=1 252:local=1 253:formula=1 253:local=1 254:formula=1 254:local=1 255:formula=1 255:local=1 256:formula=1 256:local=1 257:formula=1 257:local=1 258:formula=16 258:local=16 259:formula=16 259:local=16 260:formula=16 260:local=16 261:formula=16 261:local=16 262:formula=16 262:local=16 263:formula=16 263:local=16 264:formula=16 264:local=16 265:formula=16 265:local=16 266:formula=16 266:local=16 267:formula=16 267:local=16 268:formula=16 268:local=16 269:formula=16 269:local=16 270:formula=16 270:local=16
-calc/fix-math/RADIANS	133:formula=1 133:local=1 81:text=2
-calc/fix-math/SIN	134:formula=1 134:local=1
-calc/fix-math/TAN	136:formula=1 136:local=1
 calc/fix-stat	documents=5
 calc/fix-sum	documents=18
-calc/fix-sum/SUM	121:formula=2 121:local=2 142:formula=2 142:local=2 205:formula=18 205:local=18 226:formula=18 226:local=18 268:formula=30 268:local=30
-calc/fix-sum/operators	122:formula=2 122:local=2 143:formula=2 143:local=2 206:formula=18 206:local=18 227:formula=18 227:local=18 269:formula=30 269:local=30
 calc/fix-text	documents=1
-calc/fix-text/TEXT	683:formula=9 683:local=9 685:formula=9 685:local=9 687:formula=9 687:local=9 689:formula=9 689:local=9 691:formula=9 691:local=9 693:formula=9 693:local=9 695:formula=9 695:local=9 697:formula=9 697:local=9 699:formula=9 699:local=9 701:formula=9 701:local=9 703:formula=9 703:local=9 705:formula=9 705:local=9 707:formula=9 707:local=9 709:formula=9 709:local=9 711:formula=9 711:local=9 713:formula=9 713:local=9 715:formula=9 715:local=9 717:formula=9 717:local=9 719:formula=9 719:local=9 721:formula=9 721:local=9 723:formula=9 723:local=9 725:formula=9 725:local=9 727:formula=9 727:local=9 729:formula=9 729:local=9 731:formula=9 731:local=9 733:formula=9 733:local=9 735:formula=9 735:local=9 737:formula=9 737:local=9 739:formula=9 739:local=9 741:formula=9 741:local=9 743:formula=9 743:local=9 745:formula=9 745:local=9 747:formula=9 747:local=9 749:formula=9 749:local=9 751:formula=9 751:local=9 753:formula=9 753:local=9 755:formula=9 755:local=9 756=2 757:formula=9 757:local=9 759:formula=9 759:local=9 761:formula=9 761:local=9 763:formula=9 763:local=9 765:formula=9 765:local=9
+calc/fix-text/TEXT	756=2
 calc/fix-value	documents=3
 calc/implicit	documents=1
 calc/info	documents=15 in-part=10
@@ -101,56 +66,16 @@ calc/locale	documents=5
 calc/locale/syntax	fn-single:shown=1 ref-at:shown=1
 calc/lookup	documents=13 in-part=1
 calc/math	documents=76
-calc/math/ABS	12:formula=11 12:local=11
-calc/math/ACOS	12:formula=11 12:local=11
-calc/math/ACOSH	12:formula=11 12:local=11
-calc/math/ACOT	12:formula=11 12:local=11
-calc/math/ACOTH	12:formula=11 12:local=11
-calc/math/ASIN	12:formula=11 12:local=11
-calc/math/ASINH	12:formula=11 12:local=11
-calc/math/ATAN	12:formula=11 12:local=11
-calc/math/ATANH	12:formula=11 12:local=11 37:formula=10 37:local=10
 calc/math/CEILING.MATH	27=15 27:text=1
 calc/math/CEILING.PRECISE	15=15 15:text=1
 calc/math/COMBIN	13=1
 calc/math/COMBINA	11=1
-calc/math/COS	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/COSH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/COT	11:text=8 12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/COTH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/CSC	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/CSCH	11:text=8 12:formula=11 12:local=11 32:formula=11 32:local=11 37:text=1
-calc/math/DEGREES	12:formula=11 12:local=11
-calc/math/EVEN	12:formula=11 12:local=11
-calc/math/EXP	12:formula=11 12:local=11 31:text=5 33:text=7
-calc/math/FACT	12:formula=11 12:local=11
-calc/math/FACTDOUBLE	12:formula=11 12:local=11
+calc/math/EXP	31:text=5 33:text=7
 calc/math/FLOOR.MATH	27=15 27:text=1
 calc/math/FLOOR.PRECISE	15=15 15:text=1
-calc/math/INT	12:formula=11 12:local=11
 calc/math/ISO.CEILING	15=15 15:text=1
-calc/math/LN	12:formula=11 12:local=11
-calc/math/LOG	18:formula=11 18:local=11 50:formula=11 50:local=11
-calc/math/LOG10	12:formula=11 12:local=11
-calc/math/MDETERM	9:formula=11 9:local=11
-calc/math/MINVERSE	13=1 9:formula=11 9:local=11
-calc/math/MOD	30:formula=19 30:local=19 31:formula=17 31:local=17 32:formula=18 32:local=18 41:formula=15 41:local=15
+calc/math/MINVERSE	13=1
 calc/math/MULTINOMIAL	10=2 13=3 25=1 9=2
-calc/math/ODD	12:formula=11 12:local=11
-calc/math/PRODUCT	27:formula=8 27:local=8
-calc/math/RADIANS	12:formula=11 12:local=11
-calc/math/SEC	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/SECH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/SIGN	12:formula=11 12:local=11
-calc/math/SIN	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/SINH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/SQRT	12:formula=11 12:local=11
-calc/math/SQRTPI	12:formula=11 12:local=11
-calc/math/SUM	27:formula=8 27:local=8
-calc/math/SUMSQ	27:formula=8 27:local=8
-calc/math/TAN	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/TANH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/TRUNC	21:formula=11 21:local=11 22:formula=11 22:local=11 23:formula=11 23:local=11 24:formula=11 24:local=11 82:formula=11 82:local=11
 calc/numfmt	documents=9
 calc/stat	documents=56 in-part=2
 calc/stat-dist	documents=70
@@ -164,17 +89,17 @@ calc/stat-dist/CHIDIST	30_10=1 3d84_1=1 500_1=2 500_10=2
 calc/stat-dist/CHIINV	0d999_10=1
 calc/stat-dist/CHISQ.DIST	0d001_100_false=2 0d001_100_true=2 0d001_10_true=1 0d001_2_true=1 0d001_3d7_true=1 0d5_100_false=1 0d5_100_true=2 0d5_3d7_true=1 100_100_false=2 100_10_false=1 100_3d7_false=1 10_100_false=2 10_100_true=1 10_10_false=1 10_3d7_false=1 1500_100_false=2 1_100_false=1 1_100_true=1 1_10_false=1 1_10_true=1 30_100_false=2 30_100_true=2 30_10_false=1 3d84_100_false=2 3d84_100_true=2 3d84_10_true=1 500_100_false=2 500_10_false=2 500_3d7_false=2
 calc/stat-dist/CHISQ.DIST.RT	100_10=1 100_3d7=1 1500_100=2 30_10=1 3d84_1=1 500_1=2 500_10=2 500_3d7=1
-calc/stat-dist/CHISQ.INV	0d001_10=1 0d05_100=1 0d999_10=1 0d999_3d7=1 1en10_100:formula=11 1en10_100:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2:formula=11 1en10_2:local=11 1en10_3d7=1 1en10_3d7:formula=11 1en10_3d7:local=11
-calc/stat-dist/CHISQ.INV.RT	0d95_100=1 0d9999999999_3d7=1 0d999_10=1 0d999_100=1 0d999_3d7=2 1en10_100:formula=11 1en10_100:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2:formula=11 1en10_2:local=11 1en10_3d7:formula=11 1en10_3d7:local=11
+calc/stat-dist/CHISQ.INV	0d001_10=1 0d05_100=1 0d999_10=1 0d999_3d7=1 1en10_3d7=1
+calc/stat-dist/CHISQ.INV.RT	0d95_100=1 0d9999999999_3d7=1 0d999_10=1 0d999_100=1 0d999_3d7=2
 calc/stat-dist/CONFIDENCE.T	0d001_2d5_50d9=1 0d5_0d5_50d9=1 0d5_2d5_10=1 0d999_0d5_10=2 0d999_0d5_50d9=2 0d999_2d5_10=2 0d999_2d5_2=1 0d999_2d5_50d9=2
-calc/stat-dist/EXPON.DIST	0d001_10_false:text=3 1_10_false=1 1en10_0d5_false:formula=11 1en10_0d5_false:local=11 1en10_0d5_true:formula=11 1en10_0d5_true:local=11 1en10_10_false:formula=11 1en10_10_false:local=11 1en10_10_true:formula=11 1en10_10_true:local=11 1en10_1_false:formula=11 1en10_1_false:local=11 1en10_1_true:formula=11 1en10_1_true:local=11
+calc/stat-dist/EXPON.DIST	1_10_false=1
 calc/stat-dist/F.DIST	0d001_10d5_1_true=1 0d001_10d5_4_false=1 0d001_10d5_50_false=1 0d001_1_1_false=1 0d001_1_4_true=1 0d001_1_50_false=1 0d001_3_1_true=1 0d001_3_50_false=1 0d5_10d5_4_false=1 0d5_10d5_50_false=2 0d5_1_4_false=1 0d5_1_4_true=1 0d5_1_50_true=1 0d5_3_1_false=1 0d5_3_50_false=1 10000_10d5_1_true=2 10000_10d5_4_false=1 10000_10d5_4_true=1 10000_10d5_50_false=2 10000_1_1_false=1 10000_1_1_true=1 10000_1_50_false=2 10000_3_1_true=1 10000_3_4_false=1 10000_3_50_false=2 100_10d5_1_true=1 100_10d5_4_false=1 100_10d5_50_false=2 100_1_50_false=2 100_3_4_false=1 100_3_50_false=2 10_10d5_1_false=1 10_10d5_4_false=1 10_10d5_50_false=2 10_1_4_false=1 10_3_1_false=1 10_3_4_false=1 10_3_50_false=1 1_10d5_4_false=1 1_1_50_false=1 1_3_50_false=2 2d5_10d5_1_false=1 2d5_10d5_50_false=2 2d5_1_4_true=1 2d5_1_50_false=1
 calc/stat-dist/F.DIST.RT	0d001_10d5_4=1 0d001_1_1=1 0d001_1_4=1 0d001_1_50=2 0d5_1_4=1 0d5_1_50=1 10000_10d5_1=1 10000_10d5_50=2 10000_1_50=2 10000_3_50=2 100_10d5_50=2 100_1_50=1 100_3_1=1 100_3_50=2 10_10d5_50=1 10_1_50=1 10_3_50=1 2d5_10d5_50=1 2d5_3_50=1
-calc/stat-dist/F.INV	0d001_10d5_4=1 0d001_3_4=1 0d05_10d5_1=1 0d05_1_1=1 0d05_1_50=1 0d5_1_4=1 0d5_3_50=1 0d95_10d5_50=1 0d95_1_4=1 0d95_1_50=1 0d999_10d5_1=1 0d999_3_1=1 0d999_3_50=1 1en10_10d5_1:formula=11 1en10_10d5_1:local=11 1en10_10d5_4:formula=11 1en10_10d5_4:local=11 1en10_10d5_50:formula=11 1en10_10d5_50:local=11 1en10_1_1:formula=11 1en10_1_1:local=11 1en10_1_4:formula=11 1en10_1_4:local=11 1en10_1_50=1 1en10_1_50:formula=11 1en10_1_50:local=11 1en10_3_1:formula=11 1en10_3_1:local=11 1en10_3_4:formula=11 1en10_3_4:local=11 1en10_3_50:formula=11 1en10_3_50:local=11
-calc/stat-dist/F.INV.RT	0d001_10d5_1=1 0d001_10d5_4=1 0d001_1_4=1 0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d05_1_50=1 0d95_1_1=1 0d999_10d5_4=1 0d999_3_1=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_1:formula=11 1en10_10d5_1:local=11 1en10_10d5_4:formula=11 1en10_10d5_4:local=11 1en10_10d5_50=1 1en10_10d5_50:formula=11 1en10_10d5_50:local=11 1en10_1_1=1 1en10_1_1:formula=11 1en10_1_1:local=11 1en10_1_4=1 1en10_1_4:formula=11 1en10_1_4:local=11 1en10_1_50:formula=11 1en10_1_50:local=11 1en10_3_1=1 1en10_3_1:formula=11 1en10_3_1:local=11 1en10_3_4:formula=11 1en10_3_4:local=11 1en10_3_50:formula=11 1en10_3_50:local=11
+calc/stat-dist/F.INV	0d001_10d5_4=1 0d001_3_4=1 0d05_10d5_1=1 0d05_1_1=1 0d05_1_50=1 0d5_1_4=1 0d5_3_50=1 0d95_10d5_50=1 0d95_1_4=1 0d95_1_50=1 0d999_10d5_1=1 0d999_3_1=1 0d999_3_50=1 1en10_1_50=1
+calc/stat-dist/F.INV.RT	0d001_10d5_1=1 0d001_10d5_4=1 0d001_1_4=1 0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d05_1_50=1 0d95_1_1=1 0d999_10d5_4=1 0d999_3_1=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_50=1 1en10_1_1=1 1en10_1_4=1 1en10_3_1=1
 calc/stat-dist/F.TEST	f.test-text=1
 calc/stat-dist/FDIST	100_3_50=2 2d5_3_50=1
-calc/stat-dist/GAMMA	0d001=1 0d1:text=2 100d5=2 170d5=2 171=1 171d2=2 33d3=2 n170d5=3
+calc/stat-dist/GAMMA	0d001=1 100d5=2 170d5=2 171=1 171d2=2 33d3=2 n170d5=3
 calc/stat-dist/GAMMA.DIST	0d001_10_0d5_false=1 0d001_10_0d5_true=1 0d001_10_2_false=1 0d001_10_2_true=2 0d001_1_2_true=1 0d001_2d5_0d5_true=1 0d5_100_0d5_false=2 0d5_100_0d5_true=2 0d5_100_2_false=2 0d5_100_2_true=2 0d5_10_0d5_false=1 0d5_10_0d5_true=1 0d5_10_2_false=1 0d5_10_2_true=1 0d5_2d5_2_true=1 10_100_0d5_false=1 10_100_0d5_true=1 10_100_2_false=2 10_100_2_true=2 1_100_0d5_false=1 1_100_0d5_true=2 1_100_2_false=2 1_100_2_true=2 1_10_0d5_true=1 1_10_2_true=1 200_100_0d5_false=2 200_10_0d5_false=2 200_10_2_false=1 200_2d5_0d5_false=1 200_2d5_2_false=1 3_100_0d5_false=1 3_100_2_false=2 3_100_2_true=2 3_10_0d5_true=1 3_10_2_false=1 3_10_2_true=1 50_100_0d5_false=1 50_100_2_false=1 50_10_0d5_false=1 50_10_2_false=1 50_1_0d5_false=1 50_2d5_0d5_false=1
 calc/stat-dist/GAMMA.INV	0d001_0d3_0d5=1 0d5_0d3_0d5=1 0d5_10_0d5=1 0d5_2d5_2=1
 calc/stat-dist/GAMMADIST	0d5_2d5_2_true=1
@@ -183,17 +108,17 @@ calc/stat-dist/LOGNORM.DIST	0d001_0_0d5_false=2 0d001_0_2_false=1 0d001_1d2_0d5_
 calc/stat-dist/LOGNORM.INV	0d3_0_2=1
 calc/stat-dist/NEGBINOM.DIST	100_10_0d3_false=1 100_10_0d5_false=1 100_1_0d3_false=1 100_1_0d3_true=1 100_3_0d3_false=2 100_3_0d9_false=2 1_10_0d05_false=1 20_10_0d05_false=1 20_10_0d05_true=1 20_3_0d3_false=1 20_3_0d5_true=1 20_3_0d9_false=1 5_1_0d9_false:text=7 5_3_0d05_true=1
 calc/stat-dist/NEGBINOMDIST	20_3_0d3=1 20_3_0d9=1
-calc/stat-dist/NORM.INV	0d999999_0_2:text=2 0d9_n2d5_2=1
+calc/stat-dist/NORM.INV	0d9_n2d5_2=1
 calc/stat-dist/NORM.S.DIST	n10_true=1 n37d5_true=1
-calc/stat-dist/NORM.S.INV	0d2=1 0d8=1 1en10:formula=11 1en10:local=11
+calc/stat-dist/NORM.S.INV	0d2=1 0d8=1
 calc/stat-dist/NORMSDIST	n10=1 n37d5=1
-calc/stat-dist/NORMSINV	0d2=1 0d8=1 1en10:formula=11 1en10:local=11
+calc/stat-dist/NORMSINV	0d2=1 0d8=1
 calc/stat-dist/POISSON.DIST	1000_900_false=1 100_1_false=2 100_900_true=3 1_0d001_false=1 1_50_false=1 1_50_true=1 20_0d001_false=2 20_1_false=1 2d9_50_true=1 5_0d001_false=1
 calc/stat-dist/T.DIST	0_3d7_false=1 100000_2_false=1 100000_3d7_false=1 100_2_false=1 10_2_false=1 1d96_1000_true=1 1d96_3d7_false=1 2d5_1000_true=1 2d5_30_false=1 4_1000_false=1 4_10_false=1 n10_1000_true=1 n10_10_true=1 n10_2_false=1 n10_30_true=1 n1d5_1000_true=1 n1d5_10_true=1 n1d5_30_true=1 n1d5_3d7_true=1 n3_1000_true=2 n3_10_true=1 n3_30_true=1 n40_1000_false=2 n40_1000_true=2 n40_10_false=1 n40_10_true=1 n40_1_true=1 n40_30_true=1 n40_3d7_true=1
 calc/stat-dist/T.DIST.2T	100000_10=1 100000_2=1 100_10=1 100_2=1 10_1000=1 10_2=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1 4_2=1
 calc/stat-dist/T.DIST.RT	100000_1=1 100000_10=1 100000_2=1 100_10=1 100_2=1 10_10=1 10_1000=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1
-calc/stat-dist/T.INV	0d05_1000=2 0d1_1000=1 0d1_30=1 0d25_1000=1 0d25_30=1 0d75_1000=1 0d75_30=1 0d95_1000=2 0d9_1000=1 0d9_30=1 1en10_1000:formula=11 1en10_1000:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2:formula=11 1en10_2:local=11 1en10_30:formula=11 1en10_30:local=11 1en10_3d7:formula=11 1en10_3d7:local=11
-calc/stat-dist/T.INV.2T	0d001_1=1 0d001_10=1 0d001_1000=1 0d025_1000=1 0d025_2=1 0d1_1000=2 0d25_1000=2 0d25_30=1 0d5_1000=1 0d5_30=1 0d75_1000=3 0d75_30=1 0d95_1000=1 0d975_1000=1 0d975_30=1 0d999_1000=2 0d999_3d7=2 0d9_10=2 0d9_1000=3 0d9_2=1 0d9_30=2 0d9_3d7=1 1en10_1=1 1en10_1000:formula=11 1en10_1000:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2=1 1en10_2:formula=11 1en10_2:local=11 1en10_30:formula=11 1en10_30:local=11 1en10_30:text=1 1en10_3d7:formula=11 1en10_3d7:local=11
+calc/stat-dist/T.INV	0d05_1000=2 0d1_1000=1 0d1_30=1 0d25_1000=1 0d25_30=1 0d75_1000=1 0d75_30=1 0d95_1000=2 0d9_1000=1 0d9_30=1
+calc/stat-dist/T.INV.2T	0d001_1=1 0d001_10=1 0d001_1000=1 0d025_1000=1 0d025_2=1 0d1_1000=2 0d25_1000=2 0d25_30=1 0d5_1000=1 0d5_30=1 0d75_1000=3 0d75_30=1 0d95_1000=1 0d975_1000=1 0d975_30=1 0d999_1000=2 0d999_3d7=2 0d9_10=2 0d9_1000=3 0d9_2=1 0d9_30=2 0d9_3d7=1 1en10_1=1 1en10_2=1
 calc/stat-dist/T.TEST	1-1=1 1.9-1=1 2-2=1 2-3=1 arr=1 pair-text=1 text=1
 calc/stat-dist/TDIST	100_10_1=1 100_10_1d5=1 100_10_2=1 1d96_10_1=1 1d96_10_1d5=1 1d96_10_2=1
 calc/stat-dist/TINV	0d001_1=1 0d001_10=1
@@ -210,22 +135,9 @@ calc/stat-reg/GROWTH	colin=2 simple=1
 calc/stat-reg/LINEST	big=1 big:cells=5 col-GH-noconst=1 col-GH-noconst:cells=5 col-GJ=2 col-GJ-noconst=2 col-GJ-noconst:cells=14 col-GJ:cells=9 col-HJ=2 col-HJ:cells=9 col-dup=1 colin-false_true=1 colin-qomitqtrue_qomitqtrue=1 colin-true_false=1 colin-true_true=1 colin2=15 colin2:cells=18 colin2:text=8 colinAE=1 colinAE:text=8 nox=2 nox-stats=2 nox-stats:cells=5 row=1 simple-false_true=1 simple-qomitqtrue_qomitqtrue=1 simple-true_false=1 simple-true_true=1 three-false_false=1 three-false_false:cells=2 three-false_true=1 three-false_true:cells=7 three-qomitqtrue_qomitqtrue=2 three-qomitqtrue_qomitqtrue:cells=4 three-true_false=2 three-true_false:cells=4 three-true_true=2 three-true_true:cells=5 two-false_true=1 two-false_true:cells=5 two-qomitqtrue_qomitqtrue=1 two-qomitqtrue_qomitqtrue:cells=2 two-true_false=1 two-true_false:cells=2 two-true_true=2 two-true_true:cells=9
 calc/stat-reg/LOGEST	arr=1 big=1 big:cells=2 col-GH=1 col-GH-noconst=1 col-GH-noconst:cells=5 col-GJ=1 col-GJ-noconst=2 col-GJ-noconst:cells=10 col-HJ=1 colin-false_true=1 colin2=2 colin2:cells=16 colinAE=1 colinAE:cells=4 n2=1 n3two=1 perfect=1 perfect:cells=5 simple-false_true=1 three-true_true=1 three-true_true:cells=2 two-false_true=1 two-false_true:cells=2 two-true_true=1 two-true_true:cells=3
 calc/stat-reg/TREND	colin=2 const0=1 nox=1 nox:cells=2 simple=1
-calc/stat/AGGREGATE	10-clean:text=2 10-filtered0:text=2 10-filtered:text=2
-calc/stat/FISHER	1en10:formula=11 1en10:local=11
-calc/stat/FISHERINV	1en10:formula=11 1en10:local=11
-calc/stat/VAR	rand:text=2
-calc/stat/VAR.S	rand:text=2
-calc/stat/VARA	mix:text=1 rand:text=2
 calc/structref	documents=1 in-part=1
-calc/structref/colon	16:formula=2 18:formula=2 18:local=2 1:formula=2 1:local=2 2:formula=2 2:local=2 3:formula=2 3:local=2
 calc/text	documents=62 in-part=3
-calc/text/CONCATENATE	27=15 6:formula=11 6:local=11
-calc/text/DOLLAR	1626:formula=2 1626:local=2
-calc/text/FIXED	1594:formula=2 1594:local=2
-calc/text/LEN	611:formula=11 611:local=11 627:formula=16 627:local=16 629:formula=1 629:local=1
-calc/text/LENB	637:formula=11 637:local=11 653:formula=16 653:local=16 655:formula=1 655:local=1
-calc/text/TEXT	2540:formula=9 2540:local=9 2541:formula=9 2541:local=9 2547:formula=9 2547:local=9 2556:formula=9 2556:local=9 2558:formula=9 2558:local=9 2559:formula=9 2559:local=9 2611:formula=9 2611:local=9 2613:formula=9 2613:local=9 2616:formula=9 2616:local=9 2631:formula=9 2631:local=9 2700:formula=9 2700:local=9 2717:formula=9 2717:local=9 2721:formula=9 2721:local=9 2725:formula=9 2725:local=9 2781:formula=9 2781:local=9 2812:formula=9 2812:local=9 2821:formula=9 2821:local=9
-calc/text/USDOLLAR	1658:formula=2 1658:local=2
+calc/text/CONCATENATE	27=15
 files/doc	documents=11
 files/formulas	documents=2
 files/odt	documents=12 in-part=12

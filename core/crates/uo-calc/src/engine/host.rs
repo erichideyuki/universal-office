@@ -351,7 +351,34 @@ impl EvalHost for Host<'_> {
 /// owner's) original text with the legacy `@` inserted at their positions; when a position is unknown or the formula
 /// has no own text (a shared child), the dynamic tree printed in the screen form; a resolved `_xll.` formula shows
 /// the printed native call.
+/// Then in the form Excel gives a formula back ([`crate::entry_form`]).
 pub(crate) fn formula_text_of(g: &super::Graph, ast: &Ast, store: &Store, sheet: SheetIx, row: u32, col: u32) -> Option<JsString> {
+    source_text_of(g, ast, store, sheet, row, col).map(|t| crate::entry_form::entry_form(t.as_js(), true, g))
+}
+
+/// The names of the workbook, whatever the case they were typed in.
+impl crate::entry_form::Spelling for super::Graph {
+    fn sheet(&self, name: JsStr<'_>) -> Option<JsString> {
+        let i = *self.sheet_by_name.get(&super::upper(name))?;
+        self.sheets.get(i as usize).map(|s| s.name.clone())
+    }
+    fn table(&self, name: JsStr<'_>) -> Option<JsString> {
+        self.table_named(name).map(|t| t.name.clone())
+    }
+    fn column(&self, table: JsStr<'_>, col: JsStr<'_>) -> Option<JsString> {
+        let up = super::upper(col);
+        self.table_named(table)?.columns.iter().find(|c| super::upper(c.as_js()) == up).cloned()
+    }
+}
+
+impl super::Graph {
+    fn table_named(&self, name: JsStr<'_>) -> Option<&TableDef> {
+        let up = super::upper(name);
+        self.tables.iter().find(|t| super::upper(t.name.as_js()) == up)
+    }
+}
+
+fn source_text_of(g: &super::Graph, ast: &Ast, store: &Store, sheet: SheetIx, row: u32, col: u32) -> Option<JsString> {
     let f = g.current(sheet.0, row, col).or_else(|| {
         let o = *g.sheets.get(sheet.0 as usize)?.owners.get(&crate::store::ts_key(row, col))? & !NULL_VIEW;
         (!g.recs[o as usize].has(fl::DYNAMIC)).then_some(o)

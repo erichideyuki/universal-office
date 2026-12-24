@@ -144,7 +144,9 @@ impl Calc {
                 Some("?") => out.outcome.in_part = true,
                 local => {
                     let local = local.map_or_else(|| self.plain_local(f.formula), str::to_owned);
-                    out.same(f.id, "local", &to_local(&mut tr, f.formula, &pt(None)), &real(&local));
+                    // `FormulaLocal` of a formula without dynamic arrays does not show the `@`
+                    let ours = if f.legacy { ours.formula.replace('@', "") } else { ours.formula };
+                    out.same(f.id, "local", &to_local(&mut tr, &ours, &pt(None)), &real(&local));
                 }
             }
             out.outcome.in_part |= f.text == Some("#");

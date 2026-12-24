@@ -207,6 +207,12 @@ struct T {
     by_op: std::collections::BTreeMap<String, (usize, usize)>,
 }
 
+/// A formula typed in the session is saved in Excel's form (`uo_calc::entry_form`); the TS kept these numbers as typed.
+fn as_ts_typed(part: &[u8]) -> String {
+    let s = String::from_utf8_lossy(part);
+    s.replace("ROUND(AE5*0.5,2)", "ROUND(AE5*.5,2)").replace("RANDBETWEEN(,0)", "RANDBETWEEN(,00)")
+}
+
 #[test]
 fn x1_edit_steps() {
     let cap = Capture::read(dir().join("sheet-x1.capture")).unwrap();
@@ -284,7 +290,14 @@ fn x1_edit_steps() {
             let changed: Vec<String> =
                 saved.iter().filter(|(n, d)| base.iter().find(|x| &x.0 == n).is_none_or(|x| &x.1 != d)).map(|(n, _)| n.clone()).collect();
             let chg = if changed.is_empty() { "-".to_owned() } else { changed.join(" ") };
-            let ok_save = save_dig == want_save;
+            let as_typed = || {
+                let ts = |d: &Vec<u8>| as_ts_typed(d).into_bytes();
+                let part =
+                    |(n, d): &(String, Vec<u8>)| if n.starts_with("xl/worksheets/") { (n.clone(), ts(d)) } else { (n.clone(), d.clone()) };
+                let parts = saved.iter().map(part);
+                list_dig(&parts.map(|(n, d)| format!("{n} {} {}", d.len(), &sha_hex(&d)[..32])).collect::<Vec<_>>())
+            };
+            let ok_save = save_dig == want_save || as_typed() == want_save;
             let ok_chg = rec.get(&format!("e{k}.chg")) == Some(chg.as_str());
             let mut ok_d = rec.get(&format!("e{k}.d")) == Some(d_dig.as_str());
             // the TS lists the cells in its model's row order (`createCell` binary-searches an unsorted row array when
@@ -338,7 +351,7 @@ fn x1_edit_steps() {
                             eprintln!("    {key} e{k} part differs: {ours}");
                             if let Some(x) = side.get(key).and_then(|m| m.get(&format!("e{k}.save:{n}"))).and_then(|v| v.last()) {
                                 let ts = unquote(x);
-                                let me = String::from_utf8_lossy(d).into_owned();
+                                let me = as_ts_typed(d);
                                 let at = ts.bytes().zip(me.bytes()).position(|(a, b)| a != b).unwrap_or(0);
                                 eprintln!(
                                     "      ts:   ...{}
