@@ -585,10 +585,6 @@ word/cellout	documents=16
 word/cellpic	documents=6
 word/cellpic/cp-body-1	rules=17.07
 word/cellpic/cp-body-2	rules=17.07
-word/cellpic/cp-hdr-cont0	rules=13.39
-word/cellpic/cp-hdr-full	rules=13.39
-word/cellpic/cp-hdr-noauto	rules=13.39
-word/cellpic/cp-hdr-noimg	rules=13.39
 word/cellsp	documents=7
 word/cellsp2	documents=14
 word/cellsp2/cs2-0-thick-mar0	rules=2.91
@@ -867,6 +863,7 @@ word/pbfit	documents=8
 word/pbmark	documents=12
 word/pichidden	documents=4
 word/position	documents=35
+word/presetfill	documents=16
 word/rc-draw	documents=15 in-part=1
 word/rc-draw/dw-shadow	end=4.1 end-n=3 end-sum=12.28 extra=2 lines=2 lost=4.68
 word/rc-draw/dw-sizerel-margin	boxes=6 dy=14.56 dy-n=5 dy-sum=72.49 extra=7 fills=6 lines=8 lost=6
@@ -932,7 +929,6 @@ word/sectfit	documents=11
 word/sections	documents=33
 word/selffloat	documents=20
 word/shadowh	documents=64 in-part=63
-word/shadowh/shh-empty-18	lost=12
 word/spacerun	documents=2
 word/spacing	documents=9 in-part=2
 word/splitbdr	documents=4
@@ -1016,19 +1012,6 @@ word/txbxln	documents=1
 word/txbxscale	documents=3
 word/txbxvert	documents=8
 word/txgeom	documents=19
-word/txgeom/tg-02	boxes=3.61 lost=3.61
-word/txgeom/tg-04	boxes=12.21 lost=7.26
-word/txgeom/tg-05	boxes=8.66 lost=2.66
-word/txgeom/tg-09	boxes=14.75
-word/txgeom/tg-10	boxes=7.68
-word/txgeom/tg-11	boxes=3.58 lost=3.58
-word/txgeom/tg-12	rules=6
-word/txgeom/tg-13	boxes=1.25 lost=1.25
-word/txgeom/tg-14	boxes=2.6 lost=2.6
-word/txgeom/tg-15	boxes=1.26 lost=1.26
-word/txgeom/tg-16	boxes=13.01 lost=31.01
-word/txgeom/tg-17	boxes=36 lost=48 rules=18
-word/txgeom/tg-18	lost=18 rules=18
 word/txrect	documents=5
 word/ulstyles	documents=17
 word/ulstyles/ul-dashLongHeavy	rules=8.84

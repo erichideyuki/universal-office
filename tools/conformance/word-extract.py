@@ -212,6 +212,20 @@ def frame_of(obj, h):
     return ' ' + ':'.join(number(v) for v in (m.e, h - m.f - 72 * m.d, m.e + 72 * m.a, h - m.f))
 
 
+def unseen(pdf, page, obj):
+    """Whether every pixel of a picture is transparent: Word makes one of the shadow of an empty paragraph's mark."""
+    bitmap = raw.FPDFImageObj_GetRenderedBitmap(pdf.raw, page.raw, obj)
+    if not bitmap:
+        return False
+    try:
+        if raw.FPDFBitmap_GetFormat(bitmap) != raw.FPDFBitmap_BGRA:
+            return False
+        size = raw.FPDFBitmap_GetStride(bitmap) * raw.FPDFBitmap_GetHeight(bitmap)
+        return not any(ctypes.string_at(raw.FPDFBitmap_GetBuffer(bitmap), size)[3::4])
+    finally:
+        raw.FPDFBitmap_Destroy(bitmap)
+
+
 def number(v):
     s = repr(round(v, 2))
     return s[:-2] if s.endswith('.0') else s
@@ -244,6 +258,8 @@ def record(path, apart):
                 obj = raw.FPDFPage_GetObject(page.raw, i)
                 kind = KINDS.get(raw.FPDFPageObj_GetType(obj))
                 if not kind or not raw.FPDFPageObj_GetBounds(obj, *b):
+                    continue
+                if kind == 'image' and unseen(pdf, page, obj):
                     continue
                 at = (b[0].value, h - b[3].value, b[2].value, h - b[1].value)
                 line = f"o {kind} {' '.join(n('o', i + 1, v) for i, v in enumerate(at))}"

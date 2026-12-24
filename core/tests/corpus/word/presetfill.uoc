@@ -1,0 +1,1892 @@
+uo-corpus 1
+
+=== pf-01
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing">
+<w:body>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658241" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>889000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>1143000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1397000" cy="1143000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="1" name="obj 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1397000" cy="1143000"/>
+</a:xfrm>
+<a:prstGeom prst="accentBorderCallout1">
+<a:avLst>
+</a:avLst>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="8EAADB"/>
+</a:solidFill>
+<a:ln w="12700">
+<a:solidFill>
+<a:srgbClr val="1F3864"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:bodyPr/>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658242" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 2
+<wp:posOffset>3048000</wp:posOffset>
+@+ 11 7
+<wp:docPr id="2" name="obj 2"/>
+@+ 19 10
+<a:prstGeom prst="accentBorderCallout2">
+@+ 30 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658243" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 52 2
+<wp:posOffset>5207000</wp:posOffset>
+@+ 55 7
+<wp:docPr id="3" name="obj 3"/>
+@+ 63 10
+<a:prstGeom prst="accentBorderCallout3">
+@+ 74 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658244" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 5
+<wp:posOffset>3429000</wp:posOffset>
+@+ 102 4
+<wp:docPr id="4" name="obj 4"/>
+@+ 107 10
+<a:prstGeom prst="accentCallout1">
+@+ 118 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658245" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 52 5
+@+ 145 5
+<wp:docPr id="5" name="obj 5"/>
+@+ 151 10
+<a:prstGeom prst="accentCallout2">
+@+ 162 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658246" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 96 5
+@+ 189 5
+<wp:docPr id="6" name="obj 6"/>
+@+ 195 10
+<a:prstGeom prst="accentCallout3">
+@+ 206 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658247" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 140 5
+<wp:posOffset>5715000</wp:posOffset>
+@+ 234 4
+<wp:docPr id="7" name="obj 7"/>
+@+ 239 10
+<a:prstGeom prst="actionButtonBackPrevious">
+@+ 250 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658248" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 184 5
+@+ 277 5
+<wp:docPr id="8" name="obj 8"/>
+@+ 283 10
+<a:prstGeom prst="actionButtonBeginning">
+@+ 294 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658249" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 228 5
+@+ 321 5
+<wp:docPr id="9" name="obj 9"/>
+@+ 327 10
+<a:prstGeom prst="actionButtonBlank">
+@+ 338 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658250" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 272 5
+<wp:posOffset>8001000</wp:posOffset>
+@+ 366 4
+<wp:docPr id="10" name="obj 10"/>
+@+ 371 10
+<a:prstGeom prst="actionButtonDocument">
+@+ 382 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658251" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 316 5
+@+ 409 5
+<wp:docPr id="11" name="obj 11"/>
+@+ 415 10
+<a:prstGeom prst="actionButtonEnd">
+@+ 426 21
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658252" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 360 5
+@+ 453 5
+<wp:docPr id="12" name="obj 12"/>
+@+ 459 10
+<a:prstGeom prst="actionButtonForwardNext">
+@+ 470 20
+<w:t xml:space="preserve">accentBorderCallout1 accentBorderCallout2 accentBorderCallout3 accentCallout1 accentCallout2 accentCallout3 actionButtonBackPrevious actionButtonBeginning actionButtonBlank actionButtonDocument actionButtonEnd actionButtonForwardNext</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 482.39 11.04 accentBorderCallout1accentBorderCallout2accentBorderCallout3accentCallout1
+l 93.86 = 477.45 = accentCallout2accentCallout3actionButtonBackPreviousactionButtonBeginning
+l 106.46 = 499.06 = actionButtonBlankactionButtonDocumentactionButtonEndactionButtonForwardNext
+o path 70 90 180 180 8EAADB
+o path 69 89 181 181 /1F3864
+o path 59.83 = 61.83 = =
+o path 26.54 105.57 62.13 192.55 =
+o path 240 90 350 180 8EAADB
+o path 239 89 351 181 /1F3864
+o path 229.83 = 231.83 = =
+o path 187.37 105.87 = 192.55 =
+o path 410 90 520 180 8EAADB
+o path 409 89 521 181 /1F3864
+o path 399.83 = 401.83 = =
+o path 390.67 105.87 402.23 193.07 =
+o path 70 270 180 360 8EAADB
+o path 59.83 269 61.83 361 /1F3864
+o path 26.54 285.57 62.13 372.55 =
+o path 240 270 350 360 8EAADB
+o path 229.83 269 231.83 361 /1F3864
+o path 187.37 285.87 = 372.55 =
+o path 410 270 520 360 8EAADB
+o path 399.83 269 401.83 361 /1F3864
+o path 390.67 285.87 402.23 373.07 =
+o path 70 450 180 540 8EAADB
+o path 91.25 461.25 158.75 528.75 556683
+o path 89.91 459.63 159.75 530.37 /1F3864
+o path 69 449 181 541 =
+o path 240 450 350 540 8EAADB
+o path 261.25 461.25 328.75 528.75 556683
+o path 260.25 459.38 329.75 530.62 /1F3864
+o path 239 449 351 541 =
+o path 410 450 520 540 8EAADB
+o path 409 449 521 541 /1F3864
+o path 70 630 180 720 8EAADB
+o path 99.69 641.25 150.31 708.75 7289B0
+o path 133.44 = = 658.12 556683
+o path 98.69 640.25 151.31 709.75 /1F3864
+o path 69 629 181 721 =
+o path 240 630 350 720 8EAADB
+o path 261.25 641.25 328.75 708.75 556683
+o path 260.25 639.38 329.75 710.62 /1F3864
+o path 239 629 351 721 =
+o path 410 630 520 720 8EAADB
+o path 431.25 641.25 498.75 708.75 556683
+o path 430.25 639.63 500.09 710.37 /1F3864
+o path 409 629 521 721 =
+
+=== pf-02
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-01
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658253" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="13" name="obj 13"/>
+@@ 29 1
+<a:prstGeom prst="actionButtonHelp">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658254" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="14" name="obj 14"/>
+@@ 73 1
+<a:prstGeom prst="actionButtonHome">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658255" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="15" name="obj 15"/>
+@@ 117 1
+<a:prstGeom prst="actionButtonInformation">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658256" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="16" name="obj 16"/>
+@@ 161 1
+<a:prstGeom prst="actionButtonMovie">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658257" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="17" name="obj 17"/>
+@@ 205 1
+<a:prstGeom prst="actionButtonReturn">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658258" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="18" name="obj 18"/>
+@@ 249 1
+<a:prstGeom prst="actionButtonSound">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658259" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="19" name="obj 19"/>
+@@ 293 1
+<a:prstGeom prst="arc">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658260" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="20" name="obj 20"/>
+@@ 337 1
+<a:prstGeom prst="bentArrow">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658261" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="21" name="obj 21"/>
+@@ 381 1
+<a:prstGeom prst="bentConnector2">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658262" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="22" name="obj 22"/>
+@@ 425 1
+<a:prstGeom prst="bentConnector3">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658263" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="23" name="obj 23"/>
+@@ 469 1
+<a:prstGeom prst="bentConnector4">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="24" name="obj 24"/>
+@@ 513 1
+<a:prstGeom prst="bentConnector5">
+@@ 534 1
+<w:t xml:space="preserve">actionButtonHelp actionButtonHome actionButtonInformation actionButtonMovie actionButtonReturn actionButtonSound arc bentArrow bentConnector2 bentConnector3 bentConnector4 bentConnector5</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 474.77 11.04 actionButtonHelpactionButtonHomeactionButtonInformationactionButtonMovie
+l 93.86 = 509.07 = actionButtonReturnactionButtonSoundarcbentArrowbentConnector2bentConnector3
+l 106.46 = 244.37 = bentConnector4bentConnector5
+o path 70 90 180 180 8EAADB
+o path 105.71 101.25 144.29 168.75 556683
+o path 104.71 100.25 145.29 169.75 /1F3864
+o path 69 89 181 181 =
+o path 240 90 350 180 8EAADB
+o path 269.69 105.47 320.31 168.75 7289B0
+o path 261.25 101.25 328.75 = 556683
+o path 258.84 99.84 331.16 169.75 /1F3864
+o path 239 89 351 181 =
+o path 410 90 520 180 8EAADB
+o path 431.25 101.25 498.75 168.75 556683
+o path 452.34 103.36 477.66 160.31 BBCCE9
+o path 430.25 100.25 499.75 169.75 /1F3864
+o path 409 89 521 181 =
+o path 70 270 180 360 8EAADB
+o path 91.25 297.75 158.75 329.98 556683
+o path 90.25 296.75 159.75 330.98 /1F3864
+o path 69 269 181 361 =
+o path 240 270 350 360 8EAADB
+o path 261.25 281.25 328.75 348.75 556683
+o path 260.25 279.84 330.16 349.75 /1F3864
+o path 239 269 351 361 =
+o path 410 270 520 360 8EAADB
+o path 431.25 281.25 473.44 348.75 556683
+o path 430.25 278.84 500.15 351.16 /1F3864
+o path 409 269 521 361 =
+o path 125 450 180 495 8EAADB
+o path 124 449 181 496 /1F3864
+o path 240 450 350 540 8EAADB
+o path 239 447.59 351.41 541 /1F3864
+o path 409 449 521 = =
+o path 69 629 181 721 =
+o path 239 = 351 = =
+o path 409 = 521 = =
+
+=== pf-03
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-02
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658265" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="25" name="obj 25"/>
+@@ 29 1
+<a:prstGeom prst="bentUpArrow">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658266" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="26" name="obj 26"/>
+@@ 73 1
+<a:prstGeom prst="bevel">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658267" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="27" name="obj 27"/>
+@@ 117 1
+<a:prstGeom prst="blockArc">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658268" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="28" name="obj 28"/>
+@@ 161 1
+<a:prstGeom prst="borderCallout1">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658269" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="29" name="obj 29"/>
+@@ 205 1
+<a:prstGeom prst="borderCallout2">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658270" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="30" name="obj 30"/>
+@@ 249 1
+<a:prstGeom prst="borderCallout3">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658271" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="31" name="obj 31"/>
+@@ 293 1
+<a:prstGeom prst="bracePair">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658272" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="32" name="obj 32"/>
+@@ 337 1
+<a:prstGeom prst="bracketPair">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658273" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="33" name="obj 33"/>
+@@ 381 1
+<a:prstGeom prst="callout1">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658274" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="34" name="obj 34"/>
+@@ 425 1
+<a:prstGeom prst="callout2">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658275" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="35" name="obj 35"/>
+@@ 469 1
+<a:prstGeom prst="callout3">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658276" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="36" name="obj 36"/>
+@@ 513 1
+<a:prstGeom prst="can">
+@@ 534 1
+<w:t xml:space="preserve">bentUpArrow bevel blockArc borderCallout1 borderCallout2 borderCallout3 bracePair bracketPair callout1 callout2 callout3 can</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 499.81 11.04 bentUpArrowbevelblockArcborderCallout1borderCallout2borderCallout3bracePair
+l 93.86 = 283.78 = bracketPaircallout1callout2callout3can
+o path 70 90 180 180 8EAADB
+o path 69 88.59 182.41 181 /1F3864
+o path 251.25 101.25 338.75 168.75 8EAADB
+o path 240 90 350 101.25 A4BBE2
+o path = 168.75 = 180 7289B0
+o path = 90 251.25 = BBCCE9
+o path 338.75 = 350 = 556683
+o path 238.59 88.59 351.41 181.41 /1F3864
+o path 410 90 520 135 8EAADB
+o path 409 89 521 136 /1F3864
+o path 70 270 180 360 8EAADB
+o path 69 269 181 361 /1F3864
+o path 26.54 285.57 62.13 372.55 =
+o path 240 270 350 360 8EAADB
+o path 239 269 351 361 /1F3864
+o path 187.37 285.87 231.83 372.55 =
+o path 410 270 520 360 8EAADB
+o path 409 269 521 361 /1F3864
+o path 390.67 285.87 402.23 373.07 =
+o path 70 450 180 540 8EAADB
+o path 69 449 181 541 /1F3864
+o path 240 450 350 540 8EAADB
+o path 239 449 351 541 /1F3864
+o path 410 450 520 540 8EAADB
+o path 366.53 465.57 402.13 552.55 /1F3864
+o path 70 630 180 720 8EAADB
+o path 17.37 645.87 61.83 732.55 /1F3864
+o path 240 630 350 720 8EAADB
+o path 220.67 645.87 232.23 733.07 /1F3864
+o path 410 641.25 520 720 8EAADB
+o path = 630 = 652.5 BBCCE9
+o path 409 629 521 721 /1F3864
+
+=== pf-04
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-03
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658277" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="37" name="obj 37"/>
+@@ 29 1
+<a:prstGeom prst="chartPlus">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658278" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="38" name="obj 38"/>
+@@ 73 1
+<a:prstGeom prst="chartStar">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658279" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="39" name="obj 39"/>
+@@ 117 1
+<a:prstGeom prst="chartX">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658280" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="40" name="obj 40"/>
+@@ 161 1
+<a:prstGeom prst="chevron">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658281" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="41" name="obj 41"/>
+@@ 205 1
+<a:prstGeom prst="chord">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658282" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="42" name="obj 42"/>
+@@ 249 1
+<a:prstGeom prst="circularArrow">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658283" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="43" name="obj 43"/>
+@@ 293 1
+<a:prstGeom prst="cloud">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658284" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="44" name="obj 44"/>
+@@ 337 1
+<a:prstGeom prst="cloudCallout">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658285" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="45" name="obj 45"/>
+@@ 381 1
+<a:prstGeom prst="corner">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658286" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="46" name="obj 46"/>
+@@ 425 1
+<a:prstGeom prst="cornerTabs">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658287" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="47" name="obj 47"/>
+@@ 469 1
+<a:prstGeom prst="cube">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="48" name="obj 48"/>
+@@ 513 1
+<a:prstGeom prst="curvedConnector2">
+@@ 534 1
+<w:t xml:space="preserve">chartPlus chartStar chartX chevron chord circularArrow cloud cloudCallout corner cornerTabs cube curvedConnector2</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 480.7 11.04 chartPluschartStarchartXchevronchordcircularArrowcloudcloudCalloutcorner
+l 93.86 = 260.17 = cornerTabscubecurvedConnector2
+o path 70 90 180 180 8EAADB
+o path 69 89 181 181 /1F3864
+o path 240 90 350 180 8EAADB
+o path 238.59 88.59 351.41 181.41 /1F3864
+o path 410 90 520 180 8EAADB
+o path 408.59 88.59 521.41 181.41 /1F3864
+o path 70 270 180 360 8EAADB
+o path 67.59 268.59 181.41 361 /1F3864
+o path 233.2 270 329.83 365.57 8EAADB
+o path 231.79 269 331.22 = /1F3864
+o path 415.63 275.63 516.19 315 8EAADB
+o path 414.63 274.63 517.87 316.6 /1F3864
+o path 68.34 448.54 182.29 542.58 8EAADB
+o path = = = = /1F3864
+o path 74.12 453.48 177.72 532.81 =
+o path 238.34 448.54 352.29 542.58 8EAADB
+o path 269.58 548.75 274.58 553.75 =
+o path 268.3 543.27 278.3 553.27 =
+o path 268.9 533.17 283.9 548.17 =
+o path 238.34 448.54 352.29 542.58 /1F3864
+o path 268.58 547.75 275.58 554.75 =
+o path 267.3 542.27 279.3 554.27 =
+o path 267.9 532.17 284.9 549.17 =
+o path 244.12 453.48 347.72 532.81 =
+o path 410 450 520 540 8EAADB
+o path 409 449 521 541 /1F3864
+o path 70 630 77.11 637.11 8EAADB
+o path = 712.89 = 720 =
+o path 172.89 630 180 637.11 =
+o path = 712.89 = 720 =
+o path 69 629 79.52 639.53 /1F3864
+o path 68.59 711.48 = 721 =
+o path 171.48 628.59 181 639.52 =
+o path 170.48 711.48 181.41 721 =
+o path 240 652.5 327.5 720 8EAADB
+o path 327.5 630 350 = 7289B0
+o path 240 = = 652.5 A4BBE2
+o path 238.59 628.59 351.41 721 /1F3864
+o path 409 629 521 = =
+
+=== pf-05
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-04
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658289" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="49" name="obj 49"/>
+@@ 29 1
+<a:prstGeom prst="curvedConnector3">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658290" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="50" name="obj 50"/>
+@@ 73 1
+<a:prstGeom prst="curvedConnector4">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658291" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="51" name="obj 51"/>
+@@ 117 1
+<a:prstGeom prst="curvedConnector5">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658292" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="52" name="obj 52"/>
+@@ 161 1
+<a:prstGeom prst="curvedDownArrow">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658293" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="53" name="obj 53"/>
+@@ 205 1
+<a:prstGeom prst="curvedLeftArrow">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658294" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="54" name="obj 54"/>
+@@ 249 1
+<a:prstGeom prst="curvedRightArrow">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658295" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="55" name="obj 55"/>
+@@ 293 1
+<a:prstGeom prst="curvedUpArrow">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658296" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="56" name="obj 56"/>
+@@ 337 1
+<a:prstGeom prst="decagon">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658297" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="57" name="obj 57"/>
+@@ 381 1
+<a:prstGeom prst="diagStripe">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658298" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="58" name="obj 58"/>
+@@ 425 1
+<a:prstGeom prst="diamond">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658299" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="59" name="obj 59"/>
+@@ 469 1
+<a:prstGeom prst="dodecagon">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658300" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="60" name="obj 60"/>
+@@ 513 1
+<a:prstGeom prst="donut">
+@@ 534 1
+<w:t xml:space="preserve">curvedConnector3 curvedConnector4 curvedConnector5 curvedDownArrow curvedLeftArrow curvedRightArrow curvedUpArrow decagon diagStripe diamond dodecagon donut</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 453.76 11.04 curvedConnector3curvedConnector4curvedConnector5curvedDownArrow
+l 93.86 = 476.75 = curvedLeftArrowcurvedRightArrowcurvedUpArrowdecagondiagStripediamond
+l 106.46 = 170.19 = dodecagondonut
+o path 69 89 181 181 /1F3864
+o path 239 = 351 = =
+o path 409 = 521 = =
+o path 108.12 270 178.79 360 8EAADB
+o path 70 = 119.38 = 7289B0
+o path 69 269 181.11 361.41 /1F3864
+o path 240 309.38 365.12 359.41 8EAADB
+o path = 270 350 320.63 7289B0
+o path 238.59 269 351 361.78 /1F3864
+o path 410 298.12 520 359.41 8EAADB
+o path 394.88 270 = 309.37 7289B0
+o path 409 269 521.41 361.78 /1F3864
+o path 119.37 450 178.79 549.57 8EAADB
+o path 70 = 130.62 540 7289B0
+o path 69 448.59 181.11 541 /1F3864
+o path 240 450 350 540 8EAADB
+o path 238.71 449 351.07 541 /1F3864
+o path 410 450 520 540 8EAADB
+o path 408.59 449 522.8 542.11 /1F3864
+o path 70 630 180 720 8EAADB
+o path 68.59 628.71 181.58 721.29 /1F3864
+o path 240 630 350 720 8EAADB
+o path 238.61 629 351 721 /1F3864
+o path 410 630 520 720 8EAADB
+o path 409 629 521 721 /1F3864
+
+=== pf-06
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-05
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658301" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="61" name="obj 61"/>
+@@ 29 1
+<a:prstGeom prst="doubleWave">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658302" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="62" name="obj 62"/>
+@@ 73 1
+<a:prstGeom prst="downArrow">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658303" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="63" name="obj 63"/>
+@@ 117 1
+<a:prstGeom prst="downArrowCallout">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658304" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="64" name="obj 64"/>
+@@ 161 1
+<a:prstGeom prst="ellipse">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658305" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="65" name="obj 65"/>
+@@ 205 1
+<a:prstGeom prst="ellipseRibbon">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658306" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="66" name="obj 66"/>
+@@ 249 1
+<a:prstGeom prst="ellipseRibbon2">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658307" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="67" name="obj 67"/>
+@@ 293 1
+<a:prstGeom prst="flowChartAlternateProcess">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658308" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="68" name="obj 68"/>
+@@ 337 1
+<a:prstGeom prst="flowChartCollate">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658309" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="69" name="obj 69"/>
+@@ 381 1
+<a:prstGeom prst="flowChartConnector">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658310" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="70" name="obj 70"/>
+@@ 425 1
+<a:prstGeom prst="flowChartDecision">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658311" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="71" name="obj 71"/>
+@@ 469 1
+<a:prstGeom prst="flowChartDelay">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658312" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="72" name="obj 72"/>
+@@ 513 1
+<a:prstGeom prst="flowChartDisplay">
+@@ 534 1
+<w:t xml:space="preserve">doubleWave downArrow downArrowCallout ellipse ellipseRibbon ellipseRibbon2 flowChartAlternateProcess flowChartCollate flowChartConnector flowChartDecision flowChartDelay flowChartDisplay</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 474.56 11.04 doubleWavedownArrowdownArrowCalloutellipseellipseRibbonellipseRibbon2
+l 93.86 = 490.28 = flowChartAlternateProcessflowChartCollateflowChartConnectorflowChartDecision
+l 106.46 = 245.17 = flowChartDelayflowChartDisplay
+o path 70 76.88 180 193.13 8EAADB
+o path 68.59 75.47 181 194.54 /1F3864
+o path 240 90 350 180 8EAADB
+o path 238.59 89 352.8 181.29 /1F3864
+o path 410 90 520 180 8EAADB
+o path 409 89 521 181.41 /1F3864
+o path 70 270 180 360 8EAADB
+o path 69 269 181 361 /1F3864
+o path 240 270 350 360.94 8EAADB
+o path 267.5 280.55 322.5 293.44 7289B0
+o path 238.64 268.23 351.69 360.94 /1F3864
+o path 410 269.06 520 360 8EAADB
+o path 437.5 336.56 492.5 349.45 7289B0
+o path 408.64 269.06 521.69 361.77 /1F3864
+o path 70 450 180 540 8EAADB
+o path 69 449 181 541 /1F3864
+o path 240 450 350 540 8EAADB
+o path 237.2 448.59 352.8 541 /1F3864
+o path 410 450 520 540 8EAADB
+o path 409 449 521 541 /1F3864
+o path 70 630 180 720 8EAADB
+o path 68.59 628.71 181.58 721.29 /1F3864
+o path 240 630 350 720 8EAADB
+o path 239 629 351 721 /1F3864
+o path 410 630 520 720 8EAADB
+o path 408.7 629 521 721 /1F3864
+
+=== pf-07
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-06
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658313" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="73" name="obj 73"/>
+@@ 29 1
+<a:prstGeom prst="flowChartDocument">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658314" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="74" name="obj 74"/>
+@@ 73 1
+<a:prstGeom prst="flowChartExtract">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658315" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="75" name="obj 75"/>
+@@ 117 1
+<a:prstGeom prst="flowChartInputOutput">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658316" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="76" name="obj 76"/>
+@@ 161 1
+<a:prstGeom prst="flowChartInternalStorage">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658317" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="77" name="obj 77"/>
+@@ 205 1
+<a:prstGeom prst="flowChartMagneticDisk">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658318" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="78" name="obj 78"/>
+@@ 249 1
+<a:prstGeom prst="flowChartMagneticDrum">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658319" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="79" name="obj 79"/>
+@@ 293 1
+<a:prstGeom prst="flowChartMagneticTape">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658320" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="80" name="obj 80"/>
+@@ 337 1
+<a:prstGeom prst="flowChartManualInput">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658321" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="81" name="obj 81"/>
+@@ 381 1
+<a:prstGeom prst="flowChartManualOperation">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658322" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="82" name="obj 82"/>
+@@ 425 1
+<a:prstGeom prst="flowChartMerge">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658323" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="83" name="obj 83"/>
+@@ 469 1
+<a:prstGeom prst="flowChartMultidocument">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658324" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="84" name="obj 84"/>
+@@ 513 1
+<a:prstGeom prst="flowChartOfflineStorage">
+@@ 534 1
+<w:t xml:space="preserve">flowChartDocument flowChartExtract flowChartInputOutput flowChartInternalStorage flowChartMagneticDisk flowChartMagneticDrum flowChartMagneticTape flowChartManualInput flowChartManualOperation flowChartMerge flowChartMultidocument flowChartOfflineStorage</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 496.81 11.04 flowChartDocumentflowChartExtractflowChartInputOutputflowChartInternalStorage
+l 93.86 = 437.45 = flowChartMagneticDiskflowChartMagneticDrumflowChartMagneticTape
+l 106.46 = 406.26 = flowChartManualInputflowChartManualOperationflowChartMerge
+l 119.18 = 322.55 = flowChartMultidocumentflowChartOfflineStorage
+o path 70 90 180 189.67 8EAADB
+o path 69 89 181 = /1F3864
+o path 240 90 350 180 8EAADB
+o path 238.63 88.08 351.78 181.37 /1F3864
+o path 410 90 520 180 8EAADB
+o path 408.79 89 521.27 181.21 /1F3864
+o path 70 270 180 360 8EAADB
+o path 69 269 181 361 /1F3864
+o path = = = = =
+o path 240 270 350 360 8EAADB
+o path 239 284 351 301 /1F3864
+o path = 269 = 361 =
+o path 410 270 520 360 8EAADB
+o path 482.33 269 502.67 361 /1F3864
+o path 409 = 521 = =
+o path 70 450 180 540 8EAADB
+o path 69 449 181 541 /1F3864
+o path 240 450 350 540 8EAADB
+o path 238.85 448.82 351 541 /1F3864
+o path 410 450 520 540 8EAADB
+o path 408.79 448.79 521.27 541 /1F3864
+o path 70 630 180 720 8EAADB
+o path 68.63 628.63 181.78 721.92 /1F3864
+o path 240 630 350 728.09 8EAADB
+o path 239 629 351 = /1F3864
+o path 410 630 520 720 8EAADB
+o path 453 701 477 703 /1F3864
+o path 408.63 628.63 521.78 721.92 =
+
+=== pf-08
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-07
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658325" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="85" name="obj 85"/>
+@@ 29 1
+<a:prstGeom prst="flowChartOffpageConnector">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658326" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="86" name="obj 86"/>
+@@ 73 1
+<a:prstGeom prst="flowChartOnlineStorage">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658327" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="87" name="obj 87"/>
+@@ 117 1
+<a:prstGeom prst="flowChartOr">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658328" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="88" name="obj 88"/>
+@@ 161 1
+<a:prstGeom prst="flowChartPredefinedProcess">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658329" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="89" name="obj 89"/>
+@@ 205 1
+<a:prstGeom prst="flowChartPreparation">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658330" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="90" name="obj 90"/>
+@@ 249 1
+<a:prstGeom prst="flowChartProcess">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658331" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="91" name="obj 91"/>
+@@ 293 1
+<a:prstGeom prst="flowChartPunchedCard">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658332" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="92" name="obj 92"/>
+@@ 337 1
+<a:prstGeom prst="flowChartPunchedTape">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658333" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="93" name="obj 93"/>
+@@ 381 1
+<a:prstGeom prst="flowChartSort">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658334" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="94" name="obj 94"/>
+@@ 425 1
+<a:prstGeom prst="flowChartSummingJunction">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658335" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="95" name="obj 95"/>
+@@ 469 1
+<a:prstGeom prst="flowChartTerminator">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658336" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="96" name="obj 96"/>
+@@ 513 1
+<a:prstGeom prst="foldedCorner">
+@@ 534 1
+<w:t xml:space="preserve">flowChartOffpageConnector flowChartOnlineStorage flowChartOr flowChartPredefinedProcess flowChartPreparation flowChartProcess flowChartPunchedCard flowChartPunchedTape flowChartSort flowChartSummingJunction flowChartTerminator foldedCorner</w:t>
+--- !office < pf-01
+@@ 3 3
+l 81.12 85.1 403.25 11.04 flowChartOffpageConnectorflowChartOnlineStorageflowChartOr
+l 93.86 = 419.69 = flowChartPredefinedProcessflowChartPreparationflowChartProcess
+l 106.46 = 386.47 = flowChartPunchedCardflowChartPunchedTapeflowChartSort
+l 119.18 = 388.48 = flowChartSummingJunctionflowChartTerminatorfoldedCorner
+@@ 7 3
+o path 69 89 181 181.05 /1F3864
+@@ 12 2
+@@ 16 2
+o path = = = = =
+@@ 19 2
+o path 82.75 269 167.25 361 /1F3864
+o path 69 = 181 = =
+@@ 22 2
+o path 238.66 269 351.11 361 /1F3864
+@@ 25 2
+o path 409 269 521 361 /1F3864
+@@ 28 3
+o path 68.59 449 181 541 /1F3864
+@@ 32 3
+o path 239 449 351 541 /1F3864
+@@ 36 1
+o path 409 494 521 496 /1F3864
+o path 408.59 448.71 521.58 541.29 =
+@@ 38 3
+o path 84.7 641.77 165.3 708.23 /1F3864
+@@ 43 3
+o path 239 629 351 721 /1F3864
+@@ 47 3
+o path 505 705 = = 7289B0
+o path 409 629 523.26 721.21 /1F3864
+
+=== pf-09
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-08
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658337" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="97" name="obj 97"/>
+@@ 29 1
+<a:prstGeom prst="frame">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658338" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="98" name="obj 98"/>
+@@ 73 1
+<a:prstGeom prst="funnel">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658339" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="99" name="obj 99"/>
+@@ 117 1
+<a:prstGeom prst="gear6">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658340" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="100" name="obj 100"/>
+@@ 161 1
+<a:prstGeom prst="gear9">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658341" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="101" name="obj 101"/>
+@@ 205 1
+<a:prstGeom prst="halfFrame">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658342" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="102" name="obj 102"/>
+@@ 249 1
+<a:prstGeom prst="heart">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658343" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="103" name="obj 103"/>
+@@ 293 1
+<a:prstGeom prst="heptagon">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658344" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="104" name="obj 104"/>
+@@ 337 1
+<a:prstGeom prst="hexagon">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658345" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="105" name="obj 105"/>
+@@ 381 1
+<a:prstGeom prst="homePlate">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658346" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="106" name="obj 106"/>
+@@ 425 1
+<a:prstGeom prst="horizontalScroll">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658347" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="107" name="obj 107"/>
+@@ 469 1
+<a:prstGeom prst="irregularSeal1">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658348" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="108" name="obj 108"/>
+@@ 513 1
+<a:prstGeom prst="irregularSeal2">
+@@ 534 1
+<w:t xml:space="preserve">frame funnel gear6 gear9 halfFrame heart heptagon hexagon homePlate horizontalScroll irregularSeal1 irregularSeal2</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 438.64 11.04 framefunnelgear6gear9halfFrameheartheptagonhexagonhomePlate
+l 93.86 = 302.76 = horizontalScrollirregularSeal1irregularSeal2
+o path 70 90 180 180 8EAADB
+o path 69 89 181 181 /1F3864
+o path 236.31 88.49 350.18 180.38 8EAADB
+o path = 87.43 351.45 180.54 /1F3864
+o path 416.12 91.05 513.88 178.95 8EAADB
+o path 414.84 90.05 515.16 179.95 /1F3864
+o path 70.59 270.38 179.41 358.48 8EAADB
+o path 69.43 269.38 180.57 359.67 /1F3864
+o path 240 270 350 360 8EAADB
+o path 239 269 352.8 362.11 /1F3864
+o path 352.71 240 577.29 360 8EAADB
+o path = = = 361.17 /1F3864
+o path 70 450 180 540 8EAADB
+o path 68.59 448.92 181.11 541 /1F3864
+o path 240 450 350 540 8EAADB
+o path 238.66 449 351.12 541 /1F3864
+o path 410 450 520 540 8EAADB
+o path 409 449 521.41 541 /1F3864
+o path 70 635.62 180 720 8EAADB
+o path 75.62 630 = 652.5 7289B0
+o path 69 629 181 721 /1F3864
+o path 240 630 350 720 8EAADB
+o path 236.67 626.75 354.17 723.9 /1F3864
+o path 410 630 520 720 8EAADB
+o path 407.49 627.31 524.17 722.46 /1F3864
+
+=== pf-10
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-09
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658349" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="109" name="obj 109"/>
+@@ 29 1
+<a:prstGeom prst="leftArrow">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658350" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="110" name="obj 110"/>
+@@ 73 1
+<a:prstGeom prst="leftArrowCallout">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658351" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="111" name="obj 111"/>
+@@ 117 1
+<a:prstGeom prst="leftBrace">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658352" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="112" name="obj 112"/>
+@@ 161 1
+<a:prstGeom prst="leftBracket">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658353" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="113" name="obj 113"/>
+@@ 205 1
+<a:prstGeom prst="leftCircularArrow">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658354" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="114" name="obj 114"/>
+@@ 249 1
+<a:prstGeom prst="leftRightArrow">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658355" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="115" name="obj 115"/>
+@@ 293 1
+<a:prstGeom prst="leftRightArrowCallout">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658356" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="116" name="obj 116"/>
+@@ 337 1
+<a:prstGeom prst="leftRightCircularArrow">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658357" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="117" name="obj 117"/>
+@@ 381 1
+<a:prstGeom prst="leftRightRibbon">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658358" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="118" name="obj 118"/>
+@@ 425 1
+<a:prstGeom prst="leftRightUpArrow">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658359" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="119" name="obj 119"/>
+@@ 469 1
+<a:prstGeom prst="leftUpArrow">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658360" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="120" name="obj 120"/>
+@@ 513 1
+<a:prstGeom prst="lightningBolt">
+@@ 534 1
+<w:t xml:space="preserve">leftArrow leftArrowCallout leftBrace leftBracket leftCircularArrow leftRightArrow leftRightArrowCallout leftRightCircularArrow leftRightRibbon leftRightUpArrow leftUpArrow lightningBolt</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 467.07 11.04 leftArrowleftArrowCalloutleftBraceleftBracketleftCircularArrowleftRightArrow
+l 93.86 = 462.79 = leftRightArrowCalloutleftRightCircularArrowleftRightRibbonleftRightUpArrow
+l 106.46 = 205.41 = leftUpArrowlightningBolt
+o path 70 90 180 180 8EAADB
+o path 68.59 87.59 181 182.41 /1F3864
+o path 240 90 350 180 8EAADB
+o path 238.59 89 351 181 /1F3864
+o path 410 90 520 180 8EAADB
+o path 409 89 521 181 /1F3864
+o path 70 270 180 360 8EAADB
+o path 69 269 181 361 /1F3864
+o path 245.62 315 346.19 359.5 8EAADB
+o path 244.62 313.4 347.87 = /1F3864
+o path 410 270 520 360 8EAADB
+o path 408.59 267.59 521.41 362.41 /1F3864
+o path 70 450 180 540 8EAADB
+o path 68.59 449 181.41 541 /1F3864
+o path 243.81 450.5 346.19 495 8EAADB
+o path 242.13 = 347.87 496.6 /1F3864
+o path 410 450 520 540 8EAADB
+o path 461.56 468.75 468.44 480 7289B0
+o path 408.59 447.86 521.56 542.13 /1F3864
+o path 70 630 180 720 8EAADB
+o path 68.59 628.59 181.41 722.41 /1F3864
+o path 240 630 350 720 8EAADB
+o path 238.59 628.59 352.41 722.41 /1F3864
+o path 410 630 520 720 8EAADB
+o path 407.46 628.59 524.46 723.21 /1F3864
+
+=== pf-11
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-10
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658361" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="121" name="obj 121"/>
+@@ 29 1
+<a:prstGeom prst="line">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658362" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="122" name="obj 122"/>
+@@ 73 1
+<a:prstGeom prst="lineInv">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658363" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="123" name="obj 123"/>
+@@ 117 1
+<a:prstGeom prst="mathDivide">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658364" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="124" name="obj 124"/>
+@@ 161 1
+<a:prstGeom prst="mathEqual">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658365" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="125" name="obj 125"/>
+@@ 205 1
+<a:prstGeom prst="mathMinus">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658366" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="126" name="obj 126"/>
+@@ 249 1
+<a:prstGeom prst="mathMultiply">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658367" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="127" name="obj 127"/>
+@@ 293 1
+<a:prstGeom prst="mathNotEqual">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658368" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="128" name="obj 128"/>
+@@ 337 1
+<a:prstGeom prst="mathPlus">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658369" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="129" name="obj 129"/>
+@@ 381 1
+<a:prstGeom prst="moon">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658370" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="130" name="obj 130"/>
+@@ 425 1
+<a:prstGeom prst="noSmoking">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658371" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="131" name="obj 131"/>
+@@ 469 1
+<a:prstGeom prst="nonIsoscelesTrapezoid">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658372" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="132" name="obj 132"/>
+@@ 513 1
+<a:prstGeom prst="notchedRightArrow">
+@@ 534 1
+<w:t xml:space="preserve">line lineInv mathDivide mathEqual mathMinus mathMultiply mathNotEqual mathPlus moon noSmoking nonIsoscelesTrapezoid notchedRightArrow</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 493.75 11.04 linelineInvmathDividemathEqualmathMinusmathMultiplymathNotEqualmathPlus
+l 93.86 = 383.45 = moonnoSmokingnonIsoscelesTrapezoidnotchedRightArrow
+o path 68.59 88.59 181.41 181.41 /1F3864
+o path 238.59 = 351.41 = =
+o path 424.58 100.61 505.42 169.39 8EAADB
+o path 423.58 99.61 506.42 170.39 /1F3864
+o path 84.58 288.54 165.42 341.46 8EAADB
+o path 83.58 287.54 166.42 342.46 /1F3864
+o path 254.58 304.41 335.42 325.58 8EAADB
+o path 253.58 303.41 336.42 326.58 /1F3864
+o path 429.72 283.42 500.28 346.58 8EAADB
+o path 428.31 282.01 501.69 347.99 /1F3864
+o path 84.58 450 165.42 540 8EAADB
+o path 83.58 448.72 166.42 541.28 /1F3864
+o path 254.58 461.93 335.42 528.07 8EAADB
+o path 253.58 460.93 336.42 529.07 /1F3864
+o path 410 450 520 540 8EAADB
+o path 409 449 526.67 541.25 /1F3864
+o path 70 630 180 720 8EAADB
+o path 69 629 181 721 /1F3864
+o path 240 630 350 720 8EAADB
+o path 238.79 629 351.28 721.21 /1F3864
+o path 410 630 520 720 8EAADB
+o path 407.59 627.59 521.41 722.41 /1F3864
+
+=== pf-12
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-11
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658373" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="133" name="obj 133"/>
+@@ 29 1
+<a:prstGeom prst="octagon">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658374" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="134" name="obj 134"/>
+@@ 73 1
+<a:prstGeom prst="parallelogram">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658375" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="135" name="obj 135"/>
+@@ 117 1
+<a:prstGeom prst="pentagon">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658376" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="136" name="obj 136"/>
+@@ 161 1
+<a:prstGeom prst="pie">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658377" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="137" name="obj 137"/>
+@@ 205 1
+<a:prstGeom prst="pieWedge">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658378" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="138" name="obj 138"/>
+@@ 249 1
+<a:prstGeom prst="plaque">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658379" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="139" name="obj 139"/>
+@@ 293 1
+<a:prstGeom prst="plaqueTabs">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658380" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="140" name="obj 140"/>
+@@ 337 1
+<a:prstGeom prst="plus">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658381" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="141" name="obj 141"/>
+@@ 381 1
+<a:prstGeom prst="quadArrow">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658382" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="142" name="obj 142"/>
+@@ 425 1
+<a:prstGeom prst="quadArrowCallout">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658383" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="143" name="obj 143"/>
+@@ 469 1
+<a:prstGeom prst="rect">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658384" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="144" name="obj 144"/>
+@@ 513 1
+<a:prstGeom prst="ribbon">
+@@ 534 1
+<w:t xml:space="preserve">octagon parallelogram pentagon pie pieWedge plaque plaqueTabs plus quadArrow quadArrowCallout rect ribbon</w:t>
+--- !office < pf-08
+@@ 3 4
+l 81.12 85.1 489.43 11.04 octagonparallelogrampentagonpiepieWedgeplaqueplaqueTabsplusquadArrow
+l 93.86 = 226.77 = quadArrowCalloutrectribbon
+@@ 8 1
+o path 68.59 89 181 181 /1F3864
+@@ 10 1
+o path 238.79 89 351.28 181.21 /1F3864
+@@ 12 2
+o path 408.62 88.82 521.23 181 /1F3864
+@@ 15 2
+o path 69 269 181 361 /1F3864
+@@ 18 1
+o path 239 269 351 361 /1F3864
+@@ 21 2
+o path 70 450 77.11 457.11 8EAADB
+o path = 532.89 = 540 =
+o path 172.89 450 180 457.11 =
+o path = 532.89 = 540 =
+o path 69 449 78.11 458.11 /1F3864
+o path = 531.89 = 541 =
+o path 171.89 449 181 458.11 =
+o path = 531.89 = 541 =
+@@ 26 2
+o path 408.59 448.59 521.41 541.41 /1F3864
+@@ 29 2
+o path 68.59 628.59 181.41 721.41 /1F3864
+@@ 34 2
+o path 437.5 633.75 492.5 645 7289B0
+o path 408.57 628.72 521.43 721 /1F3864
+
+=== pf-13
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-12
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658385" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="145" name="obj 145"/>
+@@ 29 1
+<a:prstGeom prst="ribbon2">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658386" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="146" name="obj 146"/>
+@@ 73 1
+<a:prstGeom prst="rightArrow">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658387" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="147" name="obj 147"/>
+@@ 117 1
+<a:prstGeom prst="rightArrowCallout">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658388" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="148" name="obj 148"/>
+@@ 161 1
+<a:prstGeom prst="rightBrace">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658389" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="149" name="obj 149"/>
+@@ 205 1
+<a:prstGeom prst="rightBracket">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658390" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="150" name="obj 150"/>
+@@ 249 1
+<a:prstGeom prst="round1Rect">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658391" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="151" name="obj 151"/>
+@@ 293 1
+<a:prstGeom prst="round2DiagRect">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658392" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="152" name="obj 152"/>
+@@ 337 1
+<a:prstGeom prst="round2SameRect">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658393" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="153" name="obj 153"/>
+@@ 381 1
+<a:prstGeom prst="roundRect">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658394" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="154" name="obj 154"/>
+@@ 425 1
+<a:prstGeom prst="rtTriangle">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658395" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="155" name="obj 155"/>
+@@ 469 1
+<a:prstGeom prst="smileyFace">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658396" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="156" name="obj 156"/>
+@@ 513 1
+<a:prstGeom prst="snip1Rect">
+@@ 534 1
+<w:t xml:space="preserve">ribbon2 rightArrow rightArrowCallout rightBrace rightBracket round1Rect round2DiagRect round2SameRect roundRect rtTriangle smileyFace snip1Rect</w:t>
+--- !office < pf-03
+@@ 3 2
+l 81.12 85.1 437.15 11.04 ribbon2rightArrowrightArrowCalloutrightBracerightBracketround1Rect
+l 93.86 = 467.11 = round2DiagRectround2SameRectroundRectrtTrianglesmileyFacesnip1Rect
+@@ 6 9
+o path 97.5 165 152.5 176.25 7289B0
+o path 68.57 89 181.43 181.28 /1F3864
+o path 240 90 350 180 8EAADB
+o path 239 87.59 351.41 182.41 /1F3864
+o path 410 90 520 180 8EAADB
+o path 409 89 521.41 181 /1F3864
+@@ 17 1
+@@ 20 1
+@@ 23 1
+@@ 29 1
+o path 409 449 521 541 /1F3864
+@@ 31 1
+o path 69 627.89 182.8 721 /1F3864
+@@ 33 3
+o path 271.65 656.85 318.35 666.23 7289B0
+o path 270.65 655.85 319.35 667.23 /1F3864
+o path 263.83 693.26 326.1 705.79 =
+o path 239 629 351 721 =
+o path 410 630 520 720 8EAADB
+
+=== pf-14
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-13
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658397" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="157" name="obj 157"/>
+@@ 29 1
+<a:prstGeom prst="snip2DiagRect">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658398" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="158" name="obj 158"/>
+@@ 73 1
+<a:prstGeom prst="snip2SameRect">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658399" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="159" name="obj 159"/>
+@@ 117 1
+<a:prstGeom prst="snipRoundRect">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658400" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="160" name="obj 160"/>
+@@ 161 1
+<a:prstGeom prst="squareTabs">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658401" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="161" name="obj 161"/>
+@@ 205 1
+<a:prstGeom prst="star10">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658402" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="162" name="obj 162"/>
+@@ 249 1
+<a:prstGeom prst="star12">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658403" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="163" name="obj 163"/>
+@@ 293 1
+<a:prstGeom prst="star16">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658404" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="164" name="obj 164"/>
+@@ 337 1
+<a:prstGeom prst="star24">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658405" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="165" name="obj 165"/>
+@@ 381 1
+<a:prstGeom prst="star32">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658406" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="166" name="obj 166"/>
+@@ 425 1
+<a:prstGeom prst="star4">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658407" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="167" name="obj 167"/>
+@@ 469 1
+<a:prstGeom prst="star5">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658408" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="168" name="obj 168"/>
+@@ 513 1
+<a:prstGeom prst="star6">
+@@ 534 1
+<w:t xml:space="preserve">snip2DiagRect snip2SameRect snipRoundRect squareTabs star10 star12 star16 star24 star32 star4 star5 star6</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 477.34 11.04 snip2DiagRectsnip2SameRectsnipRoundRectsquareTabsstar10star12star16
+l 93.86 = 231.41 = star24star32star4star5star6
+o path 70 90 180 180 8EAADB
+o path 69 89 181 181 /1F3864
+o path 240 90 350 180 8EAADB
+o path 239 88.59 351 181 /1F3864
+o path 410 90 520 180 8EAADB
+o path 409 89 521 181 /1F3864
+o path 70 270 77.11 277.11 8EAADB
+o path = 352.89 = 360 =
+o path 172.89 270 180 277.11 =
+o path = 352.89 = 360 =
+o path 69 269 78.11 278.11 /1F3864
+o path = 351.89 = 361 =
+o path 171.89 269 181 278.11 =
+o path = 351.89 = 361 =
+o path 240 270 350 360 8EAADB
+o path 238.64 268.85 351.26 361.15 /1F3864
+o path 410 270 520 360 8EAADB
+o path 408.63 268.47 522 361.53 /1F3864
+o path 70 450 180 540 8EAADB
+o path 68.68 448.22 182.43 541.78 /1F3864
+o path 240 450 350 540 8EAADB
+o path 238.67 447.63 353.35 542.37 /1F3864
+o path 410 450 520 540 8EAADB
+o path 406.84 447 524.33 543 /1F3864
+o path 70 630 180 720 8EAADB
+o path 68.84 626.06 185.78 723.94 /1F3864
+o path 240 630 350 720 8EAADB
+o path 238.62 627.17 353.49 722.42 /1F3864
+o path 410 630 520 720 8EAADB
+o path 407.9 628.42 522.1 721.58 /1F3864
+
+=== pf-15
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-14
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658409" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="169" name="obj 169"/>
+@@ 29 1
+<a:prstGeom prst="star7">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658410" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="170" name="obj 170"/>
+@@ 73 1
+<a:prstGeom prst="star8">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658411" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="171" name="obj 171"/>
+@@ 117 1
+<a:prstGeom prst="straightConnector1">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658412" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="172" name="obj 172"/>
+@@ 161 1
+<a:prstGeom prst="stripedRightArrow">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658413" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="173" name="obj 173"/>
+@@ 205 1
+<a:prstGeom prst="sun">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658414" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="174" name="obj 174"/>
+@@ 249 1
+<a:prstGeom prst="swooshArrow">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658415" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 1
+<wp:docPr id="175" name="obj 175"/>
+@@ 293 1
+<a:prstGeom prst="teardrop">
+@@ 315 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658416" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 326 1
+<wp:docPr id="176" name="obj 176"/>
+@@ 337 1
+<a:prstGeom prst="trapezoid">
+@@ 359 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658417" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 370 1
+<wp:docPr id="177" name="obj 177"/>
+@@ 381 1
+<a:prstGeom prst="triangle">
+@@ 403 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658418" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 414 1
+<wp:docPr id="178" name="obj 178"/>
+@@ 425 1
+<a:prstGeom prst="upArrow">
+@@ 447 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658419" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 458 1
+<wp:docPr id="179" name="obj 179"/>
+@@ 469 1
+<a:prstGeom prst="upArrowCallout">
+@@ 491 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658420" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 502 1
+<wp:docPr id="180" name="obj 180"/>
+@@ 513 1
+<a:prstGeom prst="upDownArrow">
+@@ 534 1
+<w:t xml:space="preserve">star7 star8 straightConnector1 stripedRightArrow sun swooshArrow teardrop trapezoid triangle upArrow upArrowCallout upDownArrow</w:t>
+--- !office < pf-13
+@@ 3 2
+l 81.12 85.1 504.88 11.04 star7star8straightConnector1stripedRightArrowsunswooshArrowteardroptrapezoid
+l 93.86 = 315.52 = triangleupArrowupArrowCalloutupDownArrow
+@@ 6 2
+o path 68.59 88.55 181.74 181.35 /1F3864
+@@ 9 3
+o path 238.6 88.67 351.65 181.33 /1F3864
+o path 408.59 88.59 521.41 181.41 =
+@@ 13 1
+o path 69 267.59 181.41 362.41 /1F3864
+@@ 15 1
+o path 238.76 268.68 351.24 361.32 /1F3864
+@@ 17 1
+o path 408.64 267.02 521.17 361.36 /1F3864
+@@ 21 1
+o path 238.79 449 351.28 541.21 /1F3864
+@@ 23 1
+o path 408.63 448.08 521.78 541.37 /1F3864
+@@ 25 1
+o path 68.59 628.71 182.8 721 /1F3864
+@@ 27 4
+o path 239 628.59 351 721 /1F3864
+@@ 32 1
+o path 407.2 628.71 522.8 721.29 /1F3864
+
+=== pf-16
+--- word/media/image1.png = pf-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-15
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658421" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:docPr id="181" name="obj 181"/>
+@@ 29 1
+<a:prstGeom prst="upDownArrowCallout">
+@@ 51 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658422" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 62 1
+<wp:docPr id="182" name="obj 182"/>
+@@ 73 1
+<a:prstGeom prst="uturnArrow">
+@@ 95 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658423" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 106 1
+<wp:docPr id="183" name="obj 183"/>
+@@ 117 1
+<a:prstGeom prst="verticalScroll">
+@@ 139 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658424" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 150 1
+<wp:docPr id="184" name="obj 184"/>
+@@ 161 1
+<a:prstGeom prst="wave">
+@@ 183 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658425" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 194 1
+<wp:docPr id="185" name="obj 185"/>
+@@ 205 1
+<a:prstGeom prst="wedgeEllipseCallout">
+@@ 227 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658426" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 238 1
+<wp:docPr id="186" name="obj 186"/>
+@@ 249 1
+<a:prstGeom prst="wedgeRectCallout">
+@@ 271 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658427" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 282 221
+<wp:docPr id="187" name="obj 187"/>
+@@ 513 1
+<a:prstGeom prst="wedgeRoundRectCallout">
+@@ 534 1
+<w:t xml:space="preserve">upDownArrowCallout uturnArrow verticalScroll wave wedgeEllipseCallout wedgeRectCallout wedgeRoundRectCallout</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 441.24 11.04 upDownArrowCalloututurnArrowverticalScrollwavewedgeEllipseCallout
+l 93.86 = 299.04 = wedgeRectCalloutwedgeRoundRectCallout
+o path 70 90 180 180 8EAADB
+o path 69 88.59 181 181.41 /1F3864
+o path 240 90 350 180 8EAADB
+o path 239 89 352.41 181 /1F3864
+o path 415.63 90 520 180 8EAADB
+o path 410 95.62 432.5 = 7289B0
+o path 409 89 521 181 /1F3864
+o path 70 243.75 180 386.25 8EAADB
+o path 68.59 = 181 = /1F3864
+o path 232.17 263.6 357.83 371.25 8EAADB
+o path = = = 372.65 /1F3864
+o path 410 270 520 371.25 8EAADB
+o path 409 269 521 372.54 /1F3864
+o path 70 450 180 551.25 8EAADB
+o path 69 449 181 552.54 /1F3864
