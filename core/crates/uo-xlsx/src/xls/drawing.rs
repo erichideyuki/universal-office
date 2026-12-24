@@ -12,9 +12,8 @@ use super::chart::{ChartContext, chart_records, chart_space_xml};
 use super::globals::XlsGlobals;
 use super::metrics::{col_width_to_px, default_col_px, excel_mdw, excel_row_px, row_pt_to_px};
 use super::officeart::{BlipStore, CellAnchor, flatten, read_drawing_defaults, read_shapes};
-use super::shapes::{Env, ShapeKind, is_hidden_shape, object_xml, shape_kind};
+use super::shapes::{Env, ShapeKind, fits_its_line, is_hidden_shape, object_xml, shape_kind};
 use super::sheet::XlsSheet;
-use super::sheet_xml::row_height_pt;
 use super::styles_xml::font_at;
 use super::xmlw::{Parts, REL, Rel, XML_HEAD, rels_xml};
 
@@ -72,7 +71,7 @@ impl<'s> GridMetrics<'s> {
         let mdw = excel_mdw(&f0.name, size0).unwrap_or(7.0);
         let def_col = default_col_px(mdw, sh.std_width.map(|w| f64::from(w) / 256.0), sh.def_col_width.map(f64::from));
         let normal_px = excel_row_px(&f0.name, size0, f0.weight >= 600);
-        let def_row = if sh.def_row_custom { row_pt_to_px(row_height_pt(f64::from(sh.def_row_height.unwrap_or(255)))) } else { normal_px };
+        let def_row = if sh.def_row_custom { row_pt_to_px(f64::from(sh.def_row_height.unwrap_or(255)) / 20.0) } else { normal_px };
         GridMetrics { g, sh, mdw, def_col, normal_px, def_row, font_px: HashMap::new() }
     }
 
@@ -103,7 +102,7 @@ impl<'s> GridMetrics<'s> {
         if let Some(i) = info.filter(|i| i.custom)
             && let Some(h) = i.height
         {
-            return row_pt_to_px(row_height_pt(f64::from(h)));
+            return row_pt_to_px(f64::from(h) / 20.0);
         }
         if info.is_none() {
             return self.def_row;
@@ -225,6 +224,13 @@ impl DrawState<'_, '_> {
 }
 
 /// `drawingParts`: the drawing of a sheet; `None` when it has nothing to draw.
+/// The width and the height of a chart in points (CHART: x, y, dx, dy in 16.16).
+fn chart_size(buf: &[u8], range: (usize, usize)) -> Option<(f64, f64)> {
+    let rec = super::biff::Records::new(buf, range.0, range.1).take(200).find(|r| r.ty == 0x1002)?;
+    let of = |o: usize| f64::from(rec.rd().i32(o)) / 65_536.0;
+    Some((of(8), of(12))).filter(|(w, h)| *w >= 1.0 && *h >= 1.0 && *w <= 4000.0 && *h <= 4000.0)
+}
+
 pub fn drawing_parts<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: &mut MediaState<'a>) -> Option<DrawingOut> {
     if sh.drawing.is_none() && sh.chart_records.is_none() {
         return None;
@@ -295,6 +301,15 @@ pub fn drawing_parts<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: 
                 object_xml(&mut env, s, size, false).unwrap_or_default()
             };
             if !xml.is_empty() {
+                if fits_its_line(s) {
+                    // it has the size of its text (WordArt of Excel 2007 on): Excel keeps one corner
+                    let from = anchor.split_once("<xdr:to>").map_or(anchor.as_str(), |a| a.0);
+                    let (w, h) = (round(size.0), round(size.1));
+                    let ext =
+                        format!("<xdr:ext cx=\"{}\" cy=\"{}\"/>", uo_jsnum::format::to_js_string(w), uo_jsnum::format::to_js_string(h));
+                    anchors.push_str(&format!("<xdr:oneCellAnchor>{from}{ext}{xml}<xdr:clientData/></xdr:oneCellAnchor>"));
+                    continue;
+                }
                 anchors.push_str(&format!(
                     "<xdr:twoCellAnchor{}>{anchor}{xml}<xdr:clientData/></xdr:twoCellAnchor>",
                     if kind == ShapeKind::Pic { " editAs=\"oneCell\"" } else { "" }
@@ -302,16 +317,13 @@ pub fn drawing_parts<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: 
             }
         }
     }
-    // chart sheet: the chart takes the initial visible area (no anchor in the file)
+    // chart sheet: the chart is the sheet, in the size the CHART record has
     if let Some(range) = sh.chart_records {
-        add_chart(
-            &mut st,
-            &mut anchors,
-            None,
-            Some(range),
-            "<xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>\
-             <xdr:to><xdr:col>12</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>30</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>",
-        );
+        let (w, h) = chart_size(st.media.buf, range).unwrap_or((766.0, 480.0));
+        let emu = |pt: f64| uo_jsnum::format::to_js_string(round(pt * 12_700.0));
+        let anchor = format!("<xdr:pos x=\"0\" y=\"0\"/><xdr:ext cx=\"{}\" cy=\"{}\"/>", emu(w), emu(h));
+        add_chart(&mut st, &mut anchors, None, Some(range), &anchor);
+        anchors = anchors.replace("xdr:twoCellAnchor", "xdr:absoluteAnchor");
     }
     if anchors.is_empty() {
         return None;

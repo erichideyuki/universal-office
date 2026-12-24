@@ -1544,6 +1544,32 @@ mid-edit by other agents (see Lint and files); a bash heredoc eats double backsl
 
 ---
 
+### What Excel reads and the TS did not (2026-12-24)
+
+Measured with the twins of `core/tests/corpus/files/xls.uoc` (the `.xls` and what Excel 365 pt-BR saved as `.xlsx`). The parity
+replay lists them (`tests/xls_parity.rs`, `DIVERGENCES`).
+
+- **Functions**: a name `_xlfn.X` is the function X with the prefix the .xlsx has for it (`uo_calc` catalogue): IFERROR and
+  COUNTIFS none, XLOOKUP `_xlfn.`. An add-in function with a translated name (`ÉPAR`, `DATAM`) is the ToolPak function in English;
+  an English name still depends on the language of the Excel that reads it (`uo_calc::addin`). A name without a formula that is a
+  function of Excel (`SUM`, called through ptgName) is a user function: `_xludf.SUM`, `#NAME?`.
+- **BIFF5/7 formulas** are decompiled: 14-bit rows with the relative bits, one byte per column, 3D references with the sheets
+  themselves (`itabFirst`/`itabLast`, negative `ixals`), 8-bit strings, the array constants' own counts; names with their
+  formulas, and an EXTERNSHEET list per sheet.
+- **CFEX**: with fIsCF12 the CF12 after it is a rule of the CONDFMT with its nID (before, it went to the last range); its template
+  gives the type of the rule (top 10, text, blanks, errors, dates), and the text of a text rule is the constant of its formula.
+- **AUTOFILTER** and **AUTOFILTER12** become `filterColumn`s; **PANE** without fFrozen a split in twips.
+- **THEME** without a package is the default of its version: 124226 Office 2007, from 150000 Office 2013, 202300 Office 2023.
+- **Row heights** are twips / 20, not adjusted to the pixel; the pixel rule (`floor(px + 0.1)`) is the grid's for every file.
+- A COLINFO with the STANDARDWIDTH, the default format and no fUserSet is not a column of its own.
+- A **chart sheet** is a `chartsheet` part with an `absoluteAnchor` of the size in the CHART record.
+- **Charts**: the place of the legend is in CRTLAYOUT12 (the legend itself says "not docked"); an axis whose line has no fAxisOn is
+  deleted; a chart without series is a chart; a 3D group without fCluster stands in depth (`standard`, a series axis); the
+  automatic title of a pie is its first series.
+- A shape whose text does not wrap and that fits its text has one corner (`oneCellAnchor`).
+- Not explained: the fill with the index 47 of a palette of its own is C0C0C0 in Excel (`biff5-gaps`, one cell; the font with
+  the same index has the colour of the palette).
+
 ## C4 — as built (2026-11-24, Sonnet 5.5)
 
 Frontier C4 of T9: the viewport display list of the Sheet viewer (feature `view`, `src/view/`), the two Sheet items of the

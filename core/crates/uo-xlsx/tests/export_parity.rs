@@ -638,7 +638,13 @@ fn replay(cap_path: &Path, big: bool) -> (usize, uo_testkit::Report) {
             };
             let fam = facet.split('.').next().unwrap_or("");
             let xls = key.ends_with(".xls") && matches!(fam, "html" | "md" | "pdf") && rec.get(facet) == Some("err:read");
-            let ok = if xls { rep.accept(key, facet, &value, XLS_CLASS) } else { rep.check(key, facet, &value) };
+            let ok = if xls {
+                rep.accept(key, facet, &value, XLS_CLASS)
+            } else if key.starts_with("wb/xls/") && !key.contains("/biff5-merge.") && !key.contains("/biff5-smoke.") {
+                rep.accept(key, facet, &value, "a .xls read as Excel does (tests/xls_parity.rs, DIVERGENCES)")
+            } else {
+                rep.check(key, facet, &value)
+            };
             if !ok
                 && !xls
                 && let Some(t) = text

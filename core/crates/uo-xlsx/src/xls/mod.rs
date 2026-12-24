@@ -18,6 +18,7 @@ mod chart;
 mod data;
 mod drawing;
 mod dv;
+mod filter;
 mod formula;
 mod geom;
 mod globals;
@@ -312,7 +313,8 @@ fn convert_stream(buf: &[u8], biff8: bool, limits: &XlsLimits) -> Result<Parts, 
     let mut sheets_xml = String::new();
     for (i, s) in sheets.iter().enumerate() {
         let rid = format!("rId{}", i + 1);
-        wb_rels.push(Rel { id: rid.clone(), kind: "worksheet", target: format!("worksheets/sheet{}.xml", i + 1), external: false });
+        let (kind, folder, _) = sheet_kind(&s.sheet);
+        wb_rels.push(Rel { id: rid.clone(), kind, target: format!("{folder}/sheet{}.xml", i + 1), external: false });
         let st = match s.state {
             1 => " state=\"hidden\"",
             2 => " state=\"veryHidden\"",
@@ -363,18 +365,20 @@ fn convert_stream(buf: &[u8], biff8: bool, limits: &XlsLimits) -> Result<Parts, 
     let mut total = 0u64;
     for (i, s) in sheets.iter_mut().enumerate() {
         let idx = i + 1;
-        let sp = sheet_xml::worksheet_xml(&g, &s.sheet, idx, &mut media);
+        let (_, folder, content_type) = sheet_kind(&s.sheet);
+        let sp = if s.sheet.chart_records.is_some() {
+            sheet_xml::chartsheet_xml(&g, &s.sheet, idx, &mut media)
+        } else {
+            sheet_xml::worksheet_xml(&g, &s.sheet, idx, &mut media)
+        };
         // the cells are in the XML now: free the arena before the next sheet is written
         s.sheet.cells.release();
         total += sp.xml.len() as u64;
         if total > limits.max_total_bytes {
             return Err(XlsError::Limit("converted size"));
         }
-        parts.set(&format!("xl/worksheets/sheet{idx}.xml"), sp.xml.into_bytes());
-        overrides.push((
-            format!("/xl/worksheets/sheet{idx}.xml"),
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml".to_owned(),
-        ));
+        parts.set(&format!("xl/{folder}/sheet{idx}.xml"), sp.xml.into_bytes());
+        overrides.push((format!("/xl/{folder}/sheet{idx}.xml"), content_type.to_owned()));
         let mut rels = sp.rels;
         if !s.sheet.notes.is_empty() {
             let path = format!("xl/comments{idx}.xml");
@@ -396,7 +400,7 @@ fn convert_stream(buf: &[u8], biff8: bool, limits: &XlsLimits) -> Result<Parts, 
             }
         }
         if !rels.is_empty() {
-            parts.set(&format!("xl/worksheets/_rels/sheet{idx}.xml.rels"), rels_xml(&rels).into_bytes());
+            parts.set(&format!("xl/{folder}/_rels/sheet{idx}.xml.rels"), rels_xml(&rels).into_bytes());
         }
         if total > limits.max_total_bytes {
             return Err(XlsError::Limit("converted size"));
@@ -423,7 +427,7 @@ fn convert_stream(buf: &[u8], biff8: bool, limits: &XlsLimits) -> Result<Parts, 
         "/xl/sharedStrings.xml".to_owned(),
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml".to_owned(),
     ));
-    parts.set("xl/theme/theme1.xml", theme_xml::theme_xml(g.theme_zip.as_deref()).into_bytes());
+    parts.set("xl/theme/theme1.xml", theme_xml::theme_xml(g.theme_zip.as_deref(), g.theme_version).into_bytes());
     overrides.push(("/xl/theme/theme1.xml".to_owned(), "application/vnd.openxmlformats-officedocument.theme+xml".to_owned()));
     if total > limits.max_total_bytes {
         return Err(XlsError::Limit("converted size"));
@@ -458,10 +462,19 @@ fn convert_stream(buf: &[u8], biff8: bool, limits: &XlsLimits) -> Result<Parts, 
     Ok(ordered)
 }
 
-/// Defined names of BIFF8 → `<definedNames>` (decompiled formula; built-ins with `_xlnm.`; references relative to A1, as in the
+/// The relationship, the folder and the content type of the part of a sheet: a worksheet or a chart sheet.
+fn sheet_kind(sheet: &XlsSheet) -> (&'static str, &'static str, &'static str) {
+    if sheet.chart_records.is_some() {
+        ("chartsheet", "chartsheets", "application/vnd.openxmlformats-officedocument.spreadsheetml.chartsheet+xml")
+    } else {
+        ("worksheet", "worksheets", "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml")
+    }
+}
+
+/// Defined names → `<definedNames>` (decompiled formula; built-ins with `_xlnm.`; references relative to A1, as in the
 /// .xlsx). Macro names (fFunc/fOB) and those that do not decompile are left out.
 fn defined_names_xml(g: &XlsGlobals, out_index: &HashMap<usize, usize>) -> String {
-    if !g.biff8 || g.name_defs.is_empty() {
+    if g.name_defs.is_empty() {
         return String::new();
     }
     let mut ctx = FormulaContext::new(g);

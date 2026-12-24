@@ -6,10 +6,14 @@ use std::collections::HashMap;
 
 use super::cf::rule_xml;
 use super::drawing::{MediaState, drawing_parts};
+use super::filter::filter_columns_xml;
 use super::globals::XlsGlobals;
 use super::sheet::{NoteInfo, XlsSheet};
 use super::styles_xml::fixed_num;
 use super::xmlw::{NS_MAIN, NS_R, Parts, Rel, XML_HEAD, cell_ref, cell_ref_s, push_u, range_ref, xml_text};
+
+/// The cell format of a cell without one.
+const DEFAULT_XF: u32 = 15;
 
 pub struct SheetParts {
     pub xml: String,
@@ -25,10 +29,29 @@ pub fn fmt_num(v: f64) -> String {
     fixed_num(v, 6)
 }
 
-/// `rowHeightPt`: a height in twips → points ADJUSTED TO THE PIXEL as Excel shows it at 96 dpi: px = floor(tw/15 + 0.1)
-/// (measured: 764/764 custom rows of the corpus — 282 tw = 18.8 px → 18 px; 224 tw = 14.93 px → 15 px).
+/// A height in twips → points, as Excel stores it in the .xlsx (measured: 102 tw is `ht="5.1"`). The pixels are the grid's
+/// (`grid::metrics::row_pt_to_px`).
 pub fn row_height_pt(tw: f64) -> f64 {
-    uo_jsnum::math::floor(tw / 15.0 + 0.1) * 0.75
+    tw / 20.0
+}
+
+/// A chart sheet → `<chartsheet>`: its view and the drawing with the chart.
+pub fn chartsheet_xml<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: &mut MediaState<'a>) -> SheetParts {
+    let mut out = SheetParts { xml: String::new(), rels: Vec::new(), parts: Parts::default(), overrides: Vec::new(), defaults: Vec::new() };
+    let selected = if sh.selected { " tabSelected=\"1\"" } else { "" };
+    let zoom = sh.zoom.filter(|&z| z != 0 && z != 100).map(|z| format!(" zoomScale=\"{z}\"")).unwrap_or_default();
+    let mut x = format!("{XML_HEAD}<chartsheet xmlns=\"{NS_MAIN}\" xmlns:r=\"{NS_R}\"><sheetPr/><sheetViews>");
+    x.push_str(&format!("<sheetView{selected}{zoom} workbookViewId=\"0\" zoomToFit=\"1\"/></sheetViews>"));
+    if let Some(dr) = drawing_parts(g, sh, index, media) {
+        out.rels.push(Rel { id: "rId1".to_owned(), kind: "drawing", target: format!("../drawings/drawing{index}.xml"), external: false });
+        x.push_str("<drawing r:id=\"rId1\"/>");
+        out.parts = dr.parts;
+        out.overrides = dr.overrides;
+        out.defaults = dr.defaults;
+    }
+    x.push_str("</chartsheet>");
+    out.xml = x;
+    out
 }
 
 pub fn worksheet_xml<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: &mut MediaState<'a>) -> SheetParts {
@@ -106,7 +129,24 @@ pub fn worksheet_xml<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: 
                 cell_ref_s(fz.top.max(fz.y), fz.left.max(fz.x))
             ));
         }
-        None => view.push_str("/>"),
+        None => match sh.split {
+            Some(s) => {
+                // the panes of a split window: twips, and no state
+                let pane = match s.active {
+                    0 => " activePane=\"bottomRight\"",
+                    1 => " activePane=\"topRight\"",
+                    2 => " activePane=\"bottomLeft\"",
+                    _ => "",
+                };
+                view.push_str(&format!(
+                    "><pane xSplit=\"{}\" ySplit=\"{}\" topLeftCell=\"{}\"{pane}/></sheetView>",
+                    s.x,
+                    s.y,
+                    cell_ref_s(s.top, s.left)
+                ));
+            }
+            None => view.push_str("/>"),
+        },
     }
     x.push_str("<sheetViews>");
     x.push_str(&view);
@@ -136,6 +176,10 @@ pub fn worksheet_xml<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: 
         let mut cx = String::new();
         let mut last_max = -1i64;
         for c in cols {
+            // a column like the others of the sheet: neither a width nor a format of its own
+            if sh.std_width == Some(c.width) && !c.hidden && !c.user_set && c.xf == DEFAULT_XF {
+                continue;
+            }
             let first = i64::from(c.first).max(last_max + 1);
             if first > i64::from(c.last) {
                 continue;
@@ -232,7 +276,14 @@ pub fn worksheet_xml<'a>(g: &'a XlsGlobals, sh: &XlsSheet, index: usize, media: 
     if let Some([r1, c1, r2, c2]) = sh.auto_filter {
         x.push_str("<autoFilter ref=\"");
         range_ref(&mut x, r1, c1, r2.max(r1), c2.max(c1));
-        x.push_str("\"/>");
+        let columns = filter_columns_xml(&sh.filter_columns, c2.saturating_sub(c1) + 1);
+        if columns.is_empty() {
+            x.push_str("\"/>");
+        } else {
+            x.push_str("\">");
+            x.push_str(&columns);
+            x.push_str("</autoFilter>");
+        }
     }
 
     if !sh.merges.is_empty() {
