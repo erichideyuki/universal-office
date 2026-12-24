@@ -579,7 +579,6 @@ o path 235.13 71.28 235.61 84.02
 o path = = = =
 
 === kn-gridbefore-none
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === vmsh-cont
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -344,7 +343,6 @@ o path 385.15 136.1 385.63 148.82
 o path = 148.82 = 149.3
 
 === vmsh-ini
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -359,7 +357,6 @@ o path = 148.82 = 149.3
 --- !office = vmsh-cont
 
 === vmsh-socont
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

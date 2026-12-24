@@ -485,7 +485,6 @@ o path 510.1 122.42 510.58 135.14
 @+ 87 2
 
 === ft-split-rows
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

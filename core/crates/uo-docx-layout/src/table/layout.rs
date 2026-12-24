@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 use uo_jsnum::math as jm;
 
+use super::borders::{self, Above};
 use super::widths::{GeoCell, GeoSrc, MinMax, Pref, WidthIn, Wspec, column_widths, para_content_widths, pref_of, width_tw};
 use super::{
     CellContent, CellEnv, CellLayouter, MergeAt, MergeFill, MergeText, RowCell, RowLayout, RowSplit, TableLayout, VDir, at as js_at,
@@ -22,7 +23,7 @@ use crate::model::{
     TcPr, TrPr,
 };
 use crate::output::{LineRef, RefPath};
-use crate::paint::{Outer, border_width, paint_border};
+use crate::paint::{Outer, border_width, paint_border, paint_diagonal};
 use crate::para::{ParaEnv, is_dark};
 use crate::word::obj::{assign, delete, js_sort, set, spread};
 use crate::word::{COND_ORDER, merge_ppr, merge_rpr, merge_tbl_pr, merge_tc_pr, shading_fill};
@@ -64,18 +65,18 @@ pub(crate) struct Slot {
     cell: u32,
     model_row: u32,
     /// grid column on screen (mirrored in a right-to-left table)
-    col: f64,
+    pub(super) col: f64,
     /// the logical column (the file's): conditions and refs
     lcol: f64,
-    span: f64,
+    pub(super) span: f64,
     /// the row (index after the hidden filter)
-    row: usize,
+    pub(super) row: usize,
     /// `tcPr` of the slot: the cell's own (`cell.tcPr ?? {}`)
     raw_tc: Arc<TcPr>,
     /// `vMerge`: rows the cell covers (1 = no merge)
     row_span: usize,
     /// a vertical-merge continuation (no content painted)
-    merged: bool,
+    pub(super) merged: bool,
     /// the resolved `tcPr` (style + conditions + direct, mirrored in a right-to-left table)
     tc: Arc<TcPr>,
     ppr: Arc<PPr>,
@@ -87,9 +88,9 @@ pub(crate) struct Slot {
 #[derive(Debug)]
 pub(crate) struct Tbl {
     at: LineRef,
-    x: f64,
-    n_rows: usize,
-    nc: f64,
+    pub(super) x: f64,
+    pub(super) n_rows: usize,
+    pub(super) nc: f64,
     separated: bool,
     slots: Vec<Vec<Slot>>,
     /// `tblBorders` (mirrored), and per row `exb ? { ...tblBorders, ...exb } : tblBorders`
@@ -105,6 +106,11 @@ pub(crate) struct Tbl {
     tbl_shd: Option<Box<ShadingSpec>>,
     /// `w:doNotVertAlignCellWithSp` (modes ≤ 14)
     no_va_sp: bool,
+    /// the grid lines (from the table's x), and what a row is moved by (`w:alignTablesRowByRow`)
+    pub(super) grid_x: Vec<f64>,
+    row_shifts: Vec<f64>,
+    /// [`crate::options::LayoutOptions::ts_table_borders`]
+    ts_borders: bool,
 }
 
 impl Tbl {
@@ -112,9 +118,29 @@ impl Tbl {
         self.slots.get(ri)?.get(j)
     }
 
+    pub(super) fn row_slots(&self, ri: usize) -> &[Slot] {
+        self.slots.get(ri).map_or(&[], Vec::as_slice)
+    }
+
+    /// The shading of a cell from `x0` to `x1`: Word paints it between the borders at its sides (between the top and the
+    /// bottom band, too), so the gaps of a double or a dashed border show the page.
+    fn shaded(&self, ri: usize, s: &Slot, x0: f64, x1: f64) -> (f64, f64) {
+        if self.ts_borders || self.separated {
+            return (x0, x1);
+        }
+        let half = |g: f64| self.vertical(ri, g).map_or(0.0, |b| crate::paint::ink_bands(b).1 / 2.0);
+        (x0 + half(s.col), x1 - half(s.col + s.span))
+    }
+
+    /// Grid line `g` in row `ri`, from the table's x.
+    pub(super) fn col_x(&self, ri: usize, g: f64) -> f64 {
+        js_at(&self.grid_x, jm::min(g, self.nc)) + self.row_shifts.get(ri).copied().unwrap_or(0.0)
+    }
+
     /// `edge(s, side)` (table.ts:763).
-    fn edge<'s>(&'s self, s: &'s Slot, side: Side) -> Option<&'s BorderSpec> {
-        if let Some(own) = s.tc.tc_borders.as_deref().and_then(|b| tc_side(b, side)) {
+    pub(super) fn edge<'s>(&'s self, s: &'s Slot, side: Side) -> Option<&'s BorderSpec> {
+        // (`none` on a cell is no border of its own: the table's applies, also over the one of a table style's part)
+        if let Some(own) = s.tc.tc_borders.as_deref().and_then(|b| tc_side(b, side)).filter(|b| self.ts_borders || &*b.val != "none") {
             return Some(own);
         }
         let tb = self.row_tb.get(s.row).unwrap_or(&self.tbl_borders);
@@ -139,7 +165,7 @@ impl Tbl {
     }
 
     /// `topWinner(s)` (table.ts:776).
-    fn top_winner<'s>(&'s self, s: &'s Slot) -> Option<&'s BorderSpec> {
+    pub(super) fn top_winner<'s>(&'s self, s: &'s Slot) -> Option<&'s BorderSpec> {
         let mut w: Option<&BorderSpec> = None;
         if s.row > 0 {
             for u in self.covering(s.row as i64 - 1, s.col, s.col + s.span) {
@@ -161,7 +187,7 @@ impl Tbl {
 }
 
 /// `heavier(a, b)` (table.ts:773): the thicker one wins (a tie: `a`).
-fn heavier<'b>(a: Option<&'b BorderSpec>, b: Option<&'b BorderSpec>) -> Option<&'b BorderSpec> {
+pub(super) fn heavier<'b>(a: Option<&'b BorderSpec>, b: Option<&'b BorderSpec>) -> Option<&'b BorderSpec> {
     if border_width(b) > border_width(a) { b } else { a }
 }
 
@@ -172,9 +198,9 @@ fn bw(b: Option<&BorderSpec>) -> f64 {
 /// A cell of a row (`cellInfos` entry, table.ts:960) with its final margins (the row maxima).
 #[derive(Debug, Clone)]
 pub(crate) struct CellInfo {
-    j: usize,
-    x0: f64,
-    x1: f64,
+    pub(super) j: usize,
+    pub(super) x0: f64,
+    pub(super) x1: f64,
     bx0: f64,
     bx1: f64,
     mar_t: f64,
@@ -187,12 +213,12 @@ pub(crate) struct CellInfo {
 /// One row's closure scope (`build`/`paintRow`/`split` of table.ts:1061–1227).
 #[derive(Debug)]
 pub(crate) struct RowCtx {
-    tbl: Arc<Tbl>,
-    ri: usize,
-    infos: Vec<CellInfo>,
-    band_top: f64,
-    band_bottom: f64,
-    brk_w: f64,
+    pub(super) tbl: Arc<Tbl>,
+    pub(super) ri: usize,
+    pub(super) infos: Vec<CellInfo>,
+    pub(super) band_top: f64,
+    pub(super) band_bottom: f64,
+    pub(super) brk_w: f64,
     min_row: f64,
     /// `th`: `(val, exact)`
     th: Option<(f64, bool)>,
@@ -205,7 +231,7 @@ pub(crate) struct RowCtx {
 }
 
 impl RowCtx {
-    fn slot(&self, ci: &CellInfo) -> LResult<&Slot> {
+    pub(super) fn slot(&self, ci: &CellInfo) -> LResult<&Slot> {
         self.tbl.slot(self.ri, ci.j).ok_or(LayoutError::Internal("table.ts cellInfos slot"))
     }
 }
@@ -637,7 +663,8 @@ pub fn layout_table(
     }
     let lk = |v: Option<bool>| v == Some(true);
     // the side margin of a cell without one: 108 twips only without any table style
-    let def_mar = if style.has_style { 0.0 } else { 108.0 };
+    // (Word: none without a table style either, nor a default one; corpus looks/table)
+    let def_mar = if style.has_style || !cx.opts.ts_table_borders { 0.0 } else { 108.0 };
     let compat_mode = ldoc.compat_mode(); // wave 7c (W, item 2)
     let no_va_sp = compat_mode < 15.0 && settings.compat.get("doNotVertAlignCellWithSp").copied() == Some(true);
     let n_rows = src.rows.len();
@@ -970,6 +997,9 @@ pub fn layout_table(
         gn: 0.0,
         tbl_shd: tbl_pr.shd.clone(),
         no_va_sp,
+        grid_x: Vec::new(),
+        row_shifts: Vec::new(),
+        ts_borders: cx.opts.ts_table_borders,
     };
 
     // Word's bands (oracle tables): each boundary between rows takes the thickness of its heaviest
@@ -991,6 +1021,17 @@ pub fn layout_table(
                     }
                 } else {
                     m = jm::max(m, bw(tbl.top_winner(s)));
+                }
+            }
+            // the cells of the row above over columns this row leaves out (`w:gridBefore`, `w:gridAfter`)
+            if !tbl.ts_borders && k > 0 {
+                for u in tbl.row_slots(k - 1) {
+                    if (0..n_cols)
+                        .map(|c| c as f64)
+                        .any(|c| u.col <= c && u.col + u.span > c && tbl.covering(k as i64, c, c + 1.0).next().is_none())
+                    {
+                        m = jm::max(m, bw(tbl.edge(u, Side::Bottom)));
+                    }
                 }
             }
         }
@@ -1168,6 +1209,7 @@ pub fn layout_table(
             base,
             avail: base - max_ind,
             max_cols: max_cells,
+            ts: tbl_ref.ts_borders,
         };
         column_widths(&geo, &wi, &mut measure)?
     };
@@ -1268,6 +1310,8 @@ pub fn layout_table(
     };
 
     let row_shifts: Vec<f64> = (0..n_rows).map(row_shift).collect();
+    tbl.row_shifts.clone_from(&row_shifts);
+    tbl.grid_x.clone_from(&col_x);
     let tbl = Arc::new(tbl);
     let mut out_rows: Vec<RowLayout> = Vec::with_capacity(n_rows);
     let mut pending: Vec<Pending> = Vec::new();
@@ -1338,7 +1382,7 @@ pub fn layout_table(
                 bx1 - jm::max(wr - mar_r, wr / 2.0)
             };
             // a dark background in the cell: automatic text colour turns white
-            let dark = is_dark(fill_of(&s.tc, ldoc.theme).as_deref());
+            let dark = is_dark(fill_of(&s.tc, ldoc.theme).as_deref(), tbl.ts_borders);
             let env = CellEnv {
                 table_ppr: Some(Arc::clone(&s.ppr)),
                 table_rpr: Some(Arc::clone(&s.rpr)),
@@ -1604,7 +1648,7 @@ pub fn layout_table(
             row_keep_next,
             content_h,
         });
-        let r = build(cx, &rc, h, contents, false, true, &mut ids)?;
+        let r = build(cx, &rc, h, contents, false, Above::Row, &mut ids)?;
         out_rows.push(r);
     }
 
@@ -1621,7 +1665,9 @@ pub fn layout_table(
             let o = ObjId(ids);
             ids = ids.saturating_add(1);
             let mut one = PassItems::new();
-            rect(cx, &mut one, x + m.x0, 0.0, m.x1 - m.x0, h, &fill)?;
+            let (x0, x1) = tbl.shaded(m.ri, s, m.x0, m.x1);
+            let y0 = if tbl.ts_borders { 0.0 } else { band_top_of(m.start_row) };
+            rect(cx, &mut one, x + x0, y0, x1 - x0, h, &fill)?;
             if let Some(sd) = one.side.last_mut() {
                 sd.obj = Some(o);
             }
@@ -1714,17 +1760,20 @@ fn build(
     ch: f64,
     contents: Vec<Option<Arc<CellContent>>>,
     v_top: bool,
-    draw_top: bool,
+    above: Above,
     ids: &mut u32,
 ) -> LResult<RowLayout> {
-    let mut r = paint_row(cx, rc, ch, &contents, v_top, draw_top, rc.band_top, rc.band_bottom, ids)?;
+    let mut r = paint_row(cx, rc, ch, &contents, v_top, above, rc.band_top, rc.band_bottom, ids)?;
+    if !rc.tbl.separated && !rc.tbl.ts_borders {
+        r.rc = Some((Arc::clone(rc), above));
+    }
     if rc.brk_w > 0.0 && rc.ri + 1 < rc.tbl.n_rows {
         r.break_w = OptF64::some(rc.brk_w);
     }
     if !rc.can_split {
         return Ok(r);
     }
-    r.split = Some(Box::new(RowSplit { rc: Arc::clone(rc), contents, draw_top }));
+    r.split = Some(Box::new(RowSplit { rc: Arc::clone(rc), contents, above }));
     Ok(r)
 }
 
@@ -1736,7 +1785,7 @@ const SPLIT_OBJ_BASE: u32 = 1 << 30;
 pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bool) -> LResult<Option<(RowLayout, RowLayout)>> {
     let rc = &sp.rc;
     cx.budget.charge(1 + rc.infos.len() as u64)?;
-    if sp.draw_top && rc.min_row > avail + 0.5 {
+    if sp.above != Above::Part && rc.min_row > avail + 0.5 {
         return Ok(None);
     }
     let n = rc.infos.len();
@@ -1783,7 +1832,7 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
     }
     let mut ids = SPLIT_OBJ_BASE;
     // the cell's vertical alignment applies inside EACH part (oracle splitvalign)
-    let mut first = paint_row(cx, rc, h1, &a, false, sp.draw_top, rc.band_top, 0.0, &mut ids)?;
+    let mut first = paint_row(cx, rc, h1, &a, false, sp.above, rc.band_top, 0.0, &mut ids)?;
     // the upper part closes with the cell's bottom border (at the page foot)
     if let Some(brk) = first.break_border_items.take() {
         for i in 0..brk.len() {
@@ -1796,7 +1845,7 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
         Some((val, false)) => val + rc.max_mar,
         _ => 0.0,
     };
-    let second = build(cx, rc, jm::max_n(&[h2, 1.0, min]), rest, false, false, &mut ids)?;
+    let second = build(cx, rc, jm::max_n(&[h2, 1.0, min]), rest, false, Above::Part, &mut ids)?;
     Ok(Some((first, second)))
 }
 
@@ -1808,7 +1857,7 @@ fn paint_row(
     ch: f64,
     contents: &[Option<Arc<CellContent>>],
     v_top: bool,
-    draw_top: bool,
+    above: Above,
     b_top: f64,
     b_bottom: f64,
     ids: &mut u32,
@@ -1817,6 +1866,7 @@ fn paint_row(
     let ri = rc.ri;
     let x = t.x;
     let ldoc = cx.ldoc;
+    let draw_top = above != Above::Part;
     cx.budget.charge(1 + rc.infos.len() as u64)?;
     // the cell boxes of the nested tables in the content placed in this row
     let mut nest: Vec<RowCell> = Vec::new();
@@ -1917,6 +1967,11 @@ fn paint_row(
             let b_b = t.edge(s, Side::Bottom);
             let b_l = t.edge(s, Side::Left);
             let b_r = t.edge(s, Side::Right);
+            if !t.ts_borders {
+                let sides = [b_t.filter(|_| draw_top), b_l, b_b.filter(|_| b_bottom > 0.0), b_r];
+                crate::paint::frame(cx, &mut brd, sides, [x + ci.bx0, cy0, x + ci.bx1, cy1])?;
+                continue;
+            }
             if draw_top && let Some(b) = b_t {
                 let y = cy0 + bw(Some(b)) / 2.0;
                 paint_border(cx, &mut brd, Some(b), x + ci.bx0, y, x + ci.bx1, y, Some(Outer::Top))?;
@@ -1938,12 +1993,19 @@ fn paint_row(
         }
         let o_l = t.outer_b(ri, Side::Left);
         let o_r = t.outer_b(ri, Side::Right);
-        let o_t = t.outer_b(ri, Side::Top);
-        let o_b = t.outer_b(ri, Side::Bottom);
+        let mut o_t = t.outer_b(ri, Side::Top);
+        let mut o_b = t.outer_b(ri, Side::Bottom);
         let xl = x + t.g0;
         let xr = x + t.gn;
-        paint_border(cx, &mut brd, o_l, xl, 0.0, xl, rh, Some(Outer::Left))?;
-        paint_border(cx, &mut brd, o_r, xr, 0.0, xr, rh, Some(Outer::Right))?;
+        if !t.ts_borders {
+            let sides = [o_t.filter(|_| ri == 0 && draw_top), o_l, o_b.filter(|_| ri + 1 == t.n_rows && b_bottom > 0.0), o_r];
+            crate::paint::frame(cx, &mut brd, sides, [xl - bw(o_l) / 2.0, 0.0, xr + bw(o_r) / 2.0, rh])?;
+            o_t = None;
+            o_b = None;
+        } else {
+            paint_border(cx, &mut brd, o_l, xl, 0.0, xl, rh, Some(Outer::Left))?;
+            paint_border(cx, &mut brd, o_r, xr, 0.0, xr, rh, Some(Outer::Right))?;
+        }
         if ri == 0 && draw_top {
             let y = bw(o_t) / 2.0;
             paint_border(cx, &mut brd, o_t, xl - bw(o_l) / 2.0, y, xr + bw(o_r) / 2.0, y, Some(Outer::Top))?;
@@ -1973,6 +2035,7 @@ fn paint_row(
     let mut top_brd: Vec<ObjId> = Vec::new();
     let mut own_brd = PassItems::new();
     let mut own_band: f64 = 0.0;
+    let mut diagonals = PassItems::new();
     for (k, ci) in rc.infos.iter().enumerate() {
         let s = rc.slot(ci)?;
         let fill = fill_of(&s.tc, ldoc.theme);
@@ -1982,7 +2045,9 @@ fn paint_row(
         }
         if !s.merged && s.row_span == 1 {
             if let Some(f) = &fill {
-                rect(cx, &mut its, x + ci.x0, 0.0, ci.x1 - ci.x0, rh, f)?;
+                let (x0, x1) = t.shaded(ri, s, ci.x0, ci.x1);
+                let (y0, y1) = if t.ts_borders { (0.0, rh) } else { (b_top, rh - b_bottom) };
+                rect(cx, &mut its, x + x0, y0, x1 - x0, y1 - y0, f)?;
             }
             if let Some(c) = content {
                 if let Some(v) = ci.vertical {
@@ -2003,6 +2068,16 @@ fn paint_row(
                     nest_of(&mut nest, c, va, ci.mar_t, ci.mar_b);
                 }
             }
+        }
+        if !t.ts_borders {
+            own_band = jm::max(own_band, bw(t.edge(s, Side::Top)));
+            if let Some(b) = s.tc.tc_borders.as_deref() {
+                let corners = [b.tl2br.as_deref().map(|b| (b, ci.x0, ci.x1)), b.tr2bl.as_deref().map(|b| (b, ci.x1, ci.x0))];
+                for (b, x0, x1) in corners.into_iter().flatten() {
+                    paint_diagonal(cx, &mut diagonals, b, [x + x0, b_top, x + x1, rh - b_bottom])?;
+                }
+            }
+            continue;
         }
         // a merge continuation: the starting cell's background applies; Word ignores its own
         // (oracle vmshd)
@@ -2071,6 +2146,15 @@ fn paint_row(
             paint_border(cx, &mut brd, Some(b), x + ci.x1, b_top, x + ci.x0, rh - b_bottom, None)?;
         }
     }
+    if !t.ts_borders {
+        brd = borders::row_borders(cx, rc, above, rh, b_bottom)?;
+        for i in 0..diagonals.len() {
+            brd.push_same(&diagonals, i)?;
+        }
+        if b_bottom <= 0.0 {
+            brk = borders::page_end_borders(cx, rc, rh)?;
+        }
+    }
     let mut cells = cell_boxes(rc)?;
     cells.extend(nest);
     let top_cut = draw_top && ri > 0 && b_top - own_band > 0.5;
@@ -2087,8 +2171,62 @@ fn paint_row(
         keep_next: rc.row_keep_next,
         natural: OptF64::some(natural),
         top_cut: if top_cut { OptF64::some(b_top - own_band) } else { OptF64::NONE },
-        top_borders: top_cut.then_some(top_brd),
-        own_top_borders: top_cut.then_some(own_brd),
+        top_borders: (top_cut && t.ts_borders).then_some(top_brd),
+        own_top_borders: (top_cut && t.ts_borders).then_some(own_brd),
         ..RowLayout::default()
     })
+}
+
+/// The row (whole, or with its content still to split) as the first one of a page (`above` [`Above::Page`]) or the first one
+/// under the repeated header rows: its own top border, also over the merged cells that go on. `cut`: its top band is only as
+/// high as that border.
+pub(super) fn open_row(cx: &mut Cx<'_, '_>, row: &RowLayout, above: Above, cut: bool) -> LResult<Option<RowLayout>> {
+    let Some((rc, _)) = row.rc.clone() else { return Ok(None) };
+    if rc.ri == 0 || (above == Above::Header && !rc.tbl.row_slots(rc.ri).iter().any(|s| s.merged)) {
+        return Ok(None);
+    }
+    let mut out = match cut {
+        true => super::at_page_top(row)?.unwrap_or_else(|| row.clone()),
+        false => row.clone(),
+    };
+    repaint_borders(cx, &mut out, &rc, above)?;
+    out.cut = OptF64::some(out.cut.or(0.0));
+    if let Some(s) = out.split.as_mut() {
+        s.above = above;
+    }
+    Ok(Some(out))
+}
+
+/// [`super::grow_row`].
+pub(super) fn grow_row(cx: &mut Cx<'_, '_>, row: &RowLayout, by: f64) -> LResult<Option<RowLayout>> {
+    let Some((rc, above)) = row.rc.clone() else { return Ok(None) };
+    let mut out = row.clone();
+    let (top, foot) = (rc.band_top - out.cut.or(0.0), out.height - rc.band_bottom);
+    for it in &mut out.items.list.items {
+        match it {
+            // the shading of a cell
+            Item::Rect { y, h, .. } if (*y - top).abs() < 0.01 && (*y + *h - foot).abs() < 0.01 => *h += by,
+            _ => {}
+        }
+    }
+    out.height += by;
+    repaint_borders(cx, &mut out, &rc, above)?;
+    Ok(Some(out))
+}
+
+/// The borders of the row again, with its height as it is now; the diagonals stay.
+fn repaint_borders(cx: &mut Cx<'_, '_>, out: &mut RowLayout, rc: &Arc<RowCtx>, above: Above) -> LResult<()> {
+    let old = std::mem::take(&mut out.border_items);
+    let close = rc.band_bottom;
+    out.border_items = borders::row_borders(cx, rc, above, out.height, close)?;
+    for i in 0..old.len() {
+        if matches!(old.list.items.get(i), Some(Item::Line { x1, y1, x2, y2, .. }) if (x1 - x2).abs() > 0.1 && (y1 - y2).abs() > 0.1) {
+            out.border_items.push_same(&old, i)?;
+        }
+    }
+    if close <= 0.0 {
+        out.break_border_items = Some(borders::page_end_borders(cx, rc, out.height)?);
+    }
+    out.rc = Some((Arc::clone(rc), above));
+    Ok(())
 }

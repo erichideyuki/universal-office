@@ -54,7 +54,8 @@ impl Rect {
         [self.x0 - r.x0, self.y0 - r.y0, self.x1 - r.x1, self.y1 - r.y1].into_iter().fold(0.0, |a, d| jm::max(a, d.abs()))
     }
 
-    /// The square where two borders meet: Word draws it apart, and we do not always.
+    /// The square where two borders meet: Word draws it apart, and we do not always. It belongs to the rules it is in line
+    /// with ([`with_squares`]).
     fn small(&self) -> bool {
         self.x1 - self.x0 < THIN && self.y1 - self.y0 < THIN
     }
@@ -99,6 +100,14 @@ struct Rule {
     paint: Look,
     /// only a stroke, not dashed: Word cuts a wavy underline into pieces of 75 pt, each with its own bounds
     wave: bool,
+}
+
+/// A piece short both ways, the corner of a border for example; `own`: a rule of its own when it is in line with nothing.
+#[derive(Clone, Debug)]
+struct Piece {
+    at: Rect,
+    look: Look,
+    own: bool,
 }
 
 /// The colour of a rule and whether it is dashed (none: not in the record).
@@ -240,6 +249,8 @@ struct Thing {
 #[derive(Default)]
 struct Ours {
     rules: Vec<Rule>,
+    /// the squares in the corners of the borders, and other short pieces
+    squares: Vec<Piece>,
     things: Vec<Thing>,
     fills: Vec<(Rect, Look)>,
     /// text drawn as outlines: Word has a path (or a picture) per piece
@@ -419,10 +430,12 @@ fn ours(p: &uo_docx_layout::output::LayoutPage, layout: &Layout, boxed: impl Fn(
                         across: false,
                         plain: Plain::default(),
                     });
+                } else if r.small() {
+                    out.squares.push(Piece { at: r, look, own: true });
                 } else if let Some(rule) = Rule::of(r, look) {
                     out.rules.push(rule);
                 } else {
-                    out.fills.extend((!r.small()).then_some((r, look)));
+                    out.fills.push((r, look));
                 }
             }
             Item::Image(im) => {
@@ -512,6 +525,7 @@ fn on_page(rules: &mut Vec<Rule>, w: f64, h: f64) {
 /// What a page of Word's PDF has besides the pictures and the shapes that have a partner.
 struct Rest {
     rules: Vec<Rule>,
+    squares: Vec<Piece>,
     fills: Vec<(Rect, Look)>,
     /// pictures, metafiles and outlined shapes
     boxes: Vec<(Rect, bool)>,
@@ -538,18 +552,27 @@ fn rest(theirs: &Theirs<'_>) -> Rest {
     // (a dashed path of Word's is a border, however thick)
     let dashed = |o: &office::Object| o.paint.as_ref().is_some_and(|p| p.fill.is_none() && !p.dash.is_empty());
     let stroked = |o: &office::Object| o.paint.as_ref().is_some_and(|p| p.fill.is_none() && p.stroke.is_some());
-    let mut out = Rest { rules: Vec::new(), fills: Vec::new(), boxes: Vec::new() };
+    let mut out = Rest { rules: Vec::new(), squares: Vec::new(), fills: Vec::new(), boxes: Vec::new() };
     for (k, o) in theirs.objects.iter().enumerate() {
         let r = theirs.at[k];
-        if o.kind == "path"
+        if o.kind == "path" && r.small() && !stroked(o) && !theirs.used[k] {
+            out.squares.push(Piece { at: r, look: look(o), own: true });
+        } else if o.kind == "path"
             && let Some(rule) = match Rule::of(r, look(o)) {
                 Some(_) if stroked(o) => stroke_of(r, look(o)),
-                None if dashed(o) => stroke_of(r, look(o)),
+                None if dashed(o) && !theirs.used[k] => stroke_of(r, look(o)),
                 rule => rule,
             }
         {
             out.rules.push(rule);
-        } else if theirs.used[k] || (o.kind == "path" && (r.small() || dashed(o))) {
+        } else if theirs.used[k] {
+        } else if o.kind == "path" && (r.small() || dashed(o)) {
+            // (the bounds of a stroke have all of its width on every side, which is half of the smaller one of a short piece)
+            let t = if stroked(o) { jm::min(r.x1 - r.x0, r.y1 - r.y0) / 2.0 } else { 0.0 };
+            let level = r.x1 - r.x0 > r.y1 - r.y0;
+            let (dx, dy) = if level { (t, t / 2.0) } else { (t / 2.0, t) };
+            let at = Rect { x0: r.x0 + dx, y0: r.y0 + dy, x1: r.x1 - dx, y1: r.y1 - dy };
+            out.squares.push(Piece { at, look: look(o), own: false });
         } else if o.kind == "path" && o.paint.as_ref().is_none_or(|p| p.stroke.is_none()) {
             out.fills.push((r, look(o)));
         } else {
@@ -590,11 +613,12 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
         theirs.take(|_, r| o.effects.iter().any(|e| e.grown(12.0).holds(r)));
         d.unseen |= theirs.used.iter().filter(|u| **u).count() > before;
         let has_looks = w.objects.iter().any(|o| o.paint.is_some());
-        let Rest { mut rules, fills, boxes } = rest(&theirs);
+        let Rest { mut rules, squares, fills, boxes } = rest(&theirs);
         on_page(&mut rules, w.w, w.h);
         let gap = gap(&rules, &o.rules);
         compare_fills(i, whole(fills, has_looks, gap), whole(o.fills, has_looks, gap), &mut d);
-        compare_rules(i, join(rules, has_looks), join(o.rules, has_looks), &mut d);
+        let (rules, ours) = (with_squares(rules, squares, has_looks), with_squares(o.rules, o.squares, has_looks));
+        compare_rules(i, join(rules, has_looks), join(ours, has_looks), &mut d);
         for (r, _) in boxes {
             let near = o.things.iter().map(|t| t.at.far(&r)).reduce(jm::min);
             d.lost += lone(near);
@@ -607,9 +631,9 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
 /// The rules and the fills of the pages, by colour (none: not in the record): how many.
 type Tally = std::collections::BTreeMap<(bool, Look), usize>;
 
-fn tally(into: &mut Tally, rules: Vec<Rule>, fills: Vec<(Rect, Look)>, has_looks: bool) {
+fn tally(into: &mut Tally, rules: Vec<Rule>, squares: Vec<Piece>, fills: Vec<(Rect, Look)>, has_looks: bool) {
     let gap = gap(&rules, &[]);
-    let looks = join(rules, has_looks).into_iter().map(|r| (true, r.paint));
+    let looks = join(with_squares(rules, squares, has_looks), has_looks).into_iter().map(|r| (true, r.paint));
     for (rule, look) in looks.chain(whole(fills, has_looks, gap).into_iter().map(|f| (false, f.1))) {
         *into.entry((rule, look.filter(|_| has_looks))).or_default() += 1;
     }
@@ -665,7 +689,7 @@ pub fn compare_free(word: &[office::Page], ours_: &[&Layout]) -> Diff {
                 });
                 classes[at].of[n] += 1;
             }
-            tally(&mut counts[n], o.rules, o.fills, has_looks);
+            tally(&mut counts[n], o.rules, o.squares, o.fills, has_looks);
         }
     }
     let mut left: Vec<(usize, Rect, bool)> = Vec::new();
@@ -677,7 +701,7 @@ pub fn compare_free(word: &[office::Page], ours_: &[&Layout]) -> Diff {
         // a plain shape is a fill of Word's: one of ours has its size
         let (shapes, fills): (Vec<_>, Vec<_>) = r.fills.into_iter().partition(|(r, _)| classes.iter().any(|c| c.is(r)));
         left.extend(shapes.into_iter().map(|(r, _)| (i, r, true)));
-        tally(&mut theirs_, r.rules, fills, has_looks);
+        tally(&mut theirs_, r.rules, r.squares, fills, has_looks);
     }
     let keys: std::collections::BTreeSet<(bool, Look)> = counts.iter().chain([&theirs_]).flat_map(|t| t.keys().copied()).collect();
     for key in keys {
@@ -867,6 +891,60 @@ fn waves(rs: Vec<Rule>, by_look: bool) -> Vec<Rule> {
     out
 }
 
+/// The rules with the squares that are in line with them, as thick as they are and touch their ends: Word draws the corners
+/// of a border apart from its sides, some twice, one inside of the other.
+fn with_squares(mut rs: Vec<Rule>, mut squares: Vec<Piece>, by_look: bool) -> Vec<Rule> {
+    // (each turn takes a square or is the last)
+    loop {
+        let before = squares.len();
+        squares.retain(|Piece { at: q, look, .. }| {
+            let mut free = true;
+            for r in rs.iter_mut().filter(|r| !by_look || r.paint == *look) {
+                let (c, t, a, b) = if r.vertical {
+                    ((q.x0 + q.x1) / 2.0, q.x1 - q.x0, q.y0, q.y1)
+                } else {
+                    ((q.y0 + q.y1) / 2.0, q.y1 - q.y0, q.x0, q.x1)
+                };
+                if (c - r.c).abs() <= 0.11 && (t - r.t).abs() <= 0.06 && a <= r.b + 0.05 && b >= r.a - 0.05 {
+                    (r.a, r.b, free) = (jm::min(r.a, a), jm::max(r.b, b), false);
+                }
+            }
+            free
+        });
+        if squares.len() == before {
+            break;
+        }
+    }
+    // a short piece in line with nothing is a rule of its own
+    rs.extend(squares.into_iter().filter(|q| q.own).filter_map(|q| Rule::of(q.at, q.look)));
+    into_corners(&mut rs, by_look);
+    rs
+}
+
+/// A rule that ends at or in one that crosses it goes to the far side of it: what is painted is the same whichever of the
+/// two has the corner.
+fn into_corners(rs: &mut [Rule], by_look: bool) {
+    let long = |r: &Rule| r.b - r.a > THIN;
+    let all: Vec<Rule> = rs.iter().filter(|r| long(r)).cloned().collect();
+    for r in rs.iter_mut().filter(|r| long(r)) {
+        let (mut a, mut b) = (r.a, r.b);
+        for p in all.iter().filter(|p| p.vertical != r.vertical && !p.wave && (!by_look || p.paint == r.paint)) {
+            let (near, far) = (p.c - p.t / 2.0, p.c + p.t / 2.0);
+            if r.c + r.t / 2.0 < p.a - 0.05 || r.c - r.t / 2.0 > p.b + 0.05 {
+                continue;
+            }
+            if r.a >= near && r.a <= far + 0.13 {
+                a = jm::min(a, near);
+            }
+            if r.b <= far && r.b >= near - 0.13 {
+                b = jm::max(b, far);
+            }
+        }
+        (r.a, r.b) = (a, b);
+    }
+}
+
+/// (Word's places are whole 1/600 in: the pieces of one border may be one, 0.12 pt, apart.)
 /// Collinear pieces of the same thickness (and colour) that touch are one rule: Word cuts a border at every corner of a cell.
 fn join(rs: Vec<Rule>, by_look: bool) -> Vec<Rule> {
     let mut rs = waves(rs, by_look);
@@ -880,7 +958,7 @@ fn join(rs: Vec<Rule>, by_look: bool) -> Vec<Rule> {
     for r in rs {
         let next = |l: &&mut Rule| {
             l.vertical == r.vertical
-                && (l.c - r.c).abs() <= 0.11
+                && (l.c - r.c).abs() <= 0.13
                 && (l.t - r.t).abs() <= 0.06
                 && look(l) == look(&r)
                 && r.a <= l.b + 0.6 + 2.0 * jm::max(r.t, if r.vertical { cross_v } else { cross_h })
@@ -950,8 +1028,9 @@ pub fn dump(word: &[office::Page], layout: &Layout) {
         for item in p.page.list.items.iter().filter(|x| !matches!(x, Item::Glyphs { .. })) {
             println!("O p{} {item:?}", i + 1);
         }
-        let mut both = vec![("O", ours(p, layout, |_, _| false).rules)];
-        both.extend(word.get(i).map(|w| ("W", rest(&theirs(w)).rules)));
+        let o = ours(p, layout, |_, _| false);
+        let mut both = vec![("O", with_squares(o.rules, o.squares, true))];
+        both.extend(word.get(i).map(|w| rest(&theirs(w))).map(|r| ("W", with_squares(r.rules, r.squares, true))));
         for (side, rules) in both {
             join(rules, true).iter().for_each(|r| println!("{side} p{} {r} {:02X?}", i + 1, r.paint));
         }
@@ -973,6 +1052,18 @@ mod tests {
 
     fn flat(a: f64, b: f64) -> Rule {
         Rule { vertical: false, c: 100.0, t: 0.5, a, b, paint: None, wave: false }
+    }
+
+    #[test]
+    fn the_corners_of_a_border_belong_to_its_sides() {
+        // the corner of a 6 pt border and the piece next to it, two squares, then the side (bdrw/bdrw-t-thick)
+        let side = Rule { t: 6.0, c: 316.5, ..flat(94.2, 282.3) };
+        let square = |x0: f64| Piece { at: Rect { x0, y0: 313.5, x1: x0 + 6.0, y1: 319.5 }, look: None, own: true };
+        let whole = with_squares(vec![side.clone()], vec![square(82.2), square(82.2), square(88.2)], true);
+        assert_eq!((whole[0].a, whole[0].b), (82.2, 282.3));
+        // one of another thickness, or apart, is not
+        let apart = with_squares(vec![Rule { t: 3.0, ..side }], vec![square(88.2), square(300.0)], true);
+        assert_eq!((apart[0].a, apart[0].b), (94.2, 282.3));
     }
 
     #[test]

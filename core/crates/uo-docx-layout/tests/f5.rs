@@ -415,7 +415,12 @@ fn border_widths_and_bands() {
     assert_eq!(border_width(Some(&border("single", Some(1.0)))), 2.0);
     assert_eq!(border_width(Some(&border("single", Some(3.0)))), 7.0);
     assert_eq!(border_width(Some(&border("double", None))), 30.0);
-    assert_eq!(border_width(Some(&border("threeDEmboss", Some(4.0)))), 38.0);
+    // (Word's thin lines and small gaps are 15 tw: corpus `word/tblbdrs/gaps-*`; the frozen TS had 14 to 20)
+    assert_eq!(border_width(Some(&border("threeDEmboss", Some(4.0)))), 40.0);
+    assert_eq!(border_width(Some(&border("threeDEmboss", Some(36.0)))), 150.0);
+    assert_eq!(border_width(Some(&border("thinThickSmallGap", Some(24.0)))), 90.0);
+    assert_eq!(border_width(Some(&border("thinThickThinSmallGap", Some(24.0)))), 120.0);
+    assert_eq!(border_width(Some(&border("thinThickLargeGap", Some(12.0)))), 75.0);
     assert_eq!(border_width(Some(&border("nil", Some(4.0)))), 0.0);
     assert_eq!(border_width(None), 0.0);
     assert_eq!(border_paint_width(&border("single", Some(4.0))), 4.0 * 2.4);

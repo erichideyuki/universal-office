@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === cft-text-margin-left-0-empty
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -171,7 +170,6 @@ o path 535.18 82.8 535.66 130.94
 @+ 49 2
 
 === cft-text-margin-left-0
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -203,7 +201,6 @@ o path 535.18 82.8 535.66 197.9
 o path = 197.9 = 198.38
 
 === cft-text-margin-right-425-empty
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -258,7 +255,6 @@ o path 535.18 82.8 535.66 152.18
 @+ 49 2
 
 === cft-text-margin-right-425
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -288,7 +284,6 @@ o path 535.18 82.8 535.66 197.9
 o path = 197.9 = 198.38
 
 === cft-text-page-x5000-300-empty
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -343,7 +338,6 @@ o path 535.18 82.8 535.66 145.94
 @+ 49 2
 
 === cft-text-page-x5000-300
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

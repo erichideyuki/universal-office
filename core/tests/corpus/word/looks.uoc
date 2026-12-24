@@ -377,7 +377,6 @@ o path 78.26 284.81 79.7 305.33 =
 o path 515.74 = 517.18 = =
 
 === paragraph-shading
-@ why engine: Word fills the space between two shaded paragraphs; automatic text turns white only on a darker fill than ours (385623 and 7030A0 stay black)
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -446,7 +445,6 @@ o path = 182.78 = 201.38 D59588
 o path = 201.38 = 214.1 191919
 
 === run-shading
-@ why engine: automatic text on a dark shading of the run is white in Word, black in ours
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

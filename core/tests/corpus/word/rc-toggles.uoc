@@ -381,7 +381,6 @@ l 81.24 85.1 245.62 11.04 desligadoTesteNormalfalsedepois
 l 103.82 = 195.62 = DoisestilosFimdoteste.
 
 === tv-bdr
-@ why engine: a border around characters makes the line higher (0.4 pt before it, 0.7 pt after) and moves its text by its width
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

@@ -13,16 +13,19 @@
 //! filled as the boxes are laid out, so a box of the same chain met again while its chain is being
 //! laid out gets what is there — the TS `Map` is set before it is filled).
 
+use std::sync::Arc;
+
 use indexmap::IndexMap;
 
 use crate::error::{LResult, LayoutError, LimitKind};
 use crate::items::{PassItems, PassLine};
 use crate::keys::{ChainId, LParaId, PageIx, RunKey, TbKey};
 use crate::ldoc::LDoc;
-use crate::model::{DrawingTextbox, Run, Table};
+use crate::model::{DrawingTextbox, JsNumber, Run, Table, TblPr, WidthSpec};
 use crate::output::{LineRef, LineStory, RefPath};
 use crate::para::{FieldSource, ParaEnv};
 use crate::table::CellContent;
+use crate::word::obj::{delete, set};
 use uo_jsnum::math as jm;
 use uo_render::OptF64;
 
@@ -47,7 +50,8 @@ enum RBlock<'a> {
     /// `sliceParagraphFrom(p, off)`
     Slice(RtPara),
     /// `{ ...t, rows: t.rows.slice(from) }` of a model table (slices of slices add up)
-    Rows(&'a Table, usize),
+    /// (Word: with the columns it had in the first box, when they are known)
+    Rows(&'a Table, usize, Option<Vec<f64>>),
 }
 
 /// Wave 7c (W, item 3): the cut of a chain's content when `split_content` keeps nothing in the box — without the widow
@@ -204,8 +208,8 @@ fn remap_lines(lines: Vec<PassLine>, map: &[u32], cont: u32, rows: u32) -> Vec<P
 /// `{ ...t, rows: t.rows.slice(from) }`: an owned copy of a model table without its first rows
 /// (the same object identity as the TS copy needs: the table id and the cells' paragraphs keep
 /// their ids, so `cellNb`, re-assigned before each layout, and the derived paragraphs are found).
-fn rows_copy(t: &Table, from: usize) -> Table {
-    Table {
+fn rows_copy(t: &Table, from: usize, grid: Option<&[f64]>) -> Table {
+    let mut out = Table {
         r#type: t.r#type,
         rows: t.rows.get(from..).unwrap_or(&[]).to_vec(),
         grid_cols_twips: t.grid_cols_twips.clone(),
@@ -216,7 +220,31 @@ fn rows_copy(t: &Table, from: usize) -> Table {
         keys: t.keys.clone(),
         id: t.id,
         word_tbl_pr: t.word_tbl_pr.clone(),
+    };
+    let Some(grid) = grid else { return out };
+    // the widths are set: a fixed table with this grid
+    let fixed = |p: Option<&Arc<TblPr>>| {
+        let mut p = p.map_or_else(TblPr::default, |p| (**p).clone());
+        let w = grid.iter().fold(0.0, |a, w| a + w);
+        set(&mut p, "tblW", |p| p.tbl_w = Some(WidthSpec { w: JsNumber::Num(w), r#type: "dxa".into(), ..WidthSpec::default() }));
+        set(&mut p, "tblLayout", |p| p.tbl_layout = Some("fixed".into()));
+        Arc::new(p)
+    };
+    out.word_tbl_pr = out.word_tbl_pr.as_ref().map(|p| fixed(Some(p)));
+    out.tbl_pr = Some(fixed(out.tbl_pr.as_ref()));
+    out.grid_cols_twips = grid.iter().map(|w| JsNumber::Num(*w)).collect();
+    for c in out.rows.iter_mut().flat_map(|r| &mut r.cells) {
+        if let Some(tc) = c.tc_pr.as_mut().filter(|tc| tc.tc_w.is_some()) {
+            delete(Arc::make_mut(tc), "tcW");
+        }
     }
+    out
+}
+
+/// The columns of the table that is block `j` of the content.
+fn grid_of(cx: &Cx<'_, '_>, c: &CellContent, j: f64) -> Option<Vec<f64>> {
+    let of_table = |n: &&crate::table::NestRow| n.lines.iter().any(|l| super::js_eq(block_num(&l.at), j));
+    c.nest.iter().flatten().filter(|_| !cx.opts.ts_table_borders).find(of_table)?.row.grid()
 }
 
 impl Engine {
@@ -296,7 +324,7 @@ impl Engine {
                 let owned: Vec<Table> = rem
                     .iter()
                     .filter_map(|b| match b {
-                        RBlock::Rows(t, from) => Some(rows_copy(t, *from)),
+                        RBlock::Rows(t, from, grid) => Some(rows_copy(t, *from, grid.as_deref())),
                         _ => None,
                     })
                     .collect();
@@ -421,12 +449,12 @@ impl Engine {
                         Some(RBlock::Table(t)) if row > 0.0 => {
                             let r = super::index_of(row).ok_or(LayoutError::Internal("chain: row"))?;
                             rows = if ju == 0 { cur_rows } else { 0 }.saturating_add(u32::try_from(r).unwrap_or(u32::MAX));
-                            rem = std::iter::once(RBlock::Rows(t, r)).chain(rest()).collect();
+                            rem = std::iter::once(RBlock::Rows(t, r, grid_of(cx, &c, j))).chain(rest()).collect();
                         }
-                        Some(RBlock::Rows(t, from)) if row > 0.0 => {
+                        Some(RBlock::Rows(t, from, grid)) if row > 0.0 => {
                             let r = super::index_of(row).ok_or(LayoutError::Internal("chain: row"))?;
                             rows = if ju == 0 { cur_rows } else { 0 }.saturating_add(u32::try_from(r).unwrap_or(u32::MAX));
-                            rem = std::iter::once(RBlock::Rows(t, from.saturating_add(r))).chain(rest()).collect();
+                            rem = std::iter::once(RBlock::Rows(t, from.saturating_add(r), grid.clone())).chain(rest()).collect();
                         }
                         _ => rem = blocks.get(ju..).unwrap_or(&[]).to_vec(),
                     }

@@ -375,6 +375,9 @@ pub struct LayoutOptions {
     /// order; the default `false` follows Word, for which a `w:tblStyle` naming an existing table style AFTER other
     /// children discards the direct properties read before it. Strict replays only.
     pub ts_tbl_style_order: bool,
+    /// Conformance corpus (2026-12, `word/tblbdrs` and the groups it names; record "Tables against Word: borders"): `true` =
+    /// the frozen TS's borders, cell margins and shading; the default `false` follows Word. Strict replays only.
+    pub ts_table_borders: bool,
 }
 
 impl LayoutOptions {
@@ -436,6 +439,7 @@ impl LayoutOptions {
             ts_cell_float_no_clamp: true,
             ts_gap_word_any_mode: true,
             ts_tbl_style_order: true,
+            ts_table_borders: true,
             ..self
         }
     }
@@ -512,6 +516,7 @@ impl Default for LayoutOptions {
             ts_cell_float_no_clamp: false,
             ts_gap_word_any_mode: false,
             ts_tbl_style_order: false,
+            ts_table_borders: false,
         }
     }
 }

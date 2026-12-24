@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === cs2-0-thick-mar0
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -181,7 +180,6 @@ o path 385.15 126.86 388.15 142.46
 @+ 84 2
 
 === cs2-100-thick-mar0
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -740,7 +738,6 @@ l 179.18 = = = L3HxgC1
 l 211.82 85.1 141.25 = DepoisHxg
 
 === cs2-200-thick
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -799,7 +799,6 @@ o path 472.18 359.69 472.66 397.61
 @+ 98 2
 
 === lk-table2
-@ why engine: a table in a linked text box is 9 pt narrower than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

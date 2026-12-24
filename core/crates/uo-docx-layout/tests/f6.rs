@@ -651,7 +651,7 @@ fn limits_stop_explosions() {
 #[test]
 fn fixed_widths_and_cell_boxes() {
     let doc = Document::default();
-    let o = LayoutOptions::default();
+    let strict = LayoutOptions::default().ts_strict();
     let tc = |w: f64| TcPr { tc_w: Some(dxa(w)), ..TcPr::default() };
     let t = table(
         1,
@@ -659,11 +659,16 @@ fn fixed_widths_and_cell_boxes() {
         &[2000.0, 3000.0],
         TblPr { tbl_layout: Some("fixed".into()), ..TblPr::default() },
     );
-    let tl = with_cx(&doc, &o, |cx| {
-        let mut host = Synth::new(&o);
-        let at = LineRef { story: LineStory::Body, path: RefPath(vec![4].into()) };
-        layout_table(cx, &mut host, &t, 1440.0, 9000.0, &at).unwrap()
-    });
+    let lay = |o: &LayoutOptions| {
+        with_cx(&doc, o, |cx| {
+            let mut host = Synth::new(o);
+            let at = LineRef { story: LineStory::Body, path: RefPath(vec![4].into()) };
+            layout_table(cx, &mut host, &t, 1440.0, 9000.0, &at).unwrap()
+        })
+    };
+    // Word: no table style, no cell margins (corpus `word/looks/table`)
+    assert_eq!(lay(&LayoutOptions::default()).x, 1440.0);
+    let tl = lay(&strict);
     assert_eq!(tl.width, 5000.0);
     let cells = tl.rows[0].cells.as_ref().unwrap();
     assert_eq!((cells[0].w, cells[1].w), (2000.0, 3000.0));
