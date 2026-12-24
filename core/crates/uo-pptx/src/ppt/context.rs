@@ -24,7 +24,8 @@ pub struct ConvertOptions {
     /// clock (`new Date()`, local time); a wasm module has none, so the host passes it. `None`
     /// takes the UTC date of the system clock where there is one.
     pub today: Option<(i32, u32, u32)>,
-    /// Charts (embedded `Excel.Chart` OLE objects) as the TS converts them: the fallback picture the `.ppt` keeps.
+    /// What PowerPoint reads and the TS did not, as the TS converts it: charts (embedded `Excel.Chart` OLE objects) and text boxes
+    /// in columns as the fallback picture the `.ppt` keeps, East Asian vertical text as rotated text.
     /// PowerPoint (measured, Slides wave 5: `Shape.Type` = msoChart, `HasChart`) opens them as native charts from the
     /// BIFF8 chart substream of the embedded workbook (`uo_charts::biff`). Default: false (PowerPoint).
     pub ts_ppt_charts: bool,

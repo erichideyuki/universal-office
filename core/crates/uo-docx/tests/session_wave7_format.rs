@@ -210,42 +210,34 @@ fn insert_custom_inline_one_object_run() {
 fn open_odt_round_trip() {
     let (mut s, _cx) = doc();
     let _ = &mut s;
-    // the .odt of the session's document, opened again: the same paragraphs, saved as a .docx from scratch
+    // the .odt of the session's document, opened again: the same paragraphs, saved as a .docx
     let odt = uo_docx::odf::write_odt::write_odt(s.document(), &uo_docx::odf::write_odt::OdtOptions::default()).unwrap();
     let mut o = Session::open_odt(&odt, OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
     assert_eq!(text(&o, 0), "Hello World");
     assert_eq!(text(&o, 1), "second line");
-    assert!(o.styles_store().xml().is_none(), "no styles part (the TS DocStyles(null))");
+    assert!(o.styles_store().xml().is_some(), "the styles of the .odt are the document's (the TS had DocStyles(null))");
     let docx = o.save_docx().unwrap();
     let back = Session::open(docx, OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
     assert_eq!(text(&back, 1), "second line");
 }
 
-/// `stylesEditable()` (universal-write.ts 4582) after `loadOdt`: `listStyles` lists the ODF's paragraph styles (4156),
-/// `styleFormatting` is null (4176), the style commands refuse and using a built-in defines nothing (fix round 2).
+/// The styles of an `.odt` are the document's: listed, changed and written back under their names (the TS read them without a
+/// sheet, and they were read-only).
 #[cfg(feature = "odf")]
 #[test]
-fn odt_styles_are_read_only() {
-    use uo_docx::session::ops::styles::{CreateStyleSpec, DefaultFont};
+fn odt_styles_are_the_documents() {
+    use uo_docx::odf::write_odt::{OdtOptions, write_odt};
+    use uo_docx::session::ops::styles::CreateStyleSpec;
     let (s, _cx) = doc();
-    assert_eq!(s.loaded_format(), "docx");
-    assert!(s.styles_editable() && !s.odt_style_list() && s.style_formatting_available());
-    let odt = uo_docx::odf::write_odt::write_odt(s.document(), &uo_docx::odf::write_odt::OdtOptions::default()).unwrap();
+    let odt = write_odt(s.document(), &OdtOptions::default()).unwrap();
     let mut o = Session::open_odt(&odt, OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
     let mut cx = Cx::new();
     assert_eq!(o.loaded_format(), "odt");
-    assert!(!o.styles_editable() && o.odt_style_list() && !o.style_formatting_available());
-    let list = o.style_list_entries();
-    assert!(!list.is_empty(), "the ODF's paragraph styles");
-    assert!(list.iter().all(|e| !e.built_in && e.defined && e.kind == "paragraph" && e.quick && !e.in_use && e.id != "docDefaults"));
-    assert_eq!(o.create_style(&CreateStyleSpec { name: "Meu Estilo".into(), ..CreateStyleSpec::default() }).unwrap(), None);
-    assert!(!o.rename_style(&list[0].id, "Outro").unwrap());
-    assert!(!o.delete_style(&list[0].id).unwrap());
-    assert!(!o.set_default_font(&DefaultFont { size_pt: Some(14.0), ..DefaultFont::default() }).unwrap());
-    assert!(!o.update_style_from_selection(None).unwrap());
-    // a built-in applied: the paragraph takes the id, the sheet stays absent (no `ensureDefined`)
-    run(&mut o, &mut cx, Command::Style(StyleCmd::ApplyStyle { style_id: Some("Ttulo1".into()) }));
-    run(&mut o, &mut cx, Command::Style(StyleCmd::EnsureBuiltinStyle { name: "heading 2".into() }));
-    assert!(o.styles_store().xml().is_none(), "the .odt sheet is not edited");
-    assert_eq!(o.style_list_entries(), list);
+    assert!(o.styles_editable() && !o.odt_style_list() && o.style_formatting_available());
+    let id = o.create_style(&CreateStyleSpec { name: "Meu Estilo".into(), ..CreateStyleSpec::default() }).unwrap().expect("a style");
+    run(&mut o, &mut cx, Command::Style(StyleCmd::ApplyStyle { style_id: Some(id) }));
+    let odt = write_odt(o.document(), &OdtOptions::default()).unwrap();
+    let again = Session::open_odt(&odt, OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
+    let list = again.style_list_entries();
+    assert!(list.iter().any(|e| e.name == "Meu Estilo" && e.in_use), "{list:?}");
 }

@@ -135,39 +135,16 @@ files/edits	documents=10
 files/edits/font-change	paragraphs=1.11
 files/formulas	documents=2
 files/odt	documents=12 in-part=12
-files/odt/characters	again.p.style=6 again.sect.page=1 r.highlight=5 r.shd=5
-files/odt/image	again.p.style=4 again.sect.page=1
-files/odt/links	again.p.style=4 again.sect.page=1 field=2
-files/odt/lists	again.p.style=22 again.sect.page=1 p.first=5 p.left=7.5 p.num=5.32
-files/odt/notes	again.p.style=4 again.sect.page=1 again.story=1 again.text=2 story=2 text=5.64
-files/odt/page	again.p.style=2 again.sect.page=1 field=1 sect.page=1 story=2 text=4
-files/odt/paragraphs	again.sect.page=1 p.border-bottom=1.47 p.border-left=1.47 p.border-right=1.47 p.border-top=1.47 p.line=1 p.style=18
-files/odt/styles	again.p.style=3.92 again.sect.page=1 p.keepNext=2 p.outline=2 p.style=3.56 r.color=20
-files/odt/table	again.p.style=14 again.sect.page=1 cell.valign=2 cell.w=8
-files/odt/table-merged	again.p.style=16 again.sect.page=1 cell=1 cell.merge=2 cell.w=14 text=2
-files/odt/text	again.p.style=10 again.sect.page=1 text=1.03
-files/odt/text-box	again.p.style=2 again.sect.page=1 box=1 text=1.07
 files/ppt	documents=10
 files/ppt/lo-stress-shapes	sp.flipV=1 sp.geom=7.29
-files/ppt/pb-texto-2	pic=1 sp=1 sp.vert=1.5 text=16
 files/revisions	documents=64
-files/revisions/join-props-untracked	paragraphs=1.06
-files/revisions/other-del-all	paragraphs=1.31
 files/revisions/size-font	paragraphs=1.07
 files/sweep	documents=3
-files/sweep/word	html:box=100 html:lab/lab-mention=1 html:numbering2/ovr-after-virtual=2 html:numbering2/ovr-parent-start=2 html:numbering2/ovr-pending-other=3 html:numbering2/ovr-start5=2 html:numbering2/skip-noref=2 html:numbering2/skip-parent=6 html:numbering2/skip-start10=2 html:wc-lists27/b27-deep-first=2 html:wc-lists27/b27-deep-first-ovr=1 md:box=100 md:lab/lab-mention=1 md:nested=100 odt-docx:box=99.23 odt:box=0.9 odt:lab/lab-mention=1 odt:note=99.25
+files/sweep/word	html:lab/lab-mention=1 md:lab/lab-mention=1 odt:lab/lab-mention=1
 files/xls	documents=14 in-part=3
-files/xls/a-cells	c.f=8.44 values=11.67
 files/xls/b-book	values=2
-files/xls/biff5-demo	c.f=5 c.v=5 values-lost=5
-files/xls/biff5-gaps	c.fill=1.14 col=1 sheet.dh=1.03
-files/xls/c-styles	row.h=1.12
-files/xls/d-sheet	c.color=9.85 cond=12 sheet.filter2=1 sheet.split=1
-files/xls/e-charts	c=18 chart=7 chart.axes=9.15 chart.legend=26 chart.title=10.45 chart.type=15.66 draw=7 draw.at=23.86 draw.off=18.98 ser=42 ser.bubbleSize=6 ser.cat=7.11 ser.tx=8 ser.val=7.11 ser.xVal=6 ser.yVal=6 sheet.dh=2 sheet.showGridLines=2 sheet.showZeros=2
-files/xls/f-shapes	draw.at=18.86 draw.fill=106.45 draw.line=10.76 draw.lw=167.5 draw.off=19.32 row.h=1.01
-files/xls/xls1-0040	c.f=9.11 cond=2 values=21.2
-files/xls/xls1-0058	c.f=4.85 cond=4 values=11.5
-files/xls/xls1-0073	c.f=13.97 values=27.98
+files/xls/biff5-gaps	c.fill=1.14
+files/xls/xls1-0073	values=4
 playback/decks	documents=21 in-part=6
 playback/decks/pb-config	seen=1
 playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
@@ -254,12 +231,9 @@ sheet/print/s-demo	p1:far=0.66 p1:moved=0.66
 sheet/print/s-showcase	p11:drawing-far=4.72 p11:drawing-moved=44.19 p11:drawing-parts=55.07 p11:drawing-parts-lost=3 p12:drawing-far=5.55 p12:drawing-moved=28.07 p12:drawing-parts=163.03 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edge-look=7.69 p1:edges=0.01 p2:far=0.74 p2:moved=0.74 p3:far=5.86 p3:moved=22.13 p4:edge-look=0.7 p4:far=2.69 p4:moved=4.74 p5:edges=0.04 p5:far=1.13 p5:moved=1.13
 sheet/text	documents=4
 sheet/values	documents=12 in-part=2
-sheet/values/a-cells	Valores!H11=1 Valores!H21=16 Valores!Q1=16 Valores!Q2=16 Valores!R1=16 Valores!R2=16 Valores!S1=16
+sheet/values/a-cells	Valores!H11=1
 sheet/values/b-book	D1904!B1:circular=1 D1904!B2:circular=1
-sheet/values/biff5-demo	1:D2:formula=6 1:D6:formula=11
-sheet/values/xls1-0040	Plan1!E16=16 Plan1!E3=16 Plan1!E31=2 Plan1!E40=2 Plan1!E46=16 Plan1!E64=2 Plan1!F15=16 Plan1!F21=16 Plan1!F31=2 Plan1!F32=16 Plan1!F46=16 Plan1!P2=16 Plan1!P3=16
-sheet/values/xls1-0058	Plan1!E17=16 Plan1!F5=16 Plan1!F8=16 Plan1!F9=16 Plan1!P2=16 Plan1!P3=16
-sheet/values/xls1-0073	Plan1!E13=16 Plan1!E34=16 Plan1!E45=16 Plan1!F23=16 Plan1!F24=16 Plan1!F28=16 Plan1!F4=16 Plan1!F9=16 Plan1!G2=16 Plan1!G25=16 Plan1!G28=16 Plan1!G38=16 Plan1!G44=16 Plan1!Q2=16 Plan1!Q3=16
+sheet/values/xls1-0073	Plan1!E45=16 Plan1!G44=16
 slides/b1a	documents=38 in-part=36
 slides/b1a/0003	boxes=53 boxes-extra=6 boxes-far=239.36 boxes-moved=8 boxes-moved-by=56.79 chars=3 colours=15 colours-by=1499 dx=61.03 dy=36.57 edits=53 extra=10 lines=7 links=2 links-moved=12 links-moved-by=502.8 moved=17 moved-by=185.78 paint=5 paint-by=736 pictures=1 pictures-by=89.33 shapes=3 shapes-by=528 sizes=2 sizes-by=36.21 stroke=2 stroke-by=1.9 width=3 width-by=9.88
 slides/b1a/0010	boxes=403 boxes-extra=318 boxes-far=7880.17 boxes-moved=7 boxes-moved-by=21.52 chars=8 colours=14 colours-by=126 dx=69.24 dy=6.26 edits=10 extra=5 lines=4 links=10 links-moved=6 links-moved-by=166.46 moved=14 moved-by=66.26 paint=134 paint-by=23673 shapes=52 shapes-by=5012 stroke=33 stroke-by=6.21 width=7 width-by=92.71
@@ -377,9 +351,9 @@ slides/ppt/lo-stress-shapes	boxes=11 boxes-extra=13 boxes-far=167.46 boxes-moved
 slides/ppt/lo-wordart-test	boxes=11 boxes-extra=5 boxes-far=126.85 chars=40 dy=0.53 edits=40 lines=1 moved=1 moved-by=0.54 shapes=5 shapes-by=194
 slides/ppt/pb-graficos-partes	boxes=3 boxes-extra=3 boxes-far=34.96 boxes-moved=86 boxes-moved-by=151.91 colours=6 colours-by=534 dx=7.57 dy=0.71 moved=46 moved-by=46.62
 slides/ppt/pb-midia	boxes-moved=25 boxes-moved-by=40.04 dy=0.71 moved=6 moved-by=4.91
-slides/ppt/pb-texto-2	boxes-extra=1 chars=33 dx=3.52 dy=3.58 edits=33 lines=8 moved=3 moved-by=21.31
+slides/ppt/pb-texto-2	dx=3.52 dy=3.58 moved=3 moved-by=21.31
 slides/ppt/pb-trajetorias	chars=2 edits=2 emoji=2 extra=2 lines=2
-slides/ppt/showcase_animado	boxes=131 boxes-extra=65 boxes-far=996.13 boxes-moved=102 boxes-moved-by=574.94 chars=135 colours=99 colours-by=4810 dx=20.67 dy=117.99 edits=137 extra=5 lines=11 moved=70 moved-by=325.47 paint=72 paint-by=5707 pictures=11 pictures-by=110.92 shapes=14 shapes-by=1542 stroke=33 stroke-by=8.25 width=4 width-by=10.43
+slides/ppt/showcase_animado	boxes=129 boxes-extra=64 boxes-far=996.13 boxes-moved=103 boxes-moved-by=576.87 chars=25 colours=99 colours-by=4810 dx=20.67 dy=117.99 edits=27 extra=5 lines=5 moved=70 moved-by=325.47 paint=72 paint-by=5707 pictures=11 pictures-by=110.92 shapes=14 shapes-by=1542 stroke=33 stroke-by=8.25 width=4 width-by=10.43
 slides/rtl	documents=10
 slides/rtl/bullets	chars=2 edits=2 extra=1 lines=1 pieces=1 pieces-by=1.01
 slides/rtl/columns	dx=307.57 dy=147.64 moved=12 moved-by=327.7 pieces=3 pieces-by=238.26

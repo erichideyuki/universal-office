@@ -85,6 +85,7 @@ mod ct {
     pub const BOPPOP: u16 = 0x1061;
     pub const SIINDEX: u16 = 0x1065;
     pub const GELFRAME: u16 = 0x1066;
+    pub const CRTLAYOUT12: u16 = 0x089d;
 }
 
 /// Nesting of BEGIN/END followed (`stack.length > 64`).
@@ -527,6 +528,7 @@ struct SeriesData {
     cat_fmt: Option<String>,
     cats_numeric: bool,
     bubbles: Option<Vec<Option<f64>>>,
+    bubble_ref: Option<String>,
     node: NodeId,
     group: usize,
 }
@@ -722,6 +724,7 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
             cat_fmt: None,
             cats_numeric: false,
             bubbles: None,
+            bubble_ref: None,
             node: s,
             group: t.kid(Some(s), ct::SERTOCRT).map_or(0, |k| usize::from(t.rd(k).u16(0))),
         };
@@ -792,7 +795,8 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
                     }
                 }
                 3 if has_vals => {
-                    if let Some((vals, _)) = resolved {
+                    if let Some((vals, rf)) = resolved {
+                        sd.bubble_ref = rf;
                         sd.bubbles = Some(
                             vals.iter().map(|c| c.as_ref().and_then(|c| if let CellVal::Num(n) = c.v { Some(n) } else { None })).collect(),
                         );
@@ -829,6 +833,7 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
     let mut ax_id = 100_000u32;
     let mut axes_xml: Vec<String> = Vec::new();
     let mut parent_axes: HashMap<NodeId, [u32; 2]> = HashMap::new();
+    let mut depth_axes: HashMap<NodeId, u32> = HashMap::new();
     let mut titles: HashMap<u16, NodeId> = HashMap::new(); // OBJECTLINK → TEXT
     let mut title_nodes = t.kids_of(Some(chart), ct::TEXT);
     for &p in &parents {
@@ -908,6 +913,16 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
             xy,
             None,
         ));
+        // the series one behind the other: the third axis has their names
+        if in_depth(&t, gr) {
+            let z_axis = axes.iter().copied().find(|&a| t.rd(a).u16(0) == 2);
+            depth_axes.insert(ap, ax_id);
+            let axis = axis_xml(g, &t, z_axis, AxKind::Cat, ax_id, ids[1], "b", false, &axis_text, None, None, true, false, None);
+            // what a category axis has and this one has not
+            let end = axis.find("<c:auto ").unwrap_or(axis.len());
+            axes_xml.push(format!("{}</c:serAx>", axis[..end].replace("c:catAx>", "c:serAx>")));
+            ax_id += 1;
+        }
     }
 
     // ── groups → c:xxxChart ──
@@ -915,7 +930,8 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
     let mut order = 0usize;
     for (gi, gr) in groups.iter().enumerate() {
         let sers: Vec<usize> = (0..series.len()).filter(|&i| series[i].group == gi).collect();
-        if sers.is_empty() {
+        // a group that lost its series, but not a chart that has none yet
+        if sers.is_empty() && !series.is_empty() {
             continue;
         }
         let tr = t.rd(gr.type_node);
@@ -932,6 +948,8 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
                     "percentStacked"
                 } else if grbit & 2 != 0 {
                     "stacked"
+                } else if in_depth(&t, gr) {
+                    "standard"
                 } else {
                     "clustered"
                 };
@@ -1030,7 +1048,8 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
             Kind::Radar => "c:radarChart",
             Kind::Pie => "",
         };
-        plot.push_str(&format!("{xml}<c:axId val=\"{}\"/><c:axId val=\"{}\"/></{close}>", ids[0], ids[1]));
+        let third = depth_axes.get(&gr.parent).map(|id| format!("<c:axId val=\"{id}\"/>")).unwrap_or_default();
+        plot.push_str(&format!("{xml}<c:axId val=\"{}\"/><c:axId val=\"{}\"/>{third}</{close}>", ids[0], ids[1]));
     }
     if plot.is_empty() {
         return None;
@@ -1073,7 +1092,8 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
         && t.rd(tt).u16(24) & 0x40 == 0
     {
         let mut text = series_text(&t, Some(tt));
-        if text.is_none() && series.len() == 1 {
+        // the name of the only series, or of the one a pie shows
+        if text.is_none() && (series.len() == 1 || groups.first().is_some_and(|g| g.kind == Kind::Pie)) {
             text = series[0].name.clone();
         }
         if let Some(text) = text.filter(|x| !x.is_empty()) {
@@ -1089,7 +1109,10 @@ pub fn chart_space_xml(ctx: &ChartContext<'_>, records: Vec<ChartRec>) -> Option
     let lg_node = groups.iter().find_map(|x| t.kid(Some(x.node), ct::LEGEND));
     if let Some(lg) = lg_node {
         let lr = t.rd(lg);
-        let pos = ["b", "tr", "t", "r", "l"].get(usize::from(lr.u8(16))).copied().unwrap_or("r");
+        // Excel 2007+ writes the place apart (CRTLAYOUT12, bits 1 to 4) and "not docked" in the legend
+        let place = t.kid(Some(lg), ct::CRTLAYOUT12).map(|l| (t.rd(l).u16(16) >> 1) & 0xf);
+        let place = place.unwrap_or_else(|| u16::from(lr.u8(16)));
+        let pos = ["b", "tr", "t", "r", "l"].get(usize::from(place)).copied().unwrap_or("r");
         let lt = t.kid(Some(lg), ct::TEXT);
         let lf = t.kid(Some(lg), ct::FRAME);
         let lsp = match lf {
@@ -1318,7 +1341,8 @@ fn series_xml(g: &XlsGlobals, t: &Tree, s: &SeriesData, kind: Kind, varied: bool
     ));
     if kind == Kind::Bubble {
         let bubbles: Vec<Option<f64>> = s.bubbles.clone().unwrap_or_else(|| s.vals.iter().map(|_| Some(1.0)).collect());
-        x.push_str(&format!("<c:bubbleSize><c:numRef><c:f/>{}</c:numRef></c:bubbleSize>", num_xml(&bubbles, "General")));
+        let of = xml_text_s(s.bubble_ref.as_deref().unwrap_or(""));
+        x.push_str(&format!("<c:bubbleSize><c:numRef><c:f>{of}</c:f>{}</c:numRef></c:bubbleSize>", num_xml(&bubbles, "General")));
     }
     if matches!(kind, Kind::Line | Kind::Scatter) {
         let smooth = t.kid(own, ct::SERFMT).is_some_and(|k| t.rd(k).u16(0) & 1 != 0);
@@ -1326,6 +1350,13 @@ fn series_xml(g: &XlsGlobals, t: &Tree, s: &SeriesData, kind: Kind, varied: bool
     }
     x.push_str("</c:ser>");
     x
+}
+
+/// Whether the series of a 3D group stand one behind the other: no stacking, and no fCluster in the CHART3D.
+fn in_depth(t: &Tree, gr: &GroupInfo) -> bool {
+    let d3 = t.kid(Some(gr.node), ct::D3);
+    let stacked = t.rd(gr.type_node).u16(if gr.kind == Kind::Bar { 4 } else { 0 }) & if gr.kind == Kind::Bar { 6 } else { 3 } != 0;
+    matches!(gr.kind, Kind::Bar | Kind::Line | Kind::Area) && !stacked && d3.is_some_and(|d| t.rd(d).u16(12) & 2 == 0)
 }
 
 const TICK_MARK: [&str; 4] = ["none", "in", "out", "cross"];
@@ -1603,6 +1634,7 @@ fn axis_xml(
     let mut axis_line = format!("<a:ln w=\"9525\">{}</a:ln>", solid("#000000"));
     let mut major = String::new();
     let mut minor = String::new();
+    let mut deleted = ax.is_none();
     let kids: &[NodeId] = ax.map_or(&[], |a| &t.n(a).kids);
     for (i, &k) in kids.iter().enumerate() {
         if t.n(k).t != ct::AXISLINEFORMAT {
@@ -1610,7 +1642,11 @@ fn axis_xml(
         }
         let lf = kids.get(i + 1).copied().filter(|&n| t.n(n).t == ct::LINEFORMAT);
         match t.rd(k).u16(0) {
-            0 => axis_line = ln_xml(g, t, lf, "#000000", 9525),
+            0 => {
+                axis_line = ln_xml(g, t, lf, "#000000", 9525);
+                // fAxisOn: without it the axis is not shown
+                deleted |= lf.is_some_and(|l| t.rd(l).u16(8) & 4 == 0);
+            }
             1 => major = format!("<c:majorGridlines><c:spPr>{}</c:spPr></c:majorGridlines>", ln_xml(g, t, lf, "#000000", 9525)),
             2 => minor = format!("<c:minorGridlines><c:spPr>{}</c:spPr></c:minorGridlines>", ln_xml(g, t, lf, "#000000", 9525)),
             _ => {}
@@ -1648,7 +1684,7 @@ fn axis_xml(
     }
     let mut x = format!(
         "<{tag}><c:axId val=\"{id}\"/><c:scaling>{scaling}</c:scaling><c:delete val=\"{}\"/><c:axPos val=\"{pos}\"/>{major}{minor}{title}{num_fmt}<c:majorTickMark val=\"{major_t}\"/><c:minorTickMark val=\"{minor_t}\"/><c:tickLblPos val=\"{lbl_pos}\"/><c:spPr><a:noFill/>{axis_line}</c:spPr>{}<c:crossAx val=\"{cross}\"/>{crosses}",
-        i32::from(ax.is_none()),
+        i32::from(deleted),
         tx_pr(&tp, rot)
     );
     if kind == AxKind::Cat && date.is_some() {

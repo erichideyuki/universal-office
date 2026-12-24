@@ -51,6 +51,8 @@ pub const RUN_FRAGMENT: u32 = 2;
 pub const RUN_UNCOMPRESSED: u32 = 4;
 /// Run flag: the title is given.
 pub const RUN_TITLE: u32 = 8;
+/// Markdown and HTML with the losses of the frozen TS (`HtmlOptions::ts_losses`), for the replay of its capture.
+pub const RUN_TS_LOSSES: u32 = 16;
 
 /// Open flag: trusted input.
 pub const OPEN_TRUSTED: u32 = 1;
@@ -298,13 +300,14 @@ impl UoDocxExport {
         match format {
             EXPORT_MARKDOWN => {
                 let ed = ExportDoc::from_document(&self.opened.doc);
-                uo_docx::export::to_markdown(&ed, &MarkdownOptions { title, images })
+                uo_docx::export::to_markdown(&ed, &MarkdownOptions { title, images, ts_losses: flags & RUN_TS_LOSSES != 0 })
                     .map(String::into_bytes)
                     .map_err(|e| (export_status(&e), e.to_string()))
             }
             EXPORT_HTML => {
                 let ed = ExportDoc::from_document(&self.opened.doc);
-                let o = HtmlOptions { full_document: Some(flags & RUN_FRAGMENT == 0), title, images };
+                let o =
+                    HtmlOptions { full_document: Some(flags & RUN_FRAGMENT == 0), title, images, ts_losses: flags & RUN_TS_LOSSES != 0 };
                 Ok(uo_docx::export::to_html(&ed, &o).into_bytes())
             }
             EXPORT_PDF => self.pdf(flags, now_ms, tz_offset_min),

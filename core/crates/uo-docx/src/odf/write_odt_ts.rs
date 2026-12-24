@@ -1,4 +1,5 @@
-//! docx-core `odf/write-odt.ts`: `writeOdt`, the OpenDocument Text writer. It takes the document and
+//! docx-core `odf/write-odt.ts`: `writeOdt`, the OpenDocument Text writer of 0.9, which writes the direct formatting only. Kept
+//! for the replays of the TS captures: the product writes with `super::write_odt`. It takes the document and
 //! gives the bytes of a valid ODF package to open in LibreOffice or Office:
 //!
 //! - `mimetype` (stored, the FIRST entry: an ODF requirement);
@@ -37,22 +38,7 @@ use crate::pvec::PVec;
 use crate::u16buf::U16Buf;
 
 use super::reader::{MAX_COLUMNS, ODT_MIMETYPE};
-
-/// How `writeOdt` treats images (`WriteOdtOptions.images`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum OdtImages {
-    /// include them in `Pictures/` (default)
-    #[default]
-    Embed,
-    /// drop them
-    Omit,
-}
-
-/// `WriteOdtOptions`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct OdtOptions {
-    pub images: OdtImages,
-}
+use super::write_odt::{OdtImages, OdtOptions};
 
 /// How deep tables and text boxes may nest in what the writer is given (the reader stops its own
 /// nesting at 64 and reads the rest as text); past it the save fails, where the TS recurses until

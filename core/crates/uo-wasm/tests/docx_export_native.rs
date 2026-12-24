@@ -110,10 +110,16 @@ fn html_and_markdown_are_the_exporters_over_the_reader() {
     assert_eq!(String::from_utf8(h.run(EXPORT_HTML, 0, None, 0.0, 0).unwrap()).unwrap(), html);
     let frag = uo_docx::export::to_html(
         &ed,
-        &uo_docx::export::HtmlOptions { full_document: Some(false), title: None, images: Some(uo_docx::export::ImagesMode::Omit) },
+        &uo_docx::export::HtmlOptions {
+            full_document: Some(false),
+            title: None,
+            images: Some(uo_docx::export::ImagesMode::Omit),
+            ts_losses: false,
+        },
     );
     assert_eq!(String::from_utf8(h.run(EXPORT_HTML, RUN_FRAGMENT | RUN_OMIT_IMAGES, None, 0.0, 0).unwrap()).unwrap(), frag);
-    let md = uo_docx::export::to_markdown(&ed, &uo_docx::export::MarkdownOptions { title: Some("T"), images: None }).unwrap();
+    let md =
+        uo_docx::export::to_markdown(&ed, &uo_docx::export::MarkdownOptions { title: Some("T"), images: None, ts_losses: false }).unwrap();
     assert_eq!(String::from_utf8(h.run(EXPORT_MARKDOWN, docx_export::RUN_TITLE, Some("T"), 0.0, 0).unwrap()).unwrap(), md);
 }
 

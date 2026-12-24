@@ -1296,3 +1296,11 @@ tree without the git-ignored script fonts most rows of that file differ before a
 The export modules grow by what `uo-fonts-shape.md` measured for a module that calls the shaper (+1.05 MB raw, +357 KB gzip
 in uo-write); the viewers do not link harfrust. All four validate against the Safari 15 feature set (`wasm-tools validate
 --features=-all,wasm1,mutable-global,saturating-float-to-int,sign-extension,reference-types,multi-value,bulk-memory`).
+
+## `.ppt`: what PowerPoint reads and the TS did not (2026-12-24)
+
+Measured with the twins of `core/tests/corpus/files/ppt.uoc`; off in `ConvertOptions::ts_strict`.
+
+- A text box in columns has no properties in the binary: PowerPoint writes its picture and, in the `metroBlob`, the shape itself
+  with its text. The converter gives the shape (its `p:spPr` and `p:txBody` as they are); the picture has a margin around it.
+- `txflTextFlow` 1 (msotxflTtoBA) is `vert="eaVert"`; 3 and 5 stay `vert`.
